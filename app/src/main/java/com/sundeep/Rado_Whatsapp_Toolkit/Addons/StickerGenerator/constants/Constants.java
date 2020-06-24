@@ -1,0 +1,39 @@
+package com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants;
+
+import android.os.Environment;
+
+public class Constants {
+
+    //public final static String STICKERS_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/Rado/Stickers/";
+  public final static String STICKERS_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/Rado/.temp/Stickers/";
+
+  public final static String TEMP_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/Rado/.temp";
+  //  public final static String STICKERS_CREATED_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/stickersCreated/";
+    public final static int STICKER_PACK_IDENTIFIER_LENGHT = 20;
+    public final static String STICKERS_CONTENTS_JSON_FILE=Environment.getExternalStorageDirectory()+"/Rado/.temp/StickerData/";
+   // public final static String STICKERS_CONTENTS_JSON_FILE=Environment.getExternalStorageDirectory()+"/Rado/";
+
+  public final static String DOWNLOADED_RECORDS_JSON_FILE=Environment.getExternalStorageDirectory()+"/Rado/.temp/InstaDownloadRecords/";
+
+  public final static String STICKERS_TEMP_STORAGE_IN_EDITOR=Environment.getExternalStorageDirectory()+"/Rado/.temp/PhotoEditor";
+  // delete this folder in sticker list and details method name = deleteTempDataOfPhotoEditor
+
+  public final static String PHOTO_EDITOR_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/Photo Editor";
+  public final static String DP_EDITOR_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/Profile Pictures";
+
+ // public final static String GRIDVIEW_COMPRESSED_IMAGES_TEMP=Environment.getExternalStorageDirectory()+"/Rado/.temp/gridview_compressed";
+
+  public final static String FREEHANDCROP_OUTPUT_TEMP=Environment.getExternalStorageDirectory()+"/Rado/.temp/FreeHandCrop";
+// delete this folder in sticker list and details method name = deleteTempDataOfFreeHandCrop
+
+  public final static String INSTA_DOWNLOADS_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/Insta Downloads/";
+ // public final static String INSTA_DOWNLOADS_FILES_PATH_FOR_VIEWFILES=Environment.getExternalStorageDirectory()+"/Rado/Insta Downloads";
+
+  public final static String INSTA_DOWNLOADS_STORIES_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/Insta Downloads/Stories/";
+
+  public final static String INSTA_DOWNLOADS_PROPIC_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/Insta Downloads/Profile Pictures/";
+
+
+  public final static String RADO_ROOT_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/";
+
+}

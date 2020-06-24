@@ -1,0 +1,652 @@
+package com.sundeep.Rado_Whatsapp_Toolkit;
+
+import android.content.ActivityNotFoundException;
+import android.content.ContentUris;
+import android.content.Context;
+import android.content.Intent;
+import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.DocumentsContract;
+import android.provider.MediaStore;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.SeekBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.otaliastudios.zoom.ZoomLayout;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.wang.avi.AVLoadingIndicatorView;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+import io.alterac.blurkit.BlurLayout;
+
+public class QT_Crop_Fit extends AppCompatActivity {
+    private static final String TEMP_PHOTO_FILE = "rado.jpg";
+    private static final int REQ_CODE_PICK_IMAGE=2;
+    private final int RESULT_CROP = 400;
+    ImageView imageView,bg_image;
+    SeekBar seekBarFont,seekbar_margin_size,seekbar_margin_color,seekbar_background_color;
+    AVLoadingIndicatorView avi;
+    TextView uploadVideo,circle_indication;
+    RelativeLayout editArea;
+    RelativeLayout.LayoutParams lp;
+    RelativeLayout margin_layout;
+    String[] styles;
+    int number_Of_Styles=0;
+    int applied_style=0;
+    BlurLayout blurLayout;
+    Uri Image_uri=null;
+    String Image_path=null;
+    ZoomLayout zoomLayout;
+    ImageView overLay_Frame;
+    TextView background_color_TV,margin_color_TV,margin_TV;
+    Typeface customFont;
+    Boolean isUploaded=false;
+    LinearLayout editor;
+    TextView header_text,info_bg,output_path;
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_q_t__crop__fit);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
+        imageView = findViewById(R.id.imageView);
+        //imageView.setImageResource(R.drawable.logo);
+//        lp= (RelativeLayout.LayoutParams) imageView
+//                .getLayoutParams();
+
+        avi=findViewById(R.id.avi);
+        avi.show();
+        uploadVideo =findViewById(R.id.uploadVideo);
+        editArea=findViewById(R.id.editArea);
+        circle_indication=findViewById(R.id.circle_indication);
+        seekbar_margin_size=findViewById(R.id.seekbar_margin_size);
+        seekbar_margin_color=findViewById(R.id.seekbar_margin_color);
+        seekbar_background_color=findViewById(R.id.seekbar_background_color);
+        margin_layout=findViewById(R.id.margin_layout);
+        blurLayout=findViewById(R.id.blurLayout);
+        bg_image=findViewById(R.id.bg_image);
+        zoomLayout=findViewById(R.id.ZoomLayout);
+        overLay_Frame=findViewById(R.id.overLay_Frame);
+        background_color_TV=findViewById(R.id.background_color_TV);
+        margin_color_TV=findViewById(R.id.margin_color_TV);
+        margin_TV=findViewById(R.id.margin_TV);
+        editor=findViewById(R.id.editor);
+        editor.setVisibility(View.GONE);
+        header_text=findViewById(R.id.header_text);
+        info_bg=findViewById(R.id.info_bg);
+        output_path=findViewById(R.id.output_path);
+
+
+        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
+        background_color_TV.setTypeface(customFont);
+        margin_TV.setTypeface(customFont);
+        margin_color_TV.setTypeface(customFont);
+        header_text.setTypeface(customFont);
+        output_path.setTypeface(customFont);
+
+
+
+
+        styles= new String[]{"BLUR","SOLID_BG","RADO","OVAL","RUGGED","MY_LIFE","ETHINIC","HEART","AAPNA","FLOWER"};
+        number_Of_Styles=styles.length;
+
+
+
+        seekbar_margin_size.setMin(0);
+        seekbar_margin_size.setMax(200);
+
+        seekbar_margin_size.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int i, boolean b) {
+
+                RelativeLayout.LayoutParams relativeParams = (RelativeLayout.LayoutParams)margin_layout.getLayoutParams();
+                relativeParams.setMargins(i, i, i, i);  // left, top, right, bottom
+                margin_layout.setLayoutParams(relativeParams);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+
+            }
+        });
+
+        seekbar_margin_color.setMax(256*7-1);
+        seekbar_margin_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if(fromUser){
+                    int r = 0;
+                    int g = 0;
+                    int b = 0;
+
+                    if(progress < 256){
+                        b = progress;
+                    } else if(progress < 256*2) {
+                        g = progress%256;
+                        b = 256 - progress%256;
+                    } else if(progress < 256*3) {
+                        g = 255;
+                        b = progress%256;
+                    } else if(progress < 256*4) {
+                        r = progress%256;
+                        g = 256 - progress%256;
+                        b = 256 - progress%256;
+                    } else if(progress < 256*5) {
+                        r = 255;
+                        g = 0;
+                        b = progress%256;
+                    } else if(progress < 256*6) {
+                        r = 255;
+                        g = progress%256;
+                        b = 256 - progress%256;
+                    } else if(progress < 256*7) {
+                        r = 255;
+                        g = 255;
+                        b = progress%256;
+                    }
+
+                    editArea.setBackgroundColor(Color.argb(255, r, g, b));
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+
+            }
+        });
+
+        seekbar_background_color.setMax(256*7-1);
+        seekbar_background_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if(fromUser){
+                    int r = 0;
+                    int g = 0;
+                    int b = 0;
+
+                    if(progress < 256){
+                        b = progress;
+                    } else if(progress < 256*2) {
+                        g = progress%256;
+                        b = 256 - progress%256;
+                    } else if(progress < 256*3) {
+                        g = 255;
+                        b = progress%256;
+                    } else if(progress < 256*4) {
+                        r = progress%256;
+                        g = 256 - progress%256;
+                        b = 256 - progress%256;
+                    } else if(progress < 256*5) {
+                        r = 255;
+                        g = 0;
+                        b = progress%256;
+                    } else if(progress < 256*6) {
+                        r = 255;
+                        g = progress%256;
+                        b = 256 - progress%256;
+                    } else if(progress < 256*7) {
+                        r = 255;
+                        g = 255;
+                        b = progress%256;
+                    }
+
+                    margin_layout.setBackgroundColor(Color.argb(255, r, g, b));
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+
+            }
+        });
+
+    }
+
+
+    public void pick(View view) throws IOException {
+
+        if(isUploaded)
+        {
+            saveDP();
+            info_bg.setBackgroundResource(R.drawable.success_bg);
+            info_bg.setVisibility(View.VISIBLE);
+            uploadVideo.setVisibility(View.GONE);
+            editor.setVisibility(View.GONE);
+            avi.hide();
+
+        }
+        else{
+            uploadVideo.setVisibility(View.GONE);
+
+            Intent i = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+            i.setType("image/*");
+             // i.putExtra("crop", "true");
+            startActivityForResult(i, REQ_CODE_PICK_IMAGE);
+        }
+
+
+    }
+
+    private Uri getTempUri() {
+        return Uri.fromFile(getTempFile());
+    }
+
+    private File getTempFile() {
+        if (isSDCARDMounted()) {
+
+            File f = new File(Environment.getExternalStorageDirectory(), TEMP_PHOTO_FILE);
+            try {
+                f.createNewFile();
+            } catch (IOException e) {
+
+            }
+            return f;
+        } else {
+            return null;
+        }
+    }
+
+    private boolean isSDCARDMounted() {
+        String status = Environment.getExternalStorageState();
+        if (status.equals(Environment.MEDIA_MOUNTED))
+            return true;
+        return false;
+    }
+
+
+    protected void onActivityResult(int requestCode, int resultCode,
+                                    Intent imageReturnedIntent) {
+        super.onActivityResult(requestCode, resultCode, imageReturnedIntent);
+        Log.d("CALLED", "result code "+resultCode);
+
+        switch (requestCode) {
+            case REQ_CODE_PICK_IMAGE:
+                if (resultCode == RESULT_OK  && imageReturnedIntent.getData()!=null) {
+                    if (imageReturnedIntent != null) {
+
+                        Image_uri=imageReturnedIntent.getData();
+                        System.out.println("DATA"+Image_uri.getPath().toString() );
+
+                        Bitmap bitmap = null;
+                        try {
+                             bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), Image_uri);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+
+                        try {
+                            Image_path=getFullPath(this,Image_uri);
+                        } catch (URISyntaxException e) {
+                            e.printStackTrace();
+                        }
+
+                        uploadVideo.setVisibility(View.VISIBLE);
+
+                            imageView.setImageBitmap(bitmap);
+                        editor.setVisibility(View.VISIBLE);
+                            uploadVideo.setBackgroundResource(R.drawable.dp_save_button);
+                            isUploaded=true;
+                        info_bg.setVisibility(View.GONE);
+
+                    }
+                    else {
+                        System.out.println("Empty Data " );
+
+                    }
+                }
+                else {
+                    uploadVideo.setVisibility(View.VISIBLE);
+                }
+        }
+    }
+
+
+
+    public static String getFullPath(Context context, Uri uri) throws URISyntaxException {
+        final boolean needToCheckUri = Build.VERSION.SDK_INT >= 19;
+        String selection = null;
+        String[] selectionArgs = null;
+
+        if (needToCheckUri && DocumentsContract.isDocumentUri(context.getApplicationContext(), uri)) {
+            if (isExternalStorageDocument(uri)) {
+                final String docId = DocumentsContract.getDocumentId(uri);
+                final String[] split = docId.split(":");
+                return Environment.getExternalStorageDirectory() + "/" + split[1];
+            } else if (isDownloadsDocument(uri)) {
+                final String id = DocumentsContract.getDocumentId(uri);
+                uri = ContentUris.withAppendedId(
+                        Uri.parse("content://downloads/public_downloads"), Long.valueOf(id));
+            } else if (isMediaDocument(uri)) {
+                final String docId = DocumentsContract.getDocumentId(uri);
+                final String[] split = docId.split(":");
+                final String type = split[0];
+                if ("image".equals(type)) {
+                    uri = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
+                } else if ("video".equals(type)) {
+                    uri = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
+                } else if ("audio".equals(type)) {
+                    uri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+                }
+                selection = "_id=?";
+                selectionArgs = new String[]{ split[1] };
+            }
+        }
+        if ("content".equalsIgnoreCase(uri.getScheme())) {
+            String[] projection = { MediaStore.Images.Media.DATA };
+            Cursor cursor = null;
+            try {
+                cursor = context.getContentResolver().query(uri, projection, selection, selectionArgs, null);
+                int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
+                if (cursor.moveToFirst()) {
+                    return cursor.getString(column_index);
+                }
+            } catch (Exception e) {
+            }
+        } else if ("file".equalsIgnoreCase(uri.getScheme())) {
+            return uri.getPath();
+        }
+        return null;
+    }
+
+
+    /**
+     * @param uri The Uri to check.
+     * @return Whether the Uri authority is ExternalStorageProvider.
+     */
+    public static boolean isExternalStorageDocument(Uri uri) {
+        return "com.android.externalstorage.documents".equals(uri.getAuthority());
+    }
+
+    /**
+     * @param uri The Uri to check.
+     * @return Whether the Uri authority is DownloadsProvider.
+     */
+    public static boolean isDownloadsDocument(Uri uri) {
+        return "com.android.providers.downloads.documents".equals(uri.getAuthority());
+    }
+
+    /**
+     * @param uri The Uri to check.
+     * @return Whether the Uri authority is MediaProvider.
+     */
+    public static boolean isMediaDocument(Uri uri) {
+        return "com.android.providers.media.documents".equals(uri.getAuthority());
+    }
+
+    public void alignLeft(View view) {
+
+        lp.removeRule(RelativeLayout.CENTER_HORIZONTAL );
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_TOP);
+
+        lp.addRule(RelativeLayout.CENTER_VERTICAL );
+        lp.addRule(RelativeLayout.ALIGN_PARENT_LEFT );
+
+        imageView.setLayoutParams(lp);
+    }
+
+    public void alignRight(View view) {
+
+        lp.removeRule(RelativeLayout.CENTER_HORIZONTAL );
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_TOP);
+
+        lp.addRule(RelativeLayout.CENTER_VERTICAL );
+        lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT );
+
+        imageView.setLayoutParams(lp);
+    }
+
+    public void alignDown(View view) {
+
+        lp.removeRule(RelativeLayout.CENTER_VERTICAL );
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_TOP);
+
+        lp.addRule(RelativeLayout.CENTER_HORIZONTAL );
+        lp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM  );
+
+        imageView.setLayoutParams(lp);
+    }
+
+    public void alignUp(View view) {
+
+        lp.removeRule(RelativeLayout.CENTER_VERTICAL );
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        lp.removeRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
+
+        lp.addRule(RelativeLayout.CENTER_HORIZONTAL );
+
+        lp.addRule(RelativeLayout.ALIGN_PARENT_TOP );
+
+        imageView.setLayoutParams(lp);
+    }
+
+    public void saveDP() throws IOException {
+
+        try
+        {
+            circle_indication.setVisibility(View.GONE);
+            Bitmap bitmap=null;
+            editArea.setDrawingCacheEnabled(true);
+
+            editArea.buildDrawingCache();
+
+             bitmap = editArea.getDrawingCache();
+
+
+            // Bitmap bitmap = Bitmap.createBitmap(root_layout.getWidth(), root_layout.getHeight(), Bitmap.Config.ARGB_8888);
+            //  Bitmap bitmap = Bitmap.createBitmap(root_layout.getDrawingCache());
+//        Canvas canvas = new Canvas(bitmap);
+//        root_layout.draw(canvas);
+
+            File tempDir= Environment.getExternalStorageDirectory();
+            tempDir=new File(Constants.DP_EDITOR_FILES_PATH);
+            if(tempDir.exists())
+            {
+
+            }
+            else{
+                tempDir.mkdir();
+            }
+
+            File tempFile = File.createTempFile("MyAwesomeDP", ".jpg", tempDir);
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+            byte[] bitmapData = bytes.toByteArray();
+
+            //write the bytes in file
+            FileOutputStream fos = new FileOutputStream(tempFile);
+            fos.write(bitmapData);
+            fos.flush();
+            fos.close();
+
+            output_path.setText("Location: "+tempFile.getAbsolutePath());
+
+            Uri uri = Uri.fromFile(tempFile);
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("image/*");
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Star App");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+            startActivity(Intent.createChooser(shareIntent, "hello hello"));
+        }catch (Exception e){
+            Log.d("SCREEN", "ScreenShot: "+e);
+
+        }
+
+    }
+
+    public void beforeStyle(View view) {
+        if(applied_style==1)
+        {
+            applied_style=styles.length;
+           // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
+            applyStyle(applied_style);
+        }
+        else{
+            applied_style--;
+           // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
+            applyStyle(applied_style);
+        }
+
+    }
+
+    private void applyStyle(int style_position) {
+       //{"BLUR","SOLID_BG","RADO","OVAL","RUGGED","MY_LIFE","ETHINIC","HEART","AAPNA","FLOWER"};
+        if(styles[style_position-1].equals("BLUR"))
+        {
+            overLay_Frame.setVisibility(View.GONE);
+            bg_image.setVisibility(View.VISIBLE);
+            bg_image.setImageURI(Image_uri);
+            blurLayout.setVisibility(View.VISIBLE);
+
+        }else if(styles[style_position-1].equals("SOLID_BG"))
+        {
+            overLay_Frame.setVisibility(View.GONE);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+
+        }
+        else if(styles[style_position-1].equals("RADO"))
+        {
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.rado_frame);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+
+        }
+//        else if(styles[style_position-1].equals("BRUSH"))
+//        {
+//            overLay_Frame.setVisibility(View.VISIBLE);
+//            overLay_Frame.setImageResource(R.drawable.brush_frame);
+//            bg_image.setVisibility(View.GONE);
+//            blurLayout.setVisibility(View.GONE);
+//
+//        }
+        else if(styles[style_position-1].equals("OVAL"))
+        {
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.oval_frame);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+
+        }
+        else if(styles[style_position-1].equals("RUGGED"))
+        {
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.rugges_frame);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+
+        }
+                else if(styles[style_position-1].equals("MY_LIFE"))
+        {
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.my_life_frame);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+
+        }
+        else if(styles[style_position-1].equals("ETHINIC"))
+        {
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.ethinic_frame);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+
+        }
+        else if(styles[style_position-1].equals("HEART"))
+        {
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.heart__frame);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+
+        }
+        else if(styles[style_position-1].equals("AAPNA"))
+        {
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.hindi_frame);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+
+        }
+//        else if(styles[style_position-1].equals("THIN"))
+//        {
+//            overLay_Frame.setVisibility(View.VISIBLE);
+//            overLay_Frame.setImageResource(R.drawable.thin_border__frame);
+//            bg_image.setVisibility(View.GONE);
+//            blurLayout.setVisibility(View.GONE);
+//
+//        }
+        else if(styles[style_position-1].equals("FLOWER"))
+        {
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.flower_frame);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+
+        }
+
+    }
+
+    public void nextStyle(View view) {
+        if(applied_style==styles.length)
+        {
+            applied_style=1;
+            //Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
+            applyStyle(applied_style);
+        }
+        else{
+            applied_style++;
+           // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
+            applyStyle(applied_style);
+        }
+    }
+
+    public void goBack(View view) {
+        super.onBackPressed();
+    }
+}

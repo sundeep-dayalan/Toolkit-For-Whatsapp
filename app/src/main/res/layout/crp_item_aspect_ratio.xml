@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.view.AspectRatioPreviewView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/aspect_ratio_preview"
+    android:layout_marginLeft="8dp"
+    android:layout_marginRight="8dp"
+    android:layout_width="60dp"
+    android:layout_height="60dp"/>
