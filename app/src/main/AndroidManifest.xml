@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.sundeep.Rado_Whatsapp_Toolkit">
+
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_ALL_DOWNLOADS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <application
+        android:name=".Addons.ImageCropper.NormalCrop.sample.App"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/logo"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/logo"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity android:name=".activity.Splash"></activity>
+        <activity android:name=".activity.Broadcaster.Broadcaster" />
+        <activity android:name=".Addons.InstaDownloader.Insta_Downloader" />
+        <activity android:name=".Bottom_Fragment.sort_viewfiles" />
+        <activity android:name=".Addons.ImageCropper.Crop_Adjust_BOTTOM_FRAGMENT" />
+        <activity android:name=".activity.HomeActivity" />
+        <activity android:name=".Addons.StickerGenerator.EditMode" />
+        <activity android:name=".Addons.StickerGenerator.EntryActivity" />
+        <activity android:name=".Addons.PhotoEditor.MainCode.EditImageActivity" />
+        <activity android:name=".activity.Get_Permission" />
+        <activity android:name=".activity.Memory_Manager" />
+        <activity android:name=".activity.Video_Trimmer" />
+        <activity android:name=".activity.Video_Trimmer_Preview" />
+        <activity android:name=".Addons.StickerGenerator.StickerPackListActivity" />
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+        <activity
+            android:name=".activity.Broadcaster.Broadcast_Viewer"
+            android:theme="@style/AppTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity> <!-- //new -->
+        <!-- <activity -->
+        <!-- android:name=".Addons.InstaDownloader.Stories.dummy" -->
+        <!-- android:theme="@style/AppTheme.NoActionBar"> -->
+        <!-- <intent-filter> -->
+        <!-- <action android:name="android.intent.action.MAIN" /> -->
+        <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+        <!-- </intent-filter> -->
+        <!-- </activity> -->
+        <!-- <receiver android:name=".Addons.dummy_NotificationPublisher" -->
+        <!-- android:enabled="true" -->
+        <!-- android:exported="true"/> -->
+        <!-- <service -->
+        <!-- android:name=".Addons.dummy_service_notification" -->
+        <!-- android:enabled="true" -->
+        <!-- android:exported="true" /> -->
+        <!-- <service -->
+        <!-- android:name=".Addons.InstaDownloader.dummy_script" -->
+        <!-- android:permission="android.permission.BIND_JOB_SERVICE" -->
+        <!-- android:enabled="true" -->
+        <!-- android:exported="true" /> -->
+        <!-- //new -->
+        <activity android:name=".Addons.InstaDownloader.InstagramOfficalLoginActivity" />
+        <activity
+            android:name=".activity.StoriesActivity"
+            android:label="@string/title_activity_saved_stories"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name=".activity.ImageViewerActivity" />
+        <activity android:name=".activity.AboutActivity" />
+        <activity android:name=".activity.HelpActivity" />
+        <activity android:name=".activity.LicenseActivity" />
+        <activity android:name=".activity.VideoViewerActivity" /> <!-- android:screenOrientation="portrait" -->
+        <activity android:name=".activity.QT_Crop_Fit" /> <!-- android:screenOrientation="portrait" -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" /> <!-- //Stickers -->
+        <activity android:name=".activity.ViewFiles_GridView" />
+        <activity
+            android:name=".Addons.StickerGenerator.StickerPackDetailsActivity"
+            android:parentActivityName=".Addons.StickerGenerator.StickerPackListActivity"
+            tools:ignore="UnusedAttribute">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".Addons.StickerGenerator.StickerPackListActivity" />
+        </activity>
+        <activity
+            android:name=".Addons.StickerGenerator.StickerPackInfoActivity"
+            android:label="@string/title_activity_sticker_pack_info"
+            android:parentActivityName=".Addons.StickerGenerator.StickerPackDetailsActivity"
+            tools:ignore="UnusedAttribute">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".Addons.StickerGenerator.StickerPackDetailsActivity" />
+        </activity>
+        <activity
+            android:name=".Addons.ImageCropper.NormalCrop.sample.ViewImageActivity"
+            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity"
+            android:theme="@style/ViewImageActivityTheme" />
+        <activity
+            android:name=".Addons.ImageCropper.NormalCrop.sample.CropActivity"
+            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
+        <activity
+            android:name=".Addons.ImageCropper.FreeHandCrop.FreeHandCropActivity"
+            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
+        <activity
+            android:name=".Addons.ImageCropper.CropResultReceiver.CropResultReceiver"
+            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
+        <activity
+            android:name=".Addons.ImageCropper.FreeHandCrop.FreeHandCropAdjust"
+            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
+        <activity android:name=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
+        <activity android:name=".Addons.InstaDownloader.Stories.ViewStoryActivity" />
+        <activity android:name=".Addons.InstaDownloader.Stories.ViewProfileActivity" />
+        <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" />
+        <activity android:name=".Addons.InstaDownloader.Stories.dummy" />
+
+        <provider
+            android:name=".Addons.StickerGenerator.StickerContentProvider"
+            android:authorities="${contentProviderAuthority}"
+            android:enabled="true"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            tools:replace="android:authorities">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths"
+                tools:replace="android:resource" />
+        </provider>
+    </application>
+
+</manifest>

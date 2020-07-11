@@ -1,0 +1,27 @@
+
+V	java:S125h"<This block of commented-out lines of code should be removed.(··öıÿÿÿÿ
+y
+java:S1104 "^Make selected_usersList a static final constant or non-public and provide accessors if needed.(…´ˆ®ùÿÿÿÿ
+Š
+java:S1319<"tThe type of the "modelList" object should be an interface such as "List" rather than the implementation "ArrayList".(È²Òæ
+m
+java:S1104"WMake storyModels a static final constant or non-public and provide accessors if needed.(âÙ§ã
+
+java:S1319<"wThe type of the "modeListCopy" object should be an interface such as "List" rather than the implementation "ArrayList".(È²Òæ
+w	java:S116 "]Rename this field "selected_usersList" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(…´ˆ®ùÿÿÿÿ
+R	java:S125ƒ"<This block of commented-out lines of code should be removed.(°³šš
+t
+java:S1104"YMake modelListCopy a static final constant or non-public and provide accessors if needed.(ÑèêÆÿÿÿÿÿ
+D
+java:S1068!")Remove this unused "count" private field.(Êâş¶úÿÿÿÿ
+Q	java:S1256"<This block of commented-out lines of code should be removed.(àæŠ¥
+ˆ
+java:S1319<"rThe type of the "stories" object should be an interface such as "List" rather than the implementation "ArrayList".(È²Òæ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¡ªå”
+Q	java:S125"<This block of commented-out lines of code should be removed.(«îÙÌ
+p
+java:S1104"UMake modelList a static final constant or non-public and provide accessors if needed.(°³ŒÔùÿÿÿÿ
+N
+java:S1068"3Remove this unused "spaceBetweenAds" private field.(Ö„Ğÿÿÿÿÿ
+˜
+java:S1319 "}The type of the "selected_usersList" object should be an interface such as "List" rather than the implementation "ArrayList".(…´ˆ®ùÿÿÿÿ

@@ -1,0 +1,539 @@
+/*
+ * Copyright (c) WhatsApp Inc. and its affiliates.
+ * All rights reserved.
+ *
+ * This source code is licensed under the BSD-style license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+package com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator;
+
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Bundle;
+import android.text.format.Formatter;
+import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.FileUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.ImageUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.StickerPacksManager;
+import com.sundeep.Rado_Whatsapp_Toolkit.R;
+
+import org.json.JSONException;
+
+import java.io.File;
+import java.io.IOException;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
+
+public class StickerPackDetailsActivity extends AddStickerPackActivity {
+
+    /**
+     * Do not change below values of below 3 lines as this is also used by WhatsApp
+     */
+    public static final String EXTRA_STICKER_PACK_ID = "sticker_pack_id";
+    public static final String EXTRA_STICKER_PACK_AUTHORITY = "sticker_pack_authority";
+    public static final String EXTRA_STICKER_PACK_NAME = "sticker_pack_name";
+
+    public static final String EXTRA_STICKER_PACK_WEBSITE = "sticker_pack_website";
+    public static final String EXTRA_STICKER_PACK_EMAIL = "sticker_pack_email";
+    public static final String EXTRA_STICKER_PACK_PRIVACY_POLICY = "sticker_pack_privacy_policy";
+    public static final String EXTRA_STICKER_PACK_LICENSE_AGREEMENT = "sticker_pack_license_agreement";
+    public static final String EXTRA_STICKER_PACK_TRAY_ICON = "sticker_pack_tray_icon";
+    public static final String EXTRA_SHOW_UP_BUTTON = "show_up_button";
+    public static final String EXTRA_STICKER_PACK_DATA = "sticker_pack";
+
+    private static final int PICK_REQUEST = 53;
+    private RecyclerView recyclerView;
+    private GridLayoutManager layoutManager;
+    private StickerPreviewAdapter stickerPreviewAdapter;
+    private int numColumns;
+    private View addButton;
+    private View alreadyAddedText;
+    private StickerPack stickerPack;
+    private View divider;
+    private WhiteListCheckAsyncTask whiteListCheckAsyncTask;
+    Typeface customFont_B,customFont_L;
+    TextView packNameTextView,packPublisherTextView,packSizeTextView;
+    String IDENTIFIER="IDENTIFIER";
+    public static  String identifier_data;
+    public static ArrayList<StickerPack> stickerPackList;
+    public static List<StickerPack> stickerPackList_Async;
+    public static Uri imageUri;
+    TextView warning;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.sg_activity_sticker_pack_details);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
+        boolean showUpButton = getIntent().getBooleanExtra(EXTRA_SHOW_UP_BUTTON, false);
+        stickerPack = getIntent().getParcelableExtra(EXTRA_STICKER_PACK_DATA);
+         packNameTextView = findViewById(R.id.pack_name);
+         packPublisherTextView = findViewById(R.id.author);
+        ImageView packTrayIcon = findViewById(R.id.tray_image);
+         packSizeTextView = findViewById(R.id.pack_size);
+
+        customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
+        customFont_L= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+
+        packNameTextView.setTypeface(customFont_B);
+        packPublisherTextView.setTypeface(customFont_L);
+        packSizeTextView.setTypeface(customFont_L);
+        warning=findViewById(R.id.warning);
+
+        identifier_data= getIntent().getStringExtra(IDENTIFIER);
+        imageUri=getIntent().getData();
+        if(identifier_data!=null)
+        {
+            Log.d(IDENTIFIER, "onStickerDetails: "+identifier_data);
+
+            Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
+
+            try {
+                addStickerToJSON();
+                addStickerToFILE(imageUri);
+                JSON_Engine.updateImageVersion(identifier_data);
+            } catch (IOException e) {
+                e.printStackTrace();
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+
+
+
+            if(JSON_Engine.getJsonFile_Availability()){
+                System.out.println("Updating in Oncreate");
+                try {
+                    stickerPackList_Async = StickerPacksManager.getStickerPacks(getApplicationContext());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+                for(int i=0;i<stickerPackList_Async.size();i++)
+                {
+                    if(stickerPackList_Async.get(i).identifier.equals(identifier_data))
+                    {
+                        stickerPack=stickerPackList_Async.get(i);
+                    }
+                }
+
+                StickerContentProvider.addStickerToMatcher(stickerPack);  //imp method
+
+                //System.out.println("DATA"+Arrays.deepToString(stickerPackList.toArray()));
+
+            }
+        }
+
+
+
+        addButton = findViewById(R.id.add_to_whatsapp_button);
+        alreadyAddedText = findViewById(R.id.already_added_text);
+        layoutManager = new GridLayoutManager(this, 1);
+        recyclerView = findViewById(R.id.sticker_list);
+        recyclerView.setLayoutManager(layoutManager);
+        recyclerView.getViewTreeObserver().addOnGlobalLayoutListener(pageLayoutListener);
+        recyclerView.addOnScrollListener(dividerScrollListener);
+        divider = findViewById(R.id.divider);
+        TextView alreadyAddedText_TV = findViewById(R.id.already_added_text);
+        alreadyAddedText_TV.setTypeface(customFont_L);
+
+
+        if(stickerPack!=null){
+
+            if(stickerPack.getStickers().size()>=3)
+            {
+                warning.setVisibility(View.GONE);
+                addButton.setEnabled(true);
+                addButton.setVisibility(View.VISIBLE);
+            }
+            else{
+                warning.setVisibility(View.VISIBLE);
+                addButton.setEnabled(false);
+                addButton.setVisibility(View.INVISIBLE);
+            }
+
+            if (stickerPreviewAdapter == null) {
+                stickerPreviewAdapter = new StickerPreviewAdapter(getLayoutInflater(), R.drawable.sticker_error, getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_size), getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_padding), stickerPack);
+                recyclerView.setAdapter(stickerPreviewAdapter);
+            }
+
+
+
+            addButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    if(stickerPack.getStickers().size()>=3)
+                    {
+                        addStickerPackToWhatsApp(stickerPack.identifier, stickerPack.name);
+                    }
+
+                }
+            });
+
+            packNameTextView.setText(stickerPack.name);
+            packPublisherTextView.setText("by "+stickerPack.publisher);
+            // packTrayIcon.setImageURI(StickerPackLoader.getStickerAssetUri(stickerPack.identifier, stickerPack.trayImageFile));
+            packTrayIcon.setImageURI(ImageUtils.getStickerImageAsset(stickerPack.identifier, stickerPack.trayImageFile));
+            packSizeTextView.setText(FileUtils.getFolderSizeLabel(Constants.STICKERS_DIRECTORY_PATH + stickerPack.identifier));
+//            addButton.setOnClickListener(v ->
+//                    if(stickerPack.getStickers().size()>=3){
+//
+//                    }
+//                    addStickerPackToWhatsApp(stickerPack.identifier, stickerPack.name)
+//            );
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().setDisplayHomeAsUpEnabled(showUpButton);
+                getSupportActionBar().setTitle(showUpButton ? getResources().getString(R.string.title_activity_sticker_pack_details_multiple_pack) : getResources().getQuantityString(R.plurals.title_activity_sticker_packs_list, 1));
+            }
+        }
+
+
+        deleteTempDataOfFreeHandCrop();
+        deleteTempDataOfPhotoEditor();
+
+        identifier_data=stickerPack.identifier;
+
+
+    }
+
+    public void updateDetails()
+    {
+
+
+        if(JSON_Engine.getJsonFile_Availability()){
+            System.out.println("Updating in Oncreate");
+            try {
+                stickerPackList_Async = StickerPacksManager.getStickerPacks(getApplicationContext());
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+            for(int i=0;i<stickerPackList_Async.size();i++)
+            {
+                if(stickerPackList_Async.get(i).identifier.equals(identifier_data))
+                {
+                    stickerPack=stickerPackList_Async.get(i);
+                }
+            }
+
+            StickerContentProvider.addStickerToMatcher(stickerPack);  //imp method
+
+            //System.out.println("DATA"+Arrays.deepToString(stickerPackList.toArray()));
+
+        }
+
+
+            stickerPreviewAdapter = new StickerPreviewAdapter(getLayoutInflater(), R.drawable.sticker_error, getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_size), getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_padding), stickerPack);
+            recyclerView.setAdapter(stickerPreviewAdapter);
+
+    }
+
+    public void goBack()
+    {
+        Intent in = new Intent(StickerPackDetailsActivity.this,StickerPackListActivity.class);
+        startActivity(in);
+    }
+
+    private void addStickerToJSON() throws IOException, JSONException {
+                File file=new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
+        if(!file.exists()){
+            file.mkdir();
+        }
+        long stickers_count=getFolderCount(file)+1;
+        JSON_Engine.addSticker(identifier_data,stickers_count+".webp");
+    }
+
+    private void addStickerToFILE(Uri imageUri) throws IOException {
+
+        File dir=new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
+        long stickers_count=getFolderCount(dir)+1;
+        File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data +"/", stickers_count+".webp");
+        System.out.println(file.getAbsolutePath());
+        if(!file.exists()){
+            file.createNewFile();
+        }
+
+        StickerPacksManager.createStickerImageFile(imageUri,null,getApplicationContext(), Bitmap.CompressFormat.WEBP,file.getPath());
+    }
+
+
+    private void launchInfoActivity(String publisherWebsite, String publisherEmail, String privacyPolicyWebsite, String licenseAgreementWebsite, String trayIconUriString) {
+        Intent intent = new Intent(StickerPackDetailsActivity.this, StickerPackInfoActivity.class);
+        intent.putExtra(StickerPackDetailsActivity.EXTRA_STICKER_PACK_ID, stickerPack.identifier);
+        intent.putExtra(StickerPackDetailsActivity.EXTRA_STICKER_PACK_WEBSITE, publisherWebsite);
+        intent.putExtra(StickerPackDetailsActivity.EXTRA_STICKER_PACK_EMAIL, publisherEmail);
+        intent.putExtra(StickerPackDetailsActivity.EXTRA_STICKER_PACK_PRIVACY_POLICY, privacyPolicyWebsite);
+        intent.putExtra(StickerPackDetailsActivity.EXTRA_STICKER_PACK_LICENSE_AGREEMENT, licenseAgreementWebsite);
+        intent.putExtra(StickerPackDetailsActivity.EXTRA_STICKER_PACK_TRAY_ICON, trayIconUriString);
+        startActivity(intent);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.toolbar, menu);
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_info && stickerPack != null) {
+            Uri trayIconUri = StickerPackLoader.getStickerAssetUri(stickerPack.identifier, stickerPack.trayImageFile);
+            launchInfoActivity(stickerPack.publisherWebsite, stickerPack.publisherEmail, stickerPack.privacyPolicyWebsite, stickerPack.licenseAgreementWebsite, trayIconUri.toString());
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+
+    private final ViewTreeObserver.OnGlobalLayoutListener pageLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
+        @Override
+        public void onGlobalLayout() {
+            setNumColumns(recyclerView.getWidth() / recyclerView.getContext().getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_size));
+        }
+    };
+
+    private void setNumColumns(int numColumns) {
+        if (this.numColumns != numColumns) {
+            layoutManager.setSpanCount(numColumns);
+            this.numColumns = numColumns;
+            if (stickerPreviewAdapter != null) {
+                stickerPreviewAdapter.notifyDataSetChanged();
+            }
+        }
+    }
+
+    private final RecyclerView.OnScrollListener dividerScrollListener = new RecyclerView.OnScrollListener() {
+        @Override
+        public void onScrollStateChanged(@NonNull final RecyclerView recyclerView, final int newState) {
+            super.onScrollStateChanged(recyclerView, newState);
+            updateDivider(recyclerView);
+        }
+
+        @Override
+        public void onScrolled(@NonNull final RecyclerView recyclerView, final int dx, final int dy) {
+            super.onScrolled(recyclerView, dx, dy);
+            updateDivider(recyclerView);
+        }
+
+        private void updateDivider(RecyclerView recyclerView) {
+            boolean showDivider = recyclerView.computeVerticalScrollOffset() > 0;
+            if (divider != null) {
+                divider.setVisibility(showDivider ? View.VISIBLE : View.INVISIBLE);
+            }
+        }
+    };
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if(stickerPack!=null)
+        {
+            whiteListCheckAsyncTask = new WhiteListCheckAsyncTask(this);
+            whiteListCheckAsyncTask.execute(stickerPack);
+        }
+
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if(stickerPack!=null)
+        {
+            if (whiteListCheckAsyncTask != null && !whiteListCheckAsyncTask.isCancelled()) {
+                whiteListCheckAsyncTask.cancel(true);
+            }
+        }
+
+    }
+
+    private void updateAddUI(Boolean isWhitelisted) {
+        if (isWhitelisted) {
+            addButton.setVisibility(View.GONE);
+            alreadyAddedText.setVisibility(View.VISIBLE);
+        } else {
+            addButton.setVisibility(View.VISIBLE);
+            alreadyAddedText.setVisibility(View.GONE);
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if(identifier_data==null){
+            super.onBackPressed();
+        }
+        else{
+            Intent in=new Intent(StickerPackDetailsActivity.this,StickerPackListActivity.class);
+            startActivity(in);
+        }
+    }
+
+    public void goBack(View view) {
+
+
+        if(identifier_data==null){
+            super.onBackPressed();
+        }
+        else{
+            Intent in=new Intent(StickerPackDetailsActivity.this,StickerPackListActivity.class);
+            startActivity(in);
+        }
+    }
+
+    public void addNewSticker(View view) throws IOException, JSONException {
+
+
+        Intent i = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        i.setType("image/*");
+        //i.putExtra("crop", "true");
+        startActivityForResult(i, PICK_REQUEST);
+    }
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        Log.d("CALLED", "result code "+requestCode);
+        if (resultCode == RESULT_OK) {
+
+            Log.d("IMAGE_PICK_SUCCESS", "result");
+            switch (requestCode) {
+                case PICK_REQUEST:
+
+                    Bundle bundle = data.getExtras();
+                    Bitmap photo = null;
+                    if (bundle != null) {
+                        photo = bundle.getParcelable("data");
+                    }
+
+                    Uri uri = data.getData();
+                    Intent in=new Intent(getApplicationContext(),EditMode.class);   //took from photo editor
+                    //in.putExtra("URI", getImageUri(getContext(),photo).toString());
+                    //   in.setData(getImageUri(getContext(),photo));
+                    in.setData(uri);
+                    in.putExtra("IDENTIFIER",stickerPack.identifier);
+                    startActivity(in);
+                    Log.d("IMAGE_SET_SUCCESS", "success");
+                    break;
+            }
+        }else {
+            Log.d("IMAGE_PICK_FAILURE", "result");
+        }
+    }
+
+    public static long getFolderCount(File dir) {
+        long count = 0;
+        File[] files;
+
+
+        if (!dir.exists())
+        {
+            count = 0;
+        }
+        else{
+            files = dir.listFiles();
+            count=0;
+            if (files != null) {
+                for (File file : files) {
+
+                    count++;
+                }
+            }
+        }
+
+        if(count<0)
+        {
+            count=0;
+        }
+        return count;
+    }
+
+    static class WhiteListCheckAsyncTask extends AsyncTask<StickerPack, Void, Boolean> {
+        private final WeakReference<StickerPackDetailsActivity> stickerPackDetailsActivityWeakReference;
+
+        WhiteListCheckAsyncTask(StickerPackDetailsActivity stickerPackListActivity) {
+            this.stickerPackDetailsActivityWeakReference = new WeakReference<>(stickerPackListActivity);
+        }
+
+        @Override
+        protected final Boolean doInBackground(StickerPack... stickerPacks) {
+            StickerPack stickerPack = stickerPacks[0];
+            final StickerPackDetailsActivity stickerPackDetailsActivity = stickerPackDetailsActivityWeakReference.get();
+            if (stickerPackDetailsActivity == null) {
+                return false;
+            }
+            return WhitelistCheck.isWhitelisted(stickerPackDetailsActivity, stickerPack.identifier);
+        }
+
+        @Override
+        protected void onPostExecute(Boolean isWhitelisted) {
+            final StickerPackDetailsActivity stickerPackDetailsActivity = stickerPackDetailsActivityWeakReference.get();
+            if (stickerPackDetailsActivity != null) {
+                stickerPackDetailsActivity.updateAddUI(isWhitelisted);
+            }
+        }
+    }
+
+
+    private void deleteTempDataOfFreeHandCrop() {
+
+        File dir=new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
+        if(dir.exists())
+        {
+            deleteDirectory(dir);
+        }
+
+
+    }
+
+    public void deleteTempDataOfPhotoEditor()
+    {
+        File dir=new File(Constants.STICKERS_TEMP_STORAGE_IN_EDITOR);
+        if(dir.exists())
+        {
+            deleteDirectory(dir);
+        }
+
+    }
+
+    public static void deleteDirectory( File dir )
+    {
+
+        if ( dir.isDirectory() )
+        {
+            String [] children = dir.list();
+            for ( int i = 0 ; i < children.length ; i ++ )
+            {
+                File child =    new File( dir , children[i] );
+                if(child.isDirectory()){
+                    deleteDirectory( child );
+                    child.delete();
+                }else{
+                    child.delete();
+
+                }
+            }
+            dir.delete();
+        }
+    }
+
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Bottom_Fragment.sort_viewfiles">
+
+    <TextView
+        android:id="@+id/head"
+        android:layout_centerHorizontal="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sort by"
+        android:textSize="16sp"
+        android:layout_marginTop="20dp"
+        android:textColor="#000"/>
+
+    <RelativeLayout
+        android:id="@+id/newest"
+        android:layout_marginTop="20dp"
+        android:layout_below="@+id/head"
+        android:layout_centerHorizontal="true"
+        android:layout_width="150dp"
+        android:layout_height="40dp"
+        android:background="@drawable/btn_background_two">
+
+        <TextView
+            android:layout_centerHorizontal="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Newest on top"
+            android:textSize="16sp"
+            android:layout_centerVertical="true"
+            android:textColor="#FFF"/>
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/oldest"
+        android:layout_marginTop="20dp"
+        android:layout_below="@+id/newest"
+        android:layout_centerHorizontal="true"
+        android:layout_width="150dp"
+        android:layout_height="40dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/btn_background_two">
+
+        <TextView
+            android:layout_centerHorizontal="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Oldest on top"
+            android:textSize="16sp"
+            android:layout_centerVertical="true"
+            android:textColor="#FFF"/>
+
+    </RelativeLayout>
+
+    <TextView
+        android:layout_below="@id/oldest"
+        android:id="@+id/desc"
+        android:layout_centerHorizontal="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Available years"
+        android:textSize="16sp"
+        android:textColor="#000"/>
+
+    <ListView
+        android:layout_below="@id/desc"
+        android:id="@+id/list"
+        android:layout_marginTop="10dp"
+        android:layout_centerHorizontal="true"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:layout_width="80dp">
+    </ListView>
+
+
+
+
+</RelativeLayout>

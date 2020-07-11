@@ -1,0 +1,62 @@
+
+i
+java:S14504"SRemove the "name" field and declare it as a local variable in the relevant methods.(¿ÊûŒ
+R	java:S125·"<This block of commented-out lines of code should be removed.(Á‹ç
+R	java:S125Ü"<This block of commented-out lines of code should be removed.(‹Õ’û
+=
+java:S16595"'Declare "noStories" on a separate line.(›Ííµ
+W	java:S125ì"<This block of commented-out lines of code should be removed.(÷ùèıÿÿÿÿ
+Q	java:S1256"<This block of commented-out lines of code should be removed.(Œ”ê
+R	java:S125ç"<This block of commented-out lines of code should be removed.(±¬‘ÿ
+V	java:S125O"<This block of commented-out lines of code should be removed.(ŒÆôÙúÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¹ğºà
+W	java:S125©"<This block of commented-out lines of code should be removed.(¨æÏ·úÿÿÿÿ
+W	java:S125Ó"<This block of commented-out lines of code should be removed.(Â™†úÿÿÿÿ
+[
+java:S1128"@Remove this unused import 'com.google.android.gms.ads.AdLoader'.(öè°Äÿÿÿÿÿ
+Q	java:S125¯"<This block of commented-out lines of code should be removed.(©Ğ’I
+W	java:S125ï"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+6
+java:S16594" Declare "id" on a separate line.(¿ÊûŒ
+=
+java:S1068,"'Remove this unused "TAG" private field.(¯Çæ
+>
+java:S10683"(Remove this unused "user" private field.(ÜÁûÃ
+R	java:S125‰"<This block of commented-out lines of code should be removed.(ï‚ÇË
+Q	java:S125ÿ"<This block of commented-out lines of code should be removed.(íäÁm
+E
+java:S10688"*Remove this unused "adView" private field.(Í©Ñ±øÿÿÿÿ
+W	java:S125á"<This block of commented-out lines of code should be removed.(ô¥™‰ıÿÿÿÿ
+c	java:S116,"NRename this field "TAG" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯Çæ
+W	java:S125é"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+Q	java:S125÷"<This block of commented-out lines of code should be removed.(–‚Û8
+W	java:S125"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+W	java:S125×"<This block of commented-out lines of code should be removed.(õŸÕŒûÿÿÿÿ
+R	java:S125„"<This block of commented-out lines of code should be removed.(ªÔ¥‰
+W	java:S125"<This block of commented-out lines of code should be removed.(Éù¤²ıÿÿÿÿ
+k
+java:S1450B"VRemove the "context" field and declare it as a local variable in the relevant methods.(êİç
+?
+java:S1148•"#Use a logger to log this exception.(€ÉÔ…ıÿÿÿÿ
+W	java:S125É"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+V	java:S125Z"<This block of commented-out lines of code should be removed.(¼Ôûÿÿÿÿ
+m
+java:S1450-"WRemove the "username" field and declare it as a local variable in the relevant methods.(‹º¢
+W	java:S125Ã"<This block of commented-out lines of code should be removed.(‰ ½äøÿÿÿÿ
+j
+java:S1128"ORemove this unused import 'com.google.android.gms.ads.formats.UnifiedNativeAd'.(Û¸å©üÿÿÿÿ
+v
+java:S1450."[Remove the "recyclerView" field and declare it as a local variable in the relevant methods.(¿á© ıÿÿÿÿ
+@
+java:S1068B"+Remove this unused "context" private field.(êİç
+R	java:S125ˆ"<This block of commented-out lines of code should be removed.(ù¯êİ
+i
+java:S14507"SRemove the "back" field and declare it as a local variable in the relevant methods.(Ä­ìé
+W	java:S125"<This block of commented-out lines of code should be removed.(ï—ü»úÿÿÿÿ
+W	java:S125Ì"<This block of commented-out lines of code should be removed.(‘êÄºşÿÿÿÿ
+U
+java:S1155Ÿ">Use isEmpty() to check whether the collection is empty or not.(Ù‚©†
+V	java:S125T"<This block of commented-out lines of code should be removed.(Âå“şÿÿÿÿ
+a
+java:S1192f"KDefine a constant instead of duplicating this literal "clickCount" 3 times.(‰ŠÈÒ
+W	java:S125ä"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
