@@ -9,27 +9,60 @@
     android:layout_height="match_parent"
     tools:context=".activity.Video_Trimmer_Preview">
 
-    <LinearLayout
-        android:onClick="goBack"
+<!--    <LinearLayout-->
+<!--        android:onClick="goBack"-->
+<!--        android:id="@+id/header"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:orientation="horizontal">-->
+
+<!--        <TextView-->
+<!--            android:layout_width="25dp"-->
+<!--            android:layout_height="25dp"-->
+<!--            android:layout_margin="20dp"-->
+<!--            android:background="@drawable/back"/>-->
+<!--        <TextView-->
+<!--            android:layout_width="40dp"-->
+<!--            android:layout_marginLeft="-10dp"-->
+<!--            android:layout_height="20dp"-->
+<!--            android:layout_marginTop="22dp"-->
+<!--            android:background="@drawable/preview_head"/>-->
+
+
+<!--    </LinearLayout>-->
+
+    <RelativeLayout
+        android:gravity="top"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         android:id="@+id/header"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_width="match_parent"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_height="wrap_content">
 
         <TextView
-            android:layout_width="25dp"
-            android:layout_height="25dp"
-            android:layout_margin="20dp"
+            android:id="@+id/back"
+            android:onClick="goBack"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="10dp"
             android:background="@drawable/back"/>
         <TextView
-            android:layout_width="40dp"
-            android:layout_marginLeft="-10dp"
-            android:layout_height="20dp"
-            android:layout_marginTop="22dp"
-            android:background="@drawable/preview_head"/>
+            android:layout_centerHorizontal="true"
+            android:id="@+id/header_text"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:textSize="20sp"
+            android:text="TRIMMED FILES"/>
+        />
 
 
-    </LinearLayout>
+    </RelativeLayout>
 
 
     <GridView

@@ -8,7 +8,9 @@ import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.media.MediaPlayer;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Build;
+import android.os.Looper;
 import android.provider.OpenableColumns;
 
 import androidx.appcompat.app.AlertDialog;
@@ -20,6 +22,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 
+import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 
@@ -30,6 +33,7 @@ import android.database.Cursor;
 
 import android.app.ProgressDialog;
 
+import android.view.animation.TranslateAnimation;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -49,6 +53,7 @@ import java.util.List;
 
 import android.provider.DocumentsContract;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.wang.avi.AVLoadingIndicatorView;
 
@@ -65,7 +70,7 @@ public class Video_Trimmer extends AppCompatActivity {
     private int choice = 0;
 //    private ScrollView mainlayout;
     private static final String TAG = "BHUVNESH";
-    private String filePath;
+    private String desFilePath;
     private ProgressDialog progressDialog;
     private static final String FILEPATH = "filepath";
     private String[] lastReverseCommand;
@@ -91,11 +96,20 @@ public class Video_Trimmer extends AppCompatActivity {
     Boolean edit_mode=false;
     Typeface customFont;
 
+    String srcFilePath;
+
+    RelativeLayout progressBarLayout;
+
+    String destinationFilePath;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_video__trimmer);
+
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
          uploadVideo = (TextView) findViewById(R.id.uploadVideo);
          cutVideo = (TextView) findViewById(R.id.cropVideo);
 
@@ -128,6 +142,8 @@ public class Video_Trimmer extends AppCompatActivity {
         videoName_TV.setTypeface(customFont);
         VideoName_ET.setTypeface(customFont);
         header_text.setTypeface(customFont);
+
+        progressBarLayout=findViewById(R.id.progressBarLayout);
 
 
         setEditingVideoName();
@@ -164,29 +180,97 @@ public class Video_Trimmer extends AppCompatActivity {
                 choice = 2;
 
                 if (selectedVideoUri != null) {
-//                    executeCutViduteoCommand(rangeSeekBar.getSelectedMinValue().intValue() * 1000, rangeSeekBar.getSelectedMaxValue().intValue() * 1000);
+
                     dateDT= new Date();
-                    //cutVideoInLoop(rangeSeekBar.getSelectedMinValue().intValue() * 1000, rangeSeekBar.getSelectedMaxValue().intValue() * 1000);
+
+
+
+                    StartTrim startTrim=new StartTrim();
+                    startTrim.execute();
+
+
                 }
-                //else
-                   // Snackbar.make(mainlayout, "Please upload a video", 4000).show();
+
             }
         });
 
 
     }
 
+    private class StartTrim extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            runOnUiThread(new Runnable() {
+                public void run() {
+
+                    videoView.stopPlayback();
+                    progressBarLayout.setVisibility(View.VISIBLE);
+                    editLayout.setVisibility(View.GONE);
+                    bg_design.setVisibility(View.GONE);
+                    uploadVideo.setVisibility(View.GONE);
+                    cutVideo.setVisibility(View.GONE);
+                    player_control.setVisibility(View.GONE);
+                    player.setVisibility(View.GONE);
+                    //header_text.setBackgroundResource(R.drawable.home);
+                    header_text.setText("TRIMMING");
+                    //Edit_Mode=false;
+
+//                    TranslateAnimation anim5 = new TranslateAnimation(0, 0, 900, 0);
+//                    anim5.setDuration(800);
+//                    progressBarLayout.setAnimation(anim5);
+                    //not working
+
+                }
+            });
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            cutVideoInLoop(rangeSeekBar.getSelectedMinValue().intValue() * 1000, rangeSeekBar.getSelectedMaxValue().intValue() * 1000);
+
+
+
+        }
+    }
+
+
+    private boolean isProcessingInitialized() {
+
+        new Handler(Looper.getMainLooper()).post(new Runnable() {
+            @Override
+            public void run() {
+
+
+            }
+        });
+
+        return true;
+    }
+
     private void setEditingVideoName() {
 
         try {
-            File file = new File(Environment.getExternalStorageDirectory() + "/" + appname);
+            File file = new File(Constants.RADO_ROOT_FILES_PATH);
             if (!file.exists()) {
                 //Toast.makeText(getApplicationContext(),"Not Exists",Toast.LENGTH_SHORT).show();
                 file.mkdir();
                // Toast.makeText(getApplicationContext(),"Created "+file.getPath().toString(),Toast.LENGTH_SHORT).show();
             }
 
-            File file2 = new File(Environment.getExternalStorageDirectory() + "/" + appname+"/Trimmed Videos");
+            File file2 = new File(Constants.VIDEOTRIMMER_FILES_PATH);
             if (!file2.exists()) {
                // Toast.makeText(getApplicationContext(),"Not Exists",Toast.LENGTH_SHORT).show();
                 file2.mkdir();
@@ -212,7 +296,73 @@ public class Video_Trimmer extends AppCompatActivity {
 
     }
 
+    public void cutVideoInLoop(int rangeStart,int rangeEnd){
+
+
+
+        cutFileNames.clear();
+
+        int totalDuration=rangeEnd;
+        int start=rangeStart;
+        int end=rangeStart+30000;
+        int no=1;
+        while(end<totalDuration){
+            Log.d("Start:",String.valueOf(start));
+            Log.d("End:",String.valueOf(end));
+
+            executeCutVideoCommand(start,end,no++);
+
+            start+=30000;
+            end+=30000;
+        }
+        Log.d("Start:",String.valueOf(start));
+        Log.d("End:",String.valueOf(totalDuration));
+        totalFiles=no;
+        Log.d("totalFiles", String.valueOf(totalFiles));
+
+        executeCutVideoCommand(start,totalDuration,no++);
+
+        Log.d("TRIMMED", "Completed!!");
+
+        onCompleted();
+
+    }
+
+    private void onCompleted() {
+
+
+
+//                        Intent intent = new Intent(Video_Trimmer.this, Video_Trimmer_Preview.class);
+//                        Bundle args = new Bundle();
+//                        args.putSerializable("ARRAYLIST",(Serializable)cutFileNames);
+//                        intent.putExtra(FILEPATH, args);
+//                        progressDialog.dismiss();
+//                        startActivity(intent);
+
+
+//        videoView.pause();
+//        progressBarLayout.setVisibility(View.GONE);
+//        editLayout.setVisibility(View.VISIBLE);
+//        bg_design.setVisibility(View.VISIBLE);
+//        uploadVideo.setVisibility(View.GONE);
+//        cutVideo.setVisibility(View.VISIBLE);
+//        player_control.setVisibility(View.VISIBLE);
+//        player.setVisibility(View.VISIBLE);
+//        //header_text.setBackgroundResource(R.drawable.home);
+//        header_text.setText("EDIT");
+
+        Intent in=new Intent(Video_Trimmer.this,ViewFiles_GridView.class);
+        in.putExtra("title",EditingVideoName.trim().toUpperCase());
+        in.putExtra("path",destinationFilePath);
+        in.putExtra("go_back",true);
+        startActivity(in);
+
+
+
+    }
+
 //    public void cutVideoInLoop(int rangeStart,int rangeEnd){
+//
 //        int totalDuration=rangeEnd;
 //        int start=rangeStart;
 //        int end=rangeStart+15000;
@@ -231,7 +381,6 @@ public class Video_Trimmer extends AppCompatActivity {
 //        executeCutVideoCommand(start,totalDuration,no++);
 //
 //    }
-
 
 
 
@@ -342,7 +491,7 @@ public class Video_Trimmer extends AppCompatActivity {
                 editLayout.setVisibility(View.VISIBLE);
 
                 //header_text.setBackgroundResource(R.drawable.pick_head);
-                header_text.setText("Edit");
+                header_text.setText("EDIT");
                 Edit_Mode=true;
 
 
@@ -467,14 +616,16 @@ public class Video_Trimmer extends AppCompatActivity {
         }
         else{
 
-        File dest = new File(moviesDir, filePrefix + fileExtn);
-        int fileNo = 0;
-        while (dest.exists()) {
-            fileNo++;
-            dest = new File(moviesDir, filePrefix + fileNo + fileExtn);
-        }
+            srcFilePath=yourRealPath;
 
-        File file = new File(Environment.getExternalStorageDirectory() + "/" + appname);
+//        File dest = new File(moviesDir, "Part "+filePrefix + fileExtn);
+//        int fileNo = 0;
+//        while (dest.exists()) {
+//            fileNo++;
+//            dest = new File(moviesDir, "Part "+ fileNo + fileExtn);
+//        }
+
+        File file = new File(Constants.RADO_ROOT_FILES_PATH);
         if (!file.exists()) {
             file.mkdir();
         }
@@ -482,22 +633,32 @@ public class Video_Trimmer extends AppCompatActivity {
 
         long time = dateDT.getTime();
 
-        File dir1 = new File(file.getPath() + "/Trimmed Videos");
+        File dir1 = new File(Constants.VIDEOTRIMMER_FILES_PATH);
         if (!dir1.exists()) {
             dir1.mkdir();
         }
 
-            File dir2 = new File(file.getPath() + "/Trimmed Videos/" + EditingVideoName);
+            File dir2 = new File(Constants.VIDEOTRIMMER_FILES_PATH + EditingVideoName);
             if (!dir2.exists()) {
                 dir2.mkdir();
             }
 
-        filePath = file.getPath() + "/Trimmed Videos/" + EditingVideoName + "/" + filePrefix + fileExtn;
-        cutFileNames.add(filePath);
-        Log.d("filepath123", filePath);
-        String[] complexCommand = {"-ss", "" + startMs / 1000, "-y", "-i", yourRealPath, "-t", "" + (endMs - startMs) / 1000, "-vcodec", "mpeg4", "-b:v", "2097152", "-b:a", "48000", "-ac", "2", "-ar", "22050", filePath};
+            destinationFilePath=dir2.getAbsolutePath();
+
+            desFilePath = Constants.VIDEOTRIMMER_FILES_PATH + EditingVideoName + "/" +"Part "+ filePrefix + fileExtn;
+        cutFileNames.add(desFilePath);
+        Log.d("filepath123", desFilePath);
+
+       // String[] complexCommand = {"-ss", "" + startMs / 1000, "-y", "-i", yourRealPath, "-t", "" + (endMs - startMs) / 1000, "-vcodec", "mpeg4", "-b:v", "2097152", "-b:a", "48000", "-ac", "2", "-ar", "22050", desFilePath};
         //Log.d("AAAAAAAAAAAAAAAAAAAAAa", complexCommand[0]);
         //execFFmpegBinary(complexCommand);
+
+            try{
+                System.out.println("Trim details:\nsrcFilePath: "+srcFilePath+"\ndesFilePath: "+desFilePath);
+                VideoTrimmer_Util.cutVideo(srcFilePath,desFilePath,startMs,endMs,true,true);
+            }catch ( Exception e){
+                e.printStackTrace();
+            }
 
 
     }
@@ -988,7 +1149,7 @@ public class Video_Trimmer extends AppCompatActivity {
             player.setVisibility(View.GONE);
             editLayout.setVisibility(View.GONE);
             //header_text.setBackgroundResource(R.drawable.home);
-            header_text.setText("Video trimmer");
+            header_text.setText("VIDEO TRIMMER");
             videoView.stopPlayback();
             Edit_Mode=false;
         }
@@ -1013,7 +1174,7 @@ public class Video_Trimmer extends AppCompatActivity {
             player.setVisibility(View.GONE);
             editLayout.setVisibility(View.GONE);
             //header_text.setBackgroundResource(R.drawable.home);
-            header_text.setText("Video trimmer");
+            header_text.setText("VIDEO TRIMMER");
             videoView.stopPlayback();
             Edit_Mode=false;
 
@@ -1044,7 +1205,7 @@ public class Video_Trimmer extends AppCompatActivity {
         player_control.setVisibility(View.GONE);
         player.setVisibility(View.GONE);
         //header_text.setBackgroundResource(R.drawable.home);
-        header_text.setText("Video trimmer");
+        header_text.setText("VIDEO TRIMMER");
         videoView.stopPlayback();
         Edit_Mode=false;
     }

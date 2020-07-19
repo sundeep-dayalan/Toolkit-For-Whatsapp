@@ -13,13 +13,16 @@
         android:name=".Addons.ImageCropper.NormalCrop.sample.App"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
+
         android:icon="@drawable/logo"
         android:label="@string/app_name"
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".activity.Splash"></activity>
-        <activity android:name=".activity.Broadcaster.Broadcaster" />
+        <activity android:name=".activity.Broadcaster.dummy_Broadcaster"></activity>
+        <activity android:name=".activity.Broadcaster.Bottom_Fragment_Caption" />
+        <activity android:name=".Addons.InstaDownloader.Stories.dummy" />
+        <activity android:name=".activity.Broadcaster.Broadcast_Viewer" />
         <activity android:name=".Addons.InstaDownloader.Insta_Downloader" />
         <activity android:name=".Bottom_Fragment.sort_viewfiles" />
         <activity android:name=".Addons.ImageCropper.Crop_Adjust_BOTTOM_FRAGMENT" />
@@ -38,7 +41,7 @@
             android:value="@integer/google_play_services_version" />
 
         <activity
-            android:name=".activity.Broadcaster.Broadcast_Viewer"
+            android:name=".activity.Splash"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -119,7 +122,7 @@
         <activity android:name=".Addons.InstaDownloader.Stories.ViewStoryActivity" />
         <activity android:name=".Addons.InstaDownloader.Stories.ViewProfileActivity" />
         <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" />
-        <activity android:name=".Addons.InstaDownloader.Stories.dummy" />
+        <activity android:name=".activity.Broadcaster.Broadcaster" />
 
         <provider
             android:name=".Addons.StickerGenerator.StickerContentProvider"

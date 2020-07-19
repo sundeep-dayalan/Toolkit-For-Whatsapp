@@ -8,6 +8,8 @@ import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.Parcelable;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
@@ -34,8 +36,10 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.io.File;
+import java.io.UnsupportedEncodingException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.net.URLDecoder;
 import java.util.ArrayList;
 
 import static android.view.View.VISIBLE;
@@ -104,10 +108,42 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         File myFile = new File(DATA.toString());
         String path = myFile.getAbsolutePath();
 
+        System.out.println("ADAPTER POSITION "+position);
         System.out.println("ADAPTER URI PATH "+DATA.getPath());
         System.out.println("ADAPTER URI DATA"+DATA.toString());
         System.out.println("FILE TYPE"+getMimeType(context,DATA));
-        System.out.println("FILE NAME"+getFileName(context.getContentResolver(),DATA));
+
+        String fileName="Unsupported File Format";
+
+        if(((Broadcast_Viewer)context).isBroadcastViewerMode()){
+
+            try{
+                String UriString=DATA.toString();
+                String arr[]=UriString.split("/");
+                fileName=arr[arr.length-1];
+            }catch (Exception e){
+                e.printStackTrace();
+                fileName="Unsupported File Format";
+            }
+
+
+        }else {
+
+            try{
+                fileName=getFileName(context.getContentResolver(),FILES.get(((Broadcast_Viewer)context).currentPage));
+            }catch (Exception e){
+                e.printStackTrace();
+                fileName="Unsupported File Format";
+            }
+
+        }
+
+
+        //String fileName=getFileNameForAdapter(FILES,position);
+        System.out.println("FILE NAME "+fileName);
+
+
+
 
 
 
@@ -116,6 +152,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     getMimeType(context,DATA).equals("gif") ||
                         getMimeType(context,DATA).equals("png") ||
                             getMimeType(context,DATA).equals("webp")){
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -130,104 +168,23 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                          getMimeType(context,DATA).equals("3gp") ||
                             getMimeType(context,DATA).equals("3gpp")){
 
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
 
-            imageView.setVisibility(View.VISIBLE);
+            play_button.setVisibility(VISIBLE);
             audioPlayerContainer.setVisibility(View.GONE);
-            audioPlayerContainer.setVideoURI(DATA);
 
+            Glide.with(context)
+                    .load(DATA)
+                    .fitCenter()
+                    .placeholder(R.drawable.image_placeholder)
+                    .into(imageView);
 
-            try {
-
-
-                Glide.with(context)
-                        .load(DATA)
-                        .fitCenter()
-                        .placeholder(R.drawable.image_placeholder)
-                        .into(imageView);
-                play_button.setVisibility(View.VISIBLE);
-
-
-
-
-                play_button.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-
-                        if(isThumbNailClosed){
-                            if(play){
-                                audioPlayerContainer.pause();
-                                play=false;
-                                play_button.setVisibility(View.VISIBLE);
-                            }
-                            else {
-                                audioPlayerContainer.start();
-                                play=true;
-                                play_button.setVisibility(View.GONE);
-                            }
-                        }
-                        else{
-                            imageView.setVisibility(View.GONE);
-                            audioPlayerContainer.setVisibility(View.VISIBLE);
-                            play_button.setVisibility(View.GONE);
-
-                            audioPlayerContainer.start();
-                        }
-
-
-
-
-
-                    }
-                });
-
-               imageView.setOnClickListener(new View.OnClickListener() {
-                   @Override
-                   public void onClick(View view) {
-
-                       imageView.setVisibility(View.GONE);
-
-                       audioPlayerContainer.setVisibility(View.VISIBLE);
-                       audioPlayerContainer.start();
-                       play_button.setVisibility(View.GONE);
-                       isThumbNailClosed=true;
-                   }
-               });
-
-                audioPlayerContainer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-                    @Override
-                    public void onCompletion(MediaPlayer mediaPlayer) {
-                        audioPlayerContainer.start();
-                    }
-                });
-
-
-
-                audioPlayerContainer.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        if(play){
-                            audioPlayerContainer.pause();
-                            play=false;
-                            play_button.setVisibility(View.VISIBLE);
-                        }
-                        else {
-                            audioPlayerContainer.start();
-                            play=true;
-                            play_button.setVisibility(View.GONE);
-                        }
-                    }
-                });
-
-
-
-
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
 
         }
         else if(getMimeType(context,DATA).equals("wmv")){
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+
             audioPlayerContainer.setVisibility(View.GONE);
             imageView.setVisibility(View.VISIBLE);
             play_button.setVisibility(View.GONE);
@@ -237,8 +194,15 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
 
+            //setFileName(getFileName(context.getContentResolver(),DATA));
+
         }
         else if(getMimeType(context,DATA).equals("zip")){
+
+
+            setFileName(fileName);
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -247,7 +211,14 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .fitCenter()
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
+
+
+
         }  else if(getMimeType(context,DATA).equals("txt")){
+
+            setFileName(fileName);
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -256,8 +227,14 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .fitCenter()
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
+
+
         }
         else if(getMimeType(context,DATA).equals("pdf")){
+
+            setFileName(fileName);
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -266,8 +243,14 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .fitCenter()
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
+
+
         }
         else if(getMimeType(context,DATA).equals("apk")){
+
+            setFileName(fileName);
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -276,9 +259,15 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .fitCenter()
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
+
+
         }
         else if(getMimeType(context,DATA).equals("ppt") ||
                     getMimeType(context,DATA).equals("pptx")){
+
+            setFileName(fileName);
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -287,9 +276,15 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .fitCenter()
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
+
+
         }
         else if(getMimeType(context,DATA).equals("docx") ||
                 getMimeType(context,DATA).equals("doc")){
+
+            setFileName(fileName);
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -298,11 +293,18 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .fitCenter()
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
+
         }
         else if(getMimeType(context,DATA).equals("xls") ||
                     getMimeType(context,DATA).equals("xlsx")  ||
                          getMimeType(context,DATA).equals("xlw") ||
                              getMimeType(context,DATA).equals("csv")){
+
+
+            setFileName(fileName);
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
             Glide.with(context)
@@ -310,11 +312,18 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .fitCenter()
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
+
+
         }
         else if(getMimeType(context,DATA).equals("mp3") ||
                  getMimeType(context,DATA).equals("m4a")  ||
                      getMimeType(context,DATA).equals("aac") ||
                           getMimeType(context,DATA).equals("amr")){
+
+            setFileName(fileName);
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+
             Glide.with(context)
                     .load(R.drawable.audio)
                     .fitCenter()
@@ -323,6 +332,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
+
+
 
             try{
 
@@ -337,11 +348,18 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
+
+            setFileName(fileName);
+
+            System.out.println("ENTERING "+getMimeType(context,DATA)+" ?? BLOCK"+" "+position);
+
             Glide.with(context)
                     .load(R.drawable.unknown_big)
                     .fitCenter()
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
+
+
 
         }
 
@@ -351,8 +369,35 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         return viewLayout;
     }
 
+    private String getFileNameForAdapter(ArrayList<Uri> files, int position) {
+        String fileName="Unknown";
+
+//        position--;
+
+        if((position-1)==-1){
+            fileName=getFileName(context.getContentResolver(),files.get(files.size()-1));
+        }
+        else {
+            fileName=getFileName(context.getContentResolver(),files.get(position-1));
+        }
+
+        return fileName;
 
 
+    }
+
+    private void setFileName(String fileName) {
+
+//        new Handler(Looper.getMainLooper()).post(new Runnable() {
+//            @Override
+//            public void run() {
+//                ((Broadcast_Viewer)context).add_caption.setText(fileName);
+//                System.out.println("Setting "+fileName+" as filename...");
+//            }
+//        });
+
+
+    }
 
 
     public static String getMimeType(Context context, Uri uri) {
@@ -370,17 +415,42 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
         }
 
+        if(extension==null){
+            extension="unknown";
+        }
+
         return extension;
     }
 
     private String getFileName(ContentResolver resolver, Uri uri) {
+
+        String name;
         Cursor returnCursor =
                 resolver.query(uri, null, null, null, null);
-        assert returnCursor != null;
-        int nameIndex = returnCursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
-        returnCursor.moveToFirst();
-        String name = returnCursor.getString(nameIndex);
-        returnCursor.close();
+
+        if(returnCursor==null){
+            name="Unsupported File Format";
+        }else{
+            assert returnCursor != null;
+            int nameIndex = returnCursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+            returnCursor.moveToFirst();
+            Log.d("FILE NAME/PATH", "getFileName: "+returnCursor.toString());
+            name = returnCursor.getString(nameIndex);
+            returnCursor.close();
+        }
+
+
+        if(name==null){
+            name="Unsupported File Format";
+        }
+
+        try {
+           name = URLDecoder.decode(name, "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
         return name;
     }
 
@@ -424,4 +494,105 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
 
 
+
+
 }
+
+//
+//
+//
+//
+// imageView.setVisibility(View.VISIBLE);
+//         audioPlayerContainer.setVisibility(View.GONE);
+//         audioPlayerContainer.setVideoURI(DATA);
+//
+//
+//         try {
+//
+//
+//         Glide.with(context)
+//         .load(DATA)
+//         .fitCenter()
+//         .placeholder(R.drawable.image_placeholder)
+//         .into(imageView);
+//         play_button.setVisibility(View.VISIBLE);
+//
+//
+//
+//
+//         play_button.setOnClickListener(new View.OnClickListener() {
+//@Override
+//public void onClick(View view) {
+//
+//        if(isThumbNailClosed){
+//        if(play){
+//        audioPlayerContainer.pause();
+//        play=false;
+//        play_button.setVisibility(View.VISIBLE);
+//        }
+//        else {
+//        audioPlayerContainer.start();
+//        play=true;
+//        play_button.setVisibility(View.GONE);
+//        }
+//        }
+//        else{
+//        imageView.setVisibility(View.GONE);
+//        audioPlayerContainer.setVisibility(View.VISIBLE);
+//        play_button.setVisibility(View.GONE);
+//
+//        audioPlayerContainer.start();
+//        }
+//
+//
+//
+//
+//
+//        }
+//        });
+//
+//        imageView.setOnClickListener(new View.OnClickListener() {
+//@Override
+//public void onClick(View view) {
+//
+//        imageView.setVisibility(View.GONE);
+//
+//        audioPlayerContainer.setVisibility(View.VISIBLE);
+//        audioPlayerContainer.start();
+//        play_button.setVisibility(View.GONE);
+//        isThumbNailClosed=true;
+//        }
+//        });
+//
+//        audioPlayerContainer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+//@Override
+//public void onCompletion(MediaPlayer mediaPlayer) {
+//        audioPlayerContainer.start();
+//        }
+//        });
+//
+//
+//
+//        audioPlayerContainer.setOnClickListener(new View.OnClickListener() {
+//@Override
+//public void onClick(View view) {
+//        if(play){
+//        audioPlayerContainer.pause();
+//        play=false;
+//        play_button.setVisibility(View.VISIBLE);
+//        }
+//        else {
+//        audioPlayerContainer.start();
+//        play=true;
+//        play_button.setVisibility(View.GONE);
+//        }
+//        }
+//        });
+//
+//
+//
+//
+//
+//        } catch (Exception e) {
+//        e.printStackTrace();
+//        }

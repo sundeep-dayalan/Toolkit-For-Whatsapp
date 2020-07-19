@@ -37,6 +37,10 @@ import androidx.lifecycle.OnLifecycleEvent;
 import androidx.lifecycle.ProcessLifecycleOwner;
 
 import com.google.android.material.navigation.NavigationView;
+import com.google.gson.Gson;
+import com.snatik.storage.EncryptConfiguration;
+import com.snatik.storage.Storage;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.localpojo.DrawerMenuPojo;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.prefs.PreferencesManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.repositry.DataObjectRepositry;
@@ -56,7 +60,12 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.security.InvalidKeyException;
+import java.security.Key;
+import java.security.NoSuchAlgorithmException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -64,6 +73,14 @@ import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Locale;
+
+import javax.crypto.BadPaddingException;
+import javax.crypto.Cipher;
+import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.KeyGenerator;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
 
 import cz.msebera.android.httpclient.HttpEntity;
 import cz.msebera.android.httpclient.HttpResponse;
@@ -101,6 +118,8 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     AlarmManager alarmManager;
     Intent alarmIntent;
 
+
+    Storage storage;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -109,84 +128,53 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         myCalender=findViewById(R.id.datePicker);
 
 
-//        PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-//            if (pm != null && !pm.isIgnoringBatteryOptimizations(getPackageName())) {
-//                askIgnoreOptimization();
-//            } else {
-//                Toast.makeText(getApplicationContext(),"Accepted",Toast.LENGTH_LONG).show();
-//            }
-//        } else {
-//            Toast.makeText(getApplicationContext(),"Accepted",Toast.LENGTH_LONG).show();
-//        }
-
-//        AsyncTask.execute(new Runnable() {
-//            @Override
-//            public void run() {
-//                AutoUpdateDataInBackground();
-//
-//            }
-//        });
-
-
-//        ContextCompat.startForegroundService();
-//       AutoUpdateDataInBackground();
-
-      //  createNotificationChannel();
-
-//        Intent intent = new Intent(dummy.this, dummy_script.class);
-//
-//        ContextCompat.startForegroundService(dummy.this,intent);
-
-//        Intent mIntent = new Intent(this, dummy_script.class);
-//        dummy_script.enqueueWork(this, mIntent);
-//
-//
-//
-//        ProcessLifecycleOwner.get().getLifecycle().addObserver(this);
-//
-//        Calendar cal=Calendar.getInstance();
-//        cal.set(Calendar.HOUR,10);
-//        cal.set(Calendar.MINUTE,59);
-
-        //String[] dude=new String[] {"nitin","avi","aman","rahul","pattrick","minkle","manmohan","nitin","nitin"};
-
-        //setListAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_expandable_list_item_1,dude));
-        //getListView().setTextFilterEnabled(true);
-
-        //String[] dude1=new String[] {"nitin","avi","aman","rahul","pattrick","minkle","manmohan"};
-
-//        Intent intent = new Intent(this, dummy_NotificationPublisher.class);
-//        PendingIntent pendingIntent = PendingIntent.getBroadcast(this.getApplicationContext(), 1253, intent, PendingIntent.FLAG_UPDATE_CURRENT|  Intent.FILL_IN_DATA);
-//
-//        AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
-//
-//        alarmManager.set(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(),pendingIntent );
-//        System.out.println("Seconds: "+ cal.getTime());
-//        Toast.makeText(this, "Alarm worked.", Toast.LENGTH_LONG).show();
-
-      //  AutoStartHelper.getInstance().getAutoStartPermission(this);
-
 
         Intent intent = new Intent(this, Broadcaster.class);
         startActivity(intent);
 
 
-//        try
-//        {
-//            //Open the specific App Info page:
-//            Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-//            intent.setData(Uri.parse("package:" + context.getPackageName()));
-//            context.startActivity(intent);
-//        }
-//        catch ( ActivityNotFoundException e )
-//        {
-//            //Open the generic Apps page:
-//            Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS);
-//            context.startActivity(intent);
-//        }
+//         storage = new Storage(App.getAppContext());
+//
+//        String IVX = "abcdefghijklmnop"; // 16 lenght - not secret
+//        String SECRET_KEY = "secret1234567890"; // 16 lenght - secret
+//        byte[] SALT = "0000111100001111".getBytes(); // random 16 bytes array
+//
+//// build configuratio
+//        EncryptConfiguration configuration = new EncryptConfiguration.Builder()
+//                .setEncryptContent(IVX, SECRET_KEY, SALT)
+//                .build();
+//
+//// configure the simple storage
+//        storage.setEncryptConfiguration(configuration);
+//        storage.createFile(Constants.BROADCASTER_RECORDS_JSON_FILE+"encrypt.json", "this is the sgg");
+
+
+
 
     }//oncreate
+
+
+
+    public void setDate(View view) throws JSONException {
+//        new DatePickerDialog(
+//                dummy.this, date,
+//                myCalendar.get(Calendar.YEAR),
+//                myCalendar.get(Calendar.MONTH),
+//                myCalendar.get(Calendar.DAY_OF_MONTH)
+//        ).show();
+
+        String content = storage.readTextFile(Constants.BROADCASTER_RECORDS_JSON_FILE+"encrypt.json");
+
+       // JSONObject json=new JSONObject(content);
+
+
+        Gson gson = new Gson();
+        String json = gson.toJson(content);
+        System.out.println(json.toString());
+
+
+    }
+
 
     private void createNotificationChannel() {
         // Create the NotificationChannel, but only on API 26+ because
@@ -341,14 +329,6 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         }
     };
 
-    public void setDate(View view) {
-        new DatePickerDialog(
-                dummy.this, date,
-                myCalendar.get(Calendar.YEAR),
-                myCalendar.get(Calendar.MONTH),
-                myCalendar.get(Calendar.DAY_OF_MONTH)
-        ).show();
-    }
 
     private void updateLabel() {
         String myFormat = "dd/MM/yy"; //In which you need put here

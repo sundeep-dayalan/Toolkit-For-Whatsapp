@@ -66,9 +66,9 @@ public class ViewFiles_GridView extends AppCompatActivity {
     public  String WHATSAPP_MEDIA_DOCUMENTS=Environment.getExternalStorageDirectory()+"/"+ROOT_FOLDER+"/Media/WhatsApp Documents";
 
    // public static String directoryPath= WHATSAPP_MEDIA_PHOTOS;
-    public static String directoryPath= Environment.getExternalStorageDirectory()+"/"+"Rado"+"/"+"Testfiles";
+   // public static String directoryPath= Environment.getExternalStorageDirectory()+"/"+"Rado"+"/"+"Testfiles";
     //public static String directoryPath= WHATSAPP_MEDIA_DOCUMENTS;
-    //public  String directoryPath;
+    public  String directoryPath;
 
     public  String header="My Files";
 
@@ -147,7 +147,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
         String title = intent.getStringExtra("title");
         headerText.setText(title);
 
-        //directoryPath= intent.getStringExtra("path");
+        directoryPath= intent.getStringExtra("path");
 
 
         go_back= intent.getBooleanExtra("go_back",false);
@@ -1021,7 +1021,13 @@ public class ViewFiles_GridView extends AppCompatActivity {
         for (int i=0;i<list.size();i++)
         {
             File file=new File(list.get(i));
-            file.delete();
+
+            if(file.isDirectory()){
+                deleteRecursive(file);
+            }else{
+                file.delete();
+            }
+
         }
 
         if(list.size()==1)
@@ -1162,6 +1168,49 @@ public class ViewFiles_GridView extends AppCompatActivity {
         menu_selected_count_TV.setVisibility(View.GONE);
         editMode=false;
 
+    }
+
+    public void deleteFilesInFolder(String path) {
+
+        Boolean result=false;
+
+        File f = new File(path);
+
+        if (f.exists()) {
+            File[] flist = f.listFiles();
+            System.out.println("DELETING ALL FILES IN THIS PATH : " + f.getAbsolutePath());
+            System.out.println("FILE CONTAINS " + flist.length + " FILES");
+
+            for (int i = 0; i < flist.length; i++) {
+                if (flist[i].isDirectory()) {
+                    if(path.contains("WhatsApp Voice Notes"))
+                    {
+                        System.out.println("Deleting directory "+flist[i].getAbsolutePath());
+                        deleteRecursive(flist[i]);
+
+                    }
+                } else {
+                    flist[i].delete();
+                }
+            }
+
+            result=true;
+
+
+        }
+        else
+        {
+            result=false;
+        }
+
+    }
+
+    void deleteRecursive(File fileOrDirectory) {
+        if (fileOrDirectory.isDirectory())
+            for (File child : fileOrDirectory.listFiles())
+                deleteRecursive(child);
+
+        fileOrDirectory.delete();
     }
 
     public  void openFile(String path)
