@@ -752,6 +752,102 @@ public class Broadcaster_JSON {
     }
 
 
+    public static ArrayList<JSONObject> getLocalFilesDetailsArrayList(String ID) throws JSONException {
+
+        ID="1595178441631";
+
+        JSONArray resultArray = null;
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+        JSONObject arr=null;
+
+        for(int i=0;i<broadcasts_size;i++)
+        {
+            arr = broadcasts_arr.getJSONObject(i);
+
+            if(arr.getString("id").equals(ID))
+            {
+                //System.out.println("FOUND "+i);
+                resultArray=arr.getJSONArray("localFilePaths");
+
+            }
+        }
+        //System.out.println("broadcasts_:"+resultArray.length());
+
+        ArrayList<JSONObject> sourceJsonArray=new ArrayList<>();
+        if(resultArray!=null){
+            int jsonArrayLength=resultArray.length();
+            for(int i=0;i<jsonArrayLength;i++){
+                sourceJsonArray.add((JSONObject) resultArray.get(i));
+            }
+        }
+
+        return sourceJsonArray;
+
+    }
+
+
+    public static void deleteBroadcasterFiles(String id,ArrayList<JSONObject> arrayList){
+
+        JSONObject Whole_obj= null;
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAsset());
+
+            int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+            JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+            JSONObject arr=null;
+
+            for(int i=0;i<broadcasts_size;i++)
+            {
+                arr = broadcasts_arr.getJSONObject(i);
+
+                if(arr.getString("id").equals(id))
+                {
+                    //System.out.println("FOUND "+i);
+//                resultArray=arr.getJSONArray("localFilePaths");
+                    System.out.println("Inside deleteBroadcasterFiles:"+id+arrayList);
+                    arr.put("localFilePaths",new JSONArray(arrayList));
+                    broadcasts_arr.put(i,arr);
+
+                }
+            }
+//        System.out.println("broadcasts_:"+resultArray.length());
+
+            Whole_obj.put("broadcasts",broadcasts_arr);
+//            File file;
+//            file=new File(Constants.BROADCASTER_RECORDS_JSON_FILE+"records.json");
+//            try {
+//                fileWriter = new FileWriter(file.getAbsolutePath());
+//
+//                fileWriter.write(Whole_obj.toString());
+//
+//                fileWriter.flush();
+//                fileWriter.close();
+//
+//
+//
+//            } catch (IOException e) {
+//                e.printStackTrace();
+//            }
+
+            try {
+                encryptAndSave(Whole_obj.toString());
+            } catch (Exception ex) {
+
+                System.out.println("Error in encryption \n");
+                ex.printStackTrace();
+
+            }
+
+
+
+//        return resultArray;
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
 
 
 //    {

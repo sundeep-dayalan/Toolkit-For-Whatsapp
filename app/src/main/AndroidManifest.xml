@@ -41,7 +41,7 @@
             android:value="@integer/google_play_services_version" />
 
         <activity
-            android:name=".activity.Splash"
+            android:name=".activity.Broadcaster.DraggableGrid.DraggableGridExampleActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -123,6 +123,7 @@
         <activity android:name=".Addons.InstaDownloader.Stories.ViewProfileActivity" />
         <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" />
         <activity android:name=".activity.Broadcaster.Broadcaster" />
+        <activity android:name=".activity.Splash" />
 
         <provider
             android:name=".Addons.StickerGenerator.StickerContentProvider"

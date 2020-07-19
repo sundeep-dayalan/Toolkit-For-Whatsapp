@@ -65,4 +65,9 @@
     <color name="textHintColor">#8cffffff</color>
     <color name="commentBoxBackground">#E4EDF2</color>
     <color name="notDescriptionTextColor">#A7A7AF</color>
+
+
+    <color name="bg_item_dragging_active_state">#ffff9999</color>
+    <color name="bg_item_dragging_state">#ffffdddd</color>
+    <color name="bg_item_normal_state">#fff0f0f0</color>
 </resources>
