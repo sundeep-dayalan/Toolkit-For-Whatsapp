@@ -32,13 +32,14 @@
         <activity android:name=".activity.Video_Trimmer" />
         <activity android:name=".activity.Video_Trimmer_Preview" />
         <activity android:name=".Addons.StickerGenerator.StickerPackListActivity" />
+        <activity android:name=".activity.Broadcaster.Broadcast_Viewer"/>
 
         <meta-data
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
 
         <activity
-            android:name=".activity.Broadcaster.Broadcast_Viewer"
+            android:name=".activity.Broadcaster.DraggableGrid.DraggableGridExampleActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -10,15 +10,19 @@ import android.content.Intent;
 import android.graphics.Typeface;
 import android.media.Image;
 import android.net.Uri;
+import android.opengl.Visibility;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.webkit.MimeTypeMap;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.VideoView;
 
+import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 import com.viewpagerindicator.CirclePageIndicator;
@@ -114,16 +118,74 @@ public class Broadcast_Viewer extends AppCompatActivity {
                 view_pager_count.setText((position+1)+"/"+NUM_PAGES);
 
 
+                for(int i=0;i<mPager.getChildCount();i++){
+                    View pagerView=mPager.getChildAt(i);
+                    if(pagerView!=null){
+                        VideoView vv=(VideoView)pagerView.findViewById(R.id.audioPlayerContainer);
+                        if(vv!=null){
+                            vv.seekTo(0);
+//                            vv.get
+                            vv.pause();
+                            TextView play_button=pagerView.findViewById(R.id.play_button);
+                            if(play_button!=null){
+                                play_button.setVisibility(View.VISIBLE);
+                            }
+                            final ImageView imageView = (ImageView) pagerView
+                                    .findViewById(R.id.image);
+                            if(imageView!=null){
+                                imageView.setVisibility(View.VISIBLE);
+                                Glide.with(Broadcast_Viewer.this)
+                                        .load(FILES.get(position))
+                                        .fitCenter()
+                                        .placeholder(R.drawable.image_placeholder)
+                                        .into(imageView);
+//                                play_button.setVisibility(View.VISIBLE);
+
+                            }
+
+                        }
+                    }
+                }
+//
+
+//                System.out.println("Current position"+(position));
+//
+//                View prevView=mPager.getChildAt(position-1);
+//                System.out.println(prevView==null);
+//                if(prevView!=null){
+//                    System.out.println("View paused"+(position-1));
+//                    VideoView vv=((VideoView)prevView.findViewById(R.id.audioPlayerContainer));
+//                    System.out.println(vv!=null);
+//                    if(vv!=null){
+//                        vv.setVisibility(View.GONE);
+//                    }
+//                }
+//
+//                View nextView=mPager.getChildAt(position+1);
+//                System.out.println(nextView==null);
+//                if(nextView!=null){
+//                    System.out.println("View paused"+(position+1));
+//                    //((VideoView)nextView.findViewById(R.id.audioPlayerContainer)).pause();
+//                    VideoView vv=((VideoView)nextView.findViewById(R.id.audioPlayerContainer));
+//                    System.out.println(vv!=null);
+//                    if(vv!=null){
+//                        vv.setVisibility(View.GONE);
+//                    }
+//                }
+
 
             }
 
             @Override
             public void onPageScrolled(int pos, float arg1, int arg2) {
-
             }
 
             @Override
             public void onPageScrollStateChanged(int pos) {
+//                System.out.println(pos);
+                System.out.println("onPageScrollStateChanged:"+pos);
+//                System.out.println("onPageScrolled:"+pos);
+
 
             }
         });
@@ -376,6 +438,8 @@ public class Broadcast_Viewer extends AppCompatActivity {
 ////        }
 //
 //    }
+
+
 
 
 }

@@ -2,6 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/Rado-Official.iml" filepath="$PROJECT_DIR$/Rado-Official.iml" group="Rado-Official" />
+      <module fileurl="file://$PROJECT_DIR$/app/Rado-Official-app.iml" filepath="$PROJECT_DIR$/app/Rado-Official-app.iml" group="Rado-Official/app" />
       <module fileurl="file://$PROJECT_DIR$/Rado-Official-work.iml" filepath="$PROJECT_DIR$/Rado-Official-work.iml" group="Rado-Official-work" />
       <module fileurl="file://$PROJECT_DIR$/app/Rado-Official-work-app.iml" filepath="$PROJECT_DIR$/app/Rado-Official-work-app.iml" group="Rado-Official-work/app" />
       <module fileurl="file://$PROJECT_DIR$/Rado-Whatsapp-Toolkit.iml" filepath="$PROJECT_DIR$/Rado-Whatsapp-Toolkit.iml" group="Rado-Whatsapp-Toolkit" />

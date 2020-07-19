@@ -16,6 +16,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.animation.TranslateAnimation;
 import android.webkit.MimeTypeMap;
 import android.widget.ImageView;
@@ -25,6 +26,7 @@ import android.widget.VideoView;
 
 import androidx.annotation.NonNull;
 import androidx.viewpager.widget.PagerAdapter;
+import androidx.viewpager.widget.ViewPager;
 
 import com.bumptech.glide.Glide;
 import com.google.android.exoplayer2.Player;
@@ -38,6 +40,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
 
+import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 
 public class Broadcaster_Slider_Adapter extends PagerAdapter {
@@ -46,7 +49,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
     private LayoutInflater inflater;
     private Context context;
     boolean play=true;
-    boolean isThumbNailClosed=false;
+//    boolean isThumbNailClosed=false;
    // static VideoView audioPlayerContainer;
     int currentPosition=0;
 //
@@ -91,15 +94,20 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         View viewLayout = inflater.inflate(R.layout.broadcaster_slider, view, false);
 
 
+
+//        disablePrevViews(view,position);
+
         assert viewLayout != null;
         final ImageView imageView = (ImageView) viewLayout
                 .findViewById(R.id.image);
          VideoView audioPlayerContainer=viewLayout.findViewById(R.id.audioPlayerContainer);
+
         TextView play_button=viewLayout.findViewById(R.id.play_button);
-         play=true;
+         play=false;
 
 
         Uri DATA=FILES.get(position);
+
 
         File myFile = new File(DATA.toString());
         String path = myFile.getAbsolutePath();
@@ -117,8 +125,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                         getMimeType(context,DATA).equals("png") ||
                             getMimeType(context,DATA).equals("webp")){
 
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
 
             Glide.with(context)
                     .load(DATA)
@@ -131,29 +139,29 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                             getMimeType(context,DATA).equals("3gpp")){
 
 
-            imageView.setVisibility(View.VISIBLE);
-            audioPlayerContainer.setVisibility(View.GONE);
+//            imageView.setVisibility(View.VISIBLE);
+            audioPlayerContainer.setVisibility(VISIBLE);
             audioPlayerContainer.setVideoURI(DATA);
-
+            audioPlayerContainer.seekTo(0);
 
             try {
 
 
-                Glide.with(context)
-                        .load(DATA)
-                        .fitCenter()
-                        .placeholder(R.drawable.image_placeholder)
-                        .into(imageView);
+//                Glide.with(context)
+//                        .load(DATA)
+//                        .fitCenter()
+//                        .placeholder(R.drawable.image_placeholder)
+//                        .into(imageView);
                 play_button.setVisibility(View.VISIBLE);
 
 
 
 
                 play_button.setOnClickListener(new View.OnClickListener() {
+
                     @Override
                     public void onClick(View view) {
 
-                        if(isThumbNailClosed){
                             if(play){
                                 audioPlayerContainer.pause();
                                 play=false;
@@ -162,36 +170,11 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                             else {
                                 audioPlayerContainer.start();
                                 play=true;
-                                play_button.setVisibility(View.GONE);
+                                play_button.setVisibility(GONE);
                             }
-                        }
-                        else{
-                            imageView.setVisibility(View.GONE);
-                            audioPlayerContainer.setVisibility(View.VISIBLE);
-                            play_button.setVisibility(View.GONE);
-
-                            audioPlayerContainer.start();
-                        }
-
-
-
-
-
                     }
                 });
 
-               imageView.setOnClickListener(new View.OnClickListener() {
-                   @Override
-                   public void onClick(View view) {
-
-                       imageView.setVisibility(View.GONE);
-
-                       audioPlayerContainer.setVisibility(View.VISIBLE);
-                       audioPlayerContainer.start();
-                       play_button.setVisibility(View.GONE);
-                       isThumbNailClosed=true;
-                   }
-               });
 
                 audioPlayerContainer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                     @Override
@@ -213,7 +196,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                         else {
                             audioPlayerContainer.start();
                             play=true;
-                            play_button.setVisibility(View.GONE);
+                            play_button.setVisibility(GONE);
                         }
                     }
                 });
@@ -228,9 +211,9 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
         }
         else if(getMimeType(context,DATA).equals("wmv")){
-            audioPlayerContainer.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
             imageView.setVisibility(View.VISIBLE);
-            play_button.setVisibility(View.GONE);
+            play_button.setVisibility(GONE);
             Glide.with(context)
                     .load(DATA)
                     .fitCenter()
@@ -240,8 +223,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         }
         else if(getMimeType(context,DATA).equals("zip")){
 
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
             Glide.with(context)
                     .load(R.drawable.zip)
                     .fitCenter()
@@ -249,8 +232,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .into(imageView);
         }  else if(getMimeType(context,DATA).equals("txt")){
 
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
             Glide.with(context)
                     .load(R.drawable.txt)
                     .fitCenter()
@@ -259,8 +242,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         }
         else if(getMimeType(context,DATA).equals("pdf")){
 
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
             Glide.with(context)
                     .load(R.drawable.pdf)
                     .fitCenter()
@@ -269,8 +252,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         }
         else if(getMimeType(context,DATA).equals("apk")){
 
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
             Glide.with(context)
                     .load(R.drawable.apk)
                     .fitCenter()
@@ -280,8 +263,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         else if(getMimeType(context,DATA).equals("ppt") ||
                     getMimeType(context,DATA).equals("pptx")){
 
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
             Glide.with(context)
                     .load(R.drawable.ppt)
                     .fitCenter()
@@ -291,8 +274,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         else if(getMimeType(context,DATA).equals("docx") ||
                 getMimeType(context,DATA).equals("doc")){
 
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
             Glide.with(context)
                     .load(R.drawable.doc)
                     .fitCenter()
@@ -303,8 +286,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     getMimeType(context,DATA).equals("xlsx")  ||
                          getMimeType(context,DATA).equals("xlw") ||
                              getMimeType(context,DATA).equals("csv")){
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
             Glide.with(context)
                     .load(R.drawable.xls)
                     .fitCenter()
@@ -321,8 +304,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
 
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
 
             try{
 
@@ -335,8 +318,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
         else{
 
-            audioPlayerContainer.setVisibility(View.GONE);
-            play_button.setVisibility(View.GONE);
+            audioPlayerContainer.setVisibility(GONE);
+            play_button.setVisibility(GONE);
             Glide.with(context)
                     .load(R.drawable.unknown_big)
                     .fitCenter()
@@ -398,6 +381,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         return null;
     }
 
+
     public void swipeListener(View view,VideoView videoView)
     {
         view.setOnTouchListener(new OnSwipeTouchListener(context) {
@@ -420,6 +404,22 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
             }
 
         });
+    }
+
+
+
+
+    void disablePrevViews(ViewGroup view, int position){
+        System.out.println("Position:"+position);
+        View prevView=view.getChildAt(position-1);
+        if(prevView!=null){
+            ((VideoView)prevView.findViewById(R.id.audioPlayerContainer)).pause();
+        }
+
+        View afterView=view.getChildAt(position+1);
+        if(prevView!=null){
+            ((VideoView)prevView.findViewById(R.id.audioPlayerContainer)).pause();
+        }
     }
 
 

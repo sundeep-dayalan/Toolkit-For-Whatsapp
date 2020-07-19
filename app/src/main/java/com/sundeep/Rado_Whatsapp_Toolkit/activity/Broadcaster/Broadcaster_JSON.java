@@ -1,5 +1,7 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
+import android.os.Environment;
+
 import com.google.gson.JsonObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 
@@ -477,6 +479,176 @@ public class Broadcaster_JSON {
 //        }
 //  ]
 //    }
+
+    public static ArrayList<JSONObject> getLocalFilesDetailsObject(String ID) throws JSONException {
+        JSONArray resultArray = null;
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAssetTemp());
+        int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+        JSONObject arr=null;
+
+        for(int i=0;i<broadcasts_size;i++)
+        {
+            arr = broadcasts_arr.getJSONObject(i);
+
+            if(arr.getString("id").equals(ID))
+            {
+                //System.out.println("FOUND "+i);
+                resultArray=arr.getJSONArray("localFilePaths");
+
+            }
+        }
+        System.out.println("broadcasts_:"+resultArray.length());
+
+        ArrayList<JSONObject> sourceJsonArray=new ArrayList<>();
+        if(resultArray!=null){
+            int jsonArrayLength=resultArray.length();
+            for(int i=0;i<jsonArrayLength;i++){
+                sourceJsonArray.add((JSONObject) resultArray.get(i));
+            }
+        }
+
+        return sourceJsonArray;
+
+    }
+
+    public static void writeDummyData(){
+//        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        JSONObject Whole_obj = null;
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAssetTemp());
+            JSONArray js=null;
+        try {
+            js = Whole_obj.getJSONArray("broadcasts");
+        }catch(JSONException e){
+            e.printStackTrace();
+        }
+        if(js==null){
+            JSONArray array=new JSONArray();
+            File sdCard = Environment.getExternalStorageDirectory();
+            String rootFolder=Environment.getExternalStorageDirectory().getAbsolutePath()+"/Pictures";
+//        File sdCard = new File(rootFolder);
+            File parDir = new File(sdCard, "Pictures");
+//        File dir=new File(parDir,"Screenshots");
+            int i=0;
+            for (File f : parDir.listFiles()) {
+                if (f.isFile()) {
+//                Uri uri;
+                    String caption="Index"+i;
+                    String name = f.getName();
+                    String filePath =rootFolder+"/"+name;
+//                System.out.println("Corrupt:"+filePath);
+//                uri=Uri.fromFile(new File(filePath));
+//                mData.add(new ConcreteData(uri,caption,i));
+                    JSONObject object=new JSONObject();
+                    try {
+                        object.put("path",filePath);
+                        object.put("caption",caption);
+                        array.put(object);
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                    i++;
+                }
+                // do whatever you want with filename
+            }
+
+            JSONObject broadcastObject=new JSONObject();
+            broadcastObject.put("id","12345");
+            broadcastObject.put("localFilePaths",array);
+            JSONArray broadcastArray=new JSONArray();
+            broadcastArray.put(broadcastObject);
+            Whole_obj.put("broadcasts",broadcastArray);
+
+        File file;
+        file=new File(Constants.RADO_ROOT_FILES_PATH+"records.json");
+
+        try {
+            fileWriter = new FileWriter(file.getAbsolutePath());
+
+        fileWriter.write(Whole_obj.toString());
+
+        fileWriter.flush();
+        fileWriter.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        }
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    public static String loadJSONFromAssetTemp() {
+        String json = null;
+        File file=new File(Constants.RADO_ROOT_FILES_PATH+"records.json");
+        try {
+            InputStream contentsInputStream = new FileInputStream(file);
+            InputStream is = contentsInputStream;
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+            json = new String(buffer, "UTF-8");
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            return null;
+        }
+        return json;
+    }
+
+
+    public static void deleteBroadcasterFiles(String id,ArrayList<JSONObject> arrayList){
+
+        JSONObject Whole_obj= null;
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAssetTemp());
+
+        int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+        JSONObject arr=null;
+
+        for(int i=0;i<broadcasts_size;i++)
+        {
+            arr = broadcasts_arr.getJSONObject(i);
+
+            if(arr.getString("id").equals(id))
+            {
+                //System.out.println("FOUND "+i);
+//                resultArray=arr.getJSONArray("localFilePaths");
+                System.out.println("Inside deleteBroadcasterFiles:"+id+arrayList);
+                arr.put("localFilePaths",new JSONArray(arrayList));
+                broadcasts_arr.put(i,arr);
+
+            }
+        }
+//        System.out.println("broadcasts_:"+resultArray.length());
+
+            Whole_obj.put("broadcasts",broadcasts_arr);
+            File file;
+            file=new File(Constants.RADO_ROOT_FILES_PATH+"records.json");
+            try {
+                fileWriter = new FileWriter(file.getAbsolutePath());
+
+                fileWriter.write(Whole_obj.toString());
+
+                fileWriter.flush();
+                fileWriter.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+
+
+
+//        return resultArray;
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+
 
 
 }
