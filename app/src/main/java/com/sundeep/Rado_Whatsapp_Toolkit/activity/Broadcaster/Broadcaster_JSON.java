@@ -1,7 +1,9 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -17,13 +19,14 @@ import java.util.ArrayList;
 public class Broadcaster_JSON {
 
     public static String FILE_LOCATION= Constants.BROADCASTER_RECORDS_JSON_FILE;
+    public static String FILE_NAME= Constants.BROADCASTER_RECORDS_JSON_FILE_NAME;
     static FileWriter fileWriter;
 
     public static boolean getJsonFile_Availability() {
         boolean result=true;
 
         File file;
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
         if(!file.exists())
         {
             result=false;
@@ -31,21 +34,39 @@ public class Broadcaster_JSON {
         return result;
     }
 
+//    public static String loadJSONFromAsset() {
+//        String json = null;
+//        File file=new File(FILE_LOCATION+FILE_NAME);
+//        try {
+//            InputStream contentsInputStream = new FileInputStream(file);
+//            InputStream is = contentsInputStream;
+//            int size = is.available();
+//            byte[] buffer = new byte[size];
+//            is.read(buffer);
+//            is.close();
+//            json = new String(buffer, "UTF-8");
+//        } catch (IOException ex) {
+//            ex.printStackTrace();
+//            return null;
+//        }
+//        return json;
+//    }
+
     public static String loadJSONFromAsset() {
+
         String json = null;
-        File file=new File(FILE_LOCATION+"records.json");
+
         try {
-            InputStream contentsInputStream = new FileInputStream(file);
-            InputStream is = contentsInputStream;
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-            json = new String(buffer, "UTF-8");
-        } catch (IOException ex) {
+            json=RadoFileEncryption.decrypt(FILE_LOCATION+FILE_NAME);
+        } catch (Exception ex) {
+
+            System.out.println("Error in retrieving encrypted content:  \n"+json);
             ex.printStackTrace();
-            return null;
+
         }
+
+
+
         return json;
     }
 
@@ -60,7 +81,7 @@ public class Broadcaster_JSON {
 
 
         File file;
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
         if(!file.exists())
         {
             file.createNewFile();
@@ -82,12 +103,21 @@ public class Broadcaster_JSON {
         obj.put("broadcasts", broadcasts);
 
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(obj.toString());
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter.flush();
-        fileWriter.close();
 
+        try {
+            encryptAndSave(obj.toString());
+        } catch (Exception ex) {
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
 
     }
@@ -152,15 +182,24 @@ public class Broadcaster_JSON {
         broadcasts.put(details_obj);
         Whole_obj.put("broadcasts", broadcasts);
 
-        File file;
+//        File file;
+//
+//        file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        file=new File(FILE_LOCATION+"records.json");
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
 
-        fileWriter.flush();
-        fileWriter.close();
+        }
 
 
     }
@@ -194,15 +233,27 @@ public class Broadcaster_JSON {
 
         Whole_obj.put("categories", categories);
 
-        File file;
+//        File file;
+//
+//        file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        file=new File(FILE_LOCATION+"records.json");
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
+
 
     }
 
@@ -245,13 +296,23 @@ public class Broadcaster_JSON {
 
         broadcasts_arr.remove(position);
 
-        File file=new File(FILE_LOCATION+"records.json");
+//        File file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
     }
 
     public static void deleteCategory(String category) throws JSONException, IOException {
@@ -270,13 +331,23 @@ public class Broadcaster_JSON {
         }
 
 
-        File file=new File(FILE_LOCATION+"records.json");
+//        File file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
     }
 
 
@@ -306,6 +377,34 @@ public class Broadcaster_JSON {
         }
 
         return resultObject;
+
+    }
+
+    public static JSONArray getLocalFilesDetailsObject(String ID) throws JSONException {
+
+        JSONArray resultArray = null;
+
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+        JSONObject arr=null;
+
+        for(int i=0;i<broadcasts_size;i++)
+        {
+            arr = broadcasts_arr.getJSONObject(i);
+
+            if(arr.getString("id").equals(ID))
+            {
+                //System.out.println("FOUND "+i);
+                resultArray=arr.getJSONArray("localFilePaths");
+
+            }
+
+
+
+        }
+
+        return resultArray;
 
     }
 
@@ -369,14 +468,24 @@ public class Broadcaster_JSON {
 
         }
 
-        File file;
-        file=new File(FILE_LOCATION+"records.json");
+//        File file;
+//        file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
 
     }
 
@@ -411,16 +520,238 @@ public class Broadcaster_JSON {
 
         }
 
-        File file;
-        file=new File(FILE_LOCATION+"records.json");
+//        File file;
+//        file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
 
     }
+
+    public static void addLocalFiles(String broadcasterID , JSONArray files_captions) throws JSONException, IOException {
+
+        boolean alreadyPresent=false;
+
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        JSONArray broadcasts= Whole_obj.getJSONArray("broadcasts");
+
+        int available_broadcasts=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray categories_arr= Whole_obj.getJSONArray("categories");
+
+        JSONObject broadcastObject=new JSONObject();
+        JSONArray broadcastObject_arr_local=new JSONArray();
+        JSONArray broadcastObject_arr_drive=new JSONArray();
+
+        JSONObject fileObject=new JSONObject();
+
+        for( int i=0 ; i<available_broadcasts ;i++)
+        {
+            broadcastObject=broadcasts.getJSONObject(i);
+            broadcastObject_arr_local=broadcastObject.getJSONArray("localFilePaths");
+            broadcastObject_arr_drive=broadcastObject.getJSONArray("yetToBackupFilePaths");
+
+            if(broadcastObject.getString("id").equals(broadcasterID)){
+
+                System.out.println("ADD LOCAL FILE PATHS");
+
+                System.out.println("BEFORE: "+broadcastObject.toString());
+
+                for(int j=0;j<files_captions.length();j++){
+                    fileObject=files_captions.getJSONObject(j);
+                    broadcastObject_arr_local.put(fileObject);
+                    broadcastObject_arr_drive.put(fileObject);
+                }
+            }
+        }
+
+        System.out.println("AFTER: "+broadcastObject.toString());
+        Whole_obj.put("broadcasts", broadcasts);
+
+//        File file;
+//
+//        file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
+
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
+
+    }
+
+    public static void updateCaption(String broadcasterID ,int postion, String caption) throws JSONException, IOException {
+
+        boolean alreadyPresent=false;
+
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        JSONArray broadcasts= Whole_obj.getJSONArray("broadcasts");
+
+        int available_broadcasts=Whole_obj.getJSONArray("broadcasts").length();
+
+        JSONObject broadcastObject=new JSONObject();
+        JSONArray broadcastObject_arr_local=new JSONArray();
+        JSONArray broadcastObject_arr_drive=new JSONArray();
+
+        JSONObject fileObject=new JSONObject();
+
+        for( int i=0 ; i<available_broadcasts ;i++)
+        {
+            broadcastObject=broadcasts.getJSONObject(i);
+
+
+            if(broadcastObject.getString("id").equals(broadcasterID)){
+
+
+                broadcastObject_arr_local=broadcastObject.getJSONArray("localFilePaths");
+                broadcastObject_arr_drive=broadcastObject.getJSONArray("yetToBackupFilePaths");
+
+                JSONObject requiredObject_LOCAL=broadcastObject_arr_local.getJSONObject(postion);
+                System.out.println("BEFORE CAPTION: "+requiredObject_LOCAL.getString("caption"));
+                requiredObject_LOCAL.put("caption",caption);
+                System.out.println("CAPTION UPDATED: "+requiredObject_LOCAL.getString("caption"));
+
+//                JSONObject requiredObject_LOCAL=broadcastObject_arr_local.getJSONObject(postion);
+
+                //google drive has big flow
+
+                broadcastObject.put("localFilePaths",broadcastObject_arr_local);
+
+
+            }
+
+        }
+
+        Whole_obj.put("broadcasts", broadcasts);
+
+//        File file;
+//
+//        file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
+
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
+
+    }
+
+
+    public static void removeDeletedLocalFiles() throws JSONException, IOException {
+
+
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        JSONArray broadcasts= Whole_obj.getJSONArray("broadcasts");
+
+        int available_broadcasts=Whole_obj.getJSONArray("broadcasts").length();
+
+        JSONObject broadcastObject=new JSONObject();
+        JSONArray broadcastObject_arr_local=new JSONArray();
+        JSONArray broadcastObject_arr_drive=new JSONArray();
+
+        JSONObject localObject=new JSONObject();
+        JSONObject driveObject=new JSONObject();
+
+        for( int i=0 ; i<available_broadcasts ;i++)
+        {
+            broadcastObject=broadcasts.getJSONObject(i);
+            broadcastObject_arr_local = broadcastObject.getJSONArray("localFilePaths");
+            broadcastObject_arr_drive = broadcastObject.getJSONArray("yetToBackupFilePaths");
+
+
+               // System.out.println("ADD LOCAL FILE PATHS");
+
+               // System.out.println("BEFORE: "+broadcastObject.toString());
+
+                for(int j=broadcastObject_arr_local.length()-1; j!=-1; j--){
+
+                    localObject=broadcastObject_arr_local.getJSONObject(j);
+
+                    String filePath=localObject.getString("path");
+                    System.out.println("DELETE LOCAFILES: path: "+filePath);
+                    File file=new File(filePath);
+
+                    if( ! file.exists()){
+                        broadcastObject_arr_local.remove(j);
+                    }
+                }
+
+            for(int k=broadcastObject_arr_drive.length()-1; k!=-1; k--){
+                driveObject=broadcastObject_arr_drive.getJSONObject(k);
+
+                String filePath=driveObject.getString("path");
+                File file=new File(filePath);
+
+                if( ! file.exists()){
+                    broadcastObject_arr_drive.remove(k);
+                }
+            }
+
+
+            broadcastObject.put("localFilePaths",broadcastObject_arr_local);
+            broadcastObject.put("yetToBackupFilePaths",broadcastObject_arr_drive);
+
+
+        }
+
+        //System.out.println("AFTER: "+broadcastObject.toString());
+        Whole_obj.put("broadcasts", broadcasts);
+
+//        File file;
+//
+//        file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
+
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
+
+    }
+
+
 
 
 //    {
@@ -477,6 +808,20 @@ public class Broadcaster_JSON {
 //        }
 //  ]
 //    }
+
+    public static void encryptAndSave(String content){
+
+        try {
+            RadoFileEncryption.encrypt(content,FILE_LOCATION+FILE_NAME);
+        } catch (Exception ex) {
+
+            System.out.println("Error in encrypting content: \n");
+            ex.printStackTrace();
+
+        }
+
+
+    }
 
 
 }

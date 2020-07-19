@@ -178,7 +178,13 @@ dependencies {
 
     implementation 'com.jarvanmo:exoplayerview:2.1.5'
 
+    implementation "com.hendraanggrian.appcompat:socialview:0.2"
+    implementation "com.hendraanggrian.appcompat:socialview-commons:0.2"
+
     //BroadcastVi wer
+
+
+    implementation 'com.snatik:storage:2.1.0'
 
 
 }

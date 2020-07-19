@@ -202,6 +202,16 @@ public class Broadcaster extends AppCompatActivity {
 
        // showAddBroadcasterInfo();
 
+        try {
+            if(Broadcaster_JSON.getJsonFile_Availability())
+            {
+                Broadcaster_JSON.removeDeletedLocalFiles();
+            }
+        }
+        catch (Exception e){
+            e.printStackTrace();
+        }
+
 
 
 

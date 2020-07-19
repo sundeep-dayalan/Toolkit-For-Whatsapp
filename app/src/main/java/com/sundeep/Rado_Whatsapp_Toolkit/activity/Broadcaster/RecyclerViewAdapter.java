@@ -1,5 +1,6 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
+import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
@@ -213,6 +214,17 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                     }
 
 
+                }
+            });
+
+            holder.itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Intent intent = new Intent(holder.itemView.getContext(), dummy_Broadcaster.class);
+                    intent.putExtra("broadcaster_id", DATA_Id);
+                    holder.itemView.getContext().startActivity(intent);
+
+                    System.out.println("Sending ID: "+DATA_Id);
                 }
             });
 

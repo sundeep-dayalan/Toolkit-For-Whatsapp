@@ -3,43 +3,96 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager.widget.ViewPager;
 
+import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ContentResolver;
+import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Typeface;
 import android.media.Image;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.DocumentsContract;
+import android.provider.MediaStore;
+import android.provider.OpenableColumns;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.webkit.MimeTypeMap;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.airbnb.lottie.L;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 import com.viewpagerindicator.CirclePageIndicator;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.URI;
+import java.net.URLDecoder;
+import java.nio.channels.FileChannel;
 import java.util.ArrayList;
 
+import me.grantland.widget.AutofitTextView;
+
 public class Broadcast_Viewer extends AppCompatActivity {
-    private static ViewPager mPager;
-    private static int currentPage = 0;
+    ViewPager mPager;
+    public int currentPage = 0;
      int NUM_PAGES = 0;
     private ArrayList<Uri> FILES = new ArrayList<>();
-    private static final int FILES_PICK_REQUEST = 53;
+    public String broadcasterID="1593885043163";
+    public JSONArray temp_localFilePaths=new JSONArray();;
 
     EditText whatsApp_ET;
 
     Typeface customFont_B,customFont_M,customFont_L,customFont_EXO,gothic;
     TextView add_shareFiles,view_pager_count;
-    public TextView add_caption;
+    ImageView removeFile;
+    public AutofitTextView add_caption;
     RelativeLayout rootLayout;
 
+    Bottom_Fragment_Caption bottom_fragment_caption=new Bottom_Fragment_Caption();
+
+    public static String MODE_INTENT_PICKER="INTENT_PICKER";
+
+    public static String MODE_BROADCAST_VIEWER="BROADCAST_VIEWER";
+
+    public static String MODE=MODE_INTENT_PICKER;
+
+    public String BROADCASTER_ID;
+
+    File rootDir,dir;
+
+    TextView progress_text;
+
+    RelativeLayout progressBarLayout;
+
+    Intent intent;
+
+    int broadcasterViewerDefaultPosition;
+
+    JSONObject receivedBroadcasterObject=new JSONObject();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,26 +102,199 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
         initViews();
 
-        //content://com.android.externalstorage.documents/document/primary%3ARado%2FTestfiles%2Fmp3Files%2Fsample1.aac
-        //content://com.android.externalstorage.documents/document/primary%3ARado%2FTestfiles%2Fmp3Files%2Fexample.amr
-        //content://com.android.externalstorage.documents/document/primary%3ARado%2FTestfiles%2Fmp3Files%2Fsample1.m4a
-        //content://com.android.externalstorage.documents/document/primary%3ARado%2FTestfiles%2Fmp3Files%2Ffile_example_MP3_700KB.mp3
+        Thread t = Thread.currentThread();
+        t.setDefaultUncaughtExceptionHandler(new saveFilesErrorHandler(getApplicationContext()));
 
+         intent = getIntent();
+        MODE = intent.getStringExtra("mode");
+        BROADCASTER_ID = intent.getStringExtra("broadcaster_id");
+
+        if(isIntentPickerMode()){
+
+            try {
+
+                InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE initalizeAndPopulateViewPager=new InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE();
+                initalizeAndPopulateViewPager.execute();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+        }else if(isBroadcastViewerMode()){
+
+
+
+            try {
+                InitalizeAndPopulateViewPager_BROADCASTERVIEWER_MODE initalizeAndPopulateViewPager=new InitalizeAndPopulateViewPager_BROADCASTERVIEWER_MODE();
+                initalizeAndPopulateViewPager.execute();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+        }
+
+
+    }//ONCREATE**********************************************************************************
+
+//    private void initializeBroadcastViewerMode() {
+//
+//        removeFile.setVisibility(View.GONE);
+//        add_shareFiles.setText("Share ➜");
+//
+//        broadcasterViewerDefaultPosition=intent.getIntExtra("position",0);
+//
+//        String jsonObject= intent.getStringExtra("broadcaster_object");
+//
 //        try{
-//            AudioWife.getInstance().init(getApplicationContext(), Uri.parse("content://com.android.externalstorage.documents/document/primary%3ARado%2FTestfiles%2Fmp3Files%2Ffile_example_MP3_700KB.mp3"))
-//                    .useDefaultUi(rootLayout, getLayoutInflater());
-//        }catch (Exception e)
-//        {
+//            receivedBroadcasterObject=new JSONObject(jsonObject);
+//            getFileUrisFromJsonObject(receivedBroadcasterObject);
+//        }catch (Exception e){
 //            e.printStackTrace();
 //        }
-
-
-//        whatsApp_ET=findViewById(R.id.whatsApp_ET);
 //
-//        WhatsappViewCompat.applyFormatting(whatsApp_ET);
+//
+//
+//
+//
+//    }
+
+    private class InitalizeAndPopulateViewPager_BROADCASTERVIEWER_MODE extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            removeFile.setVisibility(View.GONE);
+            add_shareFiles.setText("Share ➜");
+
+            broadcasterViewerDefaultPosition=intent.getIntExtra("position",0);
+
+            String jsonObject= intent.getStringExtra("broadcaster_object");
+
+            try{
+                receivedBroadcasterObject=new JSONObject(jsonObject);
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            try{
+                getFileUrisFromJsonObject(receivedBroadcasterObject);
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            System.out.println("BROADCASTER VIEWER MODE INITIALIZED");
+            System.out.println("BROADCASTER ID: "+BROADCASTER_ID);
+            System.out.println("SELECTED POSITION: "+broadcasterViewerDefaultPosition);
+            System.out.println("FILES COUNT: "+FILES.size());
+            System.out.println("RECEIVED JSON OBJECT: "+receivedBroadcasterObject);
+            System.out.println("FETCHED JSONArray(LocaFilePaths): "+temp_localFilePaths);
+
+            populateSliderAdapter(FILES);
+
+        }
+    }
+
+    private class InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            FILES=intent.getExtras().getParcelableArrayList("files");
+
+            removeFile.setVisibility(View.VISIBLE);
+            add_shareFiles.setText("Add All");
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
 
 
 
+            try {
+                create_Temp_localFilePaths_JsonArray(FILES.size());
+                populateSliderAdapter(FILES);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            System.out.println("BROADCASTER PICKER MODE INITIALIZED");
+            System.out.println("BROADCASTER ID: "+BROADCASTER_ID);
+            System.out.println("FILES COUNT: "+FILES.size());
+
+        }
+    }
+
+    private void getFileUrisFromJsonObject(JSONObject broadcasterObject) {
+
+        try{
+            FILES.clear();
+
+            temp_localFilePaths=Broadcaster_JSON.getLocalFilesDetailsObject(BROADCASTER_ID);
+
+            JSONObject singleObject=new JSONObject();
+
+            for(int i=0;i<temp_localFilePaths.length();i++){
+                singleObject=temp_localFilePaths.getJSONObject(i);
+                String filePath=singleObject.getString("path");
+                FILES.add(Uri.fromFile(new File(filePath)));
+                //FILES.add(Uri.parse(new File(filePath).toString()));
+
+                //System.out.println("FILE to URI Convertion: "+FILES.get(i).toString());
+
+
+            }
+
+
+        }catch ( Exception e){
+            e.printStackTrace();
+        }
+
+    }
+
+
+    public boolean isIntentPickerMode(){
+
+        boolean result=false;
+
+        if(MODE.equals(MODE_INTENT_PICKER)){
+
+            result=true;
+
+        }
+        return  result;
+    }
+
+    public boolean isBroadcastViewerMode(){
+
+        boolean result=false;
+
+        if(MODE.equals(MODE_BROADCAST_VIEWER)){
+
+            result=true;
+
+        }
+        return  result;
     }
 
     private void initViews() {
@@ -86,11 +312,15 @@ public class Broadcast_Viewer extends AppCompatActivity {
         add_caption=findViewById(R.id.add_caption);
         add_caption.setTypeface(customFont_M);
         rootLayout=findViewById(R.id.rootLayout);
+
+        removeFile=findViewById(R.id.removeFile);
+
+        progress_text=findViewById(R.id.progress_text);
+        progress_text.setTypeface(customFont_L);
+        progressBarLayout=findViewById(R.id.progressBarLayout);
     }
 
     private void populateSliderAdapter(ArrayList<Uri> Files) {
-
-
 
         mPager =findViewById(R.id.pager);
         mPager.setAdapter(new Broadcaster_Slider_Adapter(Broadcast_Viewer.this,Files));
@@ -100,18 +330,39 @@ public class Broadcast_Viewer extends AppCompatActivity {
         final float density = getResources().getDisplayMetrics().density;
         indicator.setRadius(5 * density);
         NUM_PAGES =Files.size();
-        currentPage=1;
+        currentPage=0;
 
-        mPager.setCurrentItem(0);
 
-        view_pager_count.setText(1+"/"+NUM_PAGES);
+        if(isBroadcastViewerMode()){
+            mPager.setCurrentItem(broadcasterViewerDefaultPosition);
+            setFileName(broadcasterViewerDefaultPosition);
+            view_pager_count.setText((broadcasterViewerDefaultPosition+1)+"/"+NUM_PAGES);
+            currentPage=broadcasterViewerDefaultPosition;
+        }
+        else {
+            mPager.setCurrentItem(0);
+            setFileName(currentPage);
+            view_pager_count.setText(1+"/"+NUM_PAGES);
+        }
+
+
         // Pager listener over indicator
         indicator.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
 
             @Override
             public void onPageSelected(int position) {
-                currentPage = position+1;
+                currentPage = position;
                 view_pager_count.setText((position+1)+"/"+NUM_PAGES);
+
+                System.out.println("CURRENT PAGE: "+position);
+
+
+                setFileName(currentPage);
+
+
+                if(isBroadcastViewerMode()){
+                    broadcasterViewerDefaultPosition=position;
+                }
 
 
 
@@ -128,96 +379,147 @@ public class Broadcast_Viewer extends AppCompatActivity {
             }
         });
 
-    }
-
-    public void openFilePicker(View view) {
-
-        try{
-
-            Intent intent = new Intent();
-            intent.setType("*/*");
-            intent.setAction(Intent.ACTION_GET_CONTENT);
-            intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
-            startActivityForResult(Intent.createChooser(intent, "Add Media"), FILES_PICK_REQUEST);
-
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
+//
+//        mPager.setOnTouchListener(new OnSwipeTouchListener(getApplicationContext()) {
+//
+//            public void onSwipeBottom() {
+//
+//                Broadcast_Viewer.super.onBackPressed();
+//            }
+//
+//        });
 
     }
 
+    private void setFileName(int index) {
+
+        if(isImageVideoExtension(index)){
 
 
 
+            String caption="";
 
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        Log.d("CALLED", "result code "+requestCode);
-        if (resultCode == RESULT_OK) {
-
-            Log.d("IMAGE_PICK_SUCCESS", "result");
-
-            if(requestCode == FILES_PICK_REQUEST)
-            {
-                try {
-                    if(data.getClipData()!=null)
-                    {
-                        int count=data.getClipData().getItemCount();
-                        Log.d("RECEIVED MULTIPLE FILES", ""+count+" files");
-
-                        FILES.clear();
-
-                        for(int i=0;i<count;i++)
-                        {
-
-                            FILES.add(data.getClipData().getItemAt(i).getUri());
-                            Log.d("Added FIle Type (Main)", ""+getMimeType(getApplicationContext(),data.getClipData().getItemAt(i).getUri()));
-                        }
-
-                        Log.d("Added MULTIPLE FILES", ""+FILES.size()+" files"+FILES);
-
-                        populateSliderAdapter(FILES);
-                    }
-                    else {
-                        Log.d("RECEIVED SINGLE FILE", "");
-                        FILES.clear();
-                        FILES.add(data.getData());
-                        populateSliderAdapter(FILES);
-                    }
-
-                } catch (Exception e) {
-                    e.printStackTrace();
-
-                }
+            try {
+                JSONObject currentObject=new JSONObject();
+                currentObject=temp_localFilePaths.getJSONObject(index);
+                caption=currentObject.getString("caption");
+            } catch (JSONException e) {
+                e.printStackTrace();
             }
 
+            if(caption.trim().equals("") || caption==null){
 
+                add_caption.setText("Add caption...");
+
+            }else{
+
+                add_caption.setText("View caption");
+            }
 
         }
-        else {
-            Log.d("NOT PICKED", "result code "+requestCode);
+        else{
+
+            if(isBroadcastViewerMode()){
+
+                String fileName="Unsupported File Format";
+                try{
+                    String UriString=FILES.get(index).toString();
+                    String arr[]=UriString.split("/");
+                     fileName=arr[arr.length-1];
+                }catch (Exception e){
+                    e.printStackTrace();
+                    fileName="Unsupported File Format";
+                }
+
+                try {
+                    fileName= URLDecoder.decode(fileName, "UTF-8");
+                } catch (UnsupportedEncodingException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
+
+                add_caption.setText(fileName);
+
+
+            }else{
+                try {
+                    add_caption.setText(getFileName(getContentResolver(),FILES.get(index)));
+                }
+                catch (Exception e){
+                    e.printStackTrace();
+                    add_caption.setText("Unsupported File Format");
+
+                }
+
+            }
+
         }
+
+
     }
 
+    public boolean isImageVideoExtension(int position){
+        boolean result=false;
+
+        Context context=getApplicationContext();
+        Uri DATA=FILES.get(position);
+        String extension=getMimeType(context,DATA);
+
+        if(extension.equals("jpg") ||
+                extension.equals("jpeg") ||
+                extension.equals("gif") ||
+                extension.equals("png") ||
+                extension.equals("webp")||
+                extension.equals("mp4") ||
+                extension.equals("3gp") ||
+                extension.equals("3gpp")||
+                extension.equals("wmv")){
+
+            result=true;
+
+        }
+
+        return result;
+
+        //        getMimeType(context,DATA).equals("zip")
+//                ||getMimeType(context,DATA).equals("txt")
+//                || getMimeType(context,DATA).equals("pdf")
+//                ||getMimeType(context,DATA).equals("apk")
+//                ||getMimeType(context,DATA).equals("ppt")
+//                ||getMimeType(context,DATA).equals("pptx")
+//                ||getMimeType(context,DATA).equals("docx")
+//                ||getMimeType(context,DATA).equals("doc")
+//                ||getMimeType(context,DATA).equals("xls") ||
+//                getMimeType(context,DATA).equals("xlsx")  ||
+//                getMimeType(context,DATA).equals("xlw") ||
+//                getMimeType(context,DATA).equals("csv")||
+//                getMimeType(context,DATA).equals("mp3") ||
+//                getMimeType(context,DATA).equals("m4a")  ||
+//                getMimeType(context,DATA).equals("aac") ||
+//                getMimeType(context,DATA).equals("amr")
+
+    }
+
+//    public void openFilePicker(View view) {
+//
+//        try{
+//
+//            Intent intent = new Intent();
+//            intent.setType("*/*");
+//            intent.setAction(Intent.ACTION_GET_CONTENT);
+//            intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+//            startActivityForResult(Intent.createChooser(intent, "Add Media"), FILES_PICK_REQUEST);
+//
+//        }
+//        catch (Exception e)
+//        {
+//            e.printStackTrace();
+//        }
+//
+//    }
+
     public static String getMimeType(Context context, Uri uri) {
-
-
-//        D/Added FIle Type (Main): zip
-//        D/Added FIle Type (Main): txt
-//        D/Added FIle Type (Main): pdf
-//        D/Added FIle Type (Main): txt
-//        D/Added FIle Type (Main): mp3
-//        D/Added FIle Type (Main): pptx
-//        D/Added FIle Type (Main): jpg
-//        D/Added FIle Type (Main): jpg
-//        D/Added FIle Type (Main): mp4
-//        D/Added FIle Type (Main): doc
-
         String extension;
 
         //Check uri format to avoid null
@@ -232,150 +534,314 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
         }
 
+        if(extension==null){
+            extension="unknown";
+        }
+
         return extension;
     }
 
+    private String getFileName(ContentResolver resolver, Uri uri) {
+
+        String name;
+        Cursor returnCursor =
+                resolver.query(uri, null, null, null, null);
+
+        if(returnCursor==null){
+            name="Unsupported File Format";
+        }else{
+            assert returnCursor != null;
+            int nameIndex = returnCursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+            returnCursor.moveToFirst();
+            Log.d("FILE NAME/PATH", "getFileName: "+returnCursor.toString());
+            name = returnCursor.getString(nameIndex);
+            returnCursor.close();
+        }
+
+
+        if(name==null){
+            name="Unsupported File Format";
+        }
+
+        try {
+            name = URLDecoder.decode(name, "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
+        return name;
+    }
+
+
+
+
+
+    private void create_Temp_localFilePaths_JsonArray(int size) throws JSONException {
+
+        for(int i=0;i<size;i++){
+            JSONObject details_obj=new JSONObject();
+            details_obj.put("path","");
+            details_obj.put("caption","dummy"+i);
+            temp_localFilePaths.put(details_obj);
+        }
+
+        System.out.println("temp_localFilePaths CREATED: \n"+temp_localFilePaths.toString());
+    }
+
+    public void update_caption_in_Temp_localFilePaths_JsonArray(int position,String Updatedcaption) throws JSONException {
+
+
+        JSONObject respectiveObject=new JSONObject();
+        respectiveObject=temp_localFilePaths.getJSONObject(position);
+
+        System.out.println("respectiveObject BEFORE_UPDATE: \n"+respectiveObject.toString());
+
+        respectiveObject.put("caption",Updatedcaption.trim());
+
+        System.out.println("respectiveObject AFTER_UPDATE: \n"+respectiveObject.toString());
+
+        System.out.println("temp_localFilePaths UPDATED: \n"+temp_localFilePaths.toString());
+    }
+
+    public void update_filePath_in_Temp_localFilePaths_JsonArray(int position,String path) throws JSONException {
+
+
+        JSONObject respectiveObject=new JSONObject();
+        respectiveObject=temp_localFilePaths.getJSONObject(position);
+
+        //System.out.println("respectiveObject BEFORE_UPDATE: \n"+respectiveObject.toString());
+
+        respectiveObject.put("path",path);
+
+       // System.out.println("respectiveObject AFTER_UPDATE: \n"+respectiveObject.toString());
+
+        //System.out.println("temp_localFilePaths UPDATED: \n"+temp_localFilePaths.toString());
+    }
+
+    public String get_caption_in_Temp_localFilePaths_JsonArray(int position) throws JSONException {
+
+
+        String caption="";
+        JSONObject respectiveObject=new JSONObject();
+        respectiveObject=temp_localFilePaths.getJSONObject(position);
+
+
+        caption=respectiveObject.getString("caption");
+
+        return caption;
+
+
+    }
+
+    private void delete_object_in_Temp_localFilePaths_JsonArray(int position) throws JSONException {
+
+
+            temp_localFilePaths.remove(position);
+
+
+        System.out.println("temp_localFilePaths UPDATED: \n"+temp_localFilePaths.toString());
+    }
+
+
     public void goBack(View view) {
-        Toast.makeText(getApplicationContext(),"BACK",Toast.LENGTH_SHORT).show();
+       super.onBackPressed();
     }
 
     public void removeFileFromTray(View view) {
-        Toast.makeText(getApplicationContext(),"REMOVE "+currentPage,Toast.LENGTH_SHORT).show();
-        int temp=currentPage-1;
-        FILES.remove(currentPage-1);
 
-        populateSliderAdapter(FILES);
-
-        if(FILES.size()!=1 && FILES.size()!=0){
-            mPager.setCurrentItem(temp);
+        if(FILES.size()==1){
+            super.onBackPressed();
         }
+        else{
+            Toast.makeText(getApplicationContext(),"REMOVE "+currentPage,Toast.LENGTH_SHORT).show();
+            int temp=currentPage;
+            FILES.remove(currentPage);
+
+            populateSliderAdapter(FILES);
+
+            if(FILES.size()!=1 && FILES.size()!=0){
+                mPager.setCurrentItem(temp);
+            }
+
+            try {
+                delete_object_in_Temp_localFilePaths_JsonArray(currentPage);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }
+
+
 
 
     }
 
     public void add_shareFiles(View view) {
-        Toast.makeText(getApplicationContext(),"ADD/SHARE",Toast.LENGTH_SHORT).show();
+        //Toast.makeText(getApplicationContext(),"ADD/SHARE",Toast.LENGTH_SHORT).show();
+
+        if(isIntentPickerMode()){
+            saveFiles();
+        }else{
+
+        }
+
+    }
+
+    private void saveFiles() {
+
+
+        try{
+
+            rootDir=new File(Constants.BROADCASTER_FILES_PATH );
+
+            if(!rootDir.exists()){
+                rootDir.mkdir();
+            }
+
+            dir=new File(Constants.BROADCASTER_FILES_PATH  +  BROADCASTER_ID+"/");
+
+            if(!dir.exists()){
+                dir.mkdir();
+            }
+
+            saveFiles writeFiles=new saveFiles();
+            writeFiles.execute();
+
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+
+
+
+    }
+
+    @SuppressLint("StaticFieldLeak")
+    private class saveFiles extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            progressBarLayout.setVisibility(View.VISIBLE);
+
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            try{
+
+                for(int i=0; i<FILES.size();i++){
+
+                    //https://gist.github.com/walkingError/915c73ae48882072dc0e8467a813046f   LocalSaveFiles
+
+                    String FileSavedPath="unknown";
+
+                    try{
+                         FileSavedPath=PathUtil.saveFileIntoExternalStorageByUri(dir,getApplicationContext(),FILES.get(i)).getAbsolutePath();
+
+                    }catch (Exception e){
+                        Toast.makeText(getApplicationContext(),"HH", Toast.LENGTH_SHORT).show();
+                    }
+
+                    Log.d("File saved", i+"  "+FileSavedPath);
+
+                    update_filePath_in_Temp_localFilePaths_JsonArray(i,FileSavedPath);
+
+
+
+                }
+
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+            System.out.println("SAVED SUCCESSFULLY!\n"+temp_localFilePaths.toString());
+
+            progressBarLayout.setVisibility(View.GONE);
+
+            try {
+                Broadcaster_JSON.addLocalFiles(BROADCASTER_ID,temp_localFilePaths);
+            }catch (Exception e){
+                e.printStackTrace();
+                System.out.println("Error Saving JSON!\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+            }
+
+
+            goBackOnSuccess();
+
+
+
+
+        }
+
+        @Override
+        protected void onProgressUpdate(String... values) {
+            super.onProgressUpdate(values);
+
+            Log.d("WRITING", "onProgressUpdate: "+values);
+
+            progress_text.setText("Saving files... "+values[0]+"%");
+
+
+        }
+    }
+
+    private void goBackOnSuccess(){
+        Toast.makeText(getApplicationContext(),"Added successfully!",Toast.LENGTH_SHORT).show();
+        super.onBackPressed();
+    }
+
+    public  void errorWhileSavingFiles(){
+
+        Intent in =new Intent(this,dummy_Broadcaster.class);
+        in.putExtra("status", false);
+        startActivity(in);
+
     }
 
 
-//    public void openFilePicker(View view) {
-//        ArrayList<String>st= new ArrayList<String>();
-//        st.add("string1"); // Add your text here
-//        st.add("string 2");
-//
-//
-//
-//        PackageManager packageManager = getApplicationContext().getPackageManager();
-//        Intent i = new Intent(Intent.ACTION_VIEW);
-//        String phone="+919994114106";
-//        String message="abc";
-//        //phone="+911593440781";
-////
-////        try {
-//////            String url = "https://api.whatsapp.com/send?id="+ phone +"&text=" + URLEncoder.encode(message, "UTF-8");
-////            String url = "https://wa.me/"+ phone +"?text=" + URLEncoder.encode(message, "UTF-8");
-////            i.setPackage("com.whatsapp");
-////            i.setData(Uri.parse(url));
-////            if (i.resolveActivity(packageManager) != null) {
-////                startActivity(i);
-////            }
-////        } catch (Exception e){
-////            e.printStackTrace();
-////        }
-//
-////        Intent intent = new Intent(Intent.ACTION_PICK);
-////        intent.setPackage("com.whatsapp");
-////        try{
-////            startActivityForResult(intent, PICK_REQUEST);
-////        } catch (Exception e) {
-////            e.printStackTrace();
-////           // Toast.makeText(SettingsActivity.this, "Error", Toast.LENGTH_SHORT).show();  //no activity found to handle this intent means whatsapp is not installed
-////        }
-//
-//
-////        for(int ii=0; ii<20;ii++)
-////        {
-//        // sendDataToWhatsapp("919444469397-1457620461@g.us","txt1");
-//
-////            Intent in=new Intent(this, ViewFiles_GridView.class);
-////            startActivity(in);
-//
-////        }
-//
-//
-//
-//        Toast.makeText(getApplicationContext(), whatsApp_ET.getText().toString(),Toast.LENGTH_LONG).show();
-//
-//
-//
-//
-//
-////        Intent shareIntent = new Intent(Intent.ACTION_PICK);
-////        //shareIntent.setAction(Intent.ACTION_PICK);
-////        //shareIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, st);
-////        //shareIntent.setType("text/*");
-////        shareIntent.setPackage("com.whatsapp");
-////        shareIntent.putExtra(android.content.Intent.EXTRA_TEXT,"DATA");
-////        startActivityForResult(shareIntent, PICK_REQUEST);
-//
-//
-////                    Intent intent = new Intent();
-////            intent.setType("text/*");
-////            intent.setAction(Intent.ACTION_SEND);
-////           // intent.putExtra(android.content.Intent.EXTRA_TEXT,getApplicationContext().getResources().getString(R.string.noteForNotification_general));
-////       intent.putExtra(android.content.Intent.EXTRA_TEXT,Html.fromHtml(new StringBuilder()
-////               .append("<p><b>Some Content</b></p>")
-////               .append("<small><p>More content</p></small>")
-////               .toString()));
-////            startActivityForResult(Intent.createChooser(intent, "Add Media"), PICK_REQUEST);
-//
-////        Intent sendIntent = new Intent();
-////        sendIntent.setAction(Intent.ACTION_SEND);
-////        sendIntent.setPackage("com.whatsapp");
-////        sendIntent.putExtra(Intent.EXTRA_TEXT, Html.fromHtml(new StringBuilder()
-////                .append("<p><b>Some Content</b></p>")
-////                .append("<small><p>More content</p></small>")
-////                .toString()));
-////        //sendIntent.setType("text/html");
-////        sendIntent.setType("*/*");
-////        startActivity(sendIntent);
-//
-////        Cursor c = null;
-////
-////        Uri uri = Uri.parse("smsto:" + "9962253567");
-////        Intent i = new Intent(Intent.ACTION_SEND, uri);
-////        i.putExtra(Intent.EXTRA_TEXT, "TEST");
-////        i.setPackage("com.whatsapp");
-////        startActivityForResult(i, PICK_REQUEST);
-//
-//
-////        Uri uri = Uri.parse("smsto:" + "9962253567");
-////                            Intent intent = new Intent(Intent.ACTION_SENDTO,uri);
-////            intent.setType("text/*");
-////            //intent.setAction(Intent.ACTION_SENDTO,uri);
-////            intent.setPackage("com.whatsapp");
-////           // intent.putExtra(android.content.Intent.EXTRA_TEXT,getApplicationContext().getResources().getString(R.string.noteForNotification_general));
-////       intent.putExtra(android.content.Intent.EXTRA_TEXT,"TEST");
-////            startActivityForResult(Intent.createChooser(intent, "Add Media"), PICK_REQUEST);
-//
-//
-//
-//
-////        try{
-////
-////            Intent intent = new Intent();
-////            intent.setType("*/*");
-////            intent.setAction(Intent.ACTION_GET_CONTENT);
-////            intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
-////            startActivityForResult(Intent.createChooser(intent, "Add Media"), PICK_REQUEST);
-////
-////        }
-////        catch (Exception e)
-////        {
-////            e.printStackTrace();
-////        }
-//
-//    }
+
+
+
+
+
+    public void updateCaption(View view) throws JSONException {
+
+        if(isBroadcastViewerMode()){
+
+            if(isImageVideoExtension(broadcasterViewerDefaultPosition)){
+
+                bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
+                bottom_fragment_caption.setCancelable(false);
+
+            }
+
+        }
+        else {
+            if(isImageVideoExtension(currentPage)){
+
+                bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
+                bottom_fragment_caption.setCancelable(false);
+
+            }
+        }
+
+
+
+
+    }
+
+
 
 
 }

@@ -28,27 +28,13 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
     String[] filesArr;
 
     ArrayList<String> cutFileNames;
-    String[] carBrands = {
-            "Ferrari",
-            "McLaren",
-            "Jaguar",
-            "Skoda",
-            "Suzuki",
-            "Hyundai",
-            "Toyota",
-            "Renault",
-            "Mercedes",
-            "BMW",
-            "Ford",
-            "Honda",
-            "Chevrolet",
-            "Volkswagon",
-    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_video__trimmer__preview);
+
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         video_card=findViewById(R.id.video_card);
         close_button=findViewById(R.id.close_button);
@@ -132,17 +118,25 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
     }
 
 
+    @Override
+    public void onBackPressed() {
+        Intent in=new Intent(Video_Trimmer_Preview.this, HomeActivity.class);
+        startActivity(in);
+    }
 
     public void goBack(View view) {
 
-        for(int i=0;i<filesArr.length;i++)
-        {
-            File file = new File(filesArr[i]);
-            if(file.exists())
-            file.delete();
-        }
+//        for(int i=0;i<filesArr.length;i++)
+//        {
+//            File file = new File(filesArr[i]);
+//            if(file.exists())
+//            file.delete();
+//        }
 
-        super.onBackPressed();
+        Intent in=new Intent(Video_Trimmer_Preview.this, HomeActivity.class);
+        startActivity(in);
+
+       // super.onBackPressed();
 
 
 

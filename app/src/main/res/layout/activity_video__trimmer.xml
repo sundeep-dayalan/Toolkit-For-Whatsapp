@@ -24,33 +24,66 @@
         android:paddingBottom="0dp" >
 
 
-        <LinearLayout
-            android:onClick="goBack"
+<!--        <LinearLayout-->
+<!--            android:onClick="goBack"-->
+<!--            android:id="@+id/header"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:orientation="horizontal">-->
+
+<!--            <TextView-->
+<!--                android:layout_width="20dp"-->
+<!--                android:layout_height="20dp"-->
+<!--                android:layout_marginTop="10dp"-->
+<!--                android:layout_marginLeft="10dp"-->
+<!--                android:background="@drawable/back"/>-->
+<!--            <TextView-->
+<!--                android:id="@+id/header_text"-->
+
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginTop="13dp"-->
+<!--                android:textStyle="bold"-->
+<!--                android:textColor="#000"-->
+<!--                android:textSize="20sp"-->
+<!--                android:layout_marginLeft="10dp"-->
+<!--                android:text="Video trimmer"/>-->
+
+
+<!--        </LinearLayout>-->
+
+        <RelativeLayout
+            android:gravity="top"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
             android:id="@+id/header"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:layout_width="match_parent"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_height="wrap_content">
 
             <TextView
+                android:id="@+id/back"
+                android:onClick="goBack"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginLeft="10dp"
+                android:layout_marginStart="10dp"
                 android:background="@drawable/back"/>
             <TextView
+                android:layout_centerHorizontal="true"
                 android:id="@+id/header_text"
-
+                android:gravity="center"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="13dp"
                 android:textStyle="bold"
-                android:textColor="#000"
+                android:textColor="#000000"
                 android:textSize="20sp"
-                android:layout_marginLeft="10dp"
-                android:text="Video trimmer"/>
+                android:text="VIDEO TRIMMER"/>
+            />
 
 
-        </LinearLayout>
+        </RelativeLayout>
 
         <LinearLayout
             android:visibility="gone"
@@ -293,6 +326,26 @@
         android:layout_centerVertical="true"
         />
 
+
+    <RelativeLayout
+        android:visibility="gone"
+        android:id="@+id/progressBarLayout"
+        android:layout_width="220dp"
+        android:layout_height="90dp"
+        android:background="@drawable/custom_progress_bg"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true">
+
+        <TextView
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:id="@+id/progress_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Processing...\nThis may take a while"
+            android:textColor="#CFC9C9"
+            android:textSize="16sp"/>
+    </RelativeLayout>
 
 
 </RelativeLayout>
