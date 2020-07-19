@@ -174,8 +174,6 @@ public class Video_Trimmer extends AppCompatActivity {
         });
         
 
-
-
     }
 
     private void setEditingVideoName() {
