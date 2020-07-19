@@ -172,7 +172,7 @@ public class Video_Trimmer extends AppCompatActivity {
                    // Snackbar.make(mainlayout, "Please upload a video", 4000).show();
             }
         });
-        
+
 
     }
 
