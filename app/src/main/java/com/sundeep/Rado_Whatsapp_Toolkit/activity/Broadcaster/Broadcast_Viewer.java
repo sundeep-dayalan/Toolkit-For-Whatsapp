@@ -29,8 +29,10 @@ import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.VideoView;
 
 import com.airbnb.lottie.L;
+import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -364,6 +366,36 @@ public class Broadcast_Viewer extends AppCompatActivity {
                     broadcasterViewerDefaultPosition=position;
                 }
 
+                // for Video Support @Authro Rathish
+                for(int i=0;i<mPager.getChildCount();i++){
+                    View pagerView=mPager.getChildAt(i);
+                    if(pagerView!=null){
+                        VideoView vv=(VideoView)pagerView.findViewById(R.id.audioPlayerContainer);
+                        if(vv!=null){
+                            vv.seekTo(0);
+//                            vv.get
+                            vv.pause();
+                            TextView play_button=pagerView.findViewById(R.id.play_button);
+                            if(play_button!=null && (vv.getVisibility() == View.VISIBLE) ){
+
+                                play_button.setVisibility(View.VISIBLE);
+                            }
+//                            final ImageView imageView = (ImageView) pagerView
+//                                    .findViewById(R.id.image);
+//                            if(imageView!=null){
+//                                imageView.setVisibility(View.VISIBLE);
+//                                Glide.with(Broadcast_Viewer.this)
+//                                        .load(FILES.get(position))
+//                                        .fitCenter()
+//                                        .placeholder(R.drawable.image_placeholder)
+//                                        .into(imageView);
+////                                play_button.setVisibility(View.VISIBLE);
+//
+//                            }
+
+                        }
+                    }
+                }
 
 
             }
@@ -498,6 +530,28 @@ public class Broadcast_Viewer extends AppCompatActivity {
 //                getMimeType(context,DATA).equals("m4a")  ||
 //                getMimeType(context,DATA).equals("aac") ||
 //                getMimeType(context,DATA).equals("amr")
+
+    }
+
+
+    public boolean isVideoExtension(int position){
+        boolean result=false;
+
+        Context context=getApplicationContext();
+        Uri DATA=FILES.get(position);
+        String extension=getMimeType(context,DATA);
+
+        if(
+                extension.equals("mp4") ||
+                extension.equals("3gp") ||
+                extension.equals("3gpp")||
+                extension.equals("wmv")){
+
+            result=true;
+
+        }
+
+        return result;
 
     }
 

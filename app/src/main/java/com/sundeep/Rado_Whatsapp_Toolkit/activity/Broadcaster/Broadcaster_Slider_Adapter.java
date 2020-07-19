@@ -42,6 +42,7 @@ import java.net.URISyntaxException;
 import java.net.URLDecoder;
 import java.util.ArrayList;
 
+import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 
 public class Broadcaster_Slider_Adapter extends PagerAdapter {
@@ -50,7 +51,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
     private LayoutInflater inflater;
     private Context context;
     boolean play=true;
-    boolean isThumbNailClosed=false;
+   // boolean isThumbNailClosed=false;
    // static VideoView audioPlayerContainer;
     int currentPosition=0;
 //
@@ -100,7 +101,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                 .findViewById(R.id.image);
          VideoView audioPlayerContainer=viewLayout.findViewById(R.id.audioPlayerContainer);
         TextView play_button=viewLayout.findViewById(R.id.play_button);
-         play=true;
+         play=false;
 
 
         Uri DATA=FILES.get(position);
@@ -168,16 +169,89 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                          getMimeType(context,DATA).equals("3gp") ||
                             getMimeType(context,DATA).equals("3gpp")){
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+//            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+//
+//            play_button.setVisibility(VISIBLE);
+//            audioPlayerContainer.setVisibility(View.GONE);
+//
+//            Glide.with(context)
+//                    .load(DATA)
+//                    .fitCenter()
+//                    .placeholder(R.drawable.image_placeholder)
+//                    .into(imageView);
 
-            play_button.setVisibility(VISIBLE);
-            audioPlayerContainer.setVisibility(View.GONE);
 
-            Glide.with(context)
-                    .load(DATA)
-                    .fitCenter()
-                    .placeholder(R.drawable.image_placeholder)
-                    .into(imageView);
+            //new
+
+            //            imageView.setVisibility(View.VISIBLE);
+            audioPlayerContainer.setVisibility(VISIBLE);
+            audioPlayerContainer.setVideoURI(DATA);
+            audioPlayerContainer.seekTo(0);
+
+            try {
+
+
+//                Glide.with(context)
+//                        .load(DATA)
+//                        .fitCenter()
+//                        .placeholder(R.drawable.image_placeholder)
+//                        .into(imageView);
+                play_button.setVisibility(View.VISIBLE);
+
+
+
+
+                play_button.setOnClickListener(new View.OnClickListener() {
+
+                    @Override
+                    public void onClick(View view) {
+
+                        if(play){
+                            audioPlayerContainer.pause();
+                            play=false;
+                            play_button.setVisibility(View.VISIBLE);
+                        }
+                        else {
+                            audioPlayerContainer.start();
+                            play=true;
+                            play_button.setVisibility(GONE);
+                        }
+                    }
+                });
+
+
+                audioPlayerContainer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                    @Override
+                    public void onCompletion(MediaPlayer mediaPlayer) {
+                        audioPlayerContainer.start();
+                    }
+                });
+
+
+
+                audioPlayerContainer.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if(play){
+                            audioPlayerContainer.pause();
+                            play=false;
+                            play_button.setVisibility(View.VISIBLE);
+                        }
+                        else {
+                            audioPlayerContainer.start();
+                            play=true;
+                            play_button.setVisibility(GONE);
+                        }
+                    }
+                });
+
+
+
+
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
 
 
         }

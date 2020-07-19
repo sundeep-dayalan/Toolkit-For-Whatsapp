@@ -209,7 +209,7 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
     }
 
     public AbstractDataProvider getDataProvider() {
-        return ((DraggableGridExampleActivity) getActivity()).getDataProvider();
+        return ((Broadcaster_ViewFiles) getActivity()).getDataProvider();
     }
 
 //    @Override

@@ -16,6 +16,7 @@
 
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,19 +28,23 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 //import com.h6ah4i.android.example.advrecyclerview.common.data.AbstractDataProvider;
 //import com.h6ah4i.android.example.advrecyclerview.common.fragment.ExampleDataProviderFragment;
 
-public class DraggableGridExampleActivity extends AppCompatActivity {
+public class Broadcaster_ViewFiles extends AppCompatActivity {
     private static final String FRAGMENT_TAG_DATA_PROVIDER = "data provider";
     private static final String FRAGMENT_LIST_VIEW = "list view";
+    public String BROADCASTER_ID;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dg_activity_demo);
-        System.out.println("Hello12345");
+        System.out.println("ID Received: "+BROADCASTER_ID);
+
+        Intent intent = getIntent();
+        BROADCASTER_ID = intent.getStringExtra("broadcaster_id");
 
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
-                    .add(new ExampleDataProviderFragment("12345"), FRAGMENT_TAG_DATA_PROVIDER)
+                    .add(new ExampleDataProviderFragment(BROADCASTER_ID), FRAGMENT_TAG_DATA_PROVIDER)
                     .commit();
             getSupportFragmentManager().beginTransaction()
                     .add(R.id.container, new DraggableGridExampleFragment(), FRAGMENT_LIST_VIEW)
