@@ -48,6 +48,15 @@
         android:layout_alignParentBottom="true"
         />
 
+    <ImageView
+        android:id="@+id/play_btn"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:src="@drawable/play_white"
+        />
+
     <!--        <TextView-->
 <!--            android:id="@+id/grid_caption"-->
 <!--            android:layout_width="match_parent"-->

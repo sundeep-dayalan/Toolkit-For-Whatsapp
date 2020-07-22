@@ -39,6 +39,7 @@ import com.google.gson.JsonObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 import com.viewpagerindicator.CirclePageIndicator;
 
@@ -852,7 +853,10 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
     private void goBackOnSuccess(){
         Toast.makeText(getApplicationContext(),"Added successfully!",Toast.LENGTH_SHORT).show();
-        super.onBackPressed();
+//        super.onBackPressed();
+        Intent intent=new Intent(this, Broadcaster_ViewFiles.class);
+        intent.putExtra("broadcaster_id",BROADCASTER_ID);
+        startActivity(intent);
     }
 
     public  void errorWhileSavingFiles(){

@@ -39,6 +39,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.snackbar.Snackbar;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import org.json.JSONException;
@@ -237,6 +238,14 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
         shareBtn=(Button)getView().findViewById(R.id.share_btn);
         deleteBtn=(Button)getView().findViewById(R.id.delete_btn);
 
+        prevScreenBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(App.getAppContext(),"Prev button clicked",Toast.LENGTH_SHORT).show();
+                getDataProvider().deleteButtonClicked();
+            }
+        });
+
         selectBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -269,15 +278,19 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             @Override
             public void onClick(View view) {
                 if(selectedArray.size()>0){
+                ArrayList<JSONObject> sourceArray=getDataProvider().getSourceJsonArray();
+                ArrayList<JSONObject> shareArray=new ArrayList<JSONObject>();
                     for(int i=0;i<selectedArray.size();i++){
-                        AbstractDataProvider.Data data=getDataProvider().getItem(selectedArray.get(i));
-                        String path= null;
-                        try {
-                            path = (String)((JSONObject)(getDataProvider().getSourceJsonArray().get(selectedArray.get(i)))).get("path");
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                        System.out.println("DataId:"+data.getId()+"  "+data.getImageUri()+"  "+path);
+//                        AbstractDataProvider.Data data=getDataProvider().getItem(selectedArray.get(i));
+//                        String path= null;
+//                        try {
+//                            path = (String)((JSONObject)(getDataProvider().getSourceJsonArray().get(selectedArray.get(i)))).get("path");
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                        }
+//                        System.out.println("DataId:"+data.getId()+"  "+data.getImageUri()+"  "+path);
+                        shareArray.add(sourceArray.get(i));
+                        getDataProvider().deleteButtonClicked();
                     }
 
 //                    Toast.makeText(getContext(),""+data.getId(),Toast.LENGTH_SHORT).show();
@@ -402,4 +415,10 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 //    Abstract Data Provider methods
 
 
+    @Override
+    public void onDestroy() {
+        getDataProvider().deleteButtonClicked();
+        System.out.println("OnDestroy:");
+        super.onDestroy();
+    }
 }

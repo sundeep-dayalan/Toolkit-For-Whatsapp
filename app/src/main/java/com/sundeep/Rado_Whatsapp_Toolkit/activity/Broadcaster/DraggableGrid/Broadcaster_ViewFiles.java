@@ -37,7 +37,7 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dg_activity_demo);
-        System.out.println("ID Received: "+BROADCASTER_ID);
+//        System.out.println("ID Received: "+BROADCASTER_ID);
 
         Intent intent = getIntent();
         BROADCASTER_ID = intent.getStringExtra("broadcaster_id");

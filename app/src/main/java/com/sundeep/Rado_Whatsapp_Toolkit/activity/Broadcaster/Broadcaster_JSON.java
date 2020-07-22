@@ -754,7 +754,7 @@ public class Broadcaster_JSON {
 
     public static ArrayList<JSONObject> getLocalFilesDetailsArrayList(String ID) throws JSONException {
 
-        ID="1595178441631";
+
 
         JSONArray resultArray = null;
         JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
@@ -789,7 +789,6 @@ public class Broadcaster_JSON {
 
 
     public static void deleteBroadcasterFiles(String id,ArrayList<JSONObject> arrayList){
-
         JSONObject Whole_obj= null;
         try {
             Whole_obj = new JSONObject(loadJSONFromAsset());

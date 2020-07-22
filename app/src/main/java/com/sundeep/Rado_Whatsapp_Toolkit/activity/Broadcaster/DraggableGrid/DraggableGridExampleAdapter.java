@@ -24,12 +24,15 @@ import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Slider_Adapter;
 
 import java.util.ArrayList;
 
@@ -66,6 +69,8 @@ class DraggableGridExampleAdapter
         public ImageView mImageView;
         public CheckBox selectCheckBox;
         public RelativeLayout mClickListener;
+        public ImageView mPlayButton;
+
 
         OnGridClickListener onGridClickListener;
         public ArrayList<Integer> selectedArray=new ArrayList<>();
@@ -81,7 +86,7 @@ class DraggableGridExampleAdapter
             mImageView=v.findViewById(R.id.grid_image);
             mClickListener=v.findViewById(R.id.clickListener);
             this.onGridClickListener=onGridClickListener;
-
+            mPlayButton=v.findViewById(R.id.play_btn);
 //            System.out.println("Inside myViewHolder");
 //            this.selectedArray=selectedArray;
 
@@ -169,10 +174,21 @@ class DraggableGridExampleAdapter
         // set text
 //        holder.mImageView.setImageURI(item.getImageUri());
         Glide.with(holder.mImageView.getContext())
-                .load(item.getImageUri().getPath())
+                .load(item.getImageUri())
                 //.override(900, 900)
                 .centerCrop()
                 .into(holder.mImageView);
+
+
+        String mimeType= Broadcaster_Slider_Adapter.getMimeType(App.getAppContext(),item.getImageUri());
+
+        if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp")){
+//            System.out.println("Inside mp4");
+//            caption+=filePath.substring(filePath.lastIndexOf("/")+1);
+            holder.mPlayButton.setVisibility(View.VISIBLE);
+        }else{
+            holder.mPlayButton.setVisibility(View.GONE);
+        }
 
         holder.mCaption.setText(item.getText());
 
@@ -198,6 +214,7 @@ class DraggableGridExampleAdapter
 
         }else{
             holder.selectCheckBox.setVisibility(View.GONE);
+
         }
 
 
@@ -254,6 +271,8 @@ class DraggableGridExampleAdapter
                     }
 //                    holder.onGridClickListener.onGridClick(position);
 //                    System.out.println("Hello12345678");
+                }else {
+                    Toast.makeText(App.getAppContext(),"Clicked:"+position,Toast.LENGTH_SHORT).show();
                 }
             }
         });
