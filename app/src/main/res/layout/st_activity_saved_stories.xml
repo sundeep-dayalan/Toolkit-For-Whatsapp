@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_content"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:transitionName="header"
+    tools:context=".activity.StoriesActivity">
+
+
+    <LinearLayout
+        android:onClick="goBack"
+        android:id="@+id/header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingBottom="10dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginLeft="10dp"
+            android:background="@drawable/back"/>
+        <TextView
+            android:id="@+id/header_text"
+
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textStyle="bold"
+            android:textColor="#000"
+            android:textSize="20sp"
+            android:layout_marginLeft="10dp"
+            android:text="Recent status"/>
+
+
+    </LinearLayout>
+
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:visibility="gone"
+        android:id="@+id/appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/appbar_padding_top"
+        android:theme="@style/AppTheme.AppBarOverlay">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:layout_weight="1"
+            android:background="?attr/colorPrimary"
+            app:layout_scrollFlags="scroll|enterAlwaysCollapsed"
+            app:popupTheme="@style/AppTheme.PopupOverlay"
+            app:title="@string/title_activity_saved_stories">
+
+
+
+        </androidx.appcompat.widget.Toolbar>
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.tabs.TabItem
+                android:id="@+id/tabItem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_image" />
+
+            <com.google.android.material.tabs.TabItem
+                android:id="@+id/tabItem2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_video" />
+
+
+        </com.google.android.material.tabs.TabLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <GridView
+        android:id="@+id/gridView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/header"
+        android:layout_alignEnd="@+id/appbar"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="0dp"
+        android:layout_marginBottom="70dp"
+        android:numColumns="3"
+        android:visibility="gone" />
+
+    <androidx.viewpager.widget.ViewPager
+        android:visibility="visible"
+        android:layout_below="@id/header"
+        android:id="@+id/container"
+        android:layout_marginTop="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="70dp"
+
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+
+
+    <LinearLayout
+        android:id="@+id/control"
+        android:background="@drawable/control"
+        android:layout_width="170dp"
+        android:layout_centerHorizontal="true"
+        android:layout_height="50dp"
+        android:orientation="horizontal"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="0dp">
+
+        <TextView
+            android:onClick="openImageTab"
+            android:layout_width="85dp"
+            android:layout_height="70dp"/>
+
+        <TextView
+            android:onClick="openVideoTab"
+            android:layout_width="85dp"
+            android:layout_height="70dp"/>
+    </LinearLayout>
+
+    <TextView
+        android:onClick="openGridView"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:background="@drawable/grid"
+        android:layout_alignParentBottom="true"
+        android:layout_toLeftOf="@id/control"
+        android:layout_marginRight="20dp"
+        android:layout_marginBottom="10dp"/>
+
+    <TextView
+        android:onClick="openListView"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:background="@drawable/list"
+        android:layout_alignParentBottom="true"
+        android:layout_toRightOf="@id/control"
+        android:layout_marginLeft="20dp"
+        android:layout_marginBottom="10dp"/>
+</RelativeLayout>

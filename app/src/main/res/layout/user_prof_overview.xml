@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="#FFF"
+    android:layout_width="wrap_content"
+    android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:textColor="@color/colorPrimaryDark"
+        android:id="@+id/overview_username"
+        android:paddingTop="10dp"
+        android:text="dskslgslkdg"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:paddingBottom="6dp"
+        android:gravity="center"/>
+
+    <ImageButton
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"
+        android:layout_margin="10dp"
+        android:id="@+id/fave_user_button"
+        android:background="@android:color/transparent"/>
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_below="@id/overview_username"
+        android:id="@+id/overview_image"/>
+
+    <ProgressBar
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:outlineSpotShadowColor="#000"
+        android:id="@+id/loading_overview_image"
+        android:indeterminate="true"/>
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:textColor="@color/colorAccent"
+        android:text="OPEN PROFILE"
+        android:textAlignment="center"
+        android:layout_below="@+id/overview_image"
+        android:id="@+id/overview_button"/>
+
+
+</RelativeLayout>

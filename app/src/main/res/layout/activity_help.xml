@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activity.HelpActivity">
+
+
+    <LinearLayout
+        android:onClick="goBack"
+        android:id="@+id/header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_margin="20dp"
+            android:background="@drawable/back"/>
+        <TextView
+            android:id="@+id/header_text"
+            android:layout_width="100dp"
+            android:layout_height="20dp"
+            android:layout_marginTop="25dp"
+            android:layout_marginLeft="-10dp"
+            android:background="@drawable/home"/>
+
+
+    </LinearLayout>
+
+
+
+    <!--    <android.support.design.widget.AppBarLayout-->
+<!--        android:id="@+id/appbarhowitworks"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:theme="@style/AppTheme.AppBarOverlay">-->
+
+
+<!--        <android.support.v7.widget.Toolbar-->
+<!--            android:id="@+id/toolbarhowitworks"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:background="?attr/colorPrimary"-->
+<!--            android:minHeight="?attr/actionBarSize"-->
+<!--            app:popupTheme="@style/AppTheme.PopupOverlay"-->
+<!--            app:title="@string/help"-->
+<!--            app:titleTextColor="#000"/>-->
+
+<!--    </android.support.design.widget.AppBarLayout>-->
+
+
+    <TextView
+        android:visibility="gone"
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/need_help"
+        android:textColor="@color/colorBlack"
+        android:textSize="30sp"
+        android:textStyle="bold"
+       />
+
+    <Button
+        android:id="@+id/buttonmail"
+        style="@style/mybutton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/send_us_mail"
+        android:layout_below="@id/note"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"/>
+
+    <TextView
+        android:visibility="gone"
+        android:id="@+id/textView9"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="@string/help_note"
+        android:textColor="@color/cd"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/buttonmail" />
+
+
+
+
+
+
+<!--    //working code-->
+
+    <TextView
+        android:id="@+id/note"
+        android:layout_width="300dp"
+        android:layout_marginLeft="20dp"
+        android:layout_height="300dp"
+        android:background="@drawable/help"
+        android:layout_marginTop="90dp"
+        android:layout_alignParentLeft="true"
+        android:layout_centerHorizontal="true"/>
+
+
+
+
+
+
+
+
+</RelativeLayout>

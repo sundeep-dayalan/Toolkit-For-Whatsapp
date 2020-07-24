@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#00695c</color>
+    <color name="colorPrimaryDark">#000000</color>
+    <color name="colorCardview">#000</color>
+    <color name="cd">#06c00d</color>
+    <color name="colorAccent">#00695c</color>
+    <color name="duskYellow">#FFF59D</color>
+    <color name="lightGrey">#E0E0E0</color>
+    <color name="colorpink">#FF4081</color>
+    <color name="colorBlack">#212121</color>
+
+    <color name="aspectRatioNotSelected">#757575</color>
+    <color name="aspectRatioText">#757575</color>
+    <color name="disabledOverlay">#3cffffff</color>
+    <color name="cropiwa_default_overlay_color">#af000000</color>
+    <color name="cropiwa_default_border_color">#f5f5f5</color>
+    <color name="cropiwa_default_corner_color">#f5f5f5</color>
+    <color name="cropiwa_default_grid_color">#fff</color>
+
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="blue_color_picker">#0066FF</color>
+    <color name="brown_color_picker">#AF593E</color>
+    <color name="green_color_picker">#01A368</color>
+    <color name="orange_color_picker">#FF861F</color>
+    <color name="red_color_picker">#ED0A3F</color>
+    <color name="red_orange_color_picker">#FF3F34</color>
+    <color name="sky_blue_color_picker">#76D7EA</color>
+    <color name="violet_color_picker">#8359A3</color>
+    <color name="yellow_color_picker">#FBE870</color>
+    <color name="yellow_green_color_picker">#C5E17A</color>
+    <color name="tool_bg">#151414</color>
+    <color name="semi_black_transparent">#99000000</color>
+
+    <color name="intro_magic_background_color">#373737</color>
+    <color name="intro_manual_background_color">#E64E4E</color>
+    <color name="intro_zoom_background_color">#4E5DE6</color>
+    <color name="infoPageBackgroundColor">#EBEBEB</color>
+
+
+    <color name="inactiveAddButtonColor">#B3B3B3</color>
+    <!--    <color name="infoPageBackgroundColor">#EBEBEB</color>-->
+    <color name="actionBarArrowColor">@color/colorAccent</color>
+
+    <!--Background remover -->
+    <color name="real_black">#b7000000</color>
+    <!--    <color name="white">#FFFFFF</color>-->
+    <color name="Modal">#b7000000</color>
+    <color name="bg_row_background">#ff303e</color>
+    <color name="bg_row_foreground">#fcfcfc</color>
+
+
+    <color name="lightBlue">#4286f4</color>
+    <color name="darkBlue">#3065ba</color>
+    <color name="lightRed">#f44141</color>
+    <color name="darkRed">#cc3939</color>
+
+    <color name="brightGreen">#d6ff00</color>
+
+    <color name="black_transparent">#97000000</color>
+    <color name="white_transparent">#85F8F6F6</color>
+    <color name="insta_background">#e1306c</color>
+    <color name="starColor">#F2B01E</color>
+    <color name="textHintColor">#8cffffff</color>
+    <color name="commentBoxBackground">#E4EDF2</color>
+    <color name="notDescriptionTextColor">#A7A7AF</color>
+
+
+    <color name="bg_item_dragging_active_state">#ffff9999</color>
+    <color name="bg_item_dragging_state">#ffffdddd</color>
+    <color name="bg_item_normal_state">#fff0f0f0</color>
+</resources>

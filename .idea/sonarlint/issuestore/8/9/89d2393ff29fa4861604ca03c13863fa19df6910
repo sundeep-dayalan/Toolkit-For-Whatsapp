@@ -1,0 +1,179 @@
+
+o
+java:S1450O"TRemove the "share" field and declare it as a local variable in the relevant methods.(¹à°ùıÿÿÿÿ
+=
+java:S1659O""Declare "back" on a separate line.(¹à°ùıÿÿÿÿ
+I
+java:S1172ñ"+Remove this unused method parameter "list".(¾ÒÜ”8‰şËÁ¬.
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¹ğºà
+^	java:S125 "<This block of commented-out lines of code should be removed.(ŞÔ—¡üÿÿÿÿ8‰şËÁ¬.
+V	java:S125K"<This block of commented-out lines of code should be removed.(ûß§µşÿÿÿÿ
+Ÿ
+java:S1186û"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(È©±8‰şËÁ¬.
+^	java:S125ş"<This block of commented-out lines of code should be removed.(§Ïºèşÿÿÿÿ8‰şËÁ¬.
+z
+java:S1450["_Remove the "download_history" field and declare it as a local variable in the relevant methods.(„¼Ã¦øÿÿÿÿ
+i
+java:S3776 "RRefactor this method to reduce its Cognitive Complexity from 84 to the 15 allowed.(«ÃÀ÷
+Y	java:S125Ï"<This block of commented-out lines of code should be removed.(¡Õ±š8¾åÌÁ¬.
+Y	java:S125õ"<This block of commented-out lines of code should be removed.(ºÍ·æ8‰şËÁ¬.
+Y	java:S125·"<This block of commented-out lines of code should be removed.(ñ«Î½8‰şËÁ¬.
+d
+java:S1192‹"MDefine a constant instead of duplicating this literal "Share via..." 9 times.(‡ÙÉü
+F
+java:S1148§"#Use a logger to log this exception.(€ÉÔ…ıÿÿÿÿ8‰şËÁ¬.
+k
+java:S1192ç"HDefine a constant instead of duplicating this literal "video/*" 4 times.(¬Ó·µúÿÿÿÿ8‰şËÁ¬.
+^	java:S125É"<This block of commented-out lines of code should be removed.(ñ–àûÿÿÿÿ8¾åÌÁ¬.
+O
+java:S1161}":Add the "@Override" annotation above this method signature(‘­®J
+>
+java:S1659O"#Declare "share" on a separate line.(¹à°ùıÿÿÿÿ
+M
+java:S1066•"/Merge this if statement with the enclosing one.(ñåó¿8‰şËÁ¬.
+^	java:S125Ó"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ8¾åÌÁ¬.
+W	java:S125¦"<This block of commented-out lines of code should be removed.(¸¾…—úÿÿÿÿ
+W	java:S125Æ"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+Y	java:S125×"<This block of commented-out lines of code should be removed.(©šÔ8‰şËÁ¬.
+^	java:S899Í"BDo something with the "boolean" value returned by "createNewFile".(´Î×e8‰şËÁ¬.
+h	java:S116b"NRename this field "TAG" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(êº’»ıÿÿÿÿ
+F
+java:S1148æ"#Use a logger to log this exception.(‰œ‰Õúÿÿÿÿ8‰şËÁ¬.
+^	java:S125Ñ"<This block of commented-out lines of code should be removed.(ñ¥ùšøÿÿÿÿ8‰şËÁ¬.
+n
+java:S1450O"SRemove the "back" field and declare it as a local variable in the relevant methods.(¹à°ùıÿÿÿÿ
+f
+java:S2259³"I"NullPointerException" will be thrown when invoking method "saveImage()".(’î²>8‰şËÁ¬.
+o
+java:S1854¼"LRemove this useless assignment to local variable "dialogPermissionListener".(™ƒÅãıÿÿÿÿ8‰şËÁ¬.
+?
+java:S1659O"$Declare "delete" on a separate line.(¹à°ùıÿÿÿÿ
+N
+java:S1172¼"+Remove this unused method parameter "args".(¸Ø”‰øÿÿÿÿ8‰şËÁ¬.
+M
+java:S5411"*Use the primitive boolean expression here.(™”şÿÿÿÿ8ÚñÄé¬.
+@
+java:S1068`"*Remove this unused "adView" private field.(Ë®ÓŞ
+^	java:S125Ç"<This block of commented-out lines of code should be removed.(‘ÚŸÌøÿÿÿÿ8¾åÌÁ¬.
+X	java:S125Ë"<This block of commented-out lines of code should be removed.(ÕÉ  8¾åÌÁ¬.
+^	java:S125è"<This block of commented-out lines of code should be removed.(·¸å•ÿÿÿÿÿ8‰şËÁ¬.
+]	java:S899—";Do something with the "boolean" value returned by "delete".(²Œ­ûÿÿÿÿ8‰şËÁ¬.
+N
+java:S1172¸"+Remove this unused method parameter "args".(¸Ø”‰øÿÿÿÿ8‰şËÁ¬.
+I
+java:S1172"+Remove this unused method parameter "list".(¾ÒÜ”8‰şËÁ¬.
+l
+java:S4042‘"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(‡÷À8‰şËÁ¬.
+R	java:S125¦"<This block of commented-out lines of code should be removed.(ÛîÅ
+O
+java:S1153”"1Directly append the argument of String.valueOf().(§ À8‰şËÁ¬.
+I
+java:S1168è"+Return an empty collection instead of null.(¥¹ï8‰şËÁ¬.
+F	java:S108Ä")Either remove or fill this block of code.(”ı¾8‰şËÁ¬.
+I
+java:S1168Æ"+Return an empty collection instead of null.(¥¹ï8‰şËÁ¬.
+Q	java:S125°"<This block of commented-out lines of code should be removed.(íäÁm
+K
+java:S1066„"/Merge this if statement with the enclosing one.(Ó¸ø¥ıÿÿÿÿ
+Y	java:S125Î"<This block of commented-out lines of code should be removed.(©ÀÕÖ8‰şËÁ¬.
+r
+java:S1450V"\Remove the "storyListener" field and declare it as a local variable in the relevant methods.(òÜä÷
+F	java:S108Š")Either remove or fill this block of code.(”ı¾8‰şËÁ¬.
+I
+java:S1168Œ"+Return an empty collection instead of null.(¥¹ï8‰şËÁ¬.
+^	java:S125Â"<This block of commented-out lines of code should be removed.(øÆ„øÿÿÿÿ8‰şËÁ¬.
+Y	java:S125í"<This block of commented-out lines of code should be removed.(¯ø”ù8‰şËÁ¬.
+^	java:S125»"<This block of commented-out lines of code should be removed.(—á­„ÿÿÿÿÿ8‰şËÁ¬.
+F
+java:S1066‚"/Merge this if statement with the enclosing one.(å¢ää
+m
+java:S1192ö"JDefine a constant instead of duplicating this literal "itemCount" 3 times.(ÅÚßÁşÿÿÿÿ8‰şËÁ¬.
+F
+java:S1148Ï"#Use a logger to log this exception.(€ÉÔ…ıÿÿÿÿ8‰şËÁ¬.
+F	java:S108")Either remove or fill this block of code.(Æ·Ëô8‰şËÁ¬.
+t
+java:S1192"VDefine a constant instead of duplicating this literal "Something went wrong." 4 times.(òÈ©‰8‰şËÁ¬.
+Y	java:S125á"<This block of commented-out lines of code should be removed.(²Òï8‰şËÁ¬.
+Y	java:S125µ"<This block of commented-out lines of code should be removed.(Àªâ˜8‰şËÁ¬.
+F
+java:S1148­"#Use a logger to log this exception.(€ÉÔ…ıÿÿÿÿ8‰şËÁ¬.
+o	java:S101¤"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ğéª¤ûÿÿÿÿ8‰şËÁ¬.
+d
+java:S1192ƒ"FDefine a constant instead of duplicating this literal "title" 4 times.(à‰ÅÓ8‰şËÁ¬.
+Y	java:S125Ú"<This block of commented-out lines of code should be removed.(Ó¦¿ˆ8‰şËÁ¬.
+l
+java:S2095Ö"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(•¿–8‰şËÁ¬.
+?
+java:S1659O"$Declare "repost" on a separate line.(¹à°ùıÿÿÿÿ
+i
+java:S1450a"SRemove the "view" field and declare it as a local variable in the relevant methods.(ØÊ»¶
+¤
+java:S1186İ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(”Å¾Šıÿÿÿÿ8‰şËÁ¬.
+X	java:S899‘";Do something with the "boolean" value returned by "delete".(‡÷À8‰şËÁ¬.
+B
+java:S1068b"'Remove this unused "TAG" private field.(êº’»ıÿÿÿÿ
+W	java:S125²"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+`
+java:S1481¼"=Remove this unused "dialogPermissionListener" local variable.(™ƒÅãıÿÿÿÿ8‰şËÁ¬.
+^	java:S125Á"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ8‰şËÁ¬.
+M
+java:S5411"*Use the primitive boolean expression here.( ÔúÌøÿÿÿÿ8‰şËÁ¬.
+l
+java:S1192‰"VDefine a constant instead of duplicating this literal "com.instagram.android" 5 times.(µ˜¿~
+p
+java:S1450O"URemove the "repost" field and declare it as a local variable in the relevant methods.(¹à°ùıÿÿÿÿ
+^	java:S125Ë"<This block of commented-out lines of code should be removed.(ä›–ğıÿÿÿÿ8‰şËÁ¬.
+a
+java:S1192‡"JDefine a constant instead of duplicating this literal "image/png" 6 times.(ƒµÙì
+^	java:S125«"<This block of commented-out lines of code should be removed.(âè“µşÿÿÿÿ8‰şËÁ¬.
+^	java:S125Ë"<This block of commented-out lines of code should be removed.(ñ¥ùšøÿÿÿÿ8‰şËÁ¬.
+I
+java:S1172É"+Remove this unused method parameter "list".(¾ÒÜ”8‰şËÁ¬.
+W	java:S125­"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+N
+java:S1172‡"+Remove this unused method parameter "args".(¸Ø”‰øÿÿÿÿ8‰şËÁ¬.
+Y	java:S125Ö"<This block of commented-out lines of code should be removed.(ñ±™Œ8‰şËÁ¬.
+Y	java:S125Ş"<This block of commented-out lines of code should be removed.(ëş´ì8‰şËÁ¬.
+¤
+java:S1186Å"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ô¸™ûÿÿÿÿ8‰şËÁ¬.
+Y	java:S125Î"<This block of commented-out lines of code should be removed.(ßÕ£8‰şËÁ¬.
+I
+java:S1659[".Declare "download_history" on a separate line.(„¼Ã¦øÿÿÿÿ
+W
+java:S1874¶"4Remove this use of "SimpleTarget"; it is deprecated.(ƒòªæüÿÿÿÿ8‰şËÁ¬.
+R	java:S125¿"<This block of commented-out lines of code should be removed.(ï‚ÇË
+¤
+java:S1186¥"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ô¸™ûÿÿÿÿ8‰şËÁ¬.
+R
+java:S3985ø"/Remove this unused private "RepostVideo" class.(İïÉııÿÿÿÿ8‰şËÁ¬.
+^	java:S125²"<This block of commented-out lines of code should be removed.(âè“µşÿÿÿÿ8‰şËÁ¬.
+^	java:S125È"<This block of commented-out lines of code should be removed.(×§ŠÕüÿÿÿÿ8‰şËÁ¬.
+Y	java:S125Ô"<This block of commented-out lines of code should be removed.(Ò€™œ8‰şËÁ¬.
+F
+java:S1148™"#Use a logger to log this exception.(€ÉÔ…ıÿÿÿÿ8‰şËÁ¬.
+R	java:S125µ"<This block of commented-out lines of code should be removed.(ªÔ¥‰
+W	java:S125«"<This block of commented-out lines of code should be removed.(ò‚¹ùÿÿÿÿ
+D
+java:S1075”"&Remove this hard-coded path-delimiter.(§ À8‰şËÁ¬.
+W	java:S125Ä"<This block of commented-out lines of code should be removed.(Éù¤²ıÿÿÿÿ
+^	java:S125¨"<This block of commented-out lines of code should be removed.(İ‰Ò¸üÿÿÿÿ8‰şËÁ¬.
+M
+java:S5411Ï"*Use the primitive boolean expression here.( ÔúÌøÿÿÿÿ8‰şËÁ¬.
+p
+java:S3776"RRefactor this method to reduce its Cognitive Complexity from 22 to the 15 allowed.(¤‡í¢8‰şËÁ¬.
+F	java:S108¿")Either remove or fill this block of code.(å˜’Š8‰şËÁ¬.
+t
+java:S1450_"YRemove the "cachedFile" field and declare it as a local variable in the relevant methods.(–ãˆÑúÿÿÿÿ
+M
+java:S5411”"*Use the primitive boolean expression here.( ÔúÌøÿÿÿÿ8‰şËÁ¬.
+¤
+java:S1186ø"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ô¸™ûÿÿÿÿ8‰şËÁ¬.
+Y	java:S125ä"<This block of commented-out lines of code should be removed.(¸Ù¯£8‰şËÁ¬.
+u	java:S116["[Rename this field "download_history" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„¼Ã¦øÿÿÿÿ
+p
+java:S1450O"URemove the "delete" field and declare it as a local variable in the relevant methods.(¹à°ùıÿÿÿÿ
+q
+java:S2095š"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(îÂÆÓÿÿÿÿÿ8‰şËÁ¬.
+^	java:S125ä"<This block of commented-out lines of code should be removed.(êŠííùÿÿÿÿ8‰şËÁ¬.
+q
+java:S4042—"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(²Œ­ûÿÿÿÿ8‰şËÁ¬.
