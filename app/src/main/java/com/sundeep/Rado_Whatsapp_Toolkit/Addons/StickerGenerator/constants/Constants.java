@@ -44,5 +44,7 @@ public class Constants {
 
   public final static String VIDEOTRIMMER_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/Video Trimmer/";
 
+  public final static String BROADCASTER_MESSAGE_ICON_FILE=Environment.getExternalStorageDirectory()+"/Rado/.temp/BroadcasterRecords/message_icon.png";
+
 
 }

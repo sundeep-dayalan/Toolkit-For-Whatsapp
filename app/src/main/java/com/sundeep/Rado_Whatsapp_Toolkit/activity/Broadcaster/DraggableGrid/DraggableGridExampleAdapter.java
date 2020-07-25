@@ -195,7 +195,20 @@ class DraggableGridExampleAdapter
             holder.mPlayButton.setVisibility(View.GONE);
         }
 
-        holder.mCaption.setText(item.getText());
+        if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp")
+                || mimeType.equals("wmv") ||
+        mimeType.equals("jpg") || mimeType.equals("jpeg") || mimeType.equals("gif") ||
+                mimeType.equals("png") || mimeType.equals("webp"))
+        {
+                // do nothing for image and videoFiles  Text message also comes under this(png)
+            holder.fileName_layout.setVisibility(View.GONE);
+        }else{
+
+            holder.fileName_layout.setVisibility(View.VISIBLE);
+            holder.mCaption.setText(item.getText());
+
+        }
+
 
         // set background resource (target view ID: container)
         final DraggableItemState dragState = holder.getDragState();

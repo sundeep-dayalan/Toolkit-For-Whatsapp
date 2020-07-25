@@ -17,6 +17,8 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
@@ -54,6 +56,7 @@ import com.github.florent37.singledateandtimepicker.dialog.SingleDateAndTimePick
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
@@ -64,6 +67,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.DateFormat;
 import java.text.DateFormatSymbols;
@@ -219,7 +224,24 @@ public class Broadcaster extends AppCompatActivity {
         enableSwipeToDeleteAndUndo();
 
         swipeDownListener();
+
+        //adding textmessage logo used for broadcaster
+
+        File file = new File(Constants.BROADCASTER_MESSAGE_ICON_FILE);
+
+
+        File dir = new File(Constants.BROADCASTER_RECORDS_JSON_FILE);
+
+        if (!file.exists()) {
+            Bitmap bm = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
+          saveBitmapToFile(dir,"message_icon.png",bm,Bitmap.CompressFormat.PNG,100);
+        }
+
+
+
+
     }
+
 
 
 
@@ -1912,6 +1934,34 @@ public class Broadcaster extends AppCompatActivity {
         return result;
 
 
+    }
+
+    boolean saveBitmapToFile(File dir, String fileName, Bitmap bm,
+                             Bitmap.CompressFormat format, int quality) {
+
+        File imageFile = new File(dir,fileName);
+
+        FileOutputStream fos = null;
+        try {
+            fos = new FileOutputStream(imageFile);
+
+            bm.compress(format,quality,fos);
+
+            fos.close();
+
+            return true;
+        }
+        catch (IOException e) {
+            e.printStackTrace();
+            if (fos != null) {
+                try {
+                    fos.close();
+                } catch (IOException e1) {
+                    e1.printStackTrace();
+                }
+            }
+        }
+        return false;
     }
 
 

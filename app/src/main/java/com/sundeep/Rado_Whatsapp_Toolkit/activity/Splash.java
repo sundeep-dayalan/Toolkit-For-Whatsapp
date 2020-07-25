@@ -4,6 +4,7 @@ import android.Manifest;
 import android.animation.ObjectAnimator;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.os.Build;
 
@@ -14,6 +15,10 @@ import android.view.View;
 import android.widget.TextView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 
 public class Splash extends AppCompatActivity {
     TextView logo,desc;

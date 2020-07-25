@@ -39,6 +39,7 @@ import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -206,13 +207,13 @@ public class Broadcast_Viewer extends AppCompatActivity {
 //                InputStream is = am.open(foldername+"/"+filename)
 //                Bitmap myNewImage = BitmapFactory.decodeStream(is);
 
-                Bitmap myLogo = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.delete_icon);
+               // Bitmap myLogo = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
 //                Uri uri = Uri.parse("android.resource://" + getPackageName() + "/" + R.drawable.addfiles);
 
                 FILES.clear();
-                FILES.add(getImageUri(myLogo, Bitmap.CompressFormat.PNG,100));
+               // FILES.add(getImageUri(myLogo, Bitmap.CompressFormat.PNG,100));
 
-
+                FILES.add(Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE)));
                 System.out.println("temp_localFilePaths CREATED: \n"+temp_localFilePaths.toString());
             }catch (Exception e){
                 e.printStackTrace();
@@ -345,7 +346,21 @@ public class Broadcast_Viewer extends AppCompatActivity {
             for(int i=0;i<temp_localFilePaths.length();i++){
                 singleObject=temp_localFilePaths.getJSONObject(i);
                 String filePath=singleObject.getString("path");
-                FILES.add(Uri.fromFile(new File(filePath)));
+
+                if(TextUtils.isEmpty(filePath.trim())){
+
+                   // Uri  uri= Uri.parse("android.resource://" + App.getAppContext().getPackageName() + "/" + R.drawable.message_icon);
+
+                   // FILES.add(uri);
+
+                  //  Bitmap messageIcon = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
+
+                    FILES.add(Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE)));
+
+                }else{
+                    FILES.add(Uri.fromFile(new File(filePath)));
+                }
+
                 //FILES.add(Uri.parse(new File(filePath).toString()));
 
                 //System.out.println("FILE to URI Convertion: "+FILES.get(i).toString());
@@ -943,6 +958,10 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
             try {
                 Broadcaster_JSON.addLocalFiles(BROADCASTER_ID,temp_localFilePaths);
+
+                if( ! (isTextMessageAdderMode() )){
+                    Broadcaster_JSON.addDriveFiles(BROADCASTER_ID,temp_localFilePaths);
+                }
             }catch (Exception e){
                 e.printStackTrace();
                 System.out.println("Error Saving JSON!\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");

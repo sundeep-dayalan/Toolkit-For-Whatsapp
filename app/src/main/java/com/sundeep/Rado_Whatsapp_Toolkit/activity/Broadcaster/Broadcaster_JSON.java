@@ -1,5 +1,6 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
+import android.text.TextUtils;
 import android.util.Log;
 
 import com.google.gson.JsonArray;
@@ -557,7 +558,7 @@ public class Broadcaster_JSON {
 
         JSONObject broadcastObject=new JSONObject();
         JSONArray broadcastObject_arr_local=new JSONArray();
-        JSONArray broadcastObject_arr_drive=new JSONArray();
+       // JSONArray broadcastObject_arr_drive=new JSONArray();
 
         JSONObject fileObject=new JSONObject();
 
@@ -565,7 +566,7 @@ public class Broadcaster_JSON {
         {
             broadcastObject=broadcasts.getJSONObject(i);
             broadcastObject_arr_local=broadcastObject.getJSONArray("localFilePaths");
-            broadcastObject_arr_drive=broadcastObject.getJSONArray("yetToBackupFilePaths");
+           // broadcastObject_arr_drive=broadcastObject.getJSONArray("yetToBackupFilePaths");
 
             if(broadcastObject.getString("id").equals(broadcasterID)){
 
@@ -576,6 +577,68 @@ public class Broadcaster_JSON {
                 for(int j=0;j<files_captions.length();j++){
                     fileObject=files_captions.getJSONObject(j);
                     broadcastObject_arr_local.put(fileObject);
+                   // broadcastObject_arr_drive.put(fileObject);
+                }
+            }
+        }
+
+        System.out.println("AFTER: "+broadcastObject.toString());
+        Whole_obj.put("broadcasts", broadcasts);
+
+//        File file;
+//
+//        file=new File(FILE_LOCATION+FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
+
+        try {
+            encryptAndSave(Whole_obj.toString());
+            System.out.println("Encrypted and added \n");
+        } catch (Exception ex) {
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
+
+    }
+
+    public static void addDriveFiles(String broadcasterID , JSONArray files_captions) throws JSONException, IOException {
+
+        boolean alreadyPresent=false;
+
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        JSONArray broadcasts= Whole_obj.getJSONArray("broadcasts");
+
+        int available_broadcasts=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray categories_arr= Whole_obj.getJSONArray("categories");
+
+        JSONObject broadcastObject=new JSONObject();
+        //JSONArray broadcastObject_arr_local=new JSONArray();
+        JSONArray broadcastObject_arr_drive=new JSONArray();
+
+        JSONObject fileObject=new JSONObject();
+
+        for( int i=0 ; i<available_broadcasts ;i++)
+        {
+            broadcastObject=broadcasts.getJSONObject(i);
+           // broadcastObject_arr_local=broadcastObject.getJSONArray("localFilePaths");
+            broadcastObject_arr_drive=broadcastObject.getJSONArray("yetToBackupFilePaths");
+
+            if(broadcastObject.getString("id").equals(broadcasterID)){
+
+                System.out.println("ADD LOCAL FILE PATHS");
+
+                System.out.println("BEFORE: "+broadcastObject.toString());
+
+                for(int j=0;j<files_captions.length();j++){
+                    fileObject=files_captions.getJSONObject(j);
+                   // broadcastObject_arr_local.put(fileObject);
                     broadcastObject_arr_drive.put(fileObject);
                 }
             }
@@ -705,23 +768,32 @@ public class Broadcaster_JSON {
                     localObject=broadcastObject_arr_local.getJSONObject(j);
 
                     String filePath=localObject.getString("path");
-                    System.out.println("DELETE LOCAFILES: path: "+filePath);
-                    File file=new File(filePath);
 
-                    if( ! file.exists()){
-                        broadcastObject_arr_local.remove(j);
+                    if( ! ( TextUtils.isEmpty(filePath.trim()) ) ){
+
+                        System.out.println("DELETE LOCAFILES: path: "+filePath);
+                        File file=new File(filePath);
+
+                        if( ! file.exists()){
+                            broadcastObject_arr_local.remove(j);
+                        }
                     }
+
                 }
 
             for(int k=broadcastObject_arr_drive.length()-1; k!=-1; k--){
                 driveObject=broadcastObject_arr_drive.getJSONObject(k);
 
                 String filePath=driveObject.getString("path");
-                File file=new File(filePath);
 
-                if( ! file.exists()){
-                    broadcastObject_arr_drive.remove(k);
+                if( ! ( TextUtils.isEmpty(filePath.trim()) ) ){
+                    File file=new File(filePath);
+
+                    if( ! file.exists()){
+                        broadcastObject_arr_drive.remove(k);
+                    }
                 }
+
             }
 
 
