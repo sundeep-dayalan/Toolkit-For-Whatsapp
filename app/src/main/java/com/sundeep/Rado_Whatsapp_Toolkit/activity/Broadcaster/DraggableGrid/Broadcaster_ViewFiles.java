@@ -61,7 +61,6 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
 
     public AbstractDataProvider getDataProvider() {
         final Fragment fragment = getSupportFragmentManager().findFragmentByTag(FRAGMENT_TAG_DATA_PROVIDER);
-        assert fragment != null;
         return ((ExampleDataProviderFragment) fragment).getDataProvider();
     }
 
@@ -69,6 +68,12 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
     public void onBackPressed() {
 //       Intent in =new Intent(getApplicationContext(), Broadcaster.class);
 //       startActivity(in);
+
+        try{
+            getDataProvider().deleteButtonClicked();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
 
         startActivity(new Intent(this, Broadcaster.class));
         Animatoo.animateSlideRight(this);  //fire the zoom animation

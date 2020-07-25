@@ -225,6 +225,8 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                     intent.putExtra("broadcaster_id", DATA_Id);
                     holder.itemView.getContext().startActivity(intent);
 
+                    Broadcaster.isSearching=false;
+
                     System.out.println("Sending ID: "+DATA_Id);
                 }
             });

@@ -49,6 +49,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
 import com.wang.avi.AVLoadingIndicatorView;
 
 import org.json.JSONException;
@@ -96,8 +97,12 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
     //TextView addFiles;
     private ArrayList<Uri> FILES = new ArrayList<>();
     //AVLoadingIndicatorView filepicker_avi;
-    //TextView no_files_found_info;
+    TextView no_files_found_info;
     TitleFAB addMessage, addMediaFiles;
+    TextView backupFiles;
+    RelativeLayout toolbar;
+    FABsMenu fabs_menu;
+
 
     private static final int FILES_PICK_REQUEST = 53;
 
@@ -146,7 +151,7 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
         mRecyclerViewDragDropManager.setDraggingItemRotation(15.0f);
 
         //adapter
-        final DraggableGridExampleAdapter myItemAdapter = new DraggableGridExampleAdapter(getDataProvider(),this);
+        final DraggableGridExampleAdapter myItemAdapter = new DraggableGridExampleAdapter(getDataProvider(),this,getContext());
         mAdapter = myItemAdapter;
 
 
@@ -266,11 +271,26 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
         customFont_M =  Typeface.createFromAsset(getContext().getAssets(),  "fonts/googlesans_regular.ttf");
         headerText.setTypeface(gothicBold);
         share_all_btn=getView().findViewById(R.id.share_all_btn);
+        backupFiles=getView().findViewById(R.id.backupFiles);
+        fabs_menu=getView().findViewById(R.id.fabs_menu);
+
         //addFiles=getView().findViewById(R.id.addFiles);
 //        filepicker_avi=getView().findViewById(R.id.filepicker_avi);
 //        filepicker_avi.show();
-//        no_files_found_info=getView().findViewById(R.id.no_files_found_info);
-//        no_files_found_info.setTypeface(customFont_L);
+        no_files_found_info=getView().findViewById(R.id.no_files_found_info);
+        no_files_found_info.setTypeface(customFont_M);
+        toolbar=getView().findViewById(R.id.toolbar);
+
+        System.out.println("Item Count: "+ExampleDataProvider.itemsCount);
+
+        if(ExampleDataProvider.itemsCount==0){
+            no_files_found_info.setVisibility(View.VISIBLE);
+            toolbar.setVisibility(View.GONE);
+        }
+        else {
+            no_files_found_info.setVisibility(View.GONE);
+            toolbar.setVisibility(View.VISIBLE);
+        }
 
         addMessage=getView().findViewById(R.id.addMessage);
         addMediaFiles=getView().findViewById(R.id.addFiles);
@@ -279,7 +299,11 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             @Override
             public void onClick(View view) {
                 //Toast.makeText(App.getAppContext(),"Prev button clicked",Toast.LENGTH_SHORT).show();
-//                getDataProvider().deleteButtonClicked();
+//                try{
+//                    getDataProvider().deleteButtonClicked();
+//                }catch (Exception e){
+//                    e.printStackTrace();
+//                }
 //                Intent in =new Intent(getContext(), Broadcaster.class);
 //                startActivity(in);
 
@@ -292,6 +316,12 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             @Override
             public void onClick(View view) {
                 selectButtonAction();
+
+//                try{
+//                    getDataProvider().deleteButtonClicked();  //to save position
+//                }catch (Exception e){
+//                    e.printStackTrace();
+//                }
             }
         });
 
@@ -332,7 +362,11 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 //                        }
 //                        System.out.println("DataId:"+data.getId()+"  "+data.getImageUri()+"  "+path);
                         shareArray.add(sourceArray.get(i));
-                        getDataProvider().deleteButtonClicked();
+//                        try{
+//                            getDataProvider().deleteButtonClicked();
+//                        }catch (Exception e){
+//                            e.printStackTrace();
+//                        }
                     }
 
 //                    Toast.makeText(getContext(),""+data.getId(),Toast.LENGTH_SHORT).show();
@@ -347,13 +381,28 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             public void onClick(View view) {
                 System.out.println("Before sort:"+selectedArray);
                 deleteButtonAction();
-                getDataProvider().deleteButtonClicked();
+
+                try{
+                    getDataProvider().deleteButtonClicked();
+                }catch (Exception e){
+                 e.printStackTrace();
+                }
+
+
+
             }
         });
 
         share_all_btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+//
+//                try{
+//                    getDataProvider().deleteButtonClicked();  //to save position
+//                }catch (Exception e){
+//                    e.printStackTrace();
+//                }
 
             }
         });
@@ -365,6 +414,14 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
                 try{
 
                     //addFiles.setVisibility(View.GONE);
+
+//                    try{
+//                        getDataProvider().deleteButtonClicked();  //to save position
+//                    }catch (Exception e){
+//                        e.printStackTrace();
+//                    }
+
+                    fabs_menu.collapse();
 
                     Intent intent = new Intent();
                     intent.setType("*/*");
@@ -389,6 +446,14 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 
                     //addFiles.setVisibility(View.GONE);
 
+//                    try{
+//                        getDataProvider().deleteButtonClicked();   //to save position
+//                    }catch (Exception e){
+//                        e.printStackTrace();
+//                    }
+
+
+                    fabs_menu.collapse();
 
 
                     Intent intent = new Intent(getContext(), Broadcast_Viewer.class);
@@ -404,6 +469,23 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 
             }
         });
+
+
+        backupFiles.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                openBackupBottomFragment();
+            }
+        });
+
+
+
+    }
+
+    void openBackupBottomFragment(){
+        Broadcaster_Backup_BTM_FRGMNT bottom_fragment_backup=new Broadcaster_Backup_BTM_FRGMNT();
+        bottom_fragment_backup.show(getActivity().getSupportFragmentManager(), bottom_fragment_backup.getTag());
     }
 
     void selectButtonAction(){
@@ -506,6 +588,16 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             sourceArray.remove((int)(selectedArray.get(i)));
         }
         System.out.println("SourceArraySize:"+sourceArray.size());
+
+        if(sourceArray.size()==0){
+            no_files_found_info.setVisibility(View.VISIBLE);
+            toolbar.setVisibility(View.GONE);
+        }
+        else {
+            no_files_found_info.setVisibility(View.GONE);
+            toolbar.setVisibility(View.VISIBLE);
+        }
+
         getDataProvider().setSourceJsonArray(sourceArray);
         cancelButtonAction();
     }
@@ -516,7 +608,11 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 
     @Override
     public void onDestroy() {
-       // getDataProvider().deleteButtonClicked();
+//        try{
+//            getDataProvider().deleteButtonClicked();
+//        }catch (Exception e){
+//            e.printStackTrace();
+//        }
         System.out.println("OnDestroy:");
         super.onDestroy();
     }
@@ -590,6 +686,8 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
         else {
             Log.d("NOT PICKED", "result code "+requestCode);
             //addFiles.setVisibility(View.VISIBLE);
+
+            fabs_menu.collapse();
         }
     }
 

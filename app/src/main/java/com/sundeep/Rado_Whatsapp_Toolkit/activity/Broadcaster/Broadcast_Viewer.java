@@ -70,6 +70,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
     public int currentPage = 0;
      int NUM_PAGES = 0;
     private ArrayList<Uri> FILES = new ArrayList<>();
+    public ArrayList<Integer> textMessagePositions = new ArrayList<>();
     public String broadcasterID="1593885043163";
     public JSONArray temp_localFilePaths=new JSONArray();;
 
@@ -263,6 +264,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
         protected Long doInBackground(String... paths) {
 
             try{
+                textMessagePositions.clear();
                 getFileUrisFromJsonObject();
             }catch (Exception e){
                 e.printStackTrace();
@@ -356,6 +358,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
                   //  Bitmap messageIcon = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
 
                     FILES.add(Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE)));
+                    textMessagePositions.add(i);
 
                 }else{
                     FILES.add(Uri.fromFile(new File(filePath)));
@@ -575,6 +578,20 @@ public class Broadcast_Viewer extends AppCompatActivity {
                 }else{
 
                     add_caption.setText("View message");
+                }
+            }
+
+            if(isBroadcastViewerMode()){
+                if(textMessagePositions.contains(index)){
+
+                    if(caption.trim().equals("") || caption==null){
+
+                        add_caption.setText("Add message...");
+
+                    }else{
+
+                        add_caption.setText("View message");
+                    }
                 }
             }
 

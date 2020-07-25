@@ -737,64 +737,73 @@
 
 
 
+            <TextView
+                android:onClick="addNewBroadcaster"
+                android:id="@+id/addBroadcaster"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_margin="20dp"
+                android:background="@drawable/addfiles"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentEnd="true"/>
 
 
 
-    <jahirfiquitiva.libs.fabsmenu.FABsMenuLayout
-        android:id="@+id/FAB_BTN"
-        android:visibility="visible"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        fab:fabs_menu_overlayColor="#4d000000"
-        fab:fabs_menu_clickableOverlay="true">
+<!--    <jahirfiquitiva.libs.fabsmenu.FABsMenuLayout-->
+<!--        android:id="@+id/FAB_BTN"-->
+<!--        android:visibility="visible"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        fab:fabs_menu_overlayColor="#4d000000"-->
+<!--        fab:fabs_menu_clickableOverlay="true">-->
 
-        <jahirfiquitiva.libs.fabsmenu.FABsMenu
-            android:id="@+id/fabs_menu"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:clipChildren="false"
-            fab:fab_menuMargins="16dp"
-            fab:fab_moreButtonPlusIcon="@drawable/add_white"
-            fab:fab_moreButtonBackgroundColor="#02C854"
-            fab:fab_moreButtonRippleColor="#C4D0D3"
-            fab:fab_moreButtonSize="normal"
-            fab:fab_labelsPosition="left"
-            fab:fab_expandDirection="up">
+<!--        <jahirfiquitiva.libs.fabsmenu.FABsMenu-->
+<!--            android:id="@+id/fabs_menu"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_gravity="bottom|end"-->
+<!--            android:clipChildren="false"-->
+<!--            fab:fab_menuMargins="16dp"-->
+<!--            fab:fab_moreButtonPlusIcon="@drawable/add_white"-->
+<!--            fab:fab_moreButtonBackgroundColor="#02C854"-->
+<!--            fab:fab_moreButtonRippleColor="#C4D0D3"-->
+<!--            fab:fab_moreButtonSize="normal"-->
+<!--            fab:fab_labelsPosition="left"-->
+<!--            fab:fab_expandDirection="up">-->
 
-            <!-- This is the item that appears at the top of the menu -->
-            <jahirfiquitiva.libs.fabsmenu.TitleFAB
-                android:visibility="gone"
-                android:id="@+id/FAB_messagebroadcast"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                fab:srcCompat="@drawable/message_logo_white"
-                android:scaleType="center"
-                fab:fabSize="normal"
-                fab:backgroundTint="#02C854"
-                fab:rippleColor="@color/colorAccent"
-                fab:fab_title="Message Broadcast"
-                fab:fab_enableTitleClick="true"
-                fab:fab_title_backgroundColor="#02C854"
-                fab:fab_title_textColor="#FFF"/>
+<!--            &lt;!&ndash; This is the item that appears at the top of the menu &ndash;&gt;-->
+<!--            <jahirfiquitiva.libs.fabsmenu.TitleFAB-->
+<!--                android:visibility="gone"-->
+<!--                android:id="@+id/FAB_messagebroadcast"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                fab:srcCompat="@drawable/message_logo_white"-->
+<!--                android:scaleType="center"-->
+<!--                fab:fabSize="normal"-->
+<!--                fab:backgroundTint="#02C854"-->
+<!--                fab:rippleColor="@color/colorAccent"-->
+<!--                fab:fab_title="Message Broadcast"-->
+<!--                fab:fab_enableTitleClick="true"-->
+<!--                fab:fab_title_backgroundColor="#02C854"-->
+<!--                fab:fab_title_textColor="#FFF"/>-->
 
-            <jahirfiquitiva.libs.fabsmenu.TitleFAB
-                android:id="@+id/FAB_statusbroadcast"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                fab:srcCompat="@drawable/status_logo_white"
-                fab:fabSize="mini"
-                fab:backgroundTint="#02C854"
-                fab:rippleColor="@color/colorAccent"
-                fab:fab_enableTitleClick="true"
-                fab:fab_title="Add new broadcast"
-                fab:fab_title_backgroundColor="#02C854"
-                fab:fab_title_textColor="@android:color/white"/>
+<!--            <jahirfiquitiva.libs.fabsmenu.TitleFAB-->
+<!--                android:id="@+id/FAB_statusbroadcast"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                fab:srcCompat="@drawable/status_logo_white"-->
+<!--                fab:fabSize="mini"-->
+<!--                fab:backgroundTint="#02C854"-->
+<!--                fab:rippleColor="@color/colorAccent"-->
+<!--                fab:fab_enableTitleClick="true"-->
+<!--                fab:fab_title="Add new broadcast"-->
+<!--                fab:fab_title_backgroundColor="#02C854"-->
+<!--                fab:fab_title_textColor="@android:color/white"/>-->
 
 
 
-        </jahirfiquitiva.libs.fabsmenu.FABsMenu>
-    </jahirfiquitiva.libs.fabsmenu.FABsMenuLayout>
+<!--        </jahirfiquitiva.libs.fabsmenu.FABsMenu>-->
+<!--    </jahirfiquitiva.libs.fabsmenu.FABsMenuLayout>-->
 
     <TextView
         android:visibility="gone"

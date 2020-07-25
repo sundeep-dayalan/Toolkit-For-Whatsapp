@@ -794,4 +794,12 @@ Go to navigation bar. Click on \"Download Post\".\n\n
 
     <string name="AutostartNotSupported"><h1 style="text-align:center;">Handset not supported</h1>\n\n
         Try enabling Autostart, Notification permission and disabling battery saver in Settings</string>
+
+    <string name="backup_head">Backup your files \nto Google drive</string>
+
+    <string name="backup_note_positive">Files are safe</string>
+
+    <string name="backup_note_inProgess">Backup in progress..</string>
+
+    <string name="backup_note_negative">Action required!</string>
 </resources>

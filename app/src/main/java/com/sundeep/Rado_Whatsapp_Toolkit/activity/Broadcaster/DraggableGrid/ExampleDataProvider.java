@@ -23,6 +23,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.TextUtils;
@@ -51,82 +52,87 @@ public class ExampleDataProvider extends AbstractDataProvider {
     private List<ConcreteData> mData;
     private ConcreteData mLastRemovedData;
     private int mLastRemovedPosition = -1;
-    ArrayList<JSONObject> sourceJsonArray;
+    public ArrayList<JSONObject> sourceJsonArray=new ArrayList<>();
     String mBroadcastId;
+    public static int itemsCount=0;
+
+    JSONObject wholeBroadcasterData=new JSONObject();
 
     public ExampleDataProvider(String broadcastId) {
 
         mData = new LinkedList<>();
         System.out.println("Broadcast Id:"+broadcastId);
         mBroadcastId=broadcastId;
-//        mBroadcastId="1595230384228";
-//        initJsonArray();
-       // Broadcaster_JSON.writeDummyData();
-//        setSourceJsonArrayToList();
+
+
+//        GetDataFromJson getDataFromJson=new GetDataFromJson();
+//        getDataFromJson.execute();
+
         try {
-            sourceJsonArray= Broadcaster_JSON.getLocalFilesDetailsArrayList(mBroadcastId);
+            wholeBroadcasterData=Broadcaster_JSON.getBroadcastDetailsObject(mBroadcastId);
+
+            JSONArray arr=new JSONArray();
+            arr=wholeBroadcasterData.getJSONArray("localFilePaths");
+
+            if(arr!=null){
+                int jsonArrayLength=arr.length();
+                for(int i=0;i<jsonArrayLength;i++){
+                    sourceJsonArray.add((JSONObject) arr.get(i));
+                }
+            }
+
+            itemsCount=sourceJsonArray.size();
+            // sourceJsonArray = Broadcaster_JSON.getLocalFilesDetailsArrayList(mBroadcastId);
         } catch (JSONException e) {
             e.printStackTrace();
         }
 
-//        sourceJsonArray.;
-//        ArrayUtils.toObject(sourceJsonArray);
+
+
         setSourceJsonArrayToList();
 
-//
-//        File sdCard = Environment.getExternalStorageDirectory();
-//
-//
-//        String rootFolder=Environment.getExternalStorageDirectory().getAbsolutePath()+"/Pictures/Screenshots";
-////        File sdCard = new File(rootFolder);
-//        File parDir = new File(sdCard, "Pictures");
-//        File dir=new File(parDir,"Screenshots");
-//        int i=0;
-//        for (File f : dir.listFiles()) {
-//            if (f.isFile()) {
-//                Uri uri;
-//                String caption="This is beautiful";
-//                String name = f.getName();
-//                String filePath =rootFolder+"/"+name;
-//                System.out.println("Corrupt:"+filePath);
-//                uri=Uri.fromFile(new File(filePath));
-//                mData.add(new ConcreteData(uri,caption,i));
-//                i++;
-//            }
-//            // do whatever you want with filename
-//        }
-//        System.out.println("Printing i:"+i);
-//
-//
-//        for (int i = 0; i < 100; i++)  {
-//        Uri uri;
-//        String caption="This is beautiful";
-//        int buffer=6*i;
-//        String filePath= Environment.getExternalStorageDirectory()+"/Pictures/1591813045841.jpg";
-//        uri=Uri.fromFile(new File(filePath));
-//        mData.add(new ConcreteData(uri,caption,6*i+1));
-//
-//        filePath= Environment.getExternalStorageDirectory()+"/Pictures/4.jpg";
-//        uri=Uri.fromFile(new File(filePath));
-//        mData.add(new ConcreteData(uri,caption,6*i+2));
-//
-//        filePath= Environment.getExternalStorageDirectory()+"/Pictures/abc.png";
-//        uri=Uri.fromFile(new File(filePath));
-//        mData.add(new ConcreteData(uri,caption,6*i+3));
-//
-//        filePath= Environment.getExternalStorageDirectory()+"/Pictures/1.jpg";
-//        uri=Uri.fromFile(new File(filePath));
-//        mData.add(new ConcreteData(uri,caption,6*i+4));
-//
-//        filePath= Environment.getExternalStorageDirectory()+"/Pictures/2.jpg";
-//        uri=Uri.fromFile(new File(filePath));
-//        mData.add(new ConcreteData(uri,caption,6*i+5));
-//
-//        filePath= Environment.getExternalStorageDirectory()+"/Pictures/3.jpg";
-//        uri=Uri.fromFile(new File(filePath));
-//        mData.add(new ConcreteData(uri,caption,6*i+6));
+    }
 
-//        }
+    private class GetDataFromJson extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            try {
+                wholeBroadcasterData=Broadcaster_JSON.getBroadcastDetailsObject(mBroadcastId);
+
+                JSONArray arr=new JSONArray();
+                arr=wholeBroadcasterData.getJSONArray("localFilePaths");
+
+                if(arr!=null){
+                    int jsonArrayLength=arr.length();
+                    for(int i=0;i<jsonArrayLength;i++){
+                        sourceJsonArray.add((JSONObject) arr.get(i));
+                    }
+                }
+                // sourceJsonArray = Broadcaster_JSON.getLocalFilesDetailsArrayList(mBroadcastId);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            setSourceJsonArrayToList();
+
+
+            System.out.println("POPULATED");
+        }
     }
 
     @Override

@@ -13,13 +13,13 @@
         android:name=".Addons.ImageCropper.NormalCrop.sample.App"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
-
         android:icon="@drawable/logo"
         android:label="@string/app_name"
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".activity.Broadcaster.dummy_Broadcaster"></activity>
+        <activity android:name=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT"></activity>
+        <activity android:name=".activity.Broadcaster.dummy_Broadcaster" />
         <activity android:name=".activity.Broadcaster.Bottom_Fragment_Caption" />
         <activity android:name=".Addons.InstaDownloader.Stories.dummy" />
         <activity android:name=".activity.Broadcaster.Broadcast_Viewer" />

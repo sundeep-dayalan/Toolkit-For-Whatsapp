@@ -173,6 +173,7 @@ public class Broadcaster_JSON {
         details_obj.put("reminderDetails",reminder_obj);
         details_obj.put("isAutoBackupRequired",isAutoBackupRequired);
         details_obj.put("isBackupUpToDate",false);
+        details_obj.put("backupStatus","yettobackup");
         details_obj.put("driveFolderID",12345);
         details_obj.put("driveFolderPath","null");
 
@@ -922,6 +923,77 @@ public class Broadcaster_JSON {
         } catch (JSONException e) {
             e.printStackTrace();
         }
+    }
+
+    public static String getBackupStatus(String ID) throws JSONException {
+
+
+        String status="";
+
+        JSONArray resultArray = null;
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+        JSONObject arr=null;
+
+        for(int i=0;i<broadcasts_size;i++)
+        {
+            arr = broadcasts_arr.getJSONObject(i);
+
+            if(arr.getString("id").equals(ID))
+            {
+                //System.out.println("FOUND "+i);
+                status=arr.getString("backupStatus");
+
+            }
+        }
+        System.out.println("Fetched status: "+status);
+
+        return status;
+
+    }
+
+    public static void updateBackupStatus(String ID,String status) throws JSONException {
+
+
+
+
+        JSONArray resultArray = null;
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+        JSONObject arr=null;
+
+        for(int i=0;i<broadcasts_size;i++)
+        {
+            arr = broadcasts_arr.getJSONObject(i);
+
+            if(arr.getString("id").equals(ID))
+            {
+                //System.out.println("FOUND "+i);
+                arr.put("backupStatus",status);
+
+                if(status.equals(Constants.BROADCASTER_UPTODATE_STATUS)){
+                    arr.put("isBackupUpToDate",true);
+                }else{
+                    arr.put("isBackupUpToDate",false);
+                }
+
+            }
+        }
+        System.out.println("Updated status: "+status);
+
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
+
+
     }
 
 

@@ -16,6 +16,7 @@
 
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -29,6 +30,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -61,6 +63,8 @@ class DraggableGridExampleAdapter
 
     ArrayList<Integer> mSelectedArray;
 
+    Context mContext;
+
 //    private static ArrayList<Boolean> selectedItemsArray=new ArrayList<Boolean>();
 
 
@@ -74,6 +78,7 @@ class DraggableGridExampleAdapter
         public RelativeLayout mClickListener;
         public ImageView mPlayButton;
         RelativeLayout fileName_layout;
+
 
 
         OnGridClickListener onGridClickListener;
@@ -140,9 +145,10 @@ class DraggableGridExampleAdapter
         }
     }
 
-    public DraggableGridExampleAdapter(AbstractDataProvider dataProvider, OnGridClickListener onGridClickListener) {
+    public DraggableGridExampleAdapter(AbstractDataProvider dataProvider, OnGridClickListener onGridClickListener, Context context) {
         mProvider = dataProvider;
         this.mOnGridClickListener=onGridClickListener;
+        this.mContext=context;
 
         // DraggableItemAdapter requires stable ID, and also
         // have to implement the getItemId() method appropriately.
@@ -366,6 +372,16 @@ class DraggableGridExampleAdapter
     @Override
     public void onItemDragFinished(int fromPosition, int toPosition, boolean result) {
         notifyDataSetChanged();
+
+        try{
+            getDataProvider().deleteButtonClicked();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
+    public AbstractDataProvider getDataProvider() {
+        return ((Broadcaster_ViewFiles) mContext).getDataProvider();
     }
 
 //    @Override

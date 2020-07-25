@@ -138,6 +138,12 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
             captionHead.setText("Caption");
         }
 
+        if(((Broadcast_Viewer)getContext()).isBroadcastViewerMode() &&
+                ((Broadcast_Viewer)getContext()).textMessagePositions.contains(
+                        ((Broadcast_Viewer)getContext()).currentPage)){
+            captionHead.setText("Message");
+        }
+
 
         String captionStr="";
 
@@ -663,7 +669,7 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
                     if (clipboard == null || clip == null) return;
                     clipboard.setPrimaryClip(clip);
 
-                    Toast.makeText(getContext(),"Caption copied to clipboard",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(),"Copied to clipboard",Toast.LENGTH_SHORT).show();
 
                 }catch (Exception e){
                     e.printStackTrace();

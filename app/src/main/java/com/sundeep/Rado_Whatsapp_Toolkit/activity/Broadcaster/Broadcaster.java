@@ -102,7 +102,7 @@ public class Broadcaster extends AppCompatActivity {
     Typeface customFont_B,customFont_L,customFont_M,gothic,customFont_EXO;
     TextView header_text,once_repeat_TV;
     FABsMenu fabs_menu;
-    TitleFAB FAB_messagebroadcast,FAB_statusbroadcast;
+    //TitleFAB FAB_messagebroadcast,FAB_statusbroadcast;
 
     WeekdaysPicker weekdays;
     CardView date_card,time_card;
@@ -113,7 +113,7 @@ public class Broadcaster extends AppCompatActivity {
     LinearLayout time_date_LL;
     TextView save_broadcaster,cancel_broadcaster;
     RelativeLayout createNew_Broadcaster_SV;
-    FABsMenuLayout FAB_BTN;
+    //FABsMenuLayout FAB_BTN;
     public static RelativeLayout broadcaster_Listview;
 
     String DATA_Name;
@@ -156,6 +156,8 @@ public class Broadcaster extends AppCompatActivity {
     RelativeLayout categorySearch_Info,searchLayout;
     TextView categorySearch_Info_TV;
     TextView autoStart_Head,autoStart_desc,allowAutostart_Btn_TV,general_note_for_notification_service;
+
+    TextView addBroadcaster;
 
 
 
@@ -318,7 +320,7 @@ public class Broadcaster extends AppCompatActivity {
         time_date_LL=findViewById(R.id.time_date_LL);
         autostart_RL=findViewById(R.id.autostart_RL);
         createNew_Broadcaster_SV=findViewById(R.id.createNew_Broadcaster_SV);
-        FAB_BTN=findViewById(R.id.FAB_BTN);
+        //FAB_BTN=findViewById(R.id.FAB_BTN);
         broadcaster_Listview=findViewById(R.id.broadcaster_Listview);
 
 
@@ -331,9 +333,10 @@ public class Broadcaster extends AppCompatActivity {
         header_text=findViewById(R.id.header_text);
         header_text.setTypeface(gothic);
         fabs_menu=findViewById(R.id.fabs_menu);
-        FAB_messagebroadcast=findViewById(R.id.FAB_messagebroadcast);
-        FAB_statusbroadcast=findViewById(R.id.FAB_statusbroadcast);
-        fabListener();
+        //FAB_messagebroadcast=findViewById(R.id.FAB_messagebroadcast);
+        //FAB_statusbroadcast=findViewById(R.id.FAB_statusbroadcast);
+        addBroadcaster=findViewById(R.id.addBroadcaster);
+        //fabListener();
         weekdays=findViewById(R.id.weekdays);
         weekdaysListener();
         ArrayList<Integer>days_arr=new ArrayList<>();
@@ -697,53 +700,88 @@ public class Broadcaster extends AppCompatActivity {
 
     }
 
-    private void fabListener() {
-        FAB_statusbroadcast.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-               // Toast.makeText(getApplicationContext(),"Status Broadcast",Toast.LENGTH_LONG).show();
+//    private void fabListener() {
+//        FAB_statusbroadcast.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//               // Toast.makeText(getApplicationContext(),"Status Broadcast",Toast.LENGTH_LONG).show();
+//
+//
+//                fabs_menu.collapse();
+//
+//                broadcaster_Listview.setVisibility(View.GONE);
+//
+//                createNew_Broadcaster_SV.setVisibility(VISIBLE);
+//                TranslateAnimation anim2 = new TranslateAnimation(0, 0, 900, 0);
+//                anim2.setDuration(200);
+//                createNew_Broadcaster_SV.setAnimation(anim2);
+//
+//                FAB_BTN.setVisibility(View.GONE);
+//
+//                if(isUpdatingForm)
+//                {
+//                    save_broadcaster.setText("Update");
+//                }
+//                else {
+//                    save_broadcaster.setText("Save");
+//                }
+//
+//
+//                DATA_isStatusBroadcaster=true;
+//
+//                addBroadcaster_Layout.setVisibility(View.GONE);
+//
+//                initialise_Form_Layout();
+//
+//                no_broadcast_found_info.setVisibility(View.GONE);
+//
+//
+//            }
+//        });
+//
+//        FAB_messagebroadcast.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                Toast.makeText(getApplicationContext(),"Message Broadcast",Toast.LENGTH_LONG).show();
+//
+//                DATA_isStatusBroadcaster=false;
+//            }
+//        });
+//    }
 
 
-                fabs_menu.collapse();
+    public void addNewBroadcaster(View view) {
 
-                broadcaster_Listview.setVisibility(View.GONE);
-
-                createNew_Broadcaster_SV.setVisibility(VISIBLE);
-                TranslateAnimation anim2 = new TranslateAnimation(0, 0, 900, 0);
-                anim2.setDuration(200);
-                createNew_Broadcaster_SV.setAnimation(anim2);
-
-                FAB_BTN.setVisibility(View.GONE);
-
-                if(isUpdatingForm)
-                {
-                    save_broadcaster.setText("Update");
-                }
-                else {
-                    save_broadcaster.setText("Save");
-                }
+        //fabs_menu.collapse();
 
 
-                DATA_isStatusBroadcaster=true;
+        broadcaster_Listview.setVisibility(View.GONE);
 
-                addBroadcaster_Layout.setVisibility(View.GONE);
+        createNew_Broadcaster_SV.setVisibility(VISIBLE);
+        TranslateAnimation anim2 = new TranslateAnimation(0, 0, 900, 0);
+        anim2.setDuration(200);
+        createNew_Broadcaster_SV.setAnimation(anim2);
 
-                initialise_Form_Layout();
+        //FAB_BTN.setVisibility(View.GONE);
 
-                no_broadcast_found_info.setVisibility(View.GONE);
+        addBroadcaster.setVisibility(View.GONE);
+
+        if(isUpdatingForm)
+        {
+            save_broadcaster.setText("Update");
+        }
+        else {
+            save_broadcaster.setText("Save");
+        }
 
 
-            }
-        });
+        DATA_isStatusBroadcaster=true;
 
-        FAB_messagebroadcast.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Toast.makeText(getApplicationContext(),"Message Broadcast",Toast.LENGTH_LONG).show();
+        addBroadcaster_Layout.setVisibility(View.GONE);
 
-                DATA_isStatusBroadcaster=false;
-            }
-        });
+        initialise_Form_Layout();
+
+        no_broadcast_found_info.setVisibility(View.GONE);
     }
 
     private void initialise_Form_Layout() {
@@ -1317,7 +1355,9 @@ public class Broadcaster extends AppCompatActivity {
             createNew_Broadcaster_SV.setAnimation(anim2);
 
             createNew_Broadcaster_SV.setVisibility(View.GONE);
-            FAB_BTN.setVisibility(VISIBLE);
+            //FAB_BTN.setVisibility(VISIBLE);
+
+            addBroadcaster.setVisibility(VISIBLE);
 
             broadcaster_Listview.setVisibility(VISIBLE);
 
@@ -1351,7 +1391,9 @@ public class Broadcaster extends AppCompatActivity {
             createNew_Broadcaster_SV.setAnimation(anim2);
 
             createNew_Broadcaster_SV.setVisibility(View.GONE);
-            FAB_BTN.setVisibility(VISIBLE);
+            //FAB_BTN.setVisibility(VISIBLE);
+
+            addBroadcaster.setVisibility(VISIBLE);
 
             showAddBroadcasterInfo(true);
 
@@ -1365,7 +1407,8 @@ public class Broadcaster extends AppCompatActivity {
             createNew_Broadcaster_SV.setAnimation(anim2);
 
             createNew_Broadcaster_SV.setVisibility(View.GONE);
-            FAB_BTN.setVisibility(VISIBLE);
+            //FAB_BTN.setVisibility(VISIBLE);
+            addBroadcaster.setVisibility(VISIBLE);
 
             if(RecyclerViewAdapter.dataPresent)
             {
@@ -1461,6 +1504,7 @@ public class Broadcaster extends AppCompatActivity {
     }
 
 
+
     private class populateForm extends AsyncTask<String, String, JSONObject> {
         @Override
         protected void onPreExecute() {
@@ -1477,7 +1521,8 @@ public class Broadcaster extends AppCompatActivity {
                     anim2.setDuration(200);
                     createNew_Broadcaster_SV.setAnimation(anim2);
 
-                    FAB_BTN.setVisibility(View.GONE);
+                    //FAB_BTN.setVisibility(View.GONE);
+                    addBroadcaster.setVisibility(View.GONE);
 
 
 
@@ -1667,7 +1712,10 @@ public class Broadcaster extends AppCompatActivity {
         createNew_Broadcaster_SV.setAnimation(anim2);
 
         createNew_Broadcaster_SV.setVisibility(View.GONE);
-        FAB_BTN.setVisibility(VISIBLE);
+        //FAB_BTN.setVisibility(VISIBLE);
+
+        addBroadcaster.setVisibility(VISIBLE);
+
 
         broadcaster_Listview.setVisibility(VISIBLE);
 
@@ -1829,7 +1877,9 @@ public class Broadcaster extends AppCompatActivity {
                     createNew_Broadcaster_SV.setAnimation(anim2);
 
                     createNew_Broadcaster_SV.setVisibility(View.GONE);
-                    FAB_BTN.setVisibility(VISIBLE);
+                    //FAB_BTN.setVisibility(VISIBLE);
+
+                    addBroadcaster.setVisibility(VISIBLE);
 
                     showAddBroadcasterInfo(true);
 
@@ -1843,7 +1893,8 @@ public class Broadcaster extends AppCompatActivity {
                     createNew_Broadcaster_SV.setAnimation(anim2);
 
                     createNew_Broadcaster_SV.setVisibility(View.GONE);
-                    FAB_BTN.setVisibility(VISIBLE);
+                    //FAB_BTN.setVisibility(VISIBLE);
+                    addBroadcaster.setVisibility(VISIBLE);
 
                     if(RecyclerViewAdapter.dataPresent)
                     {
