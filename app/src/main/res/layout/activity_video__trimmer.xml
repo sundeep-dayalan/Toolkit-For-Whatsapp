@@ -131,7 +131,9 @@
                 android:onClick="changeMyVideoName"
                 />
         </LinearLayout>
-        
+
+
+
         <TextView
             android:visibility="visible"
             android:id="@+id/bg_design"
