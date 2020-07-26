@@ -637,7 +637,10 @@
 
     <string name="share_with_whatsapp_desc">Video will be automatically trimmed into multiple parts while sharing with whatsApp</string>
     <string name="share_with_whatsapp_head">Whats stops you? Try this</string>
-    <string name="my_downloads"><u>My downloads</u></string>
+
+<!--    <string name="my_downloads"><u>My downloads</u></string>-->
+
+    <string name="my_downloads">View downloads</string>
 
     <string name="some_error">Something went wrong</string>
 

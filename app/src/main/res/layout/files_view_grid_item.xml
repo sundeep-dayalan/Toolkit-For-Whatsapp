@@ -75,6 +75,16 @@
             android:layout_margin="5dp"/>
     </RelativeLayout>
 
+    <TextView
+        android:id="@+id/folderSize"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="22MB"
+        android:textSize="10sp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="50dp"
+        android:textColor="#FFFFFF"/>
+
 
 
 </RelativeLayout>

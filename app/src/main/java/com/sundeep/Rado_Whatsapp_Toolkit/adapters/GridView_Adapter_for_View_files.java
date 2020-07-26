@@ -26,6 +26,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.attribute.FileTime;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
@@ -39,7 +40,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
     public static ArrayList<String> selectedItems=new ArrayList<String>();
     //public static List<FilesData> filesDataList_static;
     public static RelativeLayout fileName_Layout;
-    public  static  TextView fileName_TV,play;
+    public  static  TextView fileName_TV,play,folderSize;
     public static int count=0;
     public static int currentPosition=0;
     //File[] files;
@@ -110,12 +111,18 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
         if(new File(file_path).isDirectory())
         {
 
+            folderSize.setVisibility(View.VISIBLE);             //new Functionality
+            folderSize.setText(getSize(new File(file_path)));  //new Functionality
+
            main_Layout.loadFolderLogo();
            // ViewFiles_GridView.loadFolderLogo();
             fileName_Layout.setVisibility(View.VISIBLE);
             fileName_TV.setText(new File(file_path).getName());
         }
         else{
+
+            folderSize.setVisibility(View.GONE);
+
             if(extension.toLowerCase().equals(".jpg") || extension.toLowerCase().equals(".jpeg") || extension.toLowerCase().equals(".png")  || extension.toLowerCase().equals(".webp"))
             {
 
@@ -353,6 +360,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
             play=itemView.findViewById(R.id.play);
             fileName_Layout=itemView.findViewById(R.id.fileName_layout);
             fileName_TV=itemView.findViewById(R.id.fileName_TV);
+            folderSize=itemView.findViewById(R.id.folderSize);
 
             if(isLongPressed)
             {
@@ -434,5 +442,73 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
     }
 
 
+    public String getSize(File dir){
+        String size="";
+
+        long KB_SIZE=getFolderSize(dir);
+        size=convertToStringRepresentation(KB_SIZE);
+
+        return size.trim();
+    }
+
+
+    public long getFolderSize(File dir) {
+        long size = 0;
+
+
+        if(dir.exists())
+        {
+            for (File file : dir.listFiles()) {
+                if (file.isFile()) {
+                    //System.out.println(file.getName() + " " + file.length());
+                    size += file.length();
+                }
+                else
+                    size += getFolderSize(file);
+            }
+        }
+        else{
+            size=0;
+
+        }
+
+
+        return size;
+    }
+
+    public static String convertToStringRepresentation(final long value){
+
+        long K = 1024;
+        final long M = K * K;
+        final long G = M * K;
+        final long T = G * K;
+        final long[] dividers = new long[] { T, G, M, K, 1 };
+        final String[] units = new String[] { "TB", "GB", "MB", "KB", "B" };
+        if(value < 1)
+            return "Empty";
+        String result = null;
+        for(int i = 0; i < dividers.length; i++){
+            final long divider = dividers[i];
+            if(value >= divider){
+                result = format(value, divider, units[i]);
+                break;
+            }
+        }
+
+        if(result==null)
+        {
+            result="";
+        }
+
+        return result;
+    }
+
+    private static String format(final long value,
+                                 final long divider,
+                                 final String unit){
+        final double result =
+                divider > 1 ? (double) value / (double) divider : (double) value;
+        return new DecimalFormat("#,##0.#").format(result) + " " + unit;
+    }
 
 }

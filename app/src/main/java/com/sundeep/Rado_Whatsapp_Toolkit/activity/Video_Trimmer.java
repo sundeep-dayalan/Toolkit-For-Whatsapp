@@ -2,7 +2,9 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity;
 
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
@@ -22,6 +24,13 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
@@ -35,10 +44,15 @@ import android.app.ProgressDialog;
 
 import android.view.animation.TranslateAnimation;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.VideoView;
@@ -94,13 +108,41 @@ public class Video_Trimmer extends AppCompatActivity {
     EditText VideoName_ET;
     ImageView edit_icon;
     Boolean edit_mode=false;
-    Typeface customFont;
+    Typeface customFont,customFont_M,customFont_R;
 
     String srcFilePath;
 
     RelativeLayout progressBarLayout;
 
     String destinationFilePath;
+
+    boolean isErrorOccured=false;
+
+    TextView settings_btn,saveSettings;
+
+    boolean isSettingsOpened=false;
+
+
+    boolean isAudioRequired=true;
+    boolean isVideoRequired=true;
+    boolean splitAndTrim=false;
+    int videoSplitTime=30000;  //default for whatsapp
+    private static final String[] videoSplitDurations = {"15 Seconds", "30 Seconds (WhatsApp Status)"
+            , "1 Minute", "5 Minutes"};
+
+    CheckBox isAudioRequired_CKBOX,isVideoRequired_CKBOX,isVideoSplitRequired_CKBOX;
+    TextView audioSettingsHead,videoSettingsHead,trimSettingsHead;
+    Spinner  splitDurationSpinner;
+
+    int selectedVideoDuration=300001;
+
+    int selectedVideoDuration_Orginal=0;
+
+    int spinnerSelectedPosition=0;
+
+
+    RelativeLayout settings_layout;
+
 
 
     @Override
@@ -139,16 +181,64 @@ public class Video_Trimmer extends AppCompatActivity {
         edit_icon=findViewById(R.id.edit_icon);
 
         customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
-        videoName_TV.setTypeface(customFont);
-        VideoName_ET.setTypeface(customFont);
+        customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        videoName_TV.setTypeface(customFont_R);
+        VideoName_ET.setTypeface(customFont_R);
         header_text.setTypeface(customFont);
 
+        settings_btn=findViewById(R.id.settings_btn);
+
+        cutVideo.setTypeface(customFont_R);
+        settings_btn.setTypeface(customFont_R);
+
         progressBarLayout=findViewById(R.id.progressBarLayout);
+
+        editLayout.setVisibility(View.GONE);
+        player_control.setVisibility(View.GONE);
+        player.setVisibility(View.GONE);
 
 
         setEditingVideoName();
 
         videoName_TV.setText(EditingVideoName);
+
+        isAudioRequired_CKBOX=findViewById(R.id.isAudioRequired_CKBOX);
+        isVideoRequired_CKBOX=findViewById(R.id.isVideoRequired_CKBOX);
+        isVideoSplitRequired_CKBOX=findViewById(R.id.isVideoSplitRequired_CKBOX);
+
+
+        isAudioRequired_CKBOX.setTypeface(customFont_R);
+        isVideoRequired_CKBOX.setTypeface(customFont_R);
+        isVideoSplitRequired_CKBOX.setTypeface(customFont_R);
+
+        checkBoxListeners();
+
+        audioSettingsHead=findViewById(R.id.audioSettingsHead);
+
+        audioSettingsHead.setTypeface(customFont_M);
+
+        videoSettingsHead=findViewById(R.id.videoSettingsHead);
+        videoSettingsHead.setTypeface(customFont_M);
+        videoSettingsHead.setTypeface(customFont_M);
+        trimSettingsHead=findViewById(R.id.trimSettingsHead);
+        trimSettingsHead.setTypeface(customFont_M);
+
+        splitDurationSpinner=findViewById(R.id.splitDurationSpinner);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(Video_Trimmer.this,
+                android.R.layout.simple_spinner_item,videoSplitDurations);
+
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        splitDurationSpinner.setAdapter(adapter);
+        splitDurationSpinner.setVisibility(View.GONE);
+        spinnerListener();
+
+        settings_layout=findViewById(R.id.settings_layout);
+
+        saveSettings=findViewById(R.id.saveSettings);
+        saveSettings.setTypeface(customFont_M);
+
 
 
 
@@ -171,30 +261,327 @@ public class Video_Trimmer extends AppCompatActivity {
             }
         });
 
-        cutVideo.setOnClickListener(new View.OnClickListener() {
+//        cutVideo.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//
+//            try{
+//                trim();
+//            }catch (Exception e){
+//                e.printStackTrace();
+//            }
+//
+//            }
+//        });
+
+
+    }
+
+    public void trim(){
+
+        cutFileNames.clear();
+
+        choice = 2;
+
+        if (selectedVideoUri != null) {
+
+            dateDT= new Date();
+
+
+            srcFilePath= getPath(Video_Trimmer.this, selectedVideoUri);
+
+            if(srcFilePath==null){
+
+                CreateTmpFileAndProceed createTmpFileAndProceed=new CreateTmpFileAndProceed();
+                createTmpFileAndProceed.execute();
+
+            }else{
+
+                StartTrim startTrim=new StartTrim();
+                startTrim.execute();
+            }
+
+
+
+
+
+        }
+    }
+
+    private void checkBoxListeners() {
+
+        isAudioRequired_CKBOX.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
-            public void onClick(View v) {
+            public void onCheckedChanged(CompoundButton compoundButton, boolean state) {
 
-                cutFileNames.clear();
+                if(! state){
+                    isAudioRequired=true;
+                }
+                else{
+                    isAudioRequired=false;
+                }
+            }
+        });
 
-                choice = 2;
+        isVideoRequired_CKBOX.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean state) {
 
-                if (selectedVideoUri != null) {
+                if(! state){
+                    isVideoRequired=true;
+                }
+                else{
+                    isVideoRequired=false;
+                }
+            }
+        });
 
-                    dateDT= new Date();
+        isVideoSplitRequired_CKBOX.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean state) {
 
-
-
-                    StartTrim startTrim=new StartTrim();
-                    startTrim.execute();
-
-
+                if(state){
+                    isVideoSplitApplicable();
+                }else
+                {
+                    splitDurationSpinner.setVisibility(View.GONE);
+                    splitAndTrim=false;
                 }
 
             }
         });
+    }
+
+    private void isVideoSplitApplicable() {
+
+        if( ! (selectedVideoDuration>15000)){
+            isVideoSplitRequired_CKBOX.setChecked(false);
+            Toast.makeText(getApplicationContext(),"Upload video with duration above 15 seconds",Toast.LENGTH_LONG).show();
+            splitDurationSpinner.setVisibility(View.GONE);
+            splitAndTrim=false;
+        }else{
+            splitDurationSpinner.setVisibility(View.VISIBLE);
+            videoSplitTime=15000;  // default value
+            splitAndTrim=true;
+        }
+    }
+
+    private void spinnerListener() {
+
+             splitDurationSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int position, long l) {
+                switch (position) {
+                    case 0:
+                        if(validateAndAssignTime(15000)){
+                            spinnerSelectedPosition=position;
+                        }
+                        else {
+                            spinnerSelectedPosition=0;
+                        }
+
+                        break;
+                    case 1:
+
+                        if(validateAndAssignTime(30000)){
+                            spinnerSelectedPosition=position;
+                        }
+                        else {
+                            spinnerSelectedPosition=0;
+                        }
+                        break;
+                    case 2:
+
+                        if(validateAndAssignTime(60000)){
+                            spinnerSelectedPosition=position;
+                        }
+                        else {
+                            spinnerSelectedPosition=0;
+                        }
+                        break;
+                    case 3:
+
+                        if(validateAndAssignTime(300000)){
+                            spinnerSelectedPosition=position;
+                        }
+                        else {
+                            spinnerSelectedPosition=0;
+                        }
+
+                        break;
+
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+    }
+
+    private boolean validateAndAssignTime(int seconds) {
+
+        boolean isValid=false;
+
+        if(selectedVideoDuration>seconds){
+            videoSplitTime=seconds;
+            System.out.println("Validated and assigned: "+videoSplitTime);
+            isValid=true;
+        }else{
+            Toast.makeText(getApplicationContext(),"Uploaded video duration is less than your selection",Toast.LENGTH_LONG).show();
+            videoSplitTime=15000;
+            splitDurationSpinner.setSelection(0);
+            isValid=false;
+        }
+
+        return isValid;
+    }
+
+    public void openSettings(View view) {
+
+        animateAndOpenSettings();
+    }
+
+    public void saveAndCloseSettings(View view) {
+
+        animateAndCloseSettings();
+    }
+
+    private void animateAndCloseSettings() {
+
+        header_text.setText("EDIT");
+        isSettingsOpened=false;
+
+        TranslateAnimation anim4 = new TranslateAnimation(0, 0, 0, 2000);
+        anim4.setDuration(300);
+        settings_layout.setAnimation(anim4);
+
+        settings_layout.setVisibility(View.GONE);
+
+        player_control.setVisibility(View.VISIBLE);
+        player.setVisibility(View.VISIBLE);
+        editLayout.setVisibility(View.VISIBLE);
+
+        TranslateAnimation anim1 = new TranslateAnimation(0, 0, 2000, 0);
+        anim1.setDuration(300);
+        player_control.setAnimation(anim1);
+//
+//        TranslateAnimation anim2 = new TranslateAnimation(0, 0, 2000, 0);
+//        anim2.setDuration(300);
+//        player.setAnimation(anim2);
+//
+//        TranslateAnimation anim3= new TranslateAnimation(0, 0, 2000, 0);
+//        anim3.setDuration(300);
+//        editLayout.setAnimation(anim3);
 
 
+
+
+    }
+
+    private void animateAndOpenSettings() {
+
+        videoView.pause();
+        header_text.setText("SETTINGS");
+        isSettingsOpened=true;
+
+        isAudioRequired_CKBOX.setChecked(!(isAudioRequired));
+        isVideoRequired_CKBOX.setChecked(!(isVideoRequired));
+        isVideoSplitRequired_CKBOX.setChecked(splitAndTrim);
+        splitDurationSpinner.setSelection(spinnerSelectedPosition);
+
+
+        TranslateAnimation anim1 = new TranslateAnimation(0, 0, 0, 2000);
+        anim1.setDuration(300);
+        player_control.setAnimation(anim1);
+
+        TranslateAnimation anim2 = new TranslateAnimation(0, 0, 0, 2000);
+        anim2.setDuration(500);
+        player.setAnimation(anim2);
+
+        TranslateAnimation anim3= new TranslateAnimation(0, 0, 0, 2000);
+        anim3.setDuration(800);
+        editLayout.setAnimation(anim3);
+
+        player_control.setVisibility(View.GONE);
+        player.setVisibility(View.GONE);
+        editLayout.setVisibility(View.GONE);
+
+        settings_layout.setVisibility(View.VISIBLE);
+        TranslateAnimation anim4 = new TranslateAnimation(0, 0, 2000, 0);
+        anim4.setDuration(300);
+        settings_layout.setAnimation(anim4);
+
+
+    }
+
+    public void trim(View view) {
+        try{
+            trim();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+
+    }
+
+    private class CreateTmpFileAndProceed extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            runOnUiThread(new Runnable() {
+                public void run() {
+
+                    videoView.stopPlayback();
+                    progressBarLayout.setVisibility(View.VISIBLE);
+                    editLayout.setVisibility(View.GONE);
+                    bg_design.setVisibility(View.GONE);
+                    uploadVideo.setVisibility(View.GONE);
+                    cutVideo.setVisibility(View.GONE);
+                    player_control.setVisibility(View.GONE);
+                    player.setVisibility(View.GONE);
+                    //header_text.setBackgroundResource(R.drawable.home);
+                    header_text.setText("TRIMMING");
+                    //Edit_Mode=false;
+
+//                    TranslateAnimation anim5 = new TranslateAnimation(0, 0, 900, 0);
+//                    anim5.setDuration(800);
+//                    progressBarLayout.setAnimation(anim5);
+                    //not working
+
+                }
+            });
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+
+            try {
+                srcFilePath=createFileFromInputStream(selectedVideoUri);
+            } catch (FileNotFoundException e) {
+                srcFilePath=null;
+                e.printStackTrace();
+            }
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            if(srcFilePath!=null){
+                StartTrim startTrim=new StartTrim();
+                startTrim.execute();
+            }else{
+                openErrorPopUP();
+            }
+
+
+        }
     }
 
     private class StartTrim extends AsyncTask<String, String, Long> {
@@ -239,8 +626,14 @@ public class Video_Trimmer extends AppCompatActivity {
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
 
-            cutVideoInLoop(rangeSeekBar.getSelectedMinValue().intValue() * 1000, rangeSeekBar.getSelectedMaxValue().intValue() * 1000);
+            if(splitAndTrim){
 
+                cutVideoInLoop(rangeSeekBar.getSelectedMinValue().intValue() * 1000, rangeSeekBar.getSelectedMaxValue().intValue() * 1000);
+
+            }
+            else{
+                executeCutVideoCommand(rangeSeekBar.getSelectedMinValue().intValue() * 1000,rangeSeekBar.getSelectedMaxValue().intValue() * 1000,1);
+            }
 
 
         }
@@ -304,7 +697,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
         int totalDuration=rangeEnd;
         int start=rangeStart;
-        int end=rangeStart+30000;
+        int end=rangeStart+videoSplitTime;
         int no=1;
         while(end<totalDuration){
             Log.d("Start:",String.valueOf(start));
@@ -312,8 +705,8 @@ public class Video_Trimmer extends AppCompatActivity {
 
             executeCutVideoCommand(start,end,no++);
 
-            start+=30000;
-            end+=30000;
+            start+=videoSplitTime;
+            end+=videoSplitTime;
         }
         Log.d("Start:",String.valueOf(start));
         Log.d("End:",String.valueOf(totalDuration));
@@ -324,9 +717,17 @@ public class Video_Trimmer extends AppCompatActivity {
 
         Log.d("TRIMMED", "Completed!!");
 
-        onCompleted();
+        if( ! isErrorOccured){
+
+            deleteTempFiles();
+
+            onCompleted();
+        }
+
 
     }
+
+
 
     private void onCompleted() {
 
@@ -530,6 +931,11 @@ public class Video_Trimmer extends AppCompatActivity {
                         duration = mp.getDuration() / 1000;
                         tvLeft.setText("00:00:00");
 
+                        selectedVideoDuration=mp.getDuration();
+                        selectedVideoDuration_Orginal=mp.getDuration();
+
+                        Log.d("SELECTED VIDEO DURATION", "duration: "+mp.getDuration());
+
                         tvRight.setText(getTime(mp.getDuration() / 1000));
                         mp.setLooping(true);
                         rangeSeekBar.setRangeValues(0, duration);
@@ -543,18 +949,15 @@ public class Video_Trimmer extends AppCompatActivity {
 
                             @Override
                             public void onRangeSeekBarValuesChanged(RangeSeekBar bar, Object minValue, Object maxValue) {
+
+
                                 videoView.seekTo((int) minValue * 1000);
 
-//                                try
-//                                {
-//                                    Log.d("SEEKBAR", "onRangeSeekBarValuesChanged: "+getTime((int) bar.getSelectedMinValue()));
-//                                 rangeSeekBar.setSelectedMinValue(Integer.parseInt("STR"));
-//                                rangeSeekBar.setSelectedMaxValue(Integer.parseInt(getTime((int) bar.getSelectedMaxValue()).replaceAll("[^\\d-.]", "")));
-//                                //rangeSeekBar.setTooltipText("");
-//                                }catch (Exception e)
-//                                {
-//                                    Log.d("ERROR IN SEEKBAR", "onRangeSeekBarValuesChanged: "+e);
-//                                }
+                               // selectedVideoDuration = selectedVideoDuration_Orginal-((int) bar.getSelectedMaxValue());
+
+                               // selectedVideoDuration = selectedVideoDuration-((int) bar.getSelectedMinValue());
+
+                                //System.out.println("Selected Duration: "+selectedVideoDuration);
 
 
                                 tvLeft.setText(getTime((int) bar.getSelectedMinValue()));
@@ -608,15 +1011,20 @@ public class Video_Trimmer extends AppCompatActivity {
 
         String filePrefix = String.valueOf(prefix);
         String fileExtn = ".mp4";
-        String yourRealPath = getPath(Video_Trimmer.this, selectedVideoUri);
+        //String yourRealPath = getPath(Video_Trimmer.this, selectedVideoUri);
 
-        if (yourRealPath == null) {
+        if (srcFilePath == null) {
 
             openErrorPopUP();
+
+            //new method  creating temp file
+
+            //new method  creating temp file
+
         }
         else{
 
-            srcFilePath=yourRealPath;
+            //srcFilePath=yourRealPath;
 
 //        File dest = new File(moviesDir, "Part "+filePrefix + fileExtn);
 //        int fileNo = 0;
@@ -655,13 +1063,19 @@ public class Video_Trimmer extends AppCompatActivity {
 
             try{
                 System.out.println("Trim details:\nsrcFilePath: "+srcFilePath+"\ndesFilePath: "+desFilePath);
-                VideoTrimmer_Util.cutVideo(srcFilePath,desFilePath,startMs,endMs,true,true);
+                VideoTrimmer_Util.cutVideo(srcFilePath,desFilePath,startMs,endMs,isAudioRequired,isVideoRequired);
             }catch ( Exception e){
                 e.printStackTrace();
             }
 
 
     }
+
+        if(! splitAndTrim){
+            deleteTempFiles();
+            onCompleted();
+        }
+
 
     }
 
@@ -1142,6 +1556,13 @@ public class Video_Trimmer extends AppCompatActivity {
 
         if(Edit_Mode)
         {
+            if(isSettingsOpened)
+                animateAndCloseSettings();
+
+            isAudioRequired=true;
+            isVideoRequired=true;
+            splitAndTrim=false;
+
             bg_design.setVisibility(View.VISIBLE);
             uploadVideo.setVisibility(View.VISIBLE);
             cutVideo.setVisibility(View.GONE);
@@ -1167,6 +1588,13 @@ public class Video_Trimmer extends AppCompatActivity {
     public void onBackPressed() {
         if(Edit_Mode)
         {
+            if(isSettingsOpened)
+            animateAndCloseSettings();
+
+            isAudioRequired=true;
+            isVideoRequired=true;
+            splitAndTrim=false;
+
             bg_design.setVisibility(View.VISIBLE);
             uploadVideo.setVisibility(View.VISIBLE);
             cutVideo.setVisibility(View.GONE);
@@ -1195,6 +1623,9 @@ public class Video_Trimmer extends AppCompatActivity {
     }
 
     private void openErrorPopUP() {
+
+        isErrorOccured=true;   //new
+
         error_PopUp.setVisibility(View.VISIBLE);
 
         editLayout.setVisibility(View.GONE);
@@ -1208,6 +1639,9 @@ public class Video_Trimmer extends AppCompatActivity {
         header_text.setText("VIDEO TRIMMER");
         videoView.stopPlayback();
         Edit_Mode=false;
+
+        deleteTempFiles();
+
     }
 
     public void changeMyVideoName(View view) {
@@ -1220,8 +1654,9 @@ public class Video_Trimmer extends AppCompatActivity {
             //VideoName_ET.setHint(EditingVideoName);
 
 
-            InputMethodManager imm = (InputMethodManager) getSystemService(Activity.INPUT_METHOD_SERVICE);
-            imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, 0);
+            VideoName_ET.requestFocus();
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.showSoftInput(VideoName_ET, InputMethodManager.SHOW_IMPLICIT);
 
             VideoName_ET.setSelection(0);
         }
@@ -1229,7 +1664,7 @@ public class Video_Trimmer extends AppCompatActivity {
         {
             VideoName_ET.setVisibility(View.GONE);
             videoName_TV.setVisibility(View.VISIBLE);
-            edit_icon.setBackgroundResource(R.drawable.draw);
+            edit_icon.setBackgroundResource(R.drawable.edit_white_icon);
             edit_mode=false;
 
             EditingVideoName=VideoName_ET.getText().toString().trim();
@@ -1243,5 +1678,71 @@ public class Video_Trimmer extends AppCompatActivity {
             imm.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
         }
     }
+
+
+//    public String createTempFile(Uri uri) throws FileNotFoundException {
+//        String FILE_NAM  = "video";
+//        String outputfile = getFilesDir() + File.separator+FILE_NAM+"_tmp.mp4";
+//
+//        InputStream in = getContentResolver().openInputStream(uri);
+//
+//        createFileFromInputStream(in,outputfile);
+//
+//    }
+
+    @SuppressLint("SetWorldWritable")
+    private  String createFileFromInputStream(Uri uri) throws FileNotFoundException {
+
+        File dir=new File(Constants.VIDEOTRIMMER_TEMP_FILES_PATH);
+        if( ! dir.exists()){
+            dir.mkdirs();
+        }
+
+        String desFilePath = Constants.VIDEOTRIMMER_TEMP_FILES_PATH+System.currentTimeMillis()+".mp4";
+
+        InputStream in = getContentResolver().openInputStream(uri);
+
+        try {
+            File f = new File(desFilePath);
+            f.setWritable(true, false);
+            OutputStream outputStream = new FileOutputStream(f);
+            byte buffer[] = new byte[1024];
+            int length = 0;
+
+            while((length=in.read(buffer)) > 0) {
+                outputStream.write(buffer,0,length);
+            }
+
+            outputStream.close();
+            in.close();
+
+            return f.getAbsolutePath();
+        } catch (IOException e) {
+            System.out.println("error in creating videotrimmer tmp file");
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
+    private void deleteTempFiles() {
+        if(new File(Constants.VIDEOTRIMMER_TEMP_FILES_PATH).exists()){
+            deleteRecursive(new File(Constants.VIDEOTRIMMER_TEMP_FILES_PATH));
+        }
+
+    }
+
+    void deleteRecursive(File fileOrDirectory) {
+
+
+
+        if (fileOrDirectory.isDirectory())
+            for (File child : fileOrDirectory.listFiles())
+                deleteRecursive(child);
+
+        fileOrDirectory.delete();
+    }
+
+
 }
 

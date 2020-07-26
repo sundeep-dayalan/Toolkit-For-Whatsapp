@@ -528,7 +528,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:id="@+id/dummy_bottom_bar_stopper"
-        android:layout_marginBottom="280dp"/>
+        android:layout_marginBottom="400dp"/>
 
 
     <TextView
@@ -713,76 +713,9 @@
 
             </androidx.cardview.widget.CardView>
 
-<!--            <LinearLayout-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:background="#FFF"-->
-<!--                android:layout_height="100dp"-->
-<!--                android:orientation="horizontal">-->
-
-<!--                <RelativeLayout-->
-<!--                    android:layout_width="80dp"-->
-<!--                    android:layout_gravity="center_vertical"-->
-<!--                    android:layout_below="@id/bottom_head"-->
-<!--                    android:layout_height="80dp">-->
-
-<!--                    <android.support.v7.widget.CardView-->
-<!--                        android:id="@+id/image_layout"-->
-<!--                        android:layout_width="match_parent"-->
-<!--                        android:layout_height="match_parent"-->
-<!--                        android:background="#FFF"-->
-<!--                        card_view:cardElevation="0dp"-->
-<!--                        card_view:cardMaxElevation="0dp"-->
-<!--                        card_view:cardCornerRadius="10dp">-->
-
-<!--                        <ImageView-->
-<!--                            android:scaleType="centerCrop"-->
-<!--                            android:src="@drawable/splash_rado_compressed"-->
-<!--                            android:layout_width="200dp"-->
-<!--                            android:layout_height="200dp"/>-->
-
-<!--                    </android.support.v7.widget.CardView>-->
-
-<!--                    <TextView-->
-<!--                        android:layout_width="10dp"-->
-<!--                        android:layout_height="10dp"-->
-<!--                        android:layout_centerHorizontal="true"-->
-<!--                        android:layout_centerVertical="true"-->
-<!--                        android:background="@drawable/play_white"/>-->
-
-<!--                </RelativeLayout>-->
-
-
-<!--                <RelativeLayout-->
-<!--                    android:layout_gravity="center_vertical"-->
-<!--                    android:layout_marginLeft="20dp"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content">-->
-
-<!--                    <TextView-->
-<!--                        android:id="@+id/downloaded_head"-->
-<!--                        android:layout_width="150dp"-->
-<!--                        android:layout_height="wrap_content"-->
-<!--                        android:text="Black sheep settai"-->
-<!--                        android:textColor="#FFF"-->
-<!--                        android:textSize="18sp"/>-->
-<!--                    <TextView-->
-<!--                        android:layout_below="@id/downloaded_head"-->
-<!--                        android:id="@+id/downloaded_desc"-->
-<!--                        android:layout_width="150dp"-->
-<!--                        android:layout_height="wrap_content"-->
-<!--                        android:maxLines="3"-->
-<!--                        android:text="Description goes here Description Description goes here Description goes here"-->
-<!--                        android:textColor="#ECE5E5"-->
-<!--                        android:layout_marginTop="10dp"-->
-<!--                        android:textSize="12sp"/>-->
-
-<!--                </RelativeLayout>-->
-
-<!--            </LinearLayout>-->
-
-
 
             <TextView
+                android:visibility="gone"
                 android:id="@+id/share_with_whatsapp_main_head"
                 android:layout_below="@id/downloaded_card"
                 android:layout_width="170dp"
@@ -796,6 +729,7 @@
                 android:layout_centerVertical="true"/>
 
             <RelativeLayout
+                android:visibility="gone"
                 android:id="@+id/share_with_whatsapp"
                 android:layout_width="200dp"
                 android:layout_height="50dp"
@@ -814,6 +748,7 @@
                     android:layout_marginLeft="20dp"/>
 
                 <TextView
+                    android:onClick="trimAndShare"
                     android:layout_toRightOf="@id/logo"
                     android:id="@+id/share_with_whatsapp_head"
                     android:layout_width="wrap_content"
@@ -826,6 +761,7 @@
             </RelativeLayout>
 
             <TextView
+                android:visibility="gone"
                 android:id="@+id/share_with_whatsapp_desc"
                 android:layout_below="@id/share_with_whatsapp"
                 android:layout_width="170dp"
@@ -838,16 +774,36 @@
                 android:layout_centerHorizontal="true"
                 android:layout_centerVertical="true"/>
 
+<!--            <TextView-->
+<!--                android:onClick="add_shareFiles"-->
+<!--                android:id="@+id/add_shareFiles"-->
+<!--                android:layout_width="100dp"-->
+<!--                android:layout_height="40dp"-->
+<!--                android:layout_alignParentEnd="true"-->
+<!--                android:layout_marginEnd="20dp"-->
+<!--                android:gravity="center_horizontal |center_vertical"-->
+<!--                android:text="Add All"-->
+<!--                android:textSize="18sp"-->
+<!--                android:background="@drawable/cancel_save_bg_item"-->
+<!--                android:textStyle="bold"-->
+<!--                android:textColor="#008EB5"/>-->
+
+           <!-- android:textColor="#00194A"-->
+
             <TextView
                 android:onClick="myDownloads"
-                android:textColor="#00194A"
                 android:padding="10dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="150dp"
+                android:layout_height="40dp"
+                android:textSize="16sp"
+                android:gravity="center_horizontal |center_vertical"
                 android:layout_below="@id/share_with_whatsapp_desc"
                 android:text="@string/my_downloads"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="20dp"/>
+                android:layout_marginTop="30dp"
+                android:background="@drawable/viewdownloads_bg_item"
+                android:textColor="#FFFFFF"
+                />
 
 
 

@@ -937,6 +937,11 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         showLogin();
     }
 
+    public void trimAndShare(View view) {
+        Toast.makeText(getApplicationContext(),""+FilePath,Toast.LENGTH_LONG).show();
+        System.out.println(outPutFiles);
+        System.out.println(outPutFiles.size());
+    }
 
 
     private class downloadFIle extends AsyncTask<String, Integer, String> {
@@ -1441,7 +1446,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         protected void onPostExecute(String string) {
 //            circularProgress.dismiss();
 
-            FilePath=outPutFiles.get(0);
+            if(outPutFiles.size()>0){    //new if logic
+                FilePath=outPutFiles.get(0);
+            }
+
 
                 videoDownloadComplete(FilePath);
 
@@ -1461,11 +1469,14 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 }
             }else{
                 imageUrlArray.remove(0);
-                for(int i=0;i<imageUrlArray.size();i++){
-                    if(imageUrlArray.get(i).contains(".mp4")){
-                        imageUrlArray.remove(i-1);
+                if(imageUrlArray.size()>0){   //new if logic
+                    for(int i=0;i<imageUrlArray.size();i++){
+                        if(imageUrlArray.get(i).contains(".mp4")){
+                            imageUrlArray.remove(i-1);
+                        }
                     }
                 }
+
             }
 
 
@@ -1906,6 +1917,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     public void changeFragment(Fragment targetFragment) {
 
         try{
+
             getSupportFragmentManager()
                     .beginTransaction()
                     .replace(R.id.frame_container, targetFragment, "fragment")
