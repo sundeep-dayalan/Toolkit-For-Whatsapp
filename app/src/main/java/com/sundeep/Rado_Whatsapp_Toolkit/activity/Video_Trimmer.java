@@ -483,6 +483,8 @@ public class Video_Trimmer extends AppCompatActivity {
     private void animateAndOpenSettings() {
 
         videoView.pause();
+        play_pause.setBackground(getResources().getDrawable(R.drawable.trim_play));
+        VideoStatus=false;
         header_text.setText("SETTINGS");
         isSettingsOpened=true;
 
