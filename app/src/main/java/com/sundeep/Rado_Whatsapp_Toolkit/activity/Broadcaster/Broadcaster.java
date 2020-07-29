@@ -1101,78 +1101,84 @@ public class Broadcaster extends AppCompatActivity {
             @Override
             public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int i) {
 
+                //swipe left int i=4
+                //swipe right int i=8
+
                 System.out.println("INT: "+i);
 
-                AlertDialog.Builder builder = new AlertDialog.Builder(Broadcaster.this);
+                if(i==4){
 
-                builder.setTitle("Delete Broadcaster");
-                builder.setMessage("All files in the broadcaster will be deleted and can't be reverted. Agree?");
+                    AlertDialog.Builder builder = new AlertDialog.Builder(Broadcaster.this);
 
-                builder.setPositiveButton("Agree and delete", new DialogInterface.OnClickListener() {
+                    builder.setTitle("Delete Broadcaster");
+                    builder.setMessage("All files in the broadcaster will be deleted and can't be reverted. Agree?");
 
-                    public void onClick(DialogInterface dialog, int which) {
+                    builder.setPositiveButton("Agree and delete", new DialogInterface.OnClickListener() {
 
-                        dialog.dismiss();
+                        public void onClick(DialogInterface dialog, int which) {
 
-                        final int position = viewHolder.getAdapterPosition();
-                        //final String item = mAdapter.getData().get(position);
+                            dialog.dismiss();
 
-                        try {
-                            mAdapter.removeItem(position);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
+                            final int position = viewHolder.getAdapterPosition();
+                            //final String item = mAdapter.getData().get(position);
+
+                            try {
+                                mAdapter.removeItem(position);
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+
+                            try {
+                                Broadcaster_JSON.deleteBroadcaster(position);
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            } catch (IOException e) {
+                                e.printStackTrace();
+                            }
+
+                            All_category_list.clear();
+
+                            try{
+                                All_category_list.addAll(Broadcaster_JSON.getCategories());
+                                searchCategory_Dropdown.setItem(All_category_list);
+                            }catch (Exception e){
+                                e.printStackTrace();
+                                System.out.println("Error geting Categories");
+                            }
+
                         }
+                    });
 
-                        //                        Snackbar snackbar = Snackbar
-//                                .make(rootLayout, "Item was removed from the list.", Snackbar.LENGTH_LONG);
-//                        snackbar.setAction("UNDO", new View.OnClickListener() {
-//                            @Override
-//                            public void onClick(View view) {
-//
-//
-//                                // recyclerView.scrollToPosition(position);
-//                            }
-//                        });
-//
-//                        snackbar.setActionTextColor(Color.YELLOW);
-//                        snackbar.show();
+                    builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
 
-                        try {
-                            Broadcaster_JSON.deleteBroadcaster(position);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        } catch (IOException e) {
-                            e.printStackTrace();
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+
+                            dialog.dismiss();
+                            mAdapter.restoreItem();
+
                         }
+                    });
 
-                        All_category_list.clear();
+                    AlertDialog alert = builder.create();
+                    alert.setCancelable(false);
+                    alert.show();
 
-                        try{
-                            All_category_list.addAll(Broadcaster_JSON.getCategories());
-                            searchCategory_Dropdown.setItem(All_category_list);
-                        }catch (Exception e){
-                            e.printStackTrace();
-                            System.out.println("Error geting Categories");
-                        }
 
-                    }
-                });
 
-                builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
 
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
+                }else if(i==8){
 
-                        dialog.dismiss();
+
+                    try {
+                        //Toast.makeText(holder.itemView.getContext(),"-"+getId(holder.getAdapterPosition()),Toast.LENGTH_LONG).show();
+
+                      populateForm_andOpen(RecyclerViewAdapter.getId(viewHolder.getAdapterPosition()));
                         mAdapter.restoreItem();
-
+                    } catch (Exception e) {
+                        e.printStackTrace();
                     }
-                });
-
-                AlertDialog alert = builder.create();
-                alert.setCancelable(false);
-                alert.show();
-
+                }
 
 
 

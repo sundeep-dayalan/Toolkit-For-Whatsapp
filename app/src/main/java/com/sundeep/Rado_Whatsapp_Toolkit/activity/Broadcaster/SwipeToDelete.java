@@ -34,7 +34,7 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
         backgroundColor = Color.parseColor("#FFFFFF");
         mClearPaint = new Paint();
         mClearPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        deleteDrawable = ContextCompat.getDrawable(mContext, R.drawable.delete_icon);
+        deleteDrawable = ContextCompat.getDrawable(mContext, R.drawable.trash_red);
         intrinsicWidth = deleteDrawable.getIntrinsicWidth();
         intrinsicHeight = deleteDrawable.getIntrinsicHeight();
 
@@ -85,6 +85,7 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
 
         deleteDrawable.setBounds(deleteIconLeft, deleteIconTop, deleteIconRight, deleteIconBottom);
         deleteDrawable.draw(c);
+        
 
         super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
 

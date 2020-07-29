@@ -28,9 +28,11 @@ import me.grantland.widget.AutofitTextView;
 
 public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapter.MyViewHolder> {
 
-    public JSONObject JSON_Obj;
+    public static JSONObject JSON_Obj;
     private int dataLength;
     public static  boolean dataPresent=false;
+
+
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -392,7 +394,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
         return days;
     }
 
-    public String getId(int position) throws JSONException {
+    public static String getId(int position) throws JSONException {
 
         JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
         JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
