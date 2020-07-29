@@ -182,16 +182,23 @@ class DraggableGridExampleAdapter
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         final AbstractDataProvider.Data item = mProvider.getItem(position);
 
-        // set text
-//        holder.mImageView.setImageURI(item.getImageUri());
-        Glide.with(holder.mImageView.getContext())
-                .load(item.getImageUri())
-                //.override(900, 900)
-                .centerCrop()
-                .into(holder.mImageView);
+        String mimeType="";
 
+        if(item!=null){
+            Glide.with(holder.mImageView.getContext())
+                    .load(item.getImageUri())
+                    //.override(900, 900)
+                    .centerCrop()
+                    .into(holder.mImageView);
 
-        String mimeType= Broadcaster_Slider_Adapter.getMimeType(App.getAppContext(),item.getImageUri());
+            try{
+                mimeType= Broadcaster_Slider_Adapter.getMimeType(App.getAppContext(),item.getImageUri());
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+
+        }
+
 
         if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp")  || mimeType.equals("wmv")){
 //            System.out.println("Inside mp4");

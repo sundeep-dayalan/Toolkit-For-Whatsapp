@@ -62,6 +62,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.thelittlefireman.appkillermanager.managers.KillerManager;
 import com.thelittlefireman.appkillermanager.ui.DialogKillerManagerBuilder;
+import com.wang.avi.AVLoadingIndicatorView;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -159,6 +160,8 @@ public class Broadcaster extends AppCompatActivity {
 
     TextView addBroadcaster;
 
+    AVLoadingIndicatorView avi;
+
 
 
     @Override
@@ -169,7 +172,7 @@ public class Broadcaster extends AppCompatActivity {
 
         initViews();
 
-        if(Broadcaster_JSON.getJsonFile_Availability())
+      /*  if(Broadcaster_JSON.getJsonFile_Availability())
         {
             try {
                 wholeBroadcasterDetailsJsonObject=Broadcaster_JSON.getBroadcastDetailsAsJsonObject();
@@ -218,9 +221,11 @@ public class Broadcaster extends AppCompatActivity {
         }
         catch (Exception e){
             e.printStackTrace();
-        }
+        }*/
 
 
+         FetchFromJSON fetchFromJSON=new FetchFromJSON();
+         fetchFromJSON.execute();
 
 
         enableSwipeToDeleteAndUndo();
@@ -229,28 +234,19 @@ public class Broadcaster extends AppCompatActivity {
 
         //adding textmessage logo used for broadcaster
 
-        File file = new File(Constants.BROADCASTER_MESSAGE_ICON_FILE);
-
-
-        File dir = new File(Constants.BROADCASTER_RECORDS_JSON_FILE);
-
-        if (!file.exists()) {
-            Bitmap bm = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
-          saveBitmapToFile(dir,"message_icon.png",bm,Bitmap.CompressFormat.PNG,100);
-        }
+        LogoCreatorForTextMessageTmp logoCreatorForTextMessageTmp=new LogoCreatorForTextMessageTmp();
+        logoCreatorForTextMessageTmp.execute();
 
 
 
-
-    }
-
-
-
-
+    }//oncreate******************************************************************
 
 
     private void initViews() {
 
+
+        avi=findViewById(R.id.avi);
+        avi.show();
 
         category_Dropdown=findViewById(R.id.category_Dropdown);
         category_Dropdown.setTypeface(customFont_M);
@@ -394,7 +390,178 @@ public class Broadcaster extends AppCompatActivity {
 
         general_note_for_notification_service=findViewById(R.id.general_note_for_notification_service);
 
+    }//initViews*************************************************************************************************
+
+
+
+    private class FetchFromJSON extends AsyncTask<String, String, Long> {
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            try {
+                if(!Broadcaster_JSON.getJsonFile_Availability())
+                {
+                    Broadcaster_JSON.createJsonFile();
+                }
+
+            }
+            catch (Exception e){
+                e.printStackTrace();
+                System.out.println("Error creating/checking JSON File");
+            }
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            RemoveDeletedFileObjects removeDeletedFileObjects=new RemoveDeletedFileObjects();
+            removeDeletedFileObjects.execute();
+
+
+        }
     }
+
+    private class RemoveDeletedFileObjects extends AsyncTask<String, String, Long> {
+
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+
+            try {
+                if(Broadcaster_JSON.getJsonFile_Availability())
+                {
+                    Broadcaster_JSON.removeDeletedLocalFiles();
+                }
+            }
+            catch (Exception e){
+                e.printStackTrace();
+                System.out.println("Error removeDeletedLocalFiles");
+            }
+
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            GetCategoryData getCategoryData=new GetCategoryData();
+            getCategoryData.execute();
+
+            GetBroadcasterDataData getBroadcasterDataData=new GetBroadcasterDataData();
+            getBroadcasterDataData.execute();
+
+
+
+
+        }
+    }
+
+    private class GetCategoryData extends AsyncTask<String, String, Long> {
+
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            All_category_list.clear();
+
+            try{
+                All_category_list.addAll(Broadcaster_JSON.getCategories());
+
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        searchCategory_Dropdown.setItem(All_category_list);
+                    }
+                });
+
+            }catch (Exception e){
+                e.printStackTrace();
+                System.out.println("Error geting Categories");
+            }
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+
+        }
+    }
+
+    private class GetBroadcasterDataData extends AsyncTask<String, String, Long> {
+
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+
+            try{
+                if(Broadcaster_JSON.getJsonFile_Availability())
+                {
+                    try {
+                        wholeBroadcasterDetailsJsonObject=Broadcaster_JSON.getBroadcastDetailsAsJsonObject();
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+
+                }
+            }catch (Exception e){
+                e.printStackTrace();
+                System.out.println("Error geting Broadcaster DAta");
+            }
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            try {
+                avi.hide();
+                populateRecyclerView();
+            } catch (JSONException e) {
+                System.out.println("Error populating details\n");
+                e.printStackTrace();
+            }
+
+        }
+    }
+
+    private class LogoCreatorForTextMessageTmp extends AsyncTask<String, String, Long> {
+
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            File file = new File(Constants.BROADCASTER_MESSAGE_ICON_FILE);
+
+            File dir = new File(Constants.BROADCASTER_RECORDS_JSON_FILE);
+
+            if (!file.exists()) {
+                Bitmap bm = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
+                saveBitmapToFile(dir,Constants.BROADCASTER_MESSAGE_ICON_FILENAME , bm , Bitmap.CompressFormat.PNG,100);
+            }
+
+            return null;
+
+        }
+
+    }
+
+
 
     private void category_icon_search_listener() {
         category_icon_search.setOnClickListener(new View.OnClickListener() {
@@ -409,6 +576,7 @@ public class Broadcaster extends AppCompatActivity {
                     search_category_ET.setText("");
                     searchText="";
                     try{
+
                         populateRecyclerView();
                     }
                     catch (Exception e)
@@ -921,8 +1089,19 @@ public class Broadcaster extends AppCompatActivity {
 
     private void enableSwipeToDeleteAndUndo() {
         SwipeToDelete swipeToDeleteCallback = new SwipeToDelete(this) {
+
+            @Override
+            public void onMoved(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, int fromPos, @NonNull RecyclerView.ViewHolder target, int toPos, int x, int y) {
+                super.onMoved(recyclerView, viewHolder, fromPos, target, toPos, x, y);
+                System.out.println("X: "+x+"    Y: "+y);
+            }
+
+
+
             @Override
             public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int i) {
+
+                System.out.println("INT: "+i);
 
                 AlertDialog.Builder builder = new AlertDialog.Builder(Broadcaster.this);
 
@@ -1278,7 +1457,7 @@ public class Broadcaster extends AppCompatActivity {
                                   DATA_isAutoBackupRequired);
 
                           populateRecyclerView();
-                          Toast.makeText(getApplicationContext(),"Changes successfully updated",Toast.LENGTH_LONG).show();
+                          Toast.makeText(getApplicationContext(),"Update successful",Toast.LENGTH_LONG).show();
 
                       }
                       catch (Exception e){
@@ -1512,7 +1691,7 @@ public class Broadcaster extends AppCompatActivity {
 
             runOnUiThread(new Runnable() {
                 public void run() {
-                    fabs_menu.collapse();
+                    //fabs_menu.collapse();
 
                     broadcaster_Listview.setVisibility(View.GONE);
 

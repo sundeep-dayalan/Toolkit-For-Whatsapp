@@ -116,6 +116,7 @@ abstract class BaseDraggableItemDecorator extends RecyclerView.ItemDecoration {
         final float translationYProportion = (halfItemHeight > 0) ? Math.abs(curTranslationY / halfItemHeight) : 0;
         final float scaleProportion = Math.abs(Math.max(initialScaleX, initialScaleY) - 1.0f);
         final float rotationProportion = Math.abs(initialRotation * (1.0f / 30));
+        //final float rotationProportion = Math.abs(initialRotation * 0);
         final float alphaProportion = Math.abs(initialAlpha - 1.0f);
 
         float factor = 0;

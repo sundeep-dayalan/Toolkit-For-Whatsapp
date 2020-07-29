@@ -7,6 +7,13 @@
     android:layout_height="match_parent"
     tools:context=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT">
 
+    <ProgressBar
+        android:id="@+id/progressBarLayout"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:indeterminate="true"
+        android:layout_marginTop="-2dp"
+        android:layout_height="8dp"/>
 
     <TextView
         android:id="@+id/head"

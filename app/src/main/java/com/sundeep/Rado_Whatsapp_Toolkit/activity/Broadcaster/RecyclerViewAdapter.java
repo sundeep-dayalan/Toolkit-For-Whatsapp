@@ -231,6 +231,16 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                 }
             });
 
+            holder.itemView.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View view) {
+
+                    Toast.makeText(holder.itemView.getContext(),"Swipe to delete",Toast.LENGTH_LONG).show();
+
+                    return false;
+                }
+            });
+
 
         } catch (Exception e) {
             System.out.println("Item not added\n" + e);

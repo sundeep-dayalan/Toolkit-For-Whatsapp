@@ -234,8 +234,14 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
             populateSliderAdapter(FILES);
 
-            bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
-            bottom_fragment_caption.setCancelable(false);
+            try {
+                bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
+                bottom_fragment_caption.setCancelable(false);
+            } catch (IllegalStateException ignored) {
+               ignored.printStackTrace();
+            }
+
+
 
         }
     }

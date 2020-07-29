@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
+import android.os.AsyncTask;
 import android.os.Build;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +16,9 @@ import android.view.View;
 import android.widget.TextView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
+
+import org.json.JSONException;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -23,6 +27,7 @@ import java.io.IOException;
 public class Splash extends AppCompatActivity {
     TextView logo,desc;
     Typeface customFont;
+    Thread background;
 
 
     @Override
@@ -45,7 +50,7 @@ public class Splash extends AppCompatActivity {
 
 
         /****** Create Thread that will sleep for 5 seconds****/
-        Thread background = new Thread() {
+         background = new Thread() {
             public void run() {
                 try {
                     // Thread will sleep for 5 seconds
@@ -88,9 +93,51 @@ public class Splash extends AppCompatActivity {
             }
         };
         // start thread
-        background.start();
+
+        BackgroundTasks backgroundTasks = new BackgroundTasks();
+        backgroundTasks.execute();
+
     }
 
+
+    private class BackgroundTasks extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            try {
+                if(Broadcaster_JSON.getJsonFile_Availability())
+                {
+                    Broadcaster_JSON.resetInProgressBackupStateToIncomplete_Broadcaster();
+                }
+            }
+            catch (Exception e){
+                System.out.println("Error in reseting backup status");
+                e.printStackTrace();
+            }
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    background.start();
+                }
+            });
+
+
+        }
+    }
 
 
 

@@ -49,6 +49,8 @@ public class Constants {
 
   public final static String BROADCASTER_MESSAGE_ICON_FILE=Environment.getExternalStorageDirectory()+"/Rado/.temp/BroadcasterRecords/message_icon.png";
 
+  public final static String BROADCASTER_MESSAGE_ICON_FILENAME="message_icon.png";
+
   public final static String BROADCASTER_UPTODATE_STATUS="uptodate";
 
   public final static String BROADCASTER_INPROGRESS_STATUS="inprogress";

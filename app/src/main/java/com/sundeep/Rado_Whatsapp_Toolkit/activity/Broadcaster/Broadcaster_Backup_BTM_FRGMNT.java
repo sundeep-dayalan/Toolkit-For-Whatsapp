@@ -9,6 +9,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -26,6 +27,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     Button backup_btn;
     RelativeLayout upToDate_Layout;
     String BACKUP_STATUS;
+    ProgressBar progressBarLayout;
 
     boolean isBackupNowClicked=false;
 
@@ -52,6 +54,9 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         upToDate_TV=v.findViewById(R.id.upToDate_TV);
         backupStatus=v.findViewById(R.id.backupStatus);
         status_logo=v.findViewById(R.id.status_logo);
+        progressBarLayout=v.findViewById(R.id.progressBarLayout);
+
+        progressBarLayout.setVisibility(View.GONE);
 
         updateStatus();
 
@@ -105,6 +110,9 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
 
     private void setInProgress_State() {
+
+        progressBarLayout.setVisibility(View.VISIBLE);
+
         upToDate_Layout.setVisibility(View.GONE);
         backup_btn.setVisibility(View.VISIBLE);
         backup_btn.setText("Cancel");
@@ -134,6 +142,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
     void setUpToDate_State(){
 
+        progressBarLayout.setVisibility(View.GONE);
+
         upToDate_Layout.setVisibility(View.VISIBLE);
         backup_btn.setVisibility(View.GONE);
         status_logo.setBackgroundResource(R.drawable.uptodate_drive);
@@ -147,6 +157,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
     void setInComplete_State(){
 
+        progressBarLayout.setVisibility(View.GONE);
+
         upToDate_Layout.setVisibility(View.GONE);
         backup_btn.setVisibility(View.VISIBLE);
         backup_btn.setText("Resume backup");
@@ -158,6 +170,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
 
     void setYetToBackup_State(){
+
+        progressBarLayout.setVisibility(View.GONE);
 
         upToDate_Layout.setVisibility(View.GONE);
         backup_btn.setVisibility(View.VISIBLE);
