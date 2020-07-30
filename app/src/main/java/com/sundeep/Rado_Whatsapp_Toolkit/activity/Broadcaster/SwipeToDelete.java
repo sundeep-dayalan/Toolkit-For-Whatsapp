@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.View;
@@ -27,6 +28,10 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
     private int intrinsicWidth;
     private int intrinsicHeight;
 
+    float xAxis;
+
+    int itemWidth,itemHeight;
+
 
     SwipeToDelete(Context context) {
         mContext = context;
@@ -34,7 +39,7 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
         backgroundColor = Color.parseColor("#FFFFFF");
         mClearPaint = new Paint();
         mClearPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        deleteDrawable = ContextCompat.getDrawable(mContext, R.drawable.trash_red);
+        deleteDrawable = ContextCompat.getDrawable(mContext, R.drawable.delete_icon);
         intrinsicWidth = deleteDrawable.getIntrinsicWidth();
         intrinsicHeight = deleteDrawable.getIntrinsicHeight();
 
@@ -43,8 +48,7 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
 
     @Override
     public int getMovementFlags(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-//        return makeMovementFlags(0, ItemTouchHelper.LEFT);
-        return makeMovementFlags(0, ItemTouchHelper.LEFT| ItemTouchHelper.RIGHT);
+        return makeMovementFlags(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT);
     }
 
     @Override
@@ -61,8 +65,12 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
     public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
         super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
 
+        System.out.println("dX: "+dX);
+        System.out.println("dY: "+dY);
+        xAxis=dX;
         View itemView = viewHolder.itemView;
-        int itemHeight = itemView.getHeight();
+        itemWidth = itemView.getWidth();
+         itemHeight = itemView.getHeight();
 
         boolean isCancelled = dX == 0 && !isCurrentlyActive;
 
@@ -71,22 +79,7 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
             super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
             return;
         }
-
-        mBackground.setColor(backgroundColor);
-        mBackground.setBounds(itemView.getRight() + (int) dX, itemView.getTop(), itemView.getRight(), itemView.getBottom());
-        mBackground.draw(c);
-
-        int deleteIconTop = itemView.getTop() + (itemHeight - intrinsicHeight) / 2;
-        int deleteIconMargin = (itemHeight - intrinsicHeight) / 2;
-        int deleteIconLeft = itemView.getRight() - deleteIconMargin - intrinsicWidth;
-        int deleteIconRight = itemView.getRight() - deleteIconMargin;
-        int deleteIconBottom = deleteIconTop + intrinsicHeight;
-
-
-        deleteDrawable.setBounds(deleteIconLeft, deleteIconTop, deleteIconRight, deleteIconBottom);
-        deleteDrawable.draw(c);
-        
-
+        drawButtons(c, viewHolder);
         super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
 
 
@@ -101,4 +94,51 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
     public float getSwipeThreshold(@NonNull RecyclerView.ViewHolder viewHolder) {
         return 0.7f;
     }
+
+    private void drawButtons(Canvas c, RecyclerView.ViewHolder viewHolder) {
+        float buttonWidthWithoutPadding = itemWidth - 20;
+        float corners = 30;
+
+        View itemView = viewHolder.itemView;
+        Paint p = new Paint();
+
+        int topMargin=30;
+        int bottompMargin=30;
+        int leftMargin=40;
+        int rightMargin=40;
+
+        if(xAxis>0){
+            RectF leftButton = new RectF(itemView.getLeft()+leftMargin, itemView.getTop()+topMargin, itemView.getLeft() + buttonWidthWithoutPadding, itemView.getBottom()-bottompMargin);
+            p.setColor(Color.BLUE);
+            c.drawRoundRect(leftButton, corners, corners, p);
+            drawText("EDIT", c, leftButton, p);
+        }else{
+            RectF rightButton = new RectF(itemView.getRight() - buttonWidthWithoutPadding, itemView.getTop()+topMargin, itemView.getRight()-rightMargin, itemView.getBottom()-bottompMargin);
+            p.setColor(Color.RED);
+            c.drawRoundRect(rightButton, corners, corners, p);
+            drawText("DELETE", c, rightButton, p);
+        }
+
+    }
+
+    private void drawText(String text, Canvas c, RectF button, Paint p) {
+        float textSize = 40;
+        p.setColor(Color.WHITE);
+        p.setAntiAlias(true);
+        p.isFakeBoldText();
+        p.setTextSize(textSize);
+
+        float textWidth = p.measureText(text);
+        //c.drawText(text, button.centerX()-(textWidth/2), button.centerY()+(textSize/2), p);
+
+
+        if(xAxis>0){
+            c.drawText(text, button.left+50, button.centerY()+(textSize/2), p);
+        }else {
+            c.drawText(text, button.right-(textWidth+50), button.centerY()+(textSize/2), p);
+        }
+
+    }
+
+
 }

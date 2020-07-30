@@ -7,13 +7,16 @@ import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.TranslateAnimation;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 
@@ -32,6 +35,8 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
     private int dataLength;
     public static  boolean dataPresent=false;
 
+    boolean isLongPressed=false;
+
 
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
@@ -39,10 +44,12 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
         private TextView mTitle,time,time_desc;
         private TextView head,desc;
         private AutofitTextView days;
-        private  TextView backup_TV,share_TV,no_reminder_icon;
-        ImageView edit_icon,broadcast_Type;
-        RelativeLayout relativeLayout;
+        private  TextView no_reminder_icon;
+        ImageView share_icon,broadcast_Type;
+        RelativeLayout shareLayout;
         Typeface customFont_B,customFont_L,customFont_M,gothic;
+
+        CardView detailsLayout;
 
 
 
@@ -56,9 +63,9 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
             head=itemView.findViewById(R.id.head);
             desc= itemView.findViewById(R.id.desc);
             days= itemView.findViewById(R.id.days);
-            backup_TV= itemView.findViewById(R.id.backup_TV);
-            share_TV= itemView.findViewById(R.id.share_TV);
-            edit_icon= itemView.findViewById(R.id.edit_icon);
+//            backup_TV= itemView.findViewById(R.id.backup_TV);
+//            share_TV= itemView.findViewById(R.id.share_TV);
+            share_icon= itemView.findViewById(R.id.share_icon);
             no_reminder_icon=itemView.findViewById(R.id.no_reminder_icon);
             broadcast_Type=itemView.findViewById(R.id.broadcast_Type);
 
@@ -72,8 +79,12 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
             head.setTypeface(customFont_B);
             desc.setTypeface(customFont_M);
             days.setTypeface(customFont_M);
-            backup_TV.setTypeface(customFont_M);
-            share_TV.setTypeface(customFont_M);
+//            backup_TV.setTypeface(customFont_M);
+//            share_TV.setTypeface(customFont_M);
+
+            shareLayout=itemView.findViewById(R.id.shareLayout);
+
+            detailsLayout=itemView.findViewById(R.id.detailsLayout);
 
 
         }
@@ -118,6 +129,10 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
     @Override
     public void onBindViewHolder(MyViewHolder holder, int position) {
+
+//        TranslateAnimation anim  = new TranslateAnimation(-100, 0, 0, 0);
+//        anim.setDuration(300);
+//        holder.detailsLayout.setAnimation(anim);
 
 
 //           if ( ! ((Broadcaster) holder.itemView.getContext()).isSearching) {
@@ -198,24 +213,25 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                 holder.days.setText("No reminder");
             }
 
-            if (isBackupUpToDate(position)) {
-                holder.backup_TV.setText("Up to date");
-            } else {
-                holder.backup_TV.setText("Backup");
-            }
+//            if (isBackupUpToDate(position)) {
+//                holder.backup_TV.setText("Up to date");
+//            } else {
+//                holder.backup_TV.setText("Backup");
+//            }
 
-            holder.edit_icon.setOnClickListener(new View.OnClickListener() {
+            holder.share_icon.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
 
-                    try {
-                        //Toast.makeText(holder.itemView.getContext(),"-"+getId(holder.getAdapterPosition()),Toast.LENGTH_LONG).show();
+//                    try {
+//                        //Toast.makeText(holder.itemView.getContext(),"-"+getId(holder.getAdapterPosition()),Toast.LENGTH_LONG).show();
+//
+//                        ((Broadcaster) holder.itemView.getContext()).populateForm_andOpen(getId(holder.getAdapterPosition()));
+//                    } catch (Exception e) {
+//                        e.printStackTrace();
+//                    }
 
-                        ((Broadcaster) holder.itemView.getContext()).populateForm_andOpen(getId(holder.getAdapterPosition()));
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-
+                    share();
 
                 }
             });
@@ -223,13 +239,20 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
             holder.itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    Intent intent = new Intent(holder.itemView.getContext(), Broadcaster_ViewFiles.class);
-                    intent.putExtra("broadcaster_id", DATA_Id);
-                    holder.itemView.getContext().startActivity(intent);
 
-                    Broadcaster.isSearching=false;
+                    if(!isLongPressed){
 
-                    System.out.println("Sending ID: "+DATA_Id);
+                        Intent intent = new Intent(holder.itemView.getContext(), Broadcaster_ViewFiles.class);
+                        intent.putExtra("broadcaster_id", DATA_Id);
+                        holder.itemView.getContext().startActivity(intent);
+
+                        Broadcaster.isSearching=false;
+
+                        System.out.println("Sending ID: "+DATA_Id);
+                    }else{
+                        isLongPressed=false;
+                    }
+
                 }
             });
 
@@ -237,9 +260,20 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                 @Override
                 public boolean onLongClick(View view) {
 
-                    Toast.makeText(holder.itemView.getContext(),"Swipe to delete",Toast.LENGTH_LONG).show();
+                    isLongPressed=true;
+
+                    Toast.makeText(holder.itemView.getContext(),"Swipe left/right more options",Toast.LENGTH_LONG).show();
 
                     return false;
+                }
+            });
+
+            holder.shareLayout.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    share();
+
                 }
             });
 
@@ -251,6 +285,10 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
         }
 
 
+    }
+
+    private void share() {
+        Toast.makeText(App.getAppContext(),"Share",Toast.LENGTH_LONG).show();
     }
 
     @Override
