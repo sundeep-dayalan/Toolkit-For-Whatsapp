@@ -1090,7 +1090,7 @@ public class Broadcaster extends AppCompatActivity {
     private void enableSwipeToDeleteAndUndo() {
         SwipeToDelete swipeToDeleteCallback = new SwipeToDelete(this) {
 
-           
+
 
             @Override
             public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int i) {

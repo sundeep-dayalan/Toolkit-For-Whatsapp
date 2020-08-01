@@ -45,6 +45,7 @@ android {
     packagingOptions {
         exclude 'lib/*/libnative-imagetranscoder.so'
         exclude 'lib/*/libnative-filters.so'
+        exclude 'META-INF/DEPENDENCIES'
     }
 
 }
@@ -189,6 +190,22 @@ dependencies {
     implementation 'com.github.mohammadatif:Animatoo:master'   //activity transiton animation
 
     implementation "me.angrybyte.blinkerview:blinkerview:1.0.1"  //for blinker view
+
+
+    //    OAuth
+    implementation 'com.google.android.gms:play-services-auth:16.0.1'
+    implementation('com.google.apis:google-api-services-drive:v3-rev136-1.25.0')
+            {
+                exclude group: 'org.apache.httpcomponents'
+            }
+
+    implementation('com.google.api-client:google-api-client-android:1.26.0')
+            {
+                exclude group: 'org.apache.httpcomponents'
+            }
+
+    implementation('com.google.http-client:google-http-client-gson:1.26.0')
+    implementation 'com.android.support:multidex:1.0.3'
 
 
 }

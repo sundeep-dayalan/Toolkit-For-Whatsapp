@@ -1,35 +1,79 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.api.client.extensions.android.http.AndroidHttp;
+import com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.DriveScopes;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
 
 import org.json.JSONException;
 
+import java.util.Collections;
+
+import static android.app.Activity.RESULT_OK;
+
 public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
-    TextView head,upToDate_TV,backupStatus,status_logo;
+    static TextView head,upToDate_TV,backupStatus,status_logo;
     Typeface customFont_B,customFont_L,customFont_R;
-    Button backup_btn;
-    RelativeLayout upToDate_Layout;
+    static Button backup_btn;
+    static RelativeLayout upToDate_Layout;
     String BACKUP_STATUS;
-    ProgressBar progressBarLayout;
+    static ProgressBar progressBarLayout;
 
     boolean isBackupNowClicked=false;
+
+    TextView headEmail,openAccount,desc,accountName,accountEmail,welcome_greet;
+    Button signOut_btn;
+    ImageView profileImageView;
+
+    RelativeLayout backupControl;
+    RelativeLayout accountInfo;
+
+    CardView signInCard;
+
+    boolean isAccountDetailsOpened=false;
+
+    GoogleSignInClient googleSignInClient;
+
+    String AccountName,AccountEmail;
+    Uri AccountProfileURI;
+
+    static Context mContext;
 
 
     public Broadcaster_Backup_BTM_FRGMNT() {
@@ -41,6 +85,91 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                              Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.activity_broadcaster_backup, container, false);
         View layoutOutView=v;
+
+        initViews(v);
+
+
+        if(isAuthenticated()){
+
+            populateAccountDeatils();
+
+            signInCard.setVisibility(View.VISIBLE);
+
+            accountInfo.setVisibility(View.GONE);
+            backupControl.setVisibility(View.VISIBLE);
+            updateStatus();
+
+        }else {
+
+            accountInfo.setVisibility(View.GONE);
+            setSigninRequired_State();
+        }
+
+
+        signInCard.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                if(isAccountDetailsOpened){
+                    isAccountDetailsOpened=false;
+                    openAccount.setBackgroundResource(R.drawable.down_arrow);
+                    backupControl.setVisibility(View.VISIBLE);
+                    accountInfo.setVisibility(View.GONE);
+                }
+                else{
+                    openAccount.setBackgroundResource(R.drawable.up_arrow);
+                    isAccountDetailsOpened=true;
+                    backupControl.setVisibility(View.GONE);
+                    accountInfo.setVisibility(View.VISIBLE);
+                }
+            }
+        });
+
+        signOut_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                logout();
+
+                accountInfo.setVisibility(View.GONE);
+                backupControl.setVisibility(View.VISIBLE);
+                setSigninRequired_State();
+
+            }
+        });
+
+        backup_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                if (isAuthenticated()) {
+
+                    if(isBackupNowClicked){
+                        isBackupNowClicked=false;
+                        cancelBackup();
+                        setInComplete_State();
+
+                    }else{
+                        isBackupNowClicked=true;
+                        startBackup();
+                        setInProgress_State();
+                    }
+
+
+                } else {
+
+                    requestSignIn();
+                }
+
+
+                //setInProgress_State();
+            }
+        });
+
+        return v;
+    }
+
+    private void initViews(View v) {
 
         customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/GOTHICB.TTF");
         customFont_L= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
@@ -55,32 +184,30 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         backupStatus=v.findViewById(R.id.backupStatus);
         status_logo=v.findViewById(R.id.status_logo);
         progressBarLayout=v.findViewById(R.id.progressBarLayout);
+        headEmail=v.findViewById(R.id.headEmail);
+        headEmail.setTypeface(customFont_L);
+        openAccount=v.findViewById(R.id.openAccount);
+        desc=v.findViewById(R.id.desc);
+        desc.setTypeface(customFont_R);
+        accountName=v.findViewById(R.id.accountName);
+        accountName.setTypeface(customFont_L);
+        accountEmail=v.findViewById(R.id.accountEmail);
+        accountEmail.setTypeface(customFont_R);
+        signOut_btn=v.findViewById(R.id.signOut_btn);
+        signOut_btn.setTypeface(customFont_L);
+        profileImageView=v.findViewById(R.id.profileImageView);
+
+        backupControl=v.findViewById(R.id.backupControl);
+        accountInfo=v.findViewById(R.id.accountInfo);
+
+        signInCard=v.findViewById(R.id.signInCard);
+
+        welcome_greet=v.findViewById(R.id.welcome_greet);
+        welcome_greet.setTypeface(customFont_R);
+        welcome_greet.setVisibility(View.GONE);
+
 
         progressBarLayout.setVisibility(View.GONE);
-
-        updateStatus();
-
-        backup_btn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                if(isBackupNowClicked){
-                    isBackupNowClicked=false;
-                    cancelBackup();
-                    setInComplete_State();
-
-                }else{
-                    isBackupNowClicked=true;
-                    startBackup();
-                    setInProgress_State();
-                }
-
-
-                //setInProgress_State();
-            }
-        });
-
-        return v;
     }
 
     private void updateStatus() {
@@ -124,7 +251,11 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     void startBackup() {
 
         try {
+
+             ((Broadcaster_ViewFiles)getContext()).startUpload();
            Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID,Constants.BROADCASTER_INPROGRESS_STATUS);
+
+
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -134,20 +265,21 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     private void cancelBackup() {
 
         try {
+            ((Broadcaster_ViewFiles)getContext()).stopService();
             Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID,Constants.BROADCASTER_INCOMPLETE_STATUS);
         } catch (JSONException e) {
             e.printStackTrace();
         }
     }
 
-    void setUpToDate_State(){
+  public static void setUpToDate_State(){
 
         progressBarLayout.setVisibility(View.GONE);
 
         upToDate_Layout.setVisibility(View.VISIBLE);
         backup_btn.setVisibility(View.GONE);
         status_logo.setBackgroundResource(R.drawable.uptodate_drive);
-        backupStatus.setText(getResources().getString(R.string.backup_note_positive));
+        backupStatus.setText("Files are safe");
         backupStatus.setTextColor(Color.parseColor("#228B22"));
 
     }
@@ -180,6 +312,198 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         backupStatus.setText(getResources().getString(R.string.backup_note_negative));
         backupStatus.setTextColor(Color.parseColor("#FF0000"));
     }
+
+    void setSigninRequired_State(){
+
+        signInCard.setVisibility(View.GONE);
+
+        progressBarLayout.setVisibility(View.GONE);
+
+        upToDate_Layout.setVisibility(View.GONE);
+        backup_btn.setVisibility(View.VISIBLE);
+        backup_btn.setText("Sign in");
+        status_logo.setBackgroundResource(R.drawable.yettobackup_drive);
+        backupStatus.setText(getResources().getString(R.string.signin_note_negative));
+        backupStatus.setTextColor(Color.parseColor("#FF0000"));
+
+    }
+
+
+    public boolean isAuthenticated(){
+
+        boolean auth=false;
+
+        GoogleSignInAccount account=null;
+
+        try {
+            account = GoogleSignIn.getLastSignedInAccount(getContext());
+            if(account!=null)
+            {
+                auth=true;
+
+                if(account.getEmail()!=null){
+                    System.out.println("Already Authtenticated!\nSigned in as "+account.getEmail().toString());
+                }
+
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return auth;
+
+    }
+
+    public void requestSignIn(){
+
+        System.out.println("Signin Requested");
+
+        GoogleSignInOptions signInOptions=new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestEmail()
+                .requestProfile()
+                .requestScopes(new Scope(DriveScopes.DRIVE_FILE))
+                .build();
+
+        googleSignInClient= GoogleSignIn.getClient(getContext(),signInOptions);
+        startActivityForResult(googleSignInClient.getSignInIntent(),400);
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        System.out.println("requestCode: "+requestCode);
+        System.out.println("resultCode: "+resultCode);
+
+
+
+        switch(requestCode){
+            case 400:
+                if(resultCode==RESULT_OK){
+                    handleSignInIntent(data);
+                    System.out.println("Inside activityResult");
+                }
+                break;
+        }
+    }
+
+    private void handleSignInIntent(Intent data) {
+        GoogleSignIn.getSignedInAccountFromIntent(data)
+                .addOnSuccessListener(new OnSuccessListener<GoogleSignInAccount>() {
+                    @Override
+                    public void onSuccess(GoogleSignInAccount googleSignInAccount) {
+
+                        System.out.println("Authentication successful!");
+
+                        backupControl.setVisibility(View.VISIBLE);
+                        accountInfo.setVisibility(View.GONE);
+                        signInCard.setVisibility(View.VISIBLE);
+                        openAccount.setBackgroundResource(R.drawable.down_arrow);
+                        isAccountDetailsOpened=false;
+
+                        try {
+                            if(Broadcaster_JSON.getBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID).equals(Constants.BROADCASTER_UPTODATE_STATUS)){
+                                setUpToDate_State();
+                            }
+                            else{
+                                setYetToBackup_State();
+                            }
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+
+
+
+                        populateAccountDeatils();
+
+                        welcome_greet.setVisibility(View.VISIBLE);
+                        welcome_greet.setText("Welcome "+AccountName);
+
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+
+                        System.out.println("Authentication un-Successful!");
+                    }
+                });
+    }
+
+    private void populateAccountDeatils() {
+
+        GoogleSignInAccount account=null;
+
+        try {
+            account = GoogleSignIn.getLastSignedInAccount(getContext());
+            if(account!=null)
+            {
+                if(account.getEmail()!=null){
+                    AccountEmail=account.getEmail();
+                }else{
+                    AccountEmail="Unknown email";
+                }
+
+                if(account.getDisplayName()!=null){
+                    AccountName=account.getDisplayName();
+                }else{
+                    AccountName="Google user";
+                }
+
+                if(account.getPhotoUrl()!=null){
+                    AccountProfileURI=account.getPhotoUrl();
+                }else{
+                    AccountProfileURI=null;
+                }
+
+                accountName.setText(AccountName);
+                accountEmail.setText(AccountEmail);
+
+
+                if (AccountProfileURI==null) {
+                    Glide.with(getContext())
+                            .load(R.drawable.user_logo)
+                            .circleCrop()
+                            .into(profileImageView);
+                } else {
+
+                    Glide.with(getContext())
+                            .load(AccountProfileURI)
+                            .circleCrop()
+                            .into(profileImageView);
+                }
+
+                headEmail.setText(AccountEmail);
+
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    public void logout(){
+        try {
+            welcome_greet.setVisibility(View.GONE);
+
+            GoogleSignInOptions signInOptions=new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                    .requestEmail()
+                    .requestProfile()
+                    .requestScopes(new Scope(DriveScopes.DRIVE_FILE))
+                    .build();
+            googleSignInClient=GoogleSignIn.getClient(getContext(),signInOptions);
+            googleSignInClient.signOut();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void closeFragment(){
+
+       setUpToDate_State();
+
+    }
+
 
 
 }

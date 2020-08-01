@@ -19,13 +19,34 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid;
 import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.blogspot.atifsoftwares.animatoolib.Animatoo;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.api.client.extensions.android.http.AndroidHttp;
+import com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveUploadService;
+
+import java.util.Collections;
 
 //import com.h6ah4i.android.example.advrecyclerview.R;
 //import com.h6ah4i.android.example.advrecyclerview.common.data.AbstractDataProvider;
@@ -36,6 +57,9 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
     private static final String FRAGMENT_LIST_VIEW = "list view";
     public static String BROADCASTER_ID;
     //public static String BROADCASTER_ID="1595178903268";
+    public static DriveServiceHelper driveServiceHelper;
+
+    GoogleSignInClient googleSignInClient;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,4 +102,39 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
         startActivity(new Intent(this, Broadcaster.class));
         Animatoo.animateSlideRight(this);  //fire the zoom animation
     }
+
+
+
+
+    // FOR DRIVE
+
+
+    public void startService() {
+
+        try {
+            Intent serviceIntent = new Intent(this, DriveUploadService.class);
+            System.out.println("Hello");
+            serviceIntent.putExtra("inputExtra", "Foreground Service Example in Android");
+            serviceIntent.putExtra("broadcastId",BROADCASTER_ID);
+            ContextCompat.startForegroundService(this, serviceIntent);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void stopService() {
+        Intent serviceIntent = new Intent(this, DriveUploadService.class);
+        stopService(serviceIntent);
+    }
+
+
+    public void startUpload(){
+
+        startService();
+
+
+    }
+
+
+    //FOR DRIVE
 }

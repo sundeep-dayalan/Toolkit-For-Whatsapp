@@ -805,4 +805,6 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="backup_note_inProgess">Backup in progress..</string>
 
     <string name="backup_note_negative">Action required!</string>
+
+    <string name="signin_note_negative">Signin required!</string>
 </resources>

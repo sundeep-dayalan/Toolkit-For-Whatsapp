@@ -44,12 +44,23 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blogspot.atifsoftwares.animatoolib.Animatoo;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.api.client.extensions.android.http.AndroidHttp;
+import com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveUploadService;
 import com.wang.avi.AVLoadingIndicatorView;
 
 import org.json.JSONException;
@@ -82,6 +93,8 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
     private RecyclerViewDragDropManager mRecyclerViewDragDropManager;
     private ArrayList<Integer> selectedArray=new ArrayList<>();
 
+    static DriveServiceHelper driveServiceHelper;
+
 
     TextView prevScreenBtn;
     TextView headerText;
@@ -105,6 +118,7 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 
 
     private static final int FILES_PICK_REQUEST = 53;
+    private static final int DRIVE_OAUTH_REQUEST = 400;
 
 
 
@@ -690,6 +704,65 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             fabs_menu.collapse();
         }
     }
+
+//    //FOR DRIVE
+//
+//    private void handleSignInIntent(Intent data) {
+//        GoogleSignIn.getSignedInAccountFromIntent(data)
+//                .addOnSuccessListener(new OnSuccessListener<GoogleSignInAccount>() {
+//                    @Override
+//                    public void onSuccess(GoogleSignInAccount googleSignInAccount) {
+//                        GoogleAccountCredential credential= GoogleAccountCredential.usingOAuth2(getContext(), Collections.singleton(DriveScopes.DRIVE_FILE));
+//
+//                        credential.setSelectedAccount(googleSignInAccount.getAccount());
+//
+//                        System.out.println("Google Account: "+googleSignInAccount.getAccount().toString());
+//
+//                        Drive googleDriveService=new Drive.Builder(
+//                                AndroidHttp.newCompatibleTransport(),
+//                                new GsonFactory(),
+//                                credential)
+//                                .setApplicationName("My Drive Tutorial")
+//                                .build();
+//                        System.out.println("Drive handle"+googleDriveService);
+//                        driveServiceHelper=new DriveServiceHelper(googleDriveService,getContext());
+//                        System.out.println("Called:"+driveServiceHelper);
+//                        //driveServiceHelper.backupFiles(broadcastId);
+//                        startService();
+//                    }
+//                })
+//                .addOnFailureListener(new OnFailureListener() {
+//                    @Override
+//                    public void onFailure(@NonNull Exception e) {
+//
+//                    }
+//                });
+//    }
+//
+//
+//    public void startService() {
+//
+//        try {
+//            Intent serviceIntent = new Intent(getContext(), DriveUploadService.class);
+//            System.out.println("Hello");
+//            serviceIntent.putExtra("inputExtra", "Foreground Service Example in Android");
+//            serviceIntent.putExtra("broadcastId",BROADCASTER_ID);
+//            ContextCompat.startForegroundService(getContext(), serviceIntent);
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//    }
+//
+//    public void stopService() {
+//        Intent serviceIntent = new Intent(getContext(), DriveUploadService.class);
+//        stopService(serviceIntent);
+//    }
+//
+//    public static DriveServiceHelper getDriveObject(){
+//        return driveServiceHelper;
+//    }
+//
+//    //FOR DRIVE
 
 
 }

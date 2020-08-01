@@ -125,6 +125,22 @@
         <activity android:name=".activity.Broadcaster.Broadcaster" />
         <activity android:name=".activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles" />
 
+<!--        //services-->
+        <service
+            android:name=".activity.Broadcaster.DriveBackup.DriveUploadService"
+            android:enabled="true"
+            android:exported="true" />
+
+
+        <service
+            android:name=".activity.Broadcaster.DriveBackup.DriveServiceHelper"
+            android:enabled="true"
+            android:exported="true" />
+
+<!--        //services-->
+
+
+
         <provider
             android:name=".Addons.StickerGenerator.StickerContentProvider"
             android:authorities="${contentProviderAuthority}"
