@@ -55,10 +55,12 @@ import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveUploadService;
 import com.wang.avi.AVLoadingIndicatorView;
@@ -112,7 +114,7 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
     //AVLoadingIndicatorView filepicker_avi;
     TextView no_files_found_info;
     TitleFAB addMessage, addMediaFiles;
-    TextView backupFiles;
+    public static TextView backupFiles;
     RelativeLayout toolbar;
     FABsMenu fabs_menu;
 
@@ -296,6 +298,20 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
         toolbar=getView().findViewById(R.id.toolbar);
 
         System.out.println("Item Count: "+ExampleDataProvider.itemsCount);
+
+        try {
+            String BACKUP_STATUS= Broadcaster_JSON.getBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID);
+
+
+            if(BACKUP_STATUS.equals(Constants.BROADCASTER_UPTODATE_STATUS)){
+                backupFiles.setBackgroundResource(R.drawable.uptodate_drive);
+            }else {
+                backupFiles.setBackgroundResource(R.drawable.yettobackup_drive);
+            }
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
 
         if(ExampleDataProvider.itemsCount==0){
             no_files_found_info.setVisibility(View.VISIBLE);
@@ -763,6 +779,10 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 //    }
 //
 //    //FOR DRIVE
+
+    public static void updateDriveStatus(){
+        backupFiles.setBackgroundResource(R.drawable.uptodate_drive);
+    }
 
 
 }

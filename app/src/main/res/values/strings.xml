@@ -807,4 +807,10 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="backup_note_negative">Action required!</string>
 
     <string name="signin_note_negative">Signin required!</string>
+
+
+    <string name="noteForGoogleDrive_general">\u26A0 <u>Note:</u> During broadcaster backup, only media files will be backup-ed and stored in Google drive. Captions and text messages can\'t be backup-ed. Files are safe in cloud storage and rely on Google security.</string>
+
+
+
 </resources>

@@ -77,7 +77,7 @@
                     android:autoSizeMinTextSize="10sp"
                     android:paddingStart="5dp"
                     android:layout_marginStart="5dp"
-                    android:textSize="16sp"
+                    android:textSize="14sp"
                     android:textColor="#000"/>
 
                 <TextView
@@ -230,7 +230,7 @@
             android:layout_marginStart="17dp"
             android:layout_marginTop="20dp"
             android:layout_toLeftOf="@+id/status_layout"
-            android:paddingBottom="30dp">
+            android:paddingBottom="0dp">
 
             <Button
                 android:visibility="visible"
@@ -303,7 +303,38 @@
         </RelativeLayout>
     </RelativeLayout>
 
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_below="@id/backupControl">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/drivePath"
+                android:layout_width="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_height="wrap_content"
+                android:text="Googlee drive backup path: Rado/amway"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textSize="10sp"
+                android:paddingBottom="30dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_height="wrap_content"
+                android:text="@string/noteForGoogleDrive_general"/>
+
+
+        </LinearLayout>
+
+    </RelativeLayout>
 
 
 

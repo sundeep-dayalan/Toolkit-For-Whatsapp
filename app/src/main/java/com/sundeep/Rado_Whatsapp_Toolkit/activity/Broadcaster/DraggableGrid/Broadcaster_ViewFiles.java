@@ -40,6 +40,7 @@ import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
@@ -73,6 +74,8 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
         Intent intent = getIntent();
         BROADCASTER_ID = intent.getStringExtra("broadcaster_id");
 
+       System.out.println("ID Received$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$: "+BROADCASTER_ID);
+
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
                     .add(new ExampleDataProviderFragment(BROADCASTER_ID), FRAGMENT_TAG_DATA_PROVIDER)
@@ -104,25 +107,39 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
     }
 
 
-
+     //1596299230334
+    //1596299740434
 
     // FOR DRIVE
 
 
+
     public void startService() {
 
+        Constants.isUploadCancelled=false;
+
         try {
+
+            Constants.CURRENTLY_UPLOADING_BROADCASTERID=BROADCASTER_ID;
+            Constants.isCurrentlyUploading=true;
+
             Intent serviceIntent = new Intent(this, DriveUploadService.class);
             System.out.println("Hello");
             serviceIntent.putExtra("inputExtra", "Foreground Service Example in Android");
             serviceIntent.putExtra("broadcastId",BROADCASTER_ID);
             ContextCompat.startForegroundService(this, serviceIntent);
+
+
+
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     public void stopService() {
+
+        Constants.isUploadCancelled=true;
+
         Intent serviceIntent = new Intent(this, DriveUploadService.class);
         stopService(serviceIntent);
     }

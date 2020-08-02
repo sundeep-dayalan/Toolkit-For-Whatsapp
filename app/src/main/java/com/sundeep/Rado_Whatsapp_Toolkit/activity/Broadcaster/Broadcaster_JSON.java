@@ -20,6 +20,8 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import timber.log.Timber;
+
 public class Broadcaster_JSON {
 
     public static String FILE_LOCATION= Constants.BROADCASTER_RECORDS_JSON_FILE;
@@ -63,7 +65,9 @@ public class Broadcaster_JSON {
         try {
             json=RadoFileEncryption.decrypt(FILE_LOCATION+FILE_NAME);
 
-            Log.d("RESPONSE", " "+json);
+            //Log.d("RESPONSE: ", ""+json);
+
+            System.out.println("RESPONSE:  \n"+json);
         } catch (Exception ex) {
 
             System.out.println("Error in retrieving encrypted content:  \n"+json);
@@ -772,10 +776,10 @@ public class Broadcaster_JSON {
 
                     if( ! ( TextUtils.isEmpty(filePath.trim()) ) ){
 
-                        System.out.println("DELETE LOCAFILES: path: "+filePath);
                         File file=new File(filePath);
 
                         if( ! file.exists()){
+                            System.out.println("DELETE LOCAFILES: path: "+filePath);
                             broadcastObject_arr_local.remove(j);
                         }
                     }
@@ -1258,6 +1262,102 @@ public class Broadcaster_JSON {
         }
 
         return null;
+    }
+
+    public static void updateAllUploadFilesToFalse(){  //for testing purpose
+        JSONObject Whole_obj = null;
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAsset());
+            JSONArray broadcastsArray=Whole_obj.getJSONArray("broadcasts");
+            for(int i=0;i<broadcastsArray.length();i++) {
+                JSONObject broadcastObject = (JSONObject) broadcastsArray.get(i);
+                System.out.println("id:" + broadcastObject.get("id"));
+
+                broadcastObject.put("backupStatus",Constants.BROADCASTER_YETTOBACKUP_STATUS);
+                    JSONArray yetToBackupArray=broadcastObject.getJSONArray("yetToBackupFilePaths");
+
+                    for(int j=0;j<yetToBackupArray.length();j++){
+                        JSONObject yetToBackupObj=yetToBackupArray.getJSONObject(j);
+                        yetToBackupObj.put("caption","false");
+                        yetToBackupArray.put(j,yetToBackupObj);
+                        broadcastObject.put("yetToBackupFilePaths",yetToBackupArray);
+                    }
+
+
+
+
+
+                    broadcastsArray.put(i,broadcastObject);
+
+
+            }
+
+            Whole_obj.put("broadcasts",broadcastsArray);
+
+            try {
+                encryptAndSave(Whole_obj.toString());
+            } catch (Exception ex) {
+
+                System.out.println("Error in encryption \n");
+                ex.printStackTrace();
+
+            }
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    public static String getDriveLink(String ID) throws JSONException {
+
+
+        //example link: https://drive.google.com/drive/folders/17EpjlwwVfy1UoAl6WhYkVHw-dO8D8Il5?usp=sharing
+        //https://drive.google.com/drive/folders/1pHmIXn-s06cwqPqclqIt0mA28B_ZNvmW?usp=sharing
+
+        String driveFolderID="";
+        String link="https://drive.google.com/drive/folders/";
+
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+        JSONObject arr=null;
+
+        for(int i=0;i<broadcasts_size;i++)
+        {
+            arr = broadcasts_arr.getJSONObject(i);
+
+            if(arr.getString("id").equals(ID))
+            {
+                try{
+                    driveFolderID=arr.getString("driveFolderID");
+                }catch (Exception e){
+                    e.printStackTrace();
+
+                }
+
+
+            }
+        }
+        System.out.println("Fetched driveFolderID: " + driveFolderID);
+
+        if (TextUtils.isEmpty(driveFolderID.trim())) {
+            link = "https://drive.google.com/drive";
+
+        } else {
+
+            link = link.concat(driveFolderID);
+
+            link = link.concat("?usp=sharing");
+
+        }
+
+        System.out.println("Generated link: " + link);
+
+        return link;
+
+
+
     }
 
 

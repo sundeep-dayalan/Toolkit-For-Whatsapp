@@ -56,7 +56,7 @@ public class ExampleDataProvider extends AbstractDataProvider {
     String mBroadcastId;
     public static int itemsCount=0;
 
-    JSONObject wholeBroadcasterData=new JSONObject();
+    public static JSONObject wholeBroadcasterData=new JSONObject();
 
     public ExampleDataProvider(String broadcastId) {
 
@@ -69,7 +69,7 @@ public class ExampleDataProvider extends AbstractDataProvider {
 //        getDataFromJson.execute();
 
         try {
-            wholeBroadcasterData=Broadcaster_JSON.getBroadcastDetailsObject(mBroadcastId);
+            wholeBroadcasterData=Broadcaster_JSON.getBroadcastDetailsObject(mBroadcastId);  //also used in backupBTM Fragment
 
             JSONArray arr=new JSONArray();
             arr=wholeBroadcasterData.getJSONArray("localFilePaths");

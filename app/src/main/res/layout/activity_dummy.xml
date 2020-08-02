@@ -28,7 +28,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-<!--    <Button-->
+    <!--    <Button-->
 <!--        android:onClick="tenSeconds"-->
 <!--        android:id="@+id/button2"-->
 <!--        android:layout_width="wrap_content"-->
@@ -39,6 +39,29 @@
 <!--        app:layout_constraintEnd_toEndOf="parent"-->
 <!--        app:layout_constraintHorizontal_bias="0.498"-->
 <!--        app:layout_constraintStart_toStartOf="parent" />-->
+
+    <Button
+        android:onClick="generateBroadcasterDBFile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Broadcaster DB File Generator"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button"
+        app:layout_constraintVertical_bias="0.25" />
+
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:onClick="revertToFAlse"
+        android:text="Revert all backfiles to false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button"
+        app:layout_constraintVertical_bias="0.554" />
 
     <DatePicker
         android:visibility="gone"

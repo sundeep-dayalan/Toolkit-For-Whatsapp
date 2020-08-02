@@ -262,7 +262,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
                     isLongPressed=true;
 
-                    Toast.makeText(holder.itemView.getContext(),"Swipe left/right more options",Toast.LENGTH_LONG).show();
+                    Toast.makeText(holder.itemView.getContext(),"Swipe left/right for more options",Toast.LENGTH_LONG).show();
 
                     return false;
                 }

@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
@@ -110,6 +111,8 @@ public class Splash extends AppCompatActivity {
 
         @Override
         protected Long doInBackground(String... paths) {
+
+            Constants.isCurrentlyUploading=false;  // for backup reset
 
             try {
                 if(Broadcaster_JSON.getJsonFile_Availability())

@@ -45,6 +45,7 @@ import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.navigation.NavigationView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackListActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
@@ -473,6 +474,11 @@ public class HomeActivity extends AppCompatActivity
 
     public void openBroadcaster(View view) {
         Intent intent = new Intent(HomeActivity.this, Broadcaster.class);
+        startActivity(intent);
+    }
+
+    public void dummy(View view) {
+        Intent intent = new Intent(HomeActivity.this, dummy.class);
         startActivity(intent);
     }
 

@@ -9,16 +9,21 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.TranslateAnimation;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
@@ -38,11 +43,14 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.ExampleDataProvider;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
 
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.Collections;
+import java.util.Objects;
 
 import static android.app.Activity.RESULT_OK;
 
@@ -73,7 +81,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     String AccountName,AccountEmail;
     Uri AccountProfileURI;
 
-    static Context mContext;
+    static TextView drivePath;
 
 
     public Broadcaster_Backup_BTM_FRGMNT() {
@@ -115,12 +123,24 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                     openAccount.setBackgroundResource(R.drawable.down_arrow);
                     backupControl.setVisibility(View.VISIBLE);
                     accountInfo.setVisibility(View.GONE);
+
+                    TranslateAnimation headAnim = new TranslateAnimation(0, 0, 50, 0);
+                    headAnim.setDuration(100);
+                    head.setAnimation(headAnim);
                 }
                 else{
                     openAccount.setBackgroundResource(R.drawable.up_arrow);
                     isAccountDetailsOpened=true;
                     backupControl.setVisibility(View.GONE);
                     accountInfo.setVisibility(View.VISIBLE);
+
+                    TranslateAnimation nameAnim = new TranslateAnimation(0, 0, -100, 0);
+                    nameAnim.setDuration(200);
+                    accountName.setAnimation(nameAnim);
+
+                    TranslateAnimation emailAnim = new TranslateAnimation(0, 0, -50, 0);
+                    emailAnim.setDuration(200);
+                    accountEmail.setAnimation(emailAnim);
                 }
             }
         });
@@ -150,15 +170,31 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                         setInComplete_State();
 
                     }else{
-                        isBackupNowClicked=true;
-                        startBackup();
-                        setInProgress_State();
+
+                        if(isConnected()){
+
+                            //isBackupNowClicked update done inside below method
+
+                            startBackup();
+
+                        }else{
+
+                            Toast.makeText(getContext(),"No Internet Connectivity",Toast.LENGTH_SHORT).show();
+                            dismiss();
+                        }
+
                     }
 
 
                 } else {
 
-                    requestSignIn();
+                    if(isConnected()){
+                        requestSignIn();
+                    }else{
+                        Toast.makeText(getContext(),"No Internet Connectivity",Toast.LENGTH_SHORT).show();
+                        dismiss();
+                    }
+
                 }
 
 
@@ -185,7 +221,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         status_logo=v.findViewById(R.id.status_logo);
         progressBarLayout=v.findViewById(R.id.progressBarLayout);
         headEmail=v.findViewById(R.id.headEmail);
-        headEmail.setTypeface(customFont_L);
+        headEmail.setTypeface(customFont_R);
         openAccount=v.findViewById(R.id.openAccount);
         desc=v.findViewById(R.id.desc);
         desc.setTypeface(customFont_R);
@@ -208,6 +244,41 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
 
         progressBarLayout.setVisibility(View.GONE);
+
+        drivePath=v.findViewById(R.id.drivePath);
+        drivePath.setVisibility(View.GONE);
+
+        setDrivePath();
+    }
+
+    private void setDrivePath() {
+        JSONObject WholeObject= ExampleDataProvider.wholeBroadcasterData;
+        String broadcasterName="";
+
+        try {
+              broadcasterName=WholeObject.getString("name");
+        } catch (JSONException e) {
+            e.printStackTrace();
+            drivePath.setVisibility(View.GONE);
+        }
+
+        drivePath.setText(Html.fromHtml("Drive path: "+"<font color='#7a72e8'><u>"+
+                Constants.BROADCASTER_BACKUP_ROOT_FOLDER
+                +"/"+broadcasterName+"</u></font>"));
+
+        drivePath.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                try {
+                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse
+                            (Broadcaster_JSON.getDriveLink(Broadcaster_ViewFiles.BROADCASTER_ID)));
+                    startActivity(browserIntent);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     private void updateStatus() {
@@ -252,12 +323,23 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
         try {
 
-             ((Broadcaster_ViewFiles)getContext()).startUpload();
-           Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID,Constants.BROADCASTER_INPROGRESS_STATUS);
+            if(Constants.isCurrentlyUploading){
+                Toast.makeText(getContext(),"Wait for existing backup to be completed",Toast.LENGTH_SHORT).show();
+                dismiss();
+            }else{
+                isBackupNowClicked=true;
+                setInProgress_State();
+                ((Broadcaster_ViewFiles) Objects.requireNonNull(getContext())).startUpload();
+                Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID,Constants.BROADCASTER_INPROGRESS_STATUS);
+
+            }
+
 
 
         } catch (JSONException e) {
             e.printStackTrace();
+            Toast.makeText(getContext(),"Try again after sometime!",Toast.LENGTH_SHORT).show();
+            dismiss();
         }
 
     }
@@ -265,6 +347,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     private void cancelBackup() {
 
         try {
+            Constants.isCurrentlyUploading=false;
+
             ((Broadcaster_ViewFiles)getContext()).stopService();
             Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID,Constants.BROADCASTER_INCOMPLETE_STATUS);
         } catch (JSONException e) {
@@ -273,6 +357,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     }
 
   public static void setUpToDate_State(){
+
+      drivePath.setVisibility(View.VISIBLE);
 
         progressBarLayout.setVisibility(View.GONE);
 
@@ -289,6 +375,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
     void setInComplete_State(){
 
+        drivePath.setVisibility(View.VISIBLE);
+
         progressBarLayout.setVisibility(View.GONE);
 
         upToDate_Layout.setVisibility(View.GONE);
@@ -303,6 +391,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
     void setYetToBackup_State(){
 
+        drivePath.setVisibility(View.GONE);
+
         progressBarLayout.setVisibility(View.GONE);
 
         upToDate_Layout.setVisibility(View.GONE);
@@ -314,6 +404,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     }
 
     void setSigninRequired_State(){
+
+        drivePath.setVisibility(View.GONE);
 
         signInCard.setVisibility(View.GONE);
 
@@ -375,16 +467,22 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         System.out.println("requestCode: "+requestCode);
         System.out.println("resultCode: "+resultCode);
 
+        if(requestCode==400){
 
-
-        switch(requestCode){
-            case 400:
-                if(resultCode==RESULT_OK){
-                    handleSignInIntent(data);
-                    System.out.println("Inside activityResult");
-                }
-                break;
+            if(resultCode==RESULT_OK){
+                handleSignInIntent(data);
+                System.out.println("Inside activityResult");
+            }else{
+                Toast.makeText(getContext(),"Try again after sometime!",Toast.LENGTH_SHORT).show();
+                dismiss();
+            }
+        }else{
+            Toast.makeText(getContext(),"Try again after sometime!",Toast.LENGTH_SHORT).show();
+            dismiss();
         }
+
+
+
     }
 
     private void handleSignInIntent(Intent data) {
@@ -498,10 +596,26 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         }
     }
 
-    public static void closeFragment(){
+    public static void updateState(){
 
        setUpToDate_State();
 
+    }
+
+    public boolean isConnected(){
+        boolean status=true;
+        ConnectivityManager mgr = (ConnectivityManager) getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo netInfo = mgr.getActiveNetworkInfo();
+
+        if (netInfo != null) {
+            if (!netInfo.isConnected()) {
+                status=false;
+            }
+        } else {
+            status=false;
+        }
+
+        return status;
     }
 
 

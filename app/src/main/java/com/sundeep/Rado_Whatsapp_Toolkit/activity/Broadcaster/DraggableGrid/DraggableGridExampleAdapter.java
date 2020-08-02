@@ -188,6 +188,7 @@ class DraggableGridExampleAdapter
             Glide.with(holder.mImageView.getContext())
                     .load(item.getImageUri())
                     //.override(900, 900)
+                    .placeholder(R.drawable.image_placeholder)
                     .centerCrop()
                     .into(holder.mImageView);
 

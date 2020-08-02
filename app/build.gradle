@@ -208,4 +208,8 @@ dependencies {
     implementation 'com.android.support:multidex:1.0.3'
 
 
+
+    implementation 'com.github.halysongoncalves:pugnotification:1.8.1'
+
+
 }

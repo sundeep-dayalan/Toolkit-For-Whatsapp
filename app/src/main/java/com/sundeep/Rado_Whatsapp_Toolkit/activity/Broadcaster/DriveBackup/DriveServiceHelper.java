@@ -12,15 +12,19 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
+import com.google.api.client.googleapis.json.GoogleJsonResponseException;
 import com.google.api.client.http.FileContent;
 import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.model.About;
 import com.google.api.services.drive.model.File;
 import com.google.api.services.drive.model.FileList;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.DraggableGridExampleFragment;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -70,218 +74,46 @@ public class DriveServiceHelper{
             File myFile=null;
 //            Drive.Builder
             try{
+
+                About about=mDriveService.about().get().setFields("storageQuota").execute();
+                about.getStorageQuota().getLimit();
+                System.out.println("Storage Limit:"+about.getStorageQuota().getLimit());
+                System.out.println("Storage Usage:"+about.getStorageQuota().getUsage());
 //                myFile=mDriveService.files().create(fileMetaData,mediaContent).setFields("id, parents").execute();
                 myFile=mDriveService.files().create(fileMetaData,mediaContent).execute();
                 System.out.println("id:"+myFile.getId());
 //                myFile.execute();
-            }catch(Exception e){
+            }catch(GoogleJsonResponseException e){
+                e.printStackTrace();
+                System.out.println("Message: "+e);
+
+                //handle storage issues
+
+             /*   {
+                    "code": 403,
+                        "errors": [
+                    {
+                        "domain": "global",
+                            "message": "The user's Drive storage quota has been exceeded.",
+                            "reason": "storageQuotaExceeded"
+                    }
+      ],
+                    "message": "The user's Drive storage quota has been exceeded."
+                }*/
+
+            } catch ( Exception e){
                 e.printStackTrace();
             }
 
             if(myFile==null){
                 throw new IOException("Not null when requesting file creation");
             }
-            System.out.println("Uploading:7");
+           // System.out.println("Uploading:7");
 
             return myFile.getId();
         });
     }
 
-    public Task<String> createFolder(String filePath){
-        return Tasks.call(mExecutor,()->{
-            File fileMetaData=new File();
-            fileMetaData.setName("MyVideo");
-            java.io.File file=new java.io.File(filePath);
-            FileContent mediaContent=new FileContent("video/mp4",file);
-            File myFile=null;
-            try{
-                myFile=mDriveService.files().create(fileMetaData,mediaContent).execute();
-            }catch(Exception e){
-                e.printStackTrace();
-            }
-
-            if(myFile==null){
-                throw new IOException("Not null when requesting file creation");
-            }
-
-            return myFile.getId();
-        });
-    }
-
-    public void createFolder(String parentId,String folderName){
-        Thread thread = new Thread(new Runnable(){
-            @Override
-            public void run() {
-                File fileMetadata = new File();
-                fileMetadata.setName(folderName);
-                fileMetadata.setMimeType("application/vnd.google-apps.folder");
-                if(parentId!=null){
-                    fileMetadata.setParents(Collections.singletonList(parentId));
-                }
-                File file = null;
-                try {
-                    file = mDriveService.files().create(fileMetadata)
-                            .setFields("id")
-                            .execute();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-        thread.start();
-    }
-
-
-    public void moveToFolder(){
-
-        Thread thread = new Thread(new Runnable(){
-            @Override
-            public void run() {
-                String pageToken = null;
-                do {
-                    String rootFileId="1SVxOMY2vQhrJiz5CxIpetvYqgT4MfgzO";
-                    String filepath="root5/root6/root8/root10/photo1.png";
-                    String parentId=rootFileId;
-                    while(filepath.contains("/")) {
-                        String folderName = filepath.substring(0, filepath.indexOf("/"));
-                        filepath=filepath.substring(filepath.indexOf("/")+1);
-                        FileList result = null;
-                        try {
-                            result = mDriveService.files().list()
-//                                .setQ("mimeType='image/jpeg'")
-//                                    .setQ(parentId+" in parents and name = '"+folderName+"' and mimeType='application/vnd.google-apps.folder'")
-                                    .setQ("mimeType='application/vnd.google-apps.folder' and name = '"+folderName+"' and '"+parentId+"' in parents")
-                                    .setSpaces("drive")
-                                    .setFields("nextPageToken, files(id, name)")
-                                    .setPageToken(pageToken)
-                                    .execute();
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-
-                        if(result.getFiles().size()==0){
-                            // Create a new folder with the foldername
-                            System.out.println("Result is null:"+folderName);
-                            File fileMetadata = new File();
-                            fileMetadata.setName(folderName);
-                            fileMetadata.setMimeType("application/vnd.google-apps.folder");
-                            fileMetadata.setParents(Collections.singletonList(parentId));
-
-                            File file = null;
-                            try {
-                                file = mDriveService.files().create(fileMetadata)
-                                        .setFields("id")
-                                        .execute();
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                            System.out.println("New Folder: " + file.getId()+" name:"+folderName);
-                            parentId=file.getId();
-                        }else{
-                            System.out.println("Result is not null:"+folderName);
-                            parentId=result.getFiles().get(0).getId();
-                        }
-//                        pageToken = result.getNextPageToken();
-                    }
-
-                    if(filepath.contains(".jpg")){
-                        String fileName=filepath.substring(0,filepath.indexOf("."));
-                        File fileMetaData=new File();
-                        fileMetaData.setName(fileName);
-                        fileMetaData.setParents(Collections.singletonList(parentId));
-                        java.io.File file=new java.io.File(Environment.getExternalStorageDirectory()+"/Pictures/1591813045841.jpg");
-                        FileContent mediaContent=new FileContent("image/jpeg",file);
-                        File myFile=null;
-                        try{
-//                myFile=mDriveService.files().create(fileMetaData,mediaContent).setFields("id, parents").execute();
-                            myFile=mDriveService.files().create(fileMetaData,mediaContent).execute();
-                        }catch(Exception e){
-                            e.printStackTrace();
-                        }
-
-                        if(myFile==null){
-                            try {
-                                throw new IOException("Not null when requesting file creation");
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                        }
-                    }else if(filepath.contains(".png")){
-                        String fileName=filepath.substring(0,filepath.indexOf("."));
-                        File fileMetaData=new File();
-                        fileMetaData.setName(fileName);
-                        fileMetaData.setParents(Collections.singletonList(parentId));
-                        java.io.File file=new java.io.File(Environment.getExternalStorageDirectory()+"/Pictures/abc.png");
-                        System.out.println("Hello123:"+Environment.getExternalStorageDirectory()+"/Pictures/abc.png");
-                        FileContent mediaContent=new FileContent("image/png",file);
-                        File myFile=null;
-                        try{
-//                myFile=mDriveService.files().create(fileMetaData,mediaContent).setFields("id, parents").execute();
-                            myFile=mDriveService.files().create(fileMetaData,mediaContent).execute();
-                        }catch(Exception e){
-                            e.printStackTrace();
-                        }
-
-                        if(myFile==null){
-                            try {
-                                throw new IOException("Not null when requesting file creation");
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                        }
-                    }else{
-                        if(filepath.contains(".mp4")){
-                            String fileName=filepath.substring(0,filepath.indexOf("."));
-                            File fileMetaData=new File();
-                            fileMetaData.setName(fileName);
-                            fileMetaData.setParents(Collections.singletonList(parentId));
-                            java.io.File file=new java.io.File(Environment.getExternalStorageDirectory()+"/Pictures/1591813045841.jpg");
-                            FileContent mediaContent=new FileContent("image/mp4",file);
-                            File myFile=null;
-                            try{
-//                myFile=mDriveService.files().create(fileMetaData,mediaContent).setFields("id, parents").execute();
-                                myFile=mDriveService.files().create(fileMetaData,mediaContent).execute();
-                            }catch(Exception e){
-                                e.printStackTrace();
-                            }
-
-                            if(myFile==null){
-                                try {
-                                    throw new IOException("Not null when requesting file creation");
-                                } catch (IOException e) {
-                                    e.printStackTrace();
-                                }
-                            }
-                        }
-                    }
-
-                    System.out.println("folderName123:" + filepath);
-
-
-                } while (pageToken != null);
-
-            }
-        });
-        thread.start();
-    }
-
-
-//    public static String loadJSONFromAsset(Activity activity,String filepath) {
-//        String json = null;
-//        try {
-//            InputStream is = activity.getAssets().open(filepath);
-//            int size = is.available();
-//            byte[] buffer = new byte[size];
-//            is.read(buffer);
-//            is.close();
-//            json = new String(buffer, "UTF-8");
-//        } catch (IOException ex) {
-//            System.out.println("Error123");
-//            ex.printStackTrace();
-//            return null;
-//        }
-//        return json;
-//    }
 
 
     public Task<String> uploadFolder(String parentId, String folderName) {
@@ -312,29 +144,6 @@ public class DriveServiceHelper{
             return file.getId();
         });
 
-
-
-//
-//        Thread thread = new Thread(new Runnable(){
-//            @Override
-//            public void run() {
-//                File fileMetadata = new File();
-//                fileMetadata.setName(folderName);
-//                fileMetadata.setMimeType("application/vnd.google-apps.folder");
-//                if(parentId!=null){
-//                    fileMetadata.setParents(Collections.singletonList(parentId));
-//                }
-//                File file = null;
-//                try {
-//                    file = mDriveService.files().create(fileMetadata)
-//                            .setFields("id")
-//                            .execute();
-//                } catch (IOException e) {
-//                    e.printStackTrace();
-//                }
-//            }
-//        });
-//        thread.start();
 
     }
 
@@ -389,11 +198,11 @@ public class DriveServiceHelper{
         progressDialog.setMessage("Please wait");
 //        progressDialog.show();
 
-        uploadFolder(null,"Broadcaster").addOnSuccessListener(new OnSuccessListener<String>() {
+        uploadFolder(null,Constants.BROADCASTER_BACKUP_ROOT_FOLDER).addOnSuccessListener(new OnSuccessListener<String>() {
             @Override
             public void onSuccess(String folderId) {
 //                progressDialog.dismiss();
-                Toast.makeText(context,"Uploaded successfully",Toast.LENGTH_LONG).show();
+                //Toast.makeText(context,"Uploaded successfully",Toast.LENGTH_LONG).show();
                 System.out.println("BroadcasterId123:"+folderId);
 //                filesArray.remove(0);
                 broadcastRootFolderId=folderId;
@@ -428,7 +237,7 @@ public class DriveServiceHelper{
             @Override
             public void onSuccess(String folderId) {
 //                progressDialog.dismiss();
-                Toast.makeText(context,"Uploaded successfully",Toast.LENGTH_LONG).show();
+                //Toast.makeText(context,"Uploaded successfully",Toast.LENGTH_LONG).show();
                 System.out.println("BroadcasterFolderId:"+folderId+"  "+broadcastId);
 //                filesArray.remove(0);
                 currentBroadcastFolderId=folderId;
@@ -488,8 +297,20 @@ public class DriveServiceHelper{
 
             //chnage as uptodate status
             try {
-                Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID, Constants.BROADCASTER_UPTODATE_STATUS);
-                Broadcaster_Backup_BTM_FRGMNT.closeFragment();
+                Broadcaster_JSON.updateBackupStatus(broadcastId, Constants.BROADCASTER_UPTODATE_STATUS);
+
+                Constants.isCurrentlyUploading=false;
+
+
+                if(Broadcaster_ViewFiles.BROADCASTER_ID.equals(Constants.CURRENTLY_UPLOADING_BROADCASTERID)){
+
+                    System.out.println("broadcastId: "+broadcastId);
+                    System.out.println("CURRENTLY_UPLOADING_BROADCASTERID: "+Constants.CURRENTLY_UPLOADING_BROADCASTERID);
+
+                    DraggableGridExampleFragment.updateDriveStatus();
+                    Broadcaster_Backup_BTM_FRGMNT.updateState();
+                }
+
             } catch (JSONException e) {
                 e.printStackTrace();
             }
@@ -499,12 +320,7 @@ public class DriveServiceHelper{
 
 
     void uploadFile(String filePath, int fileIndexInJson){
-        ProgressDialog progressDialog=new ProgressDialog(context);
-        progressDialog.setTitle("Uploading to google drive");
-        progressDialog.setMessage("Please wait");
-//        progressDialog.show();
 
-//        String mimeType=
         System.out.println("Uploading to google drive:"+filePath);
 //        filePath= Environment.getExternalStorageDirectory()+"/Pictures/1591813045841.jpg";
         System.out.println("currentBroadcastFolderId"+currentBroadcastFolderId);
@@ -517,7 +333,13 @@ public class DriveServiceHelper{
                 Broadcaster_JSON.updateUploadFileToTrue(broadcastId,fileIndexInJson);
                 uploadFilePaths.remove(0);
                 mDriveData.sendUploadedDetails(totalFilesToUpload-uploadFilePaths.length(),totalFilesToUpload);
-                performFileUpload();
+
+                if( ! Constants.isUploadCancelled){
+                    performFileUpload();
+                }else{
+
+                }
+
             }
         }).addOnFailureListener(new OnFailureListener() {
             @Override

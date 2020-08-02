@@ -11,12 +11,13 @@
     tools:showIn="@layout/h_app_bar_home">
 
     <TextView
-        android:transitionName="logo"
+        android:onClick="dummy"
         android:layout_width="100dp"
         android:layout_height="50dp"
-        android:background="@drawable/rado_with_shadow"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="11dp"/>
+        android:background="@drawable/rado_with_shadow"
+        android:layout_marginTop="11dp"
+        android:transitionName="logo" />
     <TextView
         android:background="@drawable/nav_icon"
         android:layout_width="20dp"

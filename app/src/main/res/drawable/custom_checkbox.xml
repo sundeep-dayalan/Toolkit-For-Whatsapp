@@ -4,6 +4,8 @@
         android:state_checked="false"/>
     <item
         android:drawable="@drawable/black_background"
-        android:state_checked="true"></item>
+        android:state_checked="true"/>
+
+
     <item android:drawable="@drawable/ic_search"/>
 </selector>

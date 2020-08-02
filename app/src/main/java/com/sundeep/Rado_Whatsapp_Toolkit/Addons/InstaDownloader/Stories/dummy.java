@@ -52,9 +52,11 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.dummy_script;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.dummy_NotificationPublisher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.dummy_service_notification;
+import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.AutoStartHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -62,6 +64,7 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.security.InvalidKeyException;
 import java.security.Key;
@@ -129,8 +132,8 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
 
 
-        Intent intent = new Intent(this, Broadcaster.class);
-        startActivity(intent);
+//        Intent intent = new Intent(this, Broadcaster.class);
+//        startActivity(intent);
 
 
 //         storage = new Storage(App.getAppContext());
@@ -257,6 +260,40 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     private ValueChangeListener visibilityChangeListener;
     public void setOnVisibilityChangeListener(ValueChangeListener listener) {
         this.visibilityChangeListener = listener;
+    }
+
+    public void generateBroadcasterDBFile(View view) throws IOException {
+
+        File file;
+        file=new File(Constants.BROADCASTER_RECORDS_JSON_FILE+Constants.BROADCASTER_RECORDS_JSON_FILE_NAME);
+        if(file.exists())
+        {
+           String DB= RadoFileEncryption.decrypt(file.getAbsolutePath());
+
+           File outputFile=new File(Constants.RADO_ROOT_FILES_PATH+"DB_FILE.txt");
+           if(!outputFile.exists()){
+               outputFile.createNewFile();
+           }else{
+               outputFile.delete();
+               outputFile.createNewFile();
+           }
+                  FileWriter  fileWriter = new FileWriter(Constants.RADO_ROOT_FILES_PATH+"DB_FILE.txt");
+        fileWriter.write(DB.toString());
+
+        fileWriter.flush();
+        fileWriter.close();
+        }
+    }
+
+    public void revertToFAlse(View view) {
+
+        try {
+            Broadcaster_JSON.updateAllUploadFilesToFalse();
+            Toast.makeText(getApplicationContext(),"DONE!",Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(),"ERROR!",Toast.LENGTH_SHORT).show();
+        }
     }
 
     public interface ValueChangeListener {

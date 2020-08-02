@@ -59,5 +59,18 @@ public class Constants {
 
   public final static String BROADCASTER_YETTOBACKUP_STATUS="yettobackup";
 
+  //for drive
+
+  public static String CURRENTLY_UPLOADING_BROADCASTERID="";
+
+  public static boolean isCurrentlyUploading=false;
+
+  public static String BROADCASTER_BACKUP_ROOT_FOLDER="Broadcasts-Backup";
+
+
+  public static boolean isUploadCancelled=false;
+
+  //for drive
+
 
 }
