@@ -784,5 +784,9 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
         backupFiles.setBackgroundResource(R.drawable.uptodate_drive);
     }
 
+    public static void updateDriveStatusAsIncomplete(){
+        backupFiles.setBackgroundResource(R.drawable.yettobackup_drive);
+    }
+
 
 }

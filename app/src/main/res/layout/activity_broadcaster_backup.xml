@@ -215,7 +215,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="30dp"
             android:layout_alignParentStart="true"
             android:lineSpacingExtra="5dp"
             android:text="@string/backup_head"
@@ -228,7 +228,7 @@
             android:layout_alignParentStart="true"
             android:layout_below="@id/head"
             android:layout_marginStart="17dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="10dp"
             android:layout_toLeftOf="@+id/status_layout"
             android:paddingBottom="0dp">
 
@@ -268,7 +268,8 @@
                         android:layout_width="wrap_content"
                         android:layout_marginStart="5dp"
                         android:layout_gravity="center_vertical"
-                        android:textSize="16sp"
+                        android:textSize="18sp"
+                        android:textColor="#0485A8"
                         android:text="Up to date"
                         android:layout_height="wrap_content"/>
                 </LinearLayout>

@@ -23,8 +23,13 @@ import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.DraggableGridExampleFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
+
+import org.json.JSONException;
 
 import java.util.Collections;
 
@@ -53,12 +58,26 @@ public class DriveUploadService extends Service implements DriveServiceHelper.Dr
         createNotificationChannel();
         if (ACTION_STOP_SERVICE.equals(intent.getAction())) {
             Log.d("Statics.LOG_TAG","called to cancel service");
+            System.out.println("NOTIFICATION SERVICE STOPPED$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$  : ");
             Constants.isUploadCancelled=true;
+            Constants.isCurrentlyUploading=false;
+
+            try {
+                Broadcaster_JSON.updateBackupStatus(Constants.CURRENTLY_UPLOADING_BROADCASTERID, Constants.BROADCASTER_INCOMPLETE_STATUS);
+
+                if(Broadcaster_ViewFiles.BROADCASTER_ID.equals(Constants.CURRENTLY_UPLOADING_BROADCASTERID)){
+                    Broadcaster_Backup_BTM_FRGMNT.incompleteState();
+                    DraggableGridExampleFragment.updateDriveStatusAsIncomplete();
+                }
+
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+
             stopSelf();
         }
 
-        String input = intent.getStringExtra("inputExtra");
-        String broadcastId=intent.getStringExtra("broadcastId");
+        String broadcastId=Constants.CURRENTLY_UPLOADING_BROADCASTERID;
 
         Log.d("BROADCASTER ID: ",broadcastId+"");
 
@@ -128,7 +147,9 @@ public class DriveUploadService extends Service implements DriveServiceHelper.Dr
 
 
 
-            startForegroundNotification("Uploading "+(uploadedFiles+1)+"/"+totalFiles,totalFiles,(uploadedFiles+1));
+            //startForegroundNotification("Uploaded "+(uploadedFiles+1)+"/"+totalFiles,totalFiles,(uploadedFiles+1));
+
+            startForegroundNotification((uploadedFiles+1)+" of "+totalFiles+" files "+"uploaded",totalFiles,(uploadedFiles+1));
 
             applyStatusBar("hello",1);
         }else{

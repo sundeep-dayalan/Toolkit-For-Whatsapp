@@ -124,9 +124,6 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
             Constants.isCurrentlyUploading=true;
 
             Intent serviceIntent = new Intent(this, DriveUploadService.class);
-            System.out.println("Hello");
-            serviceIntent.putExtra("inputExtra", "Foreground Service Example in Android");
-            serviceIntent.putExtra("broadcastId",BROADCASTER_ID);
             ContextCompat.startForegroundService(this, serviceIntent);
 
 
@@ -137,6 +134,10 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
     }
 
     public void stopService() {
+
+        Constants.isCurrentlyUploading=false;
+
+        System.out.println("UI SERVICE STOPPED$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$  : ");
 
         Constants.isUploadCancelled=true;
 

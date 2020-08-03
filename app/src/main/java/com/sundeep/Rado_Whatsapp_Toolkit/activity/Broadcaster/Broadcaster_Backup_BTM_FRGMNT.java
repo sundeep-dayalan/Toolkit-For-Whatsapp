@@ -217,6 +217,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         backup_btn.setTypeface(customFont_L);
         upToDate_Layout=v.findViewById(R.id.upToDate_Layout);
         upToDate_TV=v.findViewById(R.id.upToDate_TV);
+        upToDate_TV.setTypeface(customFont_R);
         backupStatus=v.findViewById(R.id.backupStatus);
         status_logo=v.findViewById(R.id.status_logo);
         progressBarLayout=v.findViewById(R.id.progressBarLayout);
@@ -373,7 +374,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
 
 
-    void setInComplete_State(){
+    public static void setInComplete_State(){
 
         drivePath.setVisibility(View.VISIBLE);
 
@@ -383,7 +384,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         backup_btn.setVisibility(View.VISIBLE);
         backup_btn.setText("Resume backup");
         status_logo.setBackgroundResource(R.drawable.yettobackup_drive);
-        backupStatus.setText(getResources().getString(R.string.backup_note_negative));
+        backupStatus.setText("Action required!");
         backupStatus.setTextColor(Color.parseColor("#FF0000"));
 
     }
@@ -599,6 +600,12 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     public static void updateState(){
 
        setUpToDate_State();
+
+    }
+
+    public static void incompleteState(){
+
+        setInComplete_State();
 
     }
 
