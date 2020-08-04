@@ -789,6 +789,7 @@ Go to navigation bar. Click on \"Download Post\".\n\n
 
     <string name="save_txt">Save</string>
     <string name="cancel_txt">Cancel</string>
+    <string name="allow_str">Allow »</string>
 
     <string name="noteForAddBroadcaster_STATUS">Organize your photos, videos, and share them daily or on specific dates. Set reminders for your timely WhatsApp status. Sharing social media marketing status will become an ease.</string>
 
@@ -810,7 +811,9 @@ Go to navigation bar. Click on \"Download Post\".\n\n
 
 
     <string name="noteForGoogleDrive_general">\u26A0 <u>Note:</u> During broadcaster backup, only media files will be backup-ed and stored in Google drive. Captions and text messages can\'t be backup-ed. Files are safe in cloud storage and rely on Google security.</string>
-
+    <string name="quick_access_desc">Add your WhatsApp contacts and groups to share broadcast content in just a click. Organize them using folders.</string>
+    <string name="new_folder"><b>+</b> New folder</string>
+    <string name="search_result_template">\"Search results for \"</string>
 
 
 </resources>

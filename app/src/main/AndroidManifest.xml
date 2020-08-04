@@ -41,7 +41,7 @@
             android:value="@integer/google_play_services_version" />
 
         <activity
-            android:name=".activity.Splash"
+            android:name=".activity.Broadcaster.SettingsActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -124,6 +124,7 @@
         <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" />
         <activity android:name=".activity.Broadcaster.Broadcaster" />
         <activity android:name=".activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles" />
+        <activity android:name=".activity.Splash" />
 
 <!--        //services-->
         <service
@@ -136,6 +137,11 @@
             android:name=".activity.Broadcaster.DriveBackup.DriveServiceHelper"
             android:enabled="true"
             android:exported="true" />
+
+        <service
+            android:name=".activity.Broadcaster.FloatingViewService"
+            android:enabled="true"
+            android:exported="false" />
 
 <!--        //services-->
 

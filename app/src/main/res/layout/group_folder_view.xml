@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="#FFFFFF">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+        <TextView
+            android:id="@+id/lblListHeader"
+            android:layout_alignParentStart="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp"
+            android:layout_toStartOf="@+id/groupSearchDropdown"
+            android:paddingStart="30dp"
+            android:textSize="17sp"
+            android:text="Hello world hello world hello word hello world hello world hello world"
+            android:maxLines="2"
+            android:lineSpacingExtra="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="#000" />
+
+        <com.chivorn.smartmaterialspinner.SmartMaterialSpinner
+            android:layout_centerVertical="true"
+            android:id="@+id/groupSearchDropdown"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="10dp"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:background="@drawable/ic_search"
+            app:smsp_hintSize="18sp"
+            app:smsp_hintColor="#000"
+            app:smsp_itemColor="#512DA8"
+            app:smsp_itemListColor="#000"
+            android:backgroundTint="#80808080"
+            app:smsp_itemListHintBackgroundColor="#808080"
+            app:smsp_itemListHintColor="#FFFFFF"
+            app:smsp_multilineError="false"
+            app:smsp_selectedItemListColor="#008EB5"
+            app:smsp_isSearchable="true"
+            app:smsp_searchTextColor="#000"
+            app:smsp_searchHeaderText="Search contacts/groups"
+            app:smsp_searchHeaderBackgroundColor="#008EB5"
+            android:layout_centerInParent="true"
+            app:smsp_arrowColor="#00000000"
+            app:smsp_underlineColor="#00000000" />
+
+    </RelativeLayout>
+
+
+</LinearLayout>

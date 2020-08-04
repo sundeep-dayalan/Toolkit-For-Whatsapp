@@ -112,6 +112,8 @@ public class Broadcaster_JSON {
         JSONArray broadcasts = new JSONArray();
 
         obj.put("broadcasts", broadcasts);
+        obj.put("FolderNames",new JSONArray());
+        obj.put("FolderDetailsHashmap",new JSONObject());
 
 
 //        fileWriter = new FileWriter(file.getAbsolutePath());
@@ -1357,6 +1359,152 @@ public class Broadcaster_JSON {
         return link;
 
 
+
+    }
+
+    //    Pinned
+    public static void addFolderInJson(String folderName) throws JSONException, IOException {
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        JSONArray folderNamesJsonArray=(JSONArray) Whole_obj.get("FolderNames");
+        folderNamesJsonArray.put(folderName);
+        Whole_obj.put("FolderNames",folderNamesJsonArray);
+        JSONObject foldersDetailsHashmap=(JSONObject) Whole_obj.get("FolderDetailsHashmap");
+        foldersDetailsHashmap.put(folderName,new JSONArray());
+        Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
+    }
+
+    public static JSONObject getGroupDetailsFromJsonFile()  {
+        JSONObject Whole_obj = null;
+        JSONObject foldersResultObject=new JSONObject();
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAsset());
+
+            JSONArray folderNamesArray=(JSONArray) Whole_obj.get("FolderNames");
+            JSONObject foldersDetailsHashmap=(JSONObject) Whole_obj.get("FolderDetailsHashmap");
+            foldersResultObject=new JSONObject();
+            foldersResultObject.put("FolderNames",folderNamesArray);
+            foldersResultObject.put("FolderDetailsHashmap",foldersDetailsHashmap);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+        return foldersResultObject;
+    }
+
+    public static void updateGroupInJson(String folderName,int groupPosition,String newGroupName) throws JSONException, IOException {
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        JSONObject foldersDetailsHashmap=(JSONObject) Whole_obj.get("FolderDetailsHashmap");
+
+        JSONArray folderGroupArrayJson=(JSONArray) foldersDetailsHashmap.get(folderName);
+        JSONObject groupObject=(JSONObject) folderGroupArrayJson.get(groupPosition);
+        groupObject.put("groupName",newGroupName);
+        folderGroupArrayJson.put(groupPosition,groupObject);
+        foldersDetailsHashmap.put(folderName,folderGroupArrayJson);
+
+        Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
+
+    }
+
+
+
+    public static void deleteGroupInJson(String folderName,int groupPosition) throws JSONException, IOException {
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        JSONObject foldersDetailsHashmap=(JSONObject) Whole_obj.get("FolderDetailsHashmap");
+
+        JSONArray folderGroupArrayJson=(JSONArray) foldersDetailsHashmap.get(folderName);
+        folderGroupArrayJson.remove(groupPosition);
+        foldersDetailsHashmap.put(folderName,folderGroupArrayJson);
+
+        Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+        }
+
+    }
+
+    public static void deleteFolderInJson(String folderName) throws JSONException, IOException {
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        JSONArray folderNamesJsonArray=(JSONArray) Whole_obj.get("FolderNames");
+        if (folderNamesJsonArray != null) {
+            for (int i=0;i<folderNamesJsonArray.length();i++){
+                if(folderNamesJsonArray.getString(i).equals(folderName)){
+                    folderNamesJsonArray.remove(i);
+                }
+            }
+        }
+        JSONObject foldersDetailsHashmap=(JSONObject) Whole_obj.get("FolderDetailsHashmap");
+        foldersDetailsHashmap.remove(folderName);
+        Whole_obj.put("FolderNames",folderNamesJsonArray);
+        Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+        }
+
+    }
+
+
+    public static void updateFolderInJson(String oldFolderName,String newFolderName) throws JSONException, IOException {
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        JSONArray folderNamesJsonArray=(JSONArray) Whole_obj.get("FolderNames");
+        if (folderNamesJsonArray != null) {
+            for (int i=0;i<folderNamesJsonArray.length();i++){
+                if(folderNamesJsonArray.getString(i).equals(oldFolderName)){
+                    folderNamesJsonArray.put(i,newFolderName);
+                }
+            }
+        }
+
+        JSONObject foldersDetailsHashmap=(JSONObject) Whole_obj.get("FolderDetailsHashmap");
+        foldersDetailsHashmap.put(newFolderName, foldersDetailsHashmap.remove(oldFolderName));
+        Whole_obj.put("FolderNames",folderNamesJsonArray);
+        Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+        }
+
+    }
+
+
+    public static void addGroupInJson(String folderName,JSONObject groupJsonObject) throws JSONException, IOException {
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        JSONObject foldersDetailsHashmap=(JSONObject) Whole_obj.get("FolderDetailsHashmap");
+
+        JSONArray folderGroupArrayJson=(JSONArray) foldersDetailsHashmap.get(folderName);
+        folderGroupArrayJson.put(groupJsonObject);
+        foldersDetailsHashmap.put(folderName,folderGroupArrayJson);
+
+        Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+        }
 
     }
 
