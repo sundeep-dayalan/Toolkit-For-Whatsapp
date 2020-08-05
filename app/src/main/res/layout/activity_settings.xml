@@ -40,231 +40,291 @@
     </RelativeLayout>
 
 
-
-
-    <RelativeLayout
-        android:layout_marginTop="20dp"
-        android:id="@+id/settings"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/header">
-
         <RelativeLayout
-            android:id="@+id/permissions"
+            android:layout_below="@id/header"
+            android:id="@+id/settings"
+            android:layout_above="@id/share"
+            android:layout_marginTop="20dp"
             android:layout_width="match_parent"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_height="wrap_content">
+            android:layout_height="match_parent"
+            >
+
+
 
             <RelativeLayout
-                android:id="@+id/permissions_head_layout"
+                android:visibility="gone"
+                android:id="@+id/permissions"
                 android:layout_width="match_parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
                 android:layout_height="wrap_content">
 
-                <TextView
-                    android:id="@+id/permisions_head"
-                    android:layout_centerVertical="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="#000"
-                    android:textSize="18sp"
-                    android:layout_alignParentStart="true"
-                    android:maxLines="2"
-                    android:layout_toStartOf="@id/allowAutostart_Btn_RL"
-                    android:text="Reminder permissions"/>
-
                 <RelativeLayout
-                    android:onClick="openAutostartPermission"
-                    android:layout_centerVertical="true"
-                    android:id="@+id/allowAutostart_Btn_RL"
-                    android:background="@drawable/button_theme_bg"
-                    android:layout_alignParentEnd="true"
-                    android:layout_width="wrap_content"
-                    android:layout_height="35dp">
+                    android:id="@+id/permissions_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
                     <TextView
-                        android:id="@+id/allowAutostart_Btn_TV"
-                        android:layout_centerInParent="true"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/permisions_head"
+                        android:layout_centerVertical="true"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/allow_str"
-                        android:layout_marginStart="10dp"
-                        android:layout_marginEnd="10dp"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:textColor="#008EB5"/>
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        android:layout_alignParentStart="true"
+                        android:maxLines="2"
+                        android:layout_toStartOf="@id/allowAutostart_Btn_RL"
+                        android:text="Reminder permissions"/>
+
+                    <RelativeLayout
+                        android:onClick="openAutostartPermission"
+                        android:layout_centerVertical="true"
+                        android:id="@+id/allowAutostart_Btn_RL"
+                        android:background="@drawable/button_theme_bg"
+                        android:layout_alignParentEnd="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp">
+
+                        <TextView
+                            android:id="@+id/allowAutostart_Btn_TV"
+                            android:layout_centerInParent="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/allow_str"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#008EB5"/>
+
+                    </RelativeLayout>
 
                 </RelativeLayout>
 
+                <TextView
+                    android:id="@+id/autoStart_desc"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/permissions_head_layout"
+                    android:text="@string/autoStartDesc"/>
+
             </RelativeLayout>
 
-            <TextView
-                android:id="@+id/autoStart_desc"
-                android:layout_marginTop="10dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/permissions_head_layout"
-                android:text="@string/autoStartDesc"/>
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_marginTop="30dp"
-            android:id="@+id/quickAccess"
-            android:layout_below="@id/permissions"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
             <RelativeLayout
-                android:id="@+id/quickAccess_head_layout"
+
+                android:id="@+id/quickAccess"
+                android:layout_below="@id/permissions"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <TextView
-                    android:id="@+id/quickAccess_head"
-                    android:layout_centerVertical="true"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#000"
-                    android:textSize="18sp"
-                    android:layout_alignParentStart="true"
-                    android:maxLines="2"
-                    android:layout_toStartOf="@id/category_Dropdown"
-                    android:text="Quick access"/>
-
-                <com.chivorn.smartmaterialspinner.SmartMaterialSpinner
-                    android:id="@+id/category_Dropdown"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_centerVertical="true"
-                    android:layout_toStartOf="@+id/addNewFolder_Btn_RL"
-                    android:background="@drawable/search_semidark"
-                    app:smsp_selectedItemListColor="#008EB5"
-                    app:smsp_isSearchable="true"
-                    app:smsp_searchTextColor="#000"
-                    android:layout_marginEnd="15dp"
-                    app:smsp_searchHeaderText="Search Folders"
-                    app:smsp_searchHeaderBackgroundColor="#008EB5"
-                    app:smsp_arrowColor="#00000000"
-                    app:smsp_underlineColor="#00000000"
-                    android:layout_centerInParent="true"  />
-
                 <RelativeLayout
-                    android:visibility="visible"
-                    android:layout_centerVertical="true"
-                    android:id="@+id/addNewFolder_Btn_RL"
-                    android:background="@drawable/button_theme_bg"
-                    android:layout_alignParentEnd="true"
-                    android:layout_width="wrap_content"
-                    android:layout_height="35dp">
+                    android:id="@+id/quickAccess_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
                     <TextView
+                        android:id="@+id/quickAccess_head"
+                        android:layout_centerVertical="true"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        android:layout_alignParentStart="true"
+                        android:maxLines="2"
+                        android:layout_toStartOf="@id/category_Dropdown"
+                        android:text="Quick access"/>
+
+                    <com.chivorn.smartmaterialspinner.SmartMaterialSpinner
+                        android:id="@+id/category_Dropdown"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@+id/addNewFolder_Btn_RL"
+                        android:background="@drawable/search_semidark"
+                        app:smsp_selectedItemListColor="#008EB5"
+                        app:smsp_isSearchable="true"
+                        app:smsp_searchTextColor="#000"
+                        android:layout_marginEnd="15dp"
+                        app:smsp_searchHeaderText="Search Folders"
+                        app:smsp_searchHeaderBackgroundColor="#008EB5"
+                        app:smsp_arrowColor="#00000000"
+                        app:smsp_underlineColor="#00000000"
+                        android:layout_centerInParent="true"  />
+
+                    <RelativeLayout
                         android:visibility="visible"
-                        android:id="@+id/addNewFolder_Btn_TV"
-                        android:layout_marginStart="10dp"
-                        android:layout_marginEnd="10dp"
-                        android:layout_centerInParent="true"
+                        android:layout_centerVertical="true"
+                        android:id="@+id/addNewFolder_Btn_RL"
+                        android:background="@drawable/button_theme_bg"
+                        android:layout_alignParentEnd="true"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/new_folder"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:textColor="#008EB5"/>
+                        android:layout_height="35dp">
+
+                        <TextView
+                            android:visibility="visible"
+                            android:id="@+id/addNewFolder_Btn_TV"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_centerInParent="true"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/new_folder"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#008EB5"/>
+
+                    </RelativeLayout>
 
                 </RelativeLayout>
 
-            </RelativeLayout>
-
-            <TextView
-                android:id="@+id/quickAccess_desc"
-                android:layout_marginTop="10dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/quickAccess_head_layout"
-                android:text="@string/quick_access_desc"/>
-
-         <RelativeLayout
-             android:layout_marginTop="20dp"
-             android:layout_below="@id/quickAccess_desc"
-             android:id="@+id/searchResults_desc"
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content">
-
-             <TextView
-                 android:id="@+id/searchResult"
-                 android:textStyle="italic"
-                 android:layout_width="wrap_content"
-                 android:layout_height="wrap_content"
-                 android:paddingEnd="10dp"
-                 android:text="Search results for Amway"
-                 android:textColor="#989595"
-                 android:maxLines="2"
-                 android:layout_toEndOf="@id/reset_filter"
-                 android:layout_marginStart="5dp"
-                 android:textSize="14sp"/>
-             
-             <TextView
-                 android:layout_centerVertical="true"
-                 android:id="@+id/reset_filter"
-                 android:layout_width="20dp"
-                 android:layout_height="20dp"
-                 android:layout_alignParentStart="true"
-                 android:background="@drawable/category_close_semidark"/>
-
-             <TextView
-                 android:visibility="gone"
-                 android:layout_toStartOf="@id/collapseAll"
-                 android:id="@+id/expandAll"
-                 android:layout_width="20dp"
-                 android:layout_height="20dp"
-                 android:background="@drawable/close_search_semidark"/>
-
-             <TextView
-                 android:visibility="gone"
-                 android:layout_alignParentEnd="true"
-                 android:id="@+id/collapseAll"
-                 android:layout_width="20dp"
-                 android:layout_height="20dp"
-                 android:background="@drawable/category_close_semidark"/>
-
-         </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_below="@id/searchResults_desc"
-                android:layout_marginTop="10dp"
-                android:layout_width="match_parent"
-                android:paddingBottom="20dp"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
+                <TextView
+                    android:id="@+id/quickAccess_desc"
+                    android:layout_marginTop="10dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:background="#F0F3F4">
+                    android:layout_below="@id/quickAccess_head_layout"
+                    android:text="@string/quick_access_desc"/>
 
-                    <ExpandableListView
+                <RelativeLayout
+                    android:layout_marginTop="20dp"
+                    android:layout_below="@id/quickAccess_desc"
+                    android:id="@+id/searchResults_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
-                        android:scrollbars="none"
-                        android:id="@+id/lvExp"
+                    <TextView
+                        android:id="@+id/searchResult"
+                        android:textStyle="italic"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_width="match_parent"/>
+                        android:paddingEnd="10dp"
+                        android:text="Search results for Amway"
+                        android:textColor="#989595"
+                        android:maxLines="2"
+                        android:layout_toEndOf="@id/reset_filter"
+                        android:layout_marginStart="5dp"
+                        android:textSize="14sp"/>
 
-                </LinearLayout>
+                    <TextView
+                        android:layout_centerVertical="true"
+                        android:id="@+id/reset_filter"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_alignParentStart="true"
+                        android:background="@drawable/category_close_semidark"/>
+
+                    <TextView
+                        android:visibility="gone"
+                        android:layout_toStartOf="@id/collapseAll"
+                        android:id="@+id/expandAll"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/close_search_semidark"/>
+
+                    <TextView
+                        android:visibility="gone"
+                        android:layout_alignParentEnd="true"
+                        android:id="@+id/collapseAll"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/category_close_semidark"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_below="@id/searchResults_desc"
+                    android:layout_marginTop="10dp"
+                    android:layout_width="match_parent"
+                    android:paddingBottom="20dp"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="#FFFFFF">
+
+                        <RelativeLayout
+                            android:id="@+id/guide"
+                            android:layout_width="match_parent"
+                            android:background="#FFFFFF"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/guideText1"
+                                android:layout_width="wrap_content"
+                                android:maxLines="1"
+                                android:layout_height="wrap_content"
+                                android:layout_centerHorizontal="false"
+                                android:text="Add new: Braoadcasts > "
+                                />
+
+                            <TextView
+                                android:layout_centerVertical="true"
+                                android:id="@+id/guideIcon"
+                                android:layout_width="10dp"
+                                android:maxLines="1"
+                                android:layout_height="10dp"
+                                android:background="@drawable/settings_black"
+                                android:layout_toEndOf="@id/guideText1"/>
+
+                            <TextView
+                                android:id="@+id/guideText2"
+                                android:maxLines="1"
+                                android:layout_toEndOf="@id/guideIcon"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_centerHorizontal="false"
+                                android:text=" (Top right corner)"
+                                />
+
+
+                        </RelativeLayout>
+
+
+
+                        <TextView
+                            android:id="@+id/noFoldersFound"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No folders found"
+                            android:textStyle="italic"
+                            android:layout_marginTop="100dp"
+                            android:textSize="18sp"
+                            android:background="#FFFFFF"
+                            android:maxLines="2"
+                            android:layout_gravity="center_horizontal"/>
+
+                        <ExpandableListView
+
+                            android:scrollbars="none"
+                            android:id="@+id/lvExp"
+                            android:overScrollMode="never"
+                            android:background="#FFF"
+                            android:layout_height="wrap_content"
+                            android:layout_width="match_parent"/>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+
 
             </RelativeLayout>
-
 
 
         </RelativeLayout>
 
 
-    </RelativeLayout>
 
 
 
     <Button
+        android:visibility="gone"
         android:id="@+id/btn_share"
         android:layout_width="200dp"
         android:layout_height="70dp"
@@ -279,11 +339,42 @@
         />
 
     <CheckBox
+        android:visibility="gone"
         android:id="@+id/cb_description"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_above="@+id/btn_share"
         android:text="Description"
         />
+
+    <RelativeLayout
+        android:id="@+id/share"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="50dp">
+
+        <RelativeLayout
+            android:onClick="openAutostartPermission"
+            android:layout_centerVertical="true"
+            android:background="@drawable/blue_rounded_button"
+            android:layout_centerHorizontal="true"
+            android:layout_width="wrap_content"
+            android:layout_height="55dp">
+
+            <TextView
+                android:layout_centerInParent="true"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Share ➜"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"/>
+
+        </RelativeLayout>
+
+    </RelativeLayout>
 
 </RelativeLayout>

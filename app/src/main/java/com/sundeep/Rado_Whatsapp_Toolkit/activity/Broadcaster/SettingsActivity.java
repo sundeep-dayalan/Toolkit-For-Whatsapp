@@ -15,6 +15,7 @@ import android.os.Environment;
 import android.os.StrictMode;
 import android.provider.Settings;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.animation.TranslateAnimation;
 import android.widget.AdapterView;
@@ -24,6 +25,7 @@ import android.widget.EditText;
 import android.widget.ExpandableListView;
 import android.widget.RelativeLayout;
 import android.widget.RelativeLayout.LayoutParams;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -71,6 +73,7 @@ public class SettingsActivity extends AppCompatActivity {
     boolean isFilterApplied=false;
     CheckBox descriptionCheckBox;
 
+
     TextView header_text;
 
     Typeface gothic_B,customFont_M,customFont_R;
@@ -79,6 +82,12 @@ public class SettingsActivity extends AppCompatActivity {
 
     RelativeLayout permissions,searchResults_desc;
     TextView permisions_head,allowAutostart_Btn_TV,autoStart_desc,quickAccess_head,btnAddFolder,quickAccess_desc,searchResult;
+
+    TextView noFoldersFound;
+
+    RelativeLayout guide;
+
+    RelativeLayout addNewFolder_Btn_RL;
 
 
     @Override
@@ -119,6 +128,15 @@ public class SettingsActivity extends AppCompatActivity {
         searchResults_desc=findViewById(R.id.searchResults_desc);
         searchResult=findViewById(R.id.searchResult);
 
+        noFoldersFound=findViewById(R.id.noFoldersFound);
+        noFoldersFound.setVisibility(View.GONE);
+        guide=findViewById(R.id.guide);
+        guide.setVisibility(View.GONE);
+        noFoldersFound.setTypeface(customFont_R);
+
+
+        addNewFolder_Btn_RL=findViewById(R.id.addNewFolder_Btn_RL);
+
         if (!Broadcaster_JSON.getJsonFile_Availability()) {
             try {
                 Broadcaster_JSON.createJsonFile();
@@ -133,11 +151,13 @@ public class SettingsActivity extends AppCompatActivity {
         getIntentData();
 
 
-        initView();
+
         prepareListData();
         initSearchFolderDropdown();
 
         clickListeners();
+
+        initView();
 
 
     }
@@ -170,6 +190,8 @@ public class SettingsActivity extends AppCompatActivity {
 
         // setting list adapter
         expListView.setAdapter(listAdapter);
+
+      //  setExpandableListViewHeight(expListView);
 
         // Listview Group click listener
         expListView.setOnGroupClickListener(new ExpandableListView.OnGroupClickListener() {
@@ -456,29 +478,62 @@ public class SettingsActivity extends AppCompatActivity {
     void initView(){
 
         if(intentUrlArray==null){
-            shareButton.setVisibility(View.GONE);
-            btnAddFolder.setVisibility(View.VISIBLE);
-            descriptionCheckBox.setVisibility(View.GONE);
-            header_text.setText("SETTINGS");
+
+
+            initiateSettingsMode();
+
         }
         else{
-            shareButton.setVisibility(View.VISIBLE);
-            btnAddFolder.setVisibility(View.GONE);
-            descriptionCheckBox.setVisibility(View.VISIBLE);
-            //Move dropdown button to right
-            LayoutParams lp = (LayoutParams) searchFolder_Dropdown.getLayoutParams();
-            lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-            searchFolder_Dropdown.setLayoutParams(lp);
-            //Move reset dropdown button to right
-            LayoutParams lp1 = (LayoutParams) btnResetFilter.getLayoutParams();
-            lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-            btnResetFilter.setLayoutParams(lp);
-            header_text.setText("SHARE");
+
+            initiateShareMode();
+
         }
         //searchFolder_Dropdown.setVisibility(View.VISIBLE);
         //animateAndMakeVisible_SearchIcon(searchFolder_Dropdown);
         btnResetFilter.setVisibility(View.GONE);
         searchResults_desc.setVisibility(View.GONE);
+    }
+
+    private void initiateShareMode() {
+
+        addNewFolder_Btn_RL.setVisibility(View.GONE);
+
+        shareButton.setVisibility(View.VISIBLE);
+        btnAddFolder.setVisibility(View.GONE);
+        descriptionCheckBox.setVisibility(View.VISIBLE);
+        //Move dropdown button to right
+        LayoutParams lp = (LayoutParams) searchFolder_Dropdown.getLayoutParams();
+        lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        searchFolder_Dropdown.setLayoutParams(lp);
+        //Move reset dropdown button to right
+        LayoutParams lp1 = (LayoutParams) btnResetFilter.getLayoutParams();
+        lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
+        btnResetFilter.setLayoutParams(lp);
+        header_text.setText("SHARE");
+
+
+        if(FolderHeaderArray.size()==0){
+            guide.setVisibility(View.VISIBLE);
+            noFoldersFound.setVisibility(View.VISIBLE);
+            quickAccess_desc.setVisibility(View.VISIBLE);
+        }
+        else{
+            guide.setVisibility(View.GONE);
+            noFoldersFound.setVisibility(View.GONE);
+            quickAccess_desc.setVisibility(View.GONE);
+        }
+
+
+    }
+
+    private void initiateSettingsMode() {
+
+        addNewFolder_Btn_RL.setVisibility(View.VISIBLE);
+
+        shareButton.setVisibility(View.GONE);
+        btnAddFolder.setVisibility(View.VISIBLE);
+        descriptionCheckBox.setVisibility(View.GONE);
+        header_text.setText("SETTINGS");
     }
 
 
@@ -568,6 +623,7 @@ public class SettingsActivity extends AppCompatActivity {
 
                     // setting list adapter
                     expListView.setAdapter(listAdapter);
+                  //  setExpandableListViewHeight(expListView);
                     expListView.expandGroup(FolderHeaderArray.size()-1,true);
                     dialog.dismiss();
 
@@ -599,6 +655,32 @@ public class SettingsActivity extends AppCompatActivity {
         dialog.show();
 
     }
+
+/*    private void setExpandableListViewHeight(ExpandableListView listView) {
+        try {
+            ExpandableListAdapter listAdapter = (ExpandableListAdapter) listView.getExpandableListAdapter();
+            int totalHeight = 0;
+            for (int i = 0; i < listAdapter.getGroupCount(); i++) {
+                View listItem = listAdapter.getGroupView(i, false, null, listView);
+                listItem.measure(0, 0);
+                totalHeight += listItem.getMeasuredHeight();
+            }
+
+            ViewGroup.LayoutParams params = listView.getLayoutParams();
+            int height = totalHeight + (listView.getDividerHeight() * (listAdapter.getGroupCount() - 1));
+            if (height < 10) height = 200;
+            params.height = height;
+            listView.setLayoutParams(params);
+            listView.requestLayout();
+            scrollView.post(new Runnable() {
+                public void run() {
+                    scrollView.fullScroll(ScrollView.FOCUS_UP);
+                }
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }*/
 
     private void prepareListData()  {
         FolderHeaderArray = new ArrayList<String>();
@@ -892,6 +974,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         // setting list adapter
         expListView.setAdapter(listAdapter);
+       // setExpandableListViewHeight(expListView);
 
     }
 
