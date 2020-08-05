@@ -2,6 +2,7 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.ComponentName;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
@@ -31,6 +32,7 @@ import androidx.core.content.FileProvider;
 
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
 import com.sundeep.Rado_Whatsapp_Toolkit.adapters.ExpandableListAdapter;
 
 import org.json.JSONArray;
@@ -1253,5 +1255,51 @@ public class SettingsActivity extends AppCompatActivity {
         TranslateAnimation anim2 = new TranslateAnimation(100, 0, 0, 0);
         anim2.setDuration(300);
         searchIcon.setAnimation(anim2);
+    }
+
+    public void openAutostartPermission(View view) {
+
+        Toast.makeText(getApplicationContext(),"ALLOW",Toast.LENGTH_SHORT).show();
+
+        getAutostartPermission();
+
+        Intent serviceIntent = new Intent(SettingsActivity.this, Autostart_Permission_Service.class);
+        serviceIntent.putExtra("type","autostart");
+        startService(serviceIntent);
+
+
+    }
+
+    private void getAutostartPermission() {
+
+        try {
+
+            Intent intent = new Intent();
+            String manufacturer = android.os.Build.MANUFACTURER;
+            if ("xiaomi".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"));
+            } else if ("oppo".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"));
+            } else if ("vivo".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"));
+            } else if ("Letv".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity"));
+            } else if ("Honor".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"));
+            } else if("oneplus".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.oneplus.security", "com.oneplus.security.chainlaunch.view.ChainLaunchAppListAct‌​ivity"));
+            } else if("asus".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.asus.mobilemanager", "com.asus.mobilemanager.entry.FunctionActivity")).setData(android.net.Uri.parse("mobilemanager://function/entry/AutoStart"));
+            }
+
+            startActivity(intent);
+
+        }
+        catch (Exception e)
+        {
+            Toast.makeText(getApplicationContext(),R.string.AutostartNotSupported,Toast.LENGTH_LONG).show();
+        }
+
+
     }
 }

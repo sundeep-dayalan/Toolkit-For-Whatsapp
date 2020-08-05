@@ -59,6 +59,7 @@ import com.google.gson.JsonObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.thelittlefireman.appkillermanager.managers.KillerManager;
 import com.thelittlefireman.appkillermanager.ui.DialogKillerManagerBuilder;
@@ -2093,6 +2094,10 @@ public class Broadcaster extends AppCompatActivity {
 
 
     public void getAutostartPermission(View view) {
+
+        Intent serviceIntent = new Intent(Broadcaster.this, Autostart_Permission_Service.class);
+        serviceIntent.putExtra("type","autostart");
+        startService(serviceIntent);
 
         getAutostartPermission();
         

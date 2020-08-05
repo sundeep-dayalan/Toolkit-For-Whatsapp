@@ -74,6 +74,7 @@
                     android:text="Reminder permissions"/>
 
                 <RelativeLayout
+                    android:onClick="openAutostartPermission"
                     android:layout_centerVertical="true"
                     android:id="@+id/allowAutostart_Btn_RL"
                     android:background="@drawable/button_theme_bg"

@@ -33,7 +33,6 @@ import org.json.JSONException;
 
 import java.util.Collections;
 
-import br.com.goncalves.pugnotification.notification.PugNotification;
 
 public class DriveUploadService extends Service implements DriveServiceHelper.DriveData {
     public static final String LOW_IMP_CHANNEL_ID = "BackupFilesNotification0";
