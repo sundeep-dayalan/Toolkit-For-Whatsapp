@@ -158,6 +158,7 @@
                             app:smsp_searchHeaderText="Search Folders"
                             app:smsp_searchHeaderBackgroundColor="#008EB5"
                             app:smsp_arrowColor="#00000000"
+                            app:smsp_isReSelectable="true"
                             app:smsp_underlineColor="#00000000"   />
 
                         <RelativeLayout
@@ -307,8 +308,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="No folders found"
-                            android:layout_marginTop="100dp"
-                            android:textSize="18sp"
+                            android:layout_marginTop="30dp"
+                            android:textSize="16sp"
                             android:background="#FFFFFF"
                             android:maxLines="2"
                             android:layout_gravity="center_horizontal"/>

@@ -60,6 +60,7 @@
             app:smsp_searchHeaderText="Search contacts/groups"
             app:smsp_searchHeaderBackgroundColor="#008EB5"
             android:layout_centerInParent="true"
+            app:smsp_isReSelectable="true"
             app:smsp_arrowColor="#00000000"
             app:smsp_underlineColor="#00000000" />
 

@@ -99,6 +99,8 @@ public class SettingsActivity extends AppCompatActivity {
 
     TextView share_TV;
 
+    public static boolean isSettingsMode=false;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -332,28 +334,6 @@ public class SettingsActivity extends AppCompatActivity {
         });
 
 
-
-/*        descriptionCheckBox.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                if (((CheckBox) v).isChecked()) {
-                    //Case 1
-//                    Toast.makeText(getApplicationContext(),"Checked",Toast.LENGTH_SHORT).show();
-                    if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M)||(Settings.canDrawOverlays(SettingsActivity.this)))) {
-                        ((CheckBox)v).setChecked(false);
-                        askPermission();
-                    }
-
-                    isShareInLoop=true;
-                }
-                else{
-                    isShareInLoop=false;
-                }
-
-            }
-        });*/
-
         listAdapter = new ExpandableListAdapter(this, FolderHeaderArray, listDataChild, intentUrlArray == null, intentUrlArray);
 
         // setting list adapter
@@ -383,7 +363,7 @@ public class SettingsActivity extends AppCompatActivity {
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
                 long packedPosition = expListView.getExpandableListPosition(position);
 
-                if (intentUrlArray.size()==0) {
+                if (isSettingsMode()) {
                     //Group menu
                     if (ExpandableListView.getPackedPositionType(packedPosition) ==
                             ExpandableListView.PACKED_POSITION_TYPE_CHILD) {
@@ -470,7 +450,7 @@ public class SettingsActivity extends AppCompatActivity {
                 View folderView = getGroupView(parent, groupPosition);
                 String folderName = ((TextView) folderView.findViewById(R.id.lblListHeader)).getText().toString();
 
-                if (intentUrlArray.size()==0) {
+                if (isSettingsMode()) {
 
                     if (childPosition == 0) {
 
@@ -560,15 +540,15 @@ public class SettingsActivity extends AppCompatActivity {
         addNewFolder_Btn_RL.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //showAddFolderPopup();
+                showAddFolderPopup();
 
-                Intent serviceIntent = new Intent(SettingsActivity.this, FloatingViewService.class);
-                /*Bundle args = new Bundle();
-                JSONArray urlJsonArray = new JSONArray(intentUrlArray);
-                args.putSerializable("UrlArray", (Serializable) urlJsonArray.toString());
-                serviceIntent.putExtra("BUNDLE", args);
-                serviceIntent.putExtra("WhatsappAddress", groupAddress);*/
-                startService(serviceIntent);
+//                Intent serviceIntent = new Intent(SettingsActivity.this, FloatingViewService.class);
+//                /*Bundle args = new Bundle();
+//                JSONArray urlJsonArray = new JSONArray(intentUrlArray);
+//                args.putSerializable("UrlArray", (Serializable) urlJsonArray.toString());
+//                serviceIntent.putExtra("BUNDLE", args);
+//                serviceIntent.putExtra("WhatsappAddress", groupAddress);*/
+//                startService(serviceIntent);
             }
         });
 
@@ -663,7 +643,7 @@ public class SettingsActivity extends AppCompatActivity {
         runOnUiThread(new Runnable() {
             public void run() {
 
-                if (intentUrlArray.size()==0) {
+                if (isSettingsMode()) {
 
 
                     initiateSettingsMode();
@@ -679,6 +659,18 @@ public class SettingsActivity extends AppCompatActivity {
 
             }
         });
+    }
+
+    private boolean isSettingsMode() {
+
+        boolean result=false;
+        if(intentUrlArray.size()==0){
+            result=true;
+            isSettingsMode=true;
+        }
+
+        return result;
+
     }
 
     private void initiateShareMode() {
@@ -896,9 +888,9 @@ public class SettingsActivity extends AppCompatActivity {
 
         runOnUiThread(() -> {
 
-            if (FolderHeaderArray.size() == 0) {
+            if (FolderHeaderArray.size() == 0) {     //to check presence of folders
 
-                if(intentUrlArray.size()==0){
+                if(isSettingsMode()){
                     guide.setVisibility(View.GONE);  //in settings mode
                 }
                 else{
@@ -957,7 +949,7 @@ public class SettingsActivity extends AppCompatActivity {
                 for (int i = 0; i < folderNamesJsonArray.length(); i++) {
                     FolderHeaderArray.add(folderNamesJsonArray.getString(i));
                     ArrayList<JSONObject> folderGroupArray = new ArrayList<JSONObject>();
-                    if (intentUrlArray.size()==0) {
+                    if (isSettingsMode()) {
                         //Add add new group json details
                         JSONObject obj = new JSONObject();
 
@@ -1567,8 +1559,11 @@ public class SettingsActivity extends AppCompatActivity {
         try {
             Intent waIntent = new Intent(Intent.ACTION_SEND);
             waIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            System.out.println("GroupTest1");
+            System.out.println("GroupTest1 - NORMAL");
+            System.out.println("groupAddress: "+address);
             waIntent.setType("text/txt");
+
+            waIntent.putExtra(Intent.EXTRA_TEXT, "\u200E");   // a unicode space
 
 
             PackageInfo info = pm.getPackageInfo("com.whatsapp", PackageManager.GET_META_DATA);

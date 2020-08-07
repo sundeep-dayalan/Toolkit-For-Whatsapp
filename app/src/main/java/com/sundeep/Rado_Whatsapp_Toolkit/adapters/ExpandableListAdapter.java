@@ -2,6 +2,8 @@ package com.sundeep.Rado_Whatsapp_Toolkit.adapters;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
@@ -18,6 +20,7 @@ import android.widget.Toast;
 import androidx.core.content.FileProvider;
 
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.FloatingViewService;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.SettingsActivity;
@@ -171,6 +174,12 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
                 e.printStackTrace();
             }
         }
+
+//        if(SettingsActivity.isSettingsMode){
+//            groupStringArrayList.remove(0);        // to remove Add New Group/Contact item in spinner search
+//        }
+
+
         groupNamesSpinner.setItem(groupStringArrayList);
 
         addSmartSpinnerListener(groupNamesSpinner,headerTitle);
@@ -205,6 +214,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
                 String groupAddress="";
                 try {
                     groupAddress=(String)(_listDataChild.get(folderName).get(position).get("groupAddress"));
+                    System.out.println("groupAddress: "+groupAddress);
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
@@ -220,33 +230,6 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
 
 
     void sendDataToWhatsapp(String groupAddress){
-////        PackageManager pm=getPackageManager();
-//        ArrayList<Uri> imageUriArray=new ArrayList<Uri>();
-//        Intent waIntent = new Intent(Intent.ACTION_SEND_MULTIPLE);
-//        waIntent.setType("text/txt");
-////            PackageInfo info=pm.getPackageInfo("com.whatsapp", PackageManager.GET_META_DATA);
-//        waIntent.putExtra("jid", groupAddress);
-//        waIntent.setPackage("com.whatsapp");
-//        waIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-//
-//        if(_intentUrlArray==null){
-//            String text="Rado";
-//            waIntent.putExtra(Intent.EXTRA_TEXT, text);
-//        }
-//        else{
-//            for(int i=0;i<_intentUrlArray.size();i++){
-//                Uri fileUri=Uri.fromFile(new File(_intentUrlArray.get(i)));
-//                imageUriArray.add(fileUri);
-//            }
-//            waIntent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, imageUriArray);
-//        }
-//
-//
-//
-//        StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-//        StrictMode.setVmPolicy(builder.build());
-//
-//        _context.startActivity(Intent.createChooser(waIntent, "Share with"));
 
         if(_intentUrlArray==null){
             try {
@@ -261,12 +244,13 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
                 Intent waIntent = new Intent(Intent.ACTION_SEND);
                 waIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 System.out.println("GroupTest1");
+                System.out.println("groupAddress: "+groupAddress);
                 waIntent.setType("text/txt");
 
                 waIntent.putExtra("jid", groupAddress);
                 waIntent.setPackage("com.whatsapp");
 
-                waIntent.putExtra(Intent.EXTRA_TEXT, "Rado");
+                waIntent.putExtra(Intent.EXTRA_TEXT, "\u200E");   // a unicode space
 
 
                 Intent chooserIntent = Intent.createChooser(waIntent, "Share with");
@@ -274,9 +258,47 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
 
                 _context.startActivity(chooserIntent);
 
+
             } catch (Exception e) {
                 e.printStackTrace();
             }
+
+        /*    try {
+                StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
+                StrictMode.setVmPolicy(builder.build());
+            } catch (Exception e) {
+                System.out.println("Error in strcit mode");
+                e.printStackTrace();
+            }
+            PackageManager pm = App.getAppContext().getPackageManager();
+            try {
+                Intent waIntent = new Intent(Intent.ACTION_SEND);
+                waIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                System.out.println("GroupTest1");
+                waIntent.setType("text/txt");
+
+                waIntent.putExtra(Intent.EXTRA_TEXT, "\u200E");   // a unicode space
+
+
+                PackageInfo info = pm.getPackageInfo("com.whatsapp", PackageManager.GET_META_DATA);
+                waIntent.putExtra("jid", groupAddress);
+                waIntent.setPackage("com.whatsapp");
+
+                //waIntent.putExtra(Intent.EXTRA_TEXT, "Rado");
+
+
+                Intent chooserIntent = Intent.createChooser(waIntent, "Share with");
+                chooserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+                App.getAppContext().startActivity(chooserIntent);
+
+            } catch (PackageManager.NameNotFoundException e) {
+                //error message
+
+                e.printStackTrace();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }*/
 
 
         }else{
