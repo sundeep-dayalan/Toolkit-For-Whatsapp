@@ -18,11 +18,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.airbnb.lottie.LottieAnimationView;
 import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesOverview;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.OverviewDialog;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.ToastUtils;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.ZoomstaUtil;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.view.BoldTextView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.view.RegularTextView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
@@ -113,7 +111,7 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 holder.realName.setText(object.getRealName());
                 holder.userName.setText(object.getUserName());
                 if (object.getFaved()) {
-                    if (ZoomstaUtil.containsUser(context, object.getUserId())) {
+                    if (SharedPrefs.containsUser(context, object.getUserId())) {
                         setFullAnimation(holder);
                     } else {
                        // startFalseCheckAnimation(holder);
@@ -130,7 +128,7 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 holder.userIcon.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        prof = ZoomstaUtil.getIntegerPreference(context, "profCount");
+                        prof = SharedPrefs.getIntegerPreference(context, "profCount");
 
                         overviewDialog = new OverviewDialog(context, object);
                         overviewDialog.show();
@@ -140,7 +138,7 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 holder.storyObject.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        count = ZoomstaUtil.getIntegerPreference(context, "clickCount");
+                        count = SharedPrefs.getIntegerPreference(context, "clickCount");
 
 
                         if (BuildConfig.DEBUG)

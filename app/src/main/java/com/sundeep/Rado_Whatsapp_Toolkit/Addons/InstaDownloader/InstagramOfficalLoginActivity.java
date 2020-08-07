@@ -8,7 +8,6 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -22,7 +21,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Global
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.MyBridge;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.prefs.PreferencesManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.ZoomstaUtil;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import org.json.JSONException;
@@ -161,11 +160,11 @@ public class InstagramOfficalLoginActivity extends BaseActivity {
                         PreferencesManager.savePref(GlobalConstant.PROFILE_PIC,"");
 
 
-                        ZoomstaUtil.setStringPreference(App.getAppContext(), InstaUtils.getCookies(), "cooki");
-                        ZoomstaUtil.setStringPreference(App.getAppContext(), InstaUtils.getCsrf(), "csrf");
-                        ZoomstaUtil.setStringPreference(App.getAppContext(), InstaUtils.getSessionid(), "sessionid");
-                        ZoomstaUtil.setStringPreference(App.getAppContext(), InstaUtils.getUserId(), "userid");
-                        ZoomstaUtil.setStringPreference(App.getAppContext(), "", "username");
+                        SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCookies(), "cooki");
+                        SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCsrf(), "csrf");
+                        SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getSessionid(), "sessionid");
+                        SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getUserId(), "userid");
+                        SharedPrefs.setStringPreference(App.getAppContext(), "", "username");
 
 
 //                        Intent intent = new Intent(InstagramOfficalLoginActivity.this, Insta_Downloader.class);

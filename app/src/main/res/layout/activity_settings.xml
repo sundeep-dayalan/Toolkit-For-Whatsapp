@@ -35,7 +35,7 @@
             android:textColor="#000000"
             android:textSize="20sp"
             android:text="SETTINGS"/>
-        />
+
 
     </RelativeLayout>
 
@@ -44,7 +44,7 @@
             android:layout_below="@id/header"
             android:id="@+id/settings"
             android:layout_above="@id/share"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="10dp"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             >
@@ -135,49 +135,63 @@
                         android:textSize="18sp"
                         android:layout_alignParentStart="true"
                         android:maxLines="2"
-                        android:layout_toStartOf="@id/category_Dropdown"
+                        android:layout_toStartOf="@id/quickAccessTools"
                         android:text="Quick access"/>
 
-                    <com.chivorn.smartmaterialspinner.SmartMaterialSpinner
-                        android:id="@+id/category_Dropdown"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_centerVertical="true"
-                        android:layout_toStartOf="@+id/addNewFolder_Btn_RL"
-                        android:background="@drawable/search_semidark"
-                        app:smsp_selectedItemListColor="#008EB5"
-                        app:smsp_isSearchable="true"
-                        app:smsp_searchTextColor="#000"
-                        android:layout_marginEnd="15dp"
-                        app:smsp_searchHeaderText="Search Folders"
-                        app:smsp_searchHeaderBackgroundColor="#008EB5"
-                        app:smsp_arrowColor="#00000000"
-                        app:smsp_underlineColor="#00000000"
-                        android:layout_centerInParent="true"  />
-
-                    <RelativeLayout
-                        android:visibility="visible"
-                        android:layout_centerVertical="true"
-                        android:id="@+id/addNewFolder_Btn_RL"
-                        android:background="@drawable/button_theme_bg"
+                    <LinearLayout
                         android:layout_alignParentEnd="true"
+                        android:id="@+id/quickAccessTools"
                         android:layout_width="wrap_content"
-                        android:layout_height="35dp">
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
 
-                        <TextView
+                        <com.chivorn.smartmaterialspinner.SmartMaterialSpinner
+                            android:id="@+id/category_Dropdown"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/search_semidark_small_inside"
+                            app:smsp_selectedItemListColor="#008EB5"
+                            app:smsp_isSearchable="true"
+                            app:smsp_searchTextColor="#000"
+                            android:layout_marginEnd="15dp"
+                            app:smsp_searchHeaderText="Search Folders"
+                            app:smsp_searchHeaderBackgroundColor="#008EB5"
+                            app:smsp_arrowColor="#00000000"
+                            app:smsp_underlineColor="#00000000"   />
+
+                        <RelativeLayout
                             android:visibility="visible"
-                            android:id="@+id/addNewFolder_Btn_TV"
-                            android:layout_marginStart="10dp"
-                            android:layout_marginEnd="10dp"
-                            android:layout_centerInParent="true"
+                            android:id="@+id/addNewFolder_Btn_RL"
+                            android:background="@drawable/button_theme_bg"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/new_folder"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#008EB5"/>
+                            android:layout_height="35dp">
 
-                    </RelativeLayout>
+                            <TextView
+                                android:visibility="visible"
+                                android:id="@+id/addNewFolder_Btn_TV"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:layout_centerInParent="true"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/new_folder"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:textColor="#008EB5"/>
+
+                        </RelativeLayout>
+
+                      <!--  <TextView
+                            android:id="@+id/folderLogo"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/folder_logo_withsearch"/>
+-->
+                    </LinearLayout>
+
+
 
                 </RelativeLayout>
 
@@ -190,6 +204,7 @@
                     android:text="@string/quick_access_desc"/>
 
                 <RelativeLayout
+                    android:visibility="gone"
                     android:layout_marginTop="20dp"
                     android:layout_below="@id/quickAccess_desc"
                     android:id="@+id/searchResults_desc"
@@ -292,7 +307,6 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="No folders found"
-                            android:textStyle="italic"
                             android:layout_marginTop="100dp"
                             android:textSize="18sp"
                             android:background="#FFFFFF"
@@ -323,7 +337,7 @@
 
 
 
-    <Button
+ <!--   <Button
         android:visibility="gone"
         android:id="@+id/btn_share"
         android:layout_width="200dp"
@@ -336,44 +350,128 @@
         android:textSize="18dip"
         android:background="#03A9F4"
         android:textColor="@android:color/white"
-        />
+        />-->
 
-    <CheckBox
+    <!--<CheckBox
         android:visibility="gone"
         android:id="@+id/cb_description"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_above="@+id/btn_share"
         android:text="Description"
-        />
+        />-->
 
     <RelativeLayout
+        android:visibility="gone"
         android:id="@+id/share"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="200dp"
         android:layout_alignParentBottom="true"
-        android:layout_marginBottom="50dp">
+        android:layout_marginBottom="20dp">
+
+        <com.wang.avi.AVLoadingIndicatorView
+            android:id="@+id/avi"
+            android:layout_above="@id/superShare"
+            android:layout_width="60dp"
+            android:layout_height="40dp"
+            style="@style/AVLoadingIndicatorView"
+            android:visibility="visible"
+            app:indicatorName="LineScaleIndicator"
+            app:indicatorColor="#757575"
+            android:layout_centerHorizontal="true"
+            />
 
         <RelativeLayout
-            android:onClick="openAutostartPermission"
-            android:layout_centerVertical="true"
-            android:background="@drawable/blue_rounded_button"
-            android:layout_centerHorizontal="true"
+            android:id="@+id/btn_share"
             android:layout_width="wrap_content"
-            android:layout_height="55dp">
+            android:layout_height="40dp"
+            android:layout_centerHorizontal="true"
+            android:layout_above="@id/superShare"
+            android:background="@drawable/blue_rounded_button">
 
             <TextView
-                android:layout_centerInParent="true"
+                android:id="@+id/share_TV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:maxLines="1"
                 android:text="Share ➜"
-                android:layout_marginStart="30dp"
-                android:layout_marginEnd="30dp"
+                android:textColor="#FFFFFF"
                 android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFF"/>
+                android:textStyle="bold" />
+
 
         </RelativeLayout>
+
+
+
+        <LinearLayout
+            android:layout_marginTop="30dp"
+            android:id="@+id/superShare"
+            android:layout_above="@id/superShareDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:orientation="horizontal">
+
+            <Switch
+                android:id="@+id/cb_description"
+                android:layout_gravity="center_vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <io.supercharge.shimmerlayout.ShimmerLayout
+                android:layout_width="wrap_content"
+                app:shimmer_auto_start="true"
+                android:layout_gravity="center_vertical"
+                app:shimmer_color="#EDEDE9"
+                android:layout_height="wrap_content">
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@drawable/supershare_logo"/>
+
+                    <TextView
+                        android:id="@+id/superShare_head"
+                        android:layout_gravity="center_vertical"
+                        android:textSize="18sp"
+                        android:textColor="#534F4F"
+                        android:layout_width="wrap_content"
+                        android:maxLines="1"
+                        android:layout_height="wrap_content"
+                        android:text="Super share" />
+
+                </LinearLayout>
+
+
+
+            </io.supercharge.shimmerlayout.ShimmerLayout>
+
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_alignParentBottom="true"
+            android:id="@+id/superShareDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="20dp"
+            android:textAlignment="center"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="10dp"
+            android:maxLines="5"
+            android:text="@string/supershare_description"/>
 
     </RelativeLayout>
 

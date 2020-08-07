@@ -404,7 +404,6 @@ public class dummy extends BaseActivity implements LifecycleObserver {
             super.onPostExecute(aLong);
 
 
-
         }
     }
 

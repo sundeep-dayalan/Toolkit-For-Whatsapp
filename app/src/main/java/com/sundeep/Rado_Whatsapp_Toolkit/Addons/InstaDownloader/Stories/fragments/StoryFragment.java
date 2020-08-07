@@ -48,7 +48,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.rep
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.StoryListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.ToastUtils;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.ZoomstaUtil;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
@@ -328,12 +328,12 @@ public class StoryFragment extends Fragment {
             }
         });
 
-        int count = ZoomstaUtil.getIntegerPreference(getActivity(), "itemCount");
+        int count = SharedPrefs.getIntegerPreference(getActivity(), "itemCount");
         count++;
         if (count < 3376)
-            ZoomstaUtil.setIntegerPreference(getActivity(), count, "itemCount");
+            SharedPrefs.setIntegerPreference(getActivity(), count, "itemCount");
         else
-            ZoomstaUtil.setIntegerPreference(getActivity(), 1, "itemCount");
+            SharedPrefs.setIntegerPreference(getActivity(), 1, "itemCount");
 
         return view;
     }

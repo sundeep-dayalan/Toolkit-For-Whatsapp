@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ViewStoryActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.SquareLayout;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.ZoomstaUtil;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -106,7 +106,7 @@ public class DownloadStoriesoverViewAdapter extends RecyclerView.Adapter<Recycle
 //                intent.putExtra("isLarge", true);
 //                intent.putExtra("pos", position);
 //                context.startActivity(intent);
-                        count = ZoomstaUtil.getIntegerPreference(context, "itemCount");
+                        count = SharedPrefs.getIntegerPreference(context, "itemCount");
 
 
                         Intent intent = new Intent(context, ViewStoryActivity.class);

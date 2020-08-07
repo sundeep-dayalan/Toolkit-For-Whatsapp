@@ -816,5 +816,8 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="search_result_template">\"Search results for \"</string>
     <string name="autostart_permission_service_desc">Allow app to run in background</string>
 
+    <string name="supershare_description"><u>(Recommended for WhatsApp only)</u> \nWhy supershare? If your broadcast contents contain text messages and media files with the caption, supershare helps you in that case.</string>
+    <string name="widget_permission_desc">Allow display over the apps</string>
+
 
 </resources>

@@ -3,14 +3,13 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.WindowManager;
-import android.widget.LinearLayout;
 
 import androidx.viewpager.widget.ViewPager;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.adapter.StoryViewPagerAdapter;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.DataHolder;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.StoryListener;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.ZoomstaUtil;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
@@ -130,7 +129,7 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
             adapter.deletePage(viewPager.getCurrentItem());
 
         if (viewPager.getChildCount() == 0) {
-            ZoomstaUtil.setBooleanPreference(this, "refreshSaved", true);
+            SharedPrefs.setBooleanPreference(this, "refreshSaved", true);
             finish();
         }
     }

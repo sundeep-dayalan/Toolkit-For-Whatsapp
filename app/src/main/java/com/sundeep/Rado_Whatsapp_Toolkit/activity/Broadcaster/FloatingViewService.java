@@ -5,11 +5,15 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.PixelFormat;
+import android.graphics.Point;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.StrictMode;
 import android.text.TextUtils;
+import android.view.Display;
+import android.view.DragEvent;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -82,13 +86,6 @@ public class FloatingViewService extends Service {
         //getting the widget layout from xml using layout inflater
         mFloatingView = LayoutInflater.from(this).inflate(R.layout.layout_floating_widget, null);
 
-        //setting the layout parameters
-//        final WindowManager.LayoutParams params = new WindowManager.LayoutParams(
-//                WindowManager.LayoutParams.WRAP_CONTENT,
-//                WindowManager.LayoutParams.WRAP_CONTENT,
-//                WindowManager.LayoutParams.TYPE_PHONE,
-//                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
-//                PixelFormat.TRANSLUCENT);
         final WindowManager.LayoutParams params;
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             params = new WindowManager.LayoutParams(
@@ -106,6 +103,8 @@ public class FloatingViewService extends Service {
                     PixelFormat.TRANSLUCENT);
         }
 
+
+            params.gravity= Gravity.LEFT;
 
         //getting windows services and adding the floating view to it
         mWindowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
@@ -165,6 +164,31 @@ public class FloatingViewService extends Service {
 
             @Override
             public boolean onTouch(View v, MotionEvent event) {
+
+//                System.out.println("initialX Axis: "+initialX);
+//
+//                System.out.println("initialY Axis: "+initialY);
+//
+//                System.out.println("initialTouchX Axis: "+initialTouchX);
+//
+//                System.out.println("initialTouchYAxis: "+initialTouchY);
+//
+//                System.out.println("ACTIONS: "+event.getAction());
+
+                //System.out.println("RAW Y Axis: "+event.getYPrecision());
+
+                float dX = 0, dY=0;
+                int width ;
+                int height ;
+
+                int xPos,yPos;
+
+                Display display = mWindowManager.getDefaultDisplay();
+                Point size = new Point();
+                display.getSize(size);
+                width = size.x;
+                height = size.y;
+
                 switch (event.getAction()) {
                     case MotionEvent.ACTION_DOWN:
                         initialX = params.x;
@@ -173,18 +197,59 @@ public class FloatingViewService extends Service {
                         initialTouchY = event.getRawY();
                         return true;
 
+
                     case MotionEvent.ACTION_UP:
                         //when the drag is ended switching the state of the widget
 //                        kapali_widget.setVisibility(View.GONE);
 //                        acik_widget.setVisibility(View.VISIBLE);
+                        System.out.println("ENDED: "+((width/2)/2) );
+//
+//                        if(params.x<((width/2)/2)){
+//
+//                            System.out.println("PARAMS\n"  );
+//                            System.out.println("IF \n "+params.x+" -- "+ ((width/2)/2) );
+//
+//                            params.x=0;
+//                            params.gravity= Gravity.LEFT;
+//
+//                        }
+//                        else{
+//
+//                            System.out.println("PARAMS\n"  );
+//                            System.out.println("ELSE \n "+params.x+" -- "+ ((width/2)/2)  );
+//
+//
+//                            params.x=(width/2);
+//                            params.gravity= Gravity.RIGHT;
+//                        }
+//
+//
+//                        mWindowManager.updateViewLayout(mFloatingView, params);
+
                         return true;
 
                     case MotionEvent.ACTION_MOVE:
                         //this code is helping the widget to move around the screen with fingers
                         params.x = initialX + (int) (event.getRawX() - initialTouchX);
                         params.y = initialY + (int) (event.getRawY() - initialTouchY);
+
+                        xPos=params.x;
+                        yPos=params.y;
+
+//                        System.out.println("params.x: "+params.x);
+
+//                        System.out.println("params.y: "+params.y);
+
+
+
+                       // System.out.println("width: "+width);  //1080
+
+                       // System.out.println("height: "+height);  //2201
+
                         mWindowManager.updateViewLayout(mFloatingView, params);
                         return true;
+
+
 
 
                 }
@@ -198,6 +263,16 @@ public class FloatingViewService extends Service {
             sendIntentToWhatsapp();
         }
 
+       /* mFloatingView.setOnDragListener(new View.OnDragListener() {
+            @Override
+            public boolean onDrag(View view, DragEvent dragEvent) {
+
+                System.out.println("X Axis: "+dragEvent.getX());
+
+                System.out.println("Y Axis: "+dragEvent.getY());
+                return false;
+            }
+        });*/
 
             return START_NOT_STICKY;
     }

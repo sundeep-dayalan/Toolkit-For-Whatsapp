@@ -1,4 +1,4 @@
-package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils;
+package com.sundeep.Rado_Whatsapp_Toolkit.Utils;
 
 import android.app.Activity;
 import android.content.Context;
@@ -8,6 +8,7 @@ import android.graphics.BitmapFactory;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.preference.PreferenceManager;
+import android.util.Log;
 import android.widget.Toast;
 
 import com.google.gson.Gson;
@@ -19,21 +20,40 @@ import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Created by tirgei on 10/31/17.
  */
 
-public class ZoomstaUtil {
+public class SharedPrefs {
     public static final String PREFS_NAME = "Rado";
 
+    public static final String SUPERSHARE_KEY = "supershare_status";
+
     public static void clearPref(Context c) {
-        c.getSharedPreferences(PREFS_NAME, 0).edit().clear().commit();
+        c.getSharedPreferences(PREFS_NAME, 0).edit().clear().apply();
+    }
+
+    public static Map getAllSharePreferences(Context c ) {
+
+        SharedPreferences sharedPreferences= c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+
+        Map<String, ?> allEntries = sharedPreferences.getAll();
+
+//        Map<String, ?> allEntries = prefA.getAll();
+//        for (Map.Entry<String, ?> entry : allEntries.entrySet()) {
+//            Log.d("map values", entry.getKey() + ": " + entry.getValue().toString());
+//        }
+        //use to print values
+
+        return allEntries;
     }
 
     public static boolean setStringPreference(Context c, String value, String key) {
-        SharedPreferences.Editor editor = c.getSharedPreferences(PREFS_NAME, 0).edit();
+        android.content.SharedPreferences.Editor editor = c.getSharedPreferences(PREFS_NAME, 0).edit();
         editor.putString(key, value);
+
         return editor.commit();
     }
 
@@ -42,7 +62,7 @@ public class ZoomstaUtil {
     }
 
     public static boolean setIntegerPreference(Context c, int value, String key) {
-        SharedPreferences.Editor editor = c.getSharedPreferences(PREFS_NAME, 0).edit();
+        android.content.SharedPreferences.Editor editor = c.getSharedPreferences(PREFS_NAME, 0).edit();
         editor.putInt(key, value);
         return editor.commit();
     }
@@ -52,7 +72,7 @@ public class ZoomstaUtil {
     }
 
     public static Boolean setBooleanPreference(Context context, String key, Boolean value) {
-        SharedPreferences.Editor editor = context.getSharedPreferences(PREFS_NAME, 0).edit();
+        android.content.SharedPreferences.Editor editor = context.getSharedPreferences(PREFS_NAME, 0).edit();
         editor.putBoolean(key, value);
         return editor.commit();
     }
@@ -61,25 +81,20 @@ public class ZoomstaUtil {
         return context.getSharedPreferences(PREFS_NAME, 0).getBoolean(key, false);
     }
 
-    public static void showToast(Activity context, String message, int status) {
-        if (context != null) {
-            Toast.makeText(context, message, Toast.LENGTH_LONG).show();
-        }
-    }
 
     public static void saveArrayList(Context context, List<String> favedUsers) {
-        SharedPreferences.Editor editor = context.getSharedPreferences(PREFS_NAME, 0).edit();
+        android.content.SharedPreferences.Editor editor = context.getSharedPreferences(PREFS_NAME, 0).edit();
 
         Gson gson = new Gson();
         String jsonUsers = gson.toJson(favedUsers);
 
         editor.putString("favedUsers", jsonUsers);
 
-        editor.commit();
+        editor.apply();
     }
 
     public static ArrayList<String> getUsers(Context context) {
-        SharedPreferences settings = context.getSharedPreferences(PREFS_NAME, 0);
+        android.content.SharedPreferences settings = context.getSharedPreferences(PREFS_NAME, 0);
         List<String> users;
 
         if (settings.contains("favedUsers")) {
@@ -109,7 +124,7 @@ public class ZoomstaUtil {
         List<UserObject> textList = cart_data;
         String jsonText = gson.toJson(textList);
         prefsEditor.putString("addToFav", jsonText);
-        prefsEditor.commit();
+        prefsEditor.apply();
     }
 
 
@@ -144,6 +159,7 @@ public class ZoomstaUtil {
     public static void removeFaveUser(Context context, String user) {
         List<String> users = getUsers(context);
 
+        assert users != null;
         users.remove(user);
         saveArrayList(context, users);
     }
@@ -198,5 +214,16 @@ public class ZoomstaUtil {
                     haveConnectedMobile = true;
         }
         return haveConnectedWifi || haveConnectedMobile;
+    }
+
+
+    public static Boolean saveSuperShareState(Context context,  Boolean value) {
+        android.content.SharedPreferences.Editor editor = context.getSharedPreferences(PREFS_NAME, 0).edit();
+        editor.putBoolean(SUPERSHARE_KEY, value);
+        return editor.commit();
+    }
+
+    public static Boolean getSuperShareState(Context context ) {
+        return context.getSharedPreferences(PREFS_NAME, 0).getBoolean(SUPERSHARE_KEY, false);
     }
 }

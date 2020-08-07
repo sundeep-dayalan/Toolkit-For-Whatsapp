@@ -8,6 +8,7 @@ import android.util.Log;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.BuildConfig;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -141,7 +142,7 @@ public class InstaUtils {
                     object.setRealName(array.getJSONObject(i).get("full_name").toString());
                     object.setUserName(array.getJSONObject(i).get("username").toString());
                     object.setUserId(array.getJSONObject(i).get("pk").toString());
-                    object.setFaved(ZoomstaUtil.containsUser(context, array.getJSONObject(i).get("pk").toString()));
+                    object.setFaved(SharedPrefs.containsUser(context, array.getJSONObject(i).get("pk").toString()));
                     userListResp.add(object);
 
                     Log.d("searched", object.getUserName());
@@ -185,10 +186,10 @@ public class InstaUtils {
         httpURLConnection.setRequestProperty("authority", "i.instagram.com/");
 
         if (getUserId() == null) {
-            setUserId(ZoomstaUtil.getStringPreference(context, "userid"));
+            setUserId(SharedPrefs.getStringPreference(context, "userid"));
         }
         if (getSessionid() == null) {
-            setSessionId(ZoomstaUtil.getStringPreference(context, "sessionid"));
+            setSessionId(SharedPrefs.getStringPreference(context, "sessionid"));
         }
         httpURLConnection.setRequestProperty(SM.COOKIE, "ds_user_id=" + getUserId() + "; sessionid=" + getSessionid() + ";");
         try {
@@ -213,8 +214,8 @@ public class InstaUtils {
                 object.setRealName(userObj.get("full_name").toString());
                 object.setUserName(userObj.get("username").toString());
                 object.setUserId(userObj.get("pk").toString());
-                object.setFaved(ZoomstaUtil.containsUser(context, userObj.getString("pk")));
-                Log.d("" + userObj.get("username").toString(), "" + ZoomstaUtil.containsUser(context, userObj.getString("pk")));
+                object.setFaved(SharedPrefs.containsUser(context, userObj.getString("pk")));
+                Log.d("" + userObj.get("username").toString(), "" + SharedPrefs.containsUser(context, userObj.getString("pk")));
                 userListResp.add(object);
             }
         } catch (Exception e42) {
@@ -242,10 +243,10 @@ public class InstaUtils {
 
 
             if (getUserId() == null) {
-                setUserId(ZoomstaUtil.getStringPreference(context, "userid"));
+                setUserId(SharedPrefs.getStringPreference(context, "userid"));
             }
             if (getSessionid() == null) {
-                setSessionId(ZoomstaUtil.getStringPreference(context, "sessionid"));
+                setSessionId(SharedPrefs.getStringPreference(context, "sessionid"));
             }
 
 
@@ -332,10 +333,10 @@ public class InstaUtils {
             httpConn.setRequestProperty(HttpHeaders.REFERER, "https://www.instagram.com/");
             httpConn.setRequestProperty("authority", "i.instagram.com/");
             if (getUserId() == null) {
-                setUserId(ZoomstaUtil.getStringPreference(context, "userid"));
+                setUserId(SharedPrefs.getStringPreference(context, "userid"));
             }
             if (getSessionid() == null) {
-                setSessionId(ZoomstaUtil.getStringPreference(context, "sessionid"));
+                setSessionId(SharedPrefs.getStringPreference(context, "sessionid"));
             }
             httpConn.setRequestProperty(SM.COOKIE, "ds_user_id=" + getUserId() + "; sessionid=" + getSessionid() + ";");
             int responseCode = httpConn.getResponseCode();

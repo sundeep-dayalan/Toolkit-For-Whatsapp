@@ -27,7 +27,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ApiUtils
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ViewProfileActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.retrofit.response.IntagramProfileResponse;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.ZoomstaUtil;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import org.json.JSONException;
@@ -113,12 +113,12 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
 
         userText.setText(username);
 
-        int count = ZoomstaUtil.getIntegerPreference(activity, "profCount");
+        int count = SharedPrefs.getIntegerPreference(activity, "profCount");
         count++;
         if (count < 2822)
-            ZoomstaUtil.setIntegerPreference(activity, count, "profCount");
+            SharedPrefs.setIntegerPreference(activity, count, "profCount");
         else
-            ZoomstaUtil.setIntegerPreference(activity, 1, "profCount");
+            SharedPrefs.setIntegerPreference(activity, 1, "profCount");
 
         openInsta.setOnClickListener(this);
         imageButton.setOnClickListener(this);
@@ -147,14 +147,14 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
 
             case R.id.fave_user_button:
                 if (!isFave) {
-                    ZoomstaUtil.addFaveUser(activity, userId);
+                    SharedPrefs.addFaveUser(activity, userId);
                     imageButton.setImageResource(R.drawable.ic_launcher_background);
                     object.setFaved(true);
                     isFave = true;
                     Toast.makeText(activity, username + " added to favourite", Toast.LENGTH_SHORT).show();
 
                 } else {
-                    ZoomstaUtil.removeFaveUser(activity, userId);
+                    SharedPrefs.removeFaveUser(activity, userId);
                     imageButton.setImageResource(R.drawable.ic_launcher_foreground);
                     object.setFaved(false);
                     isFave = false;
@@ -276,7 +276,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                                     Intent intent = new Intent(activity, ViewProfileActivity.class);
                                     intent.putExtra("username",username);
                                     intent.putExtra("user_id",userId);
-                                    ZoomstaUtil.createImageFromBitmap(activity, bitmap);
+                                    SharedPrefs.createImageFromBitmap(activity, bitmap);
                                     activity.startActivity(intent);
 
                                     dismiss();

@@ -93,6 +93,8 @@ public class Autostart_Permission_Service extends Service {
 
         if(permission_type.equals("autostart")){
             desc.setText(R.string.autostart_permission_service_desc);
+        }else if(permission_type.equals("widget")){
+            desc.setText(R.string.widget_permission_desc);
         }
 
 

@@ -12,16 +12,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         >
+
+        <TextView
+            android:id="@+id/folderLogo"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="20dp"
+            android:layout_centerVertical="true"
+            android:background="@drawable/folder_logo"
+            android:layout_alignParentStart="true"/>
         <TextView
             android:id="@+id/lblListHeader"
-            android:layout_alignParentStart="true"
+            android:layout_toEndOf="@id/folderLogo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginTop="5dp"
             android:layout_marginBottom="5dp"
             android:layout_toStartOf="@+id/groupSearchDropdown"
-            android:paddingStart="30dp"
+            android:paddingStart="5dp"
             android:textSize="17sp"
             android:text="Hello world hello world hello word hello world hello world hello world"
             android:maxLines="2"

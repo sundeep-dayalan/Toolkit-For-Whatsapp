@@ -1,21 +1,15 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.AsyncTask;
-import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -23,23 +17,16 @@ import androidx.fragment.app.DialogFragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.github.ybq.android.spinkit.SpinKitView;
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdLoader;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.formats.UnifiedNativeAd;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.adapter.StoriesOverViewAdapter;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.ZoomstaUtil;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 
 import java.util.ArrayList;
-import java.util.List;
 
 
 /**
@@ -117,12 +104,12 @@ public class StoriesOverview extends DialogFragment {
         username.setText(name);
 
 
-        int count = ZoomstaUtil.getIntegerPreference(getActivity(), "clickCount");
+        int count = SharedPrefs.getIntegerPreference(getActivity(), "clickCount");
         count++;
         if (count < 6562)
-            ZoomstaUtil.setIntegerPreference(getActivity(), count, "clickCount");
+            SharedPrefs.setIntegerPreference(getActivity(), count, "clickCount");
         else
-            ZoomstaUtil.setIntegerPreference(getActivity(), 1, "clickCount");
+            SharedPrefs.setIntegerPreference(getActivity(), 1, "clickCount");
         setStories();
 
         back.setOnClickListener(v -> {
@@ -135,7 +122,7 @@ public class StoriesOverview extends DialogFragment {
     }
 
     private void setStories() {
-        if (ZoomstaUtil.haveNetworkConnection(getActivity())) {
+        if (SharedPrefs.haveNetworkConnection(getActivity())) {
             new GetStoriesFeed().execute(new String[0]);
         } else {
             noNet.setVisibility(View.VISIBLE);

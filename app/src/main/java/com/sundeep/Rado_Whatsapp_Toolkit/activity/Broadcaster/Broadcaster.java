@@ -224,6 +224,11 @@ public class Broadcaster extends AppCompatActivity {
             e.printStackTrace();
         }*/
 
+//        InputMethodManager imm = (InputMethodManager)getSystemService(getApplicationContext().INPUT_METHOD_SERVICE);
+//        imm.hideSoftInputFromWindow(search_category_ET.getWindowToken(), 0);
+//        search_category_ET.clearFocus();
+//        search_category_ET.setText("");
+
 
          FetchFromJSON fetchFromJSON=new FetchFromJSON();
          fetchFromJSON.execute();
@@ -393,6 +398,12 @@ public class Broadcaster extends AppCompatActivity {
 
     }//initViews*************************************************************************************************
 
+    public void openBroadcasterSettings(View view) {
+
+        Intent in =new Intent(this,SettingsActivity.class);
+        startActivity(in);
+
+    }
 
 
     private class FetchFromJSON extends AsyncTask<String, String, Long> {
@@ -601,6 +612,7 @@ public class Broadcaster extends AppCompatActivity {
         search_category_ET.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View view, boolean hasFocus) {
+
                 if (hasFocus) {
                     //Toast.makeText(getApplicationContext(), "Got the focus", Toast.LENGTH_SHORT).show();
                     category_icon_search.setBackgroundResource(R.drawable.close_search_semidark);
@@ -613,6 +625,7 @@ public class Broadcaster extends AppCompatActivity {
                     searchCategory_Dropdown.setVisibility(VISIBLE);
                     isSearching=false;
                 }
+
             }
         });
 
@@ -1678,9 +1691,11 @@ public class Broadcaster extends AppCompatActivity {
     }
 
     public void openAutostartHelperWebsite(View view) {
+
         String website=getResources().getString(getResources().getIdentifier("autoStartHelperWebsite", "string", getPackageName()));
         Intent intent = new Intent(Intent.ACTION_VIEW).setData(Uri.parse(website));
         startActivity(intent);
+
     }
 
 

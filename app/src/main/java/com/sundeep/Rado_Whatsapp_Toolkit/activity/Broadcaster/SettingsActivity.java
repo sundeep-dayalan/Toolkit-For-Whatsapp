@@ -9,23 +9,21 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.StrictMode;
 import android.provider.Settings;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.animation.TranslateAnimation;
 import android.widget.AdapterView;
-import android.widget.Button;
-import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ExpandableListView;
 import android.widget.RelativeLayout;
-import android.widget.RelativeLayout.LayoutParams;
-import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -34,8 +32,10 @@ import androidx.core.content.FileProvider;
 
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
 import com.sundeep.Rado_Whatsapp_Toolkit.adapters.ExpandableListAdapter;
+import com.wang.avi.AVLoadingIndicatorView;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -60,34 +60,44 @@ public class SettingsActivity extends AppCompatActivity {
 
     HashMap<String, ArrayList<JSONObject>> listDataChild;
 
-    final int REQUEST_CODE_PICK_WHATSAPP=200;
-    final int GLOBAL_SHARE_WHATSAPP=195;
+    final int REQUEST_CODE_PICK_WHATSAPP = 200;
+    final int GLOBAL_SHARE_WHATSAPP = 195;
     private static final int SYSTEM_ALERT_WINDOW_PERMISSION = 2084;
 
     ArrayList<JSONObject> intentUrlArray;
     String gFolderName;
     SmartMaterialSpinner searchFolder_Dropdown;
-    Button shareButton;
+    RelativeLayout shareButton;
     //Button btnAddFolder;
     TextView btnResetFilter;
-    boolean isFilterApplied=false;
-    CheckBox descriptionCheckBox;
+    boolean isFilterApplied = false;
+    Switch superShareSwitch;
 
 
     TextView header_text;
 
-    Typeface gothic_B,customFont_M,customFont_R;
+    Typeface gothic_B, customFont_M, customFont_R;
 
-    public static boolean isShareInLoop=false;
+    public static boolean isShareInLoop = false;
 
-    RelativeLayout permissions,searchResults_desc;
-    TextView permisions_head,allowAutostart_Btn_TV,autoStart_desc,quickAccess_head,btnAddFolder,quickAccess_desc,searchResult;
+    RelativeLayout permissions, searchResults_desc;
+    TextView permisions_head, allowAutostart_Btn_TV, autoStart_desc, quickAccess_head, btnAddFolder, quickAccess_desc, searchResult;
 
     TextView noFoldersFound;
 
     RelativeLayout guide;
 
     RelativeLayout addNewFolder_Btn_RL;
+//
+//    TextView folderLogo;
+
+    RelativeLayout shareLayout;
+
+    TextView superShare_head;
+
+    AVLoadingIndicatorView avi;
+
+    TextView share_TV;
 
 
     @Override
@@ -97,45 +107,60 @@ public class SettingsActivity extends AppCompatActivity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         gothic_B = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
-        customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_R= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
 
         //btnAddFolder = (Button) findViewById(R.id.btn_add_folder);
 
         TempFolderHeaderArray = new ArrayList<String>();
-        expListView = (ExpandableListView) findViewById(R.id.lvExp);
-        shareButton = (Button) findViewById(R.id.btn_share);
+        expListView = findViewById(R.id.lvExp);
+        shareButton = findViewById(R.id.btn_share);
         searchFolder_Dropdown = findViewById(R.id.category_Dropdown);
-        btnResetFilter =   findViewById(R.id.reset_filter);
-        descriptionCheckBox = (CheckBox) findViewById(R.id.cb_description);
+        btnResetFilter = findViewById(R.id.reset_filter);
+        superShareSwitch = findViewById(R.id.cb_description);
 
-        header_text=findViewById(R.id.header_text);
+        header_text = findViewById(R.id.header_text);
         header_text.setTypeface(gothic_B);
 
-        permissions=findViewById(R.id.permissions);
-        permisions_head=findViewById(R.id.permisions_head);
+        permissions = findViewById(R.id.permissions);
+        permisions_head = findViewById(R.id.permisions_head);
         permisions_head.setTypeface(customFont_M);
-        allowAutostart_Btn_TV=findViewById(R.id.allowAutostart_Btn_TV);
+        allowAutostart_Btn_TV = findViewById(R.id.allowAutostart_Btn_TV);
         allowAutostart_Btn_TV.setTypeface(customFont_R);
-        autoStart_desc=findViewById(R.id.autoStart_desc);
+        autoStart_desc = findViewById(R.id.autoStart_desc);
         //autoStart_desc.setTypeface(customFont_R);
-        quickAccess_head=findViewById(R.id.quickAccess_head);
+        quickAccess_head = findViewById(R.id.quickAccess_head);
         quickAccess_head.setTypeface(customFont_M);
-        btnAddFolder=findViewById(R.id.addNewFolder_Btn_TV);
+        btnAddFolder = findViewById(R.id.addNewFolder_Btn_TV);
         btnAddFolder.setTypeface(customFont_R);
-        quickAccess_desc=findViewById(R.id.quickAccess_desc);
+        quickAccess_desc = findViewById(R.id.quickAccess_desc);
         //quickAccess_desc.setTypeface(customFont_R);
-        searchResults_desc=findViewById(R.id.searchResults_desc);
-        searchResult=findViewById(R.id.searchResult);
+        searchResults_desc = findViewById(R.id.searchResults_desc);
+        searchResult = findViewById(R.id.searchResult);
 
-        noFoldersFound=findViewById(R.id.noFoldersFound);
+        noFoldersFound = findViewById(R.id.noFoldersFound);
         noFoldersFound.setVisibility(View.GONE);
-        guide=findViewById(R.id.guide);
+        guide = findViewById(R.id.guide);
         guide.setVisibility(View.GONE);
         noFoldersFound.setTypeface(customFont_R);
 
+        //folderLogo=findViewById(R.id.folderLogo);
 
-        addNewFolder_Btn_RL=findViewById(R.id.addNewFolder_Btn_RL);
+        shareLayout = findViewById(R.id.share);
+
+        superShare_head = findViewById(R.id.superShare_head);
+
+        superShare_head.setTypeface(customFont_M);
+
+        avi=findViewById(R.id.avi);
+
+        avi.show();
+
+        share_TV=findViewById(R.id.share_TV);
+        share_TV.setTypeface(customFont_M);
+
+
+        addNewFolder_Btn_RL = findViewById(R.id.addNewFolder_Btn_RL);
 
         if (!Broadcaster_JSON.getJsonFile_Availability()) {
             try {
@@ -148,24 +173,165 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
 
-        getIntentData();
+
+
+        //System.out.println("Saved Shared Preferences: \n"+SharedPrefs.getAllSharePreferences(getApplicationContext()));
+
+
+/*        getIntentData(); //1
+
+        prepareListData();  //1
+        initSearchFolderDropdown(); //2
+        initView(); //3    */
+
+
+        GetIntentData getIntentData=new GetIntentData();
+        getIntentData.execute();
+
+        PrepareListData prepareListData=new PrepareListData();
+        prepareListData.execute();
+
+       // clickListeners();
 
 
 
-        prepareListData();
-        initSearchFolderDropdown();
 
-        clickListeners();
+    } // ONCREATE *********************
 
-        initView();
+    private class GetIntentData extends AsyncTask<String, String, Long> {
 
 
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            getIntentData();
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            InitViews initViews=new InitViews();
+            initViews.execute();
+
+        }
+
+    }
+
+    private class PrepareListData extends AsyncTask<String, String, Long> {
+
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            prepareListData();
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+            InitSearchFolderDropdown initSearchFolderDropdown=new InitSearchFolderDropdown();
+            initSearchFolderDropdown.execute();
+
+            clickListeners();
+
+        }
+    }
+
+    private class InitSearchFolderDropdown extends AsyncTask<String, String, Long> {
+
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+
+            initSearchFolderDropdown();
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+
+
+        }
+    }
+
+    private class InitViews extends AsyncTask<String, String, Long> {
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+
+            initView();
+
+            return null;
+
+        }
     }
 
     private void clickListeners() {
 
+        superShareSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean isEnabled) {
 
-        descriptionCheckBox.setOnClickListener(new View.OnClickListener() {
+                if (isEnabled) {
+
+                    if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (Settings.canDrawOverlays(SettingsActivity.this)))) {
+                        superShareSwitch.setChecked(false);
+
+
+                        askPermission();
+
+//                        Intent serviceIntent = new Intent(SettingsActivity.this, Autostart_Permission_Service.class);
+//                        serviceIntent.putExtra("type","widget");
+//                        startService(serviceIntent);
+
+
+                    }
+                    else {
+                        isShareInLoop = true;
+
+
+                    }
+
+                   // isShareInLoop = true;
+
+
+                } else {
+
+                    isShareInLoop = false;
+                }
+
+                //save state in SharePreferences
+
+                try {
+                    SharedPrefs.saveSuperShareState(getApplicationContext(),isEnabled);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
+                //save state in SharePreferences
+
+            }
+        });
+
+
+
+/*        descriptionCheckBox.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
@@ -184,16 +350,18 @@ public class SettingsActivity extends AppCompatActivity {
                 }
 
             }
-        });
+        });*/
 
-        listAdapter = new ExpandableListAdapter(this, FolderHeaderArray, listDataChild,intentUrlArray==null,intentUrlArray);
+        listAdapter = new ExpandableListAdapter(this, FolderHeaderArray, listDataChild, intentUrlArray == null, intentUrlArray);
 
         // setting list adapter
         expListView.setAdapter(listAdapter);
 
-      //  setExpandableListViewHeight(expListView);
+        //  setExpandableListViewHeight(expListView);
 
         // Listview Group click listener
+
+
         expListView.setOnGroupClickListener(new ExpandableListView.OnGroupClickListener() {
 
             @Override
@@ -213,15 +381,11 @@ public class SettingsActivity extends AppCompatActivity {
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
                 long packedPosition = expListView.getExpandableListPosition(position);
 
-                if(intentUrlArray==null){
+                if (intentUrlArray.size()==0) {
                     //Group menu
                     if (ExpandableListView.getPackedPositionType(packedPosition) ==
                             ExpandableListView.PACKED_POSITION_TYPE_CHILD) {
                         // get item ID's
-
-
-
-
 
 
 //                        TextView tvFolderName=view.findViewById(R.id.lblListItem);
@@ -236,32 +400,29 @@ public class SettingsActivity extends AppCompatActivity {
 //                        String folderName=tvFolderName.getText().toString();
                         int folderPosition = ExpandableListView.getPackedPositionGroup(packedPosition);
                         int groupPosition = ExpandableListView.getPackedPositionChild(packedPosition);
-                        View folderView=getGroupView(expListView,folderPosition);
+                        View folderView = getGroupView(expListView, folderPosition);
 //                        String folderName=(String)parent.getItemAtPosition(folderPosition);
-                        TextView tvFolderName=folderView.findViewById(R.id.lblListHeader);
+                        TextView tvFolderName = folderView.findViewById(R.id.lblListHeader);
 
 
+                        String folderName = tvFolderName.getText().toString();
 
-
-                        String folderName=tvFolderName.getText().toString();
-
-                        System.out.println("Bug:"+folderName+groupPosition);
+                        System.out.println("Bug:" + folderName + groupPosition);
 
 //                        gFolderName=FolderHeaderArray.get(folderPosition);
                         // handle data
-                        if(groupPosition==0){
+                        if (groupPosition == 0) {
 //                        Toast.makeText(getApplicationContext(),
 //                                "Group Long Clicked " + groupPosition+" "+groupPosition,Toast.LENGTH_SHORT).show();
-                        }
-                        else{
-                            showEditMenuForGroup(folderName,groupPosition);
+                        } else {
+                            showEditMenuForGroup(folderName, groupPosition);
                         }
                         return true;
                     }
                     //Folder menu
-                    else{
-                        TextView tvFolderName=view.findViewById(R.id.lblListHeader);
-                        String folderName=tvFolderName.getText().toString();
+                    else {
+                        TextView tvFolderName = view.findViewById(R.id.lblListHeader);
+                        String folderName = tvFolderName.getText().toString();
 //                        int groupPosition = ExpandableListView.getPackedPositionGroup(packedPosition);
 //                        gFolderName=FolderHeaderArray.get(groupPosition);
                         showEditMenuForFolder(folderName);
@@ -304,20 +465,20 @@ public class SettingsActivity extends AppCompatActivity {
             public boolean onChildClick(ExpandableListView parent, View v,
                                         int groupPosition, int childPosition, long id) {
 
-                View folderView=getGroupView(parent,groupPosition);
-                String folderName=((TextView)folderView.findViewById(R.id.lblListHeader)).getText().toString();
+                View folderView = getGroupView(parent, groupPosition);
+                String folderName = ((TextView) folderView.findViewById(R.id.lblListHeader)).getText().toString();
 
-                if(intentUrlArray==null){
+                if (intentUrlArray.size()==0) {
 
-                    if(childPosition==0){
+                    if (childPosition == 0) {
 
-                        gFolderName=folderName;
-                        System.out.println("Test:"+folderName);
+                        gFolderName = folderName;
+                        System.out.println("Test:" + folderName);
                         makeIntentToWhatsappGroupPicker(REQUEST_CODE_PICK_WHATSAPP);
 
-                    }else{
+                    } else {
                         try {
-                            String groupAddress=(String)(listDataChild.get(
+                            String groupAddress = (String) (listDataChild.get(
                                     folderName).get(
                                     childPosition).get("groupAddress"));
                             sendIntentToWhatsapp(groupAddress);
@@ -326,18 +487,18 @@ public class SettingsActivity extends AppCompatActivity {
                         }
                     }
 
-                }else{
+                } else {
                     try {
 
-                        String groupAddress=(String)(listDataChild.get(
+                        String groupAddress = (String) (listDataChild.get(
                                 folderName).get(
                                 childPosition).get("groupAddress"));
 
-                        if(descriptionCheckBox.isChecked()){
+                        if (superShareSwitch.isChecked()) {
                             sendDataToWhatsapp(groupAddress);
-                        }else{
-                            ArrayList<String> filesList=getFilesList();
-                            shareFilesToWhatsappWithoutDes(filesList,groupAddress);
+                        } else {
+                            ArrayList<String> filesList = getFilesList();
+                            shareFilesToWhatsappWithoutDes(filesList, groupAddress);
                         }
 
                     } catch (JSONException e) {
@@ -398,7 +559,7 @@ public class SettingsActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
 
-                isFilterApplied=false;
+                isFilterApplied = false;
                 resetFilter();
             }
         });
@@ -406,62 +567,66 @@ public class SettingsActivity extends AppCompatActivity {
         shareButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(descriptionCheckBox.isChecked()){
+                if (superShareSwitch.isChecked()) {
 //                    shareWithDescription();
                     shareFilesInLoop();
-                }else{
+                } else {
 //                    shareWithoutDescription();
-                    ArrayList<String> filesList=getFilesList();
+                    ArrayList<String> filesList = getFilesList();
                     shareFiles(filesList);
                 }
             }
         });
     }
 
-    void getIntentData()  {
 
+    void getIntentData() {
 
 
         try {
 
-            intentUrlArray=new ArrayList<JSONObject>();
+            intentUrlArray = new ArrayList<JSONObject>();
 
-//            Bundle args = getIntent().getBundleExtra("BUNDLE");
-//            String urlArrayString = (String) args.getSerializable("UrlArray");
-//            JSONArray jsonArray=new JSONArray();
-//            jsonArray=new JSONArray(urlArrayString);
+            Bundle args = getIntent().getBundleExtra("BUNDLE");
+            if(args!=null){
+                String urlArrayString = (String) args.getSerializable("UrlArray");
+                JSONArray jsonArray=new JSONArray();
+                jsonArray=new JSONArray(urlArrayString);
+
+                for(int i = 0; i < jsonArray.length(); i++){
+                    try {
+                        intentUrlArray.add(jsonArray.getJSONObject(i));
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+
+
+
+//            JSONObject file0 = new JSONObject();
+//            file0.put("path", Environment.getExternalStorageDirectory() + "/Rado/Testfiles/auto_fix.jpg");
+//            file0.put("caption", "image caption");
+//            intentUrlArray.add(file0);
+//            JSONObject file1 = new JSONObject();
+//            file1.put("path", Environment.getExternalStorageDirectory() + "/Rado/Testfiles/GtzaRSfP4JYn4pMv.mp4");
+//            file1.put("caption", "caption1");
+//            intentUrlArray.add(file1);
+//            JSONObject file2 = new JSONObject();
+//            file2.put("path", Environment.getExternalStorageDirectory() + "/Rado/Testfiles/iot.txt");
+//            file2.put("caption", "");
+//            intentUrlArray.add(file2);
 //
-//            for(int i = 0; i < jsonArray.length(); i++){
-//                try {
-//                    intentUrlArray.add(jsonArray.getJSONObject(i));
-//                } catch (JSONException e) {
-//                    e.printStackTrace();
-//                }
-//            }
+//
+//            JSONObject file3 = new JSONObject();
+//            file3.put("path", "");
+//            file3.put("caption", "Hello1234");
+//            intentUrlArray.add(file3);
 
-            JSONObject file0=new JSONObject();
-            file0.put("path",Environment.getExternalStorageDirectory()+"/Rado/Testfiles/auto_fix.jpg");
-            file0.put("caption","image caption");
-            intentUrlArray.add(file0);
-            JSONObject file1=new JSONObject();
-            file1.put("path",Environment.getExternalStorageDirectory()+"/Rado/Testfiles/GtzaRSfP4JYn4pMv.mp4");
-            file1.put("caption","caption1");
-            intentUrlArray.add(file1);
-            JSONObject file2=new JSONObject();
-            file2.put("path",Environment.getExternalStorageDirectory()+"/Rado/Testfiles/iot.txt");
-            file2.put("caption","");
-            intentUrlArray.add(file2);
+            System.out.println("intentUrlArray:  " + intentUrlArray.size() + "\n" + intentUrlArray);
 
 
-            JSONObject file3=new JSONObject();
-            file3.put("path","");
-            file3.put("caption","Hello1234");
-            intentUrlArray.add(file3);
-
-            System.out.println("intentUrlArray:  "+intentUrlArray.size()+"\n"+intentUrlArray);
-
-
-             intentUrlArray=null;
+            //intentUrlArray = null;
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -475,76 +640,124 @@ public class SettingsActivity extends AppCompatActivity {
         return listView.getChildAt(flatPosition - first);
     }
 
-    void initView(){
-
-        if(intentUrlArray==null){
+    void initView() {
 
 
-            initiateSettingsMode();
+        runOnUiThread(new Runnable() {
+            public void run() {
 
-        }
-        else{
+                if (intentUrlArray.size()==0) {
 
-            initiateShareMode();
 
-        }
-        //searchFolder_Dropdown.setVisibility(View.VISIBLE);
-        //animateAndMakeVisible_SearchIcon(searchFolder_Dropdown);
-        btnResetFilter.setVisibility(View.GONE);
-        searchResults_desc.setVisibility(View.GONE);
+                    initiateSettingsMode();
+
+                } else {
+
+                    initiateShareMode();
+
+                }
+
+                btnResetFilter.setVisibility(View.GONE);
+                searchResults_desc.setVisibility(View.GONE);
+
+            }
+        });
     }
 
     private void initiateShareMode() {
 
-        addNewFolder_Btn_RL.setVisibility(View.GONE);
 
-        shareButton.setVisibility(View.VISIBLE);
-        btnAddFolder.setVisibility(View.GONE);
-        descriptionCheckBox.setVisibility(View.VISIBLE);
-        //Move dropdown button to right
-        LayoutParams lp = (LayoutParams) searchFolder_Dropdown.getLayoutParams();
-        lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-        searchFolder_Dropdown.setLayoutParams(lp);
-        //Move reset dropdown button to right
-        LayoutParams lp1 = (LayoutParams) btnResetFilter.getLayoutParams();
-        lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
-        btnResetFilter.setLayoutParams(lp);
-        header_text.setText("SHARE");
+        runOnUiThread(new Runnable() {
+            public void run() {
+
+                getSuperShareState();
+
+                searchFolder_Dropdown.setBackgroundResource(R.drawable.folder_logo_withsearch);
+
+                shareLayout.setVisibility(View.VISIBLE);
+
+                animateContents();
+
+                permissions.setVisibility(View.GONE);
+
+                addNewFolder_Btn_RL.setVisibility(View.GONE);
+
+                shareButton.setVisibility(View.VISIBLE);
+                btnAddFolder.setVisibility(View.GONE);
+                superShareSwitch.setVisibility(View.VISIBLE);
+                header_text.setText("SUPER SHARE");
 
 
-        if(FolderHeaderArray.size()==0){
-            guide.setVisibility(View.VISIBLE);
-            noFoldersFound.setVisibility(View.VISIBLE);
-            quickAccess_desc.setVisibility(View.VISIBLE);
+            }
+        });
+
+
+    }
+
+    private void animateContents() {
+
+
+
+    }
+
+    private void getSuperShareState() {
+
+        try {
+//            superShareSwitch.setChecked(SharedPrefs.getSuperShareState(getApplicationContext()));
+
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    superShareSwitch.setChecked(SharedPrefs.getSuperShareState(getApplicationContext()));
+                }
+            });
+
+
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        else{
-            guide.setVisibility(View.GONE);
-            noFoldersFound.setVisibility(View.GONE);
-            quickAccess_desc.setVisibility(View.GONE);
-        }
-
-
     }
 
     private void initiateSettingsMode() {
 
-        addNewFolder_Btn_RL.setVisibility(View.VISIBLE);
 
-        shareButton.setVisibility(View.GONE);
-        btnAddFolder.setVisibility(View.VISIBLE);
-        descriptionCheckBox.setVisibility(View.GONE);
-        header_text.setText("SETTINGS");
+        runOnUiThread(new Runnable() {
+            public void run() {
+                searchFolder_Dropdown.setBackgroundResource(R.drawable.search_semidark_small_inside);
+
+                shareLayout.setVisibility(View.GONE);
+
+                permissions.setVisibility(View.VISIBLE);
+
+                //folderLogo.setVisibility(View.GONE);
+
+                addNewFolder_Btn_RL.setVisibility(View.VISIBLE);
+
+                shareButton.setVisibility(View.GONE);
+                btnAddFolder.setVisibility(View.VISIBLE);
+                superShareSwitch.setVisibility(View.GONE);
+                header_text.setText("SETTINGS");
+            }
+        });
+
     }
 
 
-    void initSearchFolderDropdown(){
+    void initSearchFolderDropdown() {
+
 
 //        searchFolder_Dropdown.setSearchable(true);
-        searchFolder_Dropdown.setItem(FolderHeaderArray);
+//        searchFolder_Dropdown.setItem(FolderHeaderArray);
+
+        runOnUiThread(new Runnable() {
+            public void run() {
+                searchFolder_Dropdown.setItem(FolderHeaderArray);
+            }
+        });
+
         searchFolder_Dropdown.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int position, long l) {
-                String selectedFolder=FolderHeaderArray.get(position);
+                String selectedFolder = FolderHeaderArray.get(position);
                 TempFolderHeaderArray.addAll(FolderHeaderArray);
                 FolderHeaderArray.clear();
                 FolderHeaderArray.add(selectedFolder);
@@ -553,14 +766,15 @@ public class SettingsActivity extends AppCompatActivity {
                 btnResetFilter.setVisibility(View.VISIBLE);
 
                 //new
-                String searchResultInfo="Showing results for "+selectedFolder;
+                String searchResultInfo = "Showing results for " + selectedFolder;
                 searchResult.setText(searchResultInfo);
                 //new
 
                 searchResults_desc.setVisibility(View.VISIBLE);
-                isFilterApplied=true;
-                expListView.expandGroup(0,true);
+                isFilterApplied = true;
+                expListView.expandGroup(0, true);
             }
+
             @Override
             public void onNothingSelected(AdapterView<?> adapterView) {
 
@@ -570,20 +784,20 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
-    void showAddFolderPopup(){
+    void showAddFolderPopup() {
 // custom dialog
         final Dialog dialog = new Dialog(SettingsActivity.this);
         dialog.setContentView(R.layout.popup_add_file_or_group);
         // set the custom dialog components - text, image and button
 //        Button dialogButton = (Button) dialog.findViewById(R.id.dialogButtonOK);
-        TextView popupHeader=(TextView) dialog.findViewById(R.id.tv_custom_popup_header);
+        TextView popupHeader = (TextView) dialog.findViewById(R.id.tv_custom_popup_header);
         popupHeader.setText("Adding new folder");
         popupHeader.setTypeface(customFont_M);
 
-        EditText etFolderName= dialog.findViewById(R.id.et_popup_text);
-        TextView btnAddGroup= dialog.findViewById(R.id.btn_add_group);
+        EditText etFolderName = dialog.findViewById(R.id.et_popup_text);
+        TextView btnAddGroup = dialog.findViewById(R.id.btn_add_group);
 
-        TextView btnAddFolder= dialog.findViewById(R.id.btn_add_folder);
+        TextView btnAddFolder = dialog.findViewById(R.id.btn_add_folder);
         btnAddGroup.setVisibility(View.GONE);
         btnAddFolder.setVisibility(View.VISIBLE);
         btnAddFolder.setTypeface(customFont_R);
@@ -591,16 +805,16 @@ public class SettingsActivity extends AppCompatActivity {
         btnAddFolder.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String folderName=etFolderName.getText().toString().trim();
-                boolean isFolderExists=checkIfFolderExists(folderName);
-                boolean isFolderNameEmpty=folderName.trim().length()==0;
-                if(!isFolderExists && !isFolderNameEmpty){
-                    if(isFilterApplied){
+                String folderName = etFolderName.getText().toString().trim();
+                boolean isFolderExists = checkIfFolderExists(folderName);
+                boolean isFolderNameEmpty = folderName.trim().length() == 0;
+                if (!isFolderExists && !isFolderNameEmpty) {
+                    if (isFilterApplied) {
                         resetFilter();
                     }
                     FolderHeaderArray.add(folderName);
                     searchFolder_Dropdown.setItem(FolderHeaderArray);
-                    ArrayList<JSONObject> groupArrayList=new ArrayList<JSONObject>();
+                    ArrayList<JSONObject> groupArrayList = new ArrayList<JSONObject>();
                     JSONObject obj = new JSONObject();
 
                     try {
@@ -609,7 +823,7 @@ public class SettingsActivity extends AppCompatActivity {
                         e.printStackTrace();
                     }
                     groupArrayList.add(obj);
-                    listDataChild.put(folderName,groupArrayList);
+                    listDataChild.put(folderName, groupArrayList);
 
                     try {
                         Broadcaster_JSON.addFolderInJson(folderName);
@@ -619,25 +833,23 @@ public class SettingsActivity extends AppCompatActivity {
                         e.printStackTrace();
                     }
 
-                    listAdapter = new ExpandableListAdapter(SettingsActivity.this, FolderHeaderArray, listDataChild,intentUrlArray==null,intentUrlArray);
+                    listAdapter = new ExpandableListAdapter(SettingsActivity.this, FolderHeaderArray, listDataChild, intentUrlArray == null, intentUrlArray);
 
                     // setting list adapter
                     expListView.setAdapter(listAdapter);
-                  //  setExpandableListViewHeight(expListView);
-                    expListView.expandGroup(FolderHeaderArray.size()-1,true);
+                    //  setExpandableListViewHeight(expListView);
+                    expListView.expandGroup(FolderHeaderArray.size() - 1, true);
                     dialog.dismiss();
 
-                }
-                else if(isFolderNameEmpty){
-                    Toast.makeText(SettingsActivity.this,"Folder name cannot be empty",Toast.LENGTH_LONG).show();
-                }
-                else{
-                    Toast.makeText(SettingsActivity.this,"Folder already exists",Toast.LENGTH_LONG).show();
+                } else if (isFolderNameEmpty) {
+                    Toast.makeText(SettingsActivity.this, "Folder name cannot be empty", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(SettingsActivity.this, "Folder already exists", Toast.LENGTH_LONG).show();
                 }
             }
         });
 
-        TextView btnCancel= dialog.findViewById(R.id.btn_cancel);
+        TextView btnCancel = dialog.findViewById(R.id.btn_cancel);
         btnCancel.setTypeface(customFont_R);
         btnCancel.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -682,21 +894,21 @@ public class SettingsActivity extends AppCompatActivity {
         }
     }*/
 
-    private void prepareListData()  {
+    private void prepareListData() {
         FolderHeaderArray = new ArrayList<String>();
         listDataChild = new HashMap<String, ArrayList<JSONObject>>();
         try {
-            if(!Broadcaster_JSON.getJsonFile_Availability()){
+            if (!Broadcaster_JSON.getJsonFile_Availability()) {
                 Broadcaster_JSON.createJsonFile();
             }
-            JSONObject groupDetailsFromJson= Broadcaster_JSON.getGroupDetailsFromJsonFile();
-            JSONArray folderNamesJsonArray=(JSONArray)groupDetailsFromJson.getJSONArray("FolderNames");
-            JSONObject folderGroupDetailsJsonObject=(JSONObject)groupDetailsFromJson.getJSONObject("FolderDetailsHashmap");
+            JSONObject groupDetailsFromJson = Broadcaster_JSON.getGroupDetailsFromJsonFile();
+            JSONArray folderNamesJsonArray = (JSONArray) groupDetailsFromJson.getJSONArray("FolderNames");
+            JSONObject folderGroupDetailsJsonObject = (JSONObject) groupDetailsFromJson.getJSONObject("FolderDetailsHashmap");
             if (folderNamesJsonArray != null) {
-                for (int i=0;i<folderNamesJsonArray.length();i++){
+                for (int i = 0; i < folderNamesJsonArray.length(); i++) {
                     FolderHeaderArray.add(folderNamesJsonArray.getString(i));
-                    ArrayList<JSONObject> folderGroupArray=new ArrayList<JSONObject>();
-                    if(intentUrlArray==null){
+                    ArrayList<JSONObject> folderGroupArray = new ArrayList<JSONObject>();
+                    if (intentUrlArray.size()==0) {
                         //Add add new group json details
                         JSONObject obj = new JSONObject();
 
@@ -708,23 +920,50 @@ public class SettingsActivity extends AppCompatActivity {
                         }
                         folderGroupArray.add(obj);
                     }
-                    JSONArray folderGroupArrayJson=(JSONArray) folderGroupDetailsJsonObject.get(folderNamesJsonArray.getString(i));
-                    for(int j=0;j<folderGroupArrayJson.length();j++){
+                    JSONArray folderGroupArrayJson = (JSONArray) folderGroupDetailsJsonObject.get(folderNamesJsonArray.getString(i));
+                    for (int j = 0; j < folderGroupArrayJson.length(); j++) {
                         folderGroupArray.add((JSONObject) folderGroupArrayJson.get(j));
                     }
-                    listDataChild.put(folderNamesJsonArray.getString(i),folderGroupArray);
+                    listDataChild.put(folderNamesJsonArray.getString(i), folderGroupArray);
                 }
             }
+
+            //UI Update
+
+            runOnUiThread(new Runnable() {
+                public void run() {
+
+                    if (FolderHeaderArray.size() == 0) {
+
+                        if(intentUrlArray.size()==0){
+                            guide.setVisibility(View.GONE);  //in settings mode
+                        }
+                        else{
+                            guide.setVisibility(View.VISIBLE);  //in share mode
+                        }
+                        noFoldersFound.setVisibility(View.VISIBLE);
+                        quickAccess_desc.setVisibility(View.VISIBLE);
+                    } else {
+                        guide.setVisibility(View.GONE);
+                        noFoldersFound.setVisibility(View.GONE);
+                        quickAccess_desc.setVisibility(View.GONE);
+                    }
+                }
+            });
+
+            //UI Update
+
+
         } catch (JSONException e) {
             e.printStackTrace();
-        }catch(IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
 
     }
 
-    void showEditMenuForGroup(String folderName,int groupPosition){
+    void showEditMenuForGroup(String folderName, int groupPosition) {
 
         final String[] Options = {"Update Contact/Group", "Delete Contact/Group"};
         AlertDialog.Builder window;
@@ -736,12 +975,12 @@ public class SettingsActivity extends AppCompatActivity {
             public void onClick(DialogInterface dialog, int which) {
 
 
-                if(which == 0){
-                    showUpdateGroupPopup(folderName,groupPosition);
+                if (which == 0) {
+                    showUpdateGroupPopup(folderName, groupPosition);
                     //Toast.makeText(getApplicationContext(), "Update Group", Toast.LENGTH_LONG).show();
 
-                }else if(which == 1){
-                    deleteGroup(folderName,groupPosition);
+                } else if (which == 1) {
+                    deleteGroup(folderName, groupPosition);
                     //Toast.makeText(getApplicationContext(), "Delete Group", Toast.LENGTH_LONG).show();
                 }
             }
@@ -751,7 +990,7 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
-    void showEditMenuForFolder(String folderName){
+    void showEditMenuForFolder(String folderName) {
 
         final String[] Options = {"Update Folder", "Delete Folder"};
         AlertDialog.Builder window;
@@ -763,13 +1002,12 @@ public class SettingsActivity extends AppCompatActivity {
             public void onClick(DialogInterface dialog, int which) {
 
 
-
-                if(which == 0){
-                    Toast.makeText(getApplicationContext(), "Update Folder", Toast.LENGTH_LONG).show();
+                if (which == 0) {
+                    //Toast.makeText(getApplicationContext(), "Update Folder", Toast.LENGTH_LONG).show();
                     showUpdateFolderPopup(folderName);
-                }else if(which == 1){
+                } else if (which == 1) {
                     deleteFolder(folderName);
-                    Toast.makeText(getApplicationContext(), "Delete Folder", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getApplicationContext(), "Deleted!", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -778,7 +1016,7 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
-    void showUpdateGroupPopup(String folderName,int groupPosition){
+    void showUpdateGroupPopup(String folderName, int groupPosition) {
 // custom dialog
         final Dialog dialog = new Dialog(SettingsActivity.this);
         dialog.setContentView(R.layout.popup_add_file_or_group);
@@ -786,15 +1024,15 @@ public class SettingsActivity extends AppCompatActivity {
         // set the custom dialog components - text, image and button
 //        Button dialogButton = (Button) dialog.findViewById(R.id.dialogButtonOK);
 
-        TextView popupHeader=(TextView) dialog.findViewById(R.id.tv_custom_popup_header);
-       popupHeader.setText("Enter new Contact/Group name");
-       popupHeader.setTypeface(customFont_M);
+        TextView popupHeader = (TextView) dialog.findViewById(R.id.tv_custom_popup_header);
+        popupHeader.setText("Enter new Contact/Group name");
+        popupHeader.setTypeface(customFont_M);
 
 
-        EditText etGroupName= dialog.findViewById(R.id.et_popup_text);
-        TextView btnAddGroup= dialog.findViewById(R.id.btn_add_group);
+        EditText etGroupName = dialog.findViewById(R.id.et_popup_text);
+        TextView btnAddGroup = dialog.findViewById(R.id.btn_add_group);
 
-        TextView btnAddFolder= dialog.findViewById(R.id.btn_add_folder);
+        TextView btnAddFolder = dialog.findViewById(R.id.btn_add_folder);
         btnAddGroup.setVisibility(View.VISIBLE);
         btnAddGroup.setTypeface(customFont_R);
         btnAddFolder.setVisibility(View.GONE);
@@ -802,40 +1040,37 @@ public class SettingsActivity extends AppCompatActivity {
         btnAddGroup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String newGroupName=etGroupName.getText().toString().trim();
-                boolean isGroupExists=checkIfGroupExists(folderName,newGroupName);
-                boolean isTextEntered=newGroupName.trim().length()>0;
-                if(!isGroupExists && isTextEntered){
+                String newGroupName = etGroupName.getText().toString().trim();
+                boolean isGroupExists = checkIfGroupExists(folderName, newGroupName);
+                boolean isTextEntered = newGroupName.trim().length() > 0;
+                if (!isGroupExists && isTextEntered) {
 //                    String folderName=FolderHeaderArray.get(folderPosition);
 
                     try {
-                        listDataChild.get(folderName).get(groupPosition).put("groupName",newGroupName);
+                        listDataChild.get(folderName).get(groupPosition).put("groupName", newGroupName);
                     } catch (JSONException e) {
                         e.printStackTrace();
                     }
 
                     try {
-                        Broadcaster_JSON.updateGroupInJson(folderName,groupPosition-1,newGroupName);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    } catch (IOException e) {
+                        Broadcaster_JSON.updateGroupInJson(folderName, groupPosition - 1, newGroupName);
+                    } catch (JSONException | IOException e) {
                         e.printStackTrace();
                     }
 
                     ResetExpandableList();
-                    expListView.expandGroup(FolderHeaderArray.indexOf(folderName),true);
+                    expListView.expandGroup(FolderHeaderArray.indexOf(folderName), true);
                     dialog.dismiss();
 
-                }
-                else if(!isTextEntered){
-                    Toast.makeText(SettingsActivity.this,"Group name cannot be empty",Toast.LENGTH_LONG).show();
-                }else{
-                    Toast.makeText(SettingsActivity.this,"Group already exists",Toast.LENGTH_LONG).show();
+                } else if (!isTextEntered) {
+                    Toast.makeText(SettingsActivity.this, "Contact/Group name cannot be empty", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(SettingsActivity.this, "Contact/Group already exists", Toast.LENGTH_LONG).show();
                 }
             }
         });
 
-        TextView btnCancel= dialog.findViewById(R.id.btn_cancel);
+        TextView btnCancel = dialog.findViewById(R.id.btn_cancel);
         btnCancel.setTypeface(customFont_R);
         btnCancel.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -852,12 +1087,11 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
-
-    void deleteGroup(String folderName,int groupPosition) {
+    void deleteGroup(String folderName, int groupPosition) {
         ArrayList<JSONObject> groupArray = listDataChild.get(folderName);
         groupArray.remove(groupPosition);
         try {
-            Broadcaster_JSON.deleteGroupInJson(folderName,groupPosition-1);
+            Broadcaster_JSON.deleteGroupInJson(folderName, groupPosition - 1);
         } catch (JSONException e) {
             e.printStackTrace();
         } catch (IOException e) {
@@ -865,13 +1099,13 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
         ResetExpandableList();
-        expListView.expandGroup(FolderHeaderArray.indexOf(folderName),true);
+        expListView.expandGroup(FolderHeaderArray.indexOf(folderName), true);
 
     }
 
-    void deleteFolder(String folderName){
+    void deleteFolder(String folderName) {
 //        String folderName=FolderHeaderArray.get(folderPosition);
-        if(isFilterApplied){
+        if (isFilterApplied) {
             resetFilter();
         }
         listDataChild.remove(folderName);
@@ -889,7 +1123,7 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
-    void showUpdateFolderPopup(String oldFolderName){
+    void showUpdateFolderPopup(String oldFolderName) {
 // custom dialog
         final Dialog dialog = new Dialog(SettingsActivity.this);
         dialog.setContentView(R.layout.popup_add_file_or_group);
@@ -897,13 +1131,13 @@ public class SettingsActivity extends AppCompatActivity {
         // set the custom dialog components - text, image and button
 //        Button dialogButton = (Button) dialog.findViewById(R.id.dialogButtonOK);
 
-        EditText etFolderName= dialog.findViewById(R.id.et_popup_text);
-        TextView btnAddGroup= dialog.findViewById(R.id.btn_add_group);
-        TextView popupHeader= dialog.findViewById(R.id.tv_custom_popup_header);
+        EditText etFolderName = dialog.findViewById(R.id.et_popup_text);
+        TextView btnAddGroup = dialog.findViewById(R.id.btn_add_group);
+        TextView popupHeader = dialog.findViewById(R.id.tv_custom_popup_header);
         popupHeader.setText("Enter new folder name");
         popupHeader.setTypeface(customFont_M);
 
-        TextView btnAddFolder= dialog.findViewById(R.id.btn_add_folder);
+        TextView btnAddFolder = dialog.findViewById(R.id.btn_add_folder);
         btnAddGroup.setVisibility(View.GONE);
         btnAddFolder.setVisibility(View.VISIBLE);
         btnAddFolder.setTypeface(customFont_R);
@@ -911,43 +1145,42 @@ public class SettingsActivity extends AppCompatActivity {
         btnAddFolder.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String newFolderName=etFolderName.getText().toString().trim();
-                boolean isFolderExists=checkIfFolderExists(newFolderName);
-                boolean isFolderNameEmpty=newFolderName.trim().length()==0;
-                if(!isFolderExists && !isFolderNameEmpty){
+                String newFolderName = etFolderName.getText().toString().trim();
+                boolean isFolderExists = checkIfFolderExists(newFolderName);
+                boolean isFolderNameEmpty = newFolderName.trim().length() == 0;
+                if (!isFolderExists && !isFolderNameEmpty) {
 //                    String oldFolderName=FolderHeaderArray.get(folderPosition);
-                    if(isFilterApplied){
+                    if (isFilterApplied) {
                         resetFilter();
                     }
-                    int folderPosition=FolderHeaderArray.indexOf(oldFolderName);
-                    FolderHeaderArray.set(folderPosition,newFolderName);
+                    int folderPosition = FolderHeaderArray.indexOf(oldFolderName);
+                    FolderHeaderArray.set(folderPosition, newFolderName);
 
                     //new
                     ResetExpandableList();
                     //new
 
                     searchFolder_Dropdown.setItem(FolderHeaderArray);
-                    ArrayList<JSONObject> groupArrayList=listDataChild.get(oldFolderName);
+                    ArrayList<JSONObject> groupArrayList = listDataChild.get(oldFolderName);
                     listDataChild.remove(oldFolderName);
-                    listDataChild.put(newFolderName,groupArrayList);
+                    listDataChild.put(newFolderName, groupArrayList);
                     try {
-                        Broadcaster_JSON.updateFolderInJson(oldFolderName,newFolderName);
+                        Broadcaster_JSON.updateFolderInJson(oldFolderName, newFolderName);
                     } catch (JSONException e) {
                         e.printStackTrace();
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
                     dialog.dismiss();
-                }else if(isFolderNameEmpty){
-                    Toast.makeText(SettingsActivity.this,"Folder name cannot be empty",Toast.LENGTH_LONG).show();
-                }
-                else{
-                    Toast.makeText(SettingsActivity.this,"Folder name already exists",Toast.LENGTH_LONG).show();
+                } else if (isFolderNameEmpty) {
+                    Toast.makeText(SettingsActivity.this, "Folder name cannot be empty", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(SettingsActivity.this, "Folder name already exists", Toast.LENGTH_LONG).show();
                 }
             }
         });
 
-        TextView btnCancel= dialog.findViewById(R.id.btn_cancel);
+        TextView btnCancel = dialog.findViewById(R.id.btn_cancel);
         btnCancel.setTypeface(customFont_R);
         btnCancel.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -964,26 +1197,26 @@ public class SettingsActivity extends AppCompatActivity {
 
     }
 
-    boolean checkIfFolderExists(String folderName){
+    boolean checkIfFolderExists(String folderName) {
         return FolderHeaderArray.contains(folderName);
     }
 
 
-    void ResetExpandableList(){
-        listAdapter = new ExpandableListAdapter(SettingsActivity.this, FolderHeaderArray, listDataChild,intentUrlArray==null,intentUrlArray);
+    void ResetExpandableList() {
+        listAdapter = new ExpandableListAdapter(SettingsActivity.this, FolderHeaderArray, listDataChild, intentUrlArray == null, intentUrlArray);
 
         // setting list adapter
         expListView.setAdapter(listAdapter);
-       // setExpandableListViewHeight(expListView);
+        // setExpandableListViewHeight(expListView);
 
     }
 
-    boolean checkIfGroupExists(String folderName,String groupName){
+    boolean checkIfGroupExists(String folderName, String groupName) {
 
-        ArrayList<JSONObject> folderObjects=listDataChild.get(folderName);
-        for(int i=0;i<folderObjects.size();i++){
+        ArrayList<JSONObject> folderObjects = listDataChild.get(folderName);
+        for (int i = 0; i < folderObjects.size(); i++) {
             try {
-                if(((String)(folderObjects.get(i).get("groupName"))).equals(groupName)){
+                if (((String) (folderObjects.get(i).get("groupName"))).equals(groupName)) {
                     return true;
                 }
             } catch (JSONException e) {
@@ -994,10 +1227,10 @@ public class SettingsActivity extends AppCompatActivity {
         return false;
     }
 
-    void makeIntentToWhatsappGroupPicker(int activitycode){
+    void makeIntentToWhatsappGroupPicker(int activitycode) {
         Intent intent = new Intent(Intent.ACTION_PICK);
         intent.setPackage("com.whatsapp");
-        try{
+        try {
             startActivityForResult(intent, activitycode);
         } catch (Exception e) {
             Toast.makeText(SettingsActivity.this, "Error", Toast.LENGTH_SHORT).show();  //no activity found to handle this intent means whatsapp is not installed
@@ -1005,17 +1238,15 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
-    void sendDataToWhatsapp(String groupAddress){
+    void sendDataToWhatsapp(String groupAddress) {
 
         Intent serviceIntent = new Intent(SettingsActivity.this, FloatingViewService.class);
         Bundle args = new Bundle();
-        JSONArray urlJsonArray=new JSONArray(intentUrlArray);
-        args.putSerializable("UrlArray",(Serializable)urlJsonArray.toString());
-        serviceIntent.putExtra("BUNDLE",args);
-        serviceIntent.putExtra("WhatsappAddress",groupAddress);
+        JSONArray urlJsonArray = new JSONArray(intentUrlArray);
+        args.putSerializable("UrlArray", (Serializable) urlJsonArray.toString());
+        serviceIntent.putExtra("BUNDLE", args);
+        serviceIntent.putExtra("WhatsappAddress", groupAddress);
         startService(serviceIntent);
-
-
 
 
 ////        PackageManager pm=getPackageManager();
@@ -1055,9 +1286,9 @@ public class SettingsActivity extends AppCompatActivity {
 
         switch (requestCode) {
             case REQUEST_CODE_PICK_WHATSAPP:
-                if(resultCode == RESULT_OK){
+                if (resultCode == RESULT_OK) {
 
-                    if(intent.hasExtra("contact")){
+                    if (intent.hasExtra("contact")) {
                         String address = intent.getStringExtra("contact");
                         showAddGroupPopup(address);
                     }
@@ -1065,9 +1296,9 @@ public class SettingsActivity extends AppCompatActivity {
                 break;
 
             case GLOBAL_SHARE_WHATSAPP:
-                if(resultCode == RESULT_OK){
+                if (resultCode == RESULT_OK) {
 
-                    if(intent.hasExtra("contact")){
+                    if (intent.hasExtra("contact")) {
                         String address = intent.getStringExtra("contact");
                         sendDataToWhatsapp(address);
                     }
@@ -1075,39 +1306,44 @@ public class SettingsActivity extends AppCompatActivity {
                 break;
 
             default:
-                System.out.print("ActivityResult:"+requestCode+" "+resultCode);
+                System.out.print("ActivityResult:" + requestCode + " " + resultCode);
                 break;
+        }
+
+        if(resultCode!=RESULT_OK){
+            System.out.println("CAnceled");
+            shareButton.setVisibility(View.VISIBLE);
         }
     }
 
 
-    void showAddGroupPopup(String address){
+    void showAddGroupPopup(String address) {
 // custom dialog
         final Dialog dialog = new Dialog(SettingsActivity.this);
         dialog.setContentView(R.layout.popup_add_file_or_group);
 
-        TextView popupHeader=(TextView) dialog.findViewById(R.id.tv_custom_popup_header);
+        TextView popupHeader = (TextView) dialog.findViewById(R.id.tv_custom_popup_header);
         popupHeader.setText("Adding new Contact/Group");
         popupHeader.setTypeface(customFont_M);
 
         // set the custom dialog components - text, image and button
 //        Button dialogButton = (Button) dialog.findViewById(R.id.dialogButtonOK);
 
-        EditText etGroupName= dialog.findViewById(R.id.et_popup_text);
-        TextView btnAddGroup= dialog.findViewById(R.id.btn_add_group);
+        EditText etGroupName = dialog.findViewById(R.id.et_popup_text);
+        TextView btnAddGroup = dialog.findViewById(R.id.btn_add_group);
 
-        TextView btnAddFolder= dialog.findViewById(R.id.btn_add_folder);
+        TextView btnAddFolder = dialog.findViewById(R.id.btn_add_folder);
         btnAddGroup.setVisibility(View.VISIBLE);
         btnAddGroup.setTypeface(customFont_R);
         btnAddFolder.setVisibility(View.GONE);
         btnAddGroup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String groupName=etGroupName.getText().toString().trim();
-                boolean isGroupExists=checkIfGroupExists(gFolderName,groupName);
-                boolean isTextEntered=groupName.trim().length()>0;
+                String groupName = etGroupName.getText().toString().trim();
+                boolean isGroupExists = checkIfGroupExists(gFolderName, groupName);
+                boolean isTextEntered = groupName.trim().length() > 0;
 
-                if(!isGroupExists && isTextEntered){
+                if (!isGroupExists && isTextEntered) {
                     JSONObject obj = new JSONObject();
                     try {
                         obj.put("groupName", groupName);
@@ -1115,11 +1351,11 @@ public class SettingsActivity extends AppCompatActivity {
                     } catch (JSONException e) {
                         e.printStackTrace();
                     }
-                    ArrayList<JSONObject> groupArrayList=listDataChild.get(gFolderName);
+                    ArrayList<JSONObject> groupArrayList = listDataChild.get(gFolderName);
                     groupArrayList.add(obj);
-                    listDataChild.put(gFolderName,groupArrayList);
+                    listDataChild.put(gFolderName, groupArrayList);
                     try {
-                        Broadcaster_JSON.addGroupInJson(gFolderName,obj);
+                        Broadcaster_JSON.addGroupInJson(gFolderName, obj);
                     } catch (JSONException e) {
                         e.printStackTrace();
                     } catch (IOException e) {
@@ -1127,20 +1363,19 @@ public class SettingsActivity extends AppCompatActivity {
                     }
 
                     ResetExpandableList();
-                    expListView.expandGroup(FolderHeaderArray.indexOf(gFolderName),true);
+                    expListView.expandGroup(FolderHeaderArray.indexOf(gFolderName), true);
 
                     dialog.dismiss();
 
-                }
-                else if(!isTextEntered){
-                    Toast.makeText(SettingsActivity.this,"Group name cannot be empty",Toast.LENGTH_LONG).show();
-                }else{
-                    Toast.makeText(SettingsActivity.this,"Group already exists",Toast.LENGTH_LONG).show();
+                } else if (!isTextEntered) {
+                    Toast.makeText(SettingsActivity.this, "Contact/Group name cannot be empty", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(SettingsActivity.this, "Contact/Group already exists", Toast.LENGTH_LONG).show();
                 }
             }
         });
 
-        TextView btnCancel= dialog.findViewById(R.id.btn_cancel);
+        TextView btnCancel = dialog.findViewById(R.id.btn_cancel);
         btnCancel.setTypeface(customFont_R);
         btnCancel.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1155,8 +1390,8 @@ public class SettingsActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    void resetFilter(){
-        isFilterApplied=false;
+    void resetFilter() {
+        isFilterApplied = false;
         //searchFolder_Dropdown.setVisibility(View.VISIBLE);
         animateAndMakeVisible_SearchIcon(searchFolder_Dropdown);
         btnResetFilter.setVisibility(View.GONE);
@@ -1169,19 +1404,15 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
-
-
-
-
-    ArrayList<String> getFilesList(){
+    ArrayList<String> getFilesList() {
 //        Toast.makeText(getApplicationContext(),"Without Description",Toast.LENGTH_SHORT).show();
-        ArrayList<String> shareFilesList=new ArrayList<String>();
+        ArrayList<String> shareFilesList = new ArrayList<String>();
 
-        for(int i=0;i<intentUrlArray.size();i++){
-            JSONObject obj=intentUrlArray.get(i);
+        for (int i = 0; i < intentUrlArray.size(); i++) {
+            JSONObject obj = intentUrlArray.get(i);
             try {
-                String filePath=obj.getString("path");
-                if(!(filePath.trim().isEmpty())){
+                String filePath = obj.getString("path");
+                if (!(filePath.trim().isEmpty())) {
                     shareFilesList.add(filePath);
                 }
             } catch (JSONException e) {
@@ -1193,12 +1424,14 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
+    public void shareFiles(ArrayList<String> list) {
 
-    public void shareFiles(ArrayList<String> list)
-    {
+
+
+        shareButton.setVisibility(View.GONE);
+
         ArrayList<Uri> uris = new ArrayList<>();
-        for(int i=0;i<list.size();i++)
-        {
+        for (int i = 0; i < list.size(); i++) {
             File file = new File(list.get(i));
             Uri fileURI = FileProvider.getUriForFile(
                     getApplicationContext(),
@@ -1209,7 +1442,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
 
-        String [] mimeTypes = {"image/*", "video/*","application/*","text/*","audio/*","application/vnd.android.package-archive"};
+        String[] mimeTypes = {"image/*", "video/*", "application/*", "text/*", "audio/*", "application/vnd.android.package-archive"};
         intent.setType("*/*");
         //intent.setPackage("com.whatsapp");   // restrict to whatsapp
         intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
@@ -1218,15 +1451,13 @@ public class SettingsActivity extends AppCompatActivity {
 //        intent.putExtra(Intent.EXTRA_TEXT, "I'm the body.");    //new
         //intent.putCharSequenceArrayListExtra(Intent.EXTRA_TEXT, desc);  //new
         intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-        startActivity(Intent.createChooser(intent,"Sharing "+list.size()+" files.."));
+        startActivityForResult(Intent.createChooser(intent, "Sharing " + list.size() + " files.."),0412);
     }
 
 
-    public void shareFilesToWhatsappWithoutDes(ArrayList<String> list,String jid)
-    {
+    public void shareFilesToWhatsappWithoutDes(ArrayList<String> list, String jid) {
         ArrayList<Uri> uris = new ArrayList<>();
-        for(int i=0;i<list.size();i++)
-        {
+        for (int i = 0; i < list.size(); i++) {
             File file = new File(list.get(i));
             Uri fileURI = FileProvider.getUriForFile(
                     getApplicationContext(),
@@ -1237,7 +1468,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
 
-        String [] mimeTypes = {"image/*", "video/*","application/*","text/*","audio/*","application/vnd.android.package-archive"};
+        String[] mimeTypes = {"image/*", "video/*", "application/*", "text/*", "audio/*", "application/vnd.android.package-archive"};
         intent.setType("*/*");
         intent.setPackage("com.whatsapp");   // restrict to whatsapp
         intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
@@ -1247,12 +1478,11 @@ public class SettingsActivity extends AppCompatActivity {
         //intent.putExtra(Intent.EXTRA_TEXT, "I'm the body.");    //new
         //intent.putCharSequenceArrayListExtra(Intent.EXTRA_TEXT, desc);  //new
         intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-        startActivity(Intent.createChooser(intent,"Sharing "+list.size()+" files.."));
+        startActivity(Intent.createChooser(intent, "Sharing " + list.size() + " files.."));
     }
 
 
-
-    void shareFilesInLoop(){
+    void shareFilesInLoop() {
         makeIntentToWhatsappGroupPicker(GLOBAL_SHARE_WHATSAPP);
 //
 ////        checkWidgetPermission();
@@ -1271,8 +1501,8 @@ public class SettingsActivity extends AppCompatActivity {
 //        startService(intent);
 
     }
-    void checkWidgetPermission()
-    {
+
+    void checkWidgetPermission() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
             startService(new Intent(SettingsActivity.this, FloatingViewService.class));
             finish();
@@ -1291,7 +1521,7 @@ public class SettingsActivity extends AppCompatActivity {
         startActivityForResult(intent, SYSTEM_ALERT_WINDOW_PERMISSION);
     }
 
-    void sendIntentToWhatsapp(String address){
+    void sendIntentToWhatsapp(String address) {
         try {
             StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
             StrictMode.setVmPolicy(builder.build());
@@ -1299,7 +1529,7 @@ public class SettingsActivity extends AppCompatActivity {
             System.out.println("Error in strcit mode");
             e.printStackTrace();
         }
-        PackageManager pm=getPackageManager();
+        PackageManager pm = getPackageManager();
         try {
             Intent waIntent = new Intent(Intent.ACTION_SEND);
             waIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -1307,11 +1537,11 @@ public class SettingsActivity extends AppCompatActivity {
             waIntent.setType("text/txt");
 
 
-            PackageInfo info=pm.getPackageInfo("com.whatsapp", PackageManager.GET_META_DATA);
+            PackageInfo info = pm.getPackageInfo("com.whatsapp", PackageManager.GET_META_DATA);
             waIntent.putExtra("jid", address);
             waIntent.setPackage("com.whatsapp");
 
-            waIntent.putExtra(Intent.EXTRA_TEXT,  "Rado" );
+            //waIntent.putExtra(Intent.EXTRA_TEXT, "Rado");
 
 
             Intent chooserIntent = Intent.createChooser(waIntent, "Share with");
@@ -1323,17 +1553,19 @@ public class SettingsActivity extends AppCompatActivity {
             //error message
 
             e.printStackTrace();
-        }catch ( Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     public void goBack(View view) {
-        Intent in=new Intent(this,Broadcaster.class);
-        startActivity(in);
+//        Intent in = new Intent(this, Broadcaster.class);
+//        startActivity(in);
+
+        super.onBackPressed();
     }
 
-    public void animateAndMakeVisible_SearchIcon(SmartMaterialSpinner searchIcon){
+    public void animateAndMakeVisible_SearchIcon(SmartMaterialSpinner searchIcon) {
         searchIcon.setVisibility(View.VISIBLE);
         TranslateAnimation anim2 = new TranslateAnimation(100, 0, 0, 0);
         anim2.setDuration(300);
@@ -1342,12 +1574,12 @@ public class SettingsActivity extends AppCompatActivity {
 
     public void openAutostartPermission(View view) {
 
-        Toast.makeText(getApplicationContext(),"ALLOW",Toast.LENGTH_SHORT).show();
+        Toast.makeText(getApplicationContext(), "ALLOW", Toast.LENGTH_SHORT).show();
 
         getAutostartPermission();
 
         Intent serviceIntent = new Intent(SettingsActivity.this, Autostart_Permission_Service.class);
-        serviceIntent.putExtra("type","autostart");
+        serviceIntent.putExtra("type", "autostart");
         startService(serviceIntent);
 
 
@@ -1369,18 +1601,16 @@ public class SettingsActivity extends AppCompatActivity {
                 intent.setComponent(new ComponentName("com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity"));
             } else if ("Honor".equalsIgnoreCase(manufacturer)) {
                 intent.setComponent(new ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"));
-            } else if("oneplus".equalsIgnoreCase(manufacturer)) {
+            } else if ("oneplus".equalsIgnoreCase(manufacturer)) {
                 intent.setComponent(new ComponentName("com.oneplus.security", "com.oneplus.security.chainlaunch.view.ChainLaunchAppListAct‌​ivity"));
-            } else if("asus".equalsIgnoreCase(manufacturer)) {
+            } else if ("asus".equalsIgnoreCase(manufacturer)) {
                 intent.setComponent(new ComponentName("com.asus.mobilemanager", "com.asus.mobilemanager.entry.FunctionActivity")).setData(android.net.Uri.parse("mobilemanager://function/entry/AutoStart"));
             }
 
             startActivity(intent);
 
-        }
-        catch (Exception e)
-        {
-            Toast.makeText(getApplicationContext(),R.string.AutostartNotSupported,Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            Toast.makeText(getApplicationContext(), R.string.AutostartNotSupported, Toast.LENGTH_LONG).show();
         }
 
 

@@ -9,6 +9,7 @@
         android:id="@+id/relativeLayoutParent"
         android:layout_width="200dp"
         android:layout_height="wrap_content"
+        android:background="#FFFFFF"
         tools:ignore="UselessParent">
 
         <!-- this is the collapsed layout -->
@@ -19,7 +20,7 @@
             android:layout_width="25dp"
             android:layout_height="25dp"
             android:layout_marginLeft="50dp"
-            android:src="@drawable/common_full_open_on_phone" />
+            android:src="@drawable/close_search_semidark" />
 
         <TextView
             android:id="@+id/shared_count"
@@ -28,7 +29,9 @@
         </TextView>
 
         <Button
-            android:layout_toEndOf="@+id/shared_count"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="90dp"
+            android:layout_below="@id/shared_count"
             android:id="@+id/next_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

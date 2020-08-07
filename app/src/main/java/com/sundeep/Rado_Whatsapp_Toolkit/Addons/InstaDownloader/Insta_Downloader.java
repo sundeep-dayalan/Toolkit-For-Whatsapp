@@ -60,7 +60,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.pre
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.repositry.DataObjectRepositry;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.ZoomstaUtil;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
@@ -767,16 +767,16 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         boolean result=false;
 
-        if(ZoomstaUtil.getStringPreference(App.getAppContext(), "userid")!=null){
+        if(SharedPrefs.getStringPreference(App.getAppContext(), "userid")!=null){
 
-            if( ZoomstaUtil.getStringPreference(App.getAppContext(), "userid").length()<4)
+            if( SharedPrefs.getStringPreference(App.getAppContext(), "userid").length()<4)
             {
-                System.out.println("isLoggedIn = False UserID: "+ ZoomstaUtil.getStringPreference(App.getAppContext(), "userid"));
+                System.out.println("isLoggedIn = False UserID: "+ SharedPrefs.getStringPreference(App.getAppContext(), "userid"));
 
                 result=false;
 
             }else{
-                System.out.println("isLoggedIn = True UserID: "+ ZoomstaUtil.getStringPreference(App.getAppContext(), "userid"));
+                System.out.println("isLoggedIn = True UserID: "+ SharedPrefs.getStringPreference(App.getAppContext(), "userid"));
 
                 result=true;
             }
@@ -917,7 +917,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         System.out.println("Logout Initiated");
 
-        String UserID= ZoomstaUtil.getStringPreference(App.getAppContext(), "userid");
+        String UserID= SharedPrefs.getStringPreference(App.getAppContext(), "userid");
 
 //        SharedPreferences settings = App.getAppContext().getSharedPreferences("Rado", Context.MODE_PRIVATE);
 //        settings.edit().remove("userid").commit();
@@ -926,7 +926,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 //        settings.edit().clear().commit();
 //
 //        getSharedPreferences("Rado", 0).edit().clear().commit();
-        com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.ZoomstaUtil.clearPref(App.getAppContext());
+        SharedPrefs.clearPref(App.getAppContext());
 
 //        SharedPreferences preferences = getSharedPreferences("Rado", 0);
 //        preferences.edit().remove(UserID).commit();
@@ -981,10 +981,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 httpConn.setRequestProperty(HttpHeaders.REFERER, "https://www.instagram.com/");
                 httpConn.setRequestProperty("authority", "i.instagram.com/");
                 if (getUserId() == null) {
-                    setUserId(ZoomstaUtil.getStringPreference(App.getAppContext(), "userid"));
+                    setUserId(SharedPrefs.getStringPreference(App.getAppContext(), "userid"));
                 }
                 if (getSessionid() == null) {
-                    setSessionId(ZoomstaUtil.getStringPreference(App.getAppContext(), "sessionid"));
+                    setSessionId(SharedPrefs.getStringPreference(App.getAppContext(), "sessionid"));
                 }
                 httpConn.setRequestProperty(SM.COOKIE, "ds_user_id=" + getUserId() + "; sessionid=" + getSessionid() + ";");
                 int responseCode = httpConn.getResponseCode();
