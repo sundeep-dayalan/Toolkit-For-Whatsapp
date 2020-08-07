@@ -156,6 +156,8 @@ public class SettingsActivity extends AppCompatActivity {
 
         avi.show();
 
+        avi.setVisibility(View.GONE);
+
         share_TV=findViewById(R.id.share_TV);
         share_TV.setTypeface(customFont_M);
 
@@ -546,12 +548,27 @@ public class SettingsActivity extends AppCompatActivity {
                 return false;
             }
         });
+//
+//        btnAddFolder.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                //Show popup with editText and a button
+//                showAddFolderPopup();
+//            }
+//        });
 
-        btnAddFolder.setOnClickListener(new View.OnClickListener() {
+        addNewFolder_Btn_RL.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //Show popup with editText and a button
-                showAddFolderPopup();
+                //showAddFolderPopup();
+
+                Intent serviceIntent = new Intent(SettingsActivity.this, FloatingViewService.class);
+                /*Bundle args = new Bundle();
+                JSONArray urlJsonArray = new JSONArray(intentUrlArray);
+                args.putSerializable("UrlArray", (Serializable) urlJsonArray.toString());
+                serviceIntent.putExtra("BUNDLE", args);
+                serviceIntent.putExtra("WhatsappAddress", groupAddress);*/
+                startService(serviceIntent);
             }
         });
 
@@ -696,7 +713,11 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void animateContents() {
 
+        TranslateAnimation anim2 = new TranslateAnimation(0, 0, 300, 0);
+        anim2.setDuration(200);
+        shareButton.setAnimation(anim2);
 
+        avi.setVisibility(View.VISIBLE);
 
     }
 
@@ -838,6 +859,9 @@ public class SettingsActivity extends AppCompatActivity {
                     // setting list adapter
                     expListView.setAdapter(listAdapter);
                     //  setExpandableListViewHeight(expListView);
+
+                    refreshUiElements();
+
                     expListView.expandGroup(FolderHeaderArray.size() - 1, true);
                     dialog.dismiss();
 
@@ -866,6 +890,31 @@ public class SettingsActivity extends AppCompatActivity {
                 WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
         dialog.show();
 
+    }
+
+    private void refreshUiElements() {
+
+        runOnUiThread(() -> {
+
+            if (FolderHeaderArray.size() == 0) {
+
+                if(intentUrlArray.size()==0){
+                    guide.setVisibility(View.GONE);  //in settings mode
+                }
+                else{
+                    guide.setVisibility(View.VISIBLE);  //in share mode
+
+                }
+                noFoldersFound.setVisibility(View.VISIBLE);
+                quickAccess_desc.setVisibility(View.VISIBLE);
+                searchFolder_Dropdown.setVisibility(View.GONE);
+
+            } else {
+                guide.setVisibility(View.GONE);
+                noFoldersFound.setVisibility(View.GONE);
+                quickAccess_desc.setVisibility(View.GONE);
+            }
+        });
     }
 
 /*    private void setExpandableListViewHeight(ExpandableListView listView) {
@@ -930,26 +979,7 @@ public class SettingsActivity extends AppCompatActivity {
 
             //UI Update
 
-            runOnUiThread(new Runnable() {
-                public void run() {
-
-                    if (FolderHeaderArray.size() == 0) {
-
-                        if(intentUrlArray.size()==0){
-                            guide.setVisibility(View.GONE);  //in settings mode
-                        }
-                        else{
-                            guide.setVisibility(View.VISIBLE);  //in share mode
-                        }
-                        noFoldersFound.setVisibility(View.VISIBLE);
-                        quickAccess_desc.setVisibility(View.VISIBLE);
-                    } else {
-                        guide.setVisibility(View.GONE);
-                        noFoldersFound.setVisibility(View.GONE);
-                        quickAccess_desc.setVisibility(View.GONE);
-                    }
-                }
-            });
+            refreshUiElements();
 
             //UI Update
 
@@ -1203,11 +1233,15 @@ public class SettingsActivity extends AppCompatActivity {
 
 
     void ResetExpandableList() {
+
+
         listAdapter = new ExpandableListAdapter(SettingsActivity.this, FolderHeaderArray, listDataChild, intentUrlArray == null, intentUrlArray);
 
         // setting list adapter
         expListView.setAdapter(listAdapter);
         // setExpandableListViewHeight(expListView);
+
+      refreshUiElements();
 
     }
 

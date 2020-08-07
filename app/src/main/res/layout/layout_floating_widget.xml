@@ -1,44 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:layout_height="match_parent">
 
 
     <RelativeLayout
         android:id="@+id/relativeLayoutParent"
-        android:layout_width="200dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:background="@drawable/widget_bg_theme"
         tools:ignore="UselessParent">
 
         <!-- this is the collapsed layout -->
 
-        <ImageView
-            android:layout_alignParentRight="true"
-            android:id="@+id/buttonClose"
-            android:layout_width="25dp"
-            android:layout_height="25dp"
-            android:layout_marginLeft="50dp"
-            android:src="@drawable/close_search_semidark" />
 
-        <TextView
-            android:id="@+id/shared_count"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-        </TextView>
 
-        <Button
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="90dp"
-            android:layout_below="@id/shared_count"
-            android:id="@+id/next_button"
+
+        <LinearLayout
+            android:id="@+id/widgetLayout"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Share Next"/>
+            android:orientation="vertical">
 
-        </RelativeLayout>
+            <LinearLayout
+                android:id="@+id/header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:orientation="horizontal">
 
-        <!-- this is the expanded layout -->
+                <io.supercharge.shimmerlayout.ShimmerLayout
+                    android:layout_width="wrap_content"
+                    app:shimmer_auto_start="true"
+                    android:layout_gravity="center_vertical"
+                    app:shimmer_color="#EDEDE9"
+                    android:layout_height="wrap_content">
+                <TextView
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="@drawable/supershare_logo" />
+                </io.supercharge.shimmerlayout.ShimmerLayout>
+
+                <TextView
+                    android:id="@+id/superShare_head"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:maxLines="1"
+                    android:text="Super share"
+                    android:textColor="#534F4F"
+                    android:textSize="15sp" />
+
+                <ImageView
+                    android:layout_gravity="center_vertical"
+                    android:id="@+id/buttonClose"
+                    android:layout_width="15dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/close_search_semidark" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sharingCount"
+                android:layout_width="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:textSize="12sp"
+                android:text="Sharing 1/10"/>
+
+            <TextView
+                android:id="@+id/shareNextBtn"
+                android:layout_width="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/blue_rounded_button"
+                android:textSize="18sp"
+                android:paddingStart="10dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:paddingEnd="10dp"
+                android:text="Next"/>
+
+
+
+        </LinearLayout>
+
+
+    </RelativeLayout>
+
+    <!-- this is the expanded layout -->
 
 </RelativeLayout>

@@ -6,6 +6,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.PixelFormat;
 import android.graphics.Point;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.IBinder;
@@ -36,11 +37,15 @@ public class FloatingViewService extends Service {
 
     private WindowManager mWindowManager;
     private View mFloatingView;
-    int totalFilesCount;
+    int totalFilesCount=0;
     int currentFileCount;
     String address;
+    Typeface customFont_M,customFont_R,gothic_B;
 
-    ArrayList<JSONObject> urlArray;
+    //new
+    TextView superShare_head,sharingCount,shareNextBtn;
+
+    ArrayList<JSONObject> urlArray  = new ArrayList<JSONObject>();
     
     public FloatingViewService() {
     }
@@ -61,30 +66,36 @@ public class FloatingViewService extends Service {
 
 //        Intent intent = getIntent();
         Bundle args = intent.getBundleExtra("BUNDLE");
-        String urlArrayString = (String) args.getSerializable("UrlArray");
 
-        address=intent.getStringExtra("WhatsappAddress");
-        System.out.println("Address:"+address);
-        System.out.println("UrlArray:"+urlArrayString);
+        if(args!=null){
+            String urlArrayString = (String) args.getSerializable("UrlArray");
 
-        JSONArray jsonArray=new JSONArray();
-        try {
-            jsonArray=new JSONArray(urlArrayString);
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-        urlArray = new ArrayList<JSONObject>();
-        for(int i = 0; i < jsonArray.length(); i++){
+            address=intent.getStringExtra("WhatsappAddress");
+            System.out.println("Address:"+address);
+            System.out.println("UrlArray:"+urlArrayString);
+
+            JSONArray jsonArray=new JSONArray();
             try {
-                urlArray.add(jsonArray.getJSONObject(i));
+                jsonArray=new JSONArray(urlArrayString);
             } catch (JSONException e) {
                 e.printStackTrace();
             }
+
+            for(int i = 0; i < jsonArray.length(); i++){
+                try {
+                    urlArray.add(jsonArray.getJSONObject(i));
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            totalFilesCount=urlArray.size();
         }
-        totalFilesCount=urlArray.size();
             currentFileCount=1;
-        //getting the widget layout from xml using layout inflater
+
         mFloatingView = LayoutInflater.from(this).inflate(R.layout.layout_floating_widget, null);
+
+        updateUIElements(mFloatingView);
 
         final WindowManager.LayoutParams params;
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
@@ -104,9 +115,8 @@ public class FloatingViewService extends Service {
         }
 
 
-            params.gravity= Gravity.LEFT;
+            params.gravity= Gravity.LEFT | Gravity.CENTER_VERTICAL;
 
-        //getting windows services and adding the floating view to it
         mWindowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
         mWindowManager.addView(mFloatingView, params);
 
@@ -123,16 +133,20 @@ public class FloatingViewService extends Service {
         });
 
 
-        TextView countText= mFloatingView.findViewById(R.id.shared_count);
-        countText.setText("Sharing 1/"+totalFilesCount);
+        //TextView countText= mFloatingView.findViewById(R.id.shared_count);
 
-        Button shareNextBtn=mFloatingView.findViewById(R.id.next_button);
+
+        sharingCount.setText("Sharing 1/"+totalFilesCount);
+
+        //Button shareNextBtn=mFloatingView.findViewById(R.id.next_button);
+
+
             shareNextBtn.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
                     currentFileCount++;
                     if(currentFileCount<=totalFilesCount){
-                        countText.setText("Sharing "+currentFileCount+"/"+totalFilesCount);
+                        sharingCount.setText("Sharing "+currentFileCount+"/"+totalFilesCount);
 
                         if(currentFileCount==totalFilesCount)
                         {
@@ -277,6 +291,21 @@ public class FloatingViewService extends Service {
             return START_NOT_STICKY;
     }
 
+    private void updateUIElements(View mFloatingView) {
+        gothic_B = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+        customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+
+        superShare_head=mFloatingView.findViewById(R.id.superShare_head);
+        superShare_head.setTypeface(customFont_M);
+
+        sharingCount=mFloatingView.findViewById(R.id.sharingCount);
+        sharingCount.setTypeface(customFont_R);
+
+        shareNextBtn=mFloatingView.findViewById(R.id.shareNextBtn);
+        shareNextBtn.setTypeface(customFont_M);
+    }
+
     @Override
     public void onDestroy() {
         super.onDestroy();
@@ -323,15 +352,11 @@ public class FloatingViewService extends Service {
                 e.printStackTrace();
             }
 
-
-            //String filePath= Environment.getExternalStorageDirectory()+"/Pictures/1591813045841.jpg";
             Uri fileUri = null;
             if(!filePath.trim().isEmpty()){
                 fileUri=Uri.fromFile(new File(filePath));
                 System.out.println("insideIf:"+fileUri);
             }
-            
-//            Uri fileUri=Uri.fromFile(new File(filePath));
             
             System.out.println("URI:"+fileUri);
 
@@ -346,18 +371,12 @@ public class FloatingViewService extends Service {
 
             System.out.println("Step2");
 
-            //            Uri uri = Uri.parse( String.format("https://api.whatsapp.com/sendphone=%s&text=%s",
-//                    number, message));
-//            waIntent.putExtra(Intent.EXTRA_STREAM,uri);
-//            startActivity(Intent.createChooser(waIntent, "Share with"));
-
             Intent chooserIntent = Intent.createChooser(waIntent, "Share with");
             chooserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
             startActivity(chooserIntent);
 
         } catch (PackageManager.NameNotFoundException e) {
-            //error message
 
             e.printStackTrace();
         }catch ( Exception e){
