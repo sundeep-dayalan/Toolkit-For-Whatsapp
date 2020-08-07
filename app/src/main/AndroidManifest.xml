@@ -3,12 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.sundeep.Rado_Whatsapp_Toolkit">
 
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.ACCESS_ALL_DOWNLOADS" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-
     <application
         android:name=".Addons.ImageCropper.NormalCrop.sample.App"
         android:allowBackup="true"
@@ -18,7 +12,8 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT"></activity>
+        <activity android:name=".activity.Broadcaster.SettingsActivity"></activity>
+        <activity android:name=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT" />
         <activity android:name=".activity.Broadcaster.dummy_Broadcaster" />
         <activity android:name=".activity.Broadcaster.Bottom_Fragment_Caption" />
         <activity android:name=".Addons.InstaDownloader.Stories.dummy" />
@@ -36,10 +31,6 @@
         <activity android:name=".activity.Video_Trimmer_Preview" />
         <activity android:name=".Addons.StickerGenerator.StickerPackListActivity" />
 
-        <meta-data
-            android:name="com.google.android.gms.version"
-            android:value="@integer/google_play_services_version" />
-
         <activity
             android:name=".activity.Splash"
             android:theme="@style/AppTheme.NoActionBar">
@@ -48,7 +39,9 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity> <!-- //new -->
+        </activity>
+
+        <activity android:name=".Addons.InstaDownloader.InstagramOfficalLoginActivity" /> <!-- //new -->
         <!-- <activity -->
         <!-- android:name=".Addons.InstaDownloader.Stories.dummy" -->
         <!-- android:theme="@style/AppTheme.NoActionBar"> -->
@@ -70,7 +63,6 @@
         <!-- android:enabled="true" -->
         <!-- android:exported="true" /> -->
         <!-- //new -->
-        <activity android:name=".Addons.InstaDownloader.InstagramOfficalLoginActivity" />
         <activity
             android:name=".activity.StoriesActivity"
             android:label="@string/title_activity_saved_stories"
@@ -79,12 +71,9 @@
         <activity android:name=".activity.AboutActivity" />
         <activity android:name=".activity.HelpActivity" />
         <activity android:name=".activity.LicenseActivity" />
-        <activity android:name=".activity.VideoViewerActivity" /> <!-- android:screenOrientation="portrait" -->
+        <activity android:name=".activity.VideoViewerActivity" />
         <activity android:name=".activity.QT_Crop_Fit" /> <!-- android:screenOrientation="portrait" -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" /> <!-- //Stickers -->
-        <activity android:name=".activity.ViewFiles_GridView" />
+        <activity android:name=".activity.ViewFiles_GridView" /> <!-- android:screenOrientation="portrait" -->
         <activity
             android:name=".Addons.StickerGenerator.StickerPackDetailsActivity"
             android:parentActivityName=".Addons.StickerGenerator.StickerPackListActivity"
@@ -92,7 +81,7 @@
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value=".Addons.StickerGenerator.StickerPackListActivity" />
-        </activity>
+        </activity> <!-- //Stickers -->
         <activity
             android:name=".Addons.StickerGenerator.StickerPackInfoActivity"
             android:label="@string/title_activity_sticker_pack_info"
@@ -124,6 +113,12 @@
         <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" />
         <activity android:name=".activity.Broadcaster.Broadcaster" />
         <activity android:name=".activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles" />
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
 
         <provider
             android:name=".Addons.StickerGenerator.StickerContentProvider"
@@ -143,5 +138,11 @@
                 tools:replace="android:resource" />
         </provider>
     </application>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_ALL_DOWNLOADS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
 </manifest>

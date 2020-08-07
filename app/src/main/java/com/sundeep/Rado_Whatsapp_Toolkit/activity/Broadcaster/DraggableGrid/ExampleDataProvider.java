@@ -109,6 +109,7 @@ public class ExampleDataProvider extends AbstractDataProvider {
 
                 JSONArray arr=new JSONArray();
                 arr=wholeBroadcasterData.getJSONArray("localFilePaths");
+                System.out.println("array:"+arr.toString());
 
                 if(arr!=null){
                     int jsonArrayLength=arr.length();

@@ -93,7 +93,9 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
     public RecyclerViewAdapter(JSONObject data) {
 
         this.JSON_Obj = data;
+        System.out.println("EXP:"+this.JSON_Obj.toString());
         try {
+
             this.dataLength=getSize(JSON_Obj);
             System.out.println("DATA LENGTH: "+this.dataLength);
 

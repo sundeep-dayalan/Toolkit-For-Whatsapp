@@ -2,6 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/Notifications-Rado-Official.iml" filepath="$PROJECT_DIR$/Notifications-Rado-Official.iml" group="Rado-Official" />
+      <module fileurl="file://$PROJECT_DIR$/app/Notifications-Rado-Official-app.iml" filepath="$PROJECT_DIR$/app/Notifications-Rado-Official-app.iml" group="Rado-Official/app" />
       <module fileurl="file://$PROJECT_DIR$/Rado-Official.iml" filepath="$PROJECT_DIR$/Rado-Official.iml" group="Rado-Official" />
       <module fileurl="file://$PROJECT_DIR$/app/Rado-Official-app.iml" filepath="$PROJECT_DIR$/app/Rado-Official-app.iml" group="Rado-Official/app" />
       <module fileurl="file://$PROJECT_DIR$/Rado-Official-broadcast_view_integration.iml" filepath="$PROJECT_DIR$/Rado-Official-broadcast_view_integration.iml" group="Rado-Official-broadcast_view_integration" />

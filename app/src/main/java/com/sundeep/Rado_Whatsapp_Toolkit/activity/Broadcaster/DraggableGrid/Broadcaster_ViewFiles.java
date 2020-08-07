@@ -16,6 +16,8 @@
 
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid;
 
+import android.app.NotificationManager;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -46,8 +48,16 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
         //DraggableGridExampleFragment (UI)
         //DraggableGridExampleAdapter (click)
 
+
+
         Intent intent = getIntent();
+        int notificationId=intent.getIntExtra("notification_id",-1);
+        NotificationManager manager = (NotificationManager) getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
+        manager.cancel(notificationId);
+
         BROADCASTER_ID = intent.getStringExtra("broadcaster_id");
+
+        System.out.println("BID:"+BROADCASTER_ID);
 
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()

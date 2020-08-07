@@ -1,7 +1,11 @@
 <resources>
+    <plurals name="title_activity_sticker_packs_list">
+        <item quantity="one">Sticker Pack</item>
+        <item quantity="other">Sticker Packs</item>
+    </plurals>
+
+
     <string name="app_name">Toolkit</string>
-
-
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="title_activity_saved_stories">Saved Stories</string>
@@ -33,13 +37,14 @@
     <string name="imageviewer_error">Oops, Some error occurred</string>
     <string name="never_ask_again">Never ask again</string>
     <string name="developer_info"><u>Designed and developed by Sundeep and Rathish</u></string>
+
+
     <string name="developer_website">www.sundeepdayalan.in</string>
 
 
     <string name="adunitid">ca-app-pub-3940256099942544/630097811100</string>
-
-
     <string name="title_crop_gallery">Crop gallery</string>
+
     <string name="title_crop">Crop</string>
 
     <string name="title_choose_image">Open</string>
@@ -47,10 +52,258 @@
     <string name="msg_crop_failed">Crop failed: %s</string>
 
     <string name="btn_new_crop">New crop</string>
-
     <string name="transition_view_image" translatable="false">view_image</string>
+
+
     <string name="mi_done">Done</string>
 
+    <string name="label_brush">Brush</string>
+    <string name="label_emoji">Emoji</string>
+    <string name="label_sticker">Sticker</string>
+    <string name="label_eraser">Eraser</string>
+    <string name="label_eraser_mode">Eraser Mode</string>
+    <string name="label_text">Text</string>
+    <string name="label_filter">Filter</string>
+    <string name="label_adjust">Adjust</string>
+    <string name="msg_save_image">Are you want to exit without saving image ?</string>
+    <string name="app_intent_name">PhotoEditor</string>
+    <string name="msg_save_image_to_share">Please save image to share</string>
+    <string name="msg_share_image">Share Image</string>>
+
+    <!--    Whatsapp Stickers-->
+
+    <string name="tray_image_content_description">Sticker Pack Tray Image</string>
+    <string name="more_info_button">More info about sticker pack</string>
+    <string name="add_to_whatsapp">Add to WhatsApp</string>
+    <string name="add_button_content_description">Add sticker pack to WhatsApp</string>
+    <string name="title_activity_sticker_packs_list">Sticker Packs</string>
+    <string name="dot">•</string>
+    <string name="title_activity_sticker_pack_details_single_pack">Sticker Pack</string>
+    <string name="title_activity_sticker_pack_details_multiple_pack">Sticker details</string>
+    <string name="title_activity_sticker_pack_info">Info</string>
+    <string name="view_webpage">View webpage</string>
+    <string name="send_email">Send email</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="error_adding_sticker_pack">Could not add this sticker pack. Please install the latest version of
+        WhatsApp before adding sticker pack
+    </string>
+    <string name="error_message">Error: %s \nSee logcat for stack trace.</string>
+    <string name="title_validation_error">Error with the pack</string>
+    <string name="info_screen_tray_icon">Tray icon</string>
+    <string name="details_pack_already_added">Sticker pack added to WhatsApp</string>
+    <string name="info_send_email_to_prompt">Send email with</string>
+    <string name="add_pack_fail_prompt_update_whatsapp">Sticker pack not added. If you\'d like to add it, make sure you
+        update to the latest version of WhatsApp.
+    </string>
+    <string name="add_pack_fail_prompt_update_play_link">Update</string>
+    <string name="cannot_find_play_store">Google Play is not installed on the device.</string>
+
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_new_sticker_pack">New sticker pack</string>
+
+    <!-- Strings related to NewStickerPackActivity -->
+    <string name="prompt_name">Name</string>
+    <string name="prompt_author">Author</string>
+    <string name="create_sticker_pack">Select images</string>
+    <string name="create_sticker_button">Create sticker</string>
+
+    <!--Background remover -->
+    <string name="intro_magic_title">Automatic background clearing</string>
+    <string name="intro_manual_title">Manual background clearing</string>
+    <string name="intro_zoom_title">Zooming and Moving the picture</string>
+    <string name="intro_magic_description">Use the Magic Wand tool and touch parts of the background you want to erase
+    </string>
+    <string name="intro_manual_description">Use the Pencil tool to erase the background dragging your finger around the
+        screen
+    </string>
+    <string name="intro_zoom_description">Use the Magnifier tool to Zoom in/out so you can make better cuts</string>
+    <string name="intro_label">Quick look</string>
+    <string name="image_chooser_message">Choose an image to cut</string>
+
+
+    <string name="action_settings">Settings</string>
+    <string name="share_pack">Share Pack</string>
+    <string name="delete_pack">Delete Pack</string>
+    <string name="share_button_content_description">Share sticker pack to other users</string>
+
+
+    <!-- Title of the sticker pack list activity page in case the app contains multiple sticker packs, the singular string will be used when there is only one pack in the app -->
+    <string name="license_agreement">License agreement</string>
+    <string name="insta_downloader_desc">Download Instagram posts and videos and share them on social medias</string>
+
+
+    <!--    <string name="insta_downloader_desc">Download Instagram posts and videos and repost them on WhatsApp and other social medias</string>-->
+    <string name="share_with_whatsapp_desc">Video will be automatically trimmed into multiple parts while sharing with whatsApp</string>
+
+    <string name="share_with_whatsapp_head">Whats stops you? Try this</string>
+    <string name="my_downloads">View downloads</string>
+
+    <!--    <string name="my_downloads"><u>My downloads</u></string>-->
+
+    <string name="some_error">Something went wrong</string>
+
+    <string name="redirect_url">https://instagram.com/</string>
+
+    <string name="insta_client_id">	35a16c292a454dc598c24fe3c7e1be60</string>
+
+
+    <!--    Stories-->
+
+    <string name="insta_client_secret">3424a76b2451494ab44f9e3304f7cb16</string>
+    <string name="base_url">https://api.instagram.com/</string>
+
+
+    <string name="get_user_info_url">https://api.instagram.com/v1/users/self/?access_token=</string>
+    <string name="username_cant_empty">Username field can\'t be empty.</string>
+
+
+    <string name="password_cant_empty">Password field can\'t be empty.</string>
+    <string name="nav_header_title">Android Studio</string>
+
+
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="blank_iv">Search Instagtam username to display profile picture</string>
+
+    <string name="no_profs">No profile pics saved yet</string>
+    <string name="error_loading_instagram_log_in_page">Error loading Instagram Log in page</string>
+    <string name="no_ig_ers_favorited_yet">No Favorite stories yet</string>
+    <string name="user_icon">user_icon</string>
+    <string name="log_out">Log out</string>
+    <string name="logout">Log out</string>
+    <string name="sign_out_warning">Are you sure you want to Log out?</string>
+    <string name="no_saved_stories_found">No saved stories found</string>
+    <string name="tap_on_save_on_images_videos_to_save_them">Tap on save on Images/Videos to save them</string>
+    <string name="error_loading_instagram_stories">Something went wrong</string>
+    <string name="please_check_internet_connection_then_tap_refresh">No Internet Connectivity</string>
+    <string name="error_loading_favorite_instagram_stories">Error loading favorite Instagram stories</string>
+    <string name="tap_on_user_icon_in_stories_feed_to_set_favorites">Tap on user icon in stories feed to set favorites</string>
+    <string name="refresh">Please check internet connection then refresh</string>
+    <string name="no_fave_stories">No fave Instagram stories found</string>
+    <string name="search_users">search users</string>
+    <string name="no_search_history_found">No search history found</string>
+    <string name="clear_history">Clear history</string>
+    <string name="no_stories">No stories found</string>
+    <string name="default_notification_channel_id">default_notif_channel</string>
+    <string name="tap_on_search_icon_to_search_users">Tap on search icon to search users</string>
+    <string name="admob_app_id">ca-app-pub-7814549536543810~8375934539</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+
+
+    <!-- TODO - add your ad unit Ids -->
+    <!-- AdMob ad unit IDs -->
+
+
+    <!-- TODO - add your ad unit Ids -->
+    <!-- AdMob Live IDs -->
+    <string name="banner_home_footer">ca-app-pub-7814549536543810/3123607855</string>
+    <string name="interstitial_full_screen">ca-app-pub-7814549536543810/9305872827</string>
+    <string name="rewarded_video">ca-app-pub-7814549536543810/8297487416</string>
+    <string name="facebook_app_id">ca-app-pub-7814549536543810~2265774028</string>
+
+
+    <!-- Facebook Live id -->
+    <string name="facebook_banner">720819818334614_720821941667735</string>
+    <string name="facebook_rectangle">720819818334614_727176271032302</string>
+    <string name="facebook_interstitial">720819818334614_720828088333787</string>
+    <string name="msg_rationale">Please provide permission so that you can …</string>
+
+
+    <!--Facebook Test Ads id &ndash;&gt;-->
+    <!--<string name="facebook_app_id">YOUR_PLACEMENT_ID</string>-->
+    <!--<string name="facebook_banner">YOUR_PLACEMENT_ID</string>-->
+    <!--<string name="facebook_rectangle">YOUR_PLACEMENT_ID</string>-->
+    <!--<string name="facebook_interstitial">YOUR_PLACEMENT_ID</string>-->
+
+
+    <!-- AdMob Test Ads id -->
+    <!--<string name="banner_home_footer" translatable="false">ca-app-pub-3940256099942544/6300978111</string>-->
+    <!--<string name="interstitial_full_screen" translatable="false">ca-app-pub-3940256099942544/1033173712</string>-->
+    <!--<string name="rewarded_video" translatable="false">ca-app-pub-3940256099942544/5224354917</string>-->
+    <!--<string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>-->
+
+    <string name="txt_info">Info</string>
+    <string name="txt_warning">Warning</string>
+    <string name="download_profile_photo">1. Open the InstaSaver App.\n\n
+2. Go to Navigation bar. click on \"Download Profile Pic\"\n\n
+3. Enter username of the person you want to download profile photo of.\n\n
+4. Click on "Get" button.\n\n
+5. After that bottom right corner you will find 3 icons(Share, Download, Repost).\n\n
+6. Click on Download button to save the profile picture.\n\n
+7.Click on Repost button to repost on Instagram.\n\n
+8.Click on Share button to share on all the available platform.\n\n</string>
+
+
+    <string name="download_stories">1. Open InstaSaver App.\n\n
+2. Screen will open  conatining stories of people you follow or  you can also search any instagram user.\n\n
+3. After clicking on story. you will find all stories of that person.\n\n
+4. You can download, Repost and Share as well Bookmark your favorite stories.\n\n</string>
+
+
+    <string name="download_post">1. Open the Instagram app.\n\n
+2. Click three dots icon on the top right corner of the person\'s post. Once open click on \"Copy \" option.\n\n
+3. Now open InstaSaver App.\n\n
+Go to navigation bar. Click on \"Download Post\".\n\n
+4. Paste the copied URL in the past URL dialogue box.\n\n
+5. Click on \"Download\" button to save the post.\n\n</string>
+
+
+    <string name="download_igtv">1. Open the Instagram app.\n\n
+2. Go to IGTV Videos and open any video you want to download.\n\n
+3. Click on three dots icon in the bottom of Video. Once open click on "Copy link" option.\n\n
+4. Now open InstaSaver App.\n\n
+5. Go to navigation bar. Click on "Download IGTV Videos".\n\n
+6. Paste the copied URL in the past URL dialogue box..\n\n
+7. Click on "Download" button to save the post..\n\n
+    </string>
+
+    <string name="lbl_how_to_use">How to use</string>
+    <string name="lbl_download_profile_image">Download Profile Pic</string>
+
+    <string name="lbl_download_history">Download History</string>
+    <string name="how_to_download_igtv_videos_on_instasaver">How to Download IGTV Videos on InstaSaver ?</string>
+    <string name="native_ad_id">ca-app-pub-7814549536543810/1483408843</string>
+    <string name="noteForNotification_general">\u26A0 <a href="https://dontkillmyapp.com/">Get help to resolve this issue</a> For some handsets, notification service couldn\'t be provided when the application is
+        force stopped or removed from recent apps since battery optimizer will destroy our services.
+        <u>Note:</u></string>
+
+    <!--    Stories-->
+
+    <!--    noteForNotification-->
+    <!--    <string name="noteForNotification"><u>Note:</u> Notification service couldn\'t be provided when the application is-->
+    <!--        force stopped or removed from recent apps since battery optimizer will destroy our services.</string>-->
+
+    <string name="noteForNotification">\u26A0 <a href="https://dontkillmyapp.com/">Get help to resolve this issue</a> If permission is not granted, notification service couldn\'t be provided when the application is
+        force stopped or removed from recent apps since battery optimizer will destroy our services.
+        <u>Note:</u></string>
+
+    <string name="autoStartHelperWebsite">https://dontkillmyapp.com/</string>
+
+    <string name="autoStarthead">Reminders help sharing timely broadcasts</string>
+
+    <string name="autoStartDesc">Allow/Whitelist Toolkit to send you broadcast reminders. Ignore if you already granted it.</string>
+    <string name="save_txt">Save</string>
+    <!--    <string name="save_txt"><u>Save</u></string>-->
+    <!--    <string name="cancel_txt"><u>Cancel</u></string>-->
+
+    <string name="cancel_txt">Cancel</string>
+    <string name="noteForAddBroadcaster_STATUS">Organize your photos, videos, and share them daily or on specific dates. Set reminders for your timely WhatsApp status. Sharing social media marketing status will become an ease.</string>
+
+    <string name="AutostartNotSupported"><h1 style="text-align:center;">Handset not supported</h1>\n\n
+        Try enabling Autostart, Notification permission and disabling battery saver in Settings</string>
+
+    <!--    <string name="AutostartNotSupported">Handset not supported\n\n-->
+    <!--        Try enabling Autostart, Notification permission and disabling battery saver in Settings</string>-->
+
+    <string name="backup_head">Backup your files \nto Google drive</string>
+
+    <string name="backup_note_positive">Files are safe</string>
+
+    <string name="backup_note_inProgess">Backup in progress..</string>
+
+    <string name="backup_note_negative">Action required!</string>
 
     <string-array name="photo_editor_emoji">
 
@@ -552,257 +805,4 @@
 
 
     </string-array>
-
-    <string name="label_brush">Brush</string>
-    <string name="label_emoji">Emoji</string>
-    <string name="label_sticker">Sticker</string>
-    <string name="label_eraser">Eraser</string>
-    <string name="label_eraser_mode">Eraser Mode</string>
-    <string name="label_text">Text</string>
-    <string name="label_filter">Filter</string>
-    <string name="label_adjust">Adjust</string>
-    <string name="msg_save_image">Are you want to exit without saving image ?</string>
-    <string name="app_intent_name">PhotoEditor</string>
-    <string name="msg_save_image_to_share">Please save image to share</string>
-    <string name="msg_share_image">Share Image</string>>
-
-    <!--    Whatsapp Stickers-->
-
-    <string name="tray_image_content_description">Sticker Pack Tray Image</string>
-    <string name="more_info_button">More info about sticker pack</string>
-    <string name="add_to_whatsapp">Add to WhatsApp</string>
-    <string name="add_button_content_description">Add sticker pack to WhatsApp</string>
-    <string name="title_activity_sticker_packs_list">Sticker Packs</string>
-    <string name="dot">•</string>
-    <string name="title_activity_sticker_pack_details_single_pack">Sticker Pack</string>
-    <string name="title_activity_sticker_pack_details_multiple_pack">Sticker details</string>
-    <string name="title_activity_sticker_pack_info">Info</string>
-    <string name="view_webpage">View webpage</string>
-    <string name="send_email">Send email</string>
-    <string name="privacy_policy">Privacy policy</string>
-    <string name="error_adding_sticker_pack">Could not add this sticker pack. Please install the latest version of
-        WhatsApp before adding sticker pack
-    </string>
-    <string name="error_message">Error: %s \nSee logcat for stack trace.</string>
-    <string name="title_validation_error">Error with the pack</string>
-    <string name="info_screen_tray_icon">Tray icon</string>
-    <string name="details_pack_already_added">Sticker pack added to WhatsApp</string>
-    <string name="info_send_email_to_prompt">Send email with</string>
-    <string name="add_pack_fail_prompt_update_whatsapp">Sticker pack not added. If you\'d like to add it, make sure you
-        update to the latest version of WhatsApp.
-    </string>
-    <string name="add_pack_fail_prompt_update_play_link">Update</string>
-    <string name="cannot_find_play_store">Google Play is not installed on the device.</string>
-
-
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="title_activity_new_sticker_pack">New sticker pack</string>
-
-    <!-- Strings related to NewStickerPackActivity -->
-    <string name="prompt_name">Name</string>
-    <string name="prompt_author">Author</string>
-    <string name="create_sticker_pack">Select images</string>
-    <string name="create_sticker_button">Create sticker</string>
-
-    <!--Background remover -->
-    <string name="intro_magic_title">Automatic background clearing</string>
-    <string name="intro_manual_title">Manual background clearing</string>
-    <string name="intro_zoom_title">Zooming and Moving the picture</string>
-    <string name="intro_magic_description">Use the Magic Wand tool and touch parts of the background you want to erase
-    </string>
-    <string name="intro_manual_description">Use the Pencil tool to erase the background dragging your finger around the
-        screen
-    </string>
-    <string name="intro_zoom_description">Use the Magnifier tool to Zoom in/out so you can make better cuts</string>
-    <string name="intro_label">Quick look</string>
-    <string name="image_chooser_message">Choose an image to cut</string>
-
-
-    <string name="action_settings">Settings</string>
-    <string name="share_pack">Share Pack</string>
-    <string name="delete_pack">Delete Pack</string>
-    <string name="share_button_content_description">Share sticker pack to other users</string>
-
-
-    <!-- Title of the sticker pack list activity page in case the app contains multiple sticker packs, the singular string will be used when there is only one pack in the app -->
-    <plurals name="title_activity_sticker_packs_list">
-        <item quantity="one">Sticker Pack</item>
-        <item quantity="other">Sticker Packs</item>
-    </plurals>
-    <string name="license_agreement">License agreement</string>
-
-
-    <!--    <string name="insta_downloader_desc">Download Instagram posts and videos and repost them on WhatsApp and other social medias</string>-->
-    <string name="insta_downloader_desc">Download Instagram posts and videos and share them on social medias</string>
-
-    <string name="share_with_whatsapp_desc">Video will be automatically trimmed into multiple parts while sharing with whatsApp</string>
-    <string name="share_with_whatsapp_head">Whats stops you? Try this</string>
-
-<!--    <string name="my_downloads"><u>My downloads</u></string>-->
-
-    <string name="my_downloads">View downloads</string>
-
-    <string name="some_error">Something went wrong</string>
-
-    <string name="redirect_url">https://instagram.com/</string>
-
-
-    <!--    Stories-->
-
-    <string name="insta_client_id">	35a16c292a454dc598c24fe3c7e1be60</string>
-    <string name="insta_client_secret">3424a76b2451494ab44f9e3304f7cb16</string>
-
-
-    <string name="base_url">https://api.instagram.com/</string>
-    <string name="get_user_info_url">https://api.instagram.com/v1/users/self/?access_token=</string>
-
-
-    <string name="username_cant_empty">Username field can\'t be empty.</string>
-    <string name="password_cant_empty">Password field can\'t be empty.</string>
-
-
-    <string name="nav_header_title">Android Studio</string>
-    <string name="nav_header_subtitle">android.studio@android.com</string>
-    <string name="nav_header_desc">Navigation header</string>
-
-    <string name="blank_iv">Search Instagtam username to display profile picture</string>
-    <string name="no_profs">No profile pics saved yet</string>
-    <string name="error_loading_instagram_log_in_page">Error loading Instagram Log in page</string>
-    <string name="no_ig_ers_favorited_yet">No Favorite stories yet</string>
-    <string name="user_icon">user_icon</string>
-    <string name="log_out">Log out</string>
-    <string name="logout">Log out</string>
-    <string name="sign_out_warning">Are you sure you want to Log out?</string>
-    <string name="no_saved_stories_found">No saved stories found</string>
-    <string name="tap_on_save_on_images_videos_to_save_them">Tap on save on Images/Videos to save them</string>
-    <string name="error_loading_instagram_stories">Something went wrong</string>
-    <string name="please_check_internet_connection_then_tap_refresh">No Internet Connectivity</string>
-    <string name="error_loading_favorite_instagram_stories">Error loading favorite Instagram stories</string>
-    <string name="tap_on_user_icon_in_stories_feed_to_set_favorites">Tap on user icon in stories feed to set favorites</string>
-    <string name="refresh">Please check internet connection then refresh</string>
-    <string name="no_fave_stories">No fave Instagram stories found</string>
-    <string name="search_users">search users</string>
-    <string name="no_search_history_found">No search history found</string>
-    <string name="clear_history">Clear history</string>
-    <string name="no_stories">No stories found</string>
-    <string name="default_notification_channel_id">default_notif_channel</string>
-    <string name="tap_on_search_icon_to_search_users">Tap on search icon to search users</string>
-
-    <!-- TODO: Remove or change this placeholder text -->
-
-
-    <!-- TODO - add your ad unit Ids -->
-    <!-- AdMob ad unit IDs -->
-
-
-    <!-- TODO - add your ad unit Ids -->
-    <!-- AdMob Live IDs -->
-    <string name="admob_app_id">ca-app-pub-7814549536543810~8375934539</string>
-    <string name="banner_home_footer">ca-app-pub-7814549536543810/3123607855</string>
-    <string name="interstitial_full_screen">ca-app-pub-7814549536543810/9305872827</string>
-    <string name="rewarded_video">ca-app-pub-7814549536543810/8297487416</string>
-
-
-    <!-- Facebook Live id -->
-    <string name="facebook_app_id">ca-app-pub-7814549536543810~2265774028</string>
-    <string name="facebook_banner">720819818334614_720821941667735</string>
-    <string name="facebook_rectangle">720819818334614_727176271032302</string>
-    <string name="facebook_interstitial">720819818334614_720828088333787</string>
-
-
-    <!--Facebook Test Ads id &ndash;&gt;-->
-    <!--<string name="facebook_app_id">YOUR_PLACEMENT_ID</string>-->
-    <!--<string name="facebook_banner">YOUR_PLACEMENT_ID</string>-->
-    <!--<string name="facebook_rectangle">YOUR_PLACEMENT_ID</string>-->
-    <!--<string name="facebook_interstitial">YOUR_PLACEMENT_ID</string>-->
-
-
-    <!-- AdMob Test Ads id -->
-    <!--<string name="banner_home_footer" translatable="false">ca-app-pub-3940256099942544/6300978111</string>-->
-    <!--<string name="interstitial_full_screen" translatable="false">ca-app-pub-3940256099942544/1033173712</string>-->
-    <!--<string name="rewarded_video" translatable="false">ca-app-pub-3940256099942544/5224354917</string>-->
-    <!--<string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>-->
-
-    <string name="msg_rationale">Please provide permission so that you can …</string>
-    <string name="txt_info">Info</string>
-    <string name="txt_warning">Warning</string>
-
-
-    <string name="download_profile_photo">1. Open the InstaSaver App.\n\n
-2. Go to Navigation bar. click on \"Download Profile Pic\"\n\n
-3. Enter username of the person you want to download profile photo of.\n\n
-4. Click on "Get" button.\n\n
-5. After that bottom right corner you will find 3 icons(Share, Download, Repost).\n\n
-6. Click on Download button to save the profile picture.\n\n
-7.Click on Repost button to repost on Instagram.\n\n
-8.Click on Share button to share on all the available platform.\n\n</string>
-
-
-    <string name="download_stories">1. Open InstaSaver App.\n\n
-2. Screen will open  conatining stories of people you follow or  you can also search any instagram user.\n\n
-3. After clicking on story. you will find all stories of that person.\n\n
-4. You can download, Repost and Share as well Bookmark your favorite stories.\n\n</string>
-
-
-    <string name="download_post">1. Open the Instagram app.\n\n
-2. Click three dots icon on the top right corner of the person\'s post. Once open click on \"Copy \" option.\n\n
-3. Now open InstaSaver App.\n\n
-Go to navigation bar. Click on \"Download Post\".\n\n
-4. Paste the copied URL in the past URL dialogue box.\n\n
-5. Click on \"Download\" button to save the post.\n\n</string>
-
-    <string name="download_igtv">1. Open the Instagram app.\n\n
-2. Go to IGTV Videos and open any video you want to download.\n\n
-3. Click on three dots icon in the bottom of Video. Once open click on "Copy link" option.\n\n
-4. Now open InstaSaver App.\n\n
-5. Go to navigation bar. Click on "Download IGTV Videos".\n\n
-6. Paste the copied URL in the past URL dialogue box..\n\n
-7. Click on "Download" button to save the post..\n\n
-    </string>
-    <string name="lbl_how_to_use">How to use</string>
-
-    <string name="lbl_download_profile_image">Download Profile Pic</string>
-    <string name="lbl_download_history">Download History</string>
-    <string name="how_to_download_igtv_videos_on_instasaver">How to Download IGTV Videos on InstaSaver ?</string>
-    <string name="native_ad_id">ca-app-pub-7814549536543810/1483408843</string>
-
-    <!--    Stories-->
-
-    <!--    noteForNotification-->
-    <!--    <string name="noteForNotification"><u>Note:</u> Notification service couldn\'t be provided when the application is-->
-    <!--        force stopped or removed from recent apps since battery optimizer will destroy our services.</string>-->
-
-    <string name="noteForNotification_general">\u26A0 <u>Note:</u> For some handsets, notification service couldn\'t be provided when the application is
-        force stopped or removed from recent apps since battery optimizer will destroy our services.
-        <a href="https://dontkillmyapp.com/">Get help to resolve this issue</a></string>
-
-    <string name="noteForNotification">\u26A0 <u>Note:</u> If permission is not granted, notification service couldn\'t be provided when the application is
-        force stopped or removed from recent apps since battery optimizer will destroy our services.
-        <a href="https://dontkillmyapp.com/">Get help to resolve this issue</a></string>
-
-    <string name="autoStartHelperWebsite">https://dontkillmyapp.com/</string>
-
-    <string name="autoStarthead">Reminders help sharing timely broadcasts</string>
-    <string name="autoStartDesc">Allow/Whitelist Toolkit to send you broadcast reminders. Ignore if you already granted it.</string>
-    <!--    <string name="save_txt"><u>Save</u></string>-->
-    <!--    <string name="cancel_txt"><u>Cancel</u></string>-->
-
-    <string name="save_txt">Save</string>
-    <string name="cancel_txt">Cancel</string>
-
-    <string name="noteForAddBroadcaster_STATUS">Organize your photos, videos, and share them daily or on specific dates. Set reminders for your timely WhatsApp status. Sharing social media marketing status will become an ease.</string>
-
-    <!--    <string name="AutostartNotSupported">Handset not supported\n\n-->
-    <!--        Try enabling Autostart, Notification permission and disabling battery saver in Settings</string>-->
-
-    <string name="AutostartNotSupported"><h1 style="text-align:center;">Handset not supported</h1>\n\n
-        Try enabling Autostart, Notification permission and disabling battery saver in Settings</string>
-
-    <string name="backup_head">Backup your files \nto Google drive</string>
-
-    <string name="backup_note_positive">Files are safe</string>
-
-    <string name="backup_note_inProgess">Backup in progress..</string>
-
-    <string name="backup_note_negative">Action required!</string>
 </resources>

@@ -127,10 +127,12 @@ public class Broadcaster_JSON {
 
     }
 
-    public static void addBroadcaster(String name, String desc,String category,boolean isStatusBroadcaster,
+    public static String addBroadcaster(String name, String desc,String category,boolean isStatusBroadcaster,
                                       String workManagerID, boolean remindMe,String reminderMode,
                                       String reminderTime, String reminderDate, ArrayList<String> reminderDays,
                                       boolean isAutoBackupRequired) throws IOException, JSONException {
+
+        String broadcastId=getId();
 
         if(reminderTime==null)
         {
@@ -147,7 +149,7 @@ public class Broadcaster_JSON {
 
         JSONObject details_obj=new JSONObject();
 
-        details_obj.put("id",getId());
+        details_obj.put("id",broadcastId);
         details_obj.put("name",name+"");
         details_obj.put("description",desc+"");
         details_obj.put("category",category+"");
@@ -207,6 +209,7 @@ public class Broadcaster_JSON {
 
         }
 
+        return broadcastId;
 
     }
 
@@ -1092,18 +1095,112 @@ public class Broadcaster_JSON {
 //    }
 
     public static void encryptAndSave(String content){
-
         try {
             RadoFileEncryption.encrypt(content,FILE_LOCATION+FILE_NAME);
         } catch (Exception ex) {
-
             System.out.println("Error in encrypting content: \n");
             ex.printStackTrace();
-
         }
-
-
     }
 
+    public static void addReminderWorkId(String broadcastId,String workId){
+        JSONObject Whole_obj= null;
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAsset());
+
+            int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+            JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+
+            for(int i=0;i<broadcasts_size;i++)
+            {
+                JSONObject broadcastObject = broadcasts_arr.getJSONObject(i);
+
+                if(broadcastObject.getString("id").equals(broadcastId))
+                {
+                    broadcastObject.put("workManagerID",workId);
+                }
+            }
+
+            Whole_obj.put("broadcasts",broadcasts_arr);
+
+            System.out.println("Whole object:"+Whole_obj.toString());
+
+            try {
+                encryptAndSave(Whole_obj.toString());
+            } catch (Exception ex) {
+                System.out.println("Error in encryption \n");
+                ex.printStackTrace();
+            }
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    public static JSONObject getBroadcastObjUsingReminderWorkId(String workId){
+        JSONObject returnObj=new JSONObject();
+
+        JSONObject Whole_obj= null;
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAsset());
+
+            int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+            JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+
+            for(int i=0;i<broadcasts_size;i++)
+            {
+                JSONObject broadcastObject = broadcasts_arr.getJSONObject(i);
+
+                if(broadcastObject.getString("workManagerID").equals(workId))
+                {
+                    System.out.println("work done:"+workId);
+                    returnObj=broadcastObject;
+                    break;
+                }
+            }
+//
+//            Whole_obj.put("broadcasts",broadcasts_arr);
+//
+//            System.out.println("Whole object:"+Whole_obj.toString());
+//
+//            try {
+//                encryptAndSave(Whole_obj.toString());
+//            } catch (Exception ex) {
+//                System.out.println("Error in encryption \n");
+//                ex.printStackTrace();
+//            }
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        return returnObj;
+    }
+
+
+    public static String getCurrentRemainderWorkId(String broadcastId) {
+        JSONObject Whole_obj = null;
+        String remainderWorkId = new String();
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAsset());
+
+            int broadcasts_size = Whole_obj.getJSONArray("broadcasts").length();
+            JSONArray broadcasts_arr = Whole_obj.getJSONArray("broadcasts");
+
+            for (int i = 0; i < broadcasts_size; i++) {
+                JSONObject broadcastObject = broadcasts_arr.getJSONObject(i);
+                if (broadcastObject.getString("id").equals(broadcastId)) {
+                    remainderWorkId = broadcastObject.getString("workManagerID");
+                    return remainderWorkId;
+                }
+
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        return remainderWorkId;
+    }
 
 }

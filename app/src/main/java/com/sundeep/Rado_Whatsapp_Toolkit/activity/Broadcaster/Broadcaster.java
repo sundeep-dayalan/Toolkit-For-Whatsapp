@@ -11,6 +11,7 @@ import android.animation.ObjectAnimator;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.ExpandableListActivity;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
@@ -56,6 +57,7 @@ import com.github.florent37.singledateandtimepicker.dialog.SingleDateAndTimePick
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -80,7 +82,9 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.UUID;
 
+import androidx.work.WorkManager;
 import jahirfiquitiva.libs.fabsmenu.FABsMenu;
 import jahirfiquitiva.libs.fabsmenu.FABsMenuLayout;
 import jahirfiquitiva.libs.fabsmenu.FABsMenuListener;
@@ -223,6 +227,16 @@ public class Broadcaster extends AppCompatActivity {
             e.printStackTrace();
         }*/
 
+
+//      try {
+//          InputMethodManager imm = (InputMethodManager)getSystemService(getApplicationContext().INPUT_METHOD_SERVICE);
+//          imm.hideSoftInputFromWindow(search_category_ET.getWindowToken(), 0);
+//          search_category_ET.clearFocus();
+//          search_category_ET.setText("");
+//
+//      }catch(Exception e){
+//          e.printStackTrace();
+//      }
 
          FetchFromJSON fetchFromJSON=new FetchFromJSON();
          fetchFromJSON.execute();
@@ -1450,11 +1464,25 @@ public class Broadcaster extends AppCompatActivity {
                               CategoryTemp = DATA_Category.trim();
                           }
 
+                          String remainderWorkId=Broadcaster_JSON.getCurrentRemainderWorkId(selectedItemID);
+                          System.out.println("WorkId:"+remainderWorkId.equals("null"));
+                          if(!(remainderWorkId.trim().equals("null"))){
+                              WorkManager workManager = WorkManager.getInstance(App.getAppContext());
+                              workManager.cancelWorkById(UUID.fromString(remainderWorkId));
+                          }
+
+
                           Broadcaster_JSON.updateBroadcastDetails( selectedItemID,DATA_Name,
                                   "",CategoryTemp,DATA_isStatusBroadcaster,
                                   DATA_remindMe,DATA_reminderMode,
                                   DATA_Time, DATA_Date, DATA_Days,
                                   DATA_isAutoBackupRequired);
+
+                          if(DATA_remindMe){
+                              System.out.println("Remind if");
+                              new Remainder(this,selectedItemID,DATA_Date,DATA_Time);
+                          }
+
 
                           populateRecyclerView();
                           Toast.makeText(getApplicationContext(),"Update successful",Toast.LENGTH_LONG).show();
@@ -1482,10 +1510,17 @@ public class Broadcaster extends AppCompatActivity {
                         } else {
                             CategoryTemp = DATA_Category.trim();
                         }
-                        Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
+                        String broadcastId=Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
                                 DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
                                 DATA_Time, DATA_Date, DATA_Days,
                                 DATA_isAutoBackupRequired);
+
+                        if(DATA_remindMe){
+                            System.out.println("Remind if");
+                            new Remainder(this,broadcastId,DATA_Date,DATA_Time);
+                        }
+
+
 
                         Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
                         populateRecyclerView();
@@ -1499,10 +1534,15 @@ public class Broadcaster extends AppCompatActivity {
                         } else {
                             CategoryTemp = DATA_Category;
                         }
-                        Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
+                        String broadcastId=Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
                                 DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
                                 DATA_Time, DATA_Date, DATA_Days,
                                 DATA_isAutoBackupRequired);
+
+                        if(DATA_remindMe){
+                            System.out.println("Remind if");
+                            new Remainder(this,broadcastId,DATA_Date,DATA_Time);
+                        }
 
                         Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
                         populateRecyclerView();
@@ -1613,6 +1653,7 @@ public class Broadcaster extends AppCompatActivity {
             {
                 InputMethodManager imm = (InputMethodManager) getSystemService(Activity.INPUT_METHOD_SERVICE);
                 imm.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
+                //imm.hideSoftInputFromWindow(InputMethodManager.HIDE_IMPLICIT_ONLY,0)
             }
         }
         catch (Exception e)
@@ -2104,6 +2145,7 @@ public class Broadcaster extends AppCompatActivity {
 
           Intent intent = new Intent();
           String manufacturer = android.os.Build.MANUFACTURER;
+          System.out.println("Man:"+manufacturer);
           if ("xiaomi".equalsIgnoreCase(manufacturer)) {
               intent.setComponent(new ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"));
           } else if ("oppo".equalsIgnoreCase(manufacturer)) {
