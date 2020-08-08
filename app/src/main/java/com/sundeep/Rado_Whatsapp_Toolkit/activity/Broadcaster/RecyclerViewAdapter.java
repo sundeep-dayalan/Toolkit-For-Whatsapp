@@ -2,6 +2,7 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
 import android.content.Intent;
 import android.graphics.Typeface;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.LayoutInflater;
@@ -231,7 +232,11 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 //                        e.printStackTrace();
 //                    }
 
-                    share();
+                    try {
+                        share(getId(holder.getAdapterPosition()));
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
 
                 }
             });
@@ -272,7 +277,12 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                 @Override
                 public void onClick(View view) {
 
-                    share();
+                    try {
+                        share(getId(holder.getAdapterPosition()));
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+
 
                 }
             });
@@ -287,8 +297,32 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
     }
 
-    private void share() {
-        Toast.makeText(App.getAppContext(),"Share",Toast.LENGTH_LONG).show();
+    private void share(String broadcasterID) {
+         //Toast.makeText(App.getAppContext(),"Share",Toast.LENGTH_LONG).show();
+        try {
+
+            JSONArray arr=new JSONArray();
+            arr=Broadcaster_JSON.getLocalFilesDetailsJSONArray(broadcasterID);
+
+            if(arr.length()==0){
+                Toast.makeText(App.getAppContext(),"Empty broadcast!",Toast.LENGTH_SHORT).show();
+            }
+            else{
+
+                Intent settingsIntent = new Intent(App.getAppContext(), SettingsActivity.class);
+                settingsIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                Bundle args = new Bundle();
+                args.putSerializable("UrlArray",arr.toString());
+                settingsIntent.putExtra("BUNDLE",args);
+                App.getAppContext().startActivity(settingsIntent);
+            }
+
+            System.out.println(arr);
+
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override

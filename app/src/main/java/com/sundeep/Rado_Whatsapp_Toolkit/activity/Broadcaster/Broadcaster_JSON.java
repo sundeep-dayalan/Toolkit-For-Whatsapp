@@ -958,6 +958,33 @@ public class Broadcaster_JSON {
 
     }
 
+    public static JSONArray getLocalFilesDetailsJSONArray(String ID) throws JSONException {
+
+
+
+        JSONArray resultArray = null;
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        int broadcasts_size=Whole_obj.getJSONArray("broadcasts").length();
+        JSONArray broadcasts_arr= Whole_obj.getJSONArray("broadcasts");
+        JSONObject arr=null;
+
+        for(int i=0;i<broadcasts_size;i++)
+        {
+            arr = broadcasts_arr.getJSONObject(i);
+
+            if(arr.getString("id").equals(ID))
+            {
+                //System.out.println("FOUND "+i);
+                resultArray=arr.getJSONArray("localFilePaths");
+
+            }
+        }
+
+
+        return resultArray;
+
+    }
+
 
     public static void deleteBroadcasterFiles(String id,ArrayList<JSONObject> arrayList){
         JSONObject Whole_obj= null;

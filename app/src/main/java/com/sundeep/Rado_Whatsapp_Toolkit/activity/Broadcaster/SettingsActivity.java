@@ -17,6 +17,7 @@ import android.os.StrictMode;
 import android.provider.Settings;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.animation.Animation;
 import android.view.animation.TranslateAnimation;
 import android.widget.AdapterView;
 import android.widget.CompoundButton;
@@ -668,6 +669,10 @@ public class SettingsActivity extends AppCompatActivity {
             result=true;
             isSettingsMode=true;
         }
+        else{
+            isSettingsMode=false;
+            result=false;
+        }
 
         return result;
 
@@ -705,11 +710,40 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void animateContents() {
 
-        TranslateAnimation anim2 = new TranslateAnimation(0, 0, 300, 0);
+
+        runOnUiThread(new Runnable() {
+            public void run() {
+
+                TranslateAnimation anim2 = new TranslateAnimation(0, 0, 100, 0);
+                anim2.setDuration(400);
+                shareButton.setAnimation(anim2);
+
+                anim2.setAnimationListener(new Animation.AnimationListener() {
+                    @Override
+                    public void onAnimationStart(Animation animation) {
+
+                    }
+
+                    @Override
+                    public void onAnimationEnd(Animation animation) {
+                        avi.setVisibility(View.VISIBLE);
+                    }
+
+                    @Override
+                    public void onAnimationRepeat(Animation animation) {
+
+                    }
+                });
+
+
+            }
+        });
+
+      /*  TranslateAnimation anim2 = new TranslateAnimation(0, 0, 300, 0);
         anim2.setDuration(200);
         shareButton.setAnimation(anim2);
 
-        avi.setVisibility(View.VISIBLE);
+        avi.setVisibility(View.VISIBLE);*/
 
     }
 
@@ -1338,6 +1372,8 @@ public class SettingsActivity extends AppCompatActivity {
 
         if(resultCode!=RESULT_OK){
             System.out.println("CAnceled");
+            shareButton.setVisibility(View.VISIBLE);
+        }else{
             shareButton.setVisibility(View.VISIBLE);
         }
     }

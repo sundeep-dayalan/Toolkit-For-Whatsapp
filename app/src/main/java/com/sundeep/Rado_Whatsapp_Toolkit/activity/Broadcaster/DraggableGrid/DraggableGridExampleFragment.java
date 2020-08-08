@@ -441,12 +441,12 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             @Override
             public void onClick(View view) {
 
-//
-//                try{
-//                    getDataProvider().deleteButtonClicked();  //to save position
-//                }catch (Exception e){
-//                    e.printStackTrace();
-//                }
+
+                try{
+                   share(Broadcaster_ViewFiles.BROADCASTER_ID);
+                }catch (Exception e){
+                    e.printStackTrace();
+                }
 
             }
         });
@@ -527,6 +527,34 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
     void openBackupBottomFragment() {
         Broadcaster_Backup_BTM_FRGMNT bottom_fragment_backup = new Broadcaster_Backup_BTM_FRGMNT();
         bottom_fragment_backup.show(getActivity().getSupportFragmentManager(), bottom_fragment_backup.getTag());
+    }
+
+    private void share(String broadcasterID) {
+        //Toast.makeText(App.getAppContext(),"Share",Toast.LENGTH_LONG).show();
+        try {
+
+            JSONArray arr=new JSONArray();
+            arr=Broadcaster_JSON.getLocalFilesDetailsJSONArray(broadcasterID);
+
+            if(arr.length()==0){
+                Toast.makeText(App.getAppContext(),"Empty broadcast!",Toast.LENGTH_SHORT).show();
+            }
+            else{
+
+                Intent settingsIntent = new Intent(App.getAppContext(), SettingsActivity.class);
+                settingsIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                Bundle args = new Bundle();
+                args.putSerializable("UrlArray",arr.toString());
+                settingsIntent.putExtra("BUNDLE",args);
+                App.getAppContext().startActivity(settingsIntent);
+            }
+
+            System.out.println(arr);
+
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
     }
 
     void selectButtonAction() {

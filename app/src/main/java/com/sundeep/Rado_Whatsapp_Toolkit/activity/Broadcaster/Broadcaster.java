@@ -12,6 +12,7 @@ import android.animation.ObjectAnimator;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.DatePickerDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
@@ -40,6 +41,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -66,7 +68,6 @@ import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.thelittlefireman.appkillermanager.managers.KillerManager;
 import com.thelittlefireman.appkillermanager.ui.DialogKillerManagerBuilder;
 import com.wang.avi.AVLoadingIndicatorView;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -76,6 +77,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.DateFormat;
 import java.text.DateFormatSymbols;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -97,7 +99,7 @@ import me.jfenn.timedatepickers.views.LinearTimePickerView;
 
 import static android.view.View.VISIBLE;
 
-public class Broadcaster extends AppCompatActivity {
+public class Broadcaster extends AppCompatActivity   {
 
 
     RecyclerView recyclerView;
@@ -111,7 +113,7 @@ public class Broadcaster extends AppCompatActivity {
 
     WeekdaysPicker weekdays;
     CardView date_card,time_card;
-    TextView day,month,time,time_desc,details_head,notification_head,note_for_notification_service,Backup_head;
+    TextView day,month,year_TV,time,time_desc,details_head,notification_head,note_for_notification_service,Backup_head;
     EditText broadcaster_desc_ET,broadcaster_name_ET;
     CheckBox show_reminder_checkBox,autoBackupCheckBox;
     RelativeLayout once_repeat_RL,autostart_RL;
@@ -165,6 +167,11 @@ public class Broadcaster extends AppCompatActivity {
     TextView addBroadcaster;
 
     AVLoadingIndicatorView avi;
+
+    int currentHours_Time,currentMinutes_Time;
+    String currentPM_AM_Time,currentDate;
+
+    String SelectedTime_TimePicker="";
 
 
 
@@ -300,6 +307,8 @@ public class Broadcaster extends AppCompatActivity {
         day.setTypeface(gothic);
         time.setTypeface(gothic);
         month.setTypeface(customFont_L);
+        year_TV=findViewById(R.id.year);
+        year_TV.setTypeface(customFont_L);
         time_desc.setTypeface(customFont_L);
         details_head=findViewById(R.id.details_head);
         details_head.setTypeface(customFont_B);
@@ -407,6 +416,8 @@ public class Broadcaster extends AppCompatActivity {
         startActivity(in);
 
     }
+
+
 
 
     private class FetchFromJSON extends AsyncTask<String, String, Long> {
@@ -824,11 +835,43 @@ public class Broadcaster extends AppCompatActivity {
         String date_arr[]=arr[0].split("/");
         day.setText(date_arr[2]);
         month.setText(getMonthName(Integer.parseInt(date_arr[1])-1));
+        year_TV.setText(date_arr[0]);
 
         String time_arr[]=arr[1].split(":");
         time.setText(time_arr[0]+":"+time_arr[1]);
 
         time_desc.setText(arr[2]);
+
+        if(time_arr[0].charAt(0)=='0'){
+            time_arr[0]=time_arr[0].substring(1);
+        }
+
+        System.out.println("Today Date: "+date_arr[2]);
+        System.out.println("month: "+date_arr[1]);
+        System.out.println("year: "+date_arr[0]);
+        System.out.println("Time: "+time_arr[0]+":"+time_arr[1]);
+        System.out.println("time_desc: "+arr[2]);
+
+        currentHours_Time=Integer.parseInt(time_arr[0]);
+        currentMinutes_Time=Integer.parseInt(time_arr[1]);
+        currentPM_AM_Time=arr[2];
+        currentDate=date_arr[2]+"-"+date_arr[1]+"-"+date_arr[0];
+
+        DATA_Time=time_arr[0]+":"+time_arr[1]+":"+arr[2];
+        DATA_Date=date_arr[2]+"-"+date_arr[1]+"-"+date_arr[0];
+
+        //DB Save format
+     /*   Time: 6:03:PM
+        Date: 08-08-2020
+        I/System.out: Days: [Mon, Tue, Wed, Thu, Fri]*/
+
+ /*       I/System.out: 2020/08/08 06:40:13 PM
+        I/System.out: Today Date: 08
+        month: 08
+        year: 2020
+        I/System.out: Time:  6:40
+        time_desc: PM*/
+
 
     }
 
@@ -993,8 +1036,11 @@ public class Broadcaster extends AppCompatActivity {
         autoBackupCheckBox.setChecked(false);
         once_repeat_TV.setText("Once");
 
-        DATA_Time=null;
-        DATA_Date=null;
+        //new
+        //DATA_Time=null;
+        //DATA_Date=null;
+        //new
+
         DATA_Days.clear();
         DATA_Days.add("Mon");
         DATA_Days.add("Tue");
@@ -1034,42 +1080,19 @@ public class Broadcaster extends AppCompatActivity {
     private void populateRecyclerView() throws JSONException {
 
 
-//        stringArrayList.add("Item 1");
-//        stringArrayList.add("Item 2");
-//        stringArrayList.add("Item 3");
-//        stringArrayList.add("Item 4");
-//        stringArrayList.add("Item 5");
-//        stringArrayList.add("Item 6");
-//        stringArrayList.add("Item 7");
-//        stringArrayList.add("Item 8");
-//        stringArrayList.add("Item 9");
-//        stringArrayList.add("Item 10");
-//        stringArrayList.add("Item 11");
-//        stringArrayList.add("Item 12");
-//        stringArrayList.add("Item 13");
-//        stringArrayList.add("Item 14");
-//        stringArrayList.add("Item 15");
-//        stringArrayList.add("Item 16");
-//        stringArrayList.add("Item 17");
-//        stringArrayList.add("Item 18");
-//        stringArrayList.add("Item 19");
-//        stringArrayList.add("Item 20");
-
-//        if( ! isSearching)
-//        {
-//            try {
-//                wholeBroadcasterDetailsJsonObject=Broadcaster_JSON.getBroadcastDetailsAsJsonObject();
-//            } catch (JSONException e) {
-//                e.printStackTrace();
-//            }
-//        }
-
         if(  isSearching==false  &&  isCategorySearch ==false)
         {
-            wholeBroadcasterDetailsJsonObject=Broadcaster_JSON.getBroadcastDetailsAsJsonObject();
-            System.out.println("GIVING ORIGINAL DATA "+isSearching+" "+isCategorySearch);
-            mAdapter = new RecyclerViewAdapter(wholeBroadcasterDetailsJsonObject);
-            recyclerView.setAdapter(mAdapter);
+            try {
+                wholeBroadcasterDetailsJsonObject=Broadcaster_JSON.getBroadcastDetailsAsJsonObject();
+                System.out.println("GIVING ORIGINAL DATA "+isSearching+" "+isCategorySearch);
+                mAdapter = new RecyclerViewAdapter(wholeBroadcasterDetailsJsonObject);
+                //new code for items missing
+                recyclerView.getRecycledViewPool().setMaxRecycledViews(0,0);
+                //new code for items missing
+                recyclerView.setAdapter(mAdapter);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
         }
 
         else if(isCategorySearch)
@@ -1077,6 +1100,9 @@ public class Broadcaster extends AppCompatActivity {
             System.out.println("GIVING FILTERED CATEGORY");
             try {
                 mAdapter = new RecyclerViewAdapter(searchObject);
+                //new code for items missing
+                recyclerView.getRecycledViewPool().setMaxRecycledViews(0,0);
+                //new code for items missing
                 recyclerView.setAdapter(mAdapter);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -1090,6 +1116,9 @@ public class Broadcaster extends AppCompatActivity {
             System.out.println("GIVING FILTERED DATA");
             try {
                 mAdapter = new RecyclerViewAdapter(searchObject);
+                //new code for items missing
+                recyclerView.getRecycledViewPool().setMaxRecycledViews(0,0);
+                //new code for items missing
                 recyclerView.setAdapter(mAdapter);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -1133,15 +1162,15 @@ public class Broadcaster extends AppCompatActivity {
                             final int position = viewHolder.getAdapterPosition();
                             //final String item = mAdapter.getData().get(position);
 
-                            //new code for remainder
-                            String remainderWorkId=Broadcaster_JSON.getCurrentRemainderWorkIdUsingPosition(position);
-                            System.out.println("WorkId:"+remainderWorkId.equals("null"));
+                            //new code for reminder
+                            String reminderWorkId=Broadcaster_JSON.getCurrentRemainderWorkIdUsingPosition(position);
+                            System.out.println("WorkId:"+reminderWorkId.equals("null"));
 
-                            if(!(remainderWorkId.trim().equals("null"))){
+                            if(!(reminderWorkId.trim().equals("null"))){
                                 WorkManager workManager = WorkManager.getInstance(App.getAppContext());
-                                workManager.cancelWorkById(UUID.fromString(remainderWorkId));
+                                workManager.cancelWorkById(UUID.fromString(reminderWorkId));
                             }
-                            //new code for remainder
+                            //new code for reminder
 
                             try {
                                 mAdapter.removeItem(position);
@@ -1225,12 +1254,13 @@ public class Broadcaster extends AppCompatActivity {
 
     public void openDatePicker(View view) {
 
-        new SingleDateAndTimePickerDialog.Builder(this)
+     /*   new SingleDateAndTimePickerDialog.Builder(this)
                 .bottomSheet()
                 .curved()
                 .displayHours(false)
                 .displayAmPm(false)
                 .displayMinutes(false)
+                .displayYears(true)
                 .title("Pick your day")
                 .listener(new SingleDateAndTimePickerDialog.Listener() {
                     @Override
@@ -1246,8 +1276,51 @@ public class Broadcaster extends AppCompatActivity {
 
                         DATA_Date=outputformat.format(date);
                     }
-                }).display();
+
+
+                }).display();*/
+
+
+
+        Calendar myCalendar= Calendar.getInstance();
+        DatePickerDialog datePickerDialog = new DatePickerDialog(this,
+                new DatePickerDialog.OnDateSetListener() {
+
+                    @Override
+                    public void onDateSet(DatePicker view, int year,
+                                          int monthOfYear, int dayOfMonth) {
+
+                        monthOfYear++;
+
+                        day.setText(String.valueOf(dayOfMonth));
+                        String months[] = {"January", "February", "March", "April",
+                                "May", "June", "July", "August", "September",
+                                "October", "November", "December"};
+                        month.setText(months[monthOfYear-1]);
+                        year_TV.setText(String.valueOf(year));
+
+
+                        DATA_Date=dayOfMonth+"-"+monthOfYear+"-"+year;
+                        Toast.makeText(getApplicationContext(),""+DATA_Date,Toast.LENGTH_SHORT).show();
+
+                    }
+                }, myCalendar.get(Calendar.YEAR), myCalendar.get(Calendar.MONTH), myCalendar.get(Calendar.DAY_OF_MONTH));
+        datePickerDialog.show();
+
+
+
+
+        //Toast.makeText(getApplicationContext(),""+selectedYear,Toast.LENGTH_SHORT).show();
+
+
+
     }
+
+  /*  @Override
+    public void onDateSet(DatePicker datePicker,int year,int month,int day) {
+        Toast.makeText(getApplicationContext(),""+year,Toast.LENGTH_SHORT).show();
+    }
+*/
 
     public void openTimePicker(View view) {
 
@@ -1260,6 +1333,7 @@ public class Broadcaster extends AppCompatActivity {
             @Override
             public void onSelect(PickerDialog<LinearTimePickerView> dialog, LinearTimePickerView view) {
                 Toast.makeText(getApplicationContext(),view.getHourOfDay()+" : "+view.getMinute(),Toast.LENGTH_LONG).show();
+                SelectedTime_TimePicker=view.getHourOfDay()+":"+view.getMinute();
                 if(view.getHourOfDay()>12){
 
                     if(view.getMinute()<10)
@@ -1403,7 +1477,160 @@ public class Broadcaster extends AppCompatActivity {
         {
             System.out.println("Step1");
 
+            //new condition
+
             if(DATA_reminderMode.trim().equals("Once"))
+            {
+                System.out.println("Step11");
+                if(DATA_Time==null || DATA_Time.equals("") ||  DATA_Time.equals("null"))
+                {
+                    if(DATA_Date ==null  || DATA_Date.equals("") ||  DATA_Date.equals("null"))
+                    {
+                        isValid=false;
+                        Toast.makeText(getApplicationContext(),"Provide either Date or Time details",Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+
+
+
+            }
+            else{
+                System.out.println("Step12");
+                if(DATA_Time==null  || DATA_Time.equals("") ||  DATA_Time.equals("null"))
+                {
+
+                    if(DATA_Days.size()==0)
+                    {
+                        isValid=false;
+                        Toast.makeText(getApplicationContext(),"Provide either Date or Time",Toast.LENGTH_SHORT).show();
+                    }
+
+                }
+            }
+
+
+
+            //validate past time  - new
+            if(DATA_reminderMode.trim().equals("Once"))
+            {
+
+                System.out.println("Past time validation");
+
+
+                try {
+
+                    DateFormat df1 = new SimpleDateFormat("dd-MM-yyyy");
+                    Date todayDate = df1.parse(currentDate);
+
+                    DateFormat df2 = new SimpleDateFormat("dd-MM-yyyy");
+                    Date selectedDate = df2.parse(DATA_Date);
+
+                    if (todayDate.equals(selectedDate)) {
+                        /*String time_arr[]=DATA_Time.split(":");
+                        int selectedHours_Time=Integer.parseInt(time_arr[0]);
+                        int selectedMinutes_Time=Integer.parseInt(time_arr[1]);
+                        String selectedPM_AM_Time= time_arr[2];
+
+                        System.out.println("selectedHours_Time: "+selectedHours_Time);
+                        System.out.println("selectedMinutes_Time: "+selectedMinutes_Time);
+                        System.out.println("selectedPM_AM_Time: "+selectedPM_AM_Time);
+
+                        System.out.println("currentHours_Time: "+currentHours_Time);
+                        System.out.println("currentMinutes_Time: "+currentMinutes_Time);
+                        System.out.println("currentPM_AM_Time: "+currentPM_AM_Time);*/
+
+                        System.out.println("Past time validation- Step0");
+
+
+                       /* if(selectedHours_Time<=currentHours_Time || selectedMinutes_Time<=currentMinutes_Time){
+                            System.out.println("Past time validation - Step1");
+                            if(selectedPM_AM_Time.toLowerCase().trim().equals(currentPM_AM_Time.toLowerCase().trim())){
+                                System.out.println("Past time validation - Step2");
+                                isValid=false;
+                                Toast.makeText(getApplicationContext(),"Provide future time from now",Toast.LENGTH_SHORT).show();
+                            }
+                        }*/
+
+                        Date date = new Date() ;
+                        SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm") ;
+                        dateFormat.format(date);
+                        System.out.println("Right now time: "+dateFormat.format(date));
+                        System.out.println("Spinner selected time: "+SelectedTime_TimePicker);
+
+                        try {
+
+                            if( ! TextUtils.isEmpty(SelectedTime_TimePicker)){
+
+                                System.out.println("Past time validation - Step1");
+
+                                if(dateFormat.parse(dateFormat.format(date)).after(dateFormat.parse(SelectedTime_TimePicker)))
+                                {
+                                    System.out.println("Past time validation - Step2");
+                                    Toast.makeText(getApplicationContext(),"Provide future time from now",Toast.LENGTH_SHORT).show();
+                                    isValid=false;
+                                }
+
+                            }
+                            else {
+                                System.out.println("Past time validation - Step3");
+
+                                Toast.makeText(getApplicationContext(),"Provide future time from now",Toast.LENGTH_SHORT).show();
+                                isValid=false;
+                            }
+
+                        } catch (ParseException e) {
+                            e.printStackTrace();
+                            isValid=false;
+                        }
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+
+            //validate past time - new
+
+
+            //validate past date  - new
+            if(DATA_reminderMode.trim().equals("Once"))
+            {
+
+                System.out.println("Past DATE validation");
+
+
+                    try {
+                        DateFormat df1 = new SimpleDateFormat("dd-MM-yyyy");
+                        Date todayDate = df1.parse(currentDate);
+
+                        DateFormat df2 = new SimpleDateFormat("dd-MM-yyyy");
+                        Date selectedDate = df2.parse(DATA_Date);
+
+                        if (selectedDate.before(todayDate)) {
+
+                            System.out.println("Past DATE validation - Step1");
+
+                            Toast.makeText(getApplicationContext(), "Provide present/future date from now", Toast.LENGTH_SHORT).show();
+                            isValid = false;
+
+                        }
+
+                    } catch (ParseException e) {
+                        e.printStackTrace();
+                    }
+
+            }
+
+            //validate past date - new
+
+
+
+
+
+
+            //old condition
+
+            /* if(DATA_reminderMode.trim().equals("Once"))
             {
                 System.out.println("Step11");
                 if(DATA_Time==null || DATA_Time.equals("") ||  DATA_Time.equals("null"))
@@ -1430,7 +1657,7 @@ public class Broadcaster extends AppCompatActivity {
                     Toast.makeText(getApplicationContext(),"Please select reminder days",Toast.LENGTH_SHORT).show();
                 }
             }
-
+*/
         }
 
         if(isValid)
@@ -1438,7 +1665,7 @@ public class Broadcaster extends AppCompatActivity {
 
             System.out.println("Name: "+DATA_Name);
             System.out.println("New Catgpry: "+DATA_New_Category);
-            System.out.println("ReminderMode: "+DATA_reminderMode);
+            System.out.println("reminderMode: "+DATA_reminderMode);
             System.out.println("Remind Me: "+DATA_remindMe);
             System.out.println("Time: "+DATA_Time);
             System.out.println("Date: "+DATA_Date);
@@ -1477,14 +1704,14 @@ public class Broadcaster extends AppCompatActivity {
                               CategoryTemp = DATA_Category.trim();
                           }
 
-                          //new code for Remainder
-                          String remainderWorkId=Broadcaster_JSON.getCurrentRemainderWorkId(selectedItemID);
-                          System.out.println("WorkId:"+remainderWorkId.equals("null"));
-                          if(!(remainderWorkId.trim().equals("null"))){
+                          //new code for reminder
+                          String reminderWorkId=Broadcaster_JSON.getCurrentRemainderWorkId(selectedItemID);
+                          System.out.println("WorkId:"+reminderWorkId.equals("null"));
+                          if(!(reminderWorkId.trim().equals("null"))){
                               WorkManager workManager = WorkManager.getInstance(App.getAppContext());
-                              workManager.cancelWorkById(UUID.fromString(remainderWorkId));
+                              workManager.cancelWorkById(UUID.fromString(reminderWorkId));
                           }
-                          //new code for Remainder
+                          //new code for reminder
 
                           Broadcaster_JSON.updateBroadcastDetails( selectedItemID,DATA_Name,
                                   "",CategoryTemp,DATA_isStatusBroadcaster,
@@ -1492,12 +1719,12 @@ public class Broadcaster extends AppCompatActivity {
                                   DATA_Time, DATA_Date, DATA_Days,
                                   DATA_isAutoBackupRequired);
 
-                          //new code for Remainder
+                          //new code for reminder
                           if(DATA_remindMe){
                               System.out.println("Remind if");
                               new Remainder(this,selectedItemID,DATA_Date,DATA_Time);
                           }
-                          //new code for Remainder
+                          //new code for reminder
 
                           populateRecyclerView();
                           Toast.makeText(getApplicationContext(),"Update successful",Toast.LENGTH_LONG).show();
@@ -1530,12 +1757,12 @@ public class Broadcaster extends AppCompatActivity {
                                 DATA_Time, DATA_Date, DATA_Days,
                                 DATA_isAutoBackupRequired);
 
-                        //new code for Remainder
+                        //new code for reminder
                         if(DATA_remindMe){
                             System.out.println("Remind if");
                             new Remainder(this,broadcastId,DATA_Date,DATA_Time);
                         }
-                        //new code for Remainder
+                        //new code for reminder
 
                         Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
                         populateRecyclerView();
@@ -1555,12 +1782,12 @@ public class Broadcaster extends AppCompatActivity {
                                 DATA_Time, DATA_Date, DATA_Days,
                                 DATA_isAutoBackupRequired);
 
-                        //new code for Remainder
+                        //new code for reminder
                         if(DATA_remindMe){
                             System.out.println("Remind if");
                             new Remainder(this,broadcastId,DATA_Date,DATA_Time);
                         }
-                        //new code for Remainder
+                        //new code for reminder
 
                         Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
                         populateRecyclerView();
@@ -1891,6 +2118,7 @@ public class Broadcaster extends AppCompatActivity {
                             String[] date_arr =reminderObject.getString("reminderDate").split("-");
                             day.setText(date_arr[0]);
                             month.setText(getMonthName(Integer.parseInt(date_arr[1])-1));
+                            year_TV.setText(date_arr[2]);
                         }
 
                         //setting Date

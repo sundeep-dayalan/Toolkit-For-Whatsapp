@@ -167,25 +167,27 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         int start=SettingsActivity.isSettingsMode?1:0;
 
         int groupSize=groupJsonArray.size()==0?0:groupJsonArray.size();
+
+        System.out.println("isSettingsMode: "+SettingsActivity.isSettingsMode);
+
+
+        //System.out.println("groupSize: "+groupSize);
+
         for(int i=start;i<groupSize;i++){
             try {
-                System.out.println("Adding Group: "+(String)groupJsonArray.get(i).get("groupName"));
+                //System.out.println("Adding Group: "+i+"   "+(String)groupJsonArray.get(i).get("groupName"));
                 groupStringArrayList.add((String)groupJsonArray.get(i).get("groupName"));
             } catch (JSONException e) {
                 e.printStackTrace();
             }
         }
 
-//        if(SettingsActivity.isSettingsMode){
-//            groupStringArrayList.remove(0);        // to remove Add New Group/Contact item in spinner search
-//        }
 
 
         groupNamesSpinner.setItem(groupStringArrayList);
 
         addSmartSpinnerListener(groupNamesSpinner,headerTitle);
 
-//        groupNamesSpinner.setItem(getGroupArray(headerTitle));
         return convertView;
     }
 
@@ -205,16 +207,17 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         materialSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int position, long l) {
-//
-//                if(_isUrlArrayNull){
-//                    position+=1;
-//                }
+
+                if(SettingsActivity.isSettingsMode){
+                    position+=1;
+                }
+
                 System.out.println("BugCheck:"+_isUrlArrayNull);
 
                 Toast.makeText(_context,position+"",Toast.LENGTH_SHORT).show();
                 String groupAddress="";
                 try {
-                    groupAddress=(String)(_listDataChild.get(folderName).get(position+1).get("groupAddress"));
+                    groupAddress=(String)(_listDataChild.get(folderName).get(position).get("groupAddress"));
                     System.out.println("groupAddress: "+groupAddress);
                 } catch (JSONException e) {
                     e.printStackTrace();
