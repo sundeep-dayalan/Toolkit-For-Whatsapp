@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.work.WorkManager;
 
 import android.animation.ObjectAnimator;
 import android.annotation.TargetApi;
@@ -56,6 +57,7 @@ import com.github.florent37.singledateandtimepicker.dialog.SingleDateAndTimePick
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -81,6 +83,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.UUID;
 
 import jahirfiquitiva.libs.fabsmenu.FABsMenu;
 import jahirfiquitiva.libs.fabsmenu.FABsMenuLayout;
@@ -1130,6 +1133,16 @@ public class Broadcaster extends AppCompatActivity {
                             final int position = viewHolder.getAdapterPosition();
                             //final String item = mAdapter.getData().get(position);
 
+                            //new code for remainder
+                            String remainderWorkId=Broadcaster_JSON.getCurrentRemainderWorkIdUsingPosition(position);
+                            System.out.println("WorkId:"+remainderWorkId.equals("null"));
+
+                            if(!(remainderWorkId.trim().equals("null"))){
+                                WorkManager workManager = WorkManager.getInstance(App.getAppContext());
+                                workManager.cancelWorkById(UUID.fromString(remainderWorkId));
+                            }
+                            //new code for remainder
+
                             try {
                                 mAdapter.removeItem(position);
                             } catch (JSONException e) {
@@ -1464,11 +1477,27 @@ public class Broadcaster extends AppCompatActivity {
                               CategoryTemp = DATA_Category.trim();
                           }
 
+                          //new code for Remainder
+                          String remainderWorkId=Broadcaster_JSON.getCurrentRemainderWorkId(selectedItemID);
+                          System.out.println("WorkId:"+remainderWorkId.equals("null"));
+                          if(!(remainderWorkId.trim().equals("null"))){
+                              WorkManager workManager = WorkManager.getInstance(App.getAppContext());
+                              workManager.cancelWorkById(UUID.fromString(remainderWorkId));
+                          }
+                          //new code for Remainder
+
                           Broadcaster_JSON.updateBroadcastDetails( selectedItemID,DATA_Name,
                                   "",CategoryTemp,DATA_isStatusBroadcaster,
                                   DATA_remindMe,DATA_reminderMode,
                                   DATA_Time, DATA_Date, DATA_Days,
                                   DATA_isAutoBackupRequired);
+
+                          //new code for Remainder
+                          if(DATA_remindMe){
+                              System.out.println("Remind if");
+                              new Remainder(this,selectedItemID,DATA_Date,DATA_Time);
+                          }
+                          //new code for Remainder
 
                           populateRecyclerView();
                           Toast.makeText(getApplicationContext(),"Update successful",Toast.LENGTH_LONG).show();
@@ -1496,10 +1525,17 @@ public class Broadcaster extends AppCompatActivity {
                         } else {
                             CategoryTemp = DATA_Category.trim();
                         }
-                        Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
+                        String broadcastId=Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
                                 DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
                                 DATA_Time, DATA_Date, DATA_Days,
                                 DATA_isAutoBackupRequired);
+
+                        //new code for Remainder
+                        if(DATA_remindMe){
+                            System.out.println("Remind if");
+                            new Remainder(this,broadcastId,DATA_Date,DATA_Time);
+                        }
+                        //new code for Remainder
 
                         Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
                         populateRecyclerView();
@@ -1513,10 +1549,18 @@ public class Broadcaster extends AppCompatActivity {
                         } else {
                             CategoryTemp = DATA_Category;
                         }
-                        Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
+
+                        String broadcastId=Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
                                 DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
                                 DATA_Time, DATA_Date, DATA_Days,
                                 DATA_isAutoBackupRequired);
+
+                        //new code for Remainder
+                        if(DATA_remindMe){
+                            System.out.println("Remind if");
+                            new Remainder(this,broadcastId,DATA_Date,DATA_Time);
+                        }
+                        //new code for Remainder
 
                         Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
                         populateRecyclerView();
@@ -1622,11 +1666,16 @@ public class Broadcaster extends AppCompatActivity {
     }
 
     public void closeKeyboard(){
+
         try{
             if(this.getCurrentFocus().getId()==broadcaster_name_ET.getId() || this.getCurrentFocus().getId()==broadcaster_desc_ET.getId())
             {
                 InputMethodManager imm = (InputMethodManager) getSystemService(Activity.INPUT_METHOD_SERVICE);
-                imm.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
+                //imm.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
+
+                //new code
+                imm.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
+                //new code
             }
         }
         catch (Exception e)

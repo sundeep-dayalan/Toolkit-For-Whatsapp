@@ -1,6 +1,7 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
 import android.app.Service;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
@@ -46,7 +47,9 @@ public class FloatingViewService extends Service {
     TextView superShare_head,sharingCount,shareNextBtn;
 
     ArrayList<JSONObject> urlArray  = new ArrayList<JSONObject>();
-    
+    int floatLayoutWidth=0;
+
+
     public FloatingViewService() {
     }
 
@@ -63,6 +66,14 @@ public class FloatingViewService extends Service {
         @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         super.onCreate();
+
+            //new code from rathish
+            int screenWidth;
+            WindowManager window = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+            Display display = window.getDefaultDisplay();
+            screenWidth = display.getWidth();
+            //new code from rathish
+
 
 //        Intent intent = getIntent();
         Bundle args = intent.getBundleExtra("BUNDLE");
@@ -95,7 +106,21 @@ public class FloatingViewService extends Service {
 
         mFloatingView = LayoutInflater.from(this).inflate(R.layout.layout_floating_widget, null);
 
-        updateUIElements(mFloatingView);
+
+            //new code from rathish
+            mFloatingView.post(new Runnable() {
+                @Override
+                public void run() {
+                    floatLayoutWidth = mFloatingView.getWidth();
+                    int height = mFloatingView.getHeight();
+                    System.out.println("Width::"+mFloatingView.getWidth());
+                }
+            });
+            //new code from rathish
+
+
+
+            updateUIElements(mFloatingView);
 
         final WindowManager.LayoutParams params;
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
@@ -217,6 +242,16 @@ public class FloatingViewService extends Service {
 //                        kapali_widget.setVisibility(View.GONE);
 //                        acik_widget.setVisibility(View.VISIBLE);
                         System.out.println("ENDED: "+((width/2)/2) );
+
+                        //new code from rathish
+                        if(params.x>0){
+                            params.x=screenWidth/2-(floatLayoutWidth/2);
+                        }else{
+                            params.x=-screenWidth/2+(floatLayoutWidth/2);
+                        }
+                        mWindowManager.updateViewLayout(mFloatingView, params);
+                        //new code from rathish
+
 //
 //                        if(params.x<((width/2)/2)){
 //
@@ -250,9 +285,9 @@ public class FloatingViewService extends Service {
                         xPos=params.x;
                         yPos=params.y;
 
-//                        System.out.println("params.x: "+params.x);
+                        System.out.println("params.x: "+params.x);
 
-//                        System.out.println("params.y: "+params.y);
+                        System.out.println("params.y: "+params.y);
 
 
 

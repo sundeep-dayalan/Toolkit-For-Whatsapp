@@ -164,9 +164,9 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         groupNamesSpinner.setFocusable(false);
         ArrayList<String> groupStringArrayList=new ArrayList<String>();
         ArrayList<JSONObject> groupJsonArray=_listDataChild.get(headerTitle);
-        int start=_isUrlArrayNull?1:0;
+        int start=SettingsActivity.isSettingsMode?1:0;
 
-        int groupSize=groupJsonArray==null?0:groupJsonArray.size();
+        int groupSize=groupJsonArray.size()==0?0:groupJsonArray.size();
         for(int i=start;i<groupSize;i++){
             try {
                 groupStringArrayList.add((String)groupJsonArray.get(i).get("groupName"));
@@ -204,16 +204,16 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         materialSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int position, long l) {
-
-                if(_isUrlArrayNull){
-                    position+=1;
-                }
+//
+//                if(_isUrlArrayNull){
+//                    position+=1;
+//                }
                 System.out.println("BugCheck:"+_isUrlArrayNull);
 
                 Toast.makeText(_context,position+"",Toast.LENGTH_SHORT).show();
                 String groupAddress="";
                 try {
-                    groupAddress=(String)(_listDataChild.get(folderName).get(position).get("groupAddress"));
+                    groupAddress=(String)(_listDataChild.get(folderName).get(position+1).get("groupAddress"));
                     System.out.println("groupAddress: "+groupAddress);
                 } catch (JSONException e) {
                     e.printStackTrace();
@@ -231,7 +231,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
 
     void sendDataToWhatsapp(String groupAddress){
 
-        if(_intentUrlArray==null){
+        if(_intentUrlArray.size()==0){
             try {
                 StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
                 StrictMode.setVmPolicy(builder.build());
