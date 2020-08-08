@@ -31,6 +31,7 @@ import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.animation.Animation;
@@ -1124,11 +1125,21 @@ public class Broadcaster extends AppCompatActivity {
                     builder.setPositiveButton("Agree and delete", new DialogInterface.OnClickListener() {
 
                         public void onClick(DialogInterface dialog, int which) {
+//123456
 
                             dialog.dismiss();
 
                             final int position = viewHolder.getAdapterPosition();
                             //final String item = mAdapter.getData().get(position);
+
+                            String remainderWorkId=Broadcaster_JSON.getCurrentRemainderWorkIdUsingPosition(position);
+                            System.out.println("WorkId:"+remainderWorkId.equals("null"));
+                            if(!(remainderWorkId.trim().equals("null"))){
+                                WorkManager workManager = WorkManager.getInstance(App.getAppContext());
+                                workManager.cancelWorkById(UUID.fromString(remainderWorkId));
+                            }
+
+
 
                             try {
                                 mAdapter.removeItem(position);
@@ -1652,8 +1663,9 @@ public class Broadcaster extends AppCompatActivity {
             if(this.getCurrentFocus().getId()==broadcaster_name_ET.getId() || this.getCurrentFocus().getId()==broadcaster_desc_ET.getId())
             {
                 InputMethodManager imm = (InputMethodManager) getSystemService(Activity.INPUT_METHOD_SERVICE);
-                imm.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
-                //imm.hideSoftInputFromWindow(InputMethodManager.HIDE_IMPLICIT_ONLY,0)
+//                imm.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
+//                View view = getCurrentFocus();
+                imm.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
             }
         }
         catch (Exception e)
@@ -2235,6 +2247,16 @@ public class Broadcaster extends AppCompatActivity {
         }
         return false;
     }
+
+
+//    @Override
+//    public boolean dispatchTouchEvent(MotionEvent ev) {
+//        if (getCurrentFocus() != null) {
+//            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+//            imm.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
+//        }
+//        return super.dispatchTouchEvent(ev);
+//    }
 
 
 

@@ -1203,4 +1203,23 @@ public class Broadcaster_JSON {
         return remainderWorkId;
     }
 
+
+    public static String getCurrentRemainderWorkIdUsingPosition(int index){
+        JSONObject Whole_obj = null;
+        String remainderWorkId = new String();
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAsset());
+
+            JSONArray broadcasts_arr = Whole_obj.getJSONArray("broadcasts");
+                JSONObject broadcastObject = broadcasts_arr.getJSONObject(index);
+                remainderWorkId = broadcastObject.getString("workManagerID");
+//                return remainderWorkId;
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        return remainderWorkId;
+    }
+
+
 }
