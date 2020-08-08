@@ -169,6 +169,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         int groupSize=groupJsonArray.size()==0?0:groupJsonArray.size();
         for(int i=start;i<groupSize;i++){
             try {
+                System.out.println("Adding Group: "+(String)groupJsonArray.get(i).get("groupName"));
                 groupStringArrayList.add((String)groupJsonArray.get(i).get("groupName"));
             } catch (JSONException e) {
                 e.printStackTrace();
