@@ -234,6 +234,7 @@ public class BrushDrawingView extends View {
     }
 
 
+    
     private void touchStart(float x, float y) {
         mRedoPaths.clear();
         mPath.reset();
