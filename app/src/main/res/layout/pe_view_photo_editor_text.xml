@@ -7,10 +7,12 @@
 
     <FrameLayout
         android:id="@+id/frmBorder"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_margin="8dp"
-        android:background="@drawable/rounded_border_tv">
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="2dp"
+        android:background="@drawable/rounded_border_tv"
+        >
+       <!-- android:background="@drawable/rounded_border_tv"-->
 
 <!--        <TextView-->
 <!--            android:id="@+id/tvPhotoEditorText"-->
@@ -23,14 +25,13 @@
 <!--            tools:textColor="@android:color/black" />-->
 
         <com.iambedant.text.OutlineTextView
-            android:layout_margin="4dp"
             android:id="@+id/tvPhotoEditorText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Sundeep"
 
-            android:paddingLeft="15dp"
-            android:paddingRight="15dp"
+            android:paddingStart="5dp"
+            android:paddingEnd="10dp"
             android:textColor="#FF000000"
             tools:textColor="@android:color/black"
             android:textSize="18sp"
@@ -42,10 +43,12 @@
 
     <ImageView
         android:id="@+id/imgPhotoEditorClose"
-        android:layout_width="15dp"
-        android:layout_height="15dp"
-        android:layout_gravity="top|start"
+        android:layout_marginEnd="4dp"
+        android:layout_marginTop="4dp"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:layout_gravity="top|end"
         android:elevation="1dp"
-        android:src="@drawable/logo" />
+        android:src="@drawable/ic_remove" />
 
 </FrameLayout>

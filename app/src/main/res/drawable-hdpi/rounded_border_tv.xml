@@ -3,7 +3,7 @@
     <solid android:color="@android:color/transparent" />
     <stroke
         android:width="2px"
-        android:color="#969696" />
+        android:color="#00000000" />
 
     <padding
         android:bottom="2dp"

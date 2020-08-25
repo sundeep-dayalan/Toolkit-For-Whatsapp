@@ -7,7 +7,7 @@
         android:id="@+id/imgPhotoEditorClose"
         android:layout_width="25dp"
         android:layout_height="25dp"
-        android:layout_gravity="top|start"
+        android:layout_gravity="top|end"
         android:elevation="1dp"
         android:src="@drawable/ic_remove" />
 
@@ -27,7 +27,7 @@
             android:adjustViewBounds="true"
             android:contentDescription="@string/app_name"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_remove" />
+            android:src="@drawable/ic_account" />
 
     </FrameLayout>
 

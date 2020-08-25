@@ -34,18 +34,6 @@
         app:layout_constraintTop_toBottomOf="@id/header" />
 
 
-
-<!--    <com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.PhotoEditorView-->
-<!--        android:id="@+id/photoEditorView"-->
-<!--        android:layout_width="0dp"-->
-<!--        android:layout_height="0dp"-->
-<!--        android:layout_marginTop="10dp"-->
-<!--        app:layout_constraintBottom_toTopOf="@+id/bg"-->
-<!--        app:layout_constraintLeft_toLeftOf="parent"-->
-<!--        app:layout_constraintRight_toRightOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@id/header"-->
-<!--        />-->
-
     <RelativeLayout
         android:id="@+id/root"
         android:visibility="visible"
@@ -66,92 +54,6 @@
 
 
 
-
-<!--    <ImageView-->
-<!--        android:id="@+id/bg"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="40dp"-->
-<!--        android:background="#1E1C1C"-->
-<!--        app:layout_constraintBottom_toTopOf="@+id/stickerOutlineCustomizer"-->
-<!--        app:layout_constraintStart_toStartOf="parent" />-->
-
-<!--    <ImageView-->
-<!--        android:id="@+id/imgUndo"-->
-<!--        android:layout_width="@dimen/top_tool_icon_width"-->
-<!--        android:layout_height="40dp"-->
-<!--        android:padding="8dp"-->
-<!--        android:src="@drawable/undo"-->
-<!--        app:layout_constraintBottom_toTopOf="@+id/outlineCustomizer"-->
-<!--        app:layout_constraintEnd_toStartOf="@+id/imgRedo" />-->
-
-<!--    <ImageView-->
-<!--        android:id="@+id/imgRedo"-->
-<!--        android:layout_width="@dimen/top_tool_icon_width"-->
-<!--        android:layout_height="40dp"-->
-<!--        android:padding="8dp"-->
-<!--        android:src="@drawable/redo"-->
-<!--        app:layout_constraintBottom_toTopOf="@+id/outlineCustomizer"-->
-<!--        app:layout_constraintEnd_toEndOf="parent" />-->
-
-<!--    <ImageView-->
-<!--        android:visibility="gone"-->
-<!--        android:id="@+id/imgGallery"-->
-<!--        android:layout_width="@dimen/top_tool_icon_width"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:padding="8dp"-->
-<!--        android:src="@drawable/ic_gallery"-->
-<!--        app:layout_constraintBottom_toTopOf="@+id/outlineCustomizer"-->
-<!--        app:layout_constraintStart_toStartOf="parent" />-->
-
-<!--    <ImageView-->
-<!--        android:visibility="gone"-->
-<!--        android:id="@+id/imgCamera"-->
-<!--        android:layout_width="@dimen/top_tool_icon_width"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:padding="8dp"-->
-<!--        android:src="@drawable/ic_camera"-->
-<!--        app:layout_constraintBottom_toTopOf="@+id/outlineCustomizer"-->
-<!--        app:layout_constraintStart_toEndOf="@id/imgGallery" />-->
-
-<!--    <ImageView-->
-<!--        android:visibility="gone"-->
-<!--        android:id="@+id/imgClose"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_alignParentStart="true"-->
-<!--        android:layout_alignParentLeft="true"-->
-<!--        android:layout_margin="8dp"-->
-<!--        android:src="@drawable/ic_close"-->
-<!--        app:layout_constraintBottom_toBottomOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent" />-->
-
-
-<!--    <TextView-->
-<!--        android:onClick="closeFilters"-->
-<!--        android:visibility="gone"-->
-<!--        android:id="@+id/pe_close_button"-->
-<!--        android:layout_width="60dp"-->
-<!--        android:layout_height="30dp"-->
-<!--        android:singleLine="true"-->
-<!--        android:background="@drawable/pe_close"-->
-<!--        android:textColor="@android:color/white"-->
-<!--        app:layout_constraintBottom_toBottomOf="parent"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/guideline" />-->
-
-
-<!--    <TextView-->
-<!--        android:visibility="gone"-->
-<!--        android:layout_marginLeft="20dp"-->
-<!--        android:onClick="discard"-->
-<!--        android:id="@+id/discard_button"-->
-<!--        android:layout_width="60dp"-->
-<!--        android:layout_height="30dp"-->
-<!--        android:layout_alignParentStart="true"-->
-<!--        android:background="@drawable/pe_discard"-->
-<!--        app:layout_constraintBottom_toBottomOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent" />-->
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvConstraintTools"
@@ -174,24 +76,11 @@
         android:background="@color/tool_bg"
         android:orientation="horizontal"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintBottom_toBottomOf="@+id/rvConstraintTools"
+        app:layout_constraintBottom_toBottomOf="@+id/guideline"
         app:layout_constraintStart_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/rvConstraintTools"
         tools:listitem="@layout/pe_row_filter_view" />
 
-<!--    <TextView-->
-<!--        android:visibility="gone"-->
-<!--        android:id="@+id/txtCurrentTool"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginStart="8dp"-->
-<!--        android:layout_marginLeft="8dp"-->
-<!--        android:singleLine="true"-->
-<!--        android:text="@string/app_name"-->
-<!--        android:textColor="@android:color/white"-->
-<!--        app:layout_constraintBottom_toBottomOf="parent"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent" />-->
 
 <!--    undo redo section-->
 
@@ -199,8 +88,8 @@
         android:id="@+id/undo_redo_section"
         android:background="#1E1C1C"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toTopOf="@+id/stickerOutlineCustomizer"
+        android:layout_height="40dp"
+        app:layout_constraintBottom_toTopOf="@+id/rvConstraintTools"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
@@ -232,19 +121,6 @@
             android:textColor="@android:color/white"
             >
 
-<!--            <TextView-->
-<!--                android:visibility="gone"-->
-<!--                android:id="@+id/undo_head"-->
-<!--                android:layout_width="0dp"-->
-<!--                android:layout_weight="1"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:textColor="#FFF"-->
-<!--                android:paddingTop="10dp"-->
-<!--                android:paddingBottom="10dp"-->
-<!--                android:gravity="end"-->
-<!--                android:layout_gravity="center_vertical"-->
-<!--                android:text="Undo"/>-->
-
             <ImageView
                 android:id="@+id/imgUndo"
                 android:layout_width="0dp"
@@ -254,18 +130,6 @@
                 android:padding="8dp"
                 android:src="@drawable/pe_undo"/>
 
-<!--            <TextView-->
-<!--                android:visibility="gone"-->
-<!--                android:id="@+id/redo_head"-->
-<!--                android:layout_width="0dp"-->
-<!--                android:layout_weight="1"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:textColor="#FFF"-->
-<!--                android:gravity="end"-->
-<!--                android:paddingTop="10dp"-->
-<!--                android:paddingBottom="10dp"-->
-<!--                android:layout_gravity="center_vertical"-->
-<!--                android:text="Redo"/>-->
 
             <ImageView
                 android:id="@+id/imgRedo"
@@ -276,20 +140,6 @@
                 android:padding="8dp"
                 android:src="@drawable/pe_redo" />
 
-
-<!--            <TextView-->
-<!--                android:visibility="gone"-->
-<!--                android:id="@+id/clearAll_head"-->
-<!--                android:onClick="clearAll"-->
-<!--                android:layout_width="0dp"-->
-<!--                android:layout_weight="1"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:textColor="#FFF"-->
-<!--                android:paddingTop="10dp"-->
-<!--                android:gravity="end"-->
-<!--                android:paddingBottom="10dp"-->
-<!--                android:layout_gravity="center_vertical"-->
-<!--                android:text="clear"/>-->
 
             <ImageView
 
@@ -439,119 +289,6 @@
 
 <!--        text allginment and font style - Moved to Another layout-->
 
-<!--        <LinearLayout-->
-<!--            android:visibility="gone"-->
-<!--            android:id="@+id/textCustomizer"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:paddingTop="10dp"-->
-<!--            android:paddingBottom="10dp"-->
-<!--            app:layout_constraintBottom_toTopOf="@id/rvConstraintTools"-->
-<!--            android:orientation="horizontal">-->
-
-<!--            <TextView-->
-<!--                android:id="@+id/allignment_TV"-->
-<!--                android:onClick="apply_TV_Allignment"-->
-<!--                android:layout_width="30dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/left_align"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-
-<!--            <TextView-->
-<!--                android:id="@+id/dumm1"-->
-<!--                android:layout_width="1dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="#9F9393"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-
-<!--            <HorizontalScrollView-->
-<!--                android:background="#000"-->
-<!--                android:id="@+id/dumm2"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginLeft="10dp"-->
-<!--                android:scrollbars="none">-->
-
-<!--                <LinearLayout-->
-<!--                    android:id="@+id/dumm3"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:orientation="horizontal">-->
-
-
-<!--            <TextView-->
-<!--                android:id="@+id/dumm4"-->
-<!--                android:onClick="applyCustomText_bebas"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/bebas"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-<!--            <TextView-->
-<!--                android:id="@+id/dumm5"-->
-<!--                android:onClick="applyCustomText_sans_pro"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/sans_pro"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-<!--            <TextView-->
-<!--                android:id="@+id/dumm6"-->
-<!--                android:onClick="applyCustomText_ChunkFive"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/chunk_five"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-<!--            <TextView-->
-<!--                android:id="@+id/dumm7"-->
-<!--                android:onClick="applyCustomText_great_vibes"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/great_vibes"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-<!--            <TextView-->
-<!--                android:id="@+id/dumm8"-->
-<!--                android:onClick="applyCustomText_kaushan"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/kaushan"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-<!--            <TextView-->
-<!--                android:id="@+id/dumm9"-->
-<!--                android:onClick="applyCustomText_edo"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/edo"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-<!--            <TextView-->
-<!--                android:onClick="applyCustomText_gothic"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/gothic"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-<!--            <TextView-->
-<!--                android:onClick="applyCustomText_sea_side"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/sea_side"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-<!--            <TextView-->
-<!--                android:onClick="applyCustomText_exo"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/exo"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-<!--            <TextView-->
-<!--                android:onClick="applyCustomText_euphoria"-->
-<!--                android:layout_width="100dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:background="@drawable/euphoria"-->
-<!--                android:layout_marginLeft="10dp"/>-->
-
-<!--                </LinearLayout>-->
-
-<!--            </HorizontalScrollView>-->
-<!--        </LinearLayout>-->
-
-    <!--        text allginment and font style - Moved to Another layout-->
 
 <!--    //stickeroutline-->
 
@@ -586,27 +323,7 @@
             android:theme="@style/stickerOutlineSwitch"
             android:layout_marginRight="35dp"
             android:layout_height="wrap_content"/>
-<!--        <SeekBar-->
-<!--            android:id="@+id/sneek_stickerOutlineSize"-->
-<!--            android:layout_width="80dp"-->
-<!--            android:layout_height="match_parent"-->
-<!--            android:layout_gravity="center_vertical"-->
-<!--            />-->
 
-<!--        <TextView-->
-<!--            android:layout_gravity="center_vertical"-->
-<!--            android:layout_width="25dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text=""-->
-<!--            android:textColor="#fff"-->
-<!--            android:id="@+id/sticker_outline_width_size_TV"/>-->
-<!--        <TextView-->
-<!--            android:layout_marginLeft="10dp"-->
-<!--            android:layout_width="1dp"-->
-<!--            android:layout_marginTop="5dp"-->
-<!--            android:layout_marginBottom="5dp"-->
-<!--            android:layout_height="match_parent"-->
-<!--            android:background="#605858"/>-->
 
         <TextView
             android:id="@+id/sticker_outline_Color_TV"
@@ -658,13 +375,15 @@
     <!--    //stickeroutline-->
 
 
+    <!--    //textoutline-->
+
     <LinearLayout
         android:visibility="gone"
         android:background="#000"
         android:id="@+id/outlineCustomizer"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        app:layout_constraintBottom_toTopOf="@id/rvConstraintTools"
+        app:layout_constraintBottom_toTopOf="@id/undo_redo_section"
         android:orientation="horizontal">
 
 
@@ -693,13 +412,7 @@
             android:text=""
             android:textColor="#fff"
             android:id="@+id/outline_width_size_TV"/>
-<!--        <TextView-->
-<!--            android:layout_marginLeft="10dp"-->
-<!--            android:layout_width="1dp"-->
-<!--            android:layout_marginTop="5dp"-->
-<!--            android:layout_marginBottom="5dp"-->
-<!--            android:layout_height="match_parent"-->
-<!--            android:background="#605858"/>-->
+
 
         <TextView
             android:id="@+id/outline_Color_TV"
@@ -747,6 +460,8 @@
 
 
     </LinearLayout>
+
+    <!--    //textoutline-->
 
     <RelativeLayout
         android:visibility="gone"
