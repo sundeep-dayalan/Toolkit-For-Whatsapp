@@ -23,10 +23,10 @@ public class Remainder {
     Context context;
 
 //    date:04-08-2020   time:5:04:PM    days:[Mon,Tue,Wed,Thu,Fri]
-    Remainder(Context _context, String BroadcastId, String dateString, String timeString) {
+    Remainder(Context _context, String BroadcastId, String dateString, String timeString,String reminderMode) {
         context=_context;
 
-        if(!TextUtils.isEmpty(dateString)) {
+        if(reminderMode.trim().equalsIgnoreCase("once")) {
 //            Toast.makeText(context,"Single",Toast.LENGTH_SHORT).show();
             System.out.println("Remind single");
             String[] dateSplit=dateString.split("-");

@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.util.Log;
 import android.widget.Toast;
 
-public class saveFilesErrorHandler implements Thread.UncaughtExceptionHandler {
+public class saveFilesErrorHandler implements Thread.UncaughtExceptionHandler   {
 
     Context broadcasterViewer_Context;
     public saveFilesErrorHandler(Context applicationContext) {

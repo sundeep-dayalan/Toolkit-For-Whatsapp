@@ -1761,7 +1761,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                           //new code for reminder
                           if(DATA_remindMe){
                               System.out.println("Remind if");
-                              new Remainder(this,selectedItemID,DATA_Date,DATA_Time);
+                              new Remainder(this,selectedItemID,DATA_Date,DATA_Time,DATA_reminderMode);
                           }
                           //new code for reminder
 
@@ -1799,7 +1799,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                         //new code for reminder
                         if(DATA_remindMe){
                             System.out.println("Remind if");
-                            new Remainder(this,broadcastId,DATA_Date,DATA_Time);
+                            new Remainder(this,broadcastId,DATA_Date,DATA_Time,DATA_reminderMode);
                         }
                         //new code for reminder
 
@@ -1824,7 +1824,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                         //new code for reminder
                         if(DATA_remindMe){
                             System.out.println("Remind if");
-                            new Remainder(this,broadcastId,DATA_Date,DATA_Time);
+                            new Remainder(this,broadcastId,DATA_Date,DATA_Time,DATA_reminderMode);
                         }
                         //new code for reminder
 
