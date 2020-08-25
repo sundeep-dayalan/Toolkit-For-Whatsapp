@@ -33,13 +33,10 @@ public class ImageViewerActivity extends AppCompatActivity {
         setContentView(R.layout.i_activity_image_viewer);
         getWindow().setStatusBarColor(ContextCompat.getColor(ImageViewerActivity.this, R.color.black));// set status background white
 
-//        mAdView = findViewById(R.id.adView);
-//        AdRequest adRequest = new AdRequest.Builder().build();
-//        mAdView.loadAd(adRequest);
-//
-//        save=findViewById(R.id.save);
-//        share=findViewById(R.id.share);
-//
+
+        save=findViewById(R.id.save);
+        share=findViewById(R.id.share);
+
 
 
         mPhotoView = findViewById(R.id.imageviewer);

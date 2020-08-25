@@ -392,9 +392,24 @@ public class PhotoEditor implements BrushViewChangeListener {
      * @param rootView rootview of image,text and emoji
      */
     private void addViewToParent(View rootView, ViewType viewType) {
-        RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
+        /*RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.addRule(RelativeLayout.CENTER_IN_PARENT, RelativeLayout.TRUE);
+        params.addRule(RelativeLayout.CENTER_IN_PARENT, RelativeLayout.TRUE);*/
+
+        RelativeLayout.LayoutParams params;
+
+        if(rootView instanceof BrushDrawingView){
+            System.out.println("Brush::params");
+            params = new RelativeLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            params.addRule(RelativeLayout.CENTER_IN_PARENT, RelativeLayout.TRUE);
+            params.addRule(RelativeLayout.ALIGN_TOP, imgSrcId);
+            params.addRule(RelativeLayout.ALIGN_BOTTOM, imgSrcId);
+        }else{
+            params = new RelativeLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            params.addRule(RelativeLayout.CENTER_IN_PARENT, RelativeLayout.TRUE);
+        }
 
         parentView.addView(rootView, params);
         addedViews.add(rootView);
@@ -594,7 +609,7 @@ public class PhotoEditor implements BrushViewChangeListener {
             brushDrawingView.brushEraser();*/
 
 
-        ((BrushDrawingView)(addedViews.get(0))).brushEraser();
+        /*((BrushDrawingView)(addedViews.get(0))).brushEraser();
 
         for(int i=0;i<addedViews.size();i++){
             Object currentView=addedViews.get(i);
@@ -605,7 +620,19 @@ public class PhotoEditor implements BrushViewChangeListener {
                 System.out.println("Eraser:"+i);
                 ((BrushDrawingView)currentView).brushEraser();
             }
+        }*/
+
+        for(int i=addedViews.size()-1;i>=0;i--) {
+
+            Object currentView = addedViews.get(i);
+            if (currentView instanceof BrushDrawingView) {
+                System.out.println("Eraser:" + i);
+                ((BrushDrawingView) currentView).brushEraser();
+                break;
+            }
+
         }
+
     }
 
     /*private void viewUndo() {
@@ -1356,14 +1383,23 @@ public class PhotoEditor implements BrushViewChangeListener {
 
     }
 
-    void disableDrawingMode(){
+    public  void disableDrawingMode(){
         int size=addedViews.size();
-        if(size>0){
+       /* if(size>0){
             Object topView=addedViews.get(size-1);
             if(topView instanceof BrushDrawingView){
                 ((BrushDrawingView)topView).setBrushDrawingMode(false);
             }
+        }*/
+
+        for(int i=size-1;i>=0;i--) {
+            Object topView = addedViews.get(i);
+            if (topView instanceof BrushDrawingView) {
+                ((BrushDrawingView)topView).setBrushDrawingMode(false);
+            }
         }
+
+
     }
 
 

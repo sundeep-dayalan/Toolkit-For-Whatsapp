@@ -1068,6 +1068,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 mPropertiesBSFragment.show(getSupportFragmentManager(), mPropertiesBSFragment.getTag());
                 break;
             case TEXT:
+                mPhotoEditor.disableDrawingMode();
                 TextEditorDialogFragment textEditorDialogFragment = TextEditorDialogFragment.show(this);
                 textEditorDialogFragment.setOnTextEditorListener(new TextEditorDialogFragment.TextEditor() {
                     @Override
@@ -1086,12 +1087,15 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 break;
             case FILTER:
                // mTxtCurrentTool.setText(R.string.label_filter);
+                mPhotoEditor.disableDrawingMode();
                 showFilter(true);
                 break;
             case EMOJI:
+                mPhotoEditor.disableDrawingMode();
                 mEmojiBSFragment.show(getSupportFragmentManager(), mEmojiBSFragment.getTag());
                 break;
             case STICKER:
+                mPhotoEditor.disableDrawingMode();
                 mStickerBSFragment.show(getSupportFragmentManager(), mStickerBSFragment.getTag());
                 break;
         }
