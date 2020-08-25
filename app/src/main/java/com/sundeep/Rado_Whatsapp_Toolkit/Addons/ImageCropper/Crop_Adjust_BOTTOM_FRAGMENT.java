@@ -1,0 +1,139 @@
+package com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper;
+
+
+import android.content.Context;
+import android.content.DialogInterface;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.FreeHandCrop.FreeHandCropActivity;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.FreeHandCrop.SomeView;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
+import com.sundeep.Rado_Whatsapp_Toolkit.R;
+
+import java.util.Objects;
+
+public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
+
+    ImageView previewImage;
+    Bitmap bitmap;
+    TextView btn_continue,head;
+    Button adjust,redo;
+    Typeface customFont;
+
+
+    public Crop_Adjust_BOTTOM_FRAGMENT() {
+        // Required empty public constructor
+    }
+
+    @Override
+    public void onDismiss(DialogInterface dialog) {
+       // super.onDismiss(dialog);
+
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                            Bundle savedInstanceState) {
+
+
+
+        View v = inflater.inflate(R.layout.crp_activity_crop__adjust__bottom_fragment, container, false);
+        View layoutOutView=v;
+
+
+
+        if(EditImageActivity.previewForPhotoEditor)
+        {
+
+            bitmap=((EditImageActivity) Objects.requireNonNull(getContext())).stickerBitmap;
+        }else{
+
+            bitmap=((FreeHandCropActivity) getContext()).getCroppedImageBitmap();
+        }
+
+        previewImage=v.findViewById(R.id.previewImage);
+        previewImage.setImageBitmap(bitmap);
+
+        btn_continue=v.findViewById(R.id.btn_continue);
+
+        adjust=v.findViewById(R.id.adjust);
+        redo=v.findViewById(R.id.redo);
+
+        if(EditImageActivity.previewForPhotoEditor)
+        {
+            adjust.setVisibility(View.GONE);
+            redo.setText("Cancel");
+        }
+       // customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/GOTHICB.TTF");
+        customFont= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
+        head=v.findViewById(R.id.head);
+        head.setTypeface(customFont);
+
+
+
+        redo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                if(!EditImageActivity.previewForPhotoEditor)
+                {
+                    ((FreeHandCropActivity) getContext()).resetView();
+                }
+
+                dismiss();
+            }
+        });
+
+        adjust.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ((FreeHandCropActivity) getContext()).makeIntentToAdjust(bitmap);
+            }
+        });
+
+        btn_continue.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+
+                if(EditImageActivity.previewForPhotoEditor)
+                {
+                    ((EditImageActivity) getContext()).makeIntent();
+                    EditImageActivity.previewForPhotoEditor=false;
+                }
+                else{
+                    ((FreeHandCropActivity) getContext()).makeIntentToEditor(bitmap);
+                }
+            }
+        });
+
+        return  v;
+    }
+
+//    public void redo(View v)
+//    {
+//
+//    }
+//
+//    public void adjust(View v)
+//    {
+//
+//    }
+//
+//    public void continueMethod(View v)
+//    {
+//
+//    }
+}

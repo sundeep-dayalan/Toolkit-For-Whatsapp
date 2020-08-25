@@ -1,0 +1,788 @@
+<resources>
+    <string name="app_name">Toolkit</string>
+
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="title_activity_saved_stories">Saved Stories</string>
+    <string name="title_activity_recent_stories">Recent Stories</string>
+    <string name="tab_image"></string>
+    <string name="tab_video"></string>
+    <string name="share_using">Share using</string>
+    <string name="story_saved">Story Saved</string>
+    <string name="delete">Delete</string>
+    <string name="share">Share</string>
+    <string name="save">Save</string>
+    <string name="saving_failed">Saving Failed</string>
+    <string name="about">About</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="rate_now">Rate now</string>
+    <string name="rate_request_statement">Enjoying Rado! Take a moment rate us on playstore.</string>
+    <string name="rate_us">Rate Us</string>
+    <string name="help">Help</string>
+    <string name="empty_statement">Sorry, No stories found</string>
+    <string name="license">License</string>
+    <string name="license_info">License-info</string>
+    <string name="glide">Glide :</string>
+    <string name="photoview">PhotoView :</string>
+    <string name="libraries_used">Libraries Used</string>
+    <string name="send_us_mail">Mail Us</string>
+    <string name="need_help">Need Help?</string>
+    <string name="help_note">Note: You can\'t download stories before watching them in Whatsapp</string>
+    <string name="if_not_permitted">External storage permission is needed</string>
+    <string name="imageviewer_error">Oops, Some error occurred</string>
+    <string name="never_ask_again">Never ask again</string>
+    <string name="developer_info"><u>Designed and developed by Sundeep and Rathish</u></string>
+    <string name="developer_website">www.sundeepdayalan.in</string>
+
+
+
+
+
+    <string name="title_crop_gallery">Crop gallery</string>
+    <string name="title_crop">Crop</string>
+
+    <string name="title_choose_image">Open</string>
+
+    <string name="msg_crop_failed">Crop failed: %s</string>
+
+    <string name="btn_new_crop">New crop</string>
+
+    <string name="transition_view_image" translatable="false">view_image</string>
+    <string name="mi_done">Done</string>
+
+
+    <string-array name="photo_editor_emoji">
+
+        <!-- Smiles -->
+        <item>u+1f604</item>
+        <item>u+1f603</item>
+        <item>u+1f600</item>
+        <item>u+1f60a</item>
+        <item>u+263a</item>
+        <item>u+1f609</item>
+        <item>u+1f60d</item>
+        <item>u+1f618</item>
+        <item>u+1f61a</item>
+        <item>u+1f617</item>
+        <item>u+1f619</item>
+        <item>u+1f61c</item>
+        <item>u+1f61d</item>
+        <item>u+1f61b</item>
+        <item>u+1f633</item>
+        <item>u+1f601</item>
+        <item>u+1f614</item>
+        <item>u+1f60c</item>
+        <item>u+1f612</item>
+        <item>u+1f61e</item>
+        <item>u+1f623</item>
+        <item>u+1f622</item>
+        <item>u+1f602</item>
+        <item>u+1f62d</item>
+        <item>u+1f62a</item>
+        <item>u+1f625</item>
+        <item>u+1f630</item>
+        <item>u+1f605</item>
+        <item>U+1F51E</item>
+        <item>U+26A0</item>
+        <item>U+1F6B8</item>
+        <item>U+26D4</item>
+        <item>U+1F6AB</item>
+        <item>U+1F6B3</item>
+        <item>U+1F6AD</item>
+        <item>U+1F6AF</item>
+        <item>U+1F6B1</item>
+        <item>U+1F4F5</item>
+        <item>u+1f613</item>
+        <item>u+1f629</item>
+        <item>u+1f62b</item>
+        <item>u+1f628</item>
+        <item>u+1f631</item>
+        <item>u+1f620</item>
+        <item>u+1f621</item>
+        <item>u+1f624</item>
+        <item>u+1F925</item>
+        <item>u+1F910</item>
+        <item>u+1F644</item>
+        <item>u+1F927</item>
+        <item>u+1F621</item>
+        <item>u+1F480</item>
+        <!--        <item></item>-->
+        <!--        <item></item>-->
+        <!--        <item></item>-->
+        <!--        <item></item>-->
+        <!--        <item></item>-->
+
+
+        <!--People -->
+        <item>u+1f616</item>
+        <item>u+1f606</item>
+        <item>u+1f60b</item>
+        <item>u+1f637</item>
+        <item>u+1f60e</item>
+        <item>u+1f634</item>
+        <item>u+1f635</item>
+        <item>u+1f632</item>
+        <item>u+1f61f</item>
+        <item>u+1f626</item>
+        <item>u+1f627</item>
+        <item>u+1f608</item>
+        <item>u+1f47f</item>
+        <item>u+1f62e</item>
+        <item>u+1f62c</item>
+        <item>u+1f610</item>
+        <item>u+1f615</item>
+        <item>u+1f62f</item>
+        <item>u+1f636</item>
+        <item>u+1f607</item>
+        <item>u+1f60f</item>
+        <item>u+1f611</item>
+        <item>u+1f472</item>
+        <item>u+1f473</item>
+        <item>u+1f46e</item>
+        <item>u+1f477</item>
+        <item>u+1f482</item>
+        <item>u+1f476</item>
+        <item>u+1f466</item>
+        <item>u+1f467</item>
+        <item>u+1f468</item>
+        <item>u+1f469</item>
+        <item>u+1f474</item>
+        <item>u+1f475</item>
+        <item>u+1f471</item>
+        <item>u+1f47c</item>
+        <item>u+1f478</item>
+        <item>u+1f63a</item>
+        <item>u+1f638</item>
+        <item>u+1f63b</item>
+        <item>u+1f63d</item>
+        <item>u+1f63c</item>
+        <item>u+1f640</item>
+        <item>u+1f63f</item>
+        <item>u+1f639</item>
+        <item>u+1f63e</item>
+        <item>u+1f479</item>
+        <item>u+1f47a</item>
+        <item>u+1f648</item>
+        <item>u+1f649</item>
+        <item>u+1f64a</item>
+        <item>u+1f480</item>
+        <item>u+1f47d</item>
+        <item>u+1f4a9</item>
+        <item>u+1f525</item>
+        <item>u+2728</item>
+        <item>u+1f31f</item>
+        <item>u+1f4ab</item>
+        <item>u+1f4a5</item>
+        <item>u+1f4a2</item>
+        <item>u+1f4a6</item>
+        <item>u+1f4a7</item>
+        <item>u+1f4a4</item>
+        <item>u+1f4a8</item>
+        <item>u+1f442</item>
+        <item>u+1f440</item>
+        <item>u+1f443</item>
+        <item>u+1f445</item>
+        <item>u+1f444</item>
+        <item>u+1f44d</item>
+        <item>u+1f44e</item>
+        <item>u+1f44c</item>
+        <item>u+1f44a</item>
+        <item>u+270a</item>
+        <item>u+270c</item>
+        <item>u+1f44b</item>
+        <item>u+270b</item>
+        <item>u+1f450</item>
+        <item>u+1f446</item>
+        <item>u+1f447</item>
+        <item>u+1f449</item>
+        <item>u+1f448</item>
+        <item>u+1f64c</item>
+        <item>u+1f64f</item>
+        <item>u+261d</item>
+        <item>u+1f44f</item>
+        <item>u+1f4aa</item>
+        <item>u+1f6b6</item>
+        <item>u+1f3c3</item>
+        <item>u+1f483</item>
+        <item>u+1f46b</item>
+        <item>u+1f46a</item>
+        <item>u+1f46c</item>
+        <item>u+1f46d</item>
+        <item>u+1f48f</item>
+        <item>u+1f491</item>
+        <item>u+1f46f</item>
+        <item>u+1f646</item>
+        <item>u+1f645</item>
+        <item>u+1f481</item>
+        <item>u+1f64b</item>
+        <item>u+1f486</item>
+        <item>u+1f487</item>
+        <item>u+1f485</item>
+        <item>u+1f470</item>
+        <item>u+1f64e</item>
+        <item>u+1f64d</item>
+        <item>u+1f647</item>
+        <item>u+1f3a9</item>
+        <item>u+1f451</item>
+        <item>u+1f452</item>
+        <item>u+1f45f</item>
+        <item>u+1f45e</item>
+        <item>u+1f461</item>
+        <item>u+1f460</item>
+        <item>u+1f462</item>
+        <item>u+1f455</item>
+        <item>u+1f454</item>
+        <item>u+1f45a</item>
+        <item>u+1f457</item>
+        <item>u+1f3bd</item>
+        <item>u+1f456</item>
+        <item>u+1f458</item>
+        <item>u+1f459</item>
+        <item>u+1f4bc</item>
+        <item>u+1f45c</item>
+        <item>u+1f45d</item>
+        <item>u+1f45b</item>
+        <item>u+1f453</item>
+        <item>u+1f380</item>
+        <item>u+1f302</item>
+        <item>u+1f484</item>
+        <item>u+1f49b</item>
+        <item>u+1f499</item>
+        <item>u+1f49c</item>
+        <item>u+1f49a</item>
+        <item>u+2764</item>
+        <item>u+1F9E1</item>
+        <item>u+1F499</item>
+        <item>u+1F5A4</item>
+        <item>u+1f494</item>
+        <item>u+1f497</item>
+        <item>u+1f493</item>
+        <item>u+1f495</item>
+        <item>u+1f496</item>
+        <item>u+1f49e</item>
+        <item>u+1f498</item>
+        <item>u+1f48c</item>
+        <item>u+1f48b</item>
+        <item>u+1f48d</item>
+        <item>u+1f48e</item>
+        <item>u+1f464</item>
+        <item>u+1f465</item>
+        <item>u+1f4ac</item>
+        <item>u+1f463</item>
+        <item>u+1f4ad</item>
+
+        <!--  Nature-->
+        <item>u+1f436</item>
+        <item>u+1f43a</item>
+        <item>u+1f431</item>
+        <item>u+1f42d</item>
+        <item>u+1f439</item>
+        <item>u+1f430</item>
+        <item>u+1f438</item>
+        <item>u+1f42f</item>
+        <item>u+1f428</item>
+        <item>u+1f43b</item>
+        <item>u+1f437</item>
+        <item>u+1f43d</item>
+        <item>u+1f42e</item>
+        <item>u+1f417</item>
+        <item>u+1f435</item>
+        <item>u+1f412</item>
+        <item>u+1f434</item>
+        <item>u+1f411</item>
+        <item>u+1f418</item>
+        <item>u+1f43c</item>
+        <item>u+1f427</item>
+        <item>u+1f426</item>
+        <item>u+1f424</item>
+        <item>u+1f425</item>
+        <item>u+1f423</item>
+        <item>u+1f414</item>
+        <item>u+1f40d</item>
+        <item>u+1f422</item>
+        <item>u+1f41b</item>
+        <item>u+1f41d</item>
+        <item>u+1f41c</item>
+        <item>u+1f41e</item>
+        <item>u+1f40c</item>
+        <item>u+1f419</item>
+        <item>u+1f41a</item>
+        <item>u+1f420</item>
+        <item>u+1f41f</item>
+        <item>u+1f42c</item>
+        <item>u+1f433</item>
+        <item>u+1f40b</item>
+        <item>u+1f404</item>
+        <item>u+1f40f</item>
+        <item>u+1f400</item>
+        <item>u+1f403</item>
+        <item>u+1f405</item>
+        <item>u+1f407</item>
+        <item>u+1f409</item>
+        <item>u+1f40e</item>
+        <item>u+1f410</item>
+        <item>u+1f413</item>
+        <item>u+1f415</item>
+        <item>u+1f416</item>
+        <item>u+1f401</item>
+        <item>u+1f402</item>
+        <item>u+1f432</item>
+        <item>u+1f421</item>
+        <item>u+1f40a</item>
+        <item>u+1f42b</item>
+        <item>u+1f42a</item>
+        <item>u+1f406</item>
+        <item>u+1f408</item>
+        <item>u+1f429</item>
+        <item>u+1f43e</item>
+        <item>u+1f490</item>
+        <item>u+1f338</item>
+        <item>u+1f337</item>
+        <item>u+1f340</item>
+        <item>u+1f339</item>
+        <item>u+1f33b</item>
+        <item>u+1f33a</item>
+        <item>u+1f341</item>
+        <item>u+1f343</item>
+        <item>u+1f342</item>
+        <item>u+1f33f</item>
+        <item>u+1f33e</item>
+        <item>u+1f344</item>
+        <item>u+1f335</item>
+        <item>u+1f334</item>
+        <item>u+1f332</item>
+        <item>u+1f333</item>
+        <item>u+1f330</item>
+        <item>u+1f331</item>
+        <item>u+1f33c</item>
+        <item>u+1f310</item>
+        <item>u+1f31e</item>
+        <item>u+1f31d</item>
+        <item>u+1f31a</item>
+        <item>u+1f311</item>
+        <item>u+1f312</item>
+        <item>u+1f313</item>
+        <item>u+1f314</item>
+        <item>u+1f315</item>
+        <item>u+1f316</item>
+        <item>u+1f317</item>
+        <item>u+1f318</item>
+        <item>u+1f31c</item>
+        <item>u+1f31b</item>
+        <item>u+1f319</item>
+        <item>u+1f30d</item>
+        <item>u+1f30e</item>
+        <item>u+1f30f</item>
+        <item>u+1f30b</item>
+        <item>u+1f30c</item>
+        <item>u+1f320</item>
+        <item>u+2b50</item>
+        <item>u+2600</item>
+        <item>u+26c5</item>
+        <item>u+2601</item>
+        <item>u+26a1</item>
+        <item>u+2614</item>
+        <item>u+2744</item>
+        <item>u+26c4</item>
+        <item>u+1f300</item>
+        <item>u+1f301</item>
+        <item>u+1f308</item>
+        <item>u+1f30a</item>
+
+        <!--Places-->
+        <item>u+1f3e0</item>
+        <item>u+1f3e1</item>
+        <item>u+1f3eb</item>
+        <item>u+1f3e2</item>
+        <item>u+1f3e3</item>
+        <item>u+1f3e5</item>
+        <item>u+1f3e6</item>
+        <item>u+1f3ea</item>
+        <item>u+1f3e9</item>
+        <item>u+1f3e8</item>
+        <item>u+1f492</item>
+        <item>u+26ea</item>
+        <item>u+1f3ec</item>
+        <item>u+1f3e4</item>
+        <item>u+1f307</item>
+        <item>u+1f306</item>
+        <item>u+1f3ef</item>
+        <item>u+1f3f0</item>
+        <item>u+26fa</item>
+        <item>u+1f3ed</item>
+        <item>u+1f5fc</item>
+        <item>u+1f5fe</item>
+        <item>u+1f5fb</item>
+        <item>u+1f304</item>
+        <item>u+1f305</item>
+        <item>u+1f303</item>
+        <item>u+1f5fd</item>
+        <item>u+1f309</item>
+        <item>u+1f3a0</item>
+        <item>u+1f3a1</item>
+        <item>u+26f2</item>
+        <item>u+1f3a2</item>
+        <item>u+1f6a2</item>
+        <item>u+26f5</item>
+        <item>u+1f6a4</item>
+        <item>u+1f6a3</item>
+        <item>u+2693</item>
+        <item>u+1f680</item>
+        <item>u+2708</item>
+        <item>u+1f4ba</item>
+        <item>u+1f681</item>
+        <item>u+1f682</item>
+        <item>u+1f68a</item>
+        <item>u+1f689</item>
+        <item>u+1f69e</item>
+        <item>u+1f686</item>
+        <item>u+1f684</item>
+        <item>u+1f685</item>
+        <item>u+1f688</item>
+        <item>u+1f687</item>
+        <item>u+1f69d</item>
+        <item>u+1f68b</item>
+        <item>u+1f683</item>
+        <item>u+1f68e</item>
+        <item>u+1f68c</item>
+        <item>u+1f68d</item>
+        <item>u+1f699</item>
+        <item>u+1f698</item>
+        <item>u+1f697</item>
+        <item>u+1f695</item>
+        <item>u+1f696</item>
+        <item>u+1f69b</item>
+        <item>u+1f69a</item>
+        <item>u+1f6a8</item>
+        <item>u+1f693</item>
+        <item>u+1f694</item>
+        <item>u+1f692</item>
+        <item>u+1f691</item>
+        <item>u+1f690</item>
+        <item>u+1f6b2</item>
+        <item>u+1f6a1</item>
+        <item>u+1f69f</item>
+        <item>u+1f6a0</item>
+        <item>u+1f69c</item>
+        <item>u+1f488</item>
+        <item>u+1f68f</item>
+        <item>u+1f3ab</item>
+        <item>u+1f6a6</item>
+        <item>u+1f6a5</item>
+        <item>u+1f6a7</item>
+        <item>u+1f530</item>
+        <item>u+26fd</item>
+        <item>u+1f3ee</item>
+        <item>u+1f3b0</item>
+        <item>u+2668</item>
+        <item>u+1f5ff</item>
+        <item>u+1f3aa</item>
+        <item>u+1f3ad</item>
+        <item>u+1f4cd</item>
+        <item>u+1f6a9</item>
+
+        <!--        misc-->
+        <item>u+1F4AF</item>
+        <item>u+1F4A3</item>
+        <item>u+1F4A4</item>
+        <item>u+1F44B</item>
+        <item>u+1F91A</item>
+        <item>u+1F590</item>
+        <item>u+270B</item>
+        <item>u+1F596</item>
+        <item>U+1F9B7</item>
+        <item>U+1F9B4</item>
+        <item>U+1F445</item>
+
+        <item>U+1F50B</item>
+        <item>U+1F4BB</item>
+        <item>U+1F5A5</item>
+        <item>U+1F5A8</item>
+        <item>U+2328</item>
+        <item>U+1F5B1</item>
+        <item>U+1F5B2</item>
+        <item>U+1F4BE</item>
+        <item>U+1F3B5</item>
+        <item>U+1F3B6</item>
+
+        <item>U+1F3D4</item>
+        <item>U+26F0</item>
+        <item>U+1F30B</item>
+        <item>U+1F5FB</item>
+        <item>U+1F3D5</item>
+        <item>U+1F3D6</item>
+        <item>U+1F3DC</item>
+        <item>U+1F3DD</item>
+        <item>U+1F3DE</item>
+
+        <item>U+1F37E</item>
+        <item>U+1F377</item>
+        <item>U+1F378</item>
+        <item>U+1F354</item>
+        <item>U+1F379</item>
+        <item>U+1F37A</item>
+        <item>U+1F37B</item>
+        <item>U+1F942</item>
+        <item>U+1F943</item>
+        <item>U+1F382</item>
+        <item>U+1F368</item>
+
+        <item>U+1F347</item>
+        <item>U+1F348</item>
+        <item>U+1F349</item>
+        <item>U+1F34A</item>
+        <item>U+1F34B</item>
+        <item>U+1F34C</item>
+        <item>U+1F34D</item>
+        <item>U+1F96D</item>
+        <item>U+1F34E</item>
+        <item>U+1F34F</item>
+        <item>U+1F350</item>
+        <item>U+1F351</item>
+        <item>U+1F965</item>
+        <item>U+1F951</item>
+        <item>U+1F346</item>
+        <item>U+1F954</item>
+        <item>U+1F955</item>
+        <item>U+1F33D</item>
+        <item>U+1F96C</item>
+        <item>U+1F344</item>
+        <item>U+1F95C</item>
+
+
+    </string-array>
+
+    <string name="label_brush">Brush</string>
+    <string name="label_emoji">Emoji</string>
+    <string name="label_sticker">Sticker</string>
+    <string name="label_eraser">Eraser</string>
+    <string name="label_eraser_mode">Eraser Mode</string>
+    <string name="label_text">Text</string>
+    <string name="label_filter">Filter</string>
+    <string name="label_adjust">Adjust</string>
+    <string name="msg_save_image">Are you want to exit without saving image ?</string>
+    <string name="app_intent_name">PhotoEditor</string>
+    <string name="msg_save_image_to_share">Please save image to share</string>
+    <string name="msg_share_image">Share Image</string>>
+
+    <!--    Whatsapp Stickers-->
+
+    <string name="tray_image_content_description">Sticker Pack Tray Image</string>
+    <string name="more_info_button">More info about sticker pack</string>
+    <string name="add_to_whatsapp">Add to WhatsApp</string>
+    <string name="add_button_content_description">Add sticker pack to WhatsApp</string>
+    <string name="title_activity_sticker_packs_list">Sticker Packs</string>
+    <string name="dot">•</string>
+    <string name="title_activity_sticker_pack_details_single_pack">Sticker Pack</string>
+    <string name="title_activity_sticker_pack_details_multiple_pack">Sticker details</string>
+    <string name="title_activity_sticker_pack_info">Info</string>
+    <string name="view_webpage">View webpage</string>
+    <string name="send_email">Send email</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="error_adding_sticker_pack">Could not add this sticker pack. Please install the latest version of
+        WhatsApp before adding sticker pack
+    </string>
+    <string name="error_message">Error: %s \nSee logcat for stack trace.</string>
+    <string name="title_validation_error">Error with the pack</string>
+    <string name="info_screen_tray_icon">Tray icon</string>
+    <string name="details_pack_already_added">Sticker pack added to WhatsApp</string>
+    <string name="info_send_email_to_prompt">Send email with</string>
+    <string name="add_pack_fail_prompt_update_whatsapp">Sticker pack not added. If you\'d like to add it, make sure you
+        update to the latest version of WhatsApp.
+    </string>
+    <string name="add_pack_fail_prompt_update_play_link">Update</string>
+    <string name="cannot_find_play_store">Google Play is not installed on the device.</string>
+
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_new_sticker_pack">New sticker pack</string>
+
+    <!-- Strings related to NewStickerPackActivity -->
+    <string name="prompt_name">Name</string>
+    <string name="prompt_author">Author</string>
+    <string name="create_sticker_pack">Select images</string>
+    <string name="create_sticker_button">Create sticker</string>
+
+    <!--Background remover -->
+    <string name="intro_magic_title">Automatic background clearing</string>
+    <string name="intro_manual_title">Manual background clearing</string>
+    <string name="intro_zoom_title">Zooming and Moving the picture</string>
+    <string name="intro_magic_description">Use the Magic Wand tool and touch parts of the background you want to erase
+    </string>
+    <string name="intro_manual_description">Use the Pencil tool to erase the background dragging your finger around the
+        screen
+    </string>
+    <string name="intro_zoom_description">Use the Magnifier tool to Zoom in/out so you can make better cuts</string>
+    <string name="intro_label">Quick look</string>
+    <string name="image_chooser_message">Choose an image to cut</string>
+
+
+    <string name="action_settings">Settings</string>
+    <string name="share_pack">Share Pack</string>
+    <string name="delete_pack">Delete Pack</string>
+    <string name="share_button_content_description">Share sticker pack to other users</string>
+
+
+    <!-- Title of the sticker pack list activity page in case the app contains multiple sticker packs, the singular string will be used when there is only one pack in the app -->
+    <plurals name="title_activity_sticker_packs_list">
+        <item quantity="one">Sticker Pack</item>
+        <item quantity="other">Sticker Packs</item>
+    </plurals>
+    <string name="license_agreement">License agreement</string>
+
+
+    <!--    <string name="insta_downloader_desc">Download Instagram posts and videos and repost them on WhatsApp and other social medias</string>-->
+    <string name="insta_downloader_desc">Download Instagram posts and videos and share them on social medias</string>
+
+    <string name="share_with_whatsapp_desc">Video will be automatically trimmed into multiple parts while sharing with whatsApp</string>
+    <string name="share_with_whatsapp_head">Whats stops you? Try this</string>
+
+    <!--    <string name="my_downloads"><u>My downloads</u></string>-->
+
+    <string name="my_downloads">View downloads</string>
+
+    <string name="some_error">Something went wrong</string>
+
+    <string name="redirect_url">https://instagram.com/</string>
+
+
+    <!--    Stories-->
+
+
+
+    <string name="base_url">https://api.instagram.com/</string>
+    <string name="get_user_info_url">https://api.instagram.com/v1/users/self/?access_token=</string>
+
+
+    <string name="username_cant_empty">Username field can\'t be empty.</string>
+    <string name="password_cant_empty">Password field can\'t be empty.</string>
+
+
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+
+    <string name="blank_iv">Search Instagtam username to display profile picture</string>
+    <string name="no_profs">No profile pics saved yet</string>
+    <string name="error_loading_instagram_log_in_page">Error loading Instagram Log in page</string>
+    <string name="no_ig_ers_favorited_yet">No Favorite stories yet</string>
+    <string name="user_icon">user_icon</string>
+    <string name="log_out">Log out</string>
+    <string name="logout">Log out</string>
+    <string name="sign_out_warning">Are you sure you want to Log out?</string>
+    <string name="no_saved_stories_found">No saved stories found</string>
+    <string name="tap_on_save_on_images_videos_to_save_them">Tap on save on Images/Videos to save them</string>
+    <string name="error_loading_instagram_stories">Something went wrong</string>
+    <string name="please_check_internet_connection_then_tap_refresh">No Internet Connectivity</string>
+    <string name="error_loading_favorite_instagram_stories">Error loading favorite Instagram stories</string>
+    <string name="tap_on_user_icon_in_stories_feed_to_set_favorites">Tap on user icon in stories feed to set favorites</string>
+    <string name="refresh">Please check internet connection then refresh</string>
+    <string name="no_fave_stories">No fave Instagram stories found</string>
+    <string name="search_users">search users</string>
+    <string name="no_search_history_found">No search history found</string>
+    <string name="clear_history">Clear history</string>
+    <string name="no_stories">No stories found</string>
+    <string name="default_notification_channel_id">default_notif_channel</string>
+    <string name="tap_on_search_icon_to_search_users">Tap on search icon to search users</string>
+
+
+
+    <string name="msg_rationale">Please provide permission so that you can …</string>
+    <string name="txt_info">Info</string>
+    <string name="txt_warning">Warning</string>
+
+
+    <string name="download_profile_photo">1. Open the InstaSaver App.\n\n
+2. Go to Navigation bar. click on \"Download Profile Pic\"\n\n
+3. Enter username of the person you want to download profile photo of.\n\n
+4. Click on "Get" button.\n\n
+5. After that bottom right corner you will find 3 icons(Share, Download, Repost).\n\n
+6. Click on Download button to save the profile picture.\n\n
+7.Click on Repost button to repost on Instagram.\n\n
+8.Click on Share button to share on all the available platform.\n\n</string>
+
+
+    <string name="download_stories">1. Open InstaSaver App.\n\n
+2. Screen will open  conatining stories of people you follow or  you can also search any instagram user.\n\n
+3. After clicking on story. you will find all stories of that person.\n\n
+4. You can download, Repost and Share as well Bookmark your favorite stories.\n\n</string>
+
+
+    <string name="download_post">1. Open the Instagram app.\n\n
+2. Click three dots icon on the top right corner of the person\'s post. Once open click on \"Copy \" option.\n\n
+3. Now open InstaSaver App.\n\n
+Go to navigation bar. Click on \"Download Post\".\n\n
+4. Paste the copied URL in the past URL dialogue box.\n\n
+5. Click on \"Download\" button to save the post.\n\n</string>
+
+    <string name="download_igtv">1. Open the Instagram app.\n\n
+2. Go to IGTV Videos and open any video you want to download.\n\n
+3. Click on three dots icon in the bottom of Video. Once open click on "Copy link" option.\n\n
+4. Now open InstaSaver App.\n\n
+5. Go to navigation bar. Click on "Download IGTV Videos".\n\n
+6. Paste the copied URL in the past URL dialogue box..\n\n
+7. Click on "Download" button to save the post..\n\n
+    </string>
+    <string name="lbl_how_to_use">How to use</string>
+
+    <string name="lbl_download_profile_image">Download Profile Pic</string>
+    <string name="lbl_download_history">Download History</string>
+    <string name="how_to_download_igtv_videos_on_instasaver">How to Download IGTV Videos on InstaSaver ?</string>
+
+
+    <!--    Stories-->
+
+    <!--    noteForNotification-->
+    <!--    <string name="noteForNotification"><u>Note:</u> Notification service couldn\'t be provided when the application is-->
+    <!--        force stopped or removed from recent apps since battery optimizer will destroy our services.</string>-->
+
+    <string name="noteForNotification_general">\u26A0 <u>Note:</u> For some handsets, notification service couldn\'t be provided when the application is
+        force stopped or removed from recent apps since battery optimizer will destroy our services.
+        <a href="https://dontkillmyapp.com/">Get help to resolve this issue</a></string>
+
+    <string name="noteForNotification">\u26A0 <u>Note:</u> If permission is not granted, notification service couldn\'t be provided when the application is
+        force stopped or removed from recent apps since battery optimizer will destroy our services.
+        <a href="https://dontkillmyapp.com/">Get help to resolve this issue</a></string>
+
+    <string name="autoStartHelperWebsite">https://dontkillmyapp.com/</string>
+
+    <string name="autoStarthead">Reminders help sharing timely broadcasts</string>
+    <string name="autoStartDesc">Allow/Whitelist Toolkit to send you broadcast reminders. Ignore if you already granted it.</string>
+    <!--    <string name="save_txt"><u>Save</u></string>-->
+    <!--    <string name="cancel_txt"><u>Cancel</u></string>-->
+
+    <string name="save_txt">Save</string>
+    <string name="cancel_txt">Cancel</string>
+    <string name="allow_str">Allow »</string>
+
+    <string name="noteForAddBroadcaster_STATUS">Organize your photos, videos, and share them daily or on specific dates. Set reminders for your timely WhatsApp status. Sharing social media marketing status will become an ease.</string>
+
+    <!--    <string name="AutostartNotSupported">Handset not supported\n\n-->
+    <!--        Try enabling Autostart, Notification permission and disabling battery saver in Settings</string>-->
+
+    <string name="AutostartNotSupported"><h1 style="text-align:center;">Handset not supported</h1>\n\n
+        Try enabling Autostart, Notification permission and disabling battery saver in Settings</string>
+
+    <string name="backup_head">Backup your files \nto Google drive</string>
+
+    <string name="backup_note_positive">Files are safe</string>
+
+    <string name="backup_note_inProgess">Backup in progress..</string>
+
+    <string name="backup_note_negative">Action required!</string>
+
+    <string name="signin_note_negative">Signin required!</string>
+
+
+    <string name="noteForGoogleDrive_general">\u26A0 <u>Note:</u> During broadcaster backup, only media files will be backup-ed and stored in Google drive. Captions and text messages can\'t be backup-ed. Files are safe in cloud storage and rely on Google security.</string>
+    <string name="quick_access_desc">Add your WhatsApp contacts and groups to share broadcast content in just a click. Organize them using folders.</string>
+    <string name="new_folder"><b>+</b> New folder</string>
+    <string name="search_result_template">\"Search results for \"</string>
+    <string name="autostart_permission_service_desc">Allow app to run in background</string>
+
+    <string name="supershare_description"><u>(Recommended for WhatsApp only)</u> \nWhy supershare? If your broadcast contents contain text messages and media files with the caption, supershare helps you in that case.</string>
+    <string name="widget_permission_desc">Allow display over the apps</string>
+
+
+</resources>

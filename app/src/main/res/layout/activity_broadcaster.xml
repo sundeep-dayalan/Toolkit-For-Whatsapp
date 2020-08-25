@@ -1,0 +1,852 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    android:id="@+id/rootLayout"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:fab="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF"
+    tools:context=".activity.Broadcaster.Broadcaster">
+
+    <RelativeLayout
+        android:gravity="top"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/back"
+            android:onClick="goBack"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/back"/>
+        <TextView
+            android:layout_centerHorizontal="true"
+            android:id="@+id/header_text"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:textSize="20sp"
+            android:text="BROADCASTER"/>
+
+        <TextView
+            android:onClick="openBroadcasterSettings"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:background="@drawable/settings_black"
+            android:layout_marginEnd="20dp"/>
+
+
+    </RelativeLayout>
+<!--    header-->
+
+    <RelativeLayout
+        android:id="@+id/broadcaster_Listview"
+        android:visibility="visible"
+        android:layout_below="@id/header"
+        android:layout_width="match_parent"
+        android:layout_marginTop="10dp"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:visibility="visible"
+            android:id="@+id/searchLayout"
+            android:layout_width="match_parent"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:background="@drawable/search_edit_text_bg"
+            android:layout_height="40dp"
+            android:focusable="true"
+            android:focusableInTouchMode="true">
+
+            <TextView
+                android:id="@+id/search_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:background="@drawable/search_semidark"
+                android:layout_centerVertical="true"
+                android:alpha="200"
+                android:layout_alignParentLeft="true"
+                android:layout_marginLeft="15dp"/>
+
+            <EditText
+                android:id="@+id/search_category_ET"
+                android:layout_toEndOf="@id/search_icon"
+                android:layout_toStartOf="@id/category_icon_search"
+                android:layout_centerVertical="true"
+                android:layout_width="0dp"
+                android:gravity="center_vertical"
+                android:hint="Search broadcast"
+                android:backgroundTint="#00000000"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                />
+
+            <TextView
+                android:id="@+id/category_icon_search"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:background="@drawable/category_tag_icon_search"
+                android:layout_centerVertical="true"
+                android:layout_alignParentRight="true"
+                android:layout_marginEnd="15dp"/>
+
+            <com.chivorn.smartmaterialspinner.SmartMaterialSpinner
+                android:id="@+id/searchCategory_Dropdown"
+                android:visibility="visible"
+                android:layout_width="60dp"
+                android:layout_height="match_parent"
+                android:layout_centerVertical="true"
+                android:layout_alignParentRight="true"
+                app:smsp_floatingLabelColor="#B7BDBF"
+                app:smsp_hintSize="18sp"
+                app:smsp_hintColor="#000"
+                app:smsp_itemColor="#512DA8"
+                app:smsp_itemListColor="#000"
+                app:smsp_itemListHintBackgroundColor="#808080"
+                app:smsp_itemListHintColor="#FFFFFF"
+                app:smsp_multilineError="false"
+                app:smsp_selectedItemListColor="#008EB5"
+                app:smsp_isSearchable="true"
+                app:smsp_searchTextColor="#000"
+                app:smsp_searchHeaderText="Search Category"
+                app:smsp_searchHeaderBackgroundColor="#008EB5"
+                app:smsp_isReSelectable="true"
+                app:smsp_arrowColor="#00000000"
+                app:smsp_underlineColor="#00000000"/>
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:visibility="gone"
+            android:layout_marginTop="-10dp"
+            android:layout_marginBottom="-15dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="10dp"
+            android:id="@+id/categorySearch_Info"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:layout_below="@id/searchLayout">
+
+            <TextView
+                android:id="@+id/categorySearch_Info_TV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="30dp"
+                android:layout_alignParentStart="true"
+                android:text="Showing results for TEST"
+                android:textColor="#9A8F8F"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:onClick="closeCategoryFilter"
+                android:layout_alignParentRight="true"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_marginEnd="10dp"
+                android:layout_centerVertical="true"
+                android:background="@drawable/category_close_semidark"/>
+
+        </RelativeLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never"
+            android:orientation="vertical"
+            android:layout_marginTop="10dp"
+            android:layout_below="@id/categorySearch_Info"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+
+    </RelativeLayout>
+<!--    broadcast list-->
+
+
+<!--    new/update broadcaster form-->
+    <RelativeLayout
+        android:visibility="gone"
+        android:id="@+id/createNew_Broadcaster_SV"
+        android:layout_width="match_parent"
+        android:background="#FFF"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+
+        <RelativeLayout
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="20dp"
+            android:id="@+id/cancel_save_RL"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:onClick="saveBroadcaster"
+                android:id="@+id/save_broadcaster"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
+                android:layout_alignParentRight="true"
+                android:layout_marginRight="20dp"
+                android:gravity="center_horizontal |center_vertical"
+                android:text="@string/save_txt"
+                android:textSize="18sp"
+                android:background="@drawable/cancel_save_bg_item"
+                android:textStyle="bold"
+                android:padding="10dp"
+                android:textColor="#008EB5"/>
+
+            <TextView
+                android:onClick="cancelBroadcaster"
+                android:id="@+id/cancel_broadcaster"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
+                android:gravity="center_horizontal|center_vertical"
+                android:layout_alignParentStart="true"
+                android:background="@drawable/cancel_save_bg_item"
+                android:layout_marginStart="20dp"
+                android:text="@string/cancel_txt"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:padding="10dp"
+                android:textColor="#008EB5"/>
+        </RelativeLayout>
+
+
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:scrollbars="none"
+            android:overScrollMode="never"
+            android:layout_marginTop="20dp"
+            android:layout_below="@+id/cancel_save_RL"
+            android:layout_height="wrap_content">
+            <RelativeLayout
+                android:onClick="clearFocusEditText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@id/header"
+                android:layout_marginLeft="20dp"
+                android:background="#FFF">
+
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+
+                    android:layout_marginTop="20dp"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/details_head"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Details"
+                        android:textColor="#000"
+                        android:textSize="20sp"/>
+
+                    <com.rengwuxian.materialedittext.MaterialEditText
+                        android:id="@+id/broadcaster_name_ET"
+                        android:layout_width="match_parent"
+                        android:layout_marginRight="20dp"
+                        android:layout_height="wrap_content"
+                        android:hint="Name"
+                        app:met_typeface="fonts/googlesans_regular.ttf"
+                        app:met_floatingLabel="highlight"
+                        android:maxLines="1"
+                        android:maxLength="35"
+                        app:met_maxCharacters="35"
+                        app:met_minCharacters="1"
+                        app:met_underlineColor="#008EB5"
+                        app:met_primaryColor="#008EB5"
+                        app:met_floatingLabelTextColor="#000"
+                        android:layout_marginTop="15dp"
+                        app:met_helperText="Broadcast Name" />
+
+                    <com.rengwuxian.materialedittext.MaterialEditText
+                        android:visibility="gone"
+                        android:id="@+id/broadcaster_desc_ET"
+                        android:layout_width="match_parent"
+                        android:layout_marginRight="20dp"
+                        android:layout_height="wrap_content"
+                        android:hint="New Category"
+                        app:met_typeface="fonts/googlesans_regular.ttf"
+                        android:maxLines="1"
+                        android:maxLength="20"
+                        app:met_floatingLabel="highlight"
+                        app:met_maxCharacters="20"
+                        android:layout_marginTop="10dp"
+                        app:met_minCharacters="1"
+                        app:met_underlineColor="#008EB5"
+                        app:met_primaryColor="#008EB5"
+                        app:met_floatingLabelTextColor="#000"
+                        app:met_helperText="New category for your broadcast" />
+
+
+                    <com.chivorn.smartmaterialspinner.SmartMaterialSpinner
+                        android:layout_marginRight="20dp"
+                        android:id="@+id/category_Dropdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:smsp_errorText="Example: Business, Advertisement, Birthday"
+                        app:smsp_floatingLabelColor="#B7BDBF"
+                        app:smsp_floatingLabelText="Category"
+                        android:layout_marginTop="15dp"
+                        app:smsp_hint="Category"
+                        app:smsp_hintSize="18sp"
+                        app:smsp_hintColor="#000"
+                        app:smsp_itemColor="#512DA8"
+                        app:smsp_itemListColor="#000"
+                        app:smsp_itemListHintBackgroundColor="#808080"
+                        app:smsp_itemListHintColor="#FFFFFF"
+                        app:smsp_multilineError="false"
+                        app:smsp_selectedItemListColor="#008EB5"
+                        app:smsp_isSearchable="true"
+                        app:smsp_searchTextColor="#000"
+                        app:smsp_searchHeaderText="Search Category"
+                        app:smsp_searchHeaderBackgroundColor="#008EB5"
+                        app:smsp_underlineColor="#2A3F8C"/>
+
+                    <!--                <Spinner-->
+                    <!--                    android:layout_width="match_parent"-->
+                    <!--                    android:layout_height="wrap_content"/>-->
+
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginRight="20dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/notification_head"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Reminder"
+                            android:textColor="#000"
+                            android:textSize="20sp"/>
+
+                        <RelativeLayout
+                            android:visibility="gone"
+                            android:id="@+id/once_repeat_RL"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center_vertical"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:onClick="Once_OR_Repeat"
+                                android:layout_toLeftOf="@id/down"
+                                android:id="@+id/once_repeat_TV"
+                                android:layout_width="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_height="wrap_content"
+                                android:text="Once"
+
+                                android:textSize="18sp"/>
+                            <TextView
+                                android:onClick="Once_OR_Repeat"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+                                android:id="@+id/down"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/ic_arrow_drop"/>
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+                    <CheckBox
+                        android:id="@+id/show_reminder_checkBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Show reminders"
+                        android:saveEnabled="true"
+                        android:textColor="#000"
+                        android:layout_marginTop="20dp"/>
+
+                    <LinearLayout
+                        android:visibility="gone"
+                        android:id="@+id/time_date_LL"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        android:layout_gravity="center_horizontal"
+                        android:gravity="center_horizontal"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginRight="20dp"
+                        android:layout_marginLeft="10dp"
+                        android:orientation="horizontal">
+
+
+
+                        <androidx.cardview.widget.CardView
+                            android:onClick="openDatePicker"
+                            android:id="@+id/date_card"
+                            android:layout_width="70dp"
+                            android:layout_height="90dp"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            card_view:cardCornerRadius="10dp"
+                            android:backgroundTint="#008EB5"
+                            android:layout_centerVertical="true">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerHorizontal="true"
+                                    android:layout_centerVertical="true"
+                                    android:orientation="vertical">
+
+
+                                    <TextView
+                                        android:id="@+id/day"
+                                        android:gravity="center_horizontal"
+                                        android:layout_gravity="center_horizontal"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="25"
+                                        android:textSize="22sp"
+                                        android:textColor="#FFF"/>
+
+                                    <TextView
+                                        android:id="@+id/month"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="JANUARY"
+                                        android:textSize="12sp"
+                                        android:maxLines="1"
+                                        android:paddingRight="5dp"
+                                        android:paddingLeft="5dp"
+                                        android:textAllCaps="true"
+                                        android:layout_marginTop="5dp"
+                                        android:layout_gravity="center_horizontal"
+                                        android:textColor="#C9FFFFFF"/>
+
+                                    <TextView
+                                        android:id="@+id/year"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textSize="10sp"
+                                        android:maxLines="1"
+                                        android:paddingRight="5dp"
+                                        android:paddingLeft="5dp"
+                                        android:layout_marginTop="5dp"
+                                        android:layout_gravity="center_horizontal"
+                                        android:textColor="#C9FFFFFF"/>
+
+                                </LinearLayout>
+
+
+
+
+                            </RelativeLayout>
+
+
+                        </androidx.cardview.widget.CardView>
+
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_marginLeft="20dp"
+                            android:layout_height="wrap_content">
+
+                            <androidx.cardview.widget.CardView
+                                android:onClick="openTimePicker"
+                                android:id="@+id/time_card"
+                                android:layout_width="70dp"
+                                android:layout_height="90dp"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginBottom="10dp"
+                                card_view:cardCornerRadius="10dp"
+                                android:backgroundTint="#008EB5"
+                                android:layout_centerHorizontal="true"
+                                android:layout_centerVertical="true">
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent">
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_centerHorizontal="true"
+                                        android:layout_centerVertical="true"
+                                        android:orientation="vertical">
+
+
+                                        <TextView
+                                            android:id="@+id/time"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="19:45"
+                                            android:textSize="22sp"
+                                            android:textColor="#FFF"/>
+
+                                        <TextView
+                                            android:id="@+id/time_desc"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="PM"
+                                            android:textSize="12sp"
+                                            android:layout_marginTop="10dp"
+                                            android:layout_gravity="center_horizontal"
+                                            android:textColor="#C9FFFFFF"/>
+
+                                    </LinearLayout>
+
+
+
+
+                                </RelativeLayout>
+
+
+                            </androidx.cardview.widget.CardView>
+
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="20dp"
+                        android:gravity="center_horizontal"
+                        android:layout_gravity="center_horizontal">
+
+                        <com.dpro.widgets.WeekdaysPicker
+                            android:visibility="gone"
+                            android:layout_marginBottom="20dp"
+                            android:id="@+id/weekdays"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:full_size="false"
+                            app:text_unselected_color="#FFF"
+                            app:text_color="#FFF"
+                            app:highlight_color="#008EB5"
+                            app:sunday_first_day="false" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:onClick="openAutostartHelperWebsite"
+                        android:layout_below="@id/autoStart_desc_RL"
+                        android:visibility="gone"
+                        android:id="@+id/general_note_for_notification_service"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:textSize="10sp"
+                        android:textColor="#887B7B"
+                        android:text="@string/noteForNotification_general"/>
+
+
+
+                    <RelativeLayout
+                        android:visibility="gone"
+                        android:id="@+id/autostart_RL"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="20dp"
+                        android:background="#FFFFFF"
+                        android:layout_marginTop="20dp">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/autoStart_Head"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="start"
+                            android:textColor="#000"
+                            android:textSize="20dp"
+                            android:maxLines="1"
+                            app:minTextSize="12dp"
+                            android:paddingRight="20dp"
+                            android:text="@string/autoStarthead"/>
+                        
+                        <RelativeLayout
+                            android:id="@+id/autoStart_desc_RL"
+                            android:layout_marginTop="20dp"
+                            android:layout_below="@id/autoStart_Head"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/autoStart_desc"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="start"
+                                android:textColor="#9E9595"
+                                android:layout_alignParentLeft="true"
+                                android:textSize="14dp"
+                                android:maxLines="3"
+                                app:minTextSize="10dp"
+                                android:paddingRight="20dp"
+                                android:layout_marginRight="20dp"
+                                android:layout_toLeftOf="@id/allowAutostart_Btn_TV"
+                                android:text="@string/autoStartDesc"/>
+
+                            <TextView
+                                android:onClick="getAutostartPermission"
+                                android:layout_centerVertical="true"
+                                android:id="@+id/allowAutostart_Btn_TV"
+                                android:layout_width="80dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/cancel_save_bg_item"
+                                android:text="@string/allow_str"
+                                android:textSize="16dp"
+                                android:gravity="center_vertical |center_horizontal"
+                                android:textColor="#008EB5"
+                                android:layout_alignParentRight="true"/>
+
+
+                        </RelativeLayout>
+
+                        <TextView
+                            android:onClick="openAutostartHelperWebsite"
+                            android:layout_below="@id/autoStart_desc_RL"
+                            android:visibility="visible"
+                            android:id="@+id/note_for_notification_service"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:textSize="10sp"
+                            android:textColor="#887B7B"
+                            android:text="@string/noteForNotification"/>
+
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/Backup_head"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Google Drive Backup"
+                        android:layout_marginTop="20dp"
+                        android:textColor="#000"
+                        android:textSize="20sp"/>
+
+                    <CheckBox
+                        android:id="@+id/autoBackupCheckBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Auto Backup"
+                        android:textColor="#000"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="100dp"/>
+
+
+
+
+
+
+
+                </LinearLayout>
+
+
+
+            </RelativeLayout>
+        </ScrollView>
+
+
+    </RelativeLayout>
+
+    <!--    new/update broadcaster form-->
+
+
+<!--    no broadcasts found-->
+    <RelativeLayout
+        android:visibility="gone"
+        android:id="@+id/addBroadcaster_Layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/header"
+        android:background="#FFF">
+
+        <TextView
+            android:id="@+id/add_broadcaster_thumb"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:background="@drawable/add_broadcaster_thumb"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="100dp"/>
+
+        <TextView
+            android:id="@+id/add_broadcaster_head"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/add_broadcaster_thumb"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp"
+            android:textSize="22sp"
+            android:textColor="#000"
+            android:text="Add new Broadcaster"/>
+
+        <LinearLayout
+            android:id="@+id/status_LL"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/add_broadcaster_head"
+            android:orientation="horizontal"
+            android:layout_marginTop="40dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/status_thumb"
+                android:layout_width="50dp"
+                android:layout_gravity="center_vertical"
+                android:layout_height="50dp"
+                android:background="@drawable/status_logo_semi_black"
+                android:layout_below="@id/add_broadcaster_head"
+                android:layout_marginLeft="40dp"/>
+            <TextView
+                android:id="@+id/noteForAddBroadcaster_STATUS"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="40dp"
+                android:layout_toRightOf="@id/status_thumb"
+                android:layout_below="@id/add_broadcaster_head"
+                android:textSize="10sp"
+                android:paddingLeft="20dp"
+                android:layout_gravity="center_vertical"
+                android:text="@string/noteForAddBroadcaster_STATUS"/>
+
+        </LinearLayout>
+
+
+        
+        <TextView
+            android:visibility="gone"
+            android:layout_width="150dp"
+            android:layout_height="20dp"
+            android:background="@drawable/broadcast_info"
+            android:layout_below="@id/status_LL"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="50dp"/>
+
+
+
+
+
+    </RelativeLayout>
+
+    <!--    no broadcasts found-->
+
+
+
+            <TextView
+                android:onClick="addNewBroadcaster"
+                android:id="@+id/addBroadcaster"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_margin="20dp"
+                android:background="@drawable/addfiles"
+                android:layout_alignParentBottom="true"
+                android:layout_alignParentEnd="true"/>
+
+
+
+<!--    <jahirfiquitiva.libs.fabsmenu.FABsMenuLayout-->
+<!--        android:id="@+id/FAB_BTN"-->
+<!--        android:visibility="visible"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        fab:fabs_menu_overlayColor="#4d000000"-->
+<!--        fab:fabs_menu_clickableOverlay="true">-->
+
+<!--        <jahirfiquitiva.libs.fabsmenu.FABsMenu-->
+<!--            android:id="@+id/fabs_menu"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_gravity="bottom|end"-->
+<!--            android:clipChildren="false"-->
+<!--            fab:fab_menuMargins="16dp"-->
+<!--            fab:fab_moreButtonPlusIcon="@drawable/add_white"-->
+<!--            fab:fab_moreButtonBackgroundColor="#02C854"-->
+<!--            fab:fab_moreButtonRippleColor="#C4D0D3"-->
+<!--            fab:fab_moreButtonSize="normal"-->
+<!--            fab:fab_labelsPosition="left"-->
+<!--            fab:fab_expandDirection="up">-->
+
+<!--            &lt;!&ndash; This is the item that appears at the top of the menu &ndash;&gt;-->
+<!--            <jahirfiquitiva.libs.fabsmenu.TitleFAB-->
+<!--                android:visibility="gone"-->
+<!--                android:id="@+id/FAB_messagebroadcast"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                fab:srcCompat="@drawable/message_logo_white"-->
+<!--                android:scaleType="center"-->
+<!--                fab:fabSize="normal"-->
+<!--                fab:backgroundTint="#02C854"-->
+<!--                fab:rippleColor="@color/colorAccent"-->
+<!--                fab:fab_title="Message Broadcast"-->
+<!--                fab:fab_enableTitleClick="true"-->
+<!--                fab:fab_title_backgroundColor="#02C854"-->
+<!--                fab:fab_title_textColor="#FFF"/>-->
+
+<!--            <jahirfiquitiva.libs.fabsmenu.TitleFAB-->
+<!--                android:id="@+id/FAB_statusbroadcast"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                fab:srcCompat="@drawable/status_logo_white"-->
+<!--                fab:fabSize="mini"-->
+<!--                fab:backgroundTint="#02C854"-->
+<!--                fab:rippleColor="@color/colorAccent"-->
+<!--                fab:fab_enableTitleClick="true"-->
+<!--                fab:fab_title="Add new broadcast"-->
+<!--                fab:fab_title_backgroundColor="#02C854"-->
+<!--                fab:fab_title_textColor="@android:color/white"/>-->
+
+
+
+<!--        </jahirfiquitiva.libs.fabsmenu.FABsMenu>-->
+<!--    </jahirfiquitiva.libs.fabsmenu.FABsMenuLayout>-->
+
+    <TextView
+        android:visibility="gone"
+        android:id="@+id/no_broadcast_found_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No broadcast found"
+        android:textSize="18sp"
+        android:textColor="#9A8F8F"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="200dp"/>
+
+
+    <com.wang.avi.AVLoadingIndicatorView
+        android:id="@+id/avi"
+        android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+        android:visibility="visible"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+    app:indicatorName="BallBeatIndicator"
+    app:indicatorColor="#E3DEDE"
+    />
+
+</RelativeLayout>

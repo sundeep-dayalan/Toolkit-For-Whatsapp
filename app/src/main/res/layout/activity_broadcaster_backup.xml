@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT">
+
+    <ProgressBar
+        android:id="@+id/progressBarLayout"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:indeterminate="true"
+        android:layout_marginTop="-2dp"
+        android:layout_height="8dp"/>
+
+    <TextView
+        android:layout_below="@id/progressBarLayout"
+        android:id="@+id/welcome_greet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:textSize="16sp"
+        android:textColor="#228B22"
+        android:layout_marginEnd="20dp"
+        android:maxLines="2"
+        android:text="Welcome Sundeep0412"/>
+
+    <RelativeLayout
+        android:layout_below="@id/welcome_greet"
+        android:id="@+id/account"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/signInCard"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:backgroundTint="#000000"
+            app:cardCornerRadius="0dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            app:cardElevation="0dp">
+
+            <RelativeLayout
+                android:layout_margin="0.01dp"
+                android:background="#FFF"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:id="@+id/google_logo"
+                    android:background="@drawable/google_logo"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"/>
+
+                <me.grantland.widget.AutofitTextView
+                    android:id="@+id/headEmail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="Cloud1Storage@gmail.com"
+                    android:layout_toEndOf="@id/google_logo"
+                    android:layout_toStartOf="@id/openAccount"
+                    android:layout_centerVertical="true"
+                    android:layout_gravity="center_vertical"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingRight="5dp"
+                    android:paddingLeft="5dp"
+                    android:autoSizeMaxTextSize="12sp"
+                    android:autoSizeMinTextSize="10sp"
+                    android:paddingStart="5dp"
+                    android:layout_marginStart="5dp"
+                    android:textSize="14sp"
+                    android:textColor="#000"/>
+
+                <TextView
+                    android:layout_marginEnd="20dp"
+                    android:id="@+id/openAccount"
+                    android:layout_alignParentEnd="true"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/down_arrow"/>
+
+            </RelativeLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+        <RelativeLayout
+            android:id="@+id/accountInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_below="@id/signInCard">
+
+            <TextView
+                android:id="@+id/desc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="Signed in as"
+                android:layout_marginTop="20dp"
+                android:textColor="#000"/>
+
+            <RelativeLayout
+                android:id="@+id/details"
+                android:layout_below="@id/desc"
+                android:layout_marginTop="20dp"
+                android:layout_marginStart="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/profileImageView"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/profileImageView"
+                    android:layout_alignParentEnd="true"
+                    android:orientation="vertical">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/accountName"
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp"
+                        android:text="Cloud1Storage@gmail.com"
+                        android:layout_gravity="center_vertical"
+                        android:gravity="center_vertical"
+                        android:maxLines="1"
+                        android:paddingRight="5dp"
+                        android:paddingLeft="5dp"
+                        android:autoSizeMaxTextSize="12sp"
+                        android:autoSizeMinTextSize="10sp"
+                        android:paddingStart="5dp"
+                        android:layout_marginStart="10dp"
+                        android:textSize="16sp"
+                        android:textColor="#000"/>
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/accountEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp"
+                        android:text="Cloud1Storage@gmail.com"
+                        android:layout_gravity="center_vertical"
+                        android:gravity="center_vertical"
+                        android:maxLines="1"
+                        android:paddingRight="5dp"
+                        android:layout_marginTop="5dp"
+                        android:paddingLeft="5dp"
+                        android:autoSizeMaxTextSize="12sp"
+                        android:autoSizeMinTextSize="10sp"
+                        android:paddingStart="5dp"
+                        android:layout_marginStart="10dp"
+                        android:textSize="14sp"
+                        android:textColor="#716C6C"/>
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+            <Button
+                android:visibility="visible"
+                android:id="@+id/signOut_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Signout"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="20dp"
+                android:textSize="16sp"
+                android:layout_below="@id/details"
+                android:backgroundTint="@color/darkRed"
+                android:textColor="#FFF"
+                android:textAllCaps="false"
+                android:layout_marginBottom="20dp"
+                />
+
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/seperator"
+                android:layout_marginTop="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#7A7575"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="20dp"
+                android:layout_below="@id/signOut_btn"/>
+
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/backupControl"
+        android:layout_below="@id/account"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+
+            android:id="@+id/head"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="30dp"
+            android:layout_alignParentStart="true"
+            android:lineSpacingExtra="5dp"
+            android:text="@string/backup_head"
+            android:textSize="20sp"
+            android:textColor="#000"/>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_below="@id/head"
+            android:layout_marginStart="17dp"
+            android:layout_marginTop="10dp"
+            android:layout_toLeftOf="@+id/status_layout"
+            android:paddingBottom="0dp">
+
+            <Button
+                android:visibility="visible"
+                android:id="@+id/backup_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Back up now"
+                android:textSize="16sp"
+                android:layout_alignParentStart="true"
+                android:backgroundTint="#1A73E8"
+                android:textColor="#FFF"
+                android:textAllCaps="false"
+                />
+
+            <RelativeLayout
+                android:id="@+id/upToDate_Layout"
+                android:visibility="gone"
+                android:layout_marginTop="25dp"
+                android:layout_marginStart="3dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_gravity="center_vertical"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@drawable/safe_icon"/>
+
+                    <TextView
+                        android:id="@+id/upToDate_TV"
+                        android:layout_width="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:layout_gravity="center_vertical"
+                        android:textSize="18sp"
+                        android:textColor="#0485A8"
+                        android:text="Up to date"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/status_layout"
+            android:layout_toEndOf="@id/head"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_margin="20dp">
+            <TextView
+                android:id="@+id/status_logo"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/uptodate_drive"
+                />
+
+            <TextView
+                android:id="@+id/backupStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/backup_note_negative"
+                android:layout_below="@id/status_logo"
+                android:textColor="@color/darkRed"
+                android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_below="@id/backupControl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/drivePath"
+                android:layout_width="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_height="wrap_content"
+                android:text="Googlee drive backup path: Rado/amway"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textSize="10sp"
+                android:paddingBottom="30dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_height="wrap_content"
+                android:text="@string/noteForGoogleDrive_general"/>
+
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+
+
+
+
+
+
+</RelativeLayout>

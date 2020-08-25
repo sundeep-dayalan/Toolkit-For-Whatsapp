@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto">
+
+    <androidx.cardview.widget.CardView
+        android:visibility="visible"
+        android:id="@+id/image_card"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:elevation="8dp"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="0.0px"
+        android:clipToPadding="false"
+        android:clipChildren="false"
+        card_view:cardElevation="10dp"
+        card_view:cardPreventCornerOverlap="false"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:background="#FFFFFF"
+        card_view:cardCornerRadius="5dp"
+        card_view:cardBackgroundColor="#FFFFFF"
+        android:layout_margin="5dp"
+        >
+        <ImageView
+            android:scaleType="centerCrop"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/gridImage"/>
+
+        <TextView
+            android:id="@+id/playSymbol"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:background="@drawable/play_white"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="40dp"/>
+
+        <TextView
+            android:visibility="gone"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:id="@+id/path"/>
+
+
+    </androidx.cardview.widget.CardView>
+
+
+</RelativeLayout>

@@ -1,0 +1,1774 @@
+package com.sundeep.Rado_Whatsapp_Toolkit.activity;
+
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Build;
+import android.os.Environment;
+import android.os.StatFs;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.snackbar.Snackbar;
+import com.sundeep.Rado_Whatsapp_Toolkit.R;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.text.DecimalFormat;
+
+
+import me.grantland.widget.AutofitTextView;
+import pl.pawelkleczkowski.customgauge.CustomGauge;
+
+public class Memory_Manager extends AppCompatActivity {
+
+    TextView total_Media_Size_TV,total_memory_head_TV,total_memory_TV,whatsapp_memory_head_TV,whatsapp_memory_TV;
+    TextView photos_count_TV,videos_count_TV,stickers_count_TV,voice_count_TV,gif_count_TV,documents_count_TV,audio_count_TV,total_Media_Size_Range_TV;
+    Typeface customFont;
+
+
+    public static String ROOT_FOLDER="WhatsApp";
+
+//    public static String WHATSAPP_MEDIA="/"+ROOT_FOLDER;
+
+    public static String WHATSAPP_MEDIA="/"+ROOT_FOLDER+"/Media";
+    public static String WHATSAPP_MEDIA_PHOTOS="/"+ROOT_FOLDER+"/Media/WhatsApp Images";
+    public static String WHATSAPP_MEDIA_VIDEOS="/"+ROOT_FOLDER+"/Media/WhatsApp Video";
+    public static String WHATSAPP_MEDIA_STICKERS="/"+ROOT_FOLDER+"/Media/WhatsApp Stickers";
+    public static String WHATSAPP_MEDIA_VOICE_NOTES="/"+ROOT_FOLDER+"/Media/WhatsApp Voice Notes";
+    public static String WHATSAPP_MEDIA_GIF="/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs";
+    public static String WHATSAPP_MEDIA_DOCUMENTS="/"+ROOT_FOLDER+"/Media/WhatsApp Documents";
+    public static String WHATSAPP_MEDIA_AUDIO="/"+ROOT_FOLDER+"/Media/WhatsApp Audio";
+
+
+    public static String DELETE_WHATSAPP_MEDIA="/"+ROOT_FOLDER+"/Media";
+    public static String DELETE_WHATSAPP_MEDIA_PHOTOS_SENT="/"+ROOT_FOLDER+"/Media/WhatsApp Images/Sent";
+    public static String DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED="/"+ROOT_FOLDER+"/Media/WhatsApp Images";
+    public static String DELETE_WHATSAPP_MEDIA_VIDEOS_SENT="/"+ROOT_FOLDER+"/Media/WhatsApp Video/Sent";
+    public static String DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED="/"+ROOT_FOLDER+"/Media/WhatsApp Video";
+    public static String DELETE_WHATSAPP_MEDIA_STICKERS="/"+ROOT_FOLDER+"/Media/WhatsApp Stickers";
+    public static String DELETE_WHATSAPP_MEDIA_VOICE_NOTES="/"+ROOT_FOLDER+"/Media/WhatsApp Voice Notes";
+    public static String DELETE_WHATSAPP_MEDIA_GIF_SENT="/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs/Sent";
+    public static String DELETE_WHATSAPP_MEDIA_GIF_RECEIVED="/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs";
+    public static String DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT="/"+ROOT_FOLDER+"/Media/WhatsApp Documents/Sent";
+    public static String DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED="/"+ROOT_FOLDER+"/Media/WhatsApp Documents";
+    public static String DELETE_WHATSAPP_MEDIA_AUDIO_SENT="/"+ROOT_FOLDER+"/Media/WhatsApp Audio/Sent";
+    public static String DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED="/"+ROOT_FOLDER+"/Media/WhatsApp Audio";
+
+    public static String REQUESTED_FILES_TO_BE_DELETED=null;
+
+    int Total_Storage_Size_in_MB=0,Total_Swhatsapp_Size_in_MB=0;
+    RelativeLayout photo_card_RL,video_card_RL,gif_card_RL,documents_card_RL,audio_card_RL;
+    TextView sent_photos_count_TV,sent_videos_count_TV,sent_gif_count_TV,sent_documents_count_TV,sent_audio_count_TV;
+    TextView photos_received_count_TV,videos_received_count_TV,gif_received_count_TV,documents_received_count_TV,audio_received_count_TV;
+    AutofitTextView sent_photos_size_TV,sent_videos_size_TV,sent_gif_size_TV,sent_documents_size_TV,sent_audio_size_TV;
+    AutofitTextView received_photos_size_TV,received_videos_size_TV,received_gif_size_TV,received_documents_size_TV,received_audio_size_TV;
+
+    String TOTAL_MEDIA_SIZE=null,TOTAL_STORAGE_SIZE=null;
+    Boolean Sent_Photos_Calculated=false,Sent_Videos_Calculated=false,Sent_GIF_Calculated=false,Sent_Audio_Calculated=false,Sent_Documents_Calculated=false;
+
+    Boolean Photos_Calculated=false,Videos_Calculated=false,GIF_Calculated=false,Audio_Calculated=false,Documents_Calculated=false;
+    Boolean Photos_Calculated_for_received=false,Videos_Calculated_for_received=false,GIF_Calculated_for_received=false,Audio_Calculated_for_received=false,Documents_Calculated_for_received=false;
+    Boolean is_Photos_Counted=false,is_Videos_Counted=false,is_GIF_Counted=false,is_Documents_Counted=false,is_Audio_Counted=false,is_Stickers_Counted=false,is_Voice_Counted=false;
+    AutofitTextView photos_total_memory_TV,videos_total_memory_TV,gif_total_memory_TV,documents_total_memory_TV,audios_total_memory_TV,voice_total_memory,sticker_total_memory_TV;
+    CustomGauge memory_guage;
+    long temp_memory,temp_total_memory;
+    LinearLayout voice_sticker_LL;
+    ScrollView scroll_view;
+
+    RelativeLayout delete_popup;
+    TextView delete_popup_cancel,delete_popup_agree_and_continue;
+    RelativeLayout root_layout;
+    TextView header_text;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_memory__manager);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
+        layout_Initialization();  //create references and initializes all layout variables
+
+        getTotalPhoneMemory();  //Async Method
+        getWhatsappMediaMemory();  //Async Method
+
+        getPhotosCount();  //Async Method
+        getVideosCount();  //Async Method
+        getGIFCount();  //Async Method
+        getDocumentsCount();  //Async Method
+        getAudioCount();  //Async Method
+
+        getWhatsappMediaFoldersMemory();  //Async Method - Fetches individual media storage space- Big logic
+
+    }
+
+    private void layout_Initialization() {
+
+
+
+        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
+
+        memory_guage=findViewById(R.id.gauge);
+
+        total_Media_Size_TV=findViewById(R.id.total_Media_Size_TV);
+        total_Media_Size_TV.setTypeface(customFont);
+
+        total_Media_Size_Range_TV=findViewById(R.id.total_Media_Size_Range_TV);
+        total_Media_Size_Range_TV.setTypeface(customFont);
+
+        total_memory_head_TV=findViewById(R.id.total_memory_head_TV);
+        total_memory_head_TV.setTypeface(customFont);
+        total_memory_TV=findViewById(R.id.total_memory_TV);
+        total_memory_TV.setTypeface(customFont);
+        total_memory_TV.setTextSize(12);
+        total_memory_TV.setText("Calculating");
+        whatsapp_memory_head_TV=findViewById(R.id.whatsapp_memory_head_TV);
+        whatsapp_memory_head_TV.setTypeface(customFont);
+        whatsapp_memory_TV=findViewById(R.id.whatsapp_memory_TV);
+        whatsapp_memory_TV.setTypeface(customFont);
+        whatsapp_memory_TV.setTextSize(12);
+        whatsapp_memory_TV.setText("Calculating");
+
+        photo_card_RL=findViewById(R.id.photo_card_RL);
+        video_card_RL=findViewById(R.id.video_card_RL);
+        gif_card_RL=findViewById(R.id.gif_card_RL);
+        documents_card_RL=findViewById(R.id.document_card_RL);
+        audio_card_RL=findViewById(R.id.audio_card_RL);
+        voice_sticker_LL=findViewById(R.id.voice_sticker_LL);
+
+        sent_photos_count_TV=findViewById(R.id.sent_photos_count_TV);
+        sent_videos_count_TV=findViewById(R.id.sent_videos_count_TV);
+        sent_gif_count_TV=findViewById(R.id.sent_gif_count_TV);
+        sent_documents_count_TV=findViewById(R.id.sent_document_count_TV);
+        sent_audio_count_TV=findViewById(R.id.sent_audio_count_TV);
+
+        photos_received_count_TV=findViewById(R.id.photos_received_count_TV);
+        videos_received_count_TV=findViewById(R.id.videos_received_count_TV);
+        gif_received_count_TV=findViewById(R.id.gif_received_count_TV);
+        documents_received_count_TV=findViewById(R.id.document_received_count_TV);
+        audio_received_count_TV=findViewById(R.id.audio_received_count_TV);
+
+        sent_photos_size_TV=findViewById(R.id.sent_photos_size_TV);
+        sent_videos_size_TV=findViewById(R.id.sent_videos_size_TV);
+        sent_gif_size_TV=findViewById(R.id.sent_gif_size_TV);
+        sent_documents_size_TV=findViewById(R.id.sent_document_size_TV);
+        sent_audio_size_TV=findViewById(R.id.sent_audio_size_TV);
+
+        received_photos_size_TV=findViewById(R.id.received_photos_size_TV);
+        received_videos_size_TV=findViewById(R.id.received_videos_size_TV);
+        received_gif_size_TV=findViewById(R.id.received_gif_size_TV);
+        received_documents_size_TV=findViewById(R.id.received_document_size_TV);
+        received_audio_size_TV=findViewById(R.id.received_audio_size_TV);
+
+        sent_photos_size_TV.setTypeface(customFont);
+        sent_videos_size_TV.setTypeface(customFont);
+        sent_gif_size_TV.setTypeface(customFont);
+        sent_documents_size_TV.setTypeface(customFont);
+        sent_audio_size_TV.setTypeface(customFont);
+
+        received_photos_size_TV.setTypeface(customFont);
+        received_videos_size_TV.setTypeface(customFont);
+        received_gif_size_TV.setTypeface(customFont);
+        received_documents_size_TV.setTypeface(customFont);
+        received_audio_size_TV.setTypeface(customFont);
+
+        photos_total_memory_TV=findViewById(R.id.photos_total_memory_TV);
+        videos_total_memory_TV=findViewById(R.id.videos_total_memory_TV);
+        gif_total_memory_TV=findViewById(R.id.gif_total_memory_TV);
+        documents_total_memory_TV=findViewById(R.id.documents_total_memory_TV);
+        audios_total_memory_TV=findViewById(R.id.audios_total_memory_TV);
+        voice_total_memory=findViewById(R.id.voice_total_memory_TV);
+        sticker_total_memory_TV=findViewById(R.id.sticker_total_memory_TV);
+
+        photos_total_memory_TV.setTypeface(customFont);
+        videos_total_memory_TV.setTypeface(customFont);
+        gif_total_memory_TV.setTypeface(customFont);
+        documents_total_memory_TV.setTypeface(customFont);
+        audios_total_memory_TV.setTypeface(customFont);
+        voice_total_memory.setTypeface(customFont);
+        sticker_total_memory_TV.setTypeface(customFont);
+
+        photo_card_RL.setVisibility(View.GONE);
+        video_card_RL.setVisibility(View.GONE);
+        gif_card_RL.setVisibility(View.GONE);
+        documents_card_RL.setVisibility(View.GONE);
+        audio_card_RL.setVisibility(View.GONE);
+        voice_sticker_LL.setVisibility(View.GONE);
+
+        scroll_view=findViewById(R.id.scroll_view);
+        delete_popup=findViewById(R.id.delete_popup);
+        delete_popup_cancel=findViewById(R.id.delete_popup_cancel);
+        delete_popup_agree_and_continue=findViewById(R.id.delete_popup_agree_and_delete);
+        root_layout=findViewById(R.id.root_layout);
+        header_text=findViewById(R.id.header_text);
+        header_text.setTypeface(customFont);
+
+        delete_popup_cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                delete_popup.setVisibility(View.GONE);
+                scroll_view.setVisibility(View.VISIBLE);
+            }
+        });
+
+        delete_popup_agree_and_continue.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                AsyncTask_DeleteFiles asyncTask=new AsyncTask_DeleteFiles();
+                asyncTask.execute(REQUESTED_FILES_TO_BE_DELETED);
+            }
+        });
+    }
+
+
+    private void getAudioCount() {
+
+        try {
+            AsyncTaskAudio asyncTask=new AsyncTaskAudio();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO);
+            System.out.println("Started to fetch Audio Count");
+        } catch (Exception e)
+        {
+            System.out.println("Failed to fetch Audio Count\n"+e);
+        }
+    }
+
+    private void getDocumentsCount() {
+
+        try {
+            AsyncTaskDocuments asyncTask=new AsyncTaskDocuments();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS);
+            System.out.println("Started to fetch Documents Count");
+        } catch (Exception e)
+        {
+            System.out.println("Failed to fetch Documents Count\n"+e);
+        }
+    }
+
+    private void getGIFCount() {
+
+        try {
+            AsyncTaskGIF asyncTask=new AsyncTaskGIF();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF);
+            System.out.println("Started to fetch GIF Count");
+        } catch (Exception e)
+        {
+            System.out.println("Failed to fetch GIF Count\n"+e);
+        }
+    }
+
+    private void getVoiceCount() {
+        AsyncTaskVoice asyncTask=new AsyncTaskVoice();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VOICE_NOTES);
+    }
+
+    private void getStickersCount() {
+        AsyncTaskStickers asyncTask=new AsyncTaskStickers();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_STICKERS);
+    }
+
+    private void getVideosCount() {
+        try {
+            AsyncTaskVideos asyncTask=new AsyncTaskVideos();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS);
+            System.out.println("Started to fetch Videos Count");
+        } catch (Exception e)
+        {
+            System.out.println("Failed to fetch Videos Count\n"+e);
+        }
+
+    }
+
+    private void getPhotosCount() {
+
+        try {
+            AsyncTaskPhotos asyncTask=new AsyncTaskPhotos();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS);
+            System.out.println("Started to fetch Photos Count");
+        } catch (Exception e)
+        {
+            System.out.println("Failed to fetch Photos Count\n"+e);
+        }
+
+    }
+
+    private void getWhatsappMediaFoldersMemory() {
+        try {
+            AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS);
+            System.out.println("Updating size of all media folder process is started successfully");
+        } catch (Exception e)
+        {
+            System.out.println("Failed to update size of all media folder\n"+e);
+        }
+
+//
+//        if(Build.VERSION.SDK_INT >= 11) {
+//            asyncTask.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR,Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS);
+//        } else {
+//            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS);
+//        }
+    }
+
+    public void deleteSentPhotos(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_PHOTOS_SENT;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteReceivedPhotos(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteReceivedGif(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_GIF_RECEIVED;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteSentGif(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_GIF_SENT;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteReceivedDocuments(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteSentDocuments(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteSentAudios(View view) {
+
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_AUDIO_SENT;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteReceivedAudios(View view) {
+
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteStickers(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_STICKERS;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+
+    }
+
+    public void deleteVoiceNotes(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_VOICE_NOTES;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteSentVideos(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_VIDEOS_SENT;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void deleteReceivedVideos(View view) {
+        REQUESTED_FILES_TO_BE_DELETED=Environment.getExternalStorageDirectory().toString()+DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED;
+        scroll_view.setVisibility(View.GONE);
+        delete_popup.setVisibility(View.VISIBLE);
+    }
+
+    public void goBack(View view) {
+        super.onBackPressed();
+    }
+
+    public void ScreenShot(View view) throws IOException {
+
+        try
+        {
+            root_layout.setDrawingCacheEnabled(true);
+
+            root_layout.buildDrawingCache();
+
+            Bitmap bitmap = root_layout.getDrawingCache();
+
+           // Bitmap bitmap = Bitmap.createBitmap(root_layout.getWidth(), root_layout.getHeight(), Bitmap.Config.ARGB_8888);
+          //  Bitmap bitmap = Bitmap.createBitmap(root_layout.getDrawingCache());
+//        Canvas canvas = new Canvas(bitmap);
+//        root_layout.draw(canvas);
+
+            File tempDir= Environment.getExternalStorageDirectory();
+            tempDir=new File(tempDir.getAbsolutePath()+"/Rado/");
+            if(tempDir.exists())
+            {
+
+            }
+            else{
+                tempDir.mkdir();
+            }
+
+            File tempFile = File.createTempFile("temp", ".jpg", tempDir);
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+            byte[] bitmapData = bytes.toByteArray();
+
+            //write the bytes in file
+            FileOutputStream fos = new FileOutputStream(tempFile);
+            fos.write(bitmapData);
+            fos.flush();
+            fos.close();
+
+            Uri uri = Uri.fromFile(tempFile);
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("image/*");
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Star App");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+            startActivity(Intent.createChooser(shareIntent, "hello hello"));
+        }catch (Exception e){
+            Log.d("SCREEN", "ScreenShot: "+e);
+
+        }
+
+    }
+
+    private class AsyncTask_WhatsappMediaFoldersMemory extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            System.out.println("AsyncTask_WhatsappMediaFoldersMemory process Started");
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+            Long result=null;
+
+            try{
+                File file=new File(paths[0]);
+                result=getFolderSize(file);
+            }
+            catch (Exception e)
+            {
+                System.out.println("ERROR IN AsyncTask_WhatsappMediaFoldersMemory Process");
+
+            }
+
+            return result;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            if(!Photos_Calculated)
+            {
+
+                if(Photos_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent photos size");
+
+                    sent_photos_size_TV.setText(convertToStringRepresentation(aLong));
+                    Photos_Calculated=true;
+                    Videos_Calculated=true;
+
+
+
+                    received_photos_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    photo_card_RL.setVisibility(View.VISIBLE);
+
+                    scroll_view.setBackgroundResource(android.R.color.transparent);
+                    getStickersCount();
+                    getVoiceCount();
+
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS);
+                }
+                else{
+
+                    System.out.println("Calculating received photos size");
+
+                    Photos_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+                    temp_total_memory=aLong;
+
+                    photos_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS+"/Sent");
+
+
+                }
+
+            }else if(Videos_Calculated)
+            {
+                if(Videos_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent videos size");
+
+                    sent_videos_size_TV.setText(convertToStringRepresentation(aLong));
+                    Videos_Calculated=false;
+                    GIF_Calculated=true;
+
+                    video_card_RL.setVisibility(View.VISIBLE);
+
+                    received_videos_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF);
+                }
+                else{
+                    System.out.println("Calculating received videos size");
+
+                    Videos_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+                    temp_total_memory=aLong;
+
+                    videos_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS+"/Sent");
+
+
+                }
+            }
+            else if(GIF_Calculated)
+            {
+                if(GIF_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent gifs size");
+
+                    sent_gif_size_TV.setText(convertToStringRepresentation(aLong));
+                    GIF_Calculated=false;
+                    Documents_Calculated=true;
+
+                    gif_card_RL.setVisibility(View.VISIBLE);
+
+                    received_gif_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS);
+                }
+                else{
+
+                    System.out.println("Calculating received gifs size");
+                    GIF_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+                    temp_total_memory=aLong;
+
+                    gif_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF+"/Sent");
+
+
+                }
+
+            }
+            else if(Documents_Calculated)
+            {
+                if(Documents_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent documents size");
+
+                    sent_documents_size_TV.setText(convertToStringRepresentation(aLong));
+                    Documents_Calculated=false;
+                    Audio_Calculated=true;
+
+                    documents_card_RL.setVisibility(View.VISIBLE);
+
+                    received_documents_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO);
+                }
+                else{
+
+                    System.out.println("Calculating received documents size");
+
+                    Documents_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+                    temp_total_memory=aLong;
+                    documents_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS+"/Sent");
+
+
+                }
+            }
+            else if(Audio_Calculated)
+            {
+                if(Audio_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent audios size");
+
+                    sent_audio_size_TV.setText(convertToStringRepresentation(aLong));
+                    Audio_Calculated=false;
+
+                    received_audio_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    audio_card_RL.setVisibility(View.VISIBLE);
+
+                    System.out.println("Updating size of all media folder process is ended successfully");
+
+                }
+                else{
+
+                    System.out.println("Calculating received audios size");
+
+                    Audio_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+
+                    temp_total_memory=aLong;
+                    audios_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO+"/Sent");
+
+
+                }
+            }
+
+        }
+    }  //big Logic behind it
+
+    public static String convertToStringRepresentation(final long value){
+
+        long K = 1024;
+        final long M = K * K;
+        final long G = M * K;
+        final long T = G * K;
+        final long[] dividers = new long[] { T, G, M, K, 1 };
+        final String[] units = new String[] { "TB", "GB", "MB", "KB", "B" };
+        if(value < 1)
+            return "Empty";
+        String result = null;
+        for(int i = 0; i < dividers.length; i++){
+            final long divider = dividers[i];
+            if(value >= divider){
+                result = format(value, divider, units[i]);
+                break;
+            }
+        }
+        return result;
+    }
+
+    private static String format(final long value,
+                                 final long divider,
+                                 final String unit){
+        final double result =
+                divider > 1 ? (double) value / (double) divider : (double) value;
+        return new DecimalFormat("#,##0.#").format(result) + " " + unit;
+    }
+
+
+    public static long getFolderCount(File dir) {
+        long count = 0;
+        File[] files;
+
+
+        if (!dir.exists())
+        {
+            count = 0;
+        }
+        else{
+            files = dir.listFiles();
+            count=0;
+            if (files != null) {
+                for (File file : files) {
+
+                    count++;
+                }
+            }
+        }
+
+        if(count<0)
+        {
+            count=0;
+        }
+        return count;
+    }
+
+    private class AsyncTaskPhotos extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            sent_photos_count_TV.setTextSize(7);
+            sent_photos_count_TV.setText("Calculating");
+            photos_received_count_TV.setTextSize(7);
+            photos_received_count_TV.setText("Calculating");
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+            File file=new File(paths[0]);
+            return getFolderCount(file);
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+            if(!Sent_Photos_Calculated){
+                AsyncTaskPhotos asyncTask=new AsyncTaskPhotos();
+                asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS+"/Sent");
+                Sent_Photos_Calculated=true;
+
+                photos_received_count_TV.setTextSize(10);
+                photos_received_count_TV.setText(String.valueOf(aLong-2)+" photos");
+            }
+            else{
+
+                sent_photos_count_TV.setTextSize(10);
+                sent_photos_count_TV.setText(String.valueOf(aLong)+" photos");
+                Sent_Photos_Calculated=false;
+            }
+        }
+    }
+
+    private class AsyncTaskVideos extends AsyncTask<String, String, Long> {
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            sent_videos_count_TV.setTextSize(7);
+            sent_videos_count_TV.setText("Calculating");
+            videos_received_count_TV.setTextSize(7);
+            videos_received_count_TV.setText("Calculating");
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+            File file=new File(paths[0]);
+            return getFolderCount(file);
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+            if(!Sent_Videos_Calculated){
+                AsyncTaskVideos asyncTask=new AsyncTaskVideos();
+                asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS+"/Sent");
+                Sent_Videos_Calculated=true;
+
+                videos_received_count_TV.setTextSize(10);
+                videos_received_count_TV.setText(String.valueOf(aLong-2)+" videos");
+            }
+            else{
+
+                sent_videos_count_TV.setTextSize(10);
+                sent_videos_count_TV.setText(String.valueOf(aLong)+" videos");
+                Sent_Videos_Calculated=false;
+            }
+        }
+    }
+
+    private class AsyncTaskStickers extends AsyncTask<String, String, Long> {
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+            File file=new File(paths[0]);
+            return getFolderSize(file);
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+            sticker_total_memory_TV.setText(convertToStringRepresentation(aLong));
+            voice_sticker_LL.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private class AsyncTaskGIF extends AsyncTask<String, String, Long> {
+
+    @Override
+    protected void onPreExecute() {
+        super.onPreExecute();
+        sent_gif_count_TV.setTextSize(7);
+        sent_gif_count_TV.setText("Calculating");
+        gif_received_count_TV.setTextSize(7);
+        gif_received_count_TV.setText("Calculating");
+    }
+
+    @Override
+    protected Long doInBackground(String... paths) {
+        File file=new File(paths[0]);
+        return getFolderCount(file);
+    }
+
+    @Override
+    protected void onPostExecute(Long aLong) {
+        super.onPostExecute(aLong);
+
+
+        if(!Sent_GIF_Calculated){
+            AsyncTaskGIF asyncTask=new AsyncTaskGIF();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF+"/Sent");
+            Sent_GIF_Calculated=true;
+
+            gif_received_count_TV.setTextSize(10);
+            gif_received_count_TV.setText(String.valueOf(aLong-2)+" Gifs");
+        }
+        else{
+
+            sent_gif_count_TV.setTextSize(10);
+            sent_gif_count_TV.setText(String.valueOf(aLong)+" Gifs");
+            Sent_GIF_Calculated=false;
+        }
+    }
+    }
+
+    private class AsyncTaskVoice extends AsyncTask<String, String, Long> {
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+            File file=new File(paths[0]);
+            return getFolderSize(file);
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+            voice_total_memory.setText(convertToStringRepresentation(aLong));
+        }
+    }
+
+    private class AsyncTaskDocuments extends AsyncTask<String, String, Long> {
+    @Override
+    protected void onPreExecute() {
+        super.onPreExecute();
+        sent_documents_count_TV.setTextSize(7);
+        sent_documents_count_TV.setText("Calculating");
+        documents_received_count_TV.setTextSize(7);
+        documents_received_count_TV.setText("Calculating");
+    }
+
+    @Override
+    protected Long doInBackground(String... paths) {
+        File file=new File(paths[0]);
+        return getFolderCount(file);
+    }
+
+    @Override
+    protected void onPostExecute(Long aLong) {
+        super.onPostExecute(aLong);
+
+
+        if(!Sent_Documents_Calculated){
+            AsyncTaskDocuments asyncTask=new AsyncTaskDocuments();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS+"/Sent");
+            Sent_Documents_Calculated=true;
+
+            documents_received_count_TV.setTextSize(10);
+            documents_received_count_TV.setText(String.valueOf(aLong-2)+" documents");
+        }
+        else{
+
+            sent_documents_count_TV.setTextSize(10);
+            sent_documents_count_TV.setText(String.valueOf(aLong)+" documents");
+            Sent_Documents_Calculated=false;
+        }
+    }
+    }
+
+    private class AsyncTaskAudio extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            sent_audio_count_TV.setTextSize(7);
+            sent_audio_count_TV.setText("Calculating");
+            audio_received_count_TV.setTextSize(7);
+            audio_received_count_TV.setText("Calculating");
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+            File file=new File(paths[0]);
+            return getFolderCount(file);
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+            if(!Sent_Audio_Calculated){
+                AsyncTaskAudio asyncTask=new AsyncTaskAudio();
+                asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO+"/Sent");
+                Sent_Audio_Calculated=true;
+
+                audio_received_count_TV.setTextSize(10);
+                audio_received_count_TV.setText(String.valueOf(aLong-2)+" audios");
+            }
+            else{
+
+                sent_audio_count_TV.setTextSize(10);
+                sent_audio_count_TV.setText(String.valueOf(aLong)+" audios");
+                Sent_Audio_Calculated=false;
+            }
+        }
+    }
+
+    private class AsyncTask_DeleteFiles extends AsyncTask<String, String, Boolean> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            delete_popup.setVisibility(View.GONE);
+        }
+
+        @Override
+        protected Boolean doInBackground(String... paths) {
+
+            return deleteFilesInFolder(paths[0]);
+        }
+
+        @Override
+        protected void onPostExecute(Boolean result) {
+            super.onPostExecute(result);
+
+            if(result)
+            {
+
+                try{
+                    scroll_view.setVisibility(View.VISIBLE);
+
+                    Snackbar snackbar = Snackbar
+                            .make(root_layout, "Deleted!", Snackbar.LENGTH_LONG);
+                    snackbar.show();
+
+                    System.out.println("\n\nPOST FILE DELETION PROCESS\n\n");
+                    initializeVariablesForAsyncTask();
+                    System.out.println("Initialization of variable completed");
+                    AsyncTask_Update_deleted_Directory asyncTask=new AsyncTask_Update_deleted_Directory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS);
+
+                    System.out.println("Started to update deleted directory size");
+
+                    AsyncTask_Update_deleted_Directory_Count asyncTask2=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask2.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS);
+
+                    System.out.println("Started to update deleted directory count");
+
+                    AsyncTask_Update_InternalStorage asyncTask3=new AsyncTask_Update_InternalStorage();
+                    asyncTask3.execute(Environment.getExternalStorageDirectory().toString());
+
+                    System.out.println("Started to update internal storage");
+
+                    AsyncTask_Update_WhatsappMediaStorage asyncTask4=new AsyncTask_Update_WhatsappMediaStorage();
+                    asyncTask4.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA);
+
+                    System.out.println("Started to update whatsapp media");
+                }
+                catch (Exception e)
+                {
+                    System.out.println("\n\nERROR IN POST FILE DELETION PROCESS\n\n");
+                }
+
+
+            }
+
+            scroll_view.setVisibility(View.VISIBLE);
+
+
+        }
+    }
+
+    private class AsyncTask_Update_WhatsappMediaStorage extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            File file=new File(paths[0]);
+            return getFolderSize(file);
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+            Log.d("SIZE_RECEIVED IN KB", "Size: "+aLong);
+            int size= (int)KBToMB(aLong);
+            Log.d("SIZE_CONVERTED INTO MB", "Size: "+size);
+            Total_Swhatsapp_Size_in_MB=size;
+            memory_guage.setValue(size);
+            //total_Media_Size_TV.setText(convertToStringRepresentation(aLong));
+            TOTAL_MEDIA_SIZE=convertToStringRepresentation(aLong);
+            whatsapp_memory_TV.setTextSize(20);
+            whatsapp_memory_TV.setText(TOTAL_MEDIA_SIZE);
+
+            if(TOTAL_MEDIA_SIZE!=null && TOTAL_STORAGE_SIZE!=null){
+                total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE+"/"+TOTAL_STORAGE_SIZE);
+
+                if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
+                {
+                    total_Media_Size_TV.setText(String.valueOf(percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB))+"%");
+                    Log.d("PER", "PER: "+percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB));
+                }
+            }
+
+
+            Log.d("TOTAL_MEDIA_SIZE", "Size: "+aLong);
+        }
+    }
+
+    private class AsyncTask_Update_InternalStorage extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            File path = Environment.getDataDirectory();
+            StatFs stat = new StatFs(path.getPath());
+            long blockSize = stat.getBlockSize();
+            long totalBlocks = stat.getBlockCount();
+            return totalBlocks * blockSize;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+            memory_guage.setStartValue(0);
+            //memory_guage.setEndValue(aLong.intValue());
+
+
+
+            int size= (int)KBToMB(aLong);
+            Total_Storage_Size_in_MB=size;
+            memory_guage.setEndValue(size);
+
+            TOTAL_STORAGE_SIZE=convertToStringRepresentation(aLong);
+            total_memory_TV.setTextSize(20);
+            total_memory_TV.setText(TOTAL_STORAGE_SIZE);
+
+            if(TOTAL_MEDIA_SIZE!=null && TOTAL_STORAGE_SIZE!=null)
+            {
+                total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE+"/"+TOTAL_STORAGE_SIZE);
+                if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
+                {
+                    total_Media_Size_TV.setText(String.valueOf(percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB))+"%");
+                    Log.d("PER", "PER: "+percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB));
+                }
+            }
+
+
+            Log.d("TOTAL_STORAGE_SIZE", "Size: "+size);
+        }
+    }
+
+    private class AsyncTask_Update_deleted_Directory_Count extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Long doInBackground(String... strings) {
+            File file=new File(strings[0]);
+            return getFolderCount(file);
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            if(!is_Photos_Counted)
+            {
+                if(!Sent_Photos_Calculated){
+                    AsyncTask_Update_deleted_Directory_Count asyncTask=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS+"/Sent");
+                    Sent_Photos_Calculated=true;
+
+                    photos_received_count_TV.setTextSize(10);
+                    photos_received_count_TV.setText(String.valueOf(aLong-2)+" photos");
+                }
+                else{
+
+                    sent_photos_count_TV.setTextSize(10);
+                    sent_photos_count_TV.setText(String.valueOf(aLong)+" photos");
+                    Sent_Photos_Calculated=false;
+                    is_Photos_Counted=true;
+                    is_Videos_Counted=true;  //last segment
+
+                    AsyncTask_Update_deleted_Directory_Count asyncTask=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS);
+                }
+
+            }else if(is_Videos_Counted)
+            {
+                if(!Sent_Videos_Calculated){
+                    AsyncTask_Update_deleted_Directory_Count asyncTask=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS+"/Sent");
+                    Sent_Videos_Calculated=true;
+
+                    videos_received_count_TV.setTextSize(10);
+                    videos_received_count_TV.setText(String.valueOf(aLong-2)+" videos");
+                }
+                else{
+
+                    sent_videos_count_TV.setTextSize(10);
+                    sent_videos_count_TV.setText(String.valueOf(aLong)+" videos");
+                    Sent_Videos_Calculated=false;
+                    is_GIF_Counted=true;
+
+                    is_Videos_Counted=false;  //last segment
+
+                    AsyncTask_Update_deleted_Directory_Count asyncTask=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF);
+                }
+
+            }else if(is_GIF_Counted)
+            {
+                if(!Sent_GIF_Calculated){
+                    AsyncTask_Update_deleted_Directory_Count asyncTask=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF+"/Sent");
+                    Sent_GIF_Calculated=true;
+
+                    gif_received_count_TV.setTextSize(10);
+                    gif_received_count_TV.setText(String.valueOf(aLong-2)+" Gifs");
+                }
+                else{
+
+                    sent_gif_count_TV.setTextSize(10);
+                    sent_gif_count_TV.setText(String.valueOf(aLong)+" Gifs");
+                    Sent_GIF_Calculated=false;
+                    is_GIF_Counted=false;
+                    is_Documents_Counted=true;
+
+                    AsyncTask_Update_deleted_Directory_Count asyncTask=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS);
+                }
+            }else if(is_Documents_Counted)
+            {
+                if(!Sent_Documents_Calculated){
+                    AsyncTask_Update_deleted_Directory_Count asyncTask=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS+"/Sent");
+                    Sent_Documents_Calculated=true;
+
+                    documents_received_count_TV.setTextSize(10);
+                    documents_received_count_TV.setText(String.valueOf(aLong-2)+" documents");
+                }
+                else{
+
+                    sent_documents_count_TV.setTextSize(10);
+                    sent_documents_count_TV.setText(String.valueOf(aLong)+" documents");
+                    Sent_Documents_Calculated=false;
+                    is_Documents_Counted=false;
+                    is_Audio_Counted=true;
+
+                    AsyncTask_Update_deleted_Directory_Count asyncTask=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO);
+                }
+            }else if(is_Audio_Counted)
+            {
+                if(!Sent_Audio_Calculated){
+                    AsyncTask_Update_deleted_Directory_Count asyncTask=new AsyncTask_Update_deleted_Directory_Count();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO+"/Sent");
+                    Sent_Audio_Calculated=true;
+
+                    audio_received_count_TV.setTextSize(10);
+                    audio_received_count_TV.setText(String.valueOf(aLong-2)+" audios");
+                }
+                else{
+
+                    sent_audio_count_TV.setTextSize(10);
+                    sent_audio_count_TV.setText(String.valueOf(aLong)+" audios");
+                    Sent_Audio_Calculated=false;
+
+                    System.out.println("FILES COUNT UPDATED AFTER DELETION");
+                }
+
+            }
+        }
+    }
+
+    private class AsyncTask_Update_deleted_Directory extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            Long result=null;
+
+            try{
+                File file=new File(paths[0]);
+                result=getFolderSize(file);
+            }
+            catch (Exception e)
+            {
+                System.out.println("ERROR IN AsyncTask_WhatsappMediaFoldersMemory Process");
+
+            }
+
+            return result;
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            if(!Photos_Calculated)
+            {
+
+                if(Photos_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent photos");
+
+                    sent_photos_size_TV.setText(convertToStringRepresentation(aLong));
+                    Photos_Calculated=true;
+                    Videos_Calculated=true;
+
+                    getPhotosCount();
+                    getVideosCount();
+                    getGIFCount();
+                    getDocumentsCount();
+                    getAudioCount();
+                    getStickersCount();
+                    getVoiceCount();
+                    getTotalPhoneMemory();
+                    getWhatsappMediaMemory();
+
+
+                    received_photos_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    photo_card_RL.setVisibility(View.VISIBLE);
+
+                    scroll_view.setBackgroundResource(android.R.color.transparent);
+
+
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS);
+                }
+                else{
+
+                    System.out.println("Calculating received photos");
+
+                    Photos_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+                    temp_total_memory=aLong;
+
+                    photos_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS+"/Sent");
+
+
+                }
+
+            }else if(Videos_Calculated)
+            {
+                if(Videos_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent videos");
+
+                    sent_videos_size_TV.setText(convertToStringRepresentation(aLong));
+                    Videos_Calculated=false;
+                    GIF_Calculated=true;
+
+                    video_card_RL.setVisibility(View.VISIBLE);
+
+                    received_videos_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF);
+                }
+                else{
+                    System.out.println("Calculating received videos");
+
+                    Videos_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+                    temp_total_memory=aLong;
+
+                    videos_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS+"/Sent");
+
+
+                }
+            }
+            else if(GIF_Calculated)
+            {
+                if(GIF_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent gifs");
+
+                    sent_gif_size_TV.setText(convertToStringRepresentation(aLong));
+                    GIF_Calculated=false;
+                    Documents_Calculated=true;
+
+                    gif_card_RL.setVisibility(View.VISIBLE);
+
+                    received_gif_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS);
+                }
+                else{
+
+                    System.out.println("Calculating received gifs");
+                    GIF_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+                    temp_total_memory=aLong;
+
+                    gif_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF+"/Sent");
+
+
+                }
+
+            }
+            else if(Documents_Calculated)
+            {
+                if(Documents_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent documents");
+
+                    sent_documents_size_TV.setText(convertToStringRepresentation(aLong));
+                    Documents_Calculated=false;
+                    Audio_Calculated=true;
+
+                    documents_card_RL.setVisibility(View.VISIBLE);
+
+                    received_documents_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO);
+                }
+                else{
+
+                    System.out.println("Calculating received documents");
+
+                    Documents_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+                    temp_total_memory=aLong;
+                    documents_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS+"/Sent");
+
+
+                }
+            }
+            else if(Audio_Calculated)
+            {
+                if(Audio_Calculated_for_received)
+                {
+
+                    System.out.println("Calculating sent audios");
+
+                    sent_audio_size_TV.setText(convertToStringRepresentation(aLong));
+                    Audio_Calculated=false;
+
+                    received_audio_size_TV.setText(convertToStringRepresentation(temp_memory-aLong));
+
+                    audio_card_RL.setVisibility(View.VISIBLE);
+
+
+
+                    System.out.println("AsyncTask_WhatsappMediaFoldersMemory process Ended");
+
+                }
+                else{
+
+                    System.out.println("Calculating received audios");
+
+                    Audio_Calculated_for_received=true;
+
+                    temp_memory=aLong;
+
+                    temp_total_memory=aLong;
+                    audios_total_memory_TV.setText(convertToStringRepresentation(temp_total_memory));
+
+                    AsyncTask_WhatsappMediaFoldersMemory asyncTask=new AsyncTask_WhatsappMediaFoldersMemory();
+                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO+"/Sent");
+
+
+                }
+            }
+
+
+
+
+        }
+    }
+
+    private void getTotalPhoneMemory() {
+        try {
+            AsyncTask_InternalStorage asyncTask=new AsyncTask_InternalStorage();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString());
+            System.out.println("Started to fetch internal storage size");
+        } catch (Exception e)
+        {
+            System.out.println("Failed to fetch internal storage size\n"+e);
+        }
+
+    }
+
+    private void getWhatsappMediaMemory() {
+        try {
+            AsyncTask_WhatsappMediaStorage asyncTask=new AsyncTask_WhatsappMediaStorage();
+            asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA);
+            System.out.println("Started to fetch Whatsapp media storage size");
+
+        } catch (Exception e)
+        {
+            System.out.println("Failed to fetch Whatsapp media storage size\n"+e);
+        }
+
+    }
+
+    private class AsyncTask_InternalStorage extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            File path = Environment.getDataDirectory();
+            StatFs stat = new StatFs(path.getPath());
+            long blockSize = stat.getBlockSize();
+            long totalBlocks = stat.getBlockCount();
+            return totalBlocks * blockSize;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+            memory_guage.setStartValue(0);
+            //memory_guage.setEndValue(aLong.intValue());
+
+
+
+            int size= (int)KBToMB(aLong);
+            Total_Storage_Size_in_MB=size;
+            memory_guage.setEndValue(size);
+
+            TOTAL_STORAGE_SIZE=convertToStringRepresentation(aLong);
+            total_memory_TV.setTextSize(20);
+            total_memory_TV.setText(TOTAL_STORAGE_SIZE);
+
+            if(TOTAL_MEDIA_SIZE!=null && TOTAL_STORAGE_SIZE!=null)
+            {
+                total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE+"/"+TOTAL_STORAGE_SIZE);
+                if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
+                {
+                    total_Media_Size_TV.setText(String.valueOf(percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB))+"%");
+                    Log.d("PER", "PER: "+percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB));
+                }
+            }
+
+
+            Log.d("TOTAL_STORAGE_SIZE", "Size: "+size);
+        }
+    }
+
+    private class AsyncTask_WhatsappMediaStorage extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            File file=new File(paths[0]);
+            return getFolderSize(file);
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            Log.d("SIZE_RECEIVED IN KB", "Size: "+aLong);
+            int size= (int)KBToMB(aLong);
+            Log.d("SIZE_CONVERTED INTO MB", "Size: "+size);
+            Total_Swhatsapp_Size_in_MB=size;
+            memory_guage.setValue(size);
+            //total_Media_Size_TV.setText(convertToStringRepresentation(aLong));
+            TOTAL_MEDIA_SIZE=convertToStringRepresentation(aLong);
+            whatsapp_memory_TV.setTextSize(20);
+            whatsapp_memory_TV.setText(TOTAL_MEDIA_SIZE);
+
+            if(TOTAL_MEDIA_SIZE!=null && TOTAL_STORAGE_SIZE!=null){
+                total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE+"/"+TOTAL_STORAGE_SIZE);
+
+                if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
+                {
+                    total_Media_Size_TV.setText(String.valueOf(percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB))+"%");
+                    Log.d("PER", "PER: "+percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB));
+                }
+            }
+
+
+            Log.d("TOTAL_MEDIA_SIZE", "Size: "+size);
+        }
+    }
+
+    public static long KBToMB(long KB)
+    {
+        long  MB = 1024L * 1024L;
+        return KB / MB;
+    }
+
+    public static long getFolderSize(File dir) {
+        long size = 0;
+
+
+        if(dir.exists())
+        {
+            for (File file : dir.listFiles()) {
+                if (file.isFile()) {
+                    //System.out.println(file.getName() + " " + file.length());
+                    size += file.length();
+                }
+                else
+                    size += getFolderSize(file);
+            }
+        }
+        else{
+            size=0;
+
+        }
+
+
+        return size;
+    }
+
+    public boolean deleteFilesInFolder(String path) {
+
+        Boolean result=false;
+
+        File f = new File(path);
+
+        if (f.exists()) {
+            File[] flist = f.listFiles();
+            System.out.println("DELETING ALL FILES IN THIS PATH : " + f.getAbsolutePath());
+            System.out.println("FILE CONTAINS " + flist.length + " FILES");
+
+            for (int i = 0; i < flist.length; i++) {
+                if (flist[i].isDirectory()) {
+                    if(path.contains("WhatsApp Voice Notes"))
+                    {
+                        System.out.println("Deleting directory "+flist[i].getAbsolutePath());
+                        deleteRecursive(flist[i]);
+
+                    }
+                } else {
+                    flist[i].delete();
+                }
+            }
+
+            result=true;
+
+
+        }
+        else
+        {
+            result=false;
+        }
+
+        return result;
+    }
+
+
+
+    void deleteRecursive(File fileOrDirectory) {
+        if (fileOrDirectory.isDirectory())
+            for (File child : fileOrDirectory.listFiles())
+                deleteRecursive(child);
+
+        fileOrDirectory.delete();
+    }
+    int percent(int a, int b)
+    {
+        float percentage = ((float) a) / b;
+        Log.d("PERCENT", "percent: "+a+" "+b+" "+Integer.parseInt(String.valueOf(percentage*100).substring(0,String.valueOf(percentage*100).indexOf("."))));
+        return Integer.parseInt(String.valueOf(percentage*100).substring(0,String.valueOf(percentage*100).indexOf(".")));
+    }
+
+    void stopAllTasks()
+    {
+        AsyncTaskPhotos asyncTask1=new AsyncTaskPhotos();
+        if(asyncTask1.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask1.cancel(true);
+        }
+
+        AsyncTaskAudio asyncTask2=new AsyncTaskAudio();
+        if(asyncTask2.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask2.cancel(true);
+        }
+
+        AsyncTaskDocuments asyncTask3=new AsyncTaskDocuments();
+        if(asyncTask3.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask3.cancel(true);
+        }
+
+        AsyncTaskGIF asyncTask4=new AsyncTaskGIF();
+        if(asyncTask4.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask4.cancel(true);
+        }
+
+        AsyncTaskVoice asyncTask5=new AsyncTaskVoice();
+        if(asyncTask5.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask5.cancel(true);
+        }
+
+        AsyncTaskStickers asyncTask6=new AsyncTaskStickers();
+        if(asyncTask6.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask6.cancel(true);
+        }
+
+        AsyncTaskVideos asyncTask7=new AsyncTaskVideos();
+        if(asyncTask7.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask7.cancel(true);
+        }
+
+        AsyncTask_WhatsappMediaFoldersMemory asyncTask8=new AsyncTask_WhatsappMediaFoldersMemory();
+        if(asyncTask8.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask8.cancel(true);
+        }
+
+        AsyncTask_InternalStorage asyncTask9=new AsyncTask_InternalStorage();
+        if(asyncTask9.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask9.cancel(true);
+        }
+
+        AsyncTask_WhatsappMediaStorage asyncTask10=new AsyncTask_WhatsappMediaStorage();
+        if(asyncTask10.getStatus().equals(AsyncTask.Status.RUNNING))
+        {
+            asyncTask10.cancel(true);
+        }
+
+    }
+
+    public void initializeVariablesForAsyncTask()
+    {
+         Sent_Photos_Calculated=false;
+                 Sent_Videos_Calculated=false;
+                 Sent_GIF_Calculated=false;
+                 Sent_Audio_Calculated=false;
+                 Sent_Documents_Calculated=false;
+
+        Photos_Calculated=false;
+                Videos_Calculated=false;
+                GIF_Calculated=false;
+                Audio_Calculated=false;
+                Documents_Calculated=false;
+        Photos_Calculated_for_received=false;
+                Videos_Calculated_for_received=false;
+                GIF_Calculated_for_received=false;
+                Audio_Calculated_for_received=false;
+                Documents_Calculated_for_received=false;
+
+
+         temp_memory=0;
+         temp_total_memory=0;
+
+         is_Photos_Counted=false;
+        is_Videos_Counted=false;
+        is_GIF_Counted=false;
+        is_Documents_Counted=false;
+        is_Audio_Counted=false;
+        is_Stickers_Counted=false;
+        is_Voice_Counted=false;
+
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        //stopAllTasks();
+    }
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/constraintLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activity.StoriesActivity">
+
+
+
+    <androidx.recyclerview.widget.RecyclerView
+
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/videoImageRecyclerView"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+    </androidx.recyclerview.widget.RecyclerView>
+
+<!--    <LinearLayout-->
+<!--        android:id="@+id/control"-->
+<!--        android:background="@drawable/control"-->
+<!--        android:layout_width="250dp"-->
+<!--        android:layout_centerHorizontal="true"-->
+<!--        android:layout_height="70dp"-->
+<!--        android:orientation="horizontal"-->
+<!--        android:layout_alignParentBottom="true"-->
+<!--        android:layout_marginBottom="0dp">-->
+
+<!--        <TextView-->
+<!--            android:onClick="openImageTab"-->
+<!--            android:layout_width="120dp"-->
+<!--            android:layout_height="70dp"/>-->
+
+<!--        <TextView-->
+<!--            android:onClick="openVideoTab"-->
+<!--            android:layout_width="120dp"-->
+<!--            android:layout_height="70dp"/>-->
+<!--    </LinearLayout>-->
+
+<!--    <TextView-->
+<!--        android:onClick="openGridView"-->
+<!--        android:layout_width="30dp"-->
+<!--        android:layout_height="30dp"-->
+<!--        android:background="@drawable/grid"-->
+<!--        android:layout_alignParentBottom="true"-->
+<!--        android:layout_toLeftOf="@id/control"-->
+<!--        android:layout_marginRight="20dp"-->
+<!--        android:layout_marginBottom="20dp"/>-->
+
+<!--    <TextView-->
+<!--        android:onClick="openListView"-->
+<!--        android:layout_width="30dp"-->
+<!--        android:layout_height="30dp"-->
+<!--        android:background="@drawable/list"-->
+<!--        android:layout_alignParentBottom="true"-->
+<!--        android:layout_toRightOf="@id/control"-->
+<!--        android:layout_marginLeft="20dp"-->
+<!--        android:layout_marginBottom="20dp"/>-->
+
+<!--    <io.alterac.blurkit.BlurLayout-->
+<!--        android:layout_width="200dp"-->
+
+<!--        app:blk_blurRadius="18"-->
+<!--        android:layout_height="200dp">-->
+
+<!--        <TextView-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:textSize="24sp"-->
+<!--            android:layout_margin="40dp"-->
+<!--            android:textColor="#FFF"-->
+<!--            android:textStyle="bold"-->
+<!--            android:text="SAVE"/>-->
+
+<!--    </io.alterac.blurkit.BlurLayout>-->
+
+
+
+</RelativeLayout>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF"
+    tools:context=".activity.Broadcaster.Bottom_Fragment_Caption">
+
+    <TextView
+        android:id="@+id/done"
+        android:layout_width="80dp"
+        android:layout_height="40dp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center_horizontal | center_vertical"
+        android:text="Done"
+        android:textSize="18sp"
+        android:background="@drawable/cancel_save_bg_item"
+        android:textStyle="bold"
+        android:textColor="#008EB5"/>
+
+    <RelativeLayout
+        android:id="@+id/formater"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginTop="40dp"
+        android:layout_alignParentTop="true">
+
+        <TextView
+            android:id="@+id/formatHead"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#008EB5"
+            android:textSize="16sp"
+            android:text="Styling"/>
+        
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/formatHead"
+            android:scrollbars="none"
+            android:layout_marginTop="30dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/bold_font_style"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bold_font_style"/>
+
+                <TextView
+                    android:id="@+id/italic_font_style"
+                    android:layout_marginStart="20dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/italic_font_style"/>
+
+                <TextView
+                    android:id="@+id/strike_font_style"
+                    android:layout_marginStart="20dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/strikethrough_font_style"/>
+
+                <TextView
+                    android:id="@+id/monospace_font_style"
+                    android:layout_marginStart="20dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/monospace_font_style"/>
+
+                <TextView
+                    android:id="@+id/uppercase_font_style"
+                    android:layout_marginStart="20dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/uppercase_font_style"/>
+
+                <TextView
+                    android:id="@+id/lowercase_font_style"
+                    android:layout_marginStart="20dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/lowercase_font_style"/>
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+    </RelativeLayout>
+
+<!--    <TextView-->
+<!--        android:id="@+id/copyCaption"-->
+<!--        android:layout_width="25dp"-->
+<!--        android:layout_height="25dp"-->
+<!--        android:layout_below="@id/formater"-->
+<!--        android:background="@drawable/copy_dark"-->
+<!--        android:layout_marginStart="100dp"-->
+<!--        android:layout_marginEnd="20dp"-->
+<!--        android:layout_marginTop="28dp"/>-->
+
+    <RelativeLayout
+        android:id="@+id/captionArea"
+        android:layout_below="@id/formater"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="20dp">
+
+        <TextView
+            android:id="@+id/captionHead"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textColor="#008EB5"
+            android:layout_marginTop="2.5dp"
+            android:text="Caption"/>
+
+        <TextView
+            android:id="@+id/copyCaption"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_toRightOf="@id/captionHead"
+            android:background="@drawable/copy_dark"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"/>
+
+        <TextView
+            android:id="@+id/undo"
+            android:visibility="gone"
+            android:layout_toRightOf="@id/copyCaption"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:background="@drawable/undo_dark"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="20dp"/>
+
+        <TextView
+            android:id="@+id/redo"
+            android:visibility="gone"
+            android:layout_toRightOf="@id/undo"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:background="@drawable/redo_dark"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="20dp"/>
+
+        <com.cooltechworks.views.WhatsAppEditText
+            android:id="@+id/caption"
+            android:layout_below="@id/captionHead"
+            android:layout_marginTop="30dp"
+            android:layout_width="match_parent"
+            android:textColor="#000"
+            android:textSize="16sp"
+            android:layout_height="wrap_content"
+            android:hint="Start typing here..."
+            android:background="#00000000"/>
+
+    </RelativeLayout>
+
+</RelativeLayout>
