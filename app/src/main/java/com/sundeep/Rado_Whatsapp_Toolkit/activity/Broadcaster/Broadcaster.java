@@ -13,6 +13,7 @@ import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
@@ -48,6 +49,7 @@ import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.TimePicker;
 import android.widget.Toast;
 
 import com.blogspot.atifsoftwares.animatoolib.Animatoo;
@@ -85,6 +87,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 import jahirfiquitiva.libs.fabsmenu.FABsMenu;
@@ -99,7 +102,7 @@ import me.jfenn.timedatepickers.views.LinearTimePickerView;
 
 import static android.view.View.VISIBLE;
 
-public class Broadcaster extends AppCompatActivity   {
+public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.OnTimeSetListener  {
 
 
     RecyclerView recyclerView;
@@ -418,7 +421,40 @@ public class Broadcaster extends AppCompatActivity   {
 
     }
 
+    public void openTimePicker(View view) {
+        Calendar mCalendar=Calendar.getInstance();
 
+        int hour = mCalendar.get(Calendar.HOUR_OF_DAY);
+        int minute = mCalendar.get(Calendar.MINUTE);
+
+        new TimePickerDialog(Broadcaster.this, this, hour, minute, false).show();
+    }
+
+    @Override
+    public void onTimeSet(TimePicker timePicker,  int hourOfDay, int minute) {
+
+        Calendar mCalendar=Calendar.getInstance();
+        mCalendar.set(Calendar.HOUR_OF_DAY, hourOfDay);
+        mCalendar.set(Calendar.MINUTE, minute);
+
+
+            SimpleDateFormat mFormat = new SimpleDateFormat("hh:mm:aa", Locale.getDefault());
+
+            //Toast.makeText(getApplicationContext(),""+mFormat.format(mCalendar.getTime()),Toast.LENGTH_LONG).show();
+
+        SimpleDateFormat mFormat_AM_PM = new SimpleDateFormat("aa", Locale.getDefault());
+        SimpleDateFormat mFormat_hour_minutes = new SimpleDateFormat("hh:mm", Locale.getDefault());
+        SimpleDateFormat mFormat_hour_minutes_24hrs = new SimpleDateFormat("HH:mm", Locale.getDefault());
+
+        String AM_PM=mFormat_AM_PM.format(mCalendar.getTime());
+        String hour_minutes=mFormat_hour_minutes.format(mCalendar.getTime());
+
+        time.setText(hour_minutes);
+        time_desc.setText(AM_PM);
+        SelectedTime_TimePicker=mFormat_hour_minutes_24hrs.format(mCalendar.getTime());
+        DATA_Time=mFormat.format(mCalendar.getTime()).toString();
+
+    }
 
 
     private class FetchFromJSON extends AsyncTask<String, String, Long> {
@@ -1323,6 +1359,7 @@ public class Broadcaster extends AppCompatActivity   {
     }
 */
 
+/*
     public void openTimePicker(View view) {
 
         TimeSheetPickerDialog dialog = new TimeSheetPickerDialog(Broadcaster.this);
@@ -1402,6 +1439,7 @@ public class Broadcaster extends AppCompatActivity   {
             }
         });
     }
+*/
 
     public void Once_OR_Repeat(View view) {
 
