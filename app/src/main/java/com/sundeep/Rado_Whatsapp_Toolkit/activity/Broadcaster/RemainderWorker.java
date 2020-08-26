@@ -56,7 +56,10 @@ public class RemainderWorker extends Worker {
         String workId=getId().toString();
 
         System.out.println("doWork"+workId);
-        try {
+
+        sendNotification("","","");
+
+     /*   try {
         JSONObject broadcastObj= Broadcaster_JSON.getBroadcastObjUsingReminderWorkId(workId);
         System.out.println("JSON::"+broadcastObj.toString());
         String broadcastId=broadcastObj.getString("id");
@@ -66,22 +69,22 @@ public class RemainderWorker extends Worker {
         JSONObject reminderDetailsObj=broadcastObj.getJSONObject("reminderDetails");
             String reminderMode=reminderDetailsObj.getString("reminderMode");
 
-            if(reminderMode.equals("Once")){
+            if(reminderMode.equalsIgnoreCase("Once")){
                 sendNotification(broadcastId,broadcastName,localFilePathsString);
-            }else if(reminderMode.equals("Repeat")){
+            }else if(reminderMode.equalsIgnoreCase("Repeat")){
                 int dayOfWeek=Calendar.getInstance().get(Calendar.DAY_OF_WEEK);
                 JSONArray reminderDays=reminderDetailsObj.getJSONArray("reminderDays");
 
                 boolean notify=checkIfTodayNotify(dayOfWeek,reminderDays);
-                if(notify){
+                //if(notify){
                     System.out.println("inside if notify: "+reminderDays);
                     sendNotification(broadcastId,broadcastName,localFilePathsString);
-                }
+                //}
             }
 
         } catch (JSONException e) {
             e.printStackTrace();
-        }
+        }*/
 
 
 

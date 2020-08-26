@@ -1,53 +1,39 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.work.WorkManager;
 
-import android.animation.ObjectAnimator;
-import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
-import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.AsyncTask;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.UserManager;
-import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.View;
-import android.view.WindowManager;
-import android.view.animation.Animation;
 import android.view.animation.TranslateAnimation;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.ScrollView;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
@@ -56,19 +42,12 @@ import com.blogspot.atifsoftwares.animatoolib.Animatoo;
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
 import com.dpro.widgets.OnWeekdaysChangeListener;
 import com.dpro.widgets.WeekdaysPicker;
-import com.github.florent37.singledateandtimepicker.SingleDateAndTimePicker;
-import com.github.florent37.singledateandtimepicker.dialog.SingleDateAndTimePickerDialog;
-import com.google.android.material.snackbar.Snackbar;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
-import com.thelittlefireman.appkillermanager.managers.KillerManager;
-import com.thelittlefireman.appkillermanager.ui.DialogKillerManagerBuilder;
 import com.wang.avi.AVLoadingIndicatorView;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -82,23 +61,13 @@ import java.text.DateFormatSymbols;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
 import jahirfiquitiva.libs.fabsmenu.FABsMenu;
-import jahirfiquitiva.libs.fabsmenu.FABsMenuLayout;
-import jahirfiquitiva.libs.fabsmenu.FABsMenuListener;
-import jahirfiquitiva.libs.fabsmenu.TitleFAB;
-import me.jfenn.timedatepickers.dialogs.DateSheetPickerDialog;
-import me.jfenn.timedatepickers.dialogs.PickerDialog;
-import me.jfenn.timedatepickers.dialogs.TimeSheetPickerDialog;
-import me.jfenn.timedatepickers.views.LinearDatePickerView;
-import me.jfenn.timedatepickers.views.LinearTimePickerView;
 
 import static android.view.View.VISIBLE;
 
@@ -172,8 +141,9 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
 
     AVLoadingIndicatorView avi;
 
-    int currentHours_Time,currentMinutes_Time;
+    int currentHours_Time_12hrs,currentMinutes_Time,currentHours_Time_24hrs;
     String currentPM_AM_Time,currentDate;
+
 
     String SelectedTime_TimePicker="";
 
@@ -427,7 +397,21 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
         int hour = mCalendar.get(Calendar.HOUR_OF_DAY);
         int minute = mCalendar.get(Calendar.MINUTE);
 
-        new TimePickerDialog(Broadcaster.this, this, hour, minute, false).show();
+//        if(currentPM_AM_Time.equalsIgnoreCase("PM")){
+//            hour= currentHours_Time_12hrs +12;
+//        }else{
+//            hour= currentHours_Time_12hrs;
+//        }
+//
+//        minute=currentMinutes_Time;
+
+        System.out.println("hour: "+hour);
+        System.out.println("currentHours_Time_24hrs: "+currentHours_Time_24hrs);
+
+        new TimePickerDialog(Broadcaster.this, this, currentHours_Time_12hrs,
+                currentMinutes_Time, false).show();
+
+
     }
 
     @Override
@@ -445,6 +429,13 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
         SimpleDateFormat mFormat_AM_PM = new SimpleDateFormat("aa", Locale.getDefault());
         SimpleDateFormat mFormat_hour_minutes = new SimpleDateFormat("hh:mm", Locale.getDefault());
         SimpleDateFormat mFormat_hour_minutes_24hrs = new SimpleDateFormat("HH:mm", Locale.getDefault());
+        SimpleDateFormat mFormat_hour_24hrs = new SimpleDateFormat("HH", Locale.getDefault());
+        SimpleDateFormat mFormat_hour_12hrs = new SimpleDateFormat("hh", Locale.getDefault());
+        SimpleDateFormat mFormat_minutes = new SimpleDateFormat("mm", Locale.getDefault());
+
+        currentHours_Time_24hrs=Integer.parseInt(mFormat_hour_24hrs.format(mCalendar.getTime()));
+        currentHours_Time_12hrs=Integer.parseInt(mFormat_hour_12hrs.format(mCalendar.getTime()));
+        currentMinutes_Time=Integer.parseInt(mFormat_minutes.format(mCalendar.getTime()));
 
         String AM_PM=mFormat_AM_PM.format(mCalendar.getTime());
         String hour_minutes=mFormat_hour_minutes.format(mCalendar.getTime());
@@ -724,6 +715,16 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                     broadcaster_desc_ET.setVisibility(VISIBLE);
                     isNewCategory=true;
                     //Toast.makeText(getApplicationContext(),"NEW",Toast.LENGTH_SHORT).show();
+
+                    System.out.println("Getting focus to ET");
+
+                    try{
+                        broadcaster_desc_ET.requestFocus();
+                        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                        imm.showSoftInput(broadcaster_desc_ET, InputMethodManager.SHOW_IMPLICIT);
+                    }catch (Exception e){
+                        e.printStackTrace();
+                    }
                 }
                 else {
                     broadcaster_desc_ET.setVisibility(View.GONE);
@@ -864,38 +865,51 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
     }
 
     private void setTimeDate() {
-        DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd hh:mm:ss aa");
-        Calendar cal = Calendar.getInstance();
-        System.out.println(dateFormat.format(new Date()));
 
-        String arr[]=dateFormat.format(cal.getTime()).toString().split(" ");
-        String date_arr[]=arr[0].split("/");
-        day.setText(date_arr[2]);
-        month.setText(getMonthName(Integer.parseInt(date_arr[1])-1));
-        year_TV.setText(date_arr[0]);
 
-        String time_arr[]=arr[1].split(":");
-        time.setText(time_arr[0]+":"+time_arr[1]);
+        try{
+            DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd hh:mm:ss aa");
+            Calendar cal = Calendar.getInstance();
+            System.out.println(dateFormat.format(new Date()));
 
-        time_desc.setText(arr[2]);
+            String arr[]=dateFormat.format(cal.getTime()).toString().split(" ");
+            String date_arr[]=arr[0].split("/");
+            day.setText(date_arr[2]);
+            month.setText(getMonthName(Integer.parseInt(date_arr[1])-1));
+            year_TV.setText(date_arr[0]);
 
-        if(time_arr[0].charAt(0)=='0'){
-            time_arr[0]=time_arr[0].substring(1);
+            String time_arr[]=arr[1].split(":");
+            time.setText(time_arr[0]+":"+time_arr[1]);
+
+            time_desc.setText(arr[2]);
+
+            if(time_arr[0].charAt(0)=='0'){
+                time_arr[0]=time_arr[0].substring(1);
+            }
+
+            System.out.println("Today Date: "+date_arr[2]);
+            System.out.println("month: "+date_arr[1]);
+            System.out.println("year: "+date_arr[0]);
+            System.out.println("Time: "+time_arr[0]+":"+time_arr[1]);
+            System.out.println("time_desc: "+arr[2]);
+
+            currentHours_Time_12hrs =Integer.parseInt(time_arr[0]);
+            currentMinutes_Time=Integer.parseInt(time_arr[1]);
+            currentPM_AM_Time=arr[2];
+            currentDate=date_arr[2]+"-"+date_arr[1]+"-"+date_arr[0];
+
+            DATA_Time=time_arr[0]+":"+time_arr[1]+":"+arr[2];
+            DATA_Date=date_arr[2]+"-"+date_arr[1]+"-"+date_arr[0];
+
+            DateFormat date_24hrs_Format = new SimpleDateFormat("HH");
+            Calendar cal2 = Calendar.getInstance();
+            currentHours_Time_12hrs =Integer.parseInt(date_24hrs_Format.format(cal2.getTime()));
+
+            System.out.println("currentHours_Time_12hrs: "+currentHours_Time_12hrs);
+
+        }catch (Exception e){
+            e.printStackTrace();
         }
-
-        System.out.println("Today Date: "+date_arr[2]);
-        System.out.println("month: "+date_arr[1]);
-        System.out.println("year: "+date_arr[0]);
-        System.out.println("Time: "+time_arr[0]+":"+time_arr[1]);
-        System.out.println("time_desc: "+arr[2]);
-
-        currentHours_Time=Integer.parseInt(time_arr[0]);
-        currentMinutes_Time=Integer.parseInt(time_arr[1]);
-        currentPM_AM_Time=arr[2];
-        currentDate=date_arr[2]+"-"+date_arr[1]+"-"+date_arr[0];
-
-        DATA_Time=time_arr[0]+":"+time_arr[1]+":"+arr[2];
-        DATA_Date=date_arr[2]+"-"+date_arr[1]+"-"+date_arr[0];
 
         //DB Save format
      /*   Time: 6:03:PM
@@ -1290,34 +1304,6 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
     }
 
     public void openDatePicker(View view) {
-
-     /*   new SingleDateAndTimePickerDialog.Builder(this)
-                .bottomSheet()
-                .curved()
-                .displayHours(false)
-                .displayAmPm(false)
-                .displayMinutes(false)
-                .displayYears(true)
-                .title("Pick your day")
-                .listener(new SingleDateAndTimePickerDialog.Listener() {
-                    @Override
-                    public void onDateSelected(Date date) {
-                        DateFormat outputformat = new SimpleDateFormat("dd-MM-yyyy");
-                        Toast.makeText(getApplicationContext(),outputformat.format(date),Toast.LENGTH_LONG).show();
-                        String arr[]=outputformat.format(date).toString().split("-");
-                        day.setText(arr[0]);
-                        String months[] = {"January", "February", "March", "April",
-                                "May", "June", "July", "August", "September",
-                                "October", "November", "December"};
-                        month.setText(months[Integer.parseInt(arr[1])-1]);
-
-                        DATA_Date=outputformat.format(date);
-                    }
-
-
-                }).display();*/
-
-
 
         Calendar myCalendar= Calendar.getInstance();
         DatePickerDialog datePickerDialog = new DatePickerDialog(this,

@@ -319,6 +319,7 @@
                         app:smsp_searchTextColor="#000"
                         app:smsp_searchHeaderText="Search Category"
                         app:smsp_searchHeaderBackgroundColor="#008EB5"
+                        app:smsp_isReSelectable="true"
                         app:smsp_underlineColor="#2A3F8C"/>
 
                     <!--                <Spinner-->
@@ -331,7 +332,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
-                        android:layout_marginRight="20dp"
+                        android:layout_marginEnd="20dp"
                         android:orientation="horizontal">
 
                         <TextView
@@ -341,6 +342,61 @@
                             android:text="Reminder"
                             android:textColor="#000"
                             android:textSize="20sp"/>
+
+                      <!--  <RelativeLayout
+                            android:visibility="visible"
+                            android:id="@+id/once_repeat_RL"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center_vertical"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:onClick="Once_OR_Repeat"
+                                android:layout_toLeftOf="@id/down"
+                                android:id="@+id/once_repeat_TV"
+                                android:layout_width="wrap_content"
+                                android:layout_centerVertical="true"
+                                android:layout_height="wrap_content"
+                                android:text="Once"
+
+                                android:textSize="18sp"/>
+                            <TextView
+                                android:onClick="Once_OR_Repeat"
+                                android:layout_alignParentRight="true"
+                                android:layout_centerVertical="true"
+                                android:id="@+id/down"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/ic_arrow_drop"/>
+
+                        </RelativeLayout>-->
+
+                    </LinearLayout>
+
+                   <!-- <CheckBox
+                        android:id="@+id/show_reminder_checkBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Show reminders"
+                        android:saveEnabled="true"
+                        android:textColor="#000"
+                        android:layout_marginTop="20dp"/>-->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginEnd="20dp"
+                        android:orientation="horizontal">
+                        <CheckBox
+                            android:id="@+id/show_reminder_checkBox"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Show reminders"
+                            android:saveEnabled="true"
+                            android:textColor="#000"
+                            />
 
                         <RelativeLayout
                             android:visibility="gone"
@@ -370,17 +426,7 @@
                                 android:background="@drawable/ic_arrow_drop"/>
 
                         </RelativeLayout>
-
                     </LinearLayout>
-
-                    <CheckBox
-                        android:id="@+id/show_reminder_checkBox"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Show reminders"
-                        android:saveEnabled="true"
-                        android:textColor="#000"
-                        android:layout_marginTop="20dp"/>
 
                     <LinearLayout
                         android:visibility="gone"
