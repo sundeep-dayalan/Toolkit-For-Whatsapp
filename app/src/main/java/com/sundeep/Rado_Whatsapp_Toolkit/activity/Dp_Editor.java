@@ -41,7 +41,7 @@ import java.net.URISyntaxException;
 
 import io.alterac.blurkit.BlurLayout;
 
-public class QT_Crop_Fit extends AppCompatActivity {
+public class Dp_Editor extends AppCompatActivity {
     private static final String TEMP_PHOTO_FILE = "rado.jpg";
     private static final int REQ_CODE_PICK_IMAGE=2;
     private final int RESULT_CROP = 400;
@@ -61,10 +61,15 @@ public class QT_Crop_Fit extends AppCompatActivity {
     ZoomLayout zoomLayout;
     ImageView overLay_Frame;
     TextView background_color_TV,margin_color_TV,margin_TV;
-    Typeface customFont;
+    Typeface customFont,customFont_B,customFont_M,customFont_R;
     Boolean isUploaded=false;
-    LinearLayout editor;
-    TextView header_text,info_bg,output_path;
+    RelativeLayout editor;
+    TextView header_text,info_bg,save_TV;
+    RelativeLayout btn_save;
+    TextView dp_editor_info_tv,styles_TV,info_head;
+
+    TextView style_blur,style_solid_bg;
+    float initialZoom,initialX,initialY;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -95,19 +100,37 @@ public class QT_Crop_Fit extends AppCompatActivity {
         margin_color_TV=findViewById(R.id.margin_color_TV);
         margin_TV=findViewById(R.id.margin_TV);
         editor=findViewById(R.id.editor);
-        editor.setVisibility(View.GONE);
+       // editor.setVisibility(View.GONE);
         header_text=findViewById(R.id.header_text);
         info_bg=findViewById(R.id.info_bg);
-        output_path=findViewById(R.id.output_path);
+
 
 
         customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
-        background_color_TV.setTypeface(customFont);
-        margin_TV.setTypeface(customFont);
-        margin_color_TV.setTypeface(customFont);
+        customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
+        customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        background_color_TV.setTypeface(customFont_R);
+        margin_TV.setTypeface(customFont_R);
+        margin_color_TV.setTypeface(customFont_R);
         header_text.setTypeface(customFont);
-        output_path.setTypeface(customFont);
 
+        save_TV=findViewById(R.id.save_TV);
+        save_TV.setTypeface(customFont_R);
+        btn_save=findViewById(R.id.btn_save);
+        btn_save.setVisibility(View.GONE);
+
+        dp_editor_info_tv=findViewById(R.id.dp_editor_info_tv);
+        dp_editor_info_tv.setTypeface(customFont_R);
+        styles_TV=findViewById(R.id.styles_TV);
+        styles_TV.setTypeface(customFont_R);
+
+        style_blur=findViewById(R.id.style_blur);
+        style_blur.setTypeface(customFont_B);
+        style_solid_bg=findViewById(R.id.style_solid_bg);
+        style_solid_bg.setTypeface(customFont_B);
+        info_head=findViewById(R.id.info_head);
+        info_head.setTypeface(customFont_B);
 
 
 
@@ -194,6 +217,9 @@ public class QT_Crop_Fit extends AppCompatActivity {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 if(fromUser){
+
+                    System.out.println("Progess: "+progress);
+
                     int r = 0;
                     int g = 0;
                     int b = 0;
@@ -239,6 +265,8 @@ public class QT_Crop_Fit extends AppCompatActivity {
             }
         });
 
+
+
     }
 
 
@@ -247,15 +275,15 @@ public class QT_Crop_Fit extends AppCompatActivity {
         if(isUploaded)
         {
             saveDP();
-            info_bg.setBackgroundResource(R.drawable.success_bg);
-            info_bg.setVisibility(View.VISIBLE);
+            //info_bg.setBackgroundResource(R.drawable.success_bg);
+            //info_bg.setVisibility(View.VISIBLE);
             uploadVideo.setVisibility(View.GONE);
             editor.setVisibility(View.GONE);
             avi.hide();
 
         }
         else{
-            uploadVideo.setVisibility(View.GONE);
+            uploadVideo.setVisibility(View.INVISIBLE);
 
             Intent i = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
             i.setType("image/*");
@@ -319,13 +347,19 @@ public class QT_Crop_Fit extends AppCompatActivity {
                             e.printStackTrace();
                         }
 
-                        uploadVideo.setVisibility(View.VISIBLE);
+                        //uploadVideo.setVisibility(View.VISIBLE);
+                        uploadVideo.setVisibility(View.GONE);
+                        avi.setVisibility(View.GONE);
 
                             imageView.setImageBitmap(bitmap);
                         editor.setVisibility(View.VISIBLE);
-                            uploadVideo.setBackgroundResource(R.drawable.dp_save_button);
+                            //uploadVideo.setBackgroundResource(R.drawable.dp_save_button);
+                        btn_save.setVisibility(View.VISIBLE);
                             isUploaded=true;
                         info_bg.setVisibility(View.GONE);
+
+                        info_head.setVisibility(View.GONE);
+
 
                     }
                     else {
@@ -493,7 +527,9 @@ public class QT_Crop_Fit extends AppCompatActivity {
                 tempDir.mkdir();
             }
 
-            File tempFile = File.createTempFile("MyAwesomeDP", ".jpg", tempDir);
+            File tempFile = new File(tempDir, Constants.DP_EDITOR_FILES_FILENAME);
+
+            //File tempFile = File.createTempFile("MyAwesomeDP", ".jpg", tempDir);
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             bitmap.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
             byte[] bitmapData = bytes.toByteArray();
@@ -504,14 +540,20 @@ public class QT_Crop_Fit extends AppCompatActivity {
             fos.flush();
             fos.close();
 
-            output_path.setText("Location: "+tempFile.getAbsolutePath());
 
+
+            Intent in=new Intent(Dp_Editor.this,ViewFiles_GridView.class);
+            in.putExtra("title","DP Editor");
+            in.putExtra("go_back",true);
+            in.putExtra("path",Constants.DP_EDITOR_FILES_PATH);
+            startActivity(in);
+/*
             Uri uri = Uri.fromFile(tempFile);
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("image/*");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Star App");
             shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
-            startActivity(Intent.createChooser(shareIntent, "hello hello"));
+            startActivity(Intent.createChooser(shareIntent, "hello hello"));*/
         }catch (Exception e){
             Log.d("SCREEN", "ScreenShot: "+e);
 
@@ -528,6 +570,7 @@ public class QT_Crop_Fit extends AppCompatActivity {
         }
         else{
             applied_style--;
+           // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
            // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
             applyStyle(applied_style);
         }
@@ -649,5 +692,60 @@ public class QT_Crop_Fit extends AppCompatActivity {
 
     public void goBack(View view) {
         super.onBackPressed();
+    }
+
+    public void saveImage(View view) {
+
+        try {
+            saveDP();
+            //info_bg.setBackgroundResource(R.drawable.success_bg);
+            //info_bg.setVisibility(View.VISIBLE);
+            uploadVideo.setVisibility(View.GONE);
+            editor.setVisibility(View.GONE);
+            avi.hide();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    public void apply_blur_style(){
+
+        try {
+            String zoom="0.8";
+            zoomLayout.zoomTo(Float.parseFloat(zoom),true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+
+        overLay_Frame.setVisibility(View.GONE);
+        bg_image.setVisibility(View.VISIBLE);
+        bg_image.setImageURI(Image_uri);
+        blurLayout.setVisibility(View.VISIBLE);
+
+    }
+
+    public void apply_solid_bg_style(){
+
+
+        try {
+            String zoom="0.8";
+            zoomLayout.zoomTo(Float.parseFloat(zoom),true);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        overLay_Frame.setVisibility(View.GONE);
+        bg_image.setVisibility(View.GONE);
+        blurLayout.setVisibility(View.GONE);
+    }
+
+    public void applyBlurStyle(View view) {
+        apply_blur_style();
+    }
+
+    public void applySolidBg(View view) {
+        apply_solid_bg_style();
     }
 }

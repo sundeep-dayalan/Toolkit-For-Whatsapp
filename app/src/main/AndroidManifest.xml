@@ -61,7 +61,7 @@
         <activity android:name=".activity.HelpActivity" />
         <activity android:name=".activity.LicenseActivity" />
         <activity android:name=".activity.VideoViewerActivity" /> <!-- android:screenOrientation="portrait" -->
-        <activity android:name=".activity.QT_Crop_Fit" /> <!-- android:screenOrientation="portrait" -->
+        <activity android:name=".activity.Dp_Editor" /> <!-- android:screenOrientation="portrait" -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3940256099942544~3347511713" />

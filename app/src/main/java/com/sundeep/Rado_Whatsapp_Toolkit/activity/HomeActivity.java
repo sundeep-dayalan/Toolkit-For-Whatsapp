@@ -448,7 +448,7 @@ public class HomeActivity extends AppCompatActivity
     }
 
     public void openDP_Editor(View view) {
-        Intent intent = new Intent(HomeActivity.this, QT_Crop_Fit.class);
+        Intent intent = new Intent(HomeActivity.this, Dp_Editor.class);
         startActivity(intent);
     }
 
@@ -1095,7 +1095,7 @@ public class HomeActivity extends AppCompatActivity
         pressedButtonId =1;
         requestStoragePermission();
 
-//        Intent i = new Intent(this, QT_Crop_Fit.class);
+//        Intent i = new Intent(this, Dp_Editor.class);
 //        startActivity(i);
 
     }
