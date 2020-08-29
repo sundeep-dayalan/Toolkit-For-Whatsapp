@@ -70,4 +70,7 @@
     <color name="bg_item_dragging_active_state">#ffff9999</color>
     <color name="bg_item_dragging_state">#ffffdddd</color>
     <color name="bg_item_normal_state">#fff0f0f0</color>
+
+    <color name="blueish_theme">#008EB5</color>
+
 </resources>

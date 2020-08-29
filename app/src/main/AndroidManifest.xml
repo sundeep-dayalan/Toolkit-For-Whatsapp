@@ -19,6 +19,7 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <activity android:name=".activity.FileViewer.All_Format_File_Viewer"></activity>
         <activity android:name=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT" />
         <activity android:name=".activity.Broadcaster.dummy_Broadcaster" />
         <activity android:name=".activity.Broadcaster.Bottom_Fragment_Caption" />
@@ -50,7 +51,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity android:name=".Addons.InstaDownloader.InstagramOfficalLoginActivity" />
         <activity
             android:name=".activity.StoriesActivity"
@@ -64,9 +64,7 @@
         <activity android:name=".activity.Dp_Editor" /> <!-- android:screenOrientation="portrait" -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
-
-        <!-- //Stickers -->
+            android:value="ca-app-pub-3940256099942544~3347511713" /> <!-- //Stickers -->
         <activity android:name=".activity.ViewFiles_GridView" />
         <activity
             android:name=".Addons.StickerGenerator.StickerPackDetailsActivity"
@@ -103,13 +101,10 @@
             android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
         <activity android:name=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
         <activity android:name=".Addons.InstaDownloader.Stories.ViewStoryActivity" />
-        <activity android:name=".Addons.InstaDownloader.Stories.ViewProfileActivity" />
-<!--        <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" />-->
+        <activity android:name=".Addons.InstaDownloader.Stories.ViewProfileActivity" /> <!-- <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" /> -->
         <activity android:name=".activity.Broadcaster.Broadcaster" />
         <activity android:name=".activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles" />
-        <activity android:name=".activity.Broadcaster.SettingsActivity" />
-
-        <!-- //services -->
+        <activity android:name=".activity.Broadcaster.SettingsActivity" /> <!-- //services -->
         <service
             android:name=".activity.Broadcaster.DriveBackup.DriveUploadService"
             android:enabled="true"
@@ -122,13 +117,10 @@
             android:name=".activity.Broadcaster.FloatingViewService"
             android:enabled="true"
             android:exported="false" />
-
         <service
             android:name=".Widgets.Autostart_Permission_Service"
             android:enabled="true"
-            android:exported="false" />
-
-        <!-- //services -->
+            android:exported="false" /> <!-- //services -->
         <provider
             android:name=".Addons.StickerGenerator.StickerContentProvider"
             android:authorities="${contentProviderAuthority}"

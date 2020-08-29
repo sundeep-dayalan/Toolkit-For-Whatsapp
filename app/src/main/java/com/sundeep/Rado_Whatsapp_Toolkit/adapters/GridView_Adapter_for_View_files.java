@@ -227,7 +227,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
                         ViewFiles_GridView.context.startActivity(in);
                     }
                     else{
-                       main_Layout.openFile(file_path);
+                       main_Layout.openFile(file_path,myViewHolder.getAdapterPosition());
                     }
 
 

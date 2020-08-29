@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout  xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.jsibbold.zoomage.ZoomageView
+            android:id="@+id/image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:adjustViewBounds="true"
+            android:layout_gravity="center" />
+        <VideoView
+            android:layout_centerVertical="true"
+            android:id="@+id/audioPlayerContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/play_button"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/play_white"
+            android:layout_centerVertical="true"
+            android:layout_centerHorizontal="true"/>
+        <!--        <RelativeLayout-->
+        <!--            android:layout_alignParentBottom="true"-->
+        <!--            android:id="@+id/audioPlayerContainer"-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="wrap_content"/>-->
+    </RelativeLayout>
+
+
+
+
+
+</FrameLayout >

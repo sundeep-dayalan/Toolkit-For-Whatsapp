@@ -36,9 +36,6 @@
     <string name="developer_website">www.sundeepdayalan.in</string>
 
 
-
-
-
     <string name="title_crop_gallery">Crop gallery</string>
     <string name="title_crop">Crop</string>
 
@@ -650,7 +647,6 @@
     <!--    Stories-->
 
 
-
     <string name="base_url">https://api.instagram.com/</string>
     <string name="get_user_info_url">https://api.instagram.com/v1/users/self/?access_token=</string>
 
@@ -685,7 +681,6 @@
     <string name="no_stories">No stories found</string>
     <string name="default_notification_channel_id">default_notif_channel</string>
     <string name="tap_on_search_icon_to_search_users">Tap on search icon to search users</string>
-
 
 
     <string name="msg_rationale">Please provide permission so that you can …</string>

@@ -888,6 +888,20 @@ public class Broadcast_Viewer extends AppCompatActivity {
         if(isIntentPickerMode() || isTextMessageAdderMode()){
             saveFiles();
         }
+        else{
+            try {
+                JSONArray shareArray_JsonArr = new JSONArray();
+                shareArray_JsonArr.put(temp_localFilePaths.get(currentPage));
+
+                Intent settingsIntent = new Intent(getApplicationContext(), SettingsActivity.class);
+                Bundle args = new Bundle();
+                args.putSerializable("UrlArray",shareArray_JsonArr.toString());
+                settingsIntent.putExtra("BUNDLE",args);
+                startActivity(settingsIntent);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }
 
     }
 

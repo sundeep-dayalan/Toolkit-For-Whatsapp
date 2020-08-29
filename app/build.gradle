@@ -217,5 +217,9 @@ dependencies {
     //for new date picker
 
 
+    //for zoomview viewfiles pinch to zoom
+    implementation 'com.jsibbold:zoomage:1.3.1'
+
+
 
 }

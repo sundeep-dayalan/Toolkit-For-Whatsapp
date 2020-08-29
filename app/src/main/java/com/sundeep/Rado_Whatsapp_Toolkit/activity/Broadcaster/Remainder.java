@@ -113,7 +113,12 @@ public class Remainder {
 //
 //                days=null;
 //        scheduleNotification(delay,data,days);
-        PeriodicWorkRequest notificationWork = new PeriodicWorkRequest.Builder(RemainderWorker.class,1, TimeUnit.DAYS).setInitialDelay(delay, MILLISECONDS).setInputData(data).build();
+        PeriodicWorkRequest notificationWork =
+                new PeriodicWorkRequest.Builder(
+                        RemainderWorker.class,
+                        1440,                        //1day=1440 minutes
+                        TimeUnit.MINUTES
+                ).setInitialDelay(delay, MILLISECONDS).setInputData(data).build();
         String workId=notificationWork.getId().toString();
 //        System.out.println("inside:"+2);
 ////        String workDaysString=getWorkDaysString(days);

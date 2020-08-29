@@ -30,6 +30,7 @@ import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.FileViewer.All_Format_File_Viewer;
 import com.sundeep.Rado_Whatsapp_Toolkit.adapters.GridView_Adapter_for_View_files;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.sort_viewfiles;
 import com.wang.avi.AVLoadingIndicatorView;
@@ -38,6 +39,7 @@ import java.io.File;
 import java.io.FileFilter;
 import java.io.FilenameFilter;
 import java.io.IOException;
+import java.io.Serializable;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -83,7 +85,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
     @SuppressLint("StaticFieldLeak")
     public static CardView bottom_menu;
     public boolean go_back=false;
-    File[] files_arr;
+    public static File[] files_arr;
     File[] directories_arr;
     sort_viewfiles bottom_bar;
     //public static String availableYears[];
@@ -101,6 +103,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
      TextView progressText;
      //boolean isDeleting=false;
     //GridView_Adapter_for_View_files grid_Layout=new GridView_Adapter_for_View_files(null);
+       static  int directoryCount=0;
 
 
     @RequiresApi(api = Build.VERSION_CODES.N)
@@ -113,7 +116,6 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
 
         both=new ArrayList<>();
-
 
 
 
@@ -182,6 +184,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         Progress_iteration=0;
         both.clear();
+        directoryCount=0;
 
         runOnUiThread(new Runnable() {
 
@@ -524,6 +527,8 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
             //String[] both = ArrayUtils.addAll(directories_arr, files_arr);
             //ArrayList<File> both=new ArrayList<>();
+
+
             both.addAll(Arrays.asList(directories_arr));
             both.addAll(Arrays.asList(files_arr));
             //String [] concatedArgs = new String[directories_arr.length+files_arr.length];
@@ -574,6 +579,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
                 getAvailableYears_for_sort();
                 firstTime=false;
             }
+
 
 
 
@@ -1004,11 +1010,11 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         String [] mimeTypes = {"image/*", "video/*","application/*","text/*","audio/*","application/vnd.android.package-archive"};
         intent.setType("*/*");
-        intent.setPackage("com.whatsapp");   // restrict to whatsapp
+       // intent.setPackage("com.whatsapp");   // restrict to whatsapp
         intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         //intent.putExtra(Intent.EXTRA_SUBJECT, "Subject");   //new
-        intent.putExtra(Intent.EXTRA_TEXT, "I'm the body.");    //new
+        //intent.putExtra(Intent.EXTRA_TEXT, "I'm the body.");    //new
         //intent.putCharSequenceArrayListExtra(Intent.EXTRA_TEXT, desc);  //new
         intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
         startActivity(Intent.createChooser(intent,"Sharing "+list.size()+" files.."));
@@ -1213,8 +1219,17 @@ public class ViewFiles_GridView extends AppCompatActivity {
         fileOrDirectory.delete();
     }
 
-    public  void openFile(String path)
+    public  void openFile(String path,int clickedPosition)
     {
+        //if (directories_arr!=null) {
+        try {
+            System.out.println("DIR ARRAY SIZE: "+directoryCount);
+            clickedPosition=clickedPosition-directoryCount;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        //}
+
         String extension = "";
         try {
             extension = path.substring(path.lastIndexOf("."));
@@ -1237,24 +1252,41 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
             if(extension.toLowerCase().equals(".jpg") || extension.toLowerCase().equals(".jpeg") || extension.toLowerCase().equals(".png")  || extension.toLowerCase().equals(".webp"))
             {
-                Intent in=new Intent(context, ImageViewerActivity.class);
-                in.putExtra("path",path);
-                in.putExtra("save","false");
+                System.out.println("Sending files fileViewerArray"+files_arr.length);
+
+                Intent in=new Intent(context, All_Format_File_Viewer.class);
+                in.putExtra("goback",true);
+                in.putExtra("position",clickedPosition);
+//                Bundle args = new Bundle();
+//                args.putSerializable("files",(Serializable)fileViewerArray);
+//                in.putExtra("BUNDLE",args);
                 in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(in);
 
             }
             else if( extension.toLowerCase().equals(".gif"))
             {
-                Intent in=new Intent(context, ImageViewerActivity.class);
-                in.putExtra("path",path);
+                System.out.println("Sending files fileViewerArray"+files_arr.length);
+
+                Intent in=new Intent(context, All_Format_File_Viewer.class);
+                in.putExtra("goback",true);
+                in.putExtra("position",clickedPosition);
+//                Bundle args = new Bundle();
+//                args.putSerializable("files",(Serializable)fileViewerArray);
+//                in.putExtra("BUNDLE",args);
                 in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(in);
             }
             else if(extension.toLowerCase().equals(".mp4") || extension.toLowerCase().equals(".wmv") || extension.toLowerCase().equals(".3gp") )
             {
-                Intent in=new Intent(context, VideoViewerActivity.class);
-                in.putExtra("path",path);
+                System.out.println("Sending files fileViewerArray"+files_arr.length);
+
+                Intent in=new Intent(context, All_Format_File_Viewer.class);
+                in.putExtra("goback",true);
+                in.putExtra("position",clickedPosition);
+//                Bundle args = new Bundle();
+//                args.putSerializable("files",(Serializable)fileViewerArray);
+//                in.putExtra("BUNDLE",args);
                 in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(in);
             }
@@ -1435,6 +1467,8 @@ public class ViewFiles_GridView extends AppCompatActivity {
         protected Long doInBackground(String... paths) {
 
 
+            files_arr=null;
+            directoryCount=0;
 
             if(parentDir!=null && parentDir.exists())
             {
@@ -1447,6 +1481,15 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
                     }
                 });
+
+                //populating array for new fileviewer Activity
+               /* for(File file : files_arr) {
+                    //System.out.println("Adding File path: "+file.getAbsolutePath());
+                    fileViewerArray.add(file.getAbsolutePath());
+                }
+*/
+                System.out.println("VIEWFILES_GridView populated files count: "+files_arr.length);
+                //populating array for new fileviewer Activity
 
                 directories_arr = new File(directoryPath).listFiles(new FileFilter() {
                     @Override
@@ -1479,6 +1522,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
                         }
                         else if(!file.getName().startsWith(".") && file.isDirectory()){
                             System.out.println("Valid Folder Found :"+file.getName());
+                            directoryCount++;
                             result=true;
                         }
                         else{
