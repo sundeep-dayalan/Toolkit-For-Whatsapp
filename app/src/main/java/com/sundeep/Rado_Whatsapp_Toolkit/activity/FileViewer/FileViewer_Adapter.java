@@ -405,7 +405,7 @@ public class FileViewer_Adapter extends PagerAdapter {
 //
 //            }
 //        });
- 
+
 
 
         view.addView(viewLayout, 0);

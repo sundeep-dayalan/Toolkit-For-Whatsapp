@@ -529,8 +529,17 @@ public class ViewFiles_GridView extends AppCompatActivity {
             //ArrayList<File> both=new ArrayList<>();
 
 
-            both.addAll(Arrays.asList(directories_arr));
-            both.addAll(Arrays.asList(files_arr));
+            System.out.println("yearSort: "+yearSort);
+
+            if(yearSort){
+                both.addAll(Arrays.asList(files_arr));
+            }
+            else{
+
+                both.addAll(Arrays.asList(directories_arr));
+                both.addAll(Arrays.asList(files_arr));
+            }
+
             //String [] concatedArgs = new String[directories_arr.length+files_arr.length];
            // String[] concatedArgs = both.toArray(new String[directories_arr.length+files_arr.length]);
 
@@ -634,17 +643,19 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         System.out.println("Searching for "+searchYear);
 
+        files_arr=null;
+
             //File parentDir = new File(directoryPath);
 
         File parentDir = new File(directoryPath);
         files_arr = parentDir.listFiles(new FileFilter() {
             @Override
             public boolean accept(File file) {
-                return file.isFile();
+                return file.isFile() || file.isDirectory();
             }
         });
 
-       // System.out.println("File count "+searchYear);
+        System.out.println("File count "+files_arr.length);
 
 
 
@@ -654,7 +665,8 @@ public class ViewFiles_GridView extends AppCompatActivity {
             @RequiresApi(api = Build.VERSION_CODES.O)
             public boolean accept(File dir, String name) {
 
-               // System.out.println("ITERATION "+iteration);
+                System.out.println("ITERATION "+iteration);
+                System.out.println("LOOP File count "+files_arr.length);
 
                 boolean result=false;
 
@@ -695,6 +707,8 @@ public class ViewFiles_GridView extends AppCompatActivity {
                 return result;
             }
         });
+
+        System.out.println("Final File count "+files_arr.length);
 
         iteration=0;
     }
@@ -1468,6 +1482,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
 
             files_arr=null;
+            directories_arr=null;
             directoryCount=0;
 
             if(parentDir!=null && parentDir.exists())
@@ -1491,52 +1506,54 @@ public class ViewFiles_GridView extends AppCompatActivity {
                 System.out.println("VIEWFILES_GridView populated files count: "+files_arr.length);
                 //populating array for new fileviewer Activity
 
-                directories_arr = new File(directoryPath).listFiles(new FileFilter() {
-                    @Override
-                    public boolean accept(File file) {
+
+                    directories_arr = new File(directoryPath).listFiles(new FileFilter() {
+                        @Override
+                        public boolean accept(File file) {
 
 
-                        runOnUiThread(new Runnable() {
+                            runOnUiThread(new Runnable() {
 
-                            @Override
-                            public void run() {
-                                //progressDialog.setMessage("Fetching files ... "+Progress_iteration+"/"+(int)(files_arr.length+1));
-                               // progressDialog.setMessage("Fetching files ... ");
+                                @Override
+                                public void run() {
+                                    //progressDialog.setMessage("Fetching files ... "+Progress_iteration+"/"+(int)(files_arr.length+1));
+                                   // progressDialog.setMessage("Fetching files ... ");
 
-                                try{
-                                    //progressDialog.setMessage("Fetching files ... ");
+                                    try{
+                                        //progressDialog.setMessage("Fetching files ... ");
 
-                                    showProgressDiolog();
-                                    messageProgressDiolog("Fetching files ...");
-                                }catch (Exception e)
-                                {}
-                            }
-                        });
+                                        showProgressDiolog();
+                                        messageProgressDiolog("Fetching files ...");
+                                    }catch (Exception e)
+                                    {}
+                                }
+                            });
 
-                        //to hide .temp folders
-
-                        boolean result;
-                        if(file.getName().startsWith(".") && file.isDirectory()){
-                            System.out.println("Temp Folder Found :"+file.getName());
-                            result=false;
-                        }
-                        else if(!file.getName().startsWith(".") && file.isDirectory()){
-                            System.out.println("Valid Folder Found :"+file.getName());
-                            directoryCount++;
-                            result=true;
-                        }
-                        else{
-                            result = false;
-                        }
-
-                        Progress_iteration++;
-                        return result;
                             //to hide .temp folders
 
-//                        Progress_iteration++;           //if old method needed uncomment this
-                        //return file.isDirectory();        //if old method needed uncomment this
-                    }
-                });
+                            boolean result;
+                            if(file.getName().startsWith(".") && file.isDirectory()){
+                                System.out.println("Temp Folder Found :"+file.getName());
+                                result=false;
+                            }
+                            else if(!file.getName().startsWith(".") && file.isDirectory()){
+                                System.out.println("Valid Folder Found :"+file.getName());
+                                directoryCount++;
+                                result=true;
+                            }
+                            else{
+                                result = false;
+                            }
+
+                            Progress_iteration++;
+                            return result;
+                                //to hide .temp folders
+
+    //                        Progress_iteration++;           //if old method needed uncomment this
+                            //return file.isDirectory();        //if old method needed uncomment this
+                        }
+                    });
+
 
             }
             else{
