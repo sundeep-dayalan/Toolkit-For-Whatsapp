@@ -39,7 +39,6 @@ import java.io.File;
 import java.io.FileFilter;
 import java.io.FilenameFilter;
 import java.io.IOException;
-import java.io.Serializable;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -81,7 +80,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
     public  static RelativeLayout menu_layout;
     @SuppressLint("StaticFieldLeak")
     public static TextView menu_selectall,menu_selected_count_TV,menu_share,menu_delete,menu_cancel,menu_delete_TV,menu_share_TV;
-    public static  boolean inSelectStatus=false,editMode=false;
+    public static  boolean isAllItemsSelected =false,editMode=false;
     @SuppressLint("StaticFieldLeak")
     public static CardView bottom_menu;
     public boolean go_back=false;
@@ -343,7 +342,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
         update();
         menu_selected_count_TV.setText("");
         menu_selectall.setText("Select");
-        inSelectStatus=false;
+        isAllItemsSelected =false;
 
 //        Animation aniSlide = AnimationUtils.loadAnimation(context,R.anim.slide_down);
 //        bottom_menu.startAnimation(aniSlide);
@@ -376,20 +375,20 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         if(editMode)
         {
-            if(!inSelectStatus)
+            if(isAllItemsSelected)
             {
                 enableSelect();
                 GridView_Adapter_for_View_files.isSelectAll=false;
                 //Toast.makeText(getApplicationContext(),"SELECT",Toast.LENGTH_SHORT).show();
                 menu_selectall.setText("Select all");
-                inSelectStatus=true;
+                isAllItemsSelected =false;
                 gridView_adapter_for_view_files.select();
             }
             else{
                 GridView_Adapter_for_View_files.isSelectAll=true;
                 selectAll();
                 menu_selectall.setText("Deselect all");
-                inSelectStatus=false;
+                isAllItemsSelected =true;
                 gridView_adapter_for_view_files.select();
                 Toast.makeText(getApplicationContext(),"SELECTED "+GridView_Adapter_for_View_files.selectedItems.size(),Toast.LENGTH_SHORT).show();
                 Toast.makeText(getApplicationContext(),"BOTH "+both.size(),Toast.LENGTH_SHORT).show();
@@ -729,9 +728,12 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
     public  void enableSelect(){
 
+
+
+
         GridView_Adapter_for_View_files.isLongPressed=true;
 //        filesList.clear();
-        File ff=new File(directoryPath);
+        //File ff=new File(directoryPath);
         //getFolderCount(ff);
         recyclerView.removeAllViews();
         gridView_adapter_for_view_files.notifyDataSetChanged();
@@ -976,6 +978,8 @@ public class ViewFiles_GridView extends AppCompatActivity {
     public  void showMenu()
     {
 
+        System.out.println("Menu showing 1 ");
+
        menu_layout.setVisibility(View.VISIBLE);
 //        bottom_menu.setVisibility(View.VISIBLE);
 //        Animation aniSlide = AnimationUtils.loadAnimation(context,R.anim.slide_up);
@@ -983,9 +987,16 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         menu_cancel.setVisibility(View.VISIBLE);
         menu_selected_count_TV.setVisibility(View.VISIBLE);
-        menu_selectall.setText("Select");
+        //menu_selected_count_TV.setText("");
+       // menu_selectall.setText("Select");
+
+        System.out.println("Menu showing 2");
+
+        menu_selectall.setText("Select all");
 
         GridView_Adapter_for_View_files.selectedItems.clear();
+
+        System.out.println("Menu showing 3");
 
         bottom_menu.setVisibility(View.VISIBLE);
         TranslateAnimation anim = new TranslateAnimation(0, 0, 200, 0);
@@ -993,6 +1004,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
         bottom_menu.setAnimation(anim);
         editMode=true;
 
+        System.out.println("Menu showing 4");
 
     }
 
@@ -1158,7 +1170,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         menu_selected_count_TV.setText("");
         menu_selectall.setText("Select");
-        inSelectStatus=false;
+        isAllItemsSelected =false;
 
 //        Animation aniSlide = AnimationUtils.loadAnimation(context,R.anim.slide_down);
 //        bottom_menu.startAnimation(aniSlide);

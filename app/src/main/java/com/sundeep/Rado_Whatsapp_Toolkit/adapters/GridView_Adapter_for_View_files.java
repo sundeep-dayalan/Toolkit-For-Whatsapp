@@ -35,7 +35,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
 
     public static boolean isLongPressed=false;
     public static boolean isSelectAll=false;
-    public  static CheckBox select;
+    //public  static CheckBox select;
     public  static  ImageView image;
     public static ArrayList<String> selectedItems=new ArrayList<String>();
     //public static List<FilesData> filesDataList_static;
@@ -232,6 +232,20 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
 
 
                 }
+                else{
+                    System.out.println("ENABLE");
+                    //this.select.setChecked(true);
+
+
+                    if(myViewHolder.select.isChecked()){
+
+                        myViewHolder.select.setChecked(false);
+                        myViewHolder.select.setVisibility(View.GONE);
+                    }else{
+                        myViewHolder.select.setChecked(true);
+                        myViewHolder.select.setVisibility(View.VISIBLE);
+                    }
+                }
 
 
             }
@@ -244,6 +258,11 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
 //                Toast.makeText(ViewFiles_GridView.context,"Long Pressed"+myViewHolder.name.getText().toString(),Toast.LENGTH_SHORT).show();
 //
                 isLongPressed=true;
+
+                //new
+                myViewHolder.select.setVisibility(View.VISIBLE);
+                //GridView_Adapter_for_View_files.this.notify();
+                //main_Layout.enableSelect();
 
                 currentPosition= myViewHolder.getAdapterPosition()-10;
 
@@ -261,7 +280,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
             }
         });
 
-        select.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+        myViewHolder.select.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
 
@@ -350,6 +369,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
     class MyViewHolder extends RecyclerView.ViewHolder {
         TextView name,age;
         LinearLayout parent;
+        CheckBox select;
 
         public MyViewHolder(View itemView) {
             super(itemView);
@@ -362,13 +382,18 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
             fileName_TV=itemView.findViewById(R.id.fileName_TV);
             folderSize=itemView.findViewById(R.id.folderSize);
 
+            System.out.println("Initializing");
             if(isLongPressed)
             {
-                select.setVisibility(View.VISIBLE);
+                //select.setVisibility(View.VISIBLE);
 
                 if(isSelectAll)
                 {
+                    select.setVisibility(View.VISIBLE);
                     select.setChecked(true);
+                }
+                else{
+                    select.setVisibility(View.GONE);
                 }
 
             }
