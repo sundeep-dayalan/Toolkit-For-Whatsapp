@@ -1,5 +1,7 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.adapters;
 
+import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.view.LayoutInflater;
@@ -47,16 +49,18 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
     //public static File[] files_arr_static;
     ArrayList<File> new_file_list=new ArrayList<>();
     public static ArrayList<File> new_file_list_static=new ArrayList<>();
-    ViewFiles_GridView main_Layout=new ViewFiles_GridView();
+    //ViewFiles_GridView viewFilesContext=new ViewFiles_GridView();
+    ViewFiles_GridView viewFilesContext;
     public static ArrayList<Integer> selectedPositions=new ArrayList<>();
-
+ 
 
     //List<FilesData> filesDataList;
-    public GridView_Adapter_for_View_files(ArrayList<File> files) {
+    public GridView_Adapter_for_View_files(ArrayList<File> files, ViewFiles_GridView viewFilesContext) {
 //        this.files = files;
 //        files_arr_static=files;
         this.new_file_list=files;
         new_file_list_static=files;
+        this.viewFilesContext=viewFilesContext;
 
 
     }
@@ -74,6 +78,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onBindViewHolder(@NonNull GridView_Adapter_for_View_files.MyViewHolder myViewHolder, int i) {
+
 
         String file_path=new_file_list.get(i).getAbsolutePath();
 //        Random rnd = new Random();
@@ -114,7 +119,8 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
             folderSize.setVisibility(View.VISIBLE);             //new Functionality
             folderSize.setText(getSize(new File(file_path)));  //new Functionality
 
-           main_Layout.loadFolderLogo();
+            viewFilesContext.loadFolderLogo();
+            //viewFilesActivity.getApplicationContext().loadFolderLogo();
            // ViewFiles_GridView.loadFolderLogo();
             fileName_Layout.setVisibility(View.VISIBLE);
             fileName_TV.setText(new File(file_path).getName());
@@ -127,12 +133,12 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
             {
 
                // System.out.println(file_path);
-               main_Layout.loadImageFromPicasso(file_path);
+               viewFilesContext.loadImageFromPicasso(file_path);
             }
             else if( extension.toLowerCase().equals(".gif"))
             {
                 //System.out.println(file_path);
-               main_Layout.loadGIFFromGlide(file_path);
+               viewFilesContext.loadGIFFromGlide(file_path);
             }
             else if(extension.toLowerCase().equals(".mp4") || extension.toLowerCase().equals(".wmv") || extension.toLowerCase().equals(".3gp") )
             {
@@ -141,7 +147,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
 //            image.setImageBitmap(bitmap);
 //            play.setVisibility(View.VISIBLE);
 
-               main_Layout.loadGIFFromGlide(file_path);
+               viewFilesContext.loadGIFFromGlide(file_path);
                 play.setVisibility(View.VISIBLE);
             }
             else if( extension.toLowerCase().equals(".pdf") || extension.toLowerCase().equals(".docx") || extension.toLowerCase().equals(".doc") || extension.toLowerCase().equals(".apk")  || extension.toLowerCase().equals(".txt") )
@@ -152,7 +158,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
                 String file_name = p.getFileName().toString();
                 fileName_TV.setText(file_name.substring(0,file_name.indexOf(".")));
 
-               main_Layout.loadOtherFileFormats(file_path);
+               viewFilesContext.loadOtherFileFormats(file_path);
             }
             else if( extension.toLowerCase().equals(".mp3") ||  extension.toLowerCase().equals(".m4a")  ||  extension.toLowerCase().equals(".aac")  ||  extension.toLowerCase().equals(".amr"))
             {
@@ -161,7 +167,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
                 String file_name = p.getFileName().toString();
                 fileName_TV.setText(file_name.substring(0,file_name.indexOf(".")));
 
-               main_Layout.loadOtherFileFormats(file_path);
+               viewFilesContext.loadOtherFileFormats(file_path);
             }
             else if( extension.toLowerCase().equals(".zip") || extension.toLowerCase().equals(".ppt") || extension.toLowerCase().equals(".pptx") || extension.toLowerCase().equals(".xls") || extension.toLowerCase().equals(".xlsx") || extension.toLowerCase().equals(".xlw")|| extension.toLowerCase().equals(".csv"))
             {
@@ -170,7 +176,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
                 String file_name = p.getFileName().toString();
                 fileName_TV.setText(file_name.substring(0,file_name.indexOf(".")));
 
-               main_Layout.loadOtherFileFormats(file_path);
+               viewFilesContext.loadOtherFileFormats(file_path);
             }
             else{
                 try{
@@ -190,7 +196,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
                         fileName_TV.setText("Unknown file format");
                     }
 
-                   main_Layout.loadOtherFileFormats(file_path);
+                   viewFilesContext.loadOtherFileFormats(file_path);
 
                 }catch (Exception e)
                 {
@@ -227,7 +233,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
                         ViewFiles_GridView.context.startActivity(in);
                     }
                     else{
-                       main_Layout.openFile(file_path,myViewHolder.getAdapterPosition());
+                       viewFilesContext.openFile(file_path,myViewHolder.getAdapterPosition());
                     }
 
 
@@ -262,13 +268,13 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
                 //new
                 myViewHolder.select.setVisibility(View.VISIBLE);
                 //GridView_Adapter_for_View_files.this.notify();
-                //main_Layout.enableSelect();
+                //viewFilesContext.enableSelect();
 
                 currentPosition= myViewHolder.getAdapterPosition()-10;
 
                 try
                 {
-                   main_Layout.showMenu();
+                   viewFilesContext.showMenu();
 
                 }catch (Exception e)
                 {
@@ -292,14 +298,15 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
 
                    if(selectedItems.size()==0)
                    {
-                      main_Layout.menu_selected_count_TV.setText(" ");
+                       viewFilesContext.menu_selected_count_TV.setText(" ");
+
                    }else if(selectedItems.size()==1)
                    {
-                      main_Layout.menu_selected_count_TV.setText(selectedItems.size()+" item");
+                      viewFilesContext.menu_selected_count_TV.setText(selectedItems.size()+" item");
                    }
 
                    else {
-                      main_Layout.menu_selected_count_TV.setText(selectedItems.size()+" items");
+                      viewFilesContext.menu_selected_count_TV.setText(selectedItems.size()+" items");
                    }
 
                    System.out.println("Added: Pos="+myViewHolder.getAdapterPosition()+" "+myViewHolder.name.getText().toString());
@@ -311,14 +318,14 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
 
                    if(selectedItems.size()==0)
                    {
-                      main_Layout.menu_selected_count_TV.setText(" ");
+                      viewFilesContext.menu_selected_count_TV.setText(" ");
 
                    }else if(selectedItems.size()==1)
                    {
-                      main_Layout.menu_selected_count_TV.setText(selectedItems.size()+" item");
+                      viewFilesContext.menu_selected_count_TV.setText(selectedItems.size()+" item");
                    }
                    else {
-                      main_Layout.menu_selected_count_TV.setText(selectedItems.size()+" items");
+                      viewFilesContext.menu_selected_count_TV.setText(selectedItems.size()+" items");
                    }
 
                    System.out.println("Removed: Pos="+myViewHolder.getAdapterPosition()+" "+myViewHolder.name.getText().toString());
@@ -438,19 +445,19 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
 
             if(selectedItems.size()==0)
             {
-               main_Layout.menu_selected_count_TV.setText(" ");
+               viewFilesContext.menu_selected_count_TV.setText(" ");
 
             }else if(selectedItems.size()==1)
             {
-               main_Layout.menu_selected_count_TV.setText(selectedItems.size()+" item");
+               viewFilesContext.menu_selected_count_TV.setText(selectedItems.size()+" item");
             }
             else {
-               main_Layout.menu_selected_count_TV.setText(selectedItems.size()+" items");
+               viewFilesContext.menu_selected_count_TV.setText(selectedItems.size()+" items");
             }
         }
         else {
             selectedItems.clear();
-           main_Layout.menu_selected_count_TV.setText("");
+           viewFilesContext.menu_selected_count_TV.setText("");
         }
     }
 

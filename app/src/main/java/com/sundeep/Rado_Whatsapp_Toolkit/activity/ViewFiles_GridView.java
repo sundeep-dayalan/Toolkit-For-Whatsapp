@@ -76,13 +76,10 @@ public class ViewFiles_GridView extends AppCompatActivity {
     TextView headerText;
     Typeface customFont,sans;
 
-    @SuppressLint("StaticFieldLeak")
-    public  static RelativeLayout menu_layout;
-    @SuppressLint("StaticFieldLeak")
-    public static TextView menu_selectall,menu_selected_count_TV,menu_share,menu_delete,menu_cancel,menu_delete_TV,menu_share_TV;
+    public  RelativeLayout menu_layout;
+    public TextView menu_selectall,menu_selected_count_TV,menu_share,menu_delete,menu_cancel,menu_delete_TV,menu_share_TV;
     public static  boolean isAllItemsSelected =false,editMode=false;
-    @SuppressLint("StaticFieldLeak")
-    public static CardView bottom_menu;
+    public CardView bottom_menu;
     public boolean go_back=false;
     public static File[] files_arr;
     File[] directories_arr;
@@ -545,7 +542,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
             recyclerView = findViewById(R.id.recycler_view);
             recyclerView.setNestedScrollingEnabled(false);
-            gridView_adapter_for_view_files = new GridView_Adapter_for_View_files(both);
+            gridView_adapter_for_view_files = new GridView_Adapter_for_View_files(both,ViewFiles_GridView.this);
             RecyclerView.LayoutManager manager = new GridLayoutManager(ViewFiles_GridView.this, 4);
             recyclerView.setLayoutManager(manager);
            // recyclerView.addItemDecoration(new DividerItemDecoration(ViewFiles_GridView.this, LinearLayoutManager.VERTICAL));
@@ -1134,7 +1131,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 //
         recyclerView = findViewById(R.id.recycler_view);
         recyclerView.setNestedScrollingEnabled(false);
-        gridView_adapter_for_view_files = new GridView_Adapter_for_View_files(both);
+        gridView_adapter_for_view_files = new GridView_Adapter_for_View_files(both,ViewFiles_GridView.this);
         RecyclerView.LayoutManager manager = new GridLayoutManager(ViewFiles_GridView.this, 4);
         recyclerView.setLayoutManager(manager);
         // recyclerView.addItemDecoration(new DividerItemDecoration(ViewFiles_GridView.this, LinearLayoutManager.VERTICAL));

@@ -14,6 +14,7 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
@@ -36,6 +37,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Const
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.dummy_NotificationPublisher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PowerSaverHelper_Doze;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 import org.json.JSONException;
@@ -88,6 +90,11 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         setContentView(R.layout.activity_dummy);
         btnDate = findViewById(R.id.button);
         myCalender=findViewById(R.id.datePicker);
+
+        System.out.println("DOZE MODE STATUS: "+ PowerSaverHelper_Doze.getDozeState(getApplicationContext()));
+        System.out.println("WHITELIST STATUS: "+ PowerSaverHelper_Doze.getIfAppIsWhiteListedFromBatteryOptimizations(
+                getApplicationContext(),
+                getApplicationContext().getPackageName()));
 
 
 
@@ -253,6 +260,19 @@ public class dummy extends BaseActivity implements LifecycleObserver {
             e.printStackTrace();
             Toast.makeText(getApplicationContext(),"ERROR!",Toast.LENGTH_SHORT).show();
         }
+    }
+
+    public void getDozePermission(View view) {
+        Intent intent = new Intent();
+        String packageName = context.getPackageName();
+        PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
+        if (pm.isIgnoringBatteryOptimizations(packageName))
+            intent.setAction(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+        else {
+            intent.setAction(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
+            intent.setData(Uri.parse("package:" + packageName));
+        }
+        context.startActivity(intent);
     }
 
     public interface ValueChangeListener {
