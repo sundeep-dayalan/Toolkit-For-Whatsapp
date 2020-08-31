@@ -22,7 +22,8 @@ public class Constants {
 
   public final static String PHOTO_EDITOR_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/Photo Editor";
   public final static String DP_EDITOR_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/DP Editor";
-  public final static String DP_EDITOR_FILES_FILENAME="MyAwesomeDP_"+System.currentTimeMillis() + ".jpg";
+  public final static String DP_EDITOR_FILES_FILENAME_SUFFIX="MyAwesomeDP_";
+  public final static String DP_EDITOR_FILES_FILEEXTENSION=".jpg";
 
  // public final static String GRIDVIEW_COMPRESSED_IMAGES_TEMP=Environment.getExternalStorageDirectory()+"/Rado/.temp/gridview_compressed";
 

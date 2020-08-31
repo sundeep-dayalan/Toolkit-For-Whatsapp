@@ -467,20 +467,61 @@
                 </RelativeLayout>
 
                 <TextView
-                    android:layout_width="100dp"
+                    android:onClick="applyFameStyle"
+                    android:id="@+id/style_fame"
+                    android:layout_width="wrap_content"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
                     android:layout_height="50dp"
+                    android:letterSpacing=".3"
+                    android:textColor="#FFFFFF"
                     android:layout_marginStart="20dp"
                     android:gravity="center_vertical|center_horizontal"
                     android:background="@drawable/dp_editor_styles_background"
-                    android:text="dummy"/>
+                    android:text="FAME" />
 
                 <TextView
-                    android:layout_width="100dp"
+                    android:onClick="applyBirthdayStyle"
+                    android:id="@+id/style_birthday"
+                    android:layout_width="wrap_content"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
                     android:layout_height="50dp"
+                    android:letterSpacing=".3"
+                    android:textColor="#FFFFFF"
                     android:layout_marginStart="20dp"
                     android:gravity="center_vertical|center_horizontal"
                     android:background="@drawable/dp_editor_styles_background"
-                    android:text="dummy"/>
+                    android:text="WISH" />
+
+                <TextView
+                    android:onClick="applyLoveStyle"
+                    android:id="@+id/style_love"
+                    android:layout_width="wrap_content"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:layout_height="50dp"
+                    android:letterSpacing=".3"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="20dp"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:background="@drawable/dp_editor_styles_background"
+                    android:text="LOVE" />
+
+                <TextView
+                    android:onClick="applyScrubStyle"
+                    android:id="@+id/scrub_love"
+                    android:layout_width="wrap_content"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:layout_height="50dp"
+                    android:letterSpacing=".3"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="20dp"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:background="@drawable/dp_editor_styles_background"
+                    android:text="SCRUB" />
+
 
                 <TextView
                     android:layout_width="100dp"

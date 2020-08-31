@@ -527,7 +527,9 @@ public class Dp_Editor extends AppCompatActivity {
                 tempDir.mkdir();
             }
 
-            File tempFile = new File(tempDir, Constants.DP_EDITOR_FILES_FILENAME);
+            File tempFile = new File(tempDir, Constants.DP_EDITOR_FILES_FILENAME_SUFFIX+System.currentTimeMillis()+Constants.DP_EDITOR_FILES_FILEEXTENSION);
+
+            System.out.println("Saving DP");
 
             //File tempFile = File.createTempFile("MyAwesomeDP", ".jpg", tempDir);
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
@@ -539,6 +541,11 @@ public class Dp_Editor extends AppCompatActivity {
             fos.write(bitmapData);
             fos.flush();
             fos.close();
+
+            System.out.println("DP save successfull\n"+tempFile.getAbsolutePath());
+
+            ///storage/emulated/0/Rado/DP Editor/MyAwesomeDP_1598882568211.jpg
+            ///storage/emulated/0/Rado/DP Editor/MyAwesomeDP_1598882568211.jpg
 
 
 
@@ -747,5 +754,53 @@ public class Dp_Editor extends AppCompatActivity {
 
     public void applySolidBg(View view) {
         apply_solid_bg_style();
+    }
+
+    public void applyFameStyle(View view) {
+
+        apply_fame_style();
+
+    }
+
+    private void apply_fame_style() {
+        overLay_Frame.setVisibility(View.VISIBLE);
+        overLay_Frame.setImageResource(R.drawable.style_fame_overlay); //~70 KB
+        bg_image.setVisibility(View.GONE);
+        blurLayout.setVisibility(View.GONE);
+    }
+
+    public void applyBirthdayStyle(View view) {
+        apply_birthday_style();
+    }
+
+    private void apply_birthday_style() {
+        overLay_Frame.setVisibility(View.VISIBLE);
+        overLay_Frame.setImageResource(R.drawable.style_birthday_overlay);  //190 KB
+        bg_image.setVisibility(View.GONE);
+        blurLayout.setVisibility(View.GONE);
+    }
+
+    public void applyLoveStyle(View view) {
+        apply_love_style();
+    }
+
+    private void apply_love_style() {
+
+        overLay_Frame.setVisibility(View.VISIBLE);
+        overLay_Frame.setImageResource(R.drawable.style_love_overlay);  //290 KB
+        bg_image.setVisibility(View.GONE);
+        blurLayout.setVisibility(View.GONE);
+    }
+
+    public void applyScrubStyle(View view) {
+        apply_scrub_style();
+    }
+
+    private void apply_scrub_style() {
+
+        overLay_Frame.setVisibility(View.VISIBLE);
+        overLay_Frame.setImageResource(R.drawable.style_scrub_overlay);  //~90 KB
+        bg_image.setVisibility(View.GONE);
+        blurLayout.setVisibility(View.GONE);
     }
 }
