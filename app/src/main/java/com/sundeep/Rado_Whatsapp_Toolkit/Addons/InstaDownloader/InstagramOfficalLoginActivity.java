@@ -17,10 +17,12 @@ import android.widget.Toast;
 import android.widget.Toolbar;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.MyBridge;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.prefs.PreferencesManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
@@ -352,9 +354,20 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
 //                        intent.putExtra("user", InstaUtils.getUserId());
 //                        intent.putExtra("database_id", String.valueOf(id));
+                    intent.putExtra("isNewLogin",true);
+
+                    try {
+                        DownloadRecords.addLastLogin();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
 
                     Toast.makeText(getApplicationContext(), "Login Successfull", Toast.LENGTH_SHORT).show();
                     startActivity(intent);
+
+
 
 
 

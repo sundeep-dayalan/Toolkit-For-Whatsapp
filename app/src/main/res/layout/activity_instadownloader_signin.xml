@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/blueish_theme"
+    tools:context=".Bottom_Fragment.Instadownloader_signin">
+
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp">
+
+        <me.grantland.widget.AutofitTextView
+            android:id="@+id/head"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:gravity="center_vertical|center_horizontal"
+            android:maxLines="1"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:textSize="20sp"
+            android:textColor="#FFFFFF"
+            android:text="Secure Login"
+            />
+
+        <com.codesgood.views.JustifiedTextView
+            android:id="@+id/desc"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_below="@id/head"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#D8D8D8"
+            android:textSize="12sp"
+            android:layout_gravity="center_vertical|end"
+            android:text="@string/instagram_signin_privacy_desc"/>
+
+        <CheckBox
+            android:layout_below="@id/desc"
+            android:id="@+id/license_agreement"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="20dp"
+            android:buttonTint="#D8D8D8"
+            android:paddingStart="10dp"
+            android:paddingEnd="0dp"
+            android:layout_marginEnd="20dp"
+            android:textColor="#D8D8D8"
+            android:layout_centerHorizontal="true"
+            android:textSize="12sp"
+            android:text="@string/agreement_insta_signin"/>
+
+        <androidx.cardview.widget.CardView
+
+            android:layout_below="@id/license_agreement"
+            android:layout_marginTop="50dp"
+            android:layout_centerHorizontal="true"
+            android:backgroundTint="#CAC4C4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            card_view:cardCornerRadius="3dp"
+            android:layout_marginBottom="50dp"
+            card_view:cardElevation="3dp">
+
+
+
+            <RelativeLayout
+                android:id="@+id/login_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/instaLogo"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_marginBottom="7dp"
+                    android:layout_centerVertical="true"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:background="@drawable/instagram_official_logo"/>
+
+                <TextView
+                    android:id="@+id/instaLoginButtonText"
+                    android:layout_toEndOf="@id/instaLogo"
+                    android:layout_marginStart="20dp"
+                    android:gravity="center_vertical"
+                    android:layout_centerVertical="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sign In With Instagram"
+                    android:textSize="16sp"
+                    android:textColor="#000"
+                    android:layout_marginEnd="20dp"/>
+
+            </RelativeLayout>
+        </androidx.cardview.widget.CardView>
+
+
+
+
+    </RelativeLayout>
+
+
+
+
+
+
+
+
+</RelativeLayout>

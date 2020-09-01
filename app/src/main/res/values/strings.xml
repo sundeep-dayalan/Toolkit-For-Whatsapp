@@ -778,6 +778,13 @@ Go to navigation bar. Click on \"Download Post\".\n\n
 
     <string name="supershare_description"><u>(Recommended for WhatsApp only)</u> \nWhy supershare? If your broadcast contents contain text messages and media files with the caption, supershare helps you in that case.</string>
     <string name="widget_permission_desc">Allow display over the apps</string>
+    <string name="instagram_signin_privacy_desc">While signing in, the app collects some of your account details including Instagram Username, profile picture, sessions, and cookies in order to view/download posts from private accounts. All details that the app collects are securely stored by the latest encryption and will be deleted when the user logouts. App promises that it won\'t steal any of your sensitive information.</string>
+<!--    <string name="agreement_insta_signin">  I agree to the <u>privacy policy</u> and above-mentioned statement</string>-->
+    <string name="agreement_insta_signin">  By signing in, you agree to our <u>privacy policy</u> and that you have read above, including our Cookie use</string>
+
+    <string name="insta_login_successful">
+       As a part of a successful login, you will receive mail from Instagram to your registered email. You may verify and review your login. App promises that it will handle your information safely.
+    </string>
 
 
 </resources>

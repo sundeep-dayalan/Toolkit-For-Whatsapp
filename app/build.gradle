@@ -55,6 +55,7 @@ dependencies {
 
     implementation 'androidx.appcompat:appcompat:1.0.0'
     implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     testImplementation 'junit:junit:4.12'
     implementation 'com.google.android.material:material:1.0.0'
     androidTestImplementation 'androidx.test.ext:junit:1.1.1'
@@ -219,6 +220,9 @@ dependencies {
 
     //for zoomview viewfiles pinch to zoom
     implementation 'com.jsibbold:zoomage:1.3.1'
+
+    //justified textview
+    implementation 'com.codesgood:justifiedtextview:1.1.0'
 
 
 

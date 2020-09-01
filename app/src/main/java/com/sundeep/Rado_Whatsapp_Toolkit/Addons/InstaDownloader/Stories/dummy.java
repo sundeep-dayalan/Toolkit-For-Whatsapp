@@ -37,6 +37,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Const
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.dummy_NotificationPublisher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PowerSaverHelper_Doze;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
@@ -253,13 +254,21 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
     public void revertToFAlse(View view) {
 
-        try {
-            Broadcaster_JSON.updateAllUploadFilesToFalse();
-            Toast.makeText(getApplicationContext(),"DONE!",Toast.LENGTH_SHORT).show();
-        } catch (Exception e) {
-            e.printStackTrace();
-            Toast.makeText(getApplicationContext(),"ERROR!",Toast.LENGTH_SHORT).show();
-        }
+//        try {
+//            Broadcaster_JSON.updateAllUploadFilesToFalse();
+//            Toast.makeText(getApplicationContext(),"DONE!",Toast.LENGTH_SHORT).show();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            Toast.makeText(getApplicationContext(),"ERROR!",Toast.LENGTH_SHORT).show();
+//        }
+
+
+        AppNotice notice=new AppNotice(dummy.this);
+        notice.setGravityCenter();
+        notice.setCancelable(false);
+        notice.showSuccessPopup("Login successful",getString(R.string.insta_login_successful));
+
+
     }
 
     public void getDozePermission(View view) {

@@ -10,7 +10,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
-
     <application
         android:name=".Addons.ImageCropper.NormalCrop.sample.App"
         android:allowBackup="true"
@@ -20,7 +19,9 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".activity.FileViewer.All_Format_File_Viewer"></activity>
+        <activity android:name=".Bottom_Fragment.Instadownloader_signin"></activity>
+        <activity android:name=".Bottom_Fragment.Instadownloader_download_result" />
+        <activity android:name=".activity.FileViewer.All_Format_File_Viewer" />
         <activity android:name=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT" />
         <activity android:name=".activity.Broadcaster.dummy_Broadcaster" />
         <activity android:name=".activity.Broadcaster.Bottom_Fragment_Caption" />

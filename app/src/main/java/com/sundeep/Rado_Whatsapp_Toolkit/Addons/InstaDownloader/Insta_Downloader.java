@@ -59,6 +59,8 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.prefs.PreferencesManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
+import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_signin;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -160,6 +162,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     TextView compress_button;
     RelativeLayout multipost_logo;
 
+    Instadownloader_signin signinBottomFragment=null;
+
 
 
     /** Change this to {@code false} when you want to use the downloadable Emoji font. */
@@ -181,111 +185,139 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         setContentView(R.layout.insta_downloader);
 
 
-        //test
-
 
         setTheme();
         initViews();
         createDirectory();
 
-//        ArrayList<String> paths=new ArrayList<>();
-//        paths.add(Constants.INSTA_DOWNLOADS_FILES_PATH+"a.jpg");
-//        paths.add(Constants.INSTA_DOWNLOADS_FILES_PATH+"b.jpg");
-//
-//        try {
-//         //   DownloadRecords.new_createJsonFile("dummy_url",paths,"","","");
-//          //  paths.clear();
-//          //  paths=DownloadRecords.new_getLocalFileDetails("dummy_url");
-////            if(DownloadRecords.getJsonFile_Availability())
-////            {
-////
-////            }
-//          DownloadRecords.new_updateRecords();
-//
-//          if(DownloadRecords.new_getLocalFileAvailability("dummy_url0")){
-//              Toast.makeText(getApplicationContext(),"True",Toast.LENGTH_SHORT).show();
-//          }
-//            //System.out.println("LOCAL: "+paths);
-////
-////            for(int i=0;i<5;i++)
-////            {
-////                DownloadRecords.new_addRecords("dummy_url"+i,paths,"prourl"+i,"name"+i,"desc"+i);
-////            }
-//
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        } catch (JSONException e) {
-//            e.printStackTrace();
-//        }
 
+        ValidateAndStartBgProcess bgProcess=new ValidateAndStartBgProcess();
+        bgProcess.execute();
 
-        try {
-            if(!DownloadRecords.getJsonFile_Availability())
-            {
-                ArrayList<String> dummyPaths=new ArrayList<>();
-                dummyPaths.add("test1");
-                dummyPaths.add("test2");
-                DownloadRecords.new_createJsonFile("testurl",dummyPaths,"test_pro_url","test_uname","test_desc");
-                logoutUser();
-            }
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-
-
-        if(!isLoggedIn())
-        {
-
-            if(isConnected()){
-
-                showLogin();
-                username_tv.setVisibility(View.GONE);
-                user_profile_picImage.setVisibility(View.GONE);
-                stories_layout.setVisibility(View.GONE);
-            }
-            else{
-                no_internet_layout.setVisibility(View.VISIBLE);
-            }
-
-
-
-        }
-        else{
-
-            if(isConnected())
-            {
-                showPasteURLLayout(true);
-                getStories();  //Async Task
-
-                try {
-                    if(DownloadRecords.getJsonFile_Availability())
-                    {
-                        updateRecords updateRecords=new updateRecords();
-                        updateRecords.execute();
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-
-                getUserDetails getUdetails=new getUserDetails();
-                getUdetails.execute();
-
-            }else{
-                no_internet_layout.setVisibility(View.VISIBLE);
-            }
-
-
-
-        }
 
 
 
     }//on create
+
+
+    private class ValidateAndStartBgProcess extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        /*    runOnUiThread(new Runnable() {
+                public void run() {
+
+                }
+            });*/
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+
+
+            try {
+
+                //to show login successfull message
+
+                boolean isNewLogin =  getIntent().getBooleanExtra("isNewLogin", false);
+
+                if(isNewLogin){
+
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+
+                            AppNotice notice=new AppNotice(Insta_Downloader.this);
+                            notice.setGravityCenter();
+                            notice.setCancelable(false);
+                            notice.showSuccessPopup("Login successful",getString(R.string.insta_login_successful));
+                        }
+                    });
+
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+            try {
+                if(!DownloadRecords.getJsonFile_Availability())
+                {
+                    ArrayList<String> dummyPaths=new ArrayList<>();
+                    dummyPaths.add("test1");
+                    dummyPaths.add("test2");
+                    DownloadRecords.new_createJsonFile("testurl",dummyPaths,"test_pro_url","test_uname","test_desc");
+                    logoutUser();
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+
+
+            if(!isLoggedIn())
+            {
+
+                if(isConnected()){
+
+                    showLogin();
+                    username_tv.setVisibility(View.GONE);
+                    System.out.println("HIDING");
+                    user_profile_picImage.setVisibility(View.GONE);
+                    stories_layout.setVisibility(View.GONE);
+                }
+                else{
+                    no_internet_layout.setVisibility(View.VISIBLE);
+                }
+
+
+
+            }
+            else{
+
+                if(isConnected())
+                {
+                    showPasteURLLayout(true);
+                    getStories();  //Async Task
+
+                    try {
+                        if(DownloadRecords.getJsonFile_Availability())
+                        {
+                            updateRecords updateRecords=new updateRecords();
+                            updateRecords.execute();
+                        }
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+
+                    getUserDetails getUdetails=new getUserDetails();
+                    getUdetails.execute();
+
+                }else{
+                    no_internet_layout.setVisibility(View.VISIBLE);
+                }
+
+
+
+            }
+
+        }
+    }
+
 
 
     public void  setTheme(){
@@ -666,6 +698,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                 getStories();
 
+                username_tv.setVisibility(View.VISIBLE);
+                user_profile_picImage.setVisibility(View.VISIBLE);
+
 //                if (!TextUtils.isEmpty(user_id)) {
 //                    new GetUserInfo(user_id).execute();
 //                } else {
@@ -739,6 +774,20 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         openInstaBTN.setVisibility(View.GONE);
         stories_layout.setVisibility(View.GONE);
 
+        try {
+
+            if(signinBottomFragment!=null){
+                signinBottomFragment.dismiss();
+                signinBottomFragment=null;
+            }
+
+
+        }  catch (IllegalStateException ignore) {
+
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 
 
@@ -746,18 +795,34 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     {
 
 
+        //signinBottomFragment.show(getSupportFragmentManager(), signinBottomFragment.getTag());
+
+        try {
+
+
+            if (signinBottomFragment==null) {
+                signinBottomFragment=new Instadownloader_signin();
+                signinBottomFragment.setCancelable(false);
+                signinBottomFragment.show(this.getSupportFragmentManager(),
+                        signinBottomFragment.getTag());
+            }
+
+
+        } catch (IllegalStateException ignored) {
+
+        }catch (Exception e) {
+          e.printStackTrace();
+        }
 
         showPasteURLLayout(false);
 
-        bottom_bar_login.setVisibility(View.VISIBLE);
-        bottom_bar_top_login.setVisibility(View.VISIBLE);
+        //bottom_bar_login.setVisibility(View.VISIBLE);
+        //bottom_bar_top_login.setVisibility(View.VISIBLE);
 
-        TranslateAnimation anim1 = new TranslateAnimation(0, 0, 900, 0);
-        anim1.setDuration(400);
-        bottom_bar_login.setAnimation(anim1);
-//        TranslateAnimation anim2 = new TranslateAnimation(0, 0, 900, 0);
-//        anim2.setDuration(400);
-        bottom_bar_top_login.setAnimation(anim1);
+       // TranslateAnimation anim1 = new TranslateAnimation(0, 0, 900, 0);
+       // anim1.setDuration(400);
+        //bottom_bar_login.setAnimation(anim1);
+       // bottom_bar_top_login.setAnimation(anim1);
 
     }
 
@@ -865,6 +930,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     }
 
     public void login(View view) {
+        loginToIntragram();
+    }
+
+    public void loginToIntragram(){
         Intent intent =new Intent(this, InstagramOfficalLoginActivity.class);
         startActivity(intent);
     }
@@ -932,6 +1001,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         hideAllViews();
         username_tv.setVisibility(View.GONE);
+        System.out.println("HIDING");
         user_profile_picImage.setVisibility(View.GONE);
         showLogin();
     }
