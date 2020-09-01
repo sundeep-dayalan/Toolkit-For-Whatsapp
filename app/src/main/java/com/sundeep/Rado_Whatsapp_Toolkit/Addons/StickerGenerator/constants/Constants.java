@@ -76,5 +76,8 @@ public class Constants {
 
   //for drive
 
+  public static long INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT=2;
+
+
 
 }

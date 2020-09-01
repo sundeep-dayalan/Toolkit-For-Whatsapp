@@ -782,9 +782,13 @@ Go to navigation bar. Click on \"Download Post\".\n\n
 <!--    <string name="agreement_insta_signin">  I agree to the <u>privacy policy</u> and above-mentioned statement</string>-->
     <string name="agreement_insta_signin">  By signing in, you agree to our <u>privacy policy</u> and that you have read above, including our Cookie use</string>
 
+
     <string name="insta_login_successful">
        As a part of a successful login, you will receive mail from Instagram to your registered email. You may verify and review your login. App promises that it will handle your information safely.
     </string>
 
+    <string name="insta_auto_logout_message">
+      As per a recent security update by Instagram, the app requires to re-authorize at least every 60 days.
+    </string>
 
 </resources>

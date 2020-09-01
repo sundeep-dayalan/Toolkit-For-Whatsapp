@@ -18,6 +18,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Locale;
 
 import static com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine.fileWriter;
 
@@ -306,7 +307,7 @@ public class DownloadRecords {
 
     public static void addLastLogin() throws IOException, JSONException {
 
-        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
         Date date = new Date();
         System.out.println(formatter.format(date));
 
@@ -330,7 +331,7 @@ public class DownloadRecords {
         String date= null;
         try {
             JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-            date = Whole_obj.getString("username");
+            date = Whole_obj.getString("lastlogin");
         } catch (JSONException e) {
             e.printStackTrace();
         }

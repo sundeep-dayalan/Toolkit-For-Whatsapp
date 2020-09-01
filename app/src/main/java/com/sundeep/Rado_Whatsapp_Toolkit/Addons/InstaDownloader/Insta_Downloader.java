@@ -85,8 +85,11 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 import antonkozyriatskyi.circularprogressindicator.CircularProgressIndicator;
@@ -164,6 +167,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     Instadownloader_signin signinBottomFragment=null;
 
+    boolean isLoginExpired=false;
+
 
 
     /** Change this to {@code false} when you want to use the downloadable Emoji font. */
@@ -189,6 +194,45 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         setTheme();
         initViews();
         createDirectory();
+
+
+            try {
+                if (DownloadRecords.getJsonFile_Availability()) {
+                    SimpleDateFormat myFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+                    String inputString1 = DownloadRecords.getLastLogin();
+                    if(inputString1==null){
+                        return;
+                    }
+
+                    SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+                    Date date = new Date();
+                    System.out.println(formatter.format(date));
+                    String inputString2 = formatter.format(date);
+
+                    Date date1 = myFormat.parse(inputString1);
+                    Date date2 = myFormat.parse(inputString2);
+                    long diff = date2.getTime() - date1.getTime();
+                    long days=TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
+                    System.out.println ("Days: " + days);
+                    System.out.println ("Days limit: " + Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT);
+
+                    if(Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT<days){
+                        logoutUser();
+                        System.out.println("%%%%%%%%%%%%%%%%%%%%%  Auto logout- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+
+
+                        isLoginExpired=true;
+                    }
+                    else{
+
+                        isLoginExpired=false;
+                    }
+                }
+
+            } catch (ParseException | JSONException | IOException e) {
+                e.printStackTrace();
+            }
+
 
 
         ValidateAndStartBgProcess bgProcess=new ValidateAndStartBgProcess();
@@ -815,6 +859,11 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         }
 
         showPasteURLLayout(false);
+
+        if(isLoginExpired){
+            AppNotice autoLogoutNotice=new AppNotice(Insta_Downloader.this);
+            autoLogoutNotice.showAutoLogoutPopup();
+        }
 
         //bottom_bar_login.setVisibility(View.VISIBLE);
         //bottom_bar_top_login.setVisibility(View.VISIBLE);

@@ -23,10 +23,13 @@ public class AppNotice {
     RelativeLayout rootLayout;
     Dialog dialog;
     boolean isCancelable=true;
+    Context context;
 
 
 
     public  AppNotice(Context context){
+
+        this.context=context;
 
         dialog= new Dialog(context);
         dialog.setContentView(R.layout.app_notice);
@@ -46,6 +49,29 @@ public class AppNotice {
         head.setTypeface(customFont_M);
         message.setTypeface(customFont_R);
         ok_btn.setTypeface(customFont_B);
+    }
+
+    public void showAutoLogoutPopup() {
+
+        setGravityCenter();
+        setCancelable(false);
+
+        image_card.setBackgroundResource(R.drawable.login_expired);
+        head.setText("Login Expired");
+        message.setText(context.getString(R.string.insta_auto_logout_message));
+
+        ok_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.dismiss();
+            }
+        });
+
+        try {
+            dialog.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void setGravityBottomHorizontal(){
