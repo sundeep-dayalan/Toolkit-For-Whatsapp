@@ -1,6 +1,5 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity;
 
-import android.content.ActivityNotFoundException;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
@@ -8,7 +7,6 @@ import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -16,14 +14,11 @@ import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.KeyEvent;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
@@ -68,8 +63,11 @@ public class Dp_Editor extends AppCompatActivity {
     RelativeLayout btn_save;
     TextView dp_editor_info_tv,styles_TV,info_head;
 
-    TextView style_blur,style_solid_bg;
+    TextView style_blur,style_solid_bg,style_love, style_scrub,style_birthday,style_fame;
     float initialZoom,initialX,initialY;
+
+    boolean isStyleApplied=false;
+    String currentlyAppliedStyle="";
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -131,6 +129,23 @@ public class Dp_Editor extends AppCompatActivity {
         style_solid_bg.setTypeface(customFont_B);
         info_head=findViewById(R.id.info_head);
         info_head.setTypeface(customFont_B);
+
+        style_love=findViewById(R.id.style_love);
+        style_love.setTypeface(customFont_B);
+
+        style_scrub =findViewById(R.id.scrub_love);
+        style_scrub.setTypeface(customFont_B);
+
+        style_birthday=findViewById(R.id.style_birthday);
+        style_birthday.setTypeface(customFont_B);
+
+        style_birthday=findViewById(R.id.style_birthday);
+        style_birthday.setTypeface(customFont_B);
+
+        style_fame=findViewById(R.id.style_fame);
+        style_fame.setTypeface(customFont_B);
+
+
 
 
 
@@ -718,23 +733,64 @@ public class Dp_Editor extends AppCompatActivity {
 
     public void apply_blur_style(){
 
-        try {
-            String zoom="0.8";
-            zoomLayout.zoomTo(Float.parseFloat(zoom),true);
-        } catch (Exception e) {
-            e.printStackTrace();
+
+
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_blur.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+
+        }else {
+
+            isStyleApplied=true;
+
+            try {
+                String zoom="0.8";
+                zoomLayout.zoomTo(Float.parseFloat(zoom),true);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            currentlyAppliedStyle=style_blur.getText().toString();
+
+            overLay_Frame.setVisibility(View.GONE);
+            bg_image.setVisibility(View.VISIBLE);
+            bg_image.setImageURI(Image_uri);
+            blurLayout.setVisibility(View.VISIBLE);
         }
 
 
-        overLay_Frame.setVisibility(View.GONE);
-        bg_image.setVisibility(View.VISIBLE);
-        bg_image.setImageURI(Image_uri);
-        blurLayout.setVisibility(View.VISIBLE);
 
     }
 
     public void apply_solid_bg_style(){
 
+
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_solid_bg.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+        }else {
+            isStyleApplied=true;
+            try {
+                String zoom="0.8";
+                zoomLayout.zoomTo(Float.parseFloat(zoom),true);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            currentlyAppliedStyle=style_solid_bg.getText().toString();
+
+
+            overLay_Frame.setVisibility(View.GONE);
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+        }
+
+
+    }
+
+    private void resetStyles() {
 
         try {
             String zoom="0.8";
@@ -749,6 +805,14 @@ public class Dp_Editor extends AppCompatActivity {
     }
 
     public void applyBlurStyle(View view) {
+
+       /* if(isStyleApplied)
+        {
+            isStyleApplied=false;
+               resetStyles();
+        }else {
+            isStyleApplied=true;
+        }*/
         apply_blur_style();
     }
 
@@ -763,10 +827,25 @@ public class Dp_Editor extends AppCompatActivity {
     }
 
     private void apply_fame_style() {
-        overLay_Frame.setVisibility(View.VISIBLE);
-        overLay_Frame.setImageResource(R.drawable.style_fame_overlay); //~70 KB
-        bg_image.setVisibility(View.GONE);
-        blurLayout.setVisibility(View.GONE);
+
+
+
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_fame.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+        }else {
+
+            currentlyAppliedStyle=style_fame.getText().toString();
+
+            isStyleApplied=true;
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.style_fame_overlay); //~70 KB
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+        }
+
+
     }
 
     public void applyBirthdayStyle(View view) {
@@ -774,10 +853,25 @@ public class Dp_Editor extends AppCompatActivity {
     }
 
     private void apply_birthday_style() {
-        overLay_Frame.setVisibility(View.VISIBLE);
-        overLay_Frame.setImageResource(R.drawable.style_birthday_overlay);  //190 KB
-        bg_image.setVisibility(View.GONE);
-        blurLayout.setVisibility(View.GONE);
+
+
+
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_birthday.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+        }else {
+
+            currentlyAppliedStyle=style_birthday.getText().toString();
+
+            isStyleApplied=true;
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.style_birthday_overlay);  //190 KB
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+        }
+
+
     }
 
     public void applyLoveStyle(View view) {
@@ -786,10 +880,24 @@ public class Dp_Editor extends AppCompatActivity {
 
     private void apply_love_style() {
 
-        overLay_Frame.setVisibility(View.VISIBLE);
-        overLay_Frame.setImageResource(R.drawable.style_love_overlay);  //290 KB
-        bg_image.setVisibility(View.GONE);
-        blurLayout.setVisibility(View.GONE);
+
+
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_love.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+        }else {
+
+            currentlyAppliedStyle=style_love.getText().toString();
+
+            isStyleApplied=true;
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.style_love_overlay);  //290 KB
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+        }
+
+
     }
 
     public void applyScrubStyle(View view) {
@@ -798,9 +906,22 @@ public class Dp_Editor extends AppCompatActivity {
 
     private void apply_scrub_style() {
 
-        overLay_Frame.setVisibility(View.VISIBLE);
-        overLay_Frame.setImageResource(R.drawable.style_scrub_overlay);  //~90 KB
-        bg_image.setVisibility(View.GONE);
-        blurLayout.setVisibility(View.GONE);
+
+
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_scrub.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+        }else {
+
+            currentlyAppliedStyle=style_scrub.getText().toString();
+
+            isStyleApplied=true;
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.style_scrub_overlay);  //~90 KB
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+        }
+
     }
 }

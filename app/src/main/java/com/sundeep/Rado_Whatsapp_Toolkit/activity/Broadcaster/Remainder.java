@@ -118,7 +118,8 @@ public class Remainder {
                         RemainderWorker.class,
                         1440,                        //1day=1440 minutes
                         TimeUnit.MINUTES
-                ).setInitialDelay(delay, MILLISECONDS).setInputData(data).build();
+                ).setInitialDelay(delay, MILLISECONDS).setInputData(data)
+                        .build();
         String workId=notificationWork.getId().toString();
 //        System.out.println("inside:"+2);
 ////        String workDaysString=getWorkDaysString(days);

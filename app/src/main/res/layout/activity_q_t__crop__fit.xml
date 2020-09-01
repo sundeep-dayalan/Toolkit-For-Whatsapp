@@ -450,7 +450,7 @@
                     android:background="@drawable/dp_editor_styles_background"
                     android:text="SOLID" />
 
-                <RelativeLayout
+              <!--  <RelativeLayout
                     android:layout_width="100dp"
                     android:layout_height="50dp"
                     android:layout_gravity="center_vertical"
@@ -464,7 +464,7 @@
                         android:layout_height="15dp"
                         android:background="@drawable/logo_white"/>
 
-                </RelativeLayout>
+                </RelativeLayout>-->
 
                 <TextView
                     android:onClick="applyFameStyle"
