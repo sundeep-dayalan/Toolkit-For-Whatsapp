@@ -1855,6 +1855,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
     public void hidePreloader(boolean status){
+
+        System.out.println("hidePreloader");
         if(status)
         {
 
@@ -2234,6 +2236,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         //    System.out.println("Stopping BG Process.........fetchStories");
             fetchStory.cancel(true);
         //}
+
+        StoriesFragment storiesFragment=new StoriesFragment();
+        storiesFragment.stopAllAsyncTask();
 
     }
 

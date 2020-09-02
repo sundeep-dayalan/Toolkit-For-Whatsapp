@@ -63,7 +63,7 @@ public class Dp_Editor extends AppCompatActivity {
     RelativeLayout btn_save;
     TextView dp_editor_info_tv,styles_TV,info_head;
 
-    TextView style_blur,style_solid_bg,style_love, style_scrub,style_birthday,style_fame;
+    TextView style_blur,style_solid_bg,style_love, style_scrub,style_birthday,style_fame,style_holy,style_black,style_dark,style_tint;
     float initialZoom,initialX,initialY;
 
     boolean isStyleApplied=false;
@@ -144,6 +144,18 @@ public class Dp_Editor extends AppCompatActivity {
 
         style_fame=findViewById(R.id.style_fame);
         style_fame.setTypeface(customFont_B);
+
+        style_holy=findViewById(R.id.style_holy);
+        style_holy.setTypeface(customFont_B);
+
+        style_black=findViewById(R.id.style_black);
+        style_black.setTypeface(customFont_B);
+
+        style_dark=findViewById(R.id.style_dark);
+        style_dark.setTypeface(customFont_B);
+
+        style_tint=findViewById(R.id.style_tint);
+        style_tint.setTypeface(customFont_B);
 
 
 
@@ -923,5 +935,91 @@ public class Dp_Editor extends AppCompatActivity {
             blurLayout.setVisibility(View.GONE);
         }
 
+    }
+
+    public void applyHolyStyle(View view) {
+        apply_holy_style();
+    }
+
+    private void apply_holy_style() {
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_holy.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+        }else {
+
+            currentlyAppliedStyle=style_holy.getText().toString();
+
+            isStyleApplied=true;
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.style_holy_overlay);  //~101 KB
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+        }
+    }
+
+    public void applyBlackStyle(View view) {
+        apply_black_style();
+    }
+
+    private void apply_black_style() {
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_black.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+        }else {
+
+            currentlyAppliedStyle=style_black.getText().toString();
+
+            isStyleApplied=true;
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.style_blacky_overlay);  //~78 KB
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+        }
+    }
+
+    public void applyDarkStyle(View view) {
+        apply_dark_style();
+    }
+
+    private void apply_dark_style() {
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_dark.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+        }else {
+
+            currentlyAppliedStyle=style_dark.getText().toString();
+
+            isStyleApplied=true;
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.style_dark_overlay);  //~176 KB
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+        }
+    }
+
+    public void applyTintStyle(View view) {
+        apply_tint_style();
+    }
+
+    private void apply_tint_style() {
+
+        if(isStyleApplied && currentlyAppliedStyle.equals(style_tint.getText().toString()))
+        {
+            isStyleApplied=false;
+            resetStyles();
+
+        }else {
+
+            currentlyAppliedStyle=style_tint.getText().toString();
+
+            isStyleApplied=true;
+            overLay_Frame.setVisibility(View.VISIBLE);
+            overLay_Frame.setImageResource(R.drawable.style_tint_overlay);  //~176 KB
+            bg_image.setVisibility(View.GONE);
+            blurLayout.setVisibility(View.GONE);
+        }
     }
 }

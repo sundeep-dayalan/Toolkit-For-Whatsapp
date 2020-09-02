@@ -12,6 +12,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -29,10 +30,13 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class StoriesFragment extends Fragment {
     private String TAG = StoriesFragment.class.getName();
     private LinearLayout adContainer;
+
+    boolean isPreloaderHided=false;
 
     public StoriesFragment() {
         // Required empty public constructor
@@ -63,14 +67,19 @@ public class StoriesFragment extends Fragment {
         super.onStart();
     }
 
-    private class GetStoriesFeed extends AsyncTask<Boolean, String, String> {
+    public void stopAllAsyncTask() {
+        GetStoriesFeed getStoriesFeed=new GetStoriesFeed();
+        getStoriesFeed.cancel(true);
+    }
+
+    public class GetStoriesFeed extends AsyncTask<Boolean, String, String> {
         private String response;
 
-        private GetStoriesFeed() {
+        public GetStoriesFeed() {
         }
 
         @Override
-        protected void onPreExecute() {
+        public void onPreExecute() {
             super.onPreExecute();
             if (!refreshLayout.isRefreshing())
             {
@@ -89,7 +98,7 @@ public class StoriesFragment extends Fragment {
         }
 
         @Override
-        protected String doInBackground(Boolean... booleans) {
+        public String doInBackground(Boolean... booleans) {
             try {
                 userObjectList.addAll(InstaUtils.usersList(getActivity()));
                 userObjectListCopy.addAll(InstaUtils.usersList(getActivity()));
@@ -98,20 +107,21 @@ public class StoriesFragment extends Fragment {
 
             } catch (Exception e) {
                 e.printStackTrace();
-                ((Insta_Downloader)getContext()).hidePreloader(false);
+                System.out.println("hidePreloader1");
+                ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(false);
             }
 
             return response;
         }
 
         @Override
-        protected void onPostExecute(String s) {
+        public void onPostExecute(String s) {
             super.onPostExecute(s);
 
             if (userObjectList.size() == 0) {
 
                 try{
-                    ((Insta_Downloader)getContext()).noRecentStories();
+                    ((Insta_Downloader) Objects.requireNonNull(getContext())).noRecentStories();
                 }
                 catch (Exception e)
                 {
@@ -124,8 +134,15 @@ public class StoriesFragment extends Fragment {
 
 
                 try{
-                    adapter.setUserObjects(userObjectListCopy,userObjectList);
-                    ((Insta_Downloader)getContext()).hidePreloader(true);
+                    if(! isPreloaderHided){
+                        isPreloaderHided=true;
+                        adapter.setUserObjects(userObjectListCopy,userObjectList);
+                        System.out.println("hidePreloader2");
+                        ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(true);
+
+
+                    }
+
                 }catch (Exception e)
                 {
                     e.printStackTrace();
@@ -175,11 +192,26 @@ public class StoriesFragment extends Fragment {
 //        adapter.setUserObjects(userObjectListCopy, userObjectList);
         recyclerView.setAdapter(adapter);
 
+//        recyclerView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+//            @Override
+//            public void onGlobalLayout() {
+//                try {
+//                    System.out.println("hidePreloaderAfterLayingItems");
+//                    ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(false);
+//                    recyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+//
+//                } catch (Exception e) {
+//                    e.printStackTrace();
+//                }
+//            }
+//        });
+
         try{
             loadStories();
         }
         catch (Exception e){
-            ((Insta_Downloader)getContext()).hidePreloader(false);
+            System.out.println("hidePreloader3");
+            ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(false);
             e.printStackTrace();
         }
 
@@ -215,7 +247,8 @@ public class StoriesFragment extends Fragment {
             loadStories();
         }
         catch (Exception e){
-            ((Insta_Downloader)getContext()).hidePreloader(false);
+            System.out.println("hidePreloader4");
+            ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(false);
             e.printStackTrace();
         }
     }
@@ -227,7 +260,8 @@ public class StoriesFragment extends Fragment {
         } else {
 
             Boolean status=false;
-            ((Insta_Downloader)getContext()).hidePreloader(status);
+            System.out.println("hidePreloader5");
+            ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(status);
            // noNet.setVisibility(View.VISIBLE);
 
             if (refreshLayout.isRefreshing())

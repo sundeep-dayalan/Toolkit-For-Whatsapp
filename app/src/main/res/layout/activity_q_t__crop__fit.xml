@@ -522,22 +522,61 @@
                     android:background="@drawable/dp_editor_styles_background"
                     android:text="SCRUB" />
 
-
                 <TextView
-                    android:layout_width="100dp"
+                    android:onClick="applyHolyStyle"
+                    android:id="@+id/style_holy"
+                    android:layout_width="wrap_content"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
                     android:layout_height="50dp"
+                    android:letterSpacing=".3"
+                    android:textColor="#FFFFFF"
                     android:layout_marginStart="20dp"
                     android:gravity="center_vertical|center_horizontal"
                     android:background="@drawable/dp_editor_styles_background"
-                    android:text="dummy"/>
+                    android:text="HOLY" />
 
                 <TextView
-                    android:layout_width="100dp"
+                    android:onClick="applyBlackStyle"
+                    android:id="@+id/style_black"
+                    android:layout_width="wrap_content"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
                     android:layout_height="50dp"
+                    android:letterSpacing=".3"
+                    android:textColor="#FFFFFF"
                     android:layout_marginStart="20dp"
                     android:gravity="center_vertical|center_horizontal"
                     android:background="@drawable/dp_editor_styles_background"
-                    android:text="dummy"/>
+                    android:text="BLACK" />
+
+                <TextView
+                    android:onClick="applyDarkStyle"
+                    android:id="@+id/style_dark"
+                    android:layout_width="wrap_content"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:layout_height="50dp"
+                    android:letterSpacing=".3"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="20dp"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:background="@drawable/dp_editor_styles_background"
+                    android:text="DARK" />
+
+                <TextView
+                    android:onClick="applyTintStyle"
+                    android:id="@+id/style_tint"
+                    android:layout_width="wrap_content"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:layout_height="50dp"
+                    android:letterSpacing=".3"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginStart="20dp"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:background="@drawable/dp_editor_styles_background"
+                    android:text="TINT" />
 
             </LinearLayout>
 
