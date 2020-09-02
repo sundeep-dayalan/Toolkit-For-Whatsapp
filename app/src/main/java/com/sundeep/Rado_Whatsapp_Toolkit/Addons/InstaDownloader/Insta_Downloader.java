@@ -59,6 +59,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.prefs.PreferencesManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
+import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_download_result;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_signin;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
@@ -106,42 +107,37 @@ import static com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.Ins
 
 public class Insta_Downloader extends AppCompatActivity implements InternetConnectivityListener {
 
-    TextView head,open_insta,custom_progress_TV,bottom_bar_top;
+    TextView head,open_insta,custom_progress_TV;
     Typeface customFont_B,customFont_L,customFont_M;
     CircularProgressIndicator circularProgress;
-    RelativeLayout progres_layout,bottom_bar,download_complete_layout;
+    RelativeLayout progres_layout;
     LinearLayout paste_url_layout;
-    TextView bottom_head;
-    TextView downloaded_head,downloaded_desc,downloaded_head_2,downloaded_desc_2;
-    CardView downloaded_card,downloaded_card_2;
-    ImageView image_thumbnail;
-    TextView play_button,duration_tv,share_btn,share_with_whatsapp_head;
-    RelativeLayout share_with_whatsapp,bottom_bar_login;
-    TextView share_with_whatsapp_main_head,error_head,error_desc,desc;
+    TextView downloaded_head_2,downloaded_desc_2;
+    CardView downloaded_card_2;
+    TextView error_head,error_desc,desc;
     String postURL;
-    EditText link_edit_text;
+    public EditText link_edit_text;
     RelativeLayout error_layout;
     AlertDialog alertDialog;
     InternetAvailabilityChecker mInternetAvailabilityChecker;
-    TextView no_internet_desc,login_head;
-    TextView bottom_bar_top_login,clear_text,paste_text;
-    ImageView downloaded_profilepic;
+    TextView no_internet_desc;
+    TextView clear_text,paste_text;
     TextView username_tv;
     ImageView user_profile_picImage;
 
     RelativeLayout no_internet_layout;
-    String username,description,profilePicUrl;
+    public String username,description,profilePicUrl;
     private boolean type;
     String fileName = null;
     Boolean isAlreadyAvailable=false;
     ArrayList<String> details=new ArrayList<>();
     ArrayList<String> user_details=new ArrayList<>();
-    String FilePath;
+    public String FilePath;
     ImageView image_thumbnail_2;
     AVLoadingIndicatorView download_avi;
     TextView download_button;
     boolean validLink_runtimeValidation=false;
-    ArrayList<String> outPutFiles=new ArrayList<String>();
+    public ArrayList<String> outPutFiles=new ArrayList<String>();
     ArrayList<String> array=new ArrayList<String>();
 
     //for stories
@@ -163,11 +159,13 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     RelativeLayout openInstaBTN;
     boolean isStoriesLayoutExpanded=false;
     TextView compress_button;
-    RelativeLayout multipost_logo;
 
     Instadownloader_signin signinBottomFragment=null;
+    Instadownloader_download_result downloadCompleteBottomFragment=null;
 
     boolean isLoginExpired=false;
+
+    public String downloadMessage;
 
 
 
@@ -387,31 +385,14 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         custom_progress_TV.setTypeface(customFont_B);
         progres_layout=findViewById(R.id.progres_layout);
         paste_url_layout=findViewById(R.id.paste_url_layout);
-        bottom_bar_top=findViewById(R.id.bottom_bar_top);
-        bottom_bar=findViewById(R.id.bottom_bar);
-        bottom_head=findViewById(R.id.bottom_head);
-        bottom_head.setTypeface(customFont_L);
-        download_complete_layout=findViewById(R.id.download_complete_layout);
-        downloaded_head=findViewById(R.id.downloaded_head);
-        downloaded_head.setTypeface(customFont_B);
-        downloaded_desc=findViewById(R.id.downloaded_desc);
+
         //downloaded_desc.setTypeface(customFont_L);
         downloaded_head_2=findViewById(R.id.downloaded_head_2);
         downloaded_head_2.setTypeface(customFont_B);
         downloaded_desc_2=findViewById(R.id.downloaded_desc_2);
 
-        downloaded_card=findViewById(R.id.downloaded_card);
         downloaded_card_2=findViewById(R.id.downloaded_card_2);
 
-        image_thumbnail=findViewById(R.id.image_thumbnail);
-        play_button=findViewById(R.id.play_button);
-        duration_tv=findViewById(R.id.duration_tv);
-        share_btn=findViewById(R.id.share_btn);
-        share_with_whatsapp=findViewById(R.id.share_with_whatsapp);
-        share_with_whatsapp_head=findViewById(R.id.share_with_whatsapp_head);
-        share_with_whatsapp_head.setTypeface(customFont_B);
-        share_with_whatsapp_main_head=findViewById(R.id.share_with_whatsapp_main_head);
-        share_with_whatsapp_main_head.setTypeface(customFont_L);
         link_edit_text=findViewById(R.id.link_edit_text);
         error_layout=findViewById(R.id.error_layout);
         error_head=findViewById(R.id.error_head);
@@ -420,14 +401,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         desc=findViewById(R.id.desc);
         no_internet_desc=findViewById(R.id.no_internet_desc);
         no_internet_desc.setTypeface(customFont_M);
-        login_head=findViewById(R.id.login_head);
-        login_head.setTypeface(customFont_L);
-        bottom_bar_login=findViewById(R.id.bottom_bar_login);
-        bottom_bar_top_login=findViewById(R.id.bottom_bar_top_login);
         no_internet_layout=findViewById(R.id.no_internet_layout);
         clear_text=findViewById(R.id.clear_text);
         paste_text=findViewById(R.id.paste_text);
-        downloaded_profilepic=findViewById(R.id.downloaded_profilepic);
         image_thumbnail_2=findViewById(R.id.image_thumbnail_2);
         download_avi=findViewById(R.id.download_avi);
         download_avi.show();
@@ -441,7 +417,6 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         stories_mainContent=findViewById(R.id.stories_mainContent);
         openInstaBTN=findViewById(R.id.openInstaBTN);
         compress_button=findViewById(R.id.compress_button);
-        multipost_logo=findViewById(R.id.multipost_logo);
 
         circularProgress.setMaxProgress(100);
 
@@ -485,7 +460,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
 
-    public void share(View view) {
+    public void share() {
         //Toast.makeText(getApplicationContext(),"Share",Toast.LENGTH_SHORT).show();
         ArrayList<Uri> uris = new ArrayList<>();
 
@@ -510,7 +485,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         startActivity(Intent.createChooser(intent,"Sharing "+outPutFiles.size()+" files.."));
     }
 
-    public void myDownloads(View view) {
+    public void myDownloads() {
         Intent in=new Intent(Insta_Downloader.this, ViewFiles_GridView.class);
         in.putExtra("title","DOWNLOADS");
         in.putExtra("path",Constants.INSTA_DOWNLOADS_FILES_PATH);
@@ -540,69 +515,29 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     }
 
+    public void closeDownloadCompleteBottomFragment(){
+
+        if(downloadCompleteBottomFragment!=null){
+            downloadCompleteBottomFragment.dismiss();
+            downloadCompleteBottomFragment=null;
+        }
+    }
+
     public void videoDownloadComplete(String path)
     {
-        bottom_bar_top.setVisibility(View.VISIBLE);
-        bottom_bar.setVisibility(View.VISIBLE);
-        TranslateAnimation anim2 = new TranslateAnimation(0, 0, 900, 0);
-        anim2.setDuration(400);
-        bottom_bar_top.setAnimation(anim2);
-        bottom_bar.setAnimation(anim2);
+
+        if (downloadCompleteBottomFragment==null) {
+            downloadCompleteBottomFragment=new Instadownloader_download_result();
+            downloadCompleteBottomFragment.setCancelable(false);
+            downloadCompleteBottomFragment.show(this.getSupportFragmentManager(),
+                    downloadCompleteBottomFragment.getTag());
+        }
+
+
 
         progres_layout.setVisibility(View.GONE);
         downloaded_card_2.setVisibility(View.GONE);
 
-
-        Glide.with(getApplicationContext())
-                .load(profilePicUrl)
-                .apply(new RequestOptions().circleCrop())
-                .into(downloaded_profilepic);
-
-        downloaded_head.setText(username);
-
-        String Title = StringEscapeUtils.unescapeJava(description);
-        System.out.println("CONVERTED DESC: "+Title);
-
-        downloaded_desc.setText(Title);
-
-
-        System.out.println("FILENAME "+path);
-
-
-        if(path.endsWith(".mp4") )
-        {
-            duration_tv.setVisibility(View.VISIBLE);
-            play_button.setVisibility(View.VISIBLE);
-
-            try{
-                duration_tv.setText(getDuration(path));
-            }
-            catch (Exception e){
-               System.out.println("Error geting duration: "+e);
-               showErrorDiolog();
-               e.printStackTrace();
-            }
-
-        }
-        else {
-            play_button.setVisibility(View.GONE);
-            duration_tv.setVisibility(View.GONE);
-        }
-
-        Glide
-                .with(Insta_Downloader.this)
-                .load(new File(path))
-                .fitCenter()
-                .into(image_thumbnail);
-
-        if(outPutFiles.size()>1)
-        {
-            multipost_logo.setVisibility(View.VISIBLE);
-
-        }
-        else{
-            multipost_logo.setVisibility(View.GONE);
-        }
 
 
         if(!isAlreadyAvailable)
@@ -716,8 +651,6 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
         progres_layout.setVisibility(View.GONE);
-        bottom_bar.setVisibility(View.GONE);
-        bottom_bar_top.setVisibility(View.GONE);
         downloaded_card_2.setVisibility(View.GONE);
 
 
@@ -807,10 +740,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     }
 
     private void hideAllViews() {
-        bottom_bar_login.setVisibility(View.GONE);
-        bottom_bar_top_login.setVisibility(View.GONE);
-        bottom_bar_top.setVisibility(View.GONE);
-        bottom_bar.setVisibility(View.GONE);
+
+        closeDownloadCompleteBottomFragment();
+
         paste_url_layout.setVisibility(View.GONE);
         progres_layout.setVisibility(View.GONE);
         paste_text.setVisibility(View.GONE);
@@ -1072,13 +1004,6 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         protected void onPreExecute() {
             super.onPreExecute();
-//            progressDialog = new ProgressDialog(Insta_Downloader.this);
-//            progressDialog.setMessage("Downloading ...");
-//            progressDialog.setProgressStyle(1);
-//            progressDialog.setCanceledOnTouchOutside(false);
-//            progressDialog.setMax(100);
-//            progressDialog.show();
-            //Toast.makeText(getActivity(), "Downloading video....", Toast.LENGTH_SHORT).show();
         }
 
         protected String doInBackground(String... args) {
@@ -1109,17 +1034,6 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 System.out.println("RESPONSE_CODE: "+responseCode);
 
 
-//                Document response = Jsoup.connect(urlString)
-//                        .header("accept-encoding", "gzip, deflate, br")
-//                        .header("x-ig-capabilities", "3w==")
-//                        .header(HttpHeaders.ACCEPT_LANGUAGE, "en-GB,en-US;q=0.8,en;q=0.6")
-////                        .header(HTTP.USER_AGENT, "Instagram 9.5.2 (iPhone7,2; iPhone OS 9_3_3; en_US; en-US; scale=2.00; 750x1334) AppleWebKit/420+")
-//                        .header(HttpHeaders.ACCEPT, "*/*")
-//                        .header(HttpHeaders.REFERER, "https://www.instagram.com/")
-//                        .header("authority", "i.instagram.com/")
-//                        .header(SM.COOKIE, "ds_user_id=" + getUserId() + "; sessionid=" + getSessionid() + ";")
-//                        .get();
-
 
                 Log.d("BEFORE123", "doInBackground: ");
 
@@ -1146,104 +1060,11 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                 }
 
-//                String result=response.toString();
-//                InputStream inputStream;
-//                int status = httpConn.getResponseCode();
-//
-//                if (status != HttpURLConnection.HTTP_OK)  {
-//                    inputStream = httpConn.getErrorStream();
-//                }
-//                else  {
-//                    inputStream = httpConn.getInputStream();
-//                }
-//                String result;
-//                try (Scanner scanner = new Scanner(inputStream)) {
-//                    result = scanner.useDelimiter("\\A").next();
-////                    System.out.println(responseBody);
-//                }
-//                System.out.println("result : "+result);
-////                String result=responseBody;
-
-
-
-
-//                if (urlString == null) urlString = "";
-//                Document doc = Jsoup.connect(urlString).get();
                 URL url = null;
 //                String html = doc.toString();
                 String html=result;
 
                 System.out.println("HTML : "+html);
-
-//                int descriptionStartIndex=html.indexOf("\"title\":");
-//                int descriptionEndIndex=html.indexOf("\"",descriptionStartIndex+10);
-//                int usernameStartIndex=html.lastIndexOf("\"username\":\"",descriptionStartIndex);
-//                int usernameEndIndex=html.indexOf("\"",usernameStartIndex+12);
-//                int profilePicUrlStartIndex=html.lastIndexOf("\"profile_pic_url\"",descriptionStartIndex);
-//                int profilePicUrlEndIndex=html.indexOf("\"",profilePicUrlStartIndex+19);
-//                username=result.substring(usernameStartIndex,usernameEndIndex);
-//                description=result.substring(descriptionStartIndex,descriptionEndIndex);
-//                profilePicUrl=result.substring(profilePicUrlStartIndex,profilePicUrlEndIndex);
-//                profilePicUrl = profilePicUrl.replace("\\u0026", "&");
-
-
-//                Log.d("BEFORE123", "doInBackground: ");
-//
-//                int mainStartIndex=html.indexOf("\"edge_media_to_caption\":");
-//                int descriptionStartIndex=html.indexOf("\"text\":",mainStartIndex);
-//                descriptionStartIndex+=8;
-//                int descriptionEndIndex=html.indexOf("\"",descriptionStartIndex);
-//                int usernameRefIndex=html.indexOf("\"title\":");
-//                int usernameStartIndex=html.lastIndexOf("\"username\":\"",usernameRefIndex);
-//                usernameStartIndex+=12;
-//                int usernameEndIndex=html.indexOf("\"",usernameStartIndex);
-//                int profilePicUrlStartIndex=html.lastIndexOf("\"profile_pic_url\"",usernameRefIndex);
-//                profilePicUrlStartIndex+=19;
-//                int profilePicUrlEndIndex=html.indexOf("\"",profilePicUrlStartIndex);
-//                username=result.substring(usernameStartIndex,usernameEndIndex);
-//                if(descriptionStartIndex==7){
-//                    description="";
-//                } else{
-//                    description=result.substring(descriptionStartIndex,descriptionEndIndex);
-//                }
-//
-//                profilePicUrl=result.substring(profilePicUrlStartIndex,profilePicUrlEndIndex);
-//                profilePicUrl = profilePicUrl.replace("\\u0026", "&");
-//                System.out.println("username:"+username+" description:"+description+" "+"profilePicUrl:"+profilePicUrl);
-//
-//                Log.d("BEFORE123", "doInBackground: ");
-
-
-//                int mainStartIndex=html.indexOf("\"edge_media_to_caption\":");
-//                int descriptionStartIndex=html.indexOf("\"text\":",mainStartIndex);
-//                descriptionStartIndex+=8;
-//                int descriptionEndIndex=html.indexOf("\"",descriptionStartIndex);
-//                int usernameRefIndex=html.indexOf("\"title\":");
-//                int usernameStartIndex;
-//                if(usernameRefIndex==-1){
-//                    usernameRefIndex=html.length();
-//                }
-//                usernameStartIndex=html.lastIndexOf("\"username\":\"",usernameRefIndex);
-//                usernameStartIndex+=12;
-//                int usernameEndIndex=html.indexOf("\"",usernameStartIndex);
-//                int profilePicUrlStartIndex=html.lastIndexOf("\"profile_pic_url\"",usernameRefIndex);
-//                profilePicUrlStartIndex+=19;
-//                int profilePicUrlEndIndex=html.indexOf("\"",profilePicUrlStartIndex);
-//                username=result.substring(usernameStartIndex,usernameEndIndex);
-//                if(descriptionStartIndex==7){
-//                    description="";
-//                } else{
-//                    description=result.substring(descriptionStartIndex,descriptionEndIndex);
-//                }
-//
-//                profilePicUrl=result.substring(profilePicUrlStartIndex,profilePicUrlEndIndex);
-//                profilePicUrl = profilePicUrl.replace("\\u0026", "&");
-//                System.out.println("username:"+username+" description:"+description+" "+"profilePicUrl:"+profilePicUrl);
-//
-//
-//
-//                File file=null;
-
 
 
                 int mainStartIndex=html.indexOf("\"edge_media_to_caption\":");
@@ -1285,23 +1106,6 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         }
                     });
                 }
-
-//                System.out.println("out123: "+html.indexOf("vijayviruz"));
-//                for(int i=0;i<html.length();i+=200){
-//                    if(html.length()<i+200){
-//                        System.out.println(html.substring(i,html.length()));
-//                        break;
-//                    }
-//                    System.out.println(html.substring(i,i+200));
-//                }
-
-
-
-                //
-                //	url = new URL(urlVid);
-                //	type =false;
-                //}else {
-                // for image url
 
                 int htmlLength=html.length();
                 int index;
@@ -1350,198 +1154,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     }
                     Log.d("Error:",String.valueOf(index));
                 }
-//                    index += 13;
-//                    int start = html.indexOf("\"", index);
-//                    start += 1;
-//                    int end = html.indexOf("\"", start);
-//                    String urlImage = html.substring(start, end);
-//                    urlImage = urlImage.replace("\\u0026", "&");
-
-
-
-
 
 
                 downloadImagesInArrayList(array);
 
-
-
-
-
-
-//                System.out.println("out123: "+html.indexOf("vijayviruz"));
-//                    for (int i = 0; i < html.length(); i += 200) {
-//                        if (html.length() < i + 200) {
-//                            System.out.println(html.substring(i, html.length()));
-//                            break;
-//                        }
-//                        System.out.println(html.substring(i, i + 200));
-//                    }
-//
-//                    String urlVid = null;
-//
-//                    //for video
-//                    int indexVid = html.indexOf("\"video_url\"");
-//                    indexVid += 11;
-//                    int startVid = html.indexOf("\"", indexVid);
-//                    startVid += 1;
-//                    int endVid = html.indexOf("\"", startVid);
-//
-//                    urlVid = html.substring(startVid, endVid);
-//                    urlVid = urlVid.replace("\\u0026", "&");
-//                    if (urlVid.equalsIgnoreCase("en")) {
-//                        //
-//                        //	url = new URL(urlVid);
-//                        //	type =false;
-//                        //}else {
-//                        // for image url
-//
-//                        array.clear();
-//                        String urlImage=null;
-//                        int index = html.indexOf("display_url");
-//
-//                        while(index!=-1){
-//
-//                            index += 13;
-//                            int start = html.indexOf("\"", index);
-//                            start += 1;
-//                            int end = html.indexOf("\"", start);
-//                            urlImage = html.substring(start, end);
-//                            urlImage = urlImage.replace("\\u0026", "&");
-//                            System.out.println("123456!!"+urlImage);
-//                            array.add(urlImage);
-//                            index=html.indexOf("display_url",end);
-//                        }
-//
-//                        if(array.size()>1){
-//                            array.remove(0);
-//                        }
-//                        urlImage=array.get(0);
-//                        System.out.println("Received Count: "+array.size());
-//
-//
-////                        int index = html.indexOf("display_url");
-////                        index += 13;
-////                        int start = html.indexOf("\"", index);
-////                        start += 1;
-////                        int end = html.indexOf("\"", start);
-////                        //                System.out.println("start:"+start+ "end:"+ end);
-////                        String urlImage = html.substring(start, end);
-////                        urlImage = urlImage.replace("\\u0026", "&");
-//
-//                        type = false;
-//                        url = new URL(urlImage);
-//
-//                    } else {
-//
-//                        url = new URL(urlVid);
-//                        type = true;
-//                    }
-//
-//                    System.out.println("URL: " + urlVid);
-//
-//                    // true is for video and false is image
-//
-//
-//                    //for caption
-//                    int indexcaption = html.indexOf("edge_media_to_caption");
-//                    indexcaption += 53;
-//
-//                    int startCaption = html.indexOf("\"", indexcaption);
-//                    startCaption += 1;
-//                    int endCaption = html.indexOf("\"", startCaption);
-//
-//                    strCaption = html.substring(startCaption, endCaption);
-//
-//
-//                    URLConnection conection = url.openConnection();
-//                    conection.connect();
-//                    // getting file length
-//                    int lenghtOfFile = conection.getContentLength();
-//
-//                    // input stream to read file - with 8k buffer
-//                    InputStream input = new BufferedInputStream(url.openStream(), 8192);
-//
-//                    //generate a unique name
-//
-//                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-mm-dd-hh-mm-ss");
-//                    //File myFile = null;
-//
-//
-//                    // Output stream to write file
-//
-//                    File direct = new File(Constants.INSTA_DOWNLOADS_FILES_PATH);
-//
-////                if (!direct.exists()) {
-////                    direct = new File(Environment.getExternalStorageDirectory() + "/" + GlobalConstant.SAVED_FILE_NAME);
-////                    direct.mkdirs();
-////                }
-//
-//
-//                    if (!type) {
-//                        fileName = "-" + System.currentTimeMillis() + ".jpg";
-//                    } else {
-//
-//                        fileName = "-" + System.currentTimeMillis() + ".mp4";
-//                    }
-//
-//                    file = new File(direct, fileName);
-//                    if (file.exists()) {
-//                        file.delete();
-//                    }
-//
-//                    OutputStream output = new FileOutputStream(file);
-//
-//                    byte data[] = new byte[1024];
-//
-//                    long total = 0;
-//
-//                    while ((count = input.read(data)) != -1) {
-//                        total += count;
-//                        // publishing the progress....
-//                        // After this onProgressUpdate will be called
-//                        publishProgress(Integer.valueOf("" + ((total * 100) / lenghtOfFile)));
-//
-//                        // writing data to file
-//                        output.write(data, 0, count);
-//                    }
-//
-//                    // flushing output
-//                    output.flush();
-//
-//                    // closing streams
-//                    output.close();
-//                    input.close();
-//
-//                    // add image into the database
-////                edt_url.setText("");
-//
-////                Downloads downloads = new Downloads();
-////                downloads.setUser_id("");
-////                downloads.setPath(file.getAbsolutePath());
-////                downloads.setUsername("");
-////                if (type)
-////                    downloads.setType(1);
-////                else
-////                    downloads.setType(0);
-////                downloads.setFilename(fileName);
-////                if (storyModels != null) storyModels.clear();
-////                else storyModels = new ArrayList<>();
-////
-////
-////                StoryModel storyModel = new StoryModel();
-////                storyModel.setFileName(fileName);
-////                storyModel.setFilePath(downloads.getPath());
-////                storyModel.setId(downloads.getId());
-////                storyModel.setType(downloads.getType());
-////                storyModel.setSaved(true);
-////                storyModels.add(storyModel);
-////
-////                DataObjectRepositry.dataObjectRepositry.addDownloadedData(downloads);
-//
-//                outPutFiles.clear();
-//                outPutFiles.add(file.getAbsolutePath());
-//
 
                 return "";
 
@@ -1571,8 +1187,13 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             }
 
 
+            if (FilePath!=null) {
+                downloadMessage="Download Complete";
                 videoDownloadComplete(FilePath);
-
+            }
+            else{
+                showErrorDiolog();
+            }
 
 
         }
@@ -1706,7 +1327,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     }
 
-    private String getDuration(String path)
+    public String getDuration(String path)
     {
         MediaPlayer mp = MediaPlayer.create(this, Uri.fromFile(new File(path)));
         int duration = mp.getDuration();
@@ -1817,7 +1438,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 description=details.get(3);
                 //description=description.replaceAll("\\\\", " \\\\");
 
-                bottom_head.setText("Already Downloaded");
+                downloadMessage="Already Downloaded";
 
                 outPutFiles.clear();
                 outPutFiles=DownloadRecords.new_getLocalFileDetails(link_edit_text.getText().toString());
@@ -1844,7 +1465,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
 
-    public void closeDownloadCompleteLayout(View view) {
+    /*public void closeDownloadCompleteLayout() {
 
         TranslateAnimation anim2 = new TranslateAnimation(0, 0, 0, 1300);
         anim2.setDuration(200);
@@ -1858,11 +1479,11 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         showPasteURLLayout(true);
 
 
-    }
+    }*/
 
 
 
-    public void openViewer(View view) {
+    public void openViewer() {
 
         if(FilePath.endsWith(".mp4"))
         {
