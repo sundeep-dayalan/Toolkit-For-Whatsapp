@@ -507,9 +507,13 @@ public class HomeActivity extends AppCompatActivity
                     photos_count_TV.setText(String.valueOf(aLong));
                 }
                 else{
-                    Long total=Long.valueOf(photos_count_TV.getText().toString())+aLong;
-                    photos_count_TV.setText(String.valueOf(total-2));
-                    Sent_Photos_Calculated=false;
+                    try {
+                        Long total=Long.valueOf(photos_count_TV.getText().toString())+aLong;
+                        photos_count_TV.setText(String.valueOf(total-2));
+                        Sent_Photos_Calculated=false;
+                    } catch (NumberFormatException e) {
+                        e.printStackTrace();
+                    }
                 }
         }
     }
@@ -990,8 +994,14 @@ public class HomeActivity extends AppCompatActivity
 
         if(count>30)
         {
-            recentStoriesCount.setTextSize(25);
-            recentStoriesCount.setText(count-5+"+");
+
+
+            try {
+                recentStoriesCount.setTextSize(25);
+                recentStoriesCount.setText(count-5+"+");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
         else if(count!=0)
         {

@@ -262,6 +262,42 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
             try {
 
+                //auto logout
+                try {
+                    if (DownloadRecords.getJsonFile_Availability()) {
+                        SimpleDateFormat myFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+                        String inputString1 = DownloadRecords.getLastLogin();
+
+                        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+                        Date date = new Date();
+                        System.out.println(formatter.format(date));
+                        String inputString2 = formatter.format(date);
+
+                        Date date1 = myFormat.parse(inputString1);
+                        Date date2 = myFormat.parse(inputString2);
+                        long diff = date2.getTime() - date1.getTime();
+                        long days=TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
+                        System.out.println ("Days: " + days);
+                        System.out.println ("Days limit: " + Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT);
+
+                        if(Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT<days){
+                            logoutUser();
+                            System.out.println("%%%%%%%%%%%%%%%%%%%%%  Auto logout- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+
+
+                            isLoginExpired=true;
+                        }
+                        else{
+
+                            isLoginExpired=false;
+                        }
+                    }
+
+                } catch (ParseException | JSONException | IOException e) {
+                    e.printStackTrace();
+                }
+
+
                 //to show login successfull message
 
                 boolean isNewLogin =  getIntent().getBooleanExtra("isNewLogin", false);
@@ -920,6 +956,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     }
 
     public void goBack(View view) {
+
+        stopAllAsyncTasks();
+
         Intent intent =new Intent(this, HomeActivity.class);
         startActivity(intent);
     }
@@ -1789,7 +1828,11 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 ////                                    storiesFragment.setArguments(bundle);
                                 try {
                                     //toolbar.setTitle("Stories");
-                                    changeFragment(new StoriesFragment());
+                                    //changeFragment(new StoriesFragment());
+
+                                    populateStoryFragment populateStoryFragment=new populateStoryFragment();
+                                    populateStoryFragment.execute(new StoriesFragment());
+
                                 } catch (Exception e) {
                                     e.printStackTrace();
                                 }
@@ -1814,18 +1857,33 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     public void hidePreloader(boolean status){
         if(status)
         {
-            recent_stories_head.setText("Recent stories");
-            preloader.setVisibility(View.GONE);
-            storyRefreshBTN.setVisibility(View.GONE);
-            stories_mainContent.setVisibility(View.VISIBLE);
-            compress_button.setVisibility(View.VISIBLE);
+
+
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    recent_stories_head.setText("Recent stories");
+                    preloader.setVisibility(View.GONE);
+                    storyRefreshBTN.setVisibility(View.GONE);
+                    stories_mainContent.setVisibility(View.VISIBLE);
+                    compress_button.setVisibility(View.VISIBLE);
+                }
+            });
+
         }
         else{
-            recent_stories_head.setText("Couldn't load stories");
-            preloader.setVisibility(View.GONE);
-            storyRefreshBTN.setVisibility(View.VISIBLE);
-            stories_mainContent.setVisibility(View.GONE);
-            compress_button.setVisibility(View.GONE);
+
+
+            runOnUiThread(new Runnable() {
+                public void run() {
+
+                    recent_stories_head.setText("Couldn't load stories");
+                    preloader.setVisibility(View.GONE);
+                    storyRefreshBTN.setVisibility(View.VISIBLE);
+                    stories_mainContent.setVisibility(View.GONE);
+                    compress_button.setVisibility(View.GONE);
+                }
+            });
+
         }
 
     }
@@ -1857,7 +1915,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
             System.out.println("LOADING STORIES");
 
-            changeFragment(new StoriesFragment());
+            //changeFragment(new StoriesFragment());
+
+            populateStoryFragment populateStoryFragment=new populateStoryFragment();
+            populateStoryFragment.execute(new StoriesFragment());
             //toolbar.setTitle("Stories");
         }
 
@@ -2049,8 +2110,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                 System.out.println("LOADING STORIES");
 
-                changeFragment(new StoriesFragment());
-                //toolbar.setTitle("Stories");
+                //changeFragment(new StoriesFragment());
+
+                populateStoryFragment populateStoryFragment=new populateStoryFragment();
+                populateStoryFragment.execute(new StoriesFragment());
             }
             return null;
 
@@ -2066,6 +2129,113 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     }
 
 
+
+    private class populateStoryFragment extends AsyncTask<Fragment, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+ /*           runOnUiThread(new Runnable() {
+                public void run() {
+
+                }
+            });*/
+
+        }
+
+        @Override
+        protected Long doInBackground(Fragment... fragments) {
+
+
+            Fragment targetFragment=fragments[0];
+
+            try{
+
+                getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.frame_container, targetFragment, "fragment")
+                        .addToBackStack(null)
+                        .setTransitionStyle(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
+                        .commit();
+            }
+            catch (IllegalStateException ignore)
+            {
+
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+                hidePreloader(false);
+            }
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+        }
+    }
+
+
+
+    public void stopAllAsyncTasks(){
+
+        System.out.println("Stopping BG Process.........");
+
+
+        populateStoryFragment populateStoryFragment=new populateStoryFragment();
+       // if(populateStoryFragment.getStatus() == AsyncTask.Status.RUNNING){
+           // System.out.println("Stopping BG Process.........populateStoryFragment");
+            populateStoryFragment.cancel(true);
+       // }
+
+        downloadFIle fIle=new downloadFIle("");
+      //  if(fIle.getStatus() == AsyncTask.Status.RUNNING){
+         //   System.out.println("Stopping BG Process.........downloadFIle");
+            fIle.cancel(true);
+        //}
+
+        ValidateAndStartBgProcess bgProcess=new ValidateAndStartBgProcess();
+        if(bgProcess.getStatus() == AsyncTask.Status.RUNNING){
+            System.out.println("Stopping BG Process.........ValidateAndStartBgProcess");
+            bgProcess.cancel(true);
+        }
+
+        updateRecords records=new updateRecords();
+      //  if(records.getStatus() == AsyncTask.Status.RUNNING){
+        //    System.out.println("Stopping BG Process.........updateRecords");
+            records.cancel(true);
+      //  }
+
+        getDetails details=new getDetails();
+       // if(details.getStatus() == AsyncTask.Status.RUNNING){
+         //   System.out.println("Stopping BG Process.........getDetails");
+            details.cancel(true);
+        //}
+
+        getUserDetails userDetails=new getUserDetails();
+       // if(userDetails.getStatus() == AsyncTask.Status.RUNNING){
+        //    System.out.println("Stopping BG Process.........getUserDetails");
+            userDetails.cancel(true);
+        //}
+
+        GetUserInfo getUserInfo=new GetUserInfo("");
+       // if(getUserInfo.getStatus() == AsyncTask.Status.RUNNING){
+        //    System.out.println("Stopping BG Process.........GetUserInfo");
+            getUserInfo.cancel(true);
+       // }
+
+        fetchStories  fetchStory=new fetchStories();
+       // if(fetchStory.getStatus() == AsyncTask.Status.RUNNING){
+        //    System.out.println("Stopping BG Process.........fetchStories");
+            fetchStory.cancel(true);
+        //}
+
+    }
 
 
 
