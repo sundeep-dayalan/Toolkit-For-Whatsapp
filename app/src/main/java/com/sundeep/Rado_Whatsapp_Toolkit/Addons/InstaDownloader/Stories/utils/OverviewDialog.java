@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -54,16 +55,16 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
     private String image;
     private String username;
     private Button openInsta;
-    private ImageView imageView;
+    private ImageView imageView,user_profile_picImage;
     private TextView userText;
     private String link = null;
     private Bitmap bitmap = null;
     private ProgressBar progressBar;
-    private ImageButton imageButton;
     private String userId;
     private Boolean isFave = false;
     private UserObject object;
     private Boolean isMe = false;
+    Typeface customFont_M,customFont_R;
 
     public OverviewDialog(Activity activity, Bitmap bitmap, String username, Boolean isMe) {
         super(activity);
@@ -96,20 +97,36 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
         openInsta = findViewById(R.id.overview_button);
         userText = findViewById(R.id.overview_username);
         progressBar = findViewById(R.id.loading_overview_image);
-        imageButton = findViewById(R.id.fave_user_button);
-        if (isFave && !isMe)
-            imageButton.setImageResource(R.drawable.ic_launcher_background);
-        else if (!isMe && !isFave)
-            imageButton.setImageResource(R.drawable.ic_launcher_foreground);
-        else if (isMe)
-            imageButton.setVisibility(View.GONE);
+        user_profile_picImage=findViewById(R.id.user_profile_picImage);
+        customFont_M= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_regular.ttf");
+
+        userText.setTypeface(customFont_M);
+
+        openInsta.setTypeface(customFont_M);
+
 
         progressBar.setVisibility(View.VISIBLE);
         new RequestInstagramAPI(ApiUtils.getUsernameUrl(username)).execute();
-        if (!isMe)
+        if (!isMe){
             Glide.with(activity).load(image).thumbnail(0.2f).into(imageView);
-        else
+
+            Glide.with(activity)
+                    .load(image)
+                    .circleCrop()
+                    .into(user_profile_picImage);
+
+        }
+        else {
             imageView.setImageBitmap(bitmap);
+
+            Glide.with(activity)
+                    .load(bitmap)
+                    .circleCrop()
+                    .into(user_profile_picImage);
+        }
+
+
 
         userText.setText(username);
 
@@ -121,7 +138,6 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
             SharedPrefs.setIntegerPreference(activity, 1, "profCount");
 
         openInsta.setOnClickListener(this);
-        imageButton.setOnClickListener(this);
         imageView.setOnClickListener(this);
 
     }
@@ -141,24 +157,6 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                     activity.startActivity(insta);
                 } else {
                     activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(webLink)));
-                }
-
-                break;
-
-            case R.id.fave_user_button:
-                if (!isFave) {
-                    SharedPrefs.addFaveUser(activity, userId);
-                    imageButton.setImageResource(R.drawable.ic_launcher_background);
-                    object.setFaved(true);
-                    isFave = true;
-                    Toast.makeText(activity, username + " added to favourite", Toast.LENGTH_SHORT).show();
-
-                } else {
-                    SharedPrefs.removeFaveUser(activity, userId);
-                    imageButton.setImageResource(R.drawable.ic_launcher_foreground);
-                    object.setFaved(false);
-                    isFave = false;
-                    Toast.makeText(activity, username + " removed from favourite", Toast.LENGTH_SHORT).show();
                 }
 
                 break;

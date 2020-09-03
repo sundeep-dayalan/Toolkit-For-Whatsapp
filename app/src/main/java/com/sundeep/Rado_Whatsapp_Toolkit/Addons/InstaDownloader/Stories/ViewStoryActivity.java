@@ -59,6 +59,8 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
 
     }
 
+
+
     private void loadStories() {
         isFromNet = getIntent().getBooleanExtra("isFromNet", false);
         Boolean isLarge = getIntent().getBooleanExtra("isLarge", false);
@@ -106,20 +108,7 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
 
     @Override
     public void onBackPressed() {
-//        if (interstitialAd.isLoaded()) {
-//            interstitialAd.show();
-//            interstitialAd.setAdListener(new AdListener() {
-//                @Override
-//                public void onAdClosed() {
-//                    super.onAdClosed();
-//                    finish();
-//                }
-//            });
-//        } else {
-//            super.onBackPressed();
-//            finish();
-//            overridePendingTransition(R.anim.enter_signin, R.anim.exit_main);
-//        }
+        super.onBackPressed();
 
     }
 

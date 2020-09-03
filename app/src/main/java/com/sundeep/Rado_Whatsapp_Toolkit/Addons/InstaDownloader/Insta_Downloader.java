@@ -51,6 +51,7 @@ import cz.msebera.android.httpclient.client.methods.HttpGet;
 import cz.msebera.android.httpclient.cookie.SM;
 
 
+import com.arlib.floatingsearchview.FloatingSearchView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.material.navigation.NavigationView;
@@ -166,6 +167,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     boolean isLoginExpired=false;
 
     public String downloadMessage;
+
+    FloatingSearchView floating_story_search_view;
 
 
 
@@ -471,8 +474,45 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         mInternetAvailabilityChecker = InternetAvailabilityChecker.getInstance();
         mInternetAvailabilityChecker.addInternetConnectivityListener(this);
 
+      /*  floating_story_search_view=findViewById(R.id.floating_story_search_view);
+        floating_story_search_view.setVisibility(View.VISIBLE);
 
+
+
+        floating_story_search_view.setDismissOnOutsideClick(true);
+
+        SearchSuggestions ss=new SearchSuggestions();
+        ss.addItem("sss");
+
+        floating_story_search_view.setOnQueryChangeListener(new FloatingSearchView.OnQueryChangeListener() {
+            @Override
+            public void onSearchTextChanged(String oldQuery, String newQuery) {
+                floating_story_search_view.showProgress();
+                System.out.println(newQuery);
+                floating_story_search_view.swapSuggestions(ss.getList());
+            }
+        });
+
+
+
+        floating_story_search_view.setOnFocusChangeListener(new FloatingSearchView.OnFocusChangeListener() {
+            @Override
+            public void onFocus() {
+                Toast.makeText(getApplicationContext(),"CL!",Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onFocusCleared() {
+                Toast.makeText(getApplicationContext(),"CLR",Toast.LENGTH_SHORT).show();
+                floating_story_search_view.setVisibility(View.GONE);
+            }
+
+        });
+
+*/
     } //initViews
+
+
 
     private void createDirectory() {
         File dir=new File(Constants.INSTA_DOWNLOADS_FILES_PATH);

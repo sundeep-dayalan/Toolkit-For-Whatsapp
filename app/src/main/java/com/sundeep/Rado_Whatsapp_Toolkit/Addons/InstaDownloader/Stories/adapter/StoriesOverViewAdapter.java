@@ -9,14 +9,17 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ViewStoryActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.SquareLayout;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -100,21 +103,21 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
                 holder.layout.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-//                Intent intent = new Intent(context, ViewStoryActivity.class);
-//                DataHolder.setData(storyModels);
-//                intent.putExtra("isLarge", true);
-//                intent.putExtra("pos", position);
-//                context.startActivity(intent);
 
-                        System.out.println("URL REQ: "+ storyModels.get(position));
+                        if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
+                            System.out.println("URL REQ: "+ storyModels.get(position));
+
+                            Intent intent = new Intent(context, ViewStoryActivity.class);
+                            intent.putExtra("isFromNet", true);
+                            intent.putStringArrayListExtra("urls", (ArrayList<String>) storyModels);
+                            intent.putExtra("pos", position);
+                            context.startActivity(intent);
+                            //((Activity) context).overridePendingTransition(R.anim.enter_main, R.anim.exit_splash);
+                        } else {
+                            Toast.makeText(App.getAppContext(),"No internet connection!",Toast.LENGTH_SHORT).show();
+                        }
 
 
-                        Intent intent = new Intent(context, ViewStoryActivity.class);
-                        intent.putExtra("isFromNet", true);
-                        intent.putStringArrayListExtra("urls", (ArrayList<String>) storyModels);
-                        intent.putExtra("pos", position);
-                        context.startActivity(intent);
-                        ((Activity) context).overridePendingTransition(R.anim.enter_main, R.anim.exit_splash);
                     }
                 });
 

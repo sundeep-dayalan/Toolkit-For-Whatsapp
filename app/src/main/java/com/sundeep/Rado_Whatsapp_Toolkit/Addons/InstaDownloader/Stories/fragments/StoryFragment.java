@@ -37,6 +37,9 @@ import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.github.chrisbanes.photoview.PhotoView;
 import com.github.ybq.android.spinkit.SpinKitView;
+import com.google.android.exoplayer2.SimpleExoPlayer;
+import com.google.android.exoplayer2.ui.SimpleExoPlayerView;
+import com.jarvanmo.exoplayerview.ui.ExoVideoView;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.PermissionToken;
 import com.karumi.dexter.listener.PermissionDeniedResponse;
@@ -44,9 +47,12 @@ import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.PermissionRequest;
 import com.karumi.dexter.listener.single.DialogOnDeniedPermissionListener;
 import com.karumi.dexter.listener.single.PermissionListener;
+import com.potyvideo.library.AndExoPlayerView;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.StoryListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.ToastUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
@@ -64,6 +70,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 //import com.github.chrisbanes.photoview.PhotoView;
 
@@ -80,9 +87,9 @@ public class StoryFragment extends Fragment {
     private StoryListener storyListener;
     private FrameLayout video;
 //    private DataObjectRepositry dataObjectRepositry;
-    private UniversalVideoView videoView;
-    private UniversalMediaController mediaController;
-    private ImageButton play;
+    private AndExoPlayerView videoView;
+    //private UniversalMediaController mediaController;
+    //private ImageButton play;
     private Context context;
     private static Boolean isFromNet;
     private String vidUrl;
@@ -126,10 +133,19 @@ public class StoryFragment extends Fragment {
             {
                if(videoView!=null) {
 
-                   play.setVisibility(View.VISIBLE);
-                   videoView.stopPlayback();
-                   videoView.resume();
+                  // play.setVisibility(View.VISIBLE);
+                   videoView.pausePlayer();
+                   //videoView.resume();
+
                }
+            }else{
+                if(videoView!=null) {
+
+                    // play.setVisibility(View.VISIBLE);
+                    videoView.setPlayWhenReady(true);
+
+
+                }
             }
         }
     }
@@ -170,9 +186,9 @@ public class StoryFragment extends Fragment {
         wave = view.findViewById(R.id.loading_saved_item);
         video = view.findViewById(R.id.video_layout);
         videoView = view.findViewById(R.id.video_view);
-        mediaController = view.findViewById(R.id.media_controller);
-        videoView.setMediaController(mediaController);
-        play = view.findViewById(R.id.story_video);
+   /*     mediaController = view.findViewById(R.id.media_controller);
+        videoView.setMediaController(mediaController);*/
+     //   play = view.findViewById(R.id.story_video);
         progressBarLayout=view.findViewById(R.id.progressBarLayout);
         progress_text=view.findViewById(R.id.progress_text);
         setupVideo();
@@ -212,8 +228,9 @@ public class StoryFragment extends Fragment {
 //            Intent in=new Intent(getActivity(), Insta_Downloader.class);
 //            startActivity(in);
 
+            assert getFragmentManager() != null;
             if (getFragmentManager().getBackStackEntryCount() == 0) {
-                getActivity().finish();
+                Objects.requireNonNull(getActivity()).finish();
             } else {
                 getFragmentManager().popBackStack();
             }
@@ -261,8 +278,16 @@ public class StoryFragment extends Fragment {
                                         if (url.contains(".jpg") && isDownloadImagePost) {
                                             saveImage(bitmap);
                                             ToastUtils.SuccessToast(context, "Already downloaded");
-                                        } else
-                                            new saveVideo(vidUrl).execute(new String[0]);
+                                        } else{
+                                            if(new InternetConnectivityHelper(App.getAppContext()).isOnline()){
+                                                new saveVideo(vidUrl).execute(new String[0]);
+                                            }
+                                            else{
+                                                Toast.makeText(App.getAppContext(),"No internet connection!",Toast.LENGTH_SHORT).show();
+                                            }
+
+                                        }
+
                                     }
                                 }
                             }
@@ -373,17 +398,14 @@ public class StoryFragment extends Fragment {
 
                 if (storyItem.getType() == 1) {
                     video.setVisibility(View.VISIBLE);
-                    play.setVisibility(View.VISIBLE);
-                    videoView.setVideoURI(Uri.parse(storyItem.getFilePath()));
-                    videoView.start();
-                    play.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-                            play.setVisibility(View.GONE);
-                            imageView.setVisibility(View.GONE);
-                            videoView.start();
-                        }
-                    });
+                    imageView.setVisibility(View.GONE);
+                    videoView.setSource(storyItem.getFilePath());
+                   // videoView.setVideoURI(Uri.parse(storyItem.getFilePath()));
+                   // videoView.start();
+                   // videoView.setPlayWhenReady(true);
+
+
+
 
                 }
 
@@ -406,17 +428,12 @@ public class StoryFragment extends Fragment {
                     vidUrl = InstaUtils.vids.get(url);
                     if (vidUrl == null) vidUrl = url;
                     video.setVisibility(View.VISIBLE);
-                    play.setVisibility(View.VISIBLE);
-                    videoView.setVideoURI(Uri.parse(vidUrl));
+                    imageView.setVisibility(View.GONE);
+                    videoView.setSource(vidUrl);
+                   // videoView.setPlayWhenReady(true);
+                    //videoView.setVideoURI(Uri.parse(vidUrl));
                     Log.d("playing_vid", "" + vidUrl);
-                    play.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-                            play.setVisibility(View.GONE);
-                            imageView.setVisibility(View.GONE);
-                            videoView.start();
-                        }
-                    });
+
                 }
 
             }
@@ -428,7 +445,7 @@ public class StoryFragment extends Fragment {
 
 
     private void setupVideo() {
-        videoView.setVideoViewCallback(new UniversalVideoView.VideoViewCallback() {
+      /*  videoView.setVideoViewCallback(new UniversalVideoView.VideoViewCallback() {
             @Override
             public void onScaleChange(boolean isFullscreen) {
 
@@ -442,8 +459,8 @@ public class StoryFragment extends Fragment {
                 if (!buttons.isShown())
                     buttons.setVisibility(View.VISIBLE);
 
-                if (mediaController.isShowing())
-                    mediaController.setVisibility(View.GONE);
+                *//*if (mediaController.isShowing())
+                    mediaController.setVisibility(View.GONE);*//*
             }
 
             @Override
@@ -454,8 +471,8 @@ public class StoryFragment extends Fragment {
                 if (buttons.isShown())
                     buttons.setVisibility(View.VISIBLE);
 
-                if (!mediaController.isShowing())
-                    mediaController.setVisibility(View.VISIBLE);
+             *//*   if (!mediaController.isShowing())
+                    mediaController.setVisibility(View.VISIBLE);*//*
             }
 
 
@@ -471,7 +488,7 @@ public class StoryFragment extends Fragment {
             }
 
 
-        });
+        });*/
     }
 
     private void saveImage(Bitmap bitmap) {
@@ -554,8 +571,8 @@ public class StoryFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        if (videoView.isPlaying())
-            videoView.stopPlayback();
+        if (videoView.getPlayer().isPlaying())
+            videoView.stopPlayer();
     }
 
     @Override
@@ -565,16 +582,18 @@ public class StoryFragment extends Fragment {
             isFromNet(false);
 
         if (!isFromNet) {
-            if (storyItem.getType() == 1 && !videoView.isPlaying())
-                play.setVisibility(View.VISIBLE);
+            if (storyItem.getType() == 1 && !videoView.getPlayer().isPlaying()){
+                //play.setVisibility(View.VISIBLE);
+            }
+
         }
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        if (videoView.isPlaying())
-            videoView.stopPlayback();
+        if (videoView.getPlayer().isPlaying())
+            videoView.stopPlayer();
 
 
     }

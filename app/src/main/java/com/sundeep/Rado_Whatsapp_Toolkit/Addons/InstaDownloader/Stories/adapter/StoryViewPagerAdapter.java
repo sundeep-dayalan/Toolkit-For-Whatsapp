@@ -58,6 +58,8 @@ public class StoryViewPagerAdapter extends FragmentStatePagerAdapter {
         return storyFragment;
     }
 
+
+
     @Override
     public int getCount() {
         if(!isFromNet)

@@ -7,41 +7,55 @@
     android:theme="@style/Theme.AppCompat.Light.NoActionBar"
     android:layout_height="wrap_content">
 
-    <TextView
+    <RelativeLayout
+        android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:textColor="@color/colorPrimaryDark"
-        android:id="@+id/overview_username"
-        android:paddingTop="10dp"
-        android:text="dskslgslkdg"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:paddingBottom="6dp"
-        android:gravity="center"/>
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="5dp"
+        android:layout_alignParentTop="true">
 
-    <ImageButton
-        android:visibility="gone"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentRight="true"
-        android:layout_margin="10dp"
-        android:id="@+id/fave_user_button"
-        android:background="@android:color/transparent"/>
+        <ImageView
+            android:id="@+id/user_profile_picImage"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+
+            />
+
+        <TextView
+            android:layout_marginStart="10dp"
+            android:layout_centerVertical="true"
+            android:layout_toRightOf="@id/user_profile_picImage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#000"
+            android:id="@+id/overview_username"
+            android:text="dskslgslkdg"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:gravity="center_vertical"/>
+
+    </RelativeLayout>
+
+
+
+
 
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="300dp"
-        android:layout_below="@id/overview_username"
+        android:layout_below="@id/header"
         android:id="@+id/overview_image"/>
 
     <ProgressBar
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
-        android:outlineSpotShadowColor="#000"
         android:id="@+id/loading_overview_image"
+        android:indeterminateDrawable="@anim/progress"
         android:indeterminate="true"/>
 
     <Button
