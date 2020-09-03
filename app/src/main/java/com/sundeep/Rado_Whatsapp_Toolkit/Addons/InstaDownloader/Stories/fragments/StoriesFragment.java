@@ -50,9 +50,9 @@ public class StoriesFragment extends Fragment {
     }
 
 
-    private List<Object> userObjectList = new ArrayList<>();
-    private List<UserObject> userObjectListCopy = new ArrayList<>();
-    private List<UserObject> userObjectListForSearching = new ArrayList<>();
+    public  static  List<Object> userObjectList = new ArrayList<>();
+    public List<UserObject> userObjectListCopy = new ArrayList<>();
+    public List<UserObject> userObjectListForSearching = new ArrayList<>();
     private RecyclerView recyclerView;
     private StoriesListAdapter adapter;
    // private SpinKitView wave;
@@ -100,6 +100,8 @@ public class StoriesFragment extends Fragment {
         @Override
         public String doInBackground(Boolean... booleans) {
             try {
+
+                userObjectList.clear();
                 userObjectList.addAll(InstaUtils.usersList(getActivity()));
                 userObjectListCopy.addAll(InstaUtils.usersList(getActivity()));
 

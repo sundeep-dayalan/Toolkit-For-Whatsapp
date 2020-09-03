@@ -40,7 +40,7 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     private OverviewDialog overviewDialog;
     private FragmentManager fm;
     private int count, prof;
-    private List<Object> mDisplayedValues;
+    public List<Object> mDisplayedValues;
 
     private boolean showFav = true;// Values to be displayed
 

@@ -3,6 +3,7 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ObjectAnimator;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipboardManager;
@@ -39,6 +40,7 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.core.content.FileProvider;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
@@ -52,14 +54,23 @@ import cz.msebera.android.httpclient.cookie.SM;
 
 
 import com.arlib.floatingsearchview.FloatingSearchView;
+import com.arlib.floatingsearchview.suggestions.SearchSuggestionsAdapter;
+import com.arlib.floatingsearchview.suggestions.model.SearchSuggestion;
+import com.arlib.floatingsearchview.util.Util;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.material.navigation.NavigationView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.localpojo.DrawerMenuPojo;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.SearchDataHelper;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.StorySuggestions;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.adapter.StoriesListAdapter;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.prefs.PreferencesManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesOverview;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_download_result;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_signin;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
@@ -91,6 +102,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
@@ -170,6 +182,12 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     FloatingSearchView floating_story_search_view;
 
+    public static final long FIND_SUGGESTION_SIMULATED_DELAY = 250;
+
+    public boolean isSearchDataPopulatedInDataHelper=false;
+
+    TextView search_button;
+
 
 
     /** Change this to {@code false} when you want to use the downloadable Emoji font. */
@@ -243,6 +261,18 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
     }//on create
+
+
+    public void openStoriesSearchLayout(View view) {
+
+        floating_story_search_view.setVisibility(View.VISIBLE);
+        floating_story_search_view.setSearchText("");
+        floating_story_search_view.setSearchFocused(true);
+
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY);
+
+    }
 
 
     private class ValidateAndStartBgProcess extends AsyncTask<String, String, Long> {
@@ -457,6 +487,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         openInstaBTN=findViewById(R.id.openInstaBTN);
         compress_button=findViewById(R.id.compress_button);
 
+        search_button=findViewById(R.id.search_button);
+
         circularProgress.setMaxProgress(100);
 
         ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
@@ -474,22 +506,101 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         mInternetAvailabilityChecker = InternetAvailabilityChecker.getInstance();
         mInternetAvailabilityChecker.addInternetConnectivityListener(this);
 
-      /*  floating_story_search_view=findViewById(R.id.floating_story_search_view);
-        floating_story_search_view.setVisibility(View.VISIBLE);
+        floating_story_search_view=findViewById(R.id.floating_story_search_view);
+        floating_story_search_view.setVisibility(View.GONE);
+
+
+        setup_floating_story_search_view();
+
+
+    } //initViews
+
+    private void setup_floating_story_search_view() {
 
 
 
         floating_story_search_view.setDismissOnOutsideClick(true);
 
-        SearchSuggestions ss=new SearchSuggestions();
-        ss.addItem("sss");
-
         floating_story_search_view.setOnQueryChangeListener(new FloatingSearchView.OnQueryChangeListener() {
             @Override
             public void onSearchTextChanged(String oldQuery, String newQuery) {
-                floating_story_search_view.showProgress();
-                System.out.println(newQuery);
-                floating_story_search_view.swapSuggestions(ss.getList());
+                if (!oldQuery.equals("") && newQuery.equals("")) {
+                    floating_story_search_view.clearSuggestions();
+                } else {
+
+                    floating_story_search_view.showProgress();
+
+                    SearchDataHelper searchDataHelper=new SearchDataHelper();
+
+                    searchDataHelper.findSuggestions(getApplicationContext(), newQuery, 20,
+                            FIND_SUGGESTION_SIMULATED_DELAY, new SearchDataHelper.OnFindSuggestionsListener() {
+
+                                @Override
+                                public void onResults(List<StorySuggestions> results) {
+                                    if(results!=null){
+                                        floating_story_search_view.swapSuggestions(results);
+                                    }
+
+                                    floating_story_search_view.hideProgress();
+                                }
+                            });
+                }
+            }
+        });
+
+        floating_story_search_view.setOnBindSuggestionCallback(new SearchSuggestionsAdapter.OnBindSuggestionCallback() {
+            @Override
+            public void onBindSuggestion(View suggestionView, ImageView leftIcon,
+                                         TextView textView, SearchSuggestion item, int itemPosition) {
+
+                try {
+                    textView.setTypeface(customFont_M);
+                    textView.setTextColor(Color.parseColor("#000000"));
+                    textView.setTextSize(16);
+
+                    String picUrl= null;
+                    if (SearchDataHelper.profilePicUrls!=null) {
+                        picUrl = SearchDataHelper.profilePicUrls.get(item.getBody());
+                        Glide.with(getApplicationContext())
+                                .load(picUrl)
+                                .circleCrop()
+                                .into(leftIcon);
+                    }
+
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+
+            }
+        });
+
+        floating_story_search_view.setOnSearchListener(new FloatingSearchView.OnSearchListener() {
+            @Override
+            public void onSuggestionClicked(SearchSuggestion searchSuggestion) {
+                System.out.println("searchSuggestion "+searchSuggestion.getBody());
+
+                try {
+
+                    hideKeyboardFrom(getApplicationContext(),floating_story_search_view);
+
+                    floating_story_search_view.setVisibility(View.GONE);
+
+                    StoriesOverview overview = new StoriesOverview();
+                    Bundle args = new Bundle();
+                    args.putString("username", SearchDataHelper.userNames.get(searchSuggestion.getBody()));
+                    args.putString("user_id", SearchDataHelper.userId.get(searchSuggestion.getBody()));
+                    overview.setArguments(args);
+                    overview.show(getSupportFragmentManager(), "Story Overview");
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+
+            @Override
+            public void onSearchAction(String currentQuery) {
+
             }
         });
 
@@ -498,20 +609,23 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         floating_story_search_view.setOnFocusChangeListener(new FloatingSearchView.OnFocusChangeListener() {
             @Override
             public void onFocus() {
-                Toast.makeText(getApplicationContext(),"CL!",Toast.LENGTH_SHORT).show();
+
             }
 
             @Override
             public void onFocusCleared() {
-                Toast.makeText(getApplicationContext(),"CLR",Toast.LENGTH_SHORT).show();
+
                 floating_story_search_view.setVisibility(View.GONE);
             }
 
         });
 
-*/
-    } //initViews
+    }
 
+    public  void hideKeyboardFrom(Context context, View view) {
+        InputMethodManager imm = (InputMethodManager) context.getSystemService(Activity.INPUT_METHOD_SERVICE);
+        imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+    }
 
 
     private void createDirectory() {
@@ -1255,7 +1369,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             super.onProgressUpdate(values);
             //circularProgress.setProgress();
             circularProgress.setCurrentProgress(values[0].doubleValue());
-            custom_progress_TV.setText(String.valueOf(values[0].intValue())+"%");
+            custom_progress_TV.setText(values[0].intValue() +"%");
         }
 
         protected void onPostExecute(String string) {
@@ -1344,7 +1458,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     output = new FileOutputStream(file);
 
 
-                    byte data[] = new byte[1024];
+                    byte[] data = new byte[1024];
 
                     long total = 0;
 
@@ -1908,6 +2022,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     storyRefreshBTN.setVisibility(View.GONE);
                     stories_mainContent.setVisibility(View.VISIBLE);
                     compress_button.setVisibility(View.VISIBLE);
+                    search_button.setVisibility(View.VISIBLE);
                 }
             });
 
@@ -1923,6 +2038,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     storyRefreshBTN.setVisibility(View.VISIBLE);
                     stories_mainContent.setVisibility(View.GONE);
                     compress_button.setVisibility(View.GONE);
+                    search_button.setVisibility(View.GONE);
                 }
             });
 
@@ -1938,6 +2054,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         stories_mainContent.setVisibility(View.GONE);
 
         compress_button.setVisibility(View.GONE);
+        search_button.setVisibility(View.GONE);
 
     }
 
@@ -2058,6 +2175,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                 recent_stories_head.setTextSize(25);
                 setMargins(compress_button,0,25,0,0);
+                setMargins(search_button,0,25,0,0);
 
             }
         });
@@ -2114,6 +2232,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 setMargins(stories_layout,0,90,0,0);
                 recent_stories_head.setTextSize(18);
                 setMargins(compress_button,0,0,0,0);
+                setMargins(search_button,0,0,0,0);
 
             }
         });

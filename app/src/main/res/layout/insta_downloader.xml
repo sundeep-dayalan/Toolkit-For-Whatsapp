@@ -408,8 +408,25 @@
         android:layout_marginTop="30dp">
 
         <RelativeLayout
+            android:id="@+id/search_button_layout"
             android:layout_width="40dp"
-            android:layout_marginRight="32dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toStartOf="@id/compress_button_layout"
+            android:onClick="openStoriesSearchLayout"
+            android:layout_height="40dp">
+            <TextView
+                android:id="@+id/search_button"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:background="@drawable/search_semidark"
+                android:layout_centerHorizontal="true"
+                />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/compress_button_layout"
+            android:layout_width="40dp"
+            android:layout_marginEnd="30dp"
             android:layout_alignParentEnd="true"
             android:onClick="expandStoriesView"
             android:layout_height="40dp">
@@ -661,7 +678,6 @@
     <!--    no internet-->
 
 
-<!--
     <com.arlib.floatingsearchview.FloatingSearchView
         android:id="@+id/floating_story_search_view"
         android:layout_width="match_parent"
@@ -673,7 +689,6 @@
         app:floatingSearch_close_search_on_keyboard_dismiss="true"/>
 
 
--->
 
 
 </RelativeLayout>
