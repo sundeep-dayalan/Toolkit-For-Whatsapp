@@ -9,112 +9,6 @@
     tools:context=".activity.FileViewer.All_Format_File_Viewer">
 
     <RelativeLayout
-
-        android:id="@+id/header"
-        android:layout_width="match_parent"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="15dp"
-        android:layout_height="wrap_content">
-
-        <TextView
-            android:onClick="goBack"
-            android:layout_marginTop="3dp"
-            android:id="@+id/back"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_marginLeft="10dp"
-            android:background="@drawable/back"/>
-        <TextView
-            android:layout_centerHorizontal="true"
-            android:id="@+id/view_pager_count"
-            android:layout_centerVertical="true"
-            android:gravity="center_vertical"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textStyle="bold"
-            android:textColor="#000"
-            android:textSize="20sp"
-            android:text=""/>
-
-        <ImageView
-            android:onClick="removeFileFromTray"
-            android:id="@+id/removeFile"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:src="@drawable/ic_delete"
-            android:layout_marginEnd="20dp"
-            android:layout_alignParentRight="true"/>
-
-
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:id="@+id/footer"
-        android:layout_width="match_parent"
-        android:layout_marginBottom="20dp"
-        android:layout_marginTop="20dp"
-        android:layout_alignParentBottom="true"
-        android:layout_height="40dp">
-
-        <me.grantland.widget.AutofitTextView
-            android:id="@+id/add_caption"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_alignParentLeft="true"
-            android:gravity="center_vertical"
-            android:paddingStart="20dp"
-            android:maxLines="2"
-            android:textSize="18sp"
-            android:autoSizeMinTextSize="18sp"
-            android:layout_marginEnd="20dp"
-            android:layout_toLeftOf="@id/shareLayout"
-            android:text=""/>
-
-        <!--        Add a caption...-->
-
-        <RelativeLayout
-            android:id="@+id/shareLayout"
-            android:layout_width="100dp"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="20dp"
-            android:layout_alignParentEnd="true">
-
-            <com.wang.avi.AVLoadingIndicatorView
-                android:id="@+id/shareAviLoader"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
-                style="@style/AVLoadingIndicatorView"
-                android:visibility="gone"
-                app:indicatorName="LineScaleIndicator"
-                app:indicatorColor="@color/blueish_theme"
-                />
-
-            <TextView
-                android:layout_alignParentEnd="true"
-                android:visibility="visible"
-                android:onClick="shareFile"
-                android:id="@+id/add_shareFiles"
-                android:layout_width="match_parent"
-                android:gravity="center_vertical|center_horizontal"
-                android:layout_height="40dp"
-                android:text="Add All"
-                android:textSize="18sp"
-                android:background="@drawable/cancel_save_bg_item"
-                android:textStyle="bold"
-                android:textColor="#008EB5"/>
-        </RelativeLayout>
-
-
-
-    </RelativeLayout>
-
-
-    <RelativeLayout
-        android:layout_below="@id/header"
-        android:layout_above="@id/footer"
         android:background="#FFF"
         android:layout_width="match_parent"
         android:layout_height="match_parent" >
@@ -152,6 +46,138 @@
 
     </RelativeLayout>
 
+    <RelativeLayout
+
+        android:visibility="visible"
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="15dp"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:visibility="gone"
+            android:onClick="goBack"
+            android:layout_marginTop="3dp"
+            android:id="@+id/back"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginLeft="10dp"
+            android:background="@drawable/back"/>
+   <!--     <TextView
+            android:visibility="gone"
+            android:layout_centerHorizontal="true"
+            android:id="@+id/view_pager_count"
+            android:layout_centerVertical="true"
+            android:gravity="center_vertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textColor="#000"
+            android:textSize="20sp"
+            android:text=""/>-->
+
+        <TextView
+            android:id="@+id/view_pager_count"
+            android:layout_width="wrap_content"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:layout_alignParentTop="true"
+            android:layout_centerHorizontal="true"
+            android:textColor="#000"
+            android:textSize="16sp"
+            android:gravity="center_horizontal|center_vertical"
+            android:text="4/230"
+            android:background="@drawable/semi_transparent_background_for_pagecount"
+            />
+
+ <!--       <ImageView
+            android:onClick="removeFileFromTray"
+            android:id="@+id/removeFile"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/ic_delete"
+            android:layout_marginEnd="20dp"
+            android:layout_alignParentRight="true"/>-->
+
+
+    </RelativeLayout>
+
+
+
+
+
+    <RelativeLayout
+        android:id="@+id/footer"
+        android:layout_width="match_parent"
+        android:layout_marginBottom="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_alignParentBottom="true"
+        android:layout_height="40dp">
+
+        <me.grantland.widget.AutofitTextView
+            android:id="@+id/add_caption"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentLeft="true"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:maxLines="2"
+            android:textSize="18sp"
+            android:autoSizeMinTextSize="18sp"
+            android:layout_marginEnd="20dp"
+            android:layout_toLeftOf="@id/shareLayout"
+            android:text=""/>
+
+        <!--        Add a caption...-->
+
+        <RelativeLayout
+            android:id="@+id/shareLayout"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="20dp"
+            android:padding="5dp"
+            android:background="@drawable/all_file_format_button"
+            android:layout_alignParentEnd="true">
+
+            <com.wang.avi.AVLoadingIndicatorView
+                android:id="@+id/shareAviLoader"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                style="@style/AVLoadingIndicatorView"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"
+                android:visibility="gone"
+                app:indicatorName="LineScaleIndicator"
+                app:indicatorColor="#FFFFFF"
+                />
+
+            <TextView
+                android:visibility="visible"
+                android:onClick="shareFile"
+                android:id="@+id/add_shareFiles"
+                android:layout_width="match_parent"
+                android:layout_centerVertical="true"
+                android:layout_centerHorizontal="true"
+                android:layout_height="match_parent"
+                android:text="Share"
+                android:textSize="0sp"
+                android:background="@drawable/ic_share"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"/>
+        </RelativeLayout>
+
+
+
+    </RelativeLayout>
+
+
+
+
 
     <RelativeLayout
         android:visibility="gone"
@@ -187,6 +213,22 @@
             android:layout_marginTop="30dp"/>
     </RelativeLayout>
 
+
+    <TextView
+        android:id="@+id/openFile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/open_file"
+        android:textSize="16sp"
+        android:layout_centerHorizontal="true"
+        android:paddingStart="30dp"
+        android:paddingEnd="30dp"
+        android:textColor="@color/blueish_theme"
+        android:gravity="center_vertical|center_horizontal"
+        android:paddingTop="30dp"
+        android:paddingBottom="30dp"
+        android:layout_marginBottom="20dp"
+        android:layout_above="@id/footer"/>
 
 
 </RelativeLayout>

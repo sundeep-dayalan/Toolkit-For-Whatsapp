@@ -12,16 +12,21 @@ import android.database.Cursor;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.OpenableColumns;
+import android.text.Html;
 import android.util.Log;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.webkit.MimeTypeMap;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.widget.VideoView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -59,7 +64,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 
     Typeface customFont_B,customFont_M,customFont_L,customFont_EXO,gothic;
     TextView add_shareFiles,view_pager_count;
-    ImageView removeFile;
+    //ImageView removeFile;
     public AutofitTextView add_caption;
     RelativeLayout rootLayout;
 
@@ -100,10 +105,17 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 
     RelativeLayout header,footer;
 
+    TextView openFile;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        //requestWindowFeature(Window.FEATURE_NO_TITLE);
+
         super.onCreate(savedInstanceState);
+       // getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+
         setContentView(R.layout.activity_all_format__file__viewer);
 
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
@@ -146,7 +158,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
         add_caption.setTypeface(customFont_M);
         rootLayout=findViewById(R.id.rootLayout);
 
-        removeFile=findViewById(R.id.removeFile);
+        //removeFile=findViewById(R.id.removeFile);
 
         progress_text=findViewById(R.id.progress_text);
         progress_text.setTypeface(customFont_L);
@@ -158,6 +170,19 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 
         header=findViewById(R.id.header);
         footer=findViewById(R.id.footer);
+
+        openFile=findViewById(R.id.openFile);
+        openFile.setTypeface(customFont_M);
+        openFile.setVisibility(View.GONE);
+
+        openFile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                openFile.setText(Html.fromHtml("Opening shortly..."));
+                openFile();
+            }
+        });
+
     }
 
     private void getFileUrisFromIntentArray() {
@@ -255,8 +280,20 @@ public class All_Format_File_Viewer extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
+        System.out.println("requestCode "+requestCode);
+        System.out.println("resultCode "+resultCode);
             add_shareFiles.setVisibility(View.VISIBLE);
         shareAviLoader.setVisibility(View.GONE);
+
+//        if (requestCode==500) {
+//
+//            if (resultCode == RESULT_OK) {
+
+        openFile.setText(Html.fromHtml("<u>"+getString(R.string.open_file)+"</u>"));
+//            }else{
+//
+//            }
+     //   }
 
     }
 
@@ -265,7 +302,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
         protected void onPreExecute() {
             super.onPreExecute();
 
-            removeFile.setVisibility(View.GONE);
+            //removeFile.setVisibility(View.GONE);
             add_shareFiles.setText("Share ➜");
 
             isFileViewerMode=true;
@@ -398,8 +435,13 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 
             add_caption.setText("");
 
+
+            openFile.setVisibility(View.GONE);
+
         }
         else{
+
+            openFile.setVisibility(View.VISIBLE);
 
             if(isFileViewerMode()){
 
@@ -534,4 +576,47 @@ public class All_Format_File_Viewer extends AppCompatActivity {
         }
 
     }
+
+    public  void openFile()
+    {
+
+        String path=files_arr[currentPage].getAbsolutePath();
+
+
+     /*   String extension = "";
+        try {
+            extension = path.substring(path.lastIndexOf("."));
+        }
+        catch (Exception e)
+        {
+            System.out.println("error "+path);
+        }*/
+
+
+                try{
+                    Intent intent=new Intent();
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                        File file=new File(path);
+                        Uri uri = FileProvider.getUriForFile(getApplicationContext(), getApplicationContext().getPackageName() + ".provider", file);
+                        intent = new Intent(Intent.ACTION_VIEW);
+                        intent.setData(uri);
+                        intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivityForResult(Intent.createChooser(intent,"Opening file.."),500);
+                    } else {
+                        intent = new Intent(Intent.ACTION_VIEW);
+                        intent.setDataAndType(Uri.parse(path), "*/*");
+                        intent = Intent.createChooser(intent, "Open File");
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivityForResult(Intent.createChooser(intent,"Opening file.."),500);
+                    }
+                }catch (Exception e)
+                {
+                    Toast.makeText(getApplicationContext(),"No app found to open this file",Toast.LENGTH_SHORT).show();
+
+                }
+
+
+    }
+
 }
