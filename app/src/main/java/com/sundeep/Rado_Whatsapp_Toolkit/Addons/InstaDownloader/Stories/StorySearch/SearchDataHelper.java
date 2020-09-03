@@ -14,7 +14,7 @@ import java.util.List;
 
 public class SearchDataHelper {
 
-    private static List<StorySuggestions> userObjects =new ArrayList<>();
+    public static List<StorySuggestions> userObjects =new ArrayList<>();
 
     boolean isPopulated=false;
 
@@ -24,7 +24,6 @@ public class SearchDataHelper {
 
     public static HashMap<String, String> userNames = new HashMap<>();
 
-    public List<String> imageUrls = new ArrayList<>();
 
     Context context;
 

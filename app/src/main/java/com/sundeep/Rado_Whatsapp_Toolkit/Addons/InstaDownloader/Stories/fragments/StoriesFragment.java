@@ -50,7 +50,7 @@ public class StoriesFragment extends Fragment {
     }
 
 
-    public  static  List<Object> userObjectList = new ArrayList<>();
+    public  static  List<Object> userObjectList = new ArrayList<>();  //user for story search funcality
     public List<UserObject> userObjectListCopy = new ArrayList<>();
     public List<UserObject> userObjectListForSearching = new ArrayList<>();
     private RecyclerView recyclerView;
@@ -230,6 +230,8 @@ public class StoriesFragment extends Fragment {
             @Override
             public void onRefresh() {
                refresStories();
+
+               isPreloaderHided=false;
             }
         });
 

@@ -40,6 +40,7 @@ import com.github.ybq.android.spinkit.SpinKitView;
 import com.google.android.exoplayer2.SimpleExoPlayer;
 import com.google.android.exoplayer2.ui.SimpleExoPlayerView;
 import com.jarvanmo.exoplayerview.ui.ExoVideoView;
+import com.jsibbold.zoomage.ZoomageView;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.PermissionToken;
 import com.karumi.dexter.listener.PermissionDeniedResponse;
@@ -75,7 +76,7 @@ import java.util.Objects;
 //import com.github.chrisbanes.photoview.PhotoView;
 
 public class StoryFragment extends Fragment {
-    private PhotoView imageView;
+    private ZoomageView imageView;
     private TextView save, share ;
     TextView back,downloads,progress_text;
     private Bitmap bitmap;
@@ -83,7 +84,6 @@ public class StoryFragment extends Fragment {
     private StoryModel storyItem;
     private String url;
     private boolean isDownloadImagePost;
-    private SpinKitView wave;
     private StoryListener storyListener;
     private FrameLayout video;
 //    private DataObjectRepositry dataObjectRepositry;
@@ -183,7 +183,6 @@ public class StoryFragment extends Fragment {
         share = view.findViewById(R.id.button_share);
         back = view.findViewById(R.id.back);
         buttons = view.findViewById(R.id.story_button_options);
-        wave = view.findViewById(R.id.loading_saved_item);
         video = view.findViewById(R.id.video_layout);
         videoView = view.findViewById(R.id.video_view);
    /*     mediaController = view.findViewById(R.id.media_controller);
@@ -199,7 +198,19 @@ public class StoryFragment extends Fragment {
         }
 
 
-        imageView.setOnTouchListener(new OnSwipeTouchListener(view.getContext()) {
+    /*    imageView.setOnTouchListener(new OnSwipeTouchListener(view.getContext()) {
+            public void onSwipeBottom() {
+                // Toast.makeText(ImageViewerActivity.this, "bottom", Toast.LENGTH_SHORT).show();
+                if (getFragmentManager().getBackStackEntryCount() == 0) {
+                    getActivity().finish();
+                } else {
+                    getFragmentManager().popBackStack();
+                }
+            }
+
+        });*/
+
+      /*  video.setOnTouchListener(new OnSwipeTouchListener(view.getContext()) {
             public void onSwipeBottom() {
                 // Toast.makeText(ImageViewerActivity.this, "bottom", Toast.LENGTH_SHORT).show();
                 if (getFragmentManager().getBackStackEntryCount() == 0) {
@@ -210,19 +221,7 @@ public class StoryFragment extends Fragment {
             }
 
         });
-
-        video.setOnTouchListener(new OnSwipeTouchListener(view.getContext()) {
-            public void onSwipeBottom() {
-                // Toast.makeText(ImageViewerActivity.this, "bottom", Toast.LENGTH_SHORT).show();
-                if (getFragmentManager().getBackStackEntryCount() == 0) {
-                    getActivity().finish();
-                } else {
-                    getFragmentManager().popBackStack();
-                }
-            }
-
-        });
-
+*/
 
         back.setOnClickListener(v -> {
 //            Intent in=new Intent(getActivity(), Insta_Downloader.class);
@@ -247,7 +246,7 @@ public class StoryFragment extends Fragment {
 
         });
 
-        imageView.setOnClickListener(new View.OnClickListener() {
+        /*imageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 if (buttons.isShown())
@@ -255,7 +254,7 @@ public class StoryFragment extends Fragment {
                 else
                     buttons.setVisibility(View.VISIBLE);
             }
-        });
+        });*/
 
 
 
@@ -389,8 +388,7 @@ public class StoryFragment extends Fragment {
 
                     @Override
                     public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
-                        if (wave.isShown())
-                            wave.setVisibility(View.GONE);
+
 
                         return false;
                     }
