@@ -886,6 +886,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             {
                 no_internet_layout.setVisibility(View.VISIBLE);
                 hideAllViews();
+
+                floating_story_search_view.setVisibility(View.GONE);
+                hideKeyboardFrom(getApplicationContext(),floating_story_search_view);
             }
 
 

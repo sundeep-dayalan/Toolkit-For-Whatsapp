@@ -57,9 +57,9 @@ public class RemainderWorker extends Worker {
 
         System.out.println("doWork"+workId);
 
-        sendNotification("","","");
+        //sendNotification("","","");
 
-     /*   try {
+       try {
         JSONObject broadcastObj= Broadcaster_JSON.getBroadcastObjUsingReminderWorkId(workId);
         System.out.println("JSON::"+broadcastObj.toString());
         String broadcastId=broadcastObj.getString("id");
@@ -84,7 +84,7 @@ public class RemainderWorker extends Worker {
 
         } catch (JSONException e) {
             e.printStackTrace();
-        }*/
+        }
 
 
 
