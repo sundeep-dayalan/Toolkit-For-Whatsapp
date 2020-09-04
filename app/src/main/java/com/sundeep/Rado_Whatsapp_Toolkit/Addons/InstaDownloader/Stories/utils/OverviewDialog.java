@@ -65,6 +65,9 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
     private UserObject object;
     private Boolean isMe = false;
     Typeface customFont_M,customFont_R;
+      boolean isVerified;
+      String biography;
+      TextView verifiedTV,biographyTV;
 
     public OverviewDialog(Activity activity, Bitmap bitmap, String username, Boolean isMe) {
         super(activity);
@@ -100,6 +103,8 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
         user_profile_picImage=findViewById(R.id.user_profile_picImage);
         customFont_M= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
         customFont_R= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_regular.ttf");
+        verifiedTV=findViewById(R.id.isVerfied);
+        biographyTV=findViewById(R.id.biography);
 
         userText.setTypeface(customFont_M);
 
@@ -116,6 +121,16 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                     .circleCrop()
                     .into(user_profile_picImage);
 
+//            if(isVerified){
+//               verifiedTV.setVisibility(View.VISIBLE);
+//                System.out.println(" Verified account" );
+//
+//            }
+//            else{
+//                verifiedTV.setVisibility(View.GONE);
+//                System.out.println(" not Verified account" );
+//            }
+
         }
         else {
             imageView.setImageBitmap(bitmap);
@@ -124,6 +139,15 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                     .load(bitmap)
                     .circleCrop()
                     .into(user_profile_picImage);
+
+         /*   if(isVerified){
+                verifiedTV.setVisibility(View.VISIBLE);
+                System.out.println(" Verified account" );
+            }
+            else{
+                verifiedTV.setVisibility(View.GONE);
+                System.out.println(" not Verified account" );
+            }*/
         }
 
 
@@ -213,6 +237,29 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                     if (intagramProfileResponse.getGraphql() != null && intagramProfileResponse.getGraphql().getUser() != null) {
                         final String newLink = intagramProfileResponse.getGraphql().getUser().getProfilePicUrlHd();
 
+                         isVerified = intagramProfileResponse.getGraphql().getUser().getIsVerified();
+                        biography=intagramProfileResponse.getGraphql().getUser().getBiography();
+
+
+                        System.out.println("isVerified: "+isVerified+"\nbiography: "+biography );
+
+                        if(isVerified){
+                            verifiedTV.setVisibility(View.VISIBLE);
+                            System.out.println(" Verified account" );
+                        }
+                        else{
+                            verifiedTV.setVisibility(View.GONE);
+                            System.out.println(" not Verified account" );
+                        }
+
+                        if(biography!=null && !(biography.isEmpty())){
+                            biographyTV.setVisibility(View.VISIBLE);
+                            biographyTV.setText(biography);
+                        }
+                        else {
+                            biographyTV.setVisibility(View.GONE);
+                        }
+
                         new RequestProfileInstagramAPI(newLink).execute();
 
                     }
@@ -221,6 +268,9 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
 
                     progressBar.setVisibility(View.GONE);
                     e.printStackTrace();
+
+                    biographyTV.setVisibility(View.VISIBLE);
+                    biographyTV.setText("Couldn't load information");
                 }
 
             } else {
