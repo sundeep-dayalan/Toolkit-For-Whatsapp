@@ -265,9 +265,22 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
 
         AppNotice notice=new AppNotice(dummy.this);
-        notice.setGravityCenter();
+        //  notice.setGravityBottomHorizontal();
         notice.setCancelable(false);
-        notice.showSuccessPopup("Login successful",getString(R.string.insta_login_successful));
+         // notice.showToast();
+
+//          if(notice.showToast()){
+//              System.out.println("passed");
+//          }
+//          else{
+//              System.out.println("failed");
+//          }
+        notice.setGravityCenter();
+
+        notice.askForConfirmationToDelete();
+       // notice.showSuccessPopup("Login successful",getString(R.string.insta_login_successful));
+
+
 
 
     }

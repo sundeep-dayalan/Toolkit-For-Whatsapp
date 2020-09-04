@@ -813,11 +813,16 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         } else {
 
             if (!isConnected()) {
-                no_internet_layout.setVisibility(View.VISIBLE);
+                if (no_internet_layout!=null) {
+                    no_internet_layout.setVisibility(View.VISIBLE);
+                }
                 hideAllViews();
 
-                floating_story_search_view.setVisibility(View.GONE);
-                hideKeyboardFrom(getApplicationContext(), floating_story_search_view);
+                if(floating_story_search_view!=null){
+                    floating_story_search_view.setVisibility(View.GONE);
+                    hideKeyboardFrom(getApplicationContext(), floating_story_search_view);
+                }
+
             }
 
 

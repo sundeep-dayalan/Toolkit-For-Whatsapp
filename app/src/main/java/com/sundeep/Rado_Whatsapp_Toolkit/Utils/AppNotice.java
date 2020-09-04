@@ -5,25 +5,27 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
+import com.ebanx.swipebtn.OnStateChangeListener;
+import com.ebanx.swipebtn.SwipeButton;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.SettingsActivity;
-
-import org.w3c.dom.Text;
 
 public class AppNotice {
 
     Typeface customFont,customFont_B,customFont_M,customFont_R;
-    TextView image_card,head,message,ok_btn;
+    TextView image_card,head,message,ok_btn,cancel_btn;
     RelativeLayout rootLayout;
     Dialog dialog;
     boolean isCancelable=true;
+    SwipeButton swipe_to_delete;
     Context context;
+
+     boolean result=false;
 
 
 
@@ -36,9 +38,16 @@ public class AppNotice {
 
         rootLayout=dialog.findViewById(R.id.rootLayout);
         image_card=dialog.findViewById(R.id.image_card);
+        image_card.setVisibility(View.GONE);
         head=dialog.findViewById(R.id.head);
+        head.setVisibility(View.GONE);
         message=dialog.findViewById(R.id.message);
+        message.setVisibility(View.GONE);
         ok_btn=dialog.findViewById(R.id.ok_btn);
+        ok_btn.setVisibility(View.GONE);
+        swipe_to_delete=dialog.findViewById(R.id.swipe_to_delete);
+        swipe_to_delete.setVisibility(View.GONE);
+        cancel_btn=dialog.findViewById(R.id.cancel_btn);
 
         customFont = Typeface.createFromAsset(context.getAssets(),  "fonts/GOTHICB.TTF");
         customFont_B = Typeface.createFromAsset(context.getAssets(), "fonts/googlesans_bold.ttf");
@@ -49,6 +58,15 @@ public class AppNotice {
         head.setTypeface(customFont_M);
         message.setTypeface(customFont_R);
         ok_btn.setTypeface(customFont_B);
+        cancel_btn.setTypeface(customFont_R);
+
+        cancel_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.dismiss();
+            }
+        });
+
     }
 
     public void showAutoLogoutPopup() {
@@ -92,11 +110,17 @@ public class AppNotice {
 
     public void showSuccessPopup(String title,String message){
 
+        image_card.setVisibility(View.VISIBLE);
         image_card.setBackgroundResource(R.drawable.app_notice_success);
+        head.setVisibility(View.VISIBLE);
         head.setText(title);
+        this.message.setVisibility(View.VISIBLE);
         this.message.setText(message);
         dialog.show();
 
+        cancel_btn.setVisibility(View.GONE);
+
+        ok_btn.setVisibility(View.VISIBLE);
         ok_btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -113,8 +137,65 @@ public class AppNotice {
 
     }
 
-    /*public void openPopup(Context context){
+    public boolean showToast(){
+
+
+         result=false;
+
+        image_card.setVisibility(View.GONE);
+        head.setText("Alert");
+        this.message.setText("No internet connection");
+        ok_btn.setVisibility(View.VISIBLE);
+
+        //setMargins(rootLayout,0,0,0,0);
+
+
+       ok_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.dismiss();
+
+                result=true;
+            }
+        });
 
         dialog.show();
-    }*/
+
+        return result;
+    }
+
+
+    public void askForConfirmationToDelete()
+    {
+
+        image_card.setVisibility(View.VISIBLE);
+        image_card.setBackgroundResource(R.drawable.swipte_to_delete_warning_icon);
+        head.setVisibility(View.VISIBLE);
+        head.setText("Confirm Deletion");
+        this.message.setVisibility(View.VISIBLE);
+        this.message.setText(context.getString(R.string.confirm_to_delete_desc));
+        swipe_to_delete.setVisibility(View.VISIBLE);
+
+        swipe_to_delete.setOnStateChangeListener(new OnStateChangeListener() {
+            @Override
+            public void onStateChange(boolean active) {
+                if(active){
+                    System.out.println("DLETE");
+                }
+                else {
+                    System.out.println("NO DLETE");
+                }
+            }
+        });
+
+        dialog.show();
+    }
+
+    private void setMargins(View view, int left, int top, int right, int bottom) {
+        if (view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.MarginLayoutParams p = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            p.setMargins(left, top, right, bottom);
+            view.requestLayout();
+        }
+    }
 }

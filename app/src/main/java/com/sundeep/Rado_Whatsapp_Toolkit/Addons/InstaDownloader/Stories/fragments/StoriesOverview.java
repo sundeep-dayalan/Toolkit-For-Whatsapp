@@ -13,6 +13,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -54,8 +55,10 @@ public class StoriesOverview extends DialogFragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setStyle(DialogFragment.STYLE_NORMAL, R.style.FullScreenDialogStyle);
-       // getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//  set status text dark
+        //getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//  set status text dark
 
+        //getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//  set status text dark
+      //  getActivity().getWindow().setStatusBarColor(ContextCompat.getColor(getContext(),R.color.black));// set status background white
     }
 
 
@@ -65,6 +68,7 @@ public class StoriesOverview extends DialogFragment {
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         this.context = context;
+
     }
 
     @Nullable
@@ -77,7 +81,7 @@ public class StoriesOverview extends DialogFragment {
         Typeface customFont_B = Typeface.createFromAsset( getContext().getResources().getAssets(), "fonts/googlesans_bold.ttf");
         Typeface customFont_L= Typeface.createFromAsset(getContext().getResources().getAssets(), "fonts/googlesans_medium.ttf");
         Typeface customFont_M= Typeface.createFromAsset(getContext().getResources().getAssets(), "fonts/googlesans_regular.ttf");
-        username.setTypeface(customFont_B);
+        username.setTypeface(customFont_L);
         recyclerView = view.findViewById(R.id.stories_overview_rv);
         noNet = view.findViewById(R.id.no_net_overview_stories);
 

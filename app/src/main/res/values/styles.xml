@@ -143,10 +143,13 @@
     </style>
 
 
-    <style name="FullScreenDialogStyle" parent="Theme.AppCompat.Light.Dialog.Alert">
+    <style name="FullScreenDialogStyle"  >
         <item name="android:windowNoTitle">true</item>
-        <item name="colorPrimaryDark">#41424E</item>
-        <item name="colorPrimary">#41424E</item>
+        <item name="colorPrimaryDark">#FFFFFF</item>
+        <item name="colorPrimary">#FFFFFF</item>
+
+        <item name="android:statusBarColor">@color/colorPrimaryDark</item>
+        <item name="android:windowLightStatusBar">false</item>
 
         <!-- Set this to true if you want Full Screen without status bar -->
         <item name="android:windowFullscreen">false</item>

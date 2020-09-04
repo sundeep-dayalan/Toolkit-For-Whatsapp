@@ -14,7 +14,7 @@
         android:id="@+id/back"
         android:layout_width="20dp"
         android:layout_height="20dp"
-        android:background="@drawable/back_light"
+        android:background="@drawable/back"
         android:layout_marginTop="10dp"
         android:layout_marginLeft="10dp"/>
 
@@ -133,7 +133,7 @@
                 style="@style/AVLoadingIndicatorView"
                 android:visibility="visible"
                 app:indicatorName="LineScaleIndicator"
-                app:indicatorColor="#FFFFFF"
+                app:indicatorColor="@color/instadownloader_darktheme"
                 android:layout_marginTop="20dp"
                 android:layout_alignParentBottom="true"
                 android:layout_centerVertical="true"
@@ -357,7 +357,7 @@
         android:id="@+id/error_layout"
         android:layout_width="240dp"
         android:layout_height="70dp"
-        android:background="@drawable/custom_progress_bg_two"
+        android:background="@drawable/instadownloader_errorinfo_dark_bg"
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="30dp"
         android:layout_alignParentBottom="true">
@@ -488,7 +488,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-
+                android:alpha="0.3"
                 android:orientation="vertical">
 
                 <io.supercharge.shimmerlayout.ShimmerLayout
@@ -498,6 +498,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="60dp"
+
                         android:background="@drawable/preloader"/>
                 </io.supercharge.shimmerlayout.ShimmerLayout>
 

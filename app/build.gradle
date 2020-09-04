@@ -228,6 +228,7 @@ dependencies {
 
     implementation 'com.github.arimorty:floatingsearchview:2.1.1'
 
+    implementation 'com.ebanx:swipe-button:0.8.3'
 
 
 }
