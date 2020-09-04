@@ -16,7 +16,6 @@ public class SearchDataHelper {
 
     public static List<StorySuggestions> userObjects =new ArrayList<>();
 
-    boolean isPopulated=false;
 
     public static HashMap<String, String> profilePicUrls = new HashMap<>();
 
@@ -26,18 +25,6 @@ public class SearchDataHelper {
 
 
     Context context;
-
-//    private static List<StorySuggestions> usernames =
-//            new ArrayList<>(Arrays.asList(
-//                    new StorySuggestions("SUN\nsun"),
-//                    new StorySuggestions("DEEP\ndeep")
-//                    ));
-
-//    private static List<StorySuggestions> usernames =
-//            new ArrayList<>(Arrays.asList(
-//                    new StorySuggestions("SUN\nsun"),
-//                    new StorySuggestions("DEEP\ndeep")
-//            ));
 
     static ArrayList  <String> toCheckDup=new ArrayList<>();
 
@@ -107,8 +94,6 @@ public class SearchDataHelper {
 
     private  void populateStoriesList() {
 
-//        UserObject object = (UserObject) StoriesFragment.userObjectList.get(StoriesFragment.userObjectList.size()-1);
-//        System.out.println(object.getRealName());
 
         userObjects.clear();
         profilePicUrls.clear();
@@ -127,21 +112,12 @@ public class SearchDataHelper {
             userNames.put(realName+"\n"+userName,object.getUserName());
 
 
-
-            //System.out.println("getImage().........................."+object.getImage());
-            //System.out.println("getBitmap().........................."+object.getBitmap().toString());
-
             System.out.println("Populating..........................");
 
-           // if( ! (toCheckDup.contains(userName))){
                 userObjects.add( new StorySuggestions(realName+"\n"+userName));
-              //  toCheckDup.add(userName);
-           // }
+
 
         }
-
-        //((Insta_Downloader)context).isSearchDataPopulatedInDataHelper=true;
-
 
     }
 

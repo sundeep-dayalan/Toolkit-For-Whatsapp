@@ -23,16 +23,17 @@ import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ApiUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ApiUtils_InstaDownloader;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ViewProfileActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.retrofit_insta_downloader.response.IntagramProfileResponse;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
-import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -44,9 +45,8 @@ import cz.msebera.android.httpclient.client.HttpClient;
 import cz.msebera.android.httpclient.client.methods.HttpGet;
 import cz.msebera.android.httpclient.impl.client.DefaultHttpClient;
 import cz.msebera.android.httpclient.util.EntityUtils;
-
 /**
- * Created by Rado
+ * Created by Crado on 04-09-2020.
  */
 
 public class OverviewDialog extends Dialog implements View.OnClickListener {
@@ -111,7 +111,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
 
 
         progressBar.setVisibility(View.VISIBLE);
-        new RequestInstagramAPI(ApiUtils.getUsernameUrl(username)).execute();
+        new RequestInstagramAPI(ApiUtils_InstaDownloader.getUsernameUrl(username)).execute();
         if (!isMe){
             Glide.with(activity).load(image).thumbnail(0.2f).into(imageView);
 
@@ -120,15 +120,6 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                     .circleCrop()
                     .into(user_profile_picImage);
 
-//            if(isVerified){
-//               verifiedTV.setVisibility(View.VISIBLE);
-//                System.out.println(" Verified account" );
-//
-//            }
-//            else{
-//                verifiedTV.setVisibility(View.GONE);
-//                System.out.println(" not Verified account" );
-//            }
 
         }
         else {
@@ -139,26 +130,9 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                     .circleCrop()
                     .into(user_profile_picImage);
 
-         /*   if(isVerified){
-                verifiedTV.setVisibility(View.VISIBLE);
-                System.out.println(" Verified account" );
-            }
-            else{
-                verifiedTV.setVisibility(View.GONE);
-                System.out.println(" not Verified account" );
-            }*/
         }
 
-
-
         userText.setText(username);
-
-        int count = SharedPrefs.getIntegerPreference(activity, "profCount");
-        count++;
-        if (count < 2822)
-            SharedPrefs.setIntegerPreference(activity, count, "profCount");
-        else
-            SharedPrefs.setIntegerPreference(activity, 1, "profCount");
 
         openInsta.setOnClickListener(this);
         imageView.setOnClickListener(this);
@@ -323,7 +297,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                                     Intent intent = new Intent(activity, ViewProfileActivity.class);
                                     intent.putExtra("username",username);
                                     intent.putExtra("user_id",userId);
-                                    SharedPrefs.createImageFromBitmap(activity, bitmap);
+                                    createImageFromBitmap(activity, bitmap);
                                     activity.startActivity(intent);
 
                                     dismiss();
@@ -341,4 +315,23 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
 
         }
     }
+
+
+
+    public  String createImageFromBitmap(Context context, Bitmap bitmap) {
+        String fileName = "myImage";
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+            FileOutputStream fo = context.openFileOutput(fileName, Context.MODE_PRIVATE);
+            fo.write(bytes.toByteArray());
+
+            fo.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            fileName = null;
+        }
+        return fileName;
+    }
+
 }

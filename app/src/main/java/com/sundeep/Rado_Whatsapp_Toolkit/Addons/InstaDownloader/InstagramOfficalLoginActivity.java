@@ -220,7 +220,7 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
             @SuppressWarnings("deprecation")
             @Override
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-//                ToastUtils.ErrorToast(InstagramOfficalLoginActivity.this, description);
+
                 Toast.makeText(getApplicationContext(), description, Toast.LENGTH_SHORT).show();
             }
 

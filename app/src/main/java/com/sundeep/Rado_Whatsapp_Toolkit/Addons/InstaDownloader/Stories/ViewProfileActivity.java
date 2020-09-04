@@ -24,7 +24,7 @@ import com.karumi.dexter.listener.single.DialogOnDeniedPermissionListener;
 import com.karumi.dexter.listener.single.PermissionListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.ToastUtils;
+
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 
 import java.io.File;
@@ -38,7 +38,6 @@ public class ViewProfileActivity extends BaseActivity {
     private Bitmap bitmap;
     private LinearLayout buttons;
     private TextView back;
-//    private DataObjectRepositry dataObjectRepositry;
     private String username = "", userId = "";
 
 
@@ -49,7 +48,6 @@ public class ViewProfileActivity extends BaseActivity {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
         setContentView(R.layout.activity_view_profile);
-//        dataObjectRepositry = DataObjectRepositry.dataObjectRepositry;
 
         imageView = findViewById(R.id.main_imageview);
         downloads = findViewById(R.id.downloads);
@@ -107,7 +105,7 @@ public class ViewProfileActivity extends BaseActivity {
                         .withListener(new PermissionListener() {
                             @Override
                             public void onPermissionGranted(PermissionGrantedResponse response) {
-//                                delete.setVisibility(View.VISIBLE);
+
                                 saveImage(bitmap);
                             }
 
@@ -141,7 +139,7 @@ public class ViewProfileActivity extends BaseActivity {
                     intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
                     startActivity(Intent.createChooser(intent, "Share via..."));
                 } else {
-                    ToastUtils.ErrorToast(ViewProfileActivity.this, "Something went wrong!");
+                    Toast.makeText(ViewProfileActivity.this, "Something went wrong!",Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -172,17 +170,6 @@ public class ViewProfileActivity extends BaseActivity {
     }
 
 
-//    private boolean verificaInstagram() {
-//        boolean installed = false;
-//
-//        try {
-//            ApplicationInfo info = getPackageManager().getApplicationInfo("com.instagram.android", 0);
-//            installed = true;
-//        } catch (PackageManager.NameNotFoundException e) {
-//            installed = false;
-//        }
-//        return installed;
-//    }
 
 
 

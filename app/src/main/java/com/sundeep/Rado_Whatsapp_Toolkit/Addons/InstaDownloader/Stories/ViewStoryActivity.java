@@ -24,7 +24,6 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
     private int position = 0, totalPages;
     private List<String> urls;
     private Boolean isFromNet;
-    private int count;
     boolean isDownloadPostImage, isAlreadyDownloaded, isFromDownloadScreen;
 
 
@@ -35,7 +34,6 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
         setContentView(R.layout.activity_view_story);
-//        showBannerAd();
         viewPager = findViewById(R.id.story_view_pager);
 
 
@@ -82,7 +80,6 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
             totalPages = urls.size();
         }
 
-        //adapter.notifyDataSetChanged();
     }
 
     @Override
@@ -93,7 +90,7 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
     @Override
     public void onPageSelected(int position) {
         this.position = position;
-        count++;
+
 
     }
 
@@ -118,114 +115,10 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
             adapter.deletePage(viewPager.getCurrentItem());
 
         if (viewPager.getChildCount() == 0) {
-            SharedPrefs.setBooleanPreference(this, "refreshSaved", true);
+
             finish();
         }
     }
 
 
-//    @Override
-//    public void onResume() {
-//        super.onResume();
-//        if (adView != null) {
-//            adView.resume();
-//        }
-//    }
-//
-//    @Override
-//    public void onDestroy() {
-//
-//        if (adView != null) {
-//            adView.destroy();
-//        }
-//        if (adFbView != null) {
-//            adFbView.destroy();
-//        }
-//        super.onDestroy();
-//    }
-//
-//
-//    @Override
-//    public void onPause() {
-//        super.onPause();
-//        if (adView != null) {
-//            adView.pause();
-//        }
-//
-//    }
-
-//
-//    private void showBannerAd() {
-//        try {
-//            adView = new AdView(this);
-//            adView.setAdSize(AdSize.SMART_BANNER);
-//            adView.setAdUnitId(getString(R.string.banner_home_footer));
-//            adContainer.addView(adView);
-//            AdRequest adRequest = new AdRequest.Builder()
-//                    .build();
-//            adView.loadAd(adRequest);
-//            adView.setAdListener(new AdListener() {
-//                @Override
-//                public void onAdLoaded() {
-//                    adContainer.setVisibility(View.VISIBLE);
-//                }
-//
-//                @Override
-//                public void onAdFailedToLoad(int errorCode) {
-//                    showFbBannerAd();
-//                }
-//
-//                @Override
-//                public void onAdOpened() {
-//                    // Code to be executed when an ad opens an overlay that
-//                    // covers the screen.
-//                }
-//
-//                @Override
-//                public void onAdLeftApplication() {
-//                    // Code to be executed when the user has left the app.
-//                }
-//
-//                @Override
-//                public void onAdClosed() {
-//                    // Code to be executed when the user is about to return
-//                    // to the app after tapping on an ad.
-//                }
-//            });
-//        } catch (Exception e) {
-//            Log.e(TAG, "showBannerAd: " + e);
-//        }
-//    }
-//
-//
-//    private void showFbBannerAd() {
-//        try {
-//            adFbView = new com.facebook.ads.AdView(this, getString(R.string.facebook_banner), com.facebook.ads.AdSize.BANNER_HEIGHT_50);
-//            adContainer.removeAllViews();
-//            adContainer.addView(adFbView);
-//            adFbView.loadAd();
-//            adFbView.setAdListener(new com.facebook.ads.AdListener() {
-//                @Override
-//                public void onError(Ad ad, AdError adError) {
-//                    adContainer.setVisibility(View.GONE);
-//                }
-//
-//                @Override
-//                public void onAdLoaded(Ad ad) {
-//                    adContainer.setVisibility(View.VISIBLE);
-//                }
-//
-//                @Override
-//                public void onAdClicked(Ad ad) {
-//                }
-//
-//                @Override
-//                public void onLoggingImpression(Ad ad) {
-//
-//                }
-//            });
-//        } catch (Exception e) {
-//            Log.e(TAG, "showBannerAd: " + e);
-//        }
-//    }
 }

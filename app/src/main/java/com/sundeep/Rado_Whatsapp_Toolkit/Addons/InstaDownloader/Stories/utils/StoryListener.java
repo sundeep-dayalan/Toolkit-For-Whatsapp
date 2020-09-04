@@ -1,7 +1,7 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils;
 
 /**
- * Created by tirgei on 11/4/17.
+ * Created by Crado on 04-09-2020.
  */
 
 public interface StoryListener {

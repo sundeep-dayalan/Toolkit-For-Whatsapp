@@ -122,53 +122,6 @@ public class SharedPrefs {
     }
 
 
-    public static void addToFav(Context context, List<UserObject> cart_data) {
-        android.content.SharedPreferences mPrefs = PreferenceManager.getDefaultSharedPreferences(context);
-        android.content.SharedPreferences.Editor prefsEditor = mPrefs.edit();
-        Gson gson = new Gson();
-        List<UserObject> textList = cart_data;
-        String jsonText = gson.toJson(textList);
-        prefsEditor.putString("addToFav", jsonText);
-        prefsEditor.apply();
-    }
-
-
-
-
-    // get Cart Data
-    public static List<UserObject> getFav(Context context) {
-        android.content.SharedPreferences mPrefs = PreferenceManager.getDefaultSharedPreferences(context);
-        Gson gson = new Gson();
-        String jsonText = mPrefs.getString("addToFav", null);
-        UserObject[] text = gson.fromJson(jsonText, UserObject[].class);
-
-        List<UserObject> getCarts = new ArrayList<>();
-        if (text != null) {
-            for (int i = 0; i < text.length; i++) {
-                getCarts.add(text[i]);
-            }
-        }
-        return getCarts;
-    }
-
-
-    public static void addFaveUser(Context context, String user) {
-        List<String> users = getUsers(context);
-        if (users == null)
-            users = new ArrayList<>();
-
-        users.add(user);
-        saveArrayList(context, users);
-    }
-
-    public static void removeFaveUser(Context context, String user) {
-        List<String> users = getUsers(context);
-
-        assert users != null;
-        users.remove(user);
-        saveArrayList(context, users);
-    }
-
     public static boolean containsUser(Context context, String userId) {
         List<String> users = getUsers(context);
 
@@ -194,32 +147,6 @@ public class SharedPrefs {
         return fileName;
     }
 
-    public static byte[] getBytes(Bitmap bitmap) {
-        ByteArrayOutputStream stream = new ByteArrayOutputStream();
-        bitmap.compress(Bitmap.CompressFormat.PNG, 20, stream);
-        return stream.toByteArray();
-    }
-
-    public static Bitmap getImage(byte[] image) {
-        return BitmapFactory.decodeByteArray(image, 0, image.length);
-    }
-
-    public static boolean haveNetworkConnection(Context context) {
-        boolean haveConnectedWifi = false;
-        boolean haveConnectedMobile = false;
-
-        ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo[] netInfo = cm.getAllNetworkInfo();
-        for (NetworkInfo ni : netInfo) {
-            if (ni.getTypeName().equalsIgnoreCase("WIFI"))
-                if (ni.isConnected())
-                    haveConnectedWifi = true;
-            if (ni.getTypeName().equalsIgnoreCase("MOBILE"))
-                if (ni.isConnected())
-                    haveConnectedMobile = true;
-        }
-        return haveConnectedWifi || haveConnectedMobile;
-    }
 
 
     public static Boolean saveSuperShareState(Context context,  Boolean value) {

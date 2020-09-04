@@ -21,10 +21,13 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.ArrayList;
 
+/**
+ * Created by Crado on 04-09-2020.
+ */
+
 public class BaseActivity extends AppCompatActivity {
-    private static final String TAG = BaseActivity.class.getName();
+
     protected ProgressDialog mProgressDialog;
-    protected ProgressBar progressBar;
     public Context context;
     private FragmentActivity fragmentActivity;
     @Override
@@ -41,55 +44,6 @@ public class BaseActivity extends AppCompatActivity {
         mProgressDialog.setCanceledOnTouchOutside(false);
 
     }
-
-
-
-    public void showLoading() {
-        if (mProgressDialog != null) {
-            hideLoading();
-            mProgressDialog.show();
-        }
-    }
-
-
-    public void hideLoading() {
-        if (mProgressDialog != null) {
-            mProgressDialog.dismiss();
-        }
-    }
-
-
-//    public boolean isNetworkConnected() {
-//        return false;
-//    }
-//
-//    public void hideKeyboard() {
-//        CommonUtils.hideKeyboard(context);
-//    }
-
-    public void showSnackBar(int resId) {
-        showSnackBar(getString(resId));
-    }
-
-    public void showSnackBar(String message) {
-        final Snackbar snackbar = Snackbar.make(findViewById(android.R.id.content), message, Snackbar.LENGTH_LONG);
-
-        View snackbarView = snackbar.getView();
-        snackbarView.setBackgroundColor(Color.WHITE);
-        TextView textView = (TextView) snackbarView.findViewById(R.id.snackbar_text);
-        textView.setTextColor(Color.BLACK);
-
-        snackbar.setAction("OK", new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                snackbar.dismiss();
-            }
-        });
-        snackbar.setActionTextColor(Color.BLACK);
-        snackbar.show();
-    }
-
-
 
 
 

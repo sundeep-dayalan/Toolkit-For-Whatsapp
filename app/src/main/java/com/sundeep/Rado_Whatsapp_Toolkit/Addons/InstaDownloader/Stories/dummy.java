@@ -39,6 +39,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PowerSaverHelper_Doze;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 import org.json.JSONException;
@@ -282,6 +283,10 @@ public class dummy extends BaseActivity implements LifecycleObserver {
             intent.setData(Uri.parse("package:" + packageName));
         }
         context.startActivity(intent);
+    }
+
+    public void getAllSharedPref(View view) {
+        System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
     }
 
     public interface ValueChangeListener {

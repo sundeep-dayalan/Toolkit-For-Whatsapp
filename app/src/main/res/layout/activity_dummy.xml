@@ -7,6 +7,8 @@
     android:layout_height="match_parent"
     tools:context=".dummy">
 
+
+
     <TextView
         android:id="@+id/textView10"
         android:layout_width="wrap_content"
@@ -40,28 +42,30 @@
 <!--        app:layout_constraintHorizontal_bias="0.498"-->
 <!--        app:layout_constraintStart_toStartOf="parent" />-->
 
+
     <Button
-        android:onClick="generateBroadcasterDBFile"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:onClick="generateBroadcasterDBFile"
         android:text="Broadcaster DB File Generator"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/button"
-        app:layout_constraintVertical_bias="0.25" />
-
+        app:layout_constraintVertical_bias="0.073" />
 
     <Button
+        android:id="@+id/button4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:onClick="revertToFAlse"
         android:text="Revert all backfiles to false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.542"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/button"
-        app:layout_constraintVertical_bias="0.554" />
+        app:layout_constraintVertical_bias="0.25" />
 
     <DatePicker
         android:visibility="gone"
@@ -85,5 +89,19 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView10" />
+
+    <Button
+        android:id="@+id/button3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="34dp"
+        android:onClick="getAllSharedPref"
+        android:text="Get all shared pref"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button4"
+        app:layout_constraintVertical_bias="0.0" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

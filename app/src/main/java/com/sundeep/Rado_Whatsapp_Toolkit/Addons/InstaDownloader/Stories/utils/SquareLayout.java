@@ -5,7 +5,7 @@ import android.util.AttributeSet;
 import android.widget.RelativeLayout;
 
 /**
- * Created by tirgei on 11/3/17.
+ * Created by Crado on 04-09-2020.
  */
 
 public class SquareLayout extends RelativeLayout {

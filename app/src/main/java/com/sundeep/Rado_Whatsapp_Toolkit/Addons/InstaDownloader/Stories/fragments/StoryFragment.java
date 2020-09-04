@@ -51,17 +51,11 @@ import com.karumi.dexter.listener.single.PermissionListener;
 import com.potyvideo.library.AndExoPlayerView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.StoryListener;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.ToastUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
-import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
-import com.universalvideoview.UniversalMediaController;
-import com.universalvideoview.UniversalVideoView;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -77,17 +71,17 @@ import java.util.Objects;
  * Created by Crado on 04-09-2020.
  */
 
- 
+
 public class StoryFragment extends Fragment {
     private ZoomageView imageView;
     private TextView save, share ;
     TextView back,downloads,progress_text;
     private Bitmap bitmap;
-    private LinearLayout buttons;
+
     private StoryModel storyItem;
     private String url;
     private boolean isDownloadImagePost;
-    private StoryListener storyListener;
+
     private FrameLayout video;
 
     private AndExoPlayerView videoView;
@@ -150,8 +144,7 @@ public class StoryFragment extends Fragment {
     public void onAttach(Context context) {
         super.onAttach(context);
         this.context = context;
-        if (context instanceof StoryListener)
-            storyListener = (StoryListener) context;
+
     }
 
 
@@ -170,7 +163,7 @@ public class StoryFragment extends Fragment {
         save = view.findViewById(R.id.button_save);
         share = view.findViewById(R.id.button_share);
         back = view.findViewById(R.id.back);
-        buttons = view.findViewById(R.id.story_button_options);
+
         video = view.findViewById(R.id.video_layout);
         videoView = view.findViewById(R.id.video_view);
 
@@ -218,14 +211,14 @@ public class StoryFragment extends Fragment {
                             public void onPermissionGranted(PermissionGrantedResponse response) {
 
                                 if (isAlreadyDownloaded) {
-                                    ToastUtils.SuccessToast(context, "Already downloaded");
+                                    Toast.makeText(context, "Already downloaded",Toast.LENGTH_SHORT).show();
                                 } else {
                                     if (url.endsWith(".jpg") && bitmap != null) {
                                         saveImage(bitmap);
                                     } else {
                                         if (url.contains(".jpg") && isDownloadImagePost) {
                                             saveImage(bitmap);
-                                            ToastUtils.SuccessToast(context, "Already downloaded");
+                                            Toast.makeText(context, "Already downloaded",Toast.LENGTH_SHORT).show();
                                         } else{
                                             if(new InternetConnectivityHelper(App.getAppContext()).isOnline()){
                                                 new saveVideo(vidUrl).execute(new String[0]);
@@ -278,7 +271,7 @@ public class StoryFragment extends Fragment {
                             intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
                             startActivity(Intent.createChooser(intent, "Share via..."));
                         } else {
-                            ToastUtils.ErrorToast(getContext(), "Something went wrong.");
+                            Toast.makeText(getContext(), "Something went wrong",Toast.LENGTH_SHORT).show();
                         }
                     } else {
                         if (url.contains(".jpg") && isDownloadImagePost) {
@@ -291,7 +284,7 @@ public class StoryFragment extends Fragment {
                                 intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
                                 startActivity(Intent.createChooser(intent, "Share via..."));
                             } else {
-                                ToastUtils.ErrorToast(getContext(), "Something went wrong.");
+                                Toast.makeText(getContext(), "Something went wrong",Toast.LENGTH_SHORT).show();
                             }
                         } else
                             new ShareVid().execute(new String[0]);
@@ -300,12 +293,8 @@ public class StoryFragment extends Fragment {
             }
         });
 
-        int count = SharedPrefs.getIntegerPreference(getActivity(), "itemCount");
-        count++;
-        if (count < 3376)
-            SharedPrefs.setIntegerPreference(getActivity(), count, "itemCount");
-        else
-            SharedPrefs.setIntegerPreference(getActivity(), 1, "itemCount");
+
+
 
         return view;
     }

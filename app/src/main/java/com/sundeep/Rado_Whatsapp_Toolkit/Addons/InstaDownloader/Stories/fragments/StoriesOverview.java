@@ -24,6 +24,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryMode
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 
 import java.util.ArrayList;
@@ -98,12 +99,6 @@ public class StoriesOverview extends DialogFragment {
         username.setText(name);
 
 
-        int count = SharedPrefs.getIntegerPreference(getActivity(), "clickCount");
-        count++;
-        if (count < 6562)
-            SharedPrefs.setIntegerPreference(getActivity(), count, "clickCount");
-        else
-            SharedPrefs.setIntegerPreference(getActivity(), 1, "clickCount");
         setStories();
 
         back.setOnClickListener(v -> {
@@ -116,7 +111,10 @@ public class StoriesOverview extends DialogFragment {
     }
 
     private void setStories() {
-        if (SharedPrefs.haveNetworkConnection(getActivity())) {
+
+        InternetConnectivityHelper internetConnectivityHelper=new InternetConnectivityHelper(getContext());
+
+        if (internetConnectivityHelper.isOnline()) {
             new GetStoriesFeed().execute(new String[0]);
         } else {
             noNet.setVisibility(View.VISIBLE);

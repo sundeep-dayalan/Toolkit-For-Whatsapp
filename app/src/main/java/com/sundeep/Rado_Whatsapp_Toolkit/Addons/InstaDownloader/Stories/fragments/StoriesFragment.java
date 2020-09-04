@@ -22,6 +22,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.adapter.StoriesListAdapter;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -212,7 +213,9 @@ public class StoriesFragment extends Fragment {
 
 
     private void loadStories() {
-        if (SharedPrefs.haveNetworkConnection(getActivity())) {
+        InternetConnectivityHelper internetConnectivityHelper=new InternetConnectivityHelper(getContext());
+
+        if (internetConnectivityHelper.isOnline()) {
             new GetStoriesFeed().execute(new Boolean[]{Boolean.FALSE});
         } else {
 

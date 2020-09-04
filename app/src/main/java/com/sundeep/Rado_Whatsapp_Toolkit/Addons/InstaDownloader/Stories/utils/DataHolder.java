@@ -7,7 +7,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryMode
 import java.util.List;
 
 /**
- * Created by tirgei on 11/4/17.
+ * Created by Crado on 04-09-2020.
  */
 
 public enum DataHolder {
