@@ -7,12 +7,15 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.os.Build;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.widget.Toast;
 
 import com.google.gson.Gson;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.BuildConfig;
 
 import java.io.ByteArrayOutputStream;
@@ -27,9 +30,11 @@ import java.util.Map;
  */
 
 public class SharedPrefs {
-    public static final String PREFS_NAME = "Rado";
+    public static final String PREFS_NAME = Constants.SHARED_PREF_NAME;
 
     public static final String SUPERSHARE_KEY = "supershare_status";
+
+    private static SharedPreferences pref;
 
     public static void clearPref(Context c) {
         c.getSharedPreferences(PREFS_NAME, 0).edit().clear().apply();
@@ -226,4 +231,50 @@ public class SharedPrefs {
     public static Boolean getSuperShareState(Context context ) {
         return context.getSharedPreferences(PREFS_NAME, 0).getBoolean(SUPERSHARE_KEY, false);
     }
+
+    public static void savePref(String key, Object value) {
+
+        SharedPreferences.Editor editor = getEditor();
+
+        if (value instanceof Boolean) {
+            editor.putBoolean(key, (Boolean) value);
+        } else if (value instanceof Integer) {
+            editor.putInt(key, (Integer) value);
+        } else if (value instanceof Float) {
+            editor.putFloat(key, (Float) value);
+        } else if (value instanceof Long) {
+            editor.putLong(key, (Long) value);
+        } else if (value instanceof String) {
+            editor.putString(key, (String) value);
+        } else if (value instanceof Enum) {
+            editor.putString(key, value.toString());
+        } else if (value != null) {
+            throw new RuntimeException("Attempting to save non-primitive preference");
+        }
+
+        editor.commit();
+    }
+
+    private static SharedPreferences.Editor getEditor() {
+
+        return pref.edit();
+    }
+
+    public static void init(Context context){
+
+
+        if (pref == null) {
+
+            System.out.println("Shared Pref Initializing.....");
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) {
+                pref = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE | Context.MODE_MULTI_PROCESS);
+            } else {
+                pref = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            }
+        } else {
+            throw new RuntimeException("Double init our preference");
+        }
+    }
+
 }

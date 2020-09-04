@@ -95,8 +95,20 @@ public class Splash extends AppCompatActivity {
         };
         // start thread
 
-        BackgroundTasks backgroundTasks = new BackgroundTasks();
-        backgroundTasks.execute();
+        if (ContextCompat.checkSelfPermission(Splash.this,
+                Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+
+            BackgroundTasks backgroundTasks = new BackgroundTasks();
+            backgroundTasks.execute();
+        }else {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    background.start();
+                }
+            });
+        }
+
+
 
     }
 

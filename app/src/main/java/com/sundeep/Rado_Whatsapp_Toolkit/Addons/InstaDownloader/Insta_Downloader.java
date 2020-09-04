@@ -65,7 +65,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.SearchDataHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.StorySuggestions;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.adapter.StoriesListAdapter;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.prefs.PreferencesManager;
+
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesOverview;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
@@ -262,7 +262,6 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         System.out.println("Last login: " + inputString1);
                         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
                         Date date = new Date();
-                        System.out.println(formatter.format(date));
                         String inputString2 = formatter.format(date);
                         System.out.println("Today date: " + inputString2);
 
@@ -1834,13 +1833,13 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         if (usersObject.has("biography"))
                             bio = usersObject.getString("biography");
 
-                        PreferencesManager.savePref(GlobalConstant.USERNAME, _username);
-                        PreferencesManager.savePref(GlobalConstant.PROFILE_PIC, profile_pic);
-                        PreferencesManager.savePref(GlobalConstant.FULL_NAME, full_name);
-                        PreferencesManager.savePref(GlobalConstant.BIO, bio);
-                        PreferencesManager.savePref(GlobalConstant.FOLLOWED_BY, followed_by);
-                        PreferencesManager.savePref(GlobalConstant.FOLLOWS, follows);
-                        PreferencesManager.savePref(GlobalConstant.MEDIA, media);
+                        SharedPrefs.savePref(GlobalConstant.USERNAME, _username);
+                        SharedPrefs.savePref(GlobalConstant.PROFILE_PIC, profile_pic);
+                        SharedPrefs.savePref(GlobalConstant.FULL_NAME, full_name);
+                        SharedPrefs.savePref(GlobalConstant.BIO, bio);
+                        SharedPrefs.savePref(GlobalConstant.FOLLOWED_BY, followed_by);
+                        SharedPrefs.savePref(GlobalConstant.FOLLOWS, follows);
+                        SharedPrefs.savePref(GlobalConstant.MEDIA, media);
 
                         Integer existinguserId = -1;
 //                        existinguserId = DataObjectRepositry.dataObjectRepositry.checkIfUserExist(_username);

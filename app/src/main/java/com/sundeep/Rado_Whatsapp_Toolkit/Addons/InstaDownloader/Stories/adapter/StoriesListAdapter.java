@@ -68,12 +68,8 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 View dataLayoutView = LayoutInflater.from(viewGroup.getContext()).inflate(
                         R.layout.story_list_object, viewGroup, false);
                 return new StoriesListHolder(dataLayoutView);
-            case GlobalConstant.AD_TYPE:
-                // fall through
+
             default:
-//                View nativeExpressLayoutView = LayoutInflater.from(
-//                        viewGroup.getContext()).inflate(R.layout.item_native_ad_list,
-//                        viewGroup, false);
                 return null;
         }
 
@@ -175,7 +171,6 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 //                });
 
                 break;
-            case GlobalConstant.AD_TYPE:
 
 
         }
@@ -330,11 +325,10 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     @Override
     public int getItemViewType(int position) {
-        // Logic for returning view type based on spaceBetweenAds variable
-        // Here if remainder after dividing the position with (spaceBetweenAds + 1) comes equal to spaceBetweenAds,
-        // then return NATIVE_EXPRESS_AD_VIEW_TYPE otherwise DATA_VIEW_TYPE
-        // By the logic defined below, an ad unit will be showed after every spaceBetweenAds numbers of data items
-        return mDisplayedValues.get(position) instanceof UserObject ? GlobalConstant.CONTENT_TYPE : GlobalConstant.AD_TYPE;
+
+        return GlobalConstant.CONTENT_TYPE ;
+
+        //return mDisplayedValues.get(position) instanceof UserObject ? GlobalConstant.CONTENT_TYPE : GlobalConstant.AD_TYPE;
     }
 
 

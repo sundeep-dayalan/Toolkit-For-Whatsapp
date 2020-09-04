@@ -4,7 +4,8 @@ import android.app.Application;
 import android.content.Context;
 import android.util.Log;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.prefs.PreferencesManager;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
+
 
 /**
  * @author yarolegovich https://github.com/yarolegovich
@@ -23,7 +24,7 @@ public class App extends Application {
         instance = this;
 
         //for Instadownloader
-        PreferencesManager.init(this);
+        SharedPrefs.init(this);
         mContext = getApplicationContext();
 
     }

@@ -17,10 +17,9 @@ import android.widget.Toast;
 import android.widget.Toolbar;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
+
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
-//import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.MyBridge;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.prefs.PreferencesManager;
+
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
@@ -156,11 +155,11 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 
 //                        long id = DataObjectRepositry.dataObjectRepositry.addNewUser(logins);
 
-                        PreferencesManager.savePref(GlobalConstant.USERNAME,username);
+                        SharedPrefs.savePref(GlobalConstant.USERNAME,username);
                         //System.out.println("USERNAME: "+username);
-                        PreferencesManager.savePref(GlobalConstant.USER_ID, InstaUtils.getUserId());
-                        PreferencesManager.savePref(GlobalConstant.TOKEN, InstaUtils.getSessionid());
-                        PreferencesManager.savePref(GlobalConstant.PROFILE_PIC,"");
+                        SharedPrefs.savePref(GlobalConstant.USER_ID, InstaUtils.getUserId());
+                        SharedPrefs.savePref(GlobalConstant.TOKEN, InstaUtils.getSessionid());
+                        SharedPrefs.savePref(GlobalConstant.PROFILE_PIC,"");
 
                         SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCookies(), "cooki");
                         SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCsrf(), "csrf");
@@ -350,7 +349,7 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 
                     Intent intent = new Intent(InstagramOfficalLoginActivity.this, Insta_Downloader.class);
 
-                    PreferencesManager.savePref("isLogin",true);
+                    SharedPrefs.savePref("isLogin",true);
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
 //                        intent.putExtra("user", InstaUtils.getUserId());
 //                        intent.putExtra("database_id", String.valueOf(id));
