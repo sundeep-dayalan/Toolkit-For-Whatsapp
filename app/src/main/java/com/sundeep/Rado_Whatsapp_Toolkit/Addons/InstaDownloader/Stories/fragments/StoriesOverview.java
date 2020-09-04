@@ -30,11 +30,11 @@ import java.util.ArrayList;
 
 
 /**
- * Created by tirgei on 11/4/17.
+ * Created by Crado on 04-09-2020.
  */
 
 public class StoriesOverview extends DialogFragment {
-    private String TAG = StoriesOverview.class.getName();
+
     private TextView username;
     private RecyclerView recyclerView;
     private ArrayList<Object> modelList;
@@ -44,10 +44,9 @@ public class StoriesOverview extends DialogFragment {
     private UserObject user;
     private String name, id;
     private LinearLayout noNet, noStories;
-    //private SpinKitView wave;
+
     private TextView back;
-    private AdView adView;
-    int spaceBetweenAds = 7;
+
     RelativeLayout progressBarLayout;
 
     @Override
@@ -55,11 +54,6 @@ public class StoriesOverview extends DialogFragment {
         super.onCreate(savedInstanceState);
         setStyle(DialogFragment.STYLE_NORMAL, R.style.FullScreenDialogStyle);
        // getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//  set status text dark
-
-
-
-
-
 
     }
 
@@ -76,7 +70,7 @@ public class StoriesOverview extends DialogFragment {
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.stories_overview, container, false);
-        //showBannerAd();
+
 
         username = view.findViewById(R.id.stories_overview_username);
         Typeface customFont_B = Typeface.createFromAsset( getContext().getResources().getAssets(), "fonts/googlesans_bold.ttf");
@@ -85,18 +79,18 @@ public class StoriesOverview extends DialogFragment {
         username.setTypeface(customFont_B);
         recyclerView = view.findViewById(R.id.stories_overview_rv);
         noNet = view.findViewById(R.id.no_net_overview_stories);
-       // wave = view.findViewById(R.id.loading_stories_overview);
+
         noStories = view.findViewById(R.id.no_stories_found);
         back = view.findViewById(R.id.back);
         progressBarLayout=view.findViewById(R.id.progressBarLayout);
 
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
-        //recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+
         modelList = new ArrayList<>();
         modelListCopy = new ArrayList<>();
         stories = new ArrayList<>();
-        adapter = new StoriesOverViewAdapter(getActivity(), spaceBetweenAds);
+        adapter = new StoriesOverViewAdapter(getActivity());
         recyclerView.setAdapter(adapter);
 
         name = getArguments().getString("username");
@@ -114,7 +108,7 @@ public class StoriesOverview extends DialogFragment {
 
         back.setOnClickListener(v -> {
             dismiss();
-            //Toast.makeText(getContext(),"BACK",Toast.LENGTH_SHORT).show();
+
             ((Insta_Downloader)getContext()).setTheme();
         });
 
@@ -139,7 +133,7 @@ public class StoriesOverview extends DialogFragment {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-          //  wave.setVisibility(View.VISIBLE);
+
             if (noNet.isShown())
                 noNet.setVisibility(View.GONE);
         }
@@ -160,7 +154,7 @@ public class StoriesOverview extends DialogFragment {
 
         @Override
         protected void onPostExecute(String s) {
-            //wave.setVisibility(View.GONE);
+
             progressBarLayout.setVisibility(View.GONE);
 
             if (modelList.size() == 0)
@@ -172,113 +166,4 @@ public class StoriesOverview extends DialogFragment {
         }
     }
 
-//    @Override
-//    public void onDestroyView() {
-//        super.onDestroyView();
-//    }
-//
-//
-//    @Override
-//    public void onResume() {
-//        super.onResume();
-//        if (adView != null) {
-//            adView.resume();
-//        }
-//    }
-//
-//    @Override
-//    public void onDestroy() {
-//        if (adView != null) {
-//            adView.destroy();
-//        }
-//        if (adFbView != null) {
-//            adFbView.destroy();
-//        }
-//        super.onDestroy();
-//    }
-//
-//
-//    @Override
-//    public void onPause() {
-//        super.onPause();
-//        if (adView != null) {
-//            adView.pause();
-//        }
-//
-//    }
-
-
-//    private void showBannerAd() {
-//        try {
-//            adView = new AdView(getActivity());
-//            adView.setAdSize(AdSize.BANNER);
-//            adView.setAdUnitId(getString(R.string.banner_home_footer));
-//            adContainer.addView(adView);
-//            AdRequest adRequest = new AdRequest.Builder()
-//                    .build();
-//            adView.loadAd(adRequest);
-//            adView.setAdListener(new AdListener() {
-//                @Override
-//                public void onAdLoaded() {
-//                    adContainer.setVisibility(View.VISIBLE);
-//                }
-//
-//                @Override
-//                public void onAdFailedToLoad(int errorCode) {
-//                    showFbBannerAd();
-//                }
-//
-//                @Override
-//                public void onAdOpened() {
-//                    // Code to be executed when an ad opens an overlay that
-//                    // covers the screen.
-//                }
-//
-//                @Override
-//                public void onAdLeftApplication() {
-//                    // Code to be executed when the user has left the app.
-//                }
-//
-//                @Override
-//                public void onAdClosed() {
-//                    // Code to be executed when the user is about to return
-//                    // to the app after tapping on an ad.
-//                }
-//            });
-//        } catch (Exception e) {
-//            Log.e(TAG, "showBannerAd: " + e);
-//        }
-//    }
-
-
-//    private void showFbBannerAd() {
-//        try {
-//            adFbView = new com.facebook.ads.AdView(getActivity(), getString(R.string.facebook_banner), com.facebook.ads.AdSize.BANNER_HEIGHT_90);
-//            adContainer.removeAllViews();
-//            adContainer.addView(adFbView);
-//            adFbView.loadAd();
-//            adFbView.setAdListener(new com.facebook.ads.AdListener() {
-//                @Override
-//                public void onError(Ad ad, AdError adError) {
-//                    adContainer.setVisibility(View.GONE);
-//                }
-//
-//                @Override
-//                public void onAdLoaded(Ad ad) {
-//                    adContainer.setVisibility(View.VISIBLE);
-//                }
-//
-//                @Override
-//                public void onAdClicked(Ad ad) {
-//                }
-//
-//                @Override
-//                public void onLoggingImpression(Ad ad) {
-//
-//                }
-//            });
-//        } catch (Exception e) {
-//            Log.e(TAG, "showBannerAd: " + e);
-//        }
-//    }
 }

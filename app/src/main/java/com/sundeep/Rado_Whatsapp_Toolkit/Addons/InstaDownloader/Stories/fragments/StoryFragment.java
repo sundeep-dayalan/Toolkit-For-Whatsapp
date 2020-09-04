@@ -73,8 +73,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-//import com.github.chrisbanes.photoview.PhotoView;
+/**
+ * Created by Crado on 04-09-2020.
+ */
 
+ 
 public class StoryFragment extends Fragment {
     private ZoomageView imageView;
     private TextView save, share ;
@@ -86,33 +89,23 @@ public class StoryFragment extends Fragment {
     private boolean isDownloadImagePost;
     private StoryListener storyListener;
     private FrameLayout video;
-//    private DataObjectRepositry dataObjectRepositry;
+
     private AndExoPlayerView videoView;
-    //private UniversalMediaController mediaController;
-    //private ImageButton play;
+
     private Context context;
     private static Boolean isFromNet;
     private String vidUrl;
     private File cachedFile;
 
     private View view;
-    private String TAG= StoriesFragment.class.getName();
+
     RelativeLayout progressBarLayout;
-
-
-    public boolean isDownloadedFile() {
-        return isDownloadedFile;
-    }
 
     public void setDownloadedFile(boolean downloadedFile) {
         isDownloadedFile = downloadedFile;
     }
 
     boolean isDownloadedFile = false;
-
-    public boolean isAlreadyDownloaded() {
-        return isAlreadyDownloaded;
-    }
 
     public void setAlreadyDownloaded(boolean alreadyDownloaded) {
         isAlreadyDownloaded = alreadyDownloaded;
@@ -133,17 +126,13 @@ public class StoryFragment extends Fragment {
             {
                if(videoView!=null) {
 
-                  // play.setVisibility(View.VISIBLE);
                    videoView.pausePlayer();
-                   //videoView.resume();
 
                }
             }else{
                 if(videoView!=null) {
 
-                    // play.setVisibility(View.VISIBLE);
                     videoView.setPlayWhenReady(true);
-
 
                 }
             }
@@ -169,13 +158,12 @@ public class StoryFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
+
         view = inflater.inflate(R.layout.fragment_story, container, false);
 
         StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
         StrictMode.setVmPolicy(builder.build());
-//        loadNativeAd();
-//        dataObjectRepositry = DataObjectRepositry.dataObjectRepositry;
+
         imageView = view.findViewById(R.id.story_imageview);
 
         downloads = view.findViewById(R.id.downloads);
@@ -185,47 +173,18 @@ public class StoryFragment extends Fragment {
         buttons = view.findViewById(R.id.story_button_options);
         video = view.findViewById(R.id.video_layout);
         videoView = view.findViewById(R.id.video_view);
-   /*     mediaController = view.findViewById(R.id.media_controller);
-        videoView.setMediaController(mediaController);*/
-     //   play = view.findViewById(R.id.story_video);
+
         progressBarLayout=view.findViewById(R.id.progressBarLayout);
         progress_text=view.findViewById(R.id.progress_text);
-        setupVideo();
+
         setStory();
 
         if (isDownloadedFile) {
             save.setVisibility(View.GONE);
         }
 
-
-    /*    imageView.setOnTouchListener(new OnSwipeTouchListener(view.getContext()) {
-            public void onSwipeBottom() {
-                // Toast.makeText(ImageViewerActivity.this, "bottom", Toast.LENGTH_SHORT).show();
-                if (getFragmentManager().getBackStackEntryCount() == 0) {
-                    getActivity().finish();
-                } else {
-                    getFragmentManager().popBackStack();
-                }
-            }
-
-        });*/
-
-      /*  video.setOnTouchListener(new OnSwipeTouchListener(view.getContext()) {
-            public void onSwipeBottom() {
-                // Toast.makeText(ImageViewerActivity.this, "bottom", Toast.LENGTH_SHORT).show();
-                if (getFragmentManager().getBackStackEntryCount() == 0) {
-                    getActivity().finish();
-                } else {
-                    getFragmentManager().popBackStack();
-                }
-            }
-
-        });
-*/
-
         back.setOnClickListener(v -> {
-//            Intent in=new Intent(getActivity(), Insta_Downloader.class);
-//            startActivity(in);
+
 
             assert getFragmentManager() != null;
             if (getFragmentManager().getBackStackEntryCount() == 0) {
@@ -246,15 +205,6 @@ public class StoryFragment extends Fragment {
 
         });
 
-        /*imageView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (buttons.isShown())
-                    buttons.setVisibility(View.GONE);
-                else
-                    buttons.setVisibility(View.VISIBLE);
-            }
-        });*/
 
 
 
@@ -267,7 +217,6 @@ public class StoryFragment extends Fragment {
                             @Override
                             public void onPermissionGranted(PermissionGrantedResponse response) {
 
-//                                delete.setVisibility(View.VISIBLE);
                                 if (isAlreadyDownloaded) {
                                     ToastUtils.SuccessToast(context, "Already downloaded");
                                 } else {
@@ -398,16 +347,9 @@ public class StoryFragment extends Fragment {
                     video.setVisibility(View.VISIBLE);
                     imageView.setVisibility(View.GONE);
                     videoView.setSource(storyItem.getFilePath());
-                   // videoView.setVideoURI(Uri.parse(storyItem.getFilePath()));
-                   // videoView.start();
-                   // videoView.setPlayWhenReady(true);
-
-
-
 
                 }
 
-//                delete.setVisibility(View.VISIBLE);
 
             }
         } else {
@@ -428,8 +370,6 @@ public class StoryFragment extends Fragment {
                     video.setVisibility(View.VISIBLE);
                     imageView.setVisibility(View.GONE);
                     videoView.setSource(vidUrl);
-                   // videoView.setPlayWhenReady(true);
-                    //videoView.setVideoURI(Uri.parse(vidUrl));
                     Log.d("playing_vid", "" + vidUrl);
 
                 }
@@ -441,53 +381,6 @@ public class StoryFragment extends Fragment {
 
     }
 
-
-    private void setupVideo() {
-      /*  videoView.setVideoViewCallback(new UniversalVideoView.VideoViewCallback() {
-            @Override
-            public void onScaleChange(boolean isFullscreen) {
-
-            }
-
-            @Override
-            public void onPause(MediaPlayer mediaPlayer) {
-                if (!play.isShown())
-                    play.setVisibility(View.VISIBLE);
-
-                if (!buttons.isShown())
-                    buttons.setVisibility(View.VISIBLE);
-
-                *//*if (mediaController.isShowing())
-                    mediaController.setVisibility(View.GONE);*//*
-            }
-
-            @Override
-            public void onStart(MediaPlayer mediaPlayer) {
-                if (play.isShown())
-                    play.setVisibility(View.GONE);
-
-                if (buttons.isShown())
-                    buttons.setVisibility(View.VISIBLE);
-
-             *//*   if (!mediaController.isShowing())
-                    mediaController.setVisibility(View.VISIBLE);*//*
-            }
-
-
-            @Override
-            public void onBufferingStart(MediaPlayer mediaPlayer) {
-
-            }
-
-            @Override
-            public void onBufferingEnd(MediaPlayer mediaPlayer) {
-                if (!buttons.isShown())
-                    buttons.setVisibility(View.VISIBLE);
-            }
-
-
-        });*/
-    }
 
     private void saveImage(Bitmap bitmap) {
         File file = new File(Constants.INSTA_DOWNLOADS_STORIES_FILES_PATH);
@@ -539,26 +432,6 @@ public class StoryFragment extends Fragment {
         startActivity(Intent.createChooser(intent, "Share via..."));
     }
 
-    private void repostLocalImage(String path) {
-        Uri bitmapUri = Uri.parse(path);
-
-        Intent intent = new Intent(Intent.ACTION_SEND);
-        intent.setType("image/png");
-        intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
-
-        intent.setPackage("com.instagram.android");
-        startActivity(Intent.createChooser(intent, "Share via..."));
-    }
-
-    private void repostLocalVideo(String path) {
-        Uri uri = Uri.parse(path);
-
-        Intent intent = new Intent(Intent.ACTION_SEND);
-        intent.setType("video/*");
-        intent.putExtra(Intent.EXTRA_STREAM, uri);
-        intent.setPackage("com.instagram.android");
-        startActivity(Intent.createChooser(intent, "Share via..."));
-    }
 
     private static void isFromNet(Boolean val) {
         if (val == null) isFromNet = false;
@@ -579,12 +452,6 @@ public class StoryFragment extends Fragment {
         if (isFromNet == null)
             isFromNet(false);
 
-        if (!isFromNet) {
-            if (storyItem.getType() == 1 && !videoView.getPlayer().isPlaying()){
-                //play.setVisibility(View.VISIBLE);
-            }
-
-        }
     }
 
     @Override
@@ -612,7 +479,6 @@ public class StoryFragment extends Fragment {
             showProgressDiolog();
             messageProgressDiolog("Downloading");
 
-            //Toast.makeText(getActivity(), "Downloading video....", Toast.LENGTH_SHORT).show();
         }
 
         protected List<String> doInBackground(String... args) {
@@ -662,7 +528,7 @@ public class StoryFragment extends Fragment {
         @Override
         protected void onProgressUpdate(Integer... values) {
             super.onProgressUpdate(values);
-//            progressDialog.setProgress(values[0].intValue());
+
             messageProgressDiolog("Downloading "+values[0].intValue()+"%");
         }
 
@@ -754,20 +620,7 @@ public class StoryFragment extends Fragment {
 
         protected void onPostExecute(List<String> list) {
           dismissProgressDiolog();
-//            try {
-//
-//
-//                Intent shareIntent = new Intent("android.intent.action.SEND");
-//                shareIntent.setType("video/*");
-//                shareIntent.putExtra(Intent.EXTRA_STREAM, this.uri);
-//                getActivity().startActivity(Intent.createChooser(shareIntent, "Share video"));
-//
-//
-//
-//
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
+
         }
     }
 
@@ -776,16 +629,6 @@ public class StoryFragment extends Fragment {
         ArrayList<Uri> uris = new ArrayList<>();
         uris.add(uri);
 
-//        for(int i=0;i<list.size();i++)
-//        {
-//
-//            File file = new File(list.get(i));
-//            Uri fileURI = FileProvider.getUriForFile(
-//                    context,
-//                    context
-//                            .getPackageName() + ".provider", file);
-//            uris.add(fileURI);
-//        }
 
         Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
 
@@ -798,48 +641,6 @@ public class StoryFragment extends Fragment {
 
 
     }
-
-    private class RepostVideo extends AsyncTask<String, String, List<String>> {
-
-        Uri uri;
-
-        private RepostVideo() {
-        }
-
-        protected void onPreExecute() {
-
-
-            showProgressDiolog();
-            messageProgressDiolog("Preparing to share");
-
-            super.onPreExecute();
-        }
-
-        protected List<String> doInBackground(String... args) {
-            try {
-                this.uri = getLocalBitmapUri();
-            } catch (Exception e) {
-            }
-            return null;
-        }
-
-        protected void onPostExecute(List<String> list) {
-
-            dismissProgressDiolog();
-            try {
-                Intent intent = new Intent(Intent.ACTION_SEND);
-                intent.setType("video/*");
-                intent.putExtra(Intent.EXTRA_STREAM, this.uri);
-
-                intent.setPackage("com.instagram.android");
-                startActivity(Intent.createChooser(intent, "Share via..."));
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-
 
     public void showProgressDiolog(){
         progressBarLayout.setVisibility(View.VISIBLE);

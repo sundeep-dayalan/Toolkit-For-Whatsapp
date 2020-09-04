@@ -5,7 +5,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 /**
- * Created by tirgei on 10/31/17.
+ * Created by Crado on 04-09-2020
  */
 
 public class UserObject implements Parcelable {

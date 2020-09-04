@@ -6,7 +6,7 @@ import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.widget.TextView;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
 
 
 /**
@@ -31,7 +31,7 @@ public class BoldTextView extends TextView {
 
     private void init() {
         Typeface tf = Typeface.createFromAsset(getContext().getAssets(),
-                GlobalConstant.BOLD_FONT);
+                Constants_InstaDownloader.BOLD_FONT);
         setTypeface(tf);
     }
 

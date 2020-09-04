@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 /**
- * Created by tirgei on 10/29/17.
+ * Created by Crado on 04-09-2020.
  */
 
 public class StoryModel implements Parcelable {
@@ -24,12 +24,6 @@ public class StoryModel implements Parcelable {
 
     public StoryModel(){}
 
-    public StoryModel(String filePath, String fileName, int type, Boolean isSaved){
-        this.filePath = filePath;
-        this.fileName = fileName;
-        this.type = type;
-        this.isSaved = isSaved;
-    }
 
     protected StoryModel(Parcel in) {
         filePath = in.readString();

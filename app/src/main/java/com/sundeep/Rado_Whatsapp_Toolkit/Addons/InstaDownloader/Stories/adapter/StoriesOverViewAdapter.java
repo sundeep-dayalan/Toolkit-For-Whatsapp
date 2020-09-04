@@ -1,14 +1,11 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.adapter;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.recyclerview.widget.RecyclerView;
@@ -16,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ViewStoryActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.SquareLayout;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
@@ -25,18 +22,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Created by nitin on 25/5/19.
+ * Created by Crado on 04-09-2020.
  */
 
 public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private List<Object> modelList=new ArrayList<>();
     private List<String> storyModels= new ArrayList<>();
     private Context context;
-    private int spaceBetweenAds;
 
-    public StoriesOverViewAdapter(Context context, int spaceBetweenAds) {
+
+    public StoriesOverViewAdapter(Context context) {
         this.context = context;
-        this.spaceBetweenAds = spaceBetweenAds;
+
     }
 
 
@@ -55,7 +52,7 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int viewType) {
 
         switch (viewType) {
-            case GlobalConstant.CONTENT_TYPE:
+            case Constants_InstaDownloader.CONTENT_TYPE:
                 View dataLayoutView = LayoutInflater.from(viewGroup.getContext()).inflate(
                         R.layout.stories_overview_object, viewGroup, false);
                 return new StoriesOverViewHolder(dataLayoutView);
@@ -76,9 +73,8 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
 
         int viewType = getItemViewType(position);
 
-        // Binding data based on View Type
         switch (viewType) {
-            case GlobalConstant.CONTENT_TYPE:
+            case Constants_InstaDownloader.CONTENT_TYPE:
                 StoriesOverViewHolder holder = (StoriesOverViewHolder) holder1;
 
                 holder.setIsRecyclable(false);
@@ -150,8 +146,8 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
 
     @Override
     public int getItemViewType(int position) {
-        return GlobalConstant.CONTENT_TYPE;
-       // return modelList.get(position) instanceof String?GlobalConstant.CONTENT_TYPE:GlobalConstant.AD_TYPE;
+        return Constants_InstaDownloader.CONTENT_TYPE;
+       // return modelList.get(position) instanceof String?Constants_InstaDownloader.CONTENT_TYPE:Constants_InstaDownloader.AD_TYPE;
     }
 
 

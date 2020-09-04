@@ -6,7 +6,7 @@ import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.widget.Button;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
 
 
 /**
@@ -33,7 +33,7 @@ public class RegularButton extends Button {
 
     private void init() {
         Typeface tf = Typeface.createFromAsset(getContext().getAssets(),
-                GlobalConstant.REGULAR_FONT);
+                Constants_InstaDownloader.REGULAR_FONT);
         setTypeface(tf);
     }
 }

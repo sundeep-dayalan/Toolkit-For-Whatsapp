@@ -1,7 +1,6 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants;
 
-public class GlobalConstant {
-
+public class Constants_InstaDownloader {
 
     public static final String BOLD_FONT = "fonts/googlesans_bold.ttf";
     public static final String REGULAR_FONT = "fonts/googlesans_regular.ttf";
@@ -21,7 +20,4 @@ public class GlobalConstant {
     public static final String FOLLOWS = "follows";
     public static final String FOLLOWED_BY = "followes_by";
 
-
-    //data-sharing keys between activities and fragments
-    public static final String USER_OBJECT = "user_object";
 }

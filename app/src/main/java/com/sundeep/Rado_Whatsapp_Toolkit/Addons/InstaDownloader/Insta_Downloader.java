@@ -24,8 +24,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
 import android.view.animation.TranslateAnimation;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
@@ -40,7 +38,6 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.core.content.FileProvider;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
@@ -56,7 +53,6 @@ import cz.msebera.android.httpclient.cookie.SM;
 import com.arlib.floatingsearchview.FloatingSearchView;
 import com.arlib.floatingsearchview.suggestions.SearchSuggestionsAdapter;
 import com.arlib.floatingsearchview.suggestions.model.SearchSuggestion;
-import com.arlib.floatingsearchview.util.Util;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.material.navigation.NavigationView;
@@ -64,13 +60,10 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.localpojo.DrawerMenuPojo;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.SearchDataHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.StorySuggestions;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.adapter.StoriesListAdapter;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesOverview;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_download_result;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_signin;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
@@ -1833,13 +1826,13 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         if (usersObject.has("biography"))
                             bio = usersObject.getString("biography");
 
-                        SharedPrefs.savePref(GlobalConstant.USERNAME, _username);
-                        SharedPrefs.savePref(GlobalConstant.PROFILE_PIC, profile_pic);
-                        SharedPrefs.savePref(GlobalConstant.FULL_NAME, full_name);
-                        SharedPrefs.savePref(GlobalConstant.BIO, bio);
-                        SharedPrefs.savePref(GlobalConstant.FOLLOWED_BY, followed_by);
-                        SharedPrefs.savePref(GlobalConstant.FOLLOWS, follows);
-                        SharedPrefs.savePref(GlobalConstant.MEDIA, media);
+                        SharedPrefs.savePref(Constants_InstaDownloader.USERNAME, _username);
+                        SharedPrefs.savePref(Constants_InstaDownloader.PROFILE_PIC, profile_pic);
+                        SharedPrefs.savePref(Constants_InstaDownloader.FULL_NAME, full_name);
+                        SharedPrefs.savePref(Constants_InstaDownloader.BIO, bio);
+                        SharedPrefs.savePref(Constants_InstaDownloader.FOLLOWED_BY, followed_by);
+                        SharedPrefs.savePref(Constants_InstaDownloader.FOLLOWS, follows);
+                        SharedPrefs.savePref(Constants_InstaDownloader.MEDIA, media);
 
                         Integer existinguserId = -1;
 //                        existinguserId = DataObjectRepositry.dataObjectRepositry.checkIfUserExist(_username);

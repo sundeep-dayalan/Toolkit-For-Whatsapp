@@ -3,7 +3,6 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader;
 import android.annotation.TargetApi;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.net.UrlQuerySanitizer;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
@@ -18,10 +17,9 @@ import android.widget.Toolbar;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.GlobalConstant;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
-import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
@@ -46,7 +44,7 @@ import cz.msebera.android.httpclient.util.EntityUtils;
 
 public class InstagramOfficalLoginActivity extends AppCompatActivity {
     private WebView mWebView;
-    private String mURL = GlobalConstant.INSTAGRAM_LOGIN_URL;
+    private String mURL = Constants_InstaDownloader.INSTAGRAM_LOGIN_URL;
     private Toolbar toolbar;
 //    private SmoothProgressBar progressBar;
     private String cookies;
@@ -155,11 +153,11 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 
 //                        long id = DataObjectRepositry.dataObjectRepositry.addNewUser(logins);
 
-                        SharedPrefs.savePref(GlobalConstant.USERNAME,username);
+                        SharedPrefs.savePref(Constants_InstaDownloader.USERNAME,username);
                         //System.out.println("USERNAME: "+username);
-                        SharedPrefs.savePref(GlobalConstant.USER_ID, InstaUtils.getUserId());
-                        SharedPrefs.savePref(GlobalConstant.TOKEN, InstaUtils.getSessionid());
-                        SharedPrefs.savePref(GlobalConstant.PROFILE_PIC,"");
+                        SharedPrefs.savePref(Constants_InstaDownloader.USER_ID, InstaUtils.getUserId());
+                        SharedPrefs.savePref(Constants_InstaDownloader.TOKEN, InstaUtils.getSessionid());
+                        SharedPrefs.savePref(Constants_InstaDownloader.PROFILE_PIC,"");
 
                         SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCookies(), "cooki");
                         SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCsrf(), "csrf");

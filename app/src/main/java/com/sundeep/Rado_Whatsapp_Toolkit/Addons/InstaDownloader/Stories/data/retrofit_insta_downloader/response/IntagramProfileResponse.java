@@ -1,4 +1,4 @@
-package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.retrofit.response;
+package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.retrofit_insta_downloader.response;
 
 
 import android.os.Parcel;
