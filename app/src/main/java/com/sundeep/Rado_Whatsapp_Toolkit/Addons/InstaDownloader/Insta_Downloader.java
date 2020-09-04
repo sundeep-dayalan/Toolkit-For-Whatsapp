@@ -134,7 +134,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     AlertDialog alertDialog;
     InternetAvailabilityChecker mInternetAvailabilityChecker;
     TextView no_internet_desc;
-    TextView clear_text, paste_text;
+    TextView clear_text, paste_text,Opentext;
     TextView username_tv;
     ImageView user_profile_picImage;
 
@@ -215,42 +215,6 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         createDirectory();
 
 
-        try {
-            if (DownloadRecords.getJsonFile_Availability()) {
-                SimpleDateFormat myFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
-                String inputString1 = DownloadRecords.getLastLogin();
-                if (inputString1 == null) {
-                    return;
-                }
-
-                SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
-                Date date = new Date();
-                System.out.println(formatter.format(date));
-                String inputString2 = formatter.format(date);
-
-                Date date1 = myFormat.parse(inputString1);
-                Date date2 = myFormat.parse(inputString2);
-                long diff = date2.getTime() - date1.getTime();
-                long days = TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
-                System.out.println("Days: " + days);
-                System.out.println("Days limit: " + Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT);
-
-                if (Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT < days) {
-                    logoutUser();
-                    System.out.println("%%%%%%%%%%%%%%%%%%%%%  Auto logout- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
-
-
-                    isLoginExpired = true;
-                } else {
-
-                    isLoginExpired = false;
-                }
-            }
-
-        } catch (ParseException | JSONException | IOException e) {
-            e.printStackTrace();
-        }
-
 
         ValidateAndStartBgProcess bgProcess = new ValidateAndStartBgProcess();
         bgProcess.execute();
@@ -295,17 +259,18 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     if (DownloadRecords.getJsonFile_Availability()) {
                         SimpleDateFormat myFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
                         String inputString1 = DownloadRecords.getLastLogin();
-
+                        System.out.println("Last login: " + inputString1);
                         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
                         Date date = new Date();
                         System.out.println(formatter.format(date));
                         String inputString2 = formatter.format(date);
+                        System.out.println("Today date: " + inputString2);
 
                         Date date1 = myFormat.parse(inputString1);
                         Date date2 = myFormat.parse(inputString2);
                         long diff = date2.getTime() - date1.getTime();
                         long days = TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
-                        System.out.println("Days: " + days);
+                        System.out.println("Difference Days: " + days);
                         System.out.println("Days limit: " + Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT);
 
                         if (Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT < days) {
@@ -417,11 +382,14 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
     public void setTheme() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            Window window = getWindow();
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            window.setStatusBarColor(Color.parseColor("#41424E"));
-        }
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+//            Window window = getWindow();
+//            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+//            window.setStatusBarColor(Color.parseColor("#41424E"));
+//        }
+
+
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
     }
 
@@ -457,7 +425,11 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         no_internet_desc.setTypeface(customFont_M);
         no_internet_layout = findViewById(R.id.no_internet_layout);
         clear_text = findViewById(R.id.clear_text);
+        clear_text.setTypeface(customFont_M);
         paste_text = findViewById(R.id.paste_text);
+        paste_text.setTypeface(customFont_M);
+        Opentext=findViewById(R.id.Opentext);
+        Opentext.setTypeface(customFont_M);
         image_thumbnail_2 = findViewById(R.id.image_thumbnail_2);
         download_avi = findViewById(R.id.download_avi);
         download_avi.show();
@@ -568,6 +540,17 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                     floating_story_search_view.setVisibility(View.GONE);
 
+                    System.out.println("username: "+SearchDataHelper.userNames.get(searchSuggestion.getBody()));
+                    System.out.println("user_id: "+SearchDataHelper.userId.get(searchSuggestion.getBody()));
+
+
+                    StoriesOverview overview = new StoriesOverview();
+                    Bundle args = new Bundle();
+                    args.putString("username", SearchDataHelper.userNames.get(searchSuggestion.getBody()));
+                    args.putString("user_id", SearchDataHelper.userId.get(searchSuggestion.getBody()));
+                    overview.setArguments(args);
+                    overview.show(getSupportFragmentManager(), "Story Overview");
+
                     try {
                         SearchDataHelper.userId.clear();
                         SearchDataHelper.profilePicUrls.clear();
@@ -576,13 +559,6 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
-
-                    StoriesOverview overview = new StoriesOverview();
-                    Bundle args = new Bundle();
-                    args.putString("username", SearchDataHelper.userNames.get(searchSuggestion.getBody()));
-                    args.putString("user_id", SearchDataHelper.userId.get(searchSuggestion.getBody()));
-                    overview.setArguments(args);
-                    overview.show(getSupportFragmentManager(), "Story Overview");
 
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -606,10 +582,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             public void onFocusCleared() {
 
                 floating_story_search_view.setVisibility(View.GONE);
-                SearchDataHelper.userId.clear();
-                SearchDataHelper.profilePicUrls.clear();
-                SearchDataHelper.userNames.clear();
-                SearchDataHelper.userObjects.clear();
+//                SearchDataHelper.userId.clear();
+//                SearchDataHelper.profilePicUrls.clear();
+//                SearchDataHelper.userNames.clear();
+//                SearchDataHelper.userObjects.clear();
             }
 
         });
@@ -2040,12 +2016,12 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             isStoriesLayoutExpanded = false;
 
             compressAnimation();
-            compress_button.setBackgroundResource(R.drawable.expand);
+            compress_button.setBackgroundResource(R.drawable.expand_matt_black);
         } else {
             isStoriesLayoutExpanded = true;
             expandAnimation();
 
-            compress_button.setBackgroundResource(R.drawable.compress_view);
+            compress_button.setBackgroundResource(R.drawable.compress_matt_black);
 
         }
 
