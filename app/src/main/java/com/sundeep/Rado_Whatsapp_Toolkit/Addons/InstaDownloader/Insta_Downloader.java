@@ -590,6 +590,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         });
 
+
+
     }
 
     public void hideKeyboardFrom(Context context, View view) {
