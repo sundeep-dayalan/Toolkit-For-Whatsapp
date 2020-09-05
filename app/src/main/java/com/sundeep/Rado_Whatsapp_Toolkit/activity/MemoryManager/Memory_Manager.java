@@ -37,42 +37,44 @@ import pl.pawelkleczkowski.customgauge.CustomGauge;
 
 public class Memory_Manager extends AppCompatActivity {
 
-    TextView total_Media_Size_TV,total_memory_head_TV,total_memory_TV,whatsapp_memory_head_TV,whatsapp_memory_TV;
+    TextView total_Media_Size_TV;
     TextView photos_count_TV,videos_count_TV,stickers_count_TV,voice_count_TV,gif_count_TV,documents_count_TV,audio_count_TV,total_Media_Size_Range_TV;
-    Typeface customFont;
+    Typeface customFont_gothic,customFont_B,customFont_M,customFont_R;
+
+    AutofitTextView total_memory_head_TV,total_memory_TV,whatsapp_memory_head_TV,whatsapp_memory_TV;
 
 
-    public static String ROOT_FOLDER="Test";
+    public String ROOT_FOLDER="Test";
 
 //    public static String WHATSAPP_MEDIA="/"+ROOT_FOLDER;
 
-    public static String STORAGE_PATH=Environment.getExternalStorageDirectory().toString();
+    public String STORAGE_PATH=Environment.getExternalStorageDirectory().toString();
 
-    public static String WHATSAPP_MEDIA = STORAGE_PATH+"/"+ROOT_FOLDER+"/Media";
-    public static String WHATSAPP_MEDIA_PHOTOS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Images";
-    public static String WHATSAPP_MEDIA_VIDEOS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Video";
-    public static String WHATSAPP_MEDIA_STICKERS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Stickers";
-    public static String WHATSAPP_MEDIA_VOICE_NOTES= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Voice Notes";
-    public static String WHATSAPP_MEDIA_GIF= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs";
-    public static String WHATSAPP_MEDIA_DOCUMENTS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Documents";
-    public static String WHATSAPP_MEDIA_AUDIO= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Audio";
+    public String WHATSAPP_MEDIA = STORAGE_PATH+"/"+ROOT_FOLDER+"/Media";
+    public String WHATSAPP_MEDIA_PHOTOS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Images";
+    public String WHATSAPP_MEDIA_VIDEOS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Video";
+    public String WHATSAPP_MEDIA_STICKERS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Stickers";
+    public String WHATSAPP_MEDIA_VOICE_NOTES= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Voice Notes";
+    public String WHATSAPP_MEDIA_GIF= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs";
+    public String WHATSAPP_MEDIA_DOCUMENTS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Documents";
+    public String WHATSAPP_MEDIA_AUDIO= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Audio";
 
 
-    public static String DELETE_WHATSAPP_MEDIA="/"+ROOT_FOLDER+"/Media";
-    public static String DELETE_WHATSAPP_MEDIA_PHOTOS_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Images/Sent";
-    public static String DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Images";
-    public static String DELETE_WHATSAPP_MEDIA_VIDEOS_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Video/Sent";
-    public static String DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Video";
-    public static String DELETE_WHATSAPP_MEDIA_STICKERS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Stickers";
-    public static String DELETE_WHATSAPP_MEDIA_VOICE_NOTES= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Voice Notes";
-    public static String DELETE_WHATSAPP_MEDIA_GIF_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs/Sent";
-    public static String DELETE_WHATSAPP_MEDIA_GIF_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs";
-    public static String DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Documents/Sent";
-    public static String DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Documents";
-    public static String DELETE_WHATSAPP_MEDIA_AUDIO_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Audio/Sent";
-    public static String DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Audio";
+    public String DELETE_WHATSAPP_MEDIA="/"+ROOT_FOLDER+"/Media";
+    public String DELETE_WHATSAPP_MEDIA_PHOTOS_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Images/Sent";
+    public String DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Images";
+    public String DELETE_WHATSAPP_MEDIA_VIDEOS_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Video/Sent";
+    public String DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Video";
+    public String DELETE_WHATSAPP_MEDIA_STICKERS= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Stickers";
+    public String DELETE_WHATSAPP_MEDIA_VOICE_NOTES= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Voice Notes";
+    public String DELETE_WHATSAPP_MEDIA_GIF_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs/Sent";
+    public String DELETE_WHATSAPP_MEDIA_GIF_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs";
+    public String DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Documents/Sent";
+    public String DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Documents";
+    public String DELETE_WHATSAPP_MEDIA_AUDIO_SENT= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Audio/Sent";
+    public String DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED= STORAGE_PATH+"/"+ROOT_FOLDER+"/Media/WhatsApp Audio";
 
-    public static String REQUESTED_FILES_TO_BE_DELETED=null;
+    public String REQUESTED_FILES_TO_BE_DELETED=null;
 
     int Total_Storage_Size_in_MB=0,Total_Swhatsapp_Size_in_MB=0;
     RelativeLayout photo_card_RL,video_card_RL,gif_card_RL,documents_card_RL,audio_card_RL;
@@ -124,28 +126,31 @@ public class Memory_Manager extends AppCompatActivity {
 
 
 
-        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
+        customFont_gothic = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
+        customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
+        customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
 
         memory_guage=findViewById(R.id.gauge);
 
         total_Media_Size_TV=findViewById(R.id.total_Media_Size_TV);
-        total_Media_Size_TV.setTypeface(customFont);
+        total_Media_Size_TV.setTypeface(customFont_gothic);
 
         total_Media_Size_Range_TV=findViewById(R.id.total_Media_Size_Range_TV);
-        total_Media_Size_Range_TV.setTypeface(customFont);
+        total_Media_Size_Range_TV.setTypeface(customFont_M);
 
         total_memory_head_TV=findViewById(R.id.total_memory_head_TV);
-        total_memory_head_TV.setTypeface(customFont);
+        total_memory_head_TV.setTypeface(customFont_M);
         total_memory_TV=findViewById(R.id.total_memory_TV);
-        total_memory_TV.setTypeface(customFont);
-        total_memory_TV.setTextSize(12);
-        total_memory_TV.setText("Calculating");
+        total_memory_TV.setTypeface(customFont_B);
+       // total_memory_TV.setTextSize(12);
+       // total_memory_TV.setText("Calculating");
         whatsapp_memory_head_TV=findViewById(R.id.whatsapp_memory_head_TV);
-        whatsapp_memory_head_TV.setTypeface(customFont);
+        whatsapp_memory_head_TV.setTypeface(customFont_M);
         whatsapp_memory_TV=findViewById(R.id.whatsapp_memory_TV);
-        whatsapp_memory_TV.setTypeface(customFont);
-        whatsapp_memory_TV.setTextSize(12);
-        whatsapp_memory_TV.setText("Calculating");
+        whatsapp_memory_TV.setTypeface(customFont_B);
+       // whatsapp_memory_TV.setTextSize(12);
+       // whatsapp_memory_TV.setText("Calculating");
 
         photo_card_RL=findViewById(R.id.photo_card_RL);
         video_card_RL=findViewById(R.id.video_card_RL);
@@ -178,17 +183,17 @@ public class Memory_Manager extends AppCompatActivity {
         received_documents_size_TV=findViewById(R.id.received_document_size_TV);
         received_audio_size_TV=findViewById(R.id.received_audio_size_TV);
 
-        sent_photos_size_TV.setTypeface(customFont);
-        sent_videos_size_TV.setTypeface(customFont);
-        sent_gif_size_TV.setTypeface(customFont);
-        sent_documents_size_TV.setTypeface(customFont);
-        sent_audio_size_TV.setTypeface(customFont);
+        sent_photos_size_TV.setTypeface(customFont_gothic);
+        sent_videos_size_TV.setTypeface(customFont_gothic);
+        sent_gif_size_TV.setTypeface(customFont_gothic);
+        sent_documents_size_TV.setTypeface(customFont_gothic);
+        sent_audio_size_TV.setTypeface(customFont_gothic);
 
-        received_photos_size_TV.setTypeface(customFont);
-        received_videos_size_TV.setTypeface(customFont);
-        received_gif_size_TV.setTypeface(customFont);
-        received_documents_size_TV.setTypeface(customFont);
-        received_audio_size_TV.setTypeface(customFont);
+        received_photos_size_TV.setTypeface(customFont_gothic);
+        received_videos_size_TV.setTypeface(customFont_gothic);
+        received_gif_size_TV.setTypeface(customFont_gothic);
+        received_documents_size_TV.setTypeface(customFont_gothic);
+        received_audio_size_TV.setTypeface(customFont_gothic);
 
         photos_total_memory_TV=findViewById(R.id.photos_total_memory_TV);
         videos_total_memory_TV=findViewById(R.id.videos_total_memory_TV);
@@ -198,13 +203,13 @@ public class Memory_Manager extends AppCompatActivity {
         voice_total_memory=findViewById(R.id.voice_total_memory_TV);
         sticker_total_memory_TV=findViewById(R.id.sticker_total_memory_TV);
 
-        photos_total_memory_TV.setTypeface(customFont);
-        videos_total_memory_TV.setTypeface(customFont);
-        gif_total_memory_TV.setTypeface(customFont);
-        documents_total_memory_TV.setTypeface(customFont);
-        audios_total_memory_TV.setTypeface(customFont);
-        voice_total_memory.setTypeface(customFont);
-        sticker_total_memory_TV.setTypeface(customFont);
+        photos_total_memory_TV.setTypeface(customFont_gothic);
+        videos_total_memory_TV.setTypeface(customFont_gothic);
+        gif_total_memory_TV.setTypeface(customFont_gothic);
+        documents_total_memory_TV.setTypeface(customFont_gothic);
+        audios_total_memory_TV.setTypeface(customFont_gothic);
+        voice_total_memory.setTypeface(customFont_gothic);
+        sticker_total_memory_TV.setTypeface(customFont_gothic);
 
         photo_card_RL.setVisibility(View.GONE);
         video_card_RL.setVisibility(View.GONE);
@@ -219,7 +224,7 @@ public class Memory_Manager extends AppCompatActivity {
         delete_popup_agree_and_continue=findViewById(R.id.delete_popup_agree_and_delete);
         root_layout=findViewById(R.id.root_layout);
         header_text=findViewById(R.id.header_text);
-        header_text.setTypeface(customFont);
+        header_text.setTypeface(customFont_gothic);
 
         delete_popup_cancel.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -709,7 +714,7 @@ public class Memory_Manager extends AppCompatActivity {
         }
     }  //big Logic behind it
 
-    public static String convertToStringRepresentation(final long value){
+    public String convertToStringRepresentation(final long value){
 
         long K = 1024;
         final long M = K * K;
@@ -737,7 +742,7 @@ public class Memory_Manager extends AppCompatActivity {
         return result;
     }
 
-    private static String format(final long value,
+    private String format(final long value,
                                  final long divider,
                                  final String unit){
         final double result =
@@ -749,7 +754,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
 
-    public static long getFolderCount(File dir) {
+    public long getFolderCount(File dir) {
         long count = 0;
         File[] files;
 
@@ -1235,7 +1240,7 @@ public class Memory_Manager extends AppCompatActivity {
             memory_guage.setValue(size);
             //total_Media_Size_TV.setText(convertToStringRepresentation(aLong));
             TOTAL_MEDIA_SIZE=convertToStringRepresentation(aLong);
-            whatsapp_memory_TV.setTextSize(20);
+           // whatsapp_memory_TV.setTextSize(20);
             whatsapp_memory_TV.setText(TOTAL_MEDIA_SIZE);
 
             if(TOTAL_MEDIA_SIZE!=null && TOTAL_STORAGE_SIZE!=null){
@@ -1284,7 +1289,7 @@ public class Memory_Manager extends AppCompatActivity {
             memory_guage.setEndValue(size);
 
             TOTAL_STORAGE_SIZE=convertToStringRepresentation(aLong);
-            total_memory_TV.setTextSize(20);
+           // total_memory_TV.setTextSize(20);
             total_memory_TV.setText(TOTAL_STORAGE_SIZE);
 
             if(TOTAL_MEDIA_SIZE!=null && TOTAL_STORAGE_SIZE!=null)
@@ -1749,7 +1754,7 @@ public class Memory_Manager extends AppCompatActivity {
                         memory_guage.setEndValue(size);
 
                         TOTAL_STORAGE_SIZE=convertToStringRepresentation(aLong);
-                        total_memory_TV.setTextSize(20);
+                       // total_memory_TV.setTextSize(20);
                         total_memory_TV.setText(TOTAL_STORAGE_SIZE);
                     });
 
@@ -1816,7 +1821,7 @@ public class Memory_Manager extends AppCompatActivity {
                     memory_guage.setValue(size);
                     //total_Media_Size_TV.setText(convertToStringRepresentation(aLong));
                     TOTAL_MEDIA_SIZE=convertToStringRepresentation(aLong);
-                    whatsapp_memory_TV.setTextSize(20);
+                   // whatsapp_memory_TV.setTextSize(20);
                     whatsapp_memory_TV.setText(TOTAL_MEDIA_SIZE);
 
                     if(TOTAL_MEDIA_SIZE!=null && TOTAL_STORAGE_SIZE!=null){
@@ -1846,13 +1851,13 @@ public class Memory_Manager extends AppCompatActivity {
         }
     }
 
-    public static long KBToMB(long KB)
+    public long KBToMB(long KB)
     {
         long  MB = 1024L * 1024L;
         return KB / MB;
     }
 
-    public static long getFolderSize(File dir) {
+    public long getFolderSize(File dir) {
         long size = 0;
 
 
