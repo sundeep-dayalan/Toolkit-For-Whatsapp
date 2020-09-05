@@ -20,6 +20,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -77,9 +78,14 @@ public class Memory_Manager extends AppCompatActivity {
     public String REQUESTED_FILES_TO_BE_DELETED=null;
 
     int Total_Storage_Size_in_MB=0,Total_Swhatsapp_Size_in_MB=0;
-    RelativeLayout photo_card_RL,video_card_RL,gif_card_RL,documents_card_RL,audio_card_RL;
-    TextView sent_photos_count_TV,sent_videos_count_TV,sent_gif_count_TV,sent_documents_count_TV,sent_audio_count_TV;
-    TextView photos_received_count_TV,videos_received_count_TV,gif_received_count_TV,documents_received_count_TV,audio_received_count_TV;
+
+    CardView photo_card_RL,video_card_RL,gif_card_RL,documents_card_RL,audio_card_RL;
+
+    AutofitTextView sent_photos_count_TV,sent_videos_count_TV,sent_gif_count_TV,sent_audio_count_TV;
+    AutofitTextView sent_documents_count_TV;
+
+    AutofitTextView photos_received_count_TV,videos_received_count_TV,gif_received_count_TV,audio_received_count_TV;
+    AutofitTextView documents_received_count_TV;
     AutofitTextView sent_photos_size_TV,sent_videos_size_TV,sent_gif_size_TV,sent_documents_size_TV,sent_audio_size_TV;
     AutofitTextView received_photos_size_TV,received_videos_size_TV,received_gif_size_TV,received_documents_size_TV,received_audio_size_TV;
 

@@ -1,71 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    android:id="@+id/root_layout"
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#fff"
     tools:context=".activity.MemoryManager.Memory_Manager">
 
 
-
     <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
         android:gravity="top"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:id="@+id/header"
-        android:layout_width="match_parent"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="10dp"
-        android:layout_height="wrap_content">
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:id="@+id/back"
-            android:onClick="goBack"
             android:layout_width="20dp"
             android:layout_height="20dp"
             android:layout_marginStart="10dp"
-            android:background="@drawable/back"/>
+            android:background="@drawable/back"
+            android:onClick="goBack" />
+
         <TextView
-            android:layout_centerHorizontal="true"
             android:id="@+id/header_text"
-            android:gravity="center"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textStyle="bold"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="MEMORY MANAGER"
             android:textColor="#000000"
             android:textSize="20sp"
-            android:text="MEMORY MANAGER"/>
+            android:textStyle="bold" />
         />
 
     </RelativeLayout>
 
     <LinearLayout
         android:id="@+id/dashboard_LL"
-        android:layout_below="@id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_below="@id/header"
         android:layout_marginTop="20dp"
         android:orientation="horizontal">
+
         <RelativeLayout
-            android:layout_weight="1"
             android:layout_width="0dp"
+            android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:layout_height="wrap_content">
+            android:layout_weight="1">
 
             <pl.pawelkleczkowski.customgauge.CustomGauge
                 android:id="@+id/gauge"
-                android:transitionName="gauge_transition"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
                 android:layout_centerHorizontal="true"
                 android:layout_centerVertical="false"
                 android:paddingLeft="10dp"
-                android:paddingRight="10dp"
                 android:paddingTop="10dp"
+                android:paddingRight="10dp"
+                android:transitionName="gauge_transition"
                 app:gaugeEndValue="800"
                 app:gaugePointEndColor="#5D45BD"
                 app:gaugePointStartColor="#5D45BD"
@@ -80,33 +81,33 @@
                 android:id="@+id/total_Media_Size_TV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="28dp"
-                android:textColor="#000"
                 android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"/>
+                android:layout_centerVertical="true"
+                android:text=""
+                android:textColor="#000"
+                android:textSize="28dp" />
 
             <TextView
                 android:id="@+id/total_Media_Size_Range_TV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="--/--"
-                android:layout_marginTop="-10dp"
-                android:textSize="14sp"
-                android:maxLines="1"
                 android:layout_below="@id/gauge"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="-10dp"
+                android:maxLines="1"
+                android:text="--/--"
                 android:textColor="#4E4747"
-                android:layout_centerHorizontal="true"/>
+                android:textSize="14sp" />
 
         </RelativeLayout>
 
 
         <RelativeLayout
-            android:layout_weight="1"
             android:layout_width="0dp"
+            android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:layout_height="wrap_content">
-            
+            android:layout_weight="1">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -117,51 +118,54 @@
                     android:id="@+id/total_memory_head_TV"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Total Memory"
-                    app:minTextSize="12sp"
                     android:maxLines="1"
+                    android:text="Total Memory"
+                    android:textColor="#252424"
                     android:textSize="16sp"
-                    android:textColor="#252424"/>
+                    app:minTextSize="12sp" />
+
                 <me.grantland.widget.AutofitTextView
-                    android:layout_marginTop="5dp"
                     android:id="@+id/total_memory_TV"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Calculating"
+                    android:layout_marginTop="5dp"
                     android:gravity="center_vertical"
-                    android:textSize="18sp"
-                    app:minTextSize="12sp"
                     android:maxLines="1"
-                    android:textColor="#000000"/>
+                    android:text="Calculating"
+                    android:textColor="#000000"
+                    android:textSize="18sp"
+                    app:minTextSize="12sp" />
 
                 <me.grantland.widget.AutofitTextView
                     android:id="@+id/whatsapp_memory_head_TV"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="WhatsApp Usage"
-                    android:textSize="16sp"
-                    app:minTextSize="12sp"
+                    android:layout_marginTop="15dp"
                     android:maxLines="1"
+                    android:text="WhatsApp Usage"
                     android:textColor="#252424"
-                    android:layout_marginTop="15dp"/>
+                    android:textSize="16sp"
+                    app:minTextSize="12sp" />
+
                 <me.grantland.widget.AutofitTextView
-                    android:layout_marginTop="5dp"
                     android:id="@+id/whatsapp_memory_TV"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Calculating"
+                    android:layout_marginTop="5dp"
                     android:gravity="center_vertical"
-                    android:textSize="18sp"
-                    app:minTextSize="12sp"
                     android:maxLines="1"
-                    android:textColor="#000000"/>
+                    android:text="Calculating"
+                    android:textColor="#000000"
+                    android:textSize="18sp"
+                    app:minTextSize="12sp" />
+
                 <Button
-                    android:visibility="gone"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
                     android:layout_gravity="bottom"
                     android:layout_marginTop="20dp"
                     android:background="@drawable/smart_clean_button_bg"
-                    android:layout_width="100dp"
-                    android:layout_height="30dp"/>
+                    android:visibility="gone" />
 
             </LinearLayout>
 
@@ -173,851 +177,1610 @@
         android:id="@+id/scroll_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginLeft="10dp"
-        android:scrollbars="none"
-        android:layout_marginRight="10dp"
-
         android:layout_below="@id/dashboard_LL"
-        android:layout_marginTop="10dp">
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="10dp"
 
-<!--        <TextView-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:background="@drawable/dummy_bg"/>-->
+        android:layout_marginRight="10dp"
+        android:scrollbars="none">
+
+        <!--        <TextView-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:background="@drawable/dummy_bg"/>-->
+
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-
             android:orientation="vertical">
 
-
-            <RelativeLayout
+            <androidx.cardview.widget.CardView
                 android:visibility="visible"
                 android:id="@+id/photo_card_RL"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
-                android:background="@drawable/photo_card">
-
-                <me.grantland.widget.AutofitTextView
-                    android:id="@+id/photos_total_memory_TV"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:textSize="15sp"
-                    android:textColor="#FFF"
-                    android:textAlignment="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginBottom="25dp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_alignParentStart="true"/>
+                app:cardCornerRadius="10dp"
+                card_view:cardElevation="5dp"
+                card_view:cardUseCompatPadding="true">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="100dp"
-                    android:layout_marginRight="30dp"
-                    android:layout_alignParentRight="true"
-                    android:layout_marginTop="25dp"
-                    android:orientation="vertical">
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:weightSum="100">
 
-                    <LinearLayout
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="40"
+                        android:background="@color/blueish_theme_dark">
 
 
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/photos_seperator"
+                            android:layout_width="30dp"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginEnd="-2dp"
+                            android:background="@drawable/memory_manager_list_seperator" />
+
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginBottom="5dp"
+                            android:layout_toStartOf="@id/photos_seperator"
                             android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sent"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:id="@+id/sent_photos_count_TV"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="#C6BFBF"
-                                android:text=""
-                                android:textSize="10sp"/>
+                            android:weightSum="4">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/list_head_photos"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.2"
+                                app:minTextSize="8sp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="Photos"
+                                android:layout_marginBottom="5dp"
+                                android:layout_marginTop="5dp"
+                                android:paddingStart="10dp"
+                                android:maxLines="2"
+                                android:paddingEnd="10dp"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/memory_manager_photos_logo"
+                                    android:gravity="center_horizontal"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintDimensionRatio="1:1"
+                                    app:layout_constraintLeft_toLeftOf="parent"
+                                    app:layout_constraintRight_toRightOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/photos_total_memory_TV"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4"
+                                android:maxLines="1"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="9GB"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
 
                         </LinearLayout>
 
-                        <me.grantland.widget.AutofitTextView
-                            android:maxLines="1"
-                            android:id="@+id/sent_photos_size_TV"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:text=""
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp"/>
+                    </RelativeLayout>
 
-
-                        <ImageButton
-
-                            android:onClick="deleteSentPhotos"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
-
-                    <LinearLayout
-
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="60"
+                        android:background="@color/instadownloader_darktheme">
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Received"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/photos_received_count_TV"
-                                android:text=""
-                                android:textColor="#C6BFBF"
-                                android:textSize="10sp"/>
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:weightSum="2"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Sent"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/sent_photos_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="2"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/sent_photos_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Received"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/photos_received_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="88888888888888888888"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/received_photos_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
-                        <me.grantland.widget.AutofitTextView
-                            android:maxLines="1"
-                            android:id="@+id/received_photos_size_TV"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:text=""
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp"/>
-
-
-                        <ImageButton
-                            android:onClick="deleteReceivedPhotos"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
+                    </RelativeLayout>
 
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
 
 
-
-            </RelativeLayout>
-<!--            photo_card-->
-
-            <RelativeLayout
+            <androidx.cardview.widget.CardView
                 android:visibility="visible"
                 android:id="@+id/video_card_RL"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
-                android:background="@drawable/video_card">
-
-                <me.grantland.widget.AutofitTextView
-                    android:id="@+id/videos_total_memory_TV"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:textSize="15sp"
-                    android:textColor="#FFF"
-                    android:textAlignment="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginBottom="25dp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_alignParentStart="true"/>
+                app:cardCornerRadius="10dp"
+                card_view:cardElevation="5dp"
+                card_view:cardUseCompatPadding="true">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="100dp"
-                    android:layout_marginTop="25dp"
-                    android:layout_marginRight="30dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:weightSum="100">
 
-                    android:layout_alignParentRight="true"
-                    android:orientation="vertical">
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="40"
+                        android:background="@color/blueish_theme_dark">
 
-                    <LinearLayout
 
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/videos_seperator"
+                            android:layout_width="30dp"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginEnd="-2dp"
+                            android:background="@drawable/memory_manager_list_seperator" />
+
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginBottom="5dp"
+                            android:layout_toStartOf="@id/videos_seperator"
                             android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sent"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:id="@+id/sent_videos_count_TV"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="#C6BFBF"
-                                android:text=""
-                                android:textSize="10sp"/>
+                            android:weightSum="4">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/list_head_videos"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.2"
+                                app:minTextSize="8sp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="Videos"
+                                android:layout_marginBottom="5dp"
+                                android:layout_marginTop="5dp"
+                                android:paddingStart="10dp"
+                                android:maxLines="2"
+                                android:paddingEnd="10dp"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/memory_manager_photos_logo"
+                                    android:gravity="center_horizontal"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintDimensionRatio="1:1"
+                                    app:layout_constraintLeft_toLeftOf="parent"
+                                    app:layout_constraintRight_toRightOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/videos_total_memory_TV"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4"
+                                android:maxLines="1"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="9GB"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
 
                         </LinearLayout>
 
-                        <me.grantland.widget.AutofitTextView
-                            android:maxLines="1"
-                            android:id="@+id/sent_videos_size_TV"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:text=""
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp"/>
+                    </RelativeLayout>
 
-
-                        <ImageButton
-                            android:onClick="deleteSentVideos"
-
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
-
-                    <LinearLayout
-
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="60"
+                        android:background="@color/instadownloader_darktheme">
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Received"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/videos_received_count_TV"
-                                android:text=""
-                                android:textColor="#C6BFBF"
-                                android:textSize="10sp"/>
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:weightSum="2"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Sent"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/sent_videos_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="2"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/sent_videos_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Received"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/videos_received_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="88888888888888888888"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/received_videos_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
-                        <me.grantland.widget.AutofitTextView
-                            android:maxLines="1"
-                            android:id="@+id/received_videos_size_TV"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:text=""
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp"/>
-
-
-                        <ImageButton
-                            android:onClick="deleteReceivedVideos"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
+                    </RelativeLayout>
 
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
 
+            <!--            video_card-->
 
-
-            </RelativeLayout>
-<!--            video_card-->
-
-            <RelativeLayout
+            <androidx.cardview.widget.CardView
                 android:visibility="visible"
                 android:id="@+id/gif_card_RL"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
-                android:background="@drawable/gif_card">
-
-                <me.grantland.widget.AutofitTextView
-                    android:id="@+id/gif_total_memory_TV"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:textSize="15sp"
-                    android:textColor="#FFF"
-                    android:textAlignment="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginBottom="25dp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_alignParentStart="true"/>
+                app:cardCornerRadius="10dp"
+                card_view:cardElevation="5dp"
+                card_view:cardUseCompatPadding="true">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="100dp"
-                    android:layout_marginTop="25dp"
-                    android:layout_marginRight="30dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:weightSum="100">
 
-                    android:layout_alignParentRight="true"
-                    android:orientation="vertical">
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="40"
+                        android:background="@color/blueish_theme_dark">
 
-                    <LinearLayout
 
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/gif_seperator"
+                            android:layout_width="30dp"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginEnd="-2dp"
+                            android:background="@drawable/memory_manager_list_seperator" />
+
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginBottom="5dp"
+                            android:layout_toStartOf="@id/gif_seperator"
                             android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sent"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:id="@+id/sent_gif_count_TV"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="#C6BFBF"
-                                android:text=""
-                                android:textSize="10sp"/>
+                            android:weightSum="4">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/list_head_gif"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.2"
+                                app:minTextSize="8sp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="GIF"
+                                android:layout_marginBottom="5dp"
+                                android:layout_marginTop="5dp"
+                                android:paddingStart="10dp"
+                                android:maxLines="2"
+                                android:paddingEnd="10dp"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/memory_manager_photos_logo"
+                                    android:gravity="center_horizontal"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintDimensionRatio="1:1"
+                                    app:layout_constraintLeft_toLeftOf="parent"
+                                    app:layout_constraintRight_toRightOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/gif_total_memory_TV"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4"
+                                android:maxLines="1"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="9GB"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
 
                         </LinearLayout>
 
-                        <me.grantland.widget.AutofitTextView
-                            android:maxLines="1"
-                            android:id="@+id/sent_gif_size_TV"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:text=""
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp"/>
+                    </RelativeLayout>
 
-
-                        <ImageButton
-                            android:onClick="deleteSentGif"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
-
-                    <LinearLayout
-
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="60"
+                        android:background="@color/instadownloader_darktheme">
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Received"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/gif_received_count_TV"
-                                android:text=""
-                                android:textColor="#C6BFBF"
-                                android:textSize="10sp"/>
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:weightSum="2"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Sent"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/sent_gif_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="2"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/sent_gif_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Received"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/gif_received_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="88888888888888888888"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/received_gif_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
-                        <me.grantland.widget.AutofitTextView
-                            android:id="@+id/received_gif_size_TV"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:maxLines="1"
-                            android:text=""
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp" />
-
-
-                        <ImageButton
-                            android:onClick="deleteReceivedGif"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
+                    </RelativeLayout>
 
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
 
-
-
-            </RelativeLayout>
             <!--            GIF_card-->
 
-            <RelativeLayout
+            <androidx.cardview.widget.CardView
                 android:visibility="visible"
                 android:id="@+id/document_card_RL"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
-                android:background="@drawable/document_card">
-
-                <me.grantland.widget.AutofitTextView
-                    android:id="@+id/documents_total_memory_TV"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:textSize="15sp"
-                    android:textColor="#FFF"
-                    android:textAlignment="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginBottom="25dp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_alignParentStart="true"/>
+                app:cardCornerRadius="10dp"
+                card_view:cardElevation="5dp"
+                card_view:cardUseCompatPadding="true">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="100dp"
-                    android:layout_marginTop="25dp"
-                    android:layout_marginRight="30dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:weightSum="100">
 
-                    android:layout_alignParentRight="true"
-                    android:orientation="vertical">
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="40"
+                        android:background="@color/blueish_theme_dark">
 
-                    <LinearLayout
 
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/document_seperator"
+                            android:layout_width="30dp"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginEnd="-2dp"
+                            android:background="@drawable/memory_manager_list_seperator" />
+
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginBottom="5dp"
+                            android:layout_toStartOf="@id/document_seperator"
                             android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sent"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:id="@+id/sent_document_count_TV"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="#C6BFBF"
-                                android:text=""
-                                android:textSize="10sp"/>
+                            android:weightSum="4">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/list_head_documents"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.2"
+                                app:minTextSize="8sp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="Documents"
+                                android:layout_marginBottom="5dp"
+                                android:layout_marginTop="5dp"
+                                android:paddingStart="10dp"
+                                android:maxLines="2"
+                                android:paddingEnd="10dp"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/memory_manager_photos_logo"
+                                    android:gravity="center_horizontal"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintDimensionRatio="1:1"
+                                    app:layout_constraintLeft_toLeftOf="parent"
+                                    app:layout_constraintRight_toRightOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/documents_total_memory_TV"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4"
+                                android:maxLines="1"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="9GB"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
 
                         </LinearLayout>
 
-                        <me.grantland.widget.AutofitTextView
-                            android:id="@+id/sent_document_size_TV"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:maxLines="1"
-                            android:text=""
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp" />
+                    </RelativeLayout>
 
-
-                        <ImageButton
-                            android:onClick="deleteSentDocuments"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
-
-                    <LinearLayout
-
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="60"
+                        android:background="@color/instadownloader_darktheme">
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Received"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/document_received_count_TV"
-                                android:text=""
-                                android:textColor="#C6BFBF"
-                                android:textSize="10sp"/>
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:weightSum="2"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Sent"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/sent_document_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="2"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/sent_document_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Received"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/document_received_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="88888888888888888888"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/received_document_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
-                        <me.grantland.widget.AutofitTextView
-                            android:id="@+id/received_document_size_TV"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center_vertical"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:maxLines="1"
-                            android:text=""
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp" />
-
-
-
-                        <ImageButton
-                            android:onClick="deleteReceivedDocuments"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
+                    </RelativeLayout>
 
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
 
-
-
-            </RelativeLayout>
             <!--            documents_card-->
 
-            <RelativeLayout
-
+            <androidx.cardview.widget.CardView
                 android:visibility="visible"
                 android:id="@+id/audio_card_RL"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
-                android:background="@drawable/audio_card">
-
-                <me.grantland.widget.AutofitTextView
-                    android:id="@+id/audios_total_memory_TV"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:text=""
-                    android:textSize="15sp"
-                    android:textColor="#FFF"
-                    android:textAlignment="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginBottom="25dp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_alignParentStart="true"/>
+                app:cardCornerRadius="10dp"
+                card_view:cardElevation="5dp"
+                card_view:cardUseCompatPadding="true">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="100dp"
-                    android:layout_marginTop="25dp"
-                    android:layout_marginRight="30dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:weightSum="100">
 
-                    android:layout_alignParentRight="true"
-                    android:orientation="vertical">
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="40"
+                        android:background="@color/blueish_theme_dark">
 
-                    <LinearLayout
 
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/audio_seperator"
+                            android:layout_width="30dp"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginEnd="-2dp"
+                            android:background="@drawable/memory_manager_list_seperator" />
+
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginBottom="5dp"
+                            android:layout_toStartOf="@id/audio_seperator"
                             android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Sent"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:id="@+id/sent_audio_count_TV"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="#C6BFBF"
-                                android:text=""
-                                android:textSize="10sp"/>
+                            android:weightSum="4">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/list_head_audio"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.2"
+                                app:minTextSize="8sp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="Audio"
+                                android:layout_marginBottom="5dp"
+                                android:layout_marginTop="5dp"
+                                android:paddingStart="10dp"
+                                android:maxLines="2"
+                                android:paddingEnd="10dp"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@drawable/memory_manager_photos_logo"
+                                    android:gravity="center_horizontal"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintDimensionRatio="1:1"
+                                    app:layout_constraintLeft_toLeftOf="parent"
+                                    app:layout_constraintRight_toRightOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent" />
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/audios_total_memory_TV"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1.4"
+                                android:maxLines="1"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:gravity="center_horizontal|center_vertical"
+                                android:text="9GB"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp" />
+
 
                         </LinearLayout>
 
-                        <me.grantland.widget.AutofitTextView
-                            android:maxLines="1"
-                            android:id="@+id/sent_audio_size_TV"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:text=""
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp"/>
+                    </RelativeLayout>
 
-
-                        <ImageButton
-                            android:onClick="deleteSentAudios"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
-
-                    <LinearLayout
-
-                        android:layout_width="wrap_content"
-                        android:layout_height="50dp"
-                        android:orientation="horizontal">
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="60"
+                        android:background="@color/instadownloader_darktheme">
 
                         <LinearLayout
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:orientation="vertical"
-                            android:layout_height="wrap_content">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Received"
-                                android:textSize="15sp"
-                                android:textColor="#FFF"/>
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/audio_received_count_TV"
-                                android:text=""
-                                android:textColor="#C6BFBF"
-                                android:textSize="10sp"/>
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:weightSum="2"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Sent"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/sent_audio_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="2"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/sent_audio_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="horizontal"
+                                android:layout_marginEnd="10dp"
+                                android:weightSum="6" >
+
+                                <LinearLayout
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:orientation="vertical"
+                                    android:weightSum="2"
+                                    android:paddingEnd="5dp"
+                                    android:layout_height="match_parent"
+                                    tools:ignore="NestedWeights">
+
+                                    <me.grantland.widget.AutofitTextView
+                                        android:layout_weight="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:gravity="bottom"
+                                        android:layout_gravity="start"
+                                        android:text="Received"
+                                        android:maxLines="1"
+                                        android:paddingBottom="2dp"
+                                        android:textSize="15sp"
+                                        android:textColor="#FFF"
+                                        tools:ignore="NestedWeights" />
+                                    <me.grantland.widget.AutofitTextView
+                                        android:id="@+id/audio_received_count_TV"
+                                        android:layout_weight="1"
+                                        android:maxLines="1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="0dp"
+                                        android:textColor="#C6BFBF"
+                                        android:layout_gravity="start"
+                                        android:gravity="top"
+                                        android:paddingTop="2dp"
+                                        android:text="88888888888888888888"
+                                        android:textSize="12sp"/>
+
+                                </LinearLayout>
+
+                                <me.grantland.widget.AutofitTextView
+                                    android:id="@+id/received_audio_size_TV"
+                                    android:maxLines="1"
+                                    android:layout_gravity="center_vertical"
+                                    android:gravity="center_horizontal|center_vertical"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="2.4"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="10dp"
+                                    android:layout_marginRight="10dp"
+                                    android:text="0.00GB0dssdaGBGB"
+                                    android:paddingStart="5dp"
+                                    android:paddingEnd="5dp"
+                                    android:textColor="#E6E1E1"
+                                    android:textSize="20sp"/>
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1.2"
+                                    android:layout_height="match_parent">
+
+                                    <TextView
+                                        android:onClick="deleteSentPhotos"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="0dp"
+                                        android:layout_marginTop="30dp"
+                                        android:layout_marginBottom="30dp"
+                                        app:layout_constraintDimensionRatio="1:1"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintRight_toRightOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        android:background="@drawable/delete_icon"/>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+
+                            </LinearLayout>
 
                         </LinearLayout>
 
-
-                        <me.grantland.widget.AutofitTextView
-                            android:maxLines="1"
-                            android:id="@+id/received_audio_size_TV"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="70dp"
-                            android:layout_height="wrap_content"
-                            android:text=""
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:textColor="#E6E1E1"
-                            android:textSize="20sp"/>
-
-                        <ImageButton
-                            android:onClick="deleteReceivedAudios"
-                            android:layout_gravity="center_vertical"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/delete_icon"/>
-
-
-
-
-                    </LinearLayout>
+                    </RelativeLayout>
 
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
 
-
-
-            </RelativeLayout>
             <!--            audio_card-->
 
             <LinearLayout
-                android:visibility="visible"
                 android:id="@+id/voice_sticker_LL"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:visibility="visible">
 
                 <RelativeLayout
-                    android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:background="@drawable/voice_card">
 
                     <me.grantland.widget.AutofitTextView
                         android:id="@+id/voice_total_memory_TV"
                         android:layout_width="80dp"
                         android:layout_height="wrap_content"
-                        android:text="4GB"
-                        android:textSize="15sp"
-                        android:textColor="#FFF"
-                        android:textAlignment="center"
+                        android:layout_alignParentLeft="true"
+                        android:layout_alignParentBottom="true"
                         android:layout_marginLeft="15dp"
                         android:layout_marginBottom="25dp"
-                        android:layout_alignParentBottom="true"
-                        android:layout_alignParentLeft="true"/>
+                        android:text="4GB"
+                        android:textAlignment="center"
+                        android:textColor="#FFF"
+                        android:textSize="15sp" />
 
                     <ImageButton
-                        android:onClick="deleteVoiceNotes"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
-                        android:background="@drawable/delete_icon"
-                        android:layout_alignParentBottom="true"
                         android:layout_alignParentRight="true"
+                        android:layout_alignParentBottom="true"
                         android:layout_marginRight="30dp"
-                        android:layout_marginBottom="25dp">
+                        android:layout_marginBottom="25dp"
+                        android:background="@drawable/delete_icon"
+                        android:onClick="deleteVoiceNotes">
 
                     </ImageButton>
-
 
 
                 </RelativeLayout>
 
 
                 <RelativeLayout
-                    android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:background="@drawable/sticker_card">
 
                     <me.grantland.widget.AutofitTextView
                         android:id="@+id/sticker_total_memory_TV"
                         android:layout_width="80dp"
                         android:layout_height="wrap_content"
-                        android:text="4GB"
-                        android:textSize="15sp"
-                        android:textColor="#FFF"
-                        android:textAlignment="center"
+                        android:layout_alignParentLeft="true"
+                        android:layout_alignParentBottom="true"
                         android:layout_marginLeft="15dp"
                         android:layout_marginBottom="25dp"
-                        android:layout_alignParentBottom="true"
-                        android:layout_alignParentLeft="true"/>
+                        android:text="4GB"
+                        android:textAlignment="center"
+                        android:textColor="#FFF"
+                        android:textSize="15sp" />
 
                     <ImageButton
-                        android:onClick="deleteStickers"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
-                        android:background="@drawable/delete_icon"
-                        android:layout_alignParentBottom="true"
                         android:layout_alignParentRight="true"
+                        android:layout_alignParentBottom="true"
                         android:layout_marginRight="30dp"
-                        android:layout_marginBottom="25dp"/>
+                        android:layout_marginBottom="25dp"
+                        android:background="@drawable/delete_icon"
+                        android:onClick="deleteStickers" />
                 </RelativeLayout>
             </LinearLayout>
-<!--            voice and sticker card-->
-
+            <!--            voice and sticker card-->
 
 
         </LinearLayout>
     </ScrollView>
 
     <RelativeLayout
-        android:visibility="gone"
         android:id="@+id/delete_popup"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
         android:layout_centerHorizontal="true"
         android:layout_centerVertical="true"
         android:layout_marginTop="50dp"
-        android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:background="@drawable/delete_popup">
+        android:background="@drawable/delete_popup"
+        android:visibility="gone">
+
         <TextView
             android:id="@+id/delete_popup_cancel"
             android:layout_width="100dp"
             android:layout_height="40dp"
-            android:layout_alignParentBottom="true"
-            android:layout_marginBottom="15dp"
             android:layout_alignParentLeft="true"
+            android:layout_alignParentBottom="true"
             android:layout_marginLeft="40dp"
-            android:text=""/>
+            android:layout_marginBottom="15dp"
+            android:text="" />
 
         <TextView
             android:id="@+id/delete_popup_agree_and_delete"
             android:layout_width="150dp"
             android:layout_height="40dp"
-            android:layout_alignParentBottom="true"
-            android:layout_marginBottom="15dp"
             android:layout_alignParentRight="true"
+            android:layout_alignParentBottom="true"
             android:layout_marginRight="40dp"
-            android:text=""/>
+            android:layout_marginBottom="15dp"
+            android:text="" />
     </RelativeLayout>
 
     <Button
-        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SHOT"
         android:layout_below="@id/header"
-        android:onClick="ScreenShot"/>
-<!--    dummy method for demo to take screenshot programatically-->
+        android:onClick="ScreenShot"
+        android:text="SHOT"
+        android:visibility="gone" />
+    <!--    dummy method for demo to take screenshot programatically-->
 
 
 </RelativeLayout>
