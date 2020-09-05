@@ -50,6 +50,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackList
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
 import com.sundeep.Rado_Whatsapp_Toolkit.data.FilesData;
 
 import java.io.File;

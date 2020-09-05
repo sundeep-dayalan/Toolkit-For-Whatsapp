@@ -398,10 +398,14 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         protected void onPreExecute() {
             super.onPreExecute();
 
-            runOnUiThread(new Runnable() {
-                public void run() {
+            runOnUiThread(() -> {
 
-                }
+
+
+            });
+
+            runOnUiThread(() -> {
+
             });
 
         }

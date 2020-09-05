@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#fff"
-    tools:context=".activity.Memory_Manager">
+    tools:context=".activity.MemoryManager.Memory_Manager">
 
     <TextView
         android:layout_width="200dp"

@@ -38,7 +38,7 @@
         <activity android:name=".Addons.StickerGenerator.EntryActivity" />
         <activity android:name=".Addons.PhotoEditor.MainCode.EditImageActivity" />
         <activity android:name=".activity.Get_Permission" />
-        <activity android:name=".activity.Memory_Manager" />
+        <activity android:name=".activity.MemoryManager.Memory_Manager" />
         <activity android:name=".activity.Video_Trimmer" />
         <activity android:name=".activity.Video_Trimmer_Preview" />
         <activity android:name=".Addons.StickerGenerator.StickerPackListActivity" />
