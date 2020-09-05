@@ -116,7 +116,7 @@ public class Remainder {
         PeriodicWorkRequest notificationWork =
                 new PeriodicWorkRequest.Builder(
                         RemainderWorker.class,
-                        1440,                        //1day=1440 minutes
+                        15,                        //1day=1440 minutes
                         TimeUnit.MINUTES
                 ).setInitialDelay(delay, MILLISECONDS).setInputData(data)
                         .build();

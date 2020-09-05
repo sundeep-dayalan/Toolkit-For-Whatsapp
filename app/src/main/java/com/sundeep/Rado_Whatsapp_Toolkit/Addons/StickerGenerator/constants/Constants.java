@@ -80,6 +80,7 @@ public class Constants {
 
   public static long INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT=2;
 
+  public static boolean isAuthenticationRequiredToDeleteFiles=true;
 
 
 }

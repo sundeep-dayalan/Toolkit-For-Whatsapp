@@ -1210,6 +1210,15 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 if (descriptionStartIndex == 7) {
                     description = "";
                 } else {
+//                    while(html.charAt(descriptionEndIndex-1)=='\\'){
+//                        descriptionEndIndex = html.indexOf("\"", descriptionEndIndex);
+//                    }
+                    System.out.println("1234_1:"+html.charAt(descriptionEndIndex-1));
+                    System.out.println("1234_2:"+html.charAt(descriptionEndIndex));
+                    System.out.println("1234_3:"+html.charAt(descriptionEndIndex+1));
+                    System.out.println("1234_4:"+html.substring(descriptionStartIndex-100, descriptionEndIndex+1000));
+
+
                     description = html.substring(descriptionStartIndex, descriptionEndIndex);
                     //  description=description.replaceAll("\\\\", " \\\\");
                 }
