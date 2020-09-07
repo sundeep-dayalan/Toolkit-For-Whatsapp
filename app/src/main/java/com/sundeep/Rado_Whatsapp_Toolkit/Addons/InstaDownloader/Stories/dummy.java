@@ -12,7 +12,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.hardware.biometrics.BiometricPrompt;
 import android.hardware.fingerprint.FingerprintManager;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -28,6 +27,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
@@ -94,6 +95,8 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     AlarmManager alarmManager;
     Intent alarmIntent;
 
+    String negativeButtonText="Use account password";
+
 
     Storage storage;
     @Override
@@ -129,6 +132,53 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 //        storage.createFile(Constants.BROADCASTER_RECORDS_JSON_FILE+"encrypt.json", "this is the sgg");
 
 
+
+        executor = ContextCompat.getMainExecutor(this);
+        biometricPrompt = new BiometricPrompt(dummy.this,
+                executor, new BiometricPrompt.AuthenticationCallback() {
+            @Override
+            public void onAuthenticationError(int errorCode,
+                                              @NonNull CharSequence errString) {
+                super.onAuthenticationError(errorCode, errString);
+                Toast.makeText(getApplicationContext(),
+                        "Authentication error: " + errString, Toast.LENGTH_SHORT)
+                        .show();
+                if(errString.equals(negativeButtonText)){
+                    authenticateUsingPassword();
+                }
+            }
+
+            @Override
+            public void onAuthenticationSucceeded(
+                    @NonNull BiometricPrompt.AuthenticationResult result) {
+                super.onAuthenticationSucceeded(result);
+                Toast.makeText(getApplicationContext(),
+                        "Authentication succeeded!", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onAuthenticationFailed() {
+                super.onAuthenticationFailed();
+                Toast.makeText(getApplicationContext(), "Authentication failed",
+                        Toast.LENGTH_SHORT)
+                        .show();
+            }
+        });
+
+        promptInfo = new BiometricPrompt.PromptInfo.Builder()
+                .setTitle("Biometric login for my app")
+                .setSubtitle("Log in using your biometric credential")
+                .setNegativeButtonText(negativeButtonText)
+                .build();
+
+        // Prompt appears when user clicks "Log in".
+        // Consider integrating with the keystore to unlock cryptographic operations,
+        // if needed by your app.
+        Button biometricLoginButton = findViewById(R.id.biometric_login);
+        biometricLoginButton.setOnClickListener(view -> {
+            //biometricPrompt.authenticate(promptInfo);             abcd
+            authenticate();
+        });
 
 
     }//oncreate
@@ -278,12 +328,12 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         notice.setCancelable(false);
          // notice.showToast();
 
-//          if(notice.showToast()){
-//              System.out.println("passed");
-//          }
-//          else{
-//              System.out.println("failed");
-//          }
+          if(notice.showToast()){
+              System.out.println("passed");
+          }
+          else{
+              System.out.println("failed");
+          }
         notice.setGravityCenter();
 
         notice.askForConfirmationToDelete();
@@ -432,9 +482,52 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     private static final int REQUEST_CODE_CONFIRM_DEVICE_CREDENTIALS = 1; //used as a number to verify whether this is where the activity results from
 
     public void authenticatePhone(View view) {
+
+
+    }
+
+
+    private Executor executor;
+    private androidx.biometric.BiometricPrompt biometricPrompt;
+    private BiometricPrompt.PromptInfo promptInfo;
+
+
+
+    void authenticate(){
+        BiometricManager biometricManager = BiometricManager.from(dummy.this);
+        switch (biometricManager.canAuthenticate()) {
+            case BiometricManager.BIOMETRIC_SUCCESS:
+//                Log.d("MY_APP_TAG", "App can authenticate using biometrics.");
+                Toast.makeText(this,"App can authenticate using biometrics.",Toast.LENGTH_SHORT).show();
+                biometricPrompt.authenticate(promptInfo);
+                break;
+            case BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE:
+//                Log.e("MY_APP_TAG", "No biometric features available on this device.");
+                Toast.makeText(this,"No biometric features available on this device.",Toast.LENGTH_SHORT).show();
+                authenticateUsingPassword();
+                break;
+            case BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE:
+                Log.e("MY_APP_TAG", "Biometric features are currently unavailable.");
+                Toast.makeText(this,"Biometric features are currently unavailable.",Toast.LENGTH_SHORT).show();
+                authenticateUsingPassword();
+                break;
+            case BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED:
+                Log.e("MY_APP_TAG", "The user hasn't associated " +
+                        "any biometric credentials with their account.");
+                Toast.makeText(this,"The user hasn't associated with any biometric credentials with their account.",Toast.LENGTH_SHORT).show();
+                authenticateUsingPassword();
+                break;
+        }
+    }
+
+
+
+    public void authenticateUsingPassword() {
         KeyguardManager mKeyguardManager = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
         if (!mKeyguardManager.isKeyguardSecure()) {
             // Show a message that the user hasn't set up a lock screen.
+
+            //add text
             Toast.makeText(this,"No lock screen",Toast.LENGTH_SHORT).show();
         }else{
             Intent intent = mKeyguardManager.createConfirmDeviceCredentialIntent(null, null);
@@ -462,27 +555,11 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         }
     }
 
+
+
+
+
     //new auth
-
-    public void fingerPrintCheck(){
-
-
-        // Check if we're running on Android 6.0 (M) or higher
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            //Fingerprint API only available on from Android 6.0 (M)
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService(Context.FINGERPRINT_SERVICE);
-            if (!fingerprintManager.isHardwareDetected()) {
-                // Device doesn't support fingerprint authentication
-            } else if (!fingerprintManager.hasEnrolledFingerprints()) {
-                // User hasn't enrolled any fingerprints to authenticate with
-            } else {
-                // Everything is ready for fingerprint authentication
-            }
-        }
-
-
-
-    }
 
 
 

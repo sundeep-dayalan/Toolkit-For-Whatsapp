@@ -861,9 +861,9 @@ public class Memory_Manager extends AppCompatActivity {
             super.onPreExecute();
 
             runOnUiThread(() -> {
-                sent_photos_count_TV.setTextSize(7);
+               // sent_photos_count_TV.setTextSize(7);
                 sent_photos_count_TV.setText("Calculating");
-                photos_received_count_TV.setTextSize(7);
+               // photos_received_count_TV.setTextSize(7);
                 photos_received_count_TV.setText("Calculating");
             });
 
@@ -897,7 +897,7 @@ public class Memory_Manager extends AppCompatActivity {
                 Sent_Photos_Calculated = true;
 
                 runOnUiThread(() -> {
-                    photos_received_count_TV.setTextSize(10);
+                  //  photos_received_count_TV.setTextSize(10);
 
                     String count;
                     if (aLong > 2) {
@@ -913,7 +913,7 @@ public class Memory_Manager extends AppCompatActivity {
             else{
 
                 runOnUiThread(() -> {
-                    sent_photos_count_TV.setTextSize(10);
+                  //  sent_photos_count_TV.setTextSize(10);
                     String count = aLong + " photos";
                     sent_photos_count_TV.setText(count);
                     Sent_Photos_Calculated = false;
@@ -931,9 +931,9 @@ public class Memory_Manager extends AppCompatActivity {
             super.onPreExecute();
 
             runOnUiThread(() -> {
-                sent_videos_count_TV.setTextSize(7);
+              //  sent_videos_count_TV.setTextSize(7);
                 sent_videos_count_TV.setText("Calculating");
-                videos_received_count_TV.setTextSize(7);
+              //  videos_received_count_TV.setTextSize(7);
                 videos_received_count_TV.setText("Calculating");
             });
 
@@ -979,7 +979,7 @@ public class Memory_Manager extends AppCompatActivity {
                         count=0+" videos";
                     }
 
-                    videos_received_count_TV.setTextSize(10);
+                    //videos_received_count_TV.setTextSize(10);
                     videos_received_count_TV.setText(count);
 
                 });
@@ -988,7 +988,7 @@ public class Memory_Manager extends AppCompatActivity {
             else{
 
                 runOnUiThread(() -> {
-                    sent_videos_count_TV.setTextSize(10);
+                   // sent_videos_count_TV.setTextSize(10);
                     String count=aLong+" videos";
                     sent_videos_count_TV.setText(count);
                     Sent_Videos_Calculated=false;
@@ -1027,9 +1027,9 @@ public class Memory_Manager extends AppCompatActivity {
         super.onPreExecute();
 
         runOnUiThread(() -> {
-            sent_gif_count_TV.setTextSize(7);
+           // sent_gif_count_TV.setTextSize(7);
             sent_gif_count_TV.setText("Calculating");
-            gif_received_count_TV.setTextSize(7);
+            //gif_received_count_TV.setTextSize(7);
             gif_received_count_TV.setText("Calculating");
         });
     }
@@ -1069,7 +1069,7 @@ public class Memory_Manager extends AppCompatActivity {
                     count=0+" Gifs";
                 }
 
-                gif_received_count_TV.setTextSize(10);
+               // gif_received_count_TV.setTextSize(10);
                 gif_received_count_TV.setText(count);
             });
 
@@ -1078,7 +1078,7 @@ public class Memory_Manager extends AppCompatActivity {
         else{
 
             runOnUiThread(() -> {
-                sent_gif_count_TV.setTextSize(10);
+               // sent_gif_count_TV.setTextSize(10);
                 String count=aLong+" Gifs";
                 sent_gif_count_TV.setText(count);
                 Sent_GIF_Calculated=false;
@@ -1115,9 +1115,9 @@ public class Memory_Manager extends AppCompatActivity {
         super.onPreExecute();
 
         runOnUiThread(() -> {
-            sent_documents_count_TV.setTextSize(7);
+           // sent_documents_count_TV.setTextSize(7);
             sent_documents_count_TV.setText("Calculating");
-            documents_received_count_TV.setTextSize(7);
+            //documents_received_count_TV.setTextSize(7);
             documents_received_count_TV.setText("Calculating");
         });
 
@@ -1153,7 +1153,7 @@ public class Memory_Manager extends AppCompatActivity {
                 else{
                     count=0+" documents";
                 }
-                documents_received_count_TV.setTextSize(10);
+            //    documents_received_count_TV.setTextSize(10);
                 documents_received_count_TV.setText(count);
             });
 
@@ -1163,7 +1163,7 @@ public class Memory_Manager extends AppCompatActivity {
 
             runOnUiThread(() -> {
                 String count=aLong+" documents";
-                sent_documents_count_TV.setTextSize(10);
+              //  sent_documents_count_TV.setTextSize(10);
                 sent_documents_count_TV.setText(count);
                 Sent_Documents_Calculated=false;
             });
@@ -1179,9 +1179,9 @@ public class Memory_Manager extends AppCompatActivity {
             super.onPreExecute();
 
             runOnUiThread(() -> {
-                sent_audio_count_TV.setTextSize(7);
+              //  sent_audio_count_TV.setTextSize(7);
                 sent_audio_count_TV.setText("Calculating");
-                audio_received_count_TV.setTextSize(7);
+              //  audio_received_count_TV.setTextSize(7);
                 audio_received_count_TV.setText("Calculating");
             });
 
@@ -1217,7 +1217,7 @@ public class Memory_Manager extends AppCompatActivity {
                     else{
                         count=0+" audios";
                     }
-                    audio_received_count_TV.setTextSize(10);
+                 //   audio_received_count_TV.setTextSize(10);
                     audio_received_count_TV.setText(count);
                 });
 
@@ -1226,7 +1226,7 @@ public class Memory_Manager extends AppCompatActivity {
 
                 runOnUiThread(() -> {
                     String count=aLong+" audios";
-                    sent_audio_count_TV.setTextSize(10);
+                 //   sent_audio_count_TV.setTextSize(10);
                     sent_audio_count_TV.setText(count);
                     Sent_Audio_Calculated=false;
                 });
@@ -1251,6 +1251,8 @@ public class Memory_Manager extends AppCompatActivity {
         @Override
         protected void onPostExecute(Boolean result) {
             super.onPostExecute(result);
+
+            System.out.println("Delete post execute result: "+result);
 
             if(result)
             {
@@ -1341,11 +1343,11 @@ public class Memory_Manager extends AppCompatActivity {
             if(TOTAL_MEDIA_SIZE!=null && TOTAL_STORAGE_SIZE!=null){
                 total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE+"/"+TOTAL_STORAGE_SIZE);
 
-                if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
-                {
+             //   if(Total_Storage_Size_in_MB!=null && Total_Swhatsapp_Size_in_MB!=null )
+             //   {
                     total_Media_Size_TV.setText(String.valueOf(percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB))+"%");
                     Log.d("PER", "PER: "+percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB));
-                }
+              //  }
             }
 
 
@@ -1390,11 +1392,11 @@ public class Memory_Manager extends AppCompatActivity {
             if(TOTAL_MEDIA_SIZE!=null && TOTAL_STORAGE_SIZE!=null)
             {
                 total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE+"/"+TOTAL_STORAGE_SIZE);
-                if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
-                {
+               // if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
+               // {
                     total_Media_Size_TV.setText(String.valueOf(percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB))+"%");
                     Log.d("PER", "PER: "+percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB));
-                }
+                //}
             }
 
 
@@ -1426,13 +1428,23 @@ public class Memory_Manager extends AppCompatActivity {
                     asyncTask.execute(WHATSAPP_MEDIA_PHOTOS+"/Sent");
                     Sent_Photos_Calculated=true;
 
-                    photos_received_count_TV.setTextSize(10);
-                    photos_received_count_TV.setText(String.valueOf(aLong-2)+" photos");
+                    String count;
+                    if(aLong>2){
+                        count=(aLong-2)+" photos";    //beacause recevied folder has SEND and PRIVATE extra folder
+                    }
+                    else{
+                        count=0+" photos";
+                    }
+
+
+                   // photos_received_count_TV.setTextSize(10);
+                    photos_received_count_TV.setText(count);
                 }
                 else{
 
-                    sent_photos_count_TV.setTextSize(10);
-                    sent_photos_count_TV.setText(String.valueOf(aLong)+" photos");
+                    //sent_photos_count_TV.setTextSize(10);
+                    String count=aLong+" photos";
+                    sent_photos_count_TV.setText(count);
                     Sent_Photos_Calculated=false;
                     is_Photos_Counted=true;
                     is_Videos_Counted=true;  //last segment
@@ -1448,13 +1460,22 @@ public class Memory_Manager extends AppCompatActivity {
                     asyncTask.execute(WHATSAPP_MEDIA_VIDEOS+"/Sent");
                     Sent_Videos_Calculated=true;
 
-                    videos_received_count_TV.setTextSize(10);
-                    videos_received_count_TV.setText(String.valueOf(aLong-2)+" videos");
+                    String count;
+                    if(aLong>2){
+                        count=(aLong-2)+" videos";    //beacause recevied folder has SEND and PRIVATE extra folder
+                    }
+                    else{
+                        count=0+" videos";
+                    }
+
+                   // videos_received_count_TV.setTextSize(10);
+                    videos_received_count_TV.setText(count);
                 }
                 else{
 
-                    sent_videos_count_TV.setTextSize(10);
-                    sent_videos_count_TV.setText(String.valueOf(aLong)+" videos");
+                    //sent_videos_count_TV.setTextSize(10);
+                    String count=aLong+" videos";
+                    sent_videos_count_TV.setText(count);
                     Sent_Videos_Calculated=false;
                     is_GIF_Counted=true;
 
@@ -1471,13 +1492,22 @@ public class Memory_Manager extends AppCompatActivity {
                     asyncTask.execute(WHATSAPP_MEDIA_GIF+"/Sent");
                     Sent_GIF_Calculated=true;
 
-                    gif_received_count_TV.setTextSize(10);
-                    gif_received_count_TV.setText(String.valueOf(aLong-2)+" Gifs");
+                    String count;
+                    if(aLong>2){
+                        count=(aLong-2)+" Gifs";    //beacause recevied folder has SEND and PRIVATE extra folder
+                    }
+                    else{
+                        count=0+" Gifs";
+                    }
+
+                    //gif_received_count_TV.setTextSize(10);
+                    gif_received_count_TV.setText(count);
                 }
                 else{
 
-                    sent_gif_count_TV.setTextSize(10);
-                    sent_gif_count_TV.setText(String.valueOf(aLong)+" Gifs");
+                    //sent_gif_count_TV.setTextSize(10);
+                    String count=aLong+" Gifs";
+                    sent_gif_count_TV.setText(count);
                     Sent_GIF_Calculated=false;
                     is_GIF_Counted=false;
                     is_Documents_Counted=true;
@@ -1492,13 +1522,22 @@ public class Memory_Manager extends AppCompatActivity {
                     asyncTask.execute(WHATSAPP_MEDIA_DOCUMENTS+"/Sent");
                     Sent_Documents_Calculated=true;
 
-                    documents_received_count_TV.setTextSize(10);
-                    documents_received_count_TV.setText(String.valueOf(aLong-2)+" documents");
+                    String count;
+                    if(aLong>2){
+                        count=(aLong-2)+" documents";    //beacause recevied folder has SEND and PRIVATE extra folder
+                    }
+                    else{
+                        count=0+" documents";
+                    }
+
+                    //documents_received_count_TV.setTextSize(10);
+                    documents_received_count_TV.setText(count);
                 }
                 else{
 
-                    sent_documents_count_TV.setTextSize(10);
-                    sent_documents_count_TV.setText(String.valueOf(aLong)+" documents");
+                   // sent_documents_count_TV.setTextSize(10);
+                    String count=aLong+" documents";
+                    sent_documents_count_TV.setText(count);
                     Sent_Documents_Calculated=false;
                     is_Documents_Counted=false;
                     is_Audio_Counted=true;
@@ -1513,13 +1552,22 @@ public class Memory_Manager extends AppCompatActivity {
                     asyncTask.execute(WHATSAPP_MEDIA_AUDIO+"/Sent");
                     Sent_Audio_Calculated=true;
 
-                    audio_received_count_TV.setTextSize(10);
-                    audio_received_count_TV.setText(String.valueOf(aLong-2)+" audios");
+                    String count;
+                    if(aLong>2){
+                        count=(aLong-2)+" audios";    //beacause recevied folder has SEND and PRIVATE extra folder
+                    }
+                    else{
+                        count=0+" audios";
+                    }
+
+                   // audio_received_count_TV.setTextSize(10);
+                    audio_received_count_TV.setText(count);
                 }
                 else{
 
-                    sent_audio_count_TV.setTextSize(10);
-                    sent_audio_count_TV.setText(String.valueOf(aLong)+" audios");
+                   // sent_audio_count_TV.setTextSize(10);
+                    String count=aLong+" audios";
+                    sent_audio_count_TV.setText(count);
                     Sent_Audio_Calculated=false;
 
                     System.out.println("FILES COUNT UPDATED AFTER DELETION");
@@ -1874,12 +1922,12 @@ public class Memory_Manager extends AppCompatActivity {
 
                         total_Media_Size_Range_TV.setText(range);
 
-                        if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
-                        {
+                       // if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
+                      //  {
                             String percent=percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB)+"%";
                             total_Media_Size_TV.setText(percent);
                             Log.d("PER", "PER: "+percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB));
-                        }
+                       // }
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -1937,13 +1985,13 @@ public class Memory_Manager extends AppCompatActivity {
 
                         total_Media_Size_Range_TV.setText(range);
 
-                        if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
-                        {
+                       // if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
+                       // {
 
                             String precent=percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB)+"%";
                             total_Media_Size_TV.setText(precent);
                             Log.d("PER", "PER: "+percent(Total_Swhatsapp_Size_in_MB,Total_Storage_Size_in_MB));
-                        }
+                       // }
                     }
                 } catch (Exception e) {
                     e.printStackTrace();

@@ -150,6 +150,7 @@ public class AppNotice {
         //setMargins(rootLayout,0,0,0,0);
 
 
+
        ok_btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

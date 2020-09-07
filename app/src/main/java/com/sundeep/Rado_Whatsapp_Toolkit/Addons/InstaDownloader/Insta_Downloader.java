@@ -64,6 +64,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySea
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesOverview;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.HtmlParser;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_download_result;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_signin;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
@@ -91,10 +92,12 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
+import java.security.InvalidParameterException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
@@ -1188,107 +1191,86 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 //                String html = doc.toString();
                 String html = result;
 
-                System.out.println("HTML : " + html);
-
-
-                int mainStartIndex = html.indexOf("\"edge_media_to_caption\":");
-                int descriptionStartIndex = html.indexOf("\"text\":", mainStartIndex);
-                descriptionStartIndex += 8;
-                int descriptionEndIndex = html.indexOf("\"", descriptionStartIndex);
-                int usernameRefIndex = html.indexOf("\"edge_media_to_sponsor_user\"");
-                int usernameStartIndex;
-//                if(usernameRefIndex==-1){
-//                    usernameRefIndex=html.length();
-//                }
-                usernameStartIndex = html.indexOf("\"username\":\"", usernameRefIndex);
-                usernameStartIndex += 12;
-                int usernameEndIndex = html.indexOf("\"", usernameStartIndex);
-                int profilePicUrlStartIndex = html.indexOf("\"profile_pic_url\"", usernameRefIndex);
-                profilePicUrlStartIndex += 19;
-                int profilePicUrlEndIndex = html.indexOf("\"", profilePicUrlStartIndex);
-                username = html.substring(usernameStartIndex, usernameEndIndex);
-                if (descriptionStartIndex == 7) {
-                    description = "";
-                } else {
-//                    while(html.charAt(descriptionEndIndex-1)=='\\'){
-//                        descriptionEndIndex = html.indexOf("\"", descriptionEndIndex);
-//                    }
-                    System.out.println("1234_1:"+html.charAt(descriptionEndIndex-1));
-                    System.out.println("1234_2:"+html.charAt(descriptionEndIndex));
-                    System.out.println("1234_3:"+html.charAt(descriptionEndIndex+1));
-                    System.out.println("1234_4:"+html.substring(descriptionStartIndex-100, descriptionEndIndex+1000));
-
-
-                    description = html.substring(descriptionStartIndex, descriptionEndIndex);
-                    //  description=description.replaceAll("\\\\", " \\\\");
-                }
-
-                profilePicUrl = html.substring(profilePicUrlStartIndex, profilePicUrlEndIndex);
-                profilePicUrl = profilePicUrl.replace("\\u0026", "&");
-                System.out.println("username:" + username + " description:" + description + " " + "profilePicUrl:" + profilePicUrl);
-
-                if (validLink_runtimeValidation) {
-                    runOnUiThread(new Runnable() {
-
-                        @Override
-                        public void run() {
-
-                            setDownloadCardData();
-
-                        }
-                    });
-                }
-
-                int htmlLength = html.length();
-                int index;
-                int buffer;
-                String urlImage = null;
-                int image_index = html.indexOf("display_url");
-                if (image_index == -1) {
-                    image_index = htmlLength;
-                }
-                int video_index = html.indexOf("video_url");
-                if (video_index == -1) {
-                    video_index = htmlLength;
-                }
-                if (image_index < video_index) {
-                    index = image_index;
-                    buffer = 13;
-                } else {
-                    index = video_index;
-                    buffer = 11;
-                }
-                Log.d("Error:", String.valueOf(index));
-                while (index < htmlLength) {
-                    index += buffer;
-                    int start = html.indexOf("\"", index);
-                    start += 1;
-                    int end = html.indexOf("\"", start);
-                    urlImage = html.substring(start, end);
-                    urlImage = urlImage.replace("\\u0026", "&");
-                    System.out.println("123456!!" + urlImage);
-                    array.add(urlImage);
-//                        index=html.indexOf("display_url",end);
-                    image_index = html.indexOf("display_url", index);
-                    if (image_index == -1) {
-                        image_index = htmlLength;
-                    }
-                    video_index = html.indexOf("video_url", index);
-                    if (video_index == -1) {
-                        video_index = htmlLength;
-                    }
-                    if (image_index < video_index) {
-                        index = image_index;
-                        buffer = 13;
+                System.out.println("FULL HTML DATA: ");
+                for (int j = 0; j < html.length(); j++) {
+                    if ((j + 3000) < html.length() - 1) {
+                        System.out.println(html.substring(j, j + 3000));
                     } else {
-                        index = video_index;
-                        buffer = 11;
+                        System.out.println(html.substring(j, html.length()));
                     }
-                    Log.d("Error:", String.valueOf(index));
+
+                    j += 3000;
                 }
 
 
-                downloadImagesInArrayList(array);
+                //getData
+
+                boolean isFollowing= false;
+                try {
+                    isFollowing = new HtmlParser().getIsFollowing(html);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    throw new InvalidParameterException("getIsFollowing method exception");
+                }
+
+                if(isFollowing){
+
+                    HashMap<String,String> htmlData=new HtmlParser().getFollowedUserDataAndMediaDescription(html);
+
+                    if(htmlData.get("username")!=null && htmlData.get("profilepicurl")!=null && htmlData.get("description")!=null){
+                        username = htmlData.get("username");
+                        description = htmlData.get("description");
+                        profilePicUrl = htmlData.get("profilepicurl");
+
+                        System.out.println("username:" + username + " description:" + description + " " + "profilePicUrl:" + profilePicUrl);
+
+                    }
+                    else {
+                        showErrorDiolog();
+                        throw new InvalidParameterException("getFollowedUserDataAndMediaDescription returned null values");
+                    }
+
+
+                    if (validLink_runtimeValidation) {
+                        runOnUiThread(new Runnable() {
+
+                            @Override
+                            public void run() {
+
+                                setDownloadCardData();
+
+                            }
+                        });
+                    }
+
+
+                    try {
+                        array=new HtmlParser().getMediaData(html);
+                        downloadImagesInArrayList(array);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        showErrorDiolog();
+                        throw new InvalidParameterException("getMediaData method exception");
+
+                    }
+
+                }
+                else{
+                    //Toast.makeText(getApplicationContext(),"Not following",Toast.LENGTH_LONG).show();
+                    HashMap<String,String> userDetails=new HtmlParser().getUnfollowedUserData(html);
+
+                    if(userDetails.get("username")!=null
+                            && userDetails.get("profilepicurl")!=null
+                            && userDetails.get("fullname")!=null){
+
+                        System.out.println("username: "+userDetails.get("username")+"\n profilepicurl: "+userDetails.get("profilepicurl")+
+                                "\n fullname: "+userDetails.get("fullname"));
+
+                    }
+
+                    }
+
+
 
 
                 return "";
@@ -1333,21 +1315,21 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
             outPutFiles.clear();
 
-            if (imageUrlArray.size() < 3) {
-                if (imageUrlArray.size() == 2 && imageUrlArray.get(1).contains(".mp4")) {
-                    imageUrlArray.remove(0);
-                }
-            } else {
-                imageUrlArray.remove(0);
-                if (imageUrlArray.size() > 0) {   //new if logic
-                    for (int i = 0; i < imageUrlArray.size(); i++) {
-                        if (imageUrlArray.get(i).contains(".mp4")) {
-                            imageUrlArray.remove(i - 1);
-                        }
-                    }
-                }
-
-            }
+//            if (imageUrlArray.size() < 3) {
+//                if (imageUrlArray.size() == 2 && imageUrlArray.get(1).contains(".mp4")) {
+//                    imageUrlArray.remove(0);
+//                }
+//            } else {
+//                imageUrlArray.remove(0);
+//                if (imageUrlArray.size() > 0) {   //new if logic
+//                    for (int i = 0; i < imageUrlArray.size(); i++) {
+//                        if (imageUrlArray.get(i).contains(".mp4")) {
+//                            imageUrlArray.remove(i - 1);
+//                        }
+//                    }
+//                }
+//
+//            }
 
 
             int imageUrlArraySize = imageUrlArray.size();
