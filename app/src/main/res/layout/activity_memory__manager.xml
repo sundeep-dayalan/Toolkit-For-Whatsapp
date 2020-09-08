@@ -83,7 +83,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerHorizontal="true"
                 android:layout_centerVertical="true"
-                android:text=""
+                android:maxLines="1"
                 android:textColor="#000"
                 android:textSize="28dp" />
 
@@ -193,6 +193,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:paddingBottom="10dp"
             android:orientation="vertical">
 
             <androidx.cardview.widget.CardView
@@ -211,6 +212,7 @@
                     android:weightSum="100">
 
                     <RelativeLayout
+                        android:onClick="openPhotos"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="40"
@@ -310,6 +312,7 @@
                                 android:weightSum="6">
 
                                 <LinearLayout
+                                    android:onClick="openPhotos"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center_vertical"
@@ -348,6 +351,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openPhotos"
                                     android:id="@+id/sent_photos_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -396,6 +400,7 @@
                                 android:weightSum="6">
 
                                 <LinearLayout
+                                    android:onClick="openPhotos"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center_vertical"
@@ -434,6 +439,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openPhotos"
                                     android:id="@+id/received_photos_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -478,8 +484,6 @@
                     </RelativeLayout>
 
                 </LinearLayout>
-
-
             </androidx.cardview.widget.CardView>
 
 
@@ -499,6 +503,7 @@
                     android:weightSum="100">
 
                     <RelativeLayout
+                        android:onClick="openVideos"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="40"
@@ -526,7 +531,7 @@
                             <me.grantland.widget.AutofitTextView
                                 android:id="@+id/list_head_videos"
                                 android:layout_width="match_parent"
-                                android:layout_height="0dp"
+                                android:layout_height="wrap_content"
                                 android:layout_marginTop="5dp"
                                 android:layout_marginBottom="5dp"
                                 android:layout_weight="1.2"
@@ -598,6 +603,7 @@
                                 android:weightSum="6">
 
                                 <LinearLayout
+                                    android:onClick="openVideos"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center_vertical"
@@ -636,6 +642,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openVideos"
                                     android:id="@+id/sent_videos_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -684,6 +691,7 @@
                                 android:weightSum="6">
 
                                 <LinearLayout
+                                    android:onClick="openVideos"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center_vertical"
@@ -722,6 +730,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openVideos"
                                     android:id="@+id/received_videos_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -803,6 +812,7 @@
 
 
                         <LinearLayout
+                            android:onClick="openGif"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="5dp"
@@ -886,6 +896,7 @@
                                 android:weightSum="6">
 
                                 <LinearLayout
+                                    android:onClick="openGif"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center_vertical"
@@ -924,6 +935,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openGif"
                                     android:id="@+id/sent_gif_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -972,6 +984,7 @@
                                 android:weightSum="6">
 
                                 <LinearLayout
+                                    android:onClick="openGif"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center_vertical"
@@ -1010,6 +1023,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openGif"
                                     android:id="@+id/received_gif_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -1091,6 +1105,7 @@
 
 
                         <LinearLayout
+                            android:onClick="openDocuments"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="5dp"
@@ -1174,6 +1189,7 @@
                                 android:weightSum="6">
 
                                 <LinearLayout
+                                    android:onClick="openDocuments"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center_vertical"
@@ -1212,6 +1228,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openDocuments"
                                     android:id="@+id/sent_document_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -1270,6 +1287,7 @@
                                     tools:ignore="NestedWeights">
 
                                     <me.grantland.widget.AutofitTextView
+                                        android:onClick="openDocuments"
                                         android:layout_width="wrap_content"
                                         android:layout_height="0dp"
                                         android:layout_gravity="start"
@@ -1298,6 +1316,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openDocuments"
                                     android:id="@+id/received_document_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -1379,6 +1398,7 @@
 
 
                         <LinearLayout
+                            android:onClick="openAudio"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="5dp"
@@ -1462,6 +1482,7 @@
                                 android:weightSum="6">
 
                                 <LinearLayout
+                                    android:onClick="openAudio"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center_vertical"
@@ -1500,6 +1521,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openAudio"
                                     android:id="@+id/sent_audio_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -1548,6 +1570,7 @@
                                 android:weightSum="6">
 
                                 <LinearLayout
+                                    android:onClick="openAudio"
                                     android:layout_width="0dp"
                                     android:layout_height="match_parent"
                                     android:layout_gravity="center_vertical"
@@ -1558,6 +1581,7 @@
                                     tools:ignore="NestedWeights">
 
                                     <me.grantland.widget.AutofitTextView
+
                                         android:layout_width="wrap_content"
                                         android:layout_height="0dp"
                                         android:layout_gravity="start"
@@ -1586,6 +1610,7 @@
                                 </LinearLayout>
 
                                 <me.grantland.widget.AutofitTextView
+                                    android:onClick="openAudio"
                                     android:id="@+id/received_audio_size_TV"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
@@ -1661,6 +1686,7 @@
 
 
                         <LinearLayout
+                            android:onClick="openVoiceNotes"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_marginTop="5dp"
@@ -1780,6 +1806,7 @@
 
 
                         <LinearLayout
+                            android:onClick="openStickers"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_marginTop="5dp"
@@ -1888,44 +1915,41 @@
         </LinearLayout>
     </ScrollView>
 
+
     <RelativeLayout
-        android:id="@+id/delete_popup"
-        android:layout_width="match_parent"
-        android:layout_height="150dp"
+        android:visibility="gone"
+        android:id="@+id/progressBarLayout"
+        android:layout_width="220dp"
+        android:layout_height="80dp"
+        android:background="@drawable/custom_progress_bg"
         android:layout_centerHorizontal="true"
-        android:layout_centerVertical="true"
-        android:layout_marginTop="50dp"
-        android:background="@drawable/delete_popup"
-        android:visibility="gone">
+        android:layout_centerVertical="true">
 
-        <TextView
-            android:id="@+id/delete_popup_cancel"
-            android:layout_width="100dp"
-            android:layout_height="40dp"
+        <com.wang.avi.AVLoadingIndicatorView
+            android:id="@+id/avi"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="23dp"
+            android:layout_marginEnd="20dp"
+            style="@style/AVLoadingIndicatorView"
             android:layout_alignParentLeft="true"
-            android:layout_alignParentBottom="true"
-            android:layout_marginLeft="40dp"
-            android:layout_marginBottom="15dp"
-            android:text="" />
+            android:visibility="visible"
+            app:indicatorName="BallTrianglePathIndicator"
+            app:indicatorColor="#FFFFFF"
+            android:layout_marginStart="25dp"
+            />
 
         <TextView
-            android:id="@+id/delete_popup_agree_and_delete"
-            android:layout_width="150dp"
-            android:layout_height="40dp"
-            android:layout_alignParentRight="true"
-            android:layout_alignParentBottom="true"
-            android:layout_marginRight="40dp"
-            android:layout_marginBottom="15dp"
-            android:text="" />
+            android:layout_toRightOf="@id/avi"
+            android:id="@+id/progress_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Fetching data..."
+            android:textColor="#CFC9C9"
+            android:textSize="18sp"
+            android:layout_marginTop="30dp"/>
     </RelativeLayout>
 
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/header"
-        android:onClick="ScreenShot"
-        android:text="SHOT"
-        android:visibility="gone" />
     <!--    dummy method for demo to take screenshot programatically-->
 
 

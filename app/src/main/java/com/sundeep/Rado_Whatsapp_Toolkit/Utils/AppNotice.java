@@ -1,8 +1,15 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Utils;
 
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,7 +20,11 @@ import android.widget.TextView;
 
 import com.ebanx.swipebtn.OnStateChangeListener;
 import com.ebanx.swipebtn.SwipeButton;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
+
+import java.util.List;
 
 public class AppNotice {
 
@@ -25,6 +36,9 @@ public class AppNotice {
     SwipeButton swipe_to_delete;
     Context context;
 
+    String approachingClass;
+    Activity approachingActivity;
+
      boolean result=false;
 
 
@@ -35,6 +49,14 @@ public class AppNotice {
 
         dialog= new Dialog(context);
         dialog.setContentView(R.layout.app_notice);
+        //dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+
+        //dialog.getWindow().getDecorView().setBackgroundResource(android.R.color.transparent);
+//        WindowManager.LayoutParams lp = dialog.getWindow().getAttributes();
+//        lp.dimAmount = 7f;
+
+       // dialog.getWindow().setDimAmount(52345452);
+
 
         rootLayout=dialog.findViewById(R.id.rootLayout);
         image_card=dialog.findViewById(R.id.image_card);
@@ -64,6 +86,12 @@ public class AppNotice {
             @Override
             public void onClick(View view) {
                 dialog.dismiss();
+
+               /* if(approachingClass!=null){
+                    if (approachingClass.equalsIgnoreCase("memory_manager")){
+                        ((Memory_Manager)approachingActivity).notAgreed_AuthenticationFailed();
+                    }
+                }*/
             }
         });
 
@@ -125,6 +153,8 @@ public class AppNotice {
             @Override
             public void onClick(View view) {
                 dialog.dismiss();
+
+
             }
         });
 
@@ -166,8 +196,11 @@ public class AppNotice {
     }
 
 
-    public void askForConfirmationToDelete()
+    public void askForConfirmationToDelete(Activity activity, String approachingClass)
     {
+
+        this.approachingClass=approachingClass;
+        this.approachingActivity=activity;
 
         image_card.setVisibility(View.VISIBLE);
         image_card.setBackgroundResource(R.drawable.swipte_to_delete_warning_icon);
@@ -182,15 +215,72 @@ public class AppNotice {
             public void onStateChange(boolean active) {
                 if(active){
                     System.out.println("DLETE");
+
+                    if(Constants.isAuthenticationRequiredToDeleteFiles){
+                        PhoneAuthenticationHelper phoneAuthenticationHelper=new PhoneAuthenticationHelper(activity,approachingClass);
+                        phoneAuthenticationHelper.authenticate();
+                    }else{
+                        ((Memory_Manager)activity).deleteRequestedFiles();
+                    }
+
+                    dialog.dismiss();
                 }
                 else {
                     System.out.println("NO DLETE");
+                    dialog.dismiss();
                 }
             }
         });
 
         dialog.show();
     }
+
+    public void showUnfollowedNotice(Activity activity,String username,String realName){
+
+
+        image_card.setVisibility(View.VISIBLE);
+        image_card.setBackgroundResource(R.drawable.not_following_logo_instagram);
+        head.setVisibility(View.VISIBLE);
+        head.setText("This Account is Private");
+        message.setVisibility(View.VISIBLE);
+         message.setText("Follow "+realName+" ("+username+") "+"account to see their photos and videos.");
+        ok_btn.setVisibility(View.VISIBLE);
+        ok_btn.setText("Follow");
+        cancel_btn.setVisibility(View.GONE);
+
+        //setMargins(rootLayout,0,0,0,0);
+
+
+
+        ok_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                final String appLink = "http://instagram.com/_u/" + username;
+                final String webLink = "http://instagram.com/" + username;
+
+                Uri uri = Uri.parse(appLink);
+                Intent insta = new Intent(Intent.ACTION_VIEW, uri);
+                insta.setPackage("com.instagram.android");
+
+                if (isIntentAvailable(activity, insta)) {
+                    activity.startActivity(insta);
+                } else {
+                    activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(webLink)));
+                }
+
+            }
+        });
+
+        dialog.show();
+
+    }
+
+    private boolean isIntentAvailable(Context ctx, Intent intent) {
+        final PackageManager packageManager = ctx.getPackageManager();
+        List<ResolveInfo> list = packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY);
+        return list.size() > 0;
+    }
+
 
     private void setMargins(View view, int left, int top, int right, int bottom) {
         if (view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {

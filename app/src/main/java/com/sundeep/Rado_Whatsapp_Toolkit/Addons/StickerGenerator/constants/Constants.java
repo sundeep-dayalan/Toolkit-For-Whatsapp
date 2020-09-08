@@ -82,5 +82,7 @@ public class Constants {
 
   public static boolean isAuthenticationRequiredToDeleteFiles=true;
 
+  public static String approachingClassForConfirmToDelete_MEMORY_MANAGER="memory_manager";
+
 
 }

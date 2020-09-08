@@ -48,9 +48,18 @@ public class HtmlParser {
                     JSONObject root = new JSONObject(html);
                     JSONObject graphql = root.getJSONObject("graphql");
                     JSONObject shortcodeMedia = graphql.getJSONObject("shortcode_media");
-                    String productType=shortcodeMedia.getString("product_type");
-                    if(productType.equalsIgnoreCase("igtv")){
-                        description=shortcodeMedia.getString("title");
+                    if(shortcodeMedia.has("product_type")){
+                        String productType=shortcodeMedia.getString("product_type");
+                        if(productType.equalsIgnoreCase("igtv")){
+                            description=shortcodeMedia.getString("title");
+
+                        } else{
+                            JSONObject edge_media_to_caption = shortcodeMedia.getJSONObject("edge_media_to_caption");
+                            JSONArray edgesOfMediaToCaption = edge_media_to_caption.getJSONArray("edges");
+                            JSONObject edgeObject = edgesOfMediaToCaption.getJSONObject(0);
+                            JSONObject node = edgeObject.getJSONObject("node");
+                            description = node.getString("text");
+                        }
                     }
                     else{
                         JSONObject edge_media_to_caption = shortcodeMedia.getJSONObject("edge_media_to_caption");

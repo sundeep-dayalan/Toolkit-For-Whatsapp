@@ -61,6 +61,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.SearchDataHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.StorySuggestions;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesOverview;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
@@ -703,7 +704,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     }
 
 
-    public void download() throws JSONException {
+    public void download() throws JSONException, IOException {
 
         if (link_edit_text.getText().toString().trim().equals("")) {
             Toast.makeText(getApplicationContext(), "Please provide URL", Toast.LENGTH_LONG).show();
@@ -718,8 +719,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             }
 
 
-            if (DownloadRecords.new_getLocalFileAvailability(link_edit_text.getText().toString())) {
+            if (DownloadRecords.isAlreadyDownloaded(link_edit_text.getText().toString())) {
                 try {
+
+                    System.out.println("Already downloaded link - getting details " );
                     getDetails details = new getDetails();
                     details.execute();
                     showPasteURLLayout(false);
@@ -734,6 +737,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             } else {
 
                 isAlreadyAvailable = false;
+
+                System.out.println("Not Already downloaded link - downloading " );
 
                 try {
                     downloadVideo(link_edit_text.getText().toString());
@@ -1266,6 +1271,18 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         System.out.println("username: "+userDetails.get("username")+"\n profilepicurl: "+userDetails.get("profilepicurl")+
                                 "\n fullname: "+userDetails.get("fullname"));
 
+
+                        runOnUiThread(() -> {
+                            AppNotice notice=new AppNotice(Insta_Downloader.this);
+                            notice.setCancelable(true);
+                            notice.setGravityCenter();
+                            notice.showUnfollowedNotice(
+                                    Insta_Downloader.this,
+                                    userDetails.get("username"),
+                                    userDetails.get("fullname"));
+                        });
+
+
                     }
 
                     }
@@ -1555,6 +1572,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 videoDownloadComplete(FilePath);
 
             } catch (Exception e) {
+                e.printStackTrace();
                 System.out.println("Error in fetched details from JSON: " + e);
                 showErrorDiolog();
             }

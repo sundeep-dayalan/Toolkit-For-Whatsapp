@@ -428,14 +428,16 @@ public class HomeActivity extends AppCompatActivity
 
     public void goToMemoryManager(View view) {
         Intent intent = new Intent(HomeActivity.this, Memory_Manager.class);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             ActivityOptionsCompat options = ActivityOptionsCompat.
                     makeSceneTransitionAnimation(this, memory_guage, "gauge_transition");
             startActivity(intent, options.toBundle());
         }
         else {
             startActivity(intent);
-        }
+        }*/
+
+        startActivity(intent);
     }
 
     public void openPhotoEditor(View view) {

@@ -211,43 +211,7 @@ public class DownloadRecords {
 
     }
 
-    public static String isAlreadyDownloaded(String url) throws JSONException, IOException {
 
-       String  result="null";
-
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-        int available_records=Whole_obj.getJSONArray("records").length();
-        JSONArray records_arr= Whole_obj.getJSONArray("records");
-        JSONObject arr=null;
-
-        for(int i=0;i<available_records;i++)
-        {
-            arr = records_arr.getJSONObject(i);
-
-            if(arr.getString("url").contains(url))
-            {
-                System.out.println("FOUND "+i);
-                if(arr.getString("path").equals("null"))
-                {
-                    result="null";
-                    System.out.println("FALSE "+i);
-
-                }
-                else{
-                    result=arr.getString("path");
-                    System.out.println("TRUE "+i);
-                    break;
-
-                }
-            }
-
-
-
-        }
-
-        return result;
-
-    }
 
 
 
@@ -562,6 +526,62 @@ public class DownloadRecords {
     }
 
 
+//    public static void new_updateRecords() throws JSONException, IOException {
+//
+//        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+//        int available_records=Whole_obj.getJSONArray("records").length();
+//        JSONArray records_arr= Whole_obj.getJSONArray("records");
+//        JSONObject arr=null;
+//        int position=0;
+//        boolean found=false;
+//        boolean remove=false;
+//
+//
+//        for (int i=0 ; i <available_records ; i++)
+//        {
+//            arr = records_arr.getJSONObject(i);
+//
+//            JSONArray paths=arr.getJSONArray("paths");
+//
+//            if(paths.length()!=0)
+//            {
+//                for(int j=0;j<paths.length();j++)
+//                {
+//                    File file=new File(paths.get(j).toString());
+//
+//                    if(!file.exists()){
+//                        found=true;
+//                        remove=true;
+//                        position=i;
+//                    }
+//                }
+//            }
+//
+//
+//            if(found)
+//            {
+//                arr.put("isValid",false);
+//                found=false;
+//            }
+//
+//        }
+//
+//        if(remove)
+//        {
+//            records_arr.remove(position);
+//        }
+//
+//        File file;
+//        file=new File(FILE_LOCATION+"records.json");
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
+//
+//    }
+
     public static void new_updateRecords() throws JSONException, IOException {
 
         JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
@@ -573,7 +593,7 @@ public class DownloadRecords {
         boolean remove=false;
 
 
-        for (int i=0 ; i <available_records ; i++)
+        for (int i=available_records-1 ; i >=0 ; i--)
         {
             arr = records_arr.getJSONObject(i);
 
@@ -596,16 +616,17 @@ public class DownloadRecords {
 
             if(found)
             {
-                arr.put("isValid",false);
+                //arr.put("isValid",false);
+                records_arr.remove(position);
                 found=false;
             }
 
         }
 
-        if(remove)
-        {
-            records_arr.remove(position);
-        }
+//        if(remove)
+//        {
+//            records_arr.remove(position);
+//        }
 
         File file;
         file=new File(FILE_LOCATION+"records.json");
@@ -618,7 +639,63 @@ public class DownloadRecords {
 
     }
 
+    public static Boolean isAlreadyDownloaded(String url) throws JSONException, IOException {
 
+        boolean  result=false;
+        boolean  isUrlAlreadyDownloaded=false;
+        boolean  hasLocalFiles=true;
+
+        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        int available_records=Whole_obj.getJSONArray("records").length();
+        JSONArray records_arr= Whole_obj.getJSONArray("records");
+        JSONObject arr=null;
+
+        for(int i=0;i<available_records;i++)
+        {
+            arr = records_arr.getJSONObject(i);
+
+            if(arr.getString("url").contains(url) && (boolean)arr.get("isValid"))
+            {
+                isUrlAlreadyDownloaded=true;
+
+                JSONArray paths=arr.getJSONArray("paths");
+
+                if(paths.length()!=0)
+                {
+                    for(int j=0;j<paths.length();j++)
+                    {
+                        File file=new File(paths.get(j).toString());
+
+                        if(!file.exists()){
+                            System.out.println("File not found: "+file.getAbsolutePath());
+                            hasLocalFiles=false;
+                        }
+                    }
+                }
+            }
+
+
+
+
+        }
+
+        if(isUrlAlreadyDownloaded && hasLocalFiles){
+            result=true;
+            System.out.println("Already downloaded link");
+        }
+        else{
+            result=false;
+            System.out.println("Already downloaded link isUrlAlreadyDownloaded: "+isUrlAlreadyDownloaded+" hasLocalFiles: "+hasLocalFiles);
+        }
+
+        return result;
+
+    }
+
+
+
+
+    //old method for isAlreadyDownloaded
 
     public static boolean new_getLocalFileAvailability(String url) throws JSONException {
 
@@ -646,6 +723,8 @@ public class DownloadRecords {
         return result;
 
     }
+
+
 
 
 

@@ -9,8 +9,10 @@ import android.content.Intent;
 import android.media.AudioAttributes;
 import android.media.RingtoneManager;
 import android.net.Uri;
+import android.os.Environment;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.core.app.NotificationCompat;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
@@ -22,6 +24,11 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Random;
 
@@ -43,12 +50,14 @@ public class RemainderWorker extends Worker {
     String NOTIFICATION_WORK = "appName_notification_work";
     String NOTIFICATION_NAME = "appName";
     String NOTIFICATION_CHANNEL = "appName_channel_01";
+    String filename= Environment.getExternalStorageDirectory() + "/Rado/timestamp.txt";
 
     public RemainderWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
         super(context, workerParams);
     }
 
 
+    @RequiresApi(api = O)
     @NonNull
     @Override
     public Result doWork() {
@@ -56,6 +65,12 @@ public class RemainderWorker extends Worker {
         String workId=getId().toString();
 
         System.out.println("doWork"+workId);
+
+        try {
+            writeBroadcasterTimestamp();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         //sendNotification("","","");
 
@@ -93,6 +108,25 @@ public class RemainderWorker extends Worker {
 
         return success();
 
+    }
+
+    @RequiresApi(api = O)
+    void writeBroadcasterTimestamp(){
+        try {
+            File myObj = new File(filename);
+            if (!myObj.exists()) {
+                myObj.createNewFile();
+            }
+            FileWriter myWriter = new FileWriter(filename,true);
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss");
+            LocalDateTime now = LocalDateTime.now();
+            myWriter.write(dtf.format(now)+"\n");
+            myWriter.close();
+            System.out.println("Successfully wrote to the file.");
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
     }
 
 

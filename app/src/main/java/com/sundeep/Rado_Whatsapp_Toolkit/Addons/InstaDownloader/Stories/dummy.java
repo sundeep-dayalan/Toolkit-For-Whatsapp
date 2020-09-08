@@ -12,15 +12,18 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.graphics.Bitmap;
 import android.hardware.fingerprint.FingerprintManager;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
+import android.view.animation.TranslateAnimation;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TextView;
@@ -47,13 +50,16 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.dummy_NotificationPublisher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PhoneAuthenticationHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PowerSaverHelper_Doze;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 import org.json.JSONException;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -177,7 +183,10 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         Button biometricLoginButton = findViewById(R.id.biometric_login);
         biometricLoginButton.setOnClickListener(view -> {
             //biometricPrompt.authenticate(promptInfo);             abcd
-            authenticate();
+            //authenticate();
+
+            //PhoneAuthenticationHelper phoneAuthenticationHelper=new PhoneAuthenticationHelper(this);
+           // phoneAuthenticationHelper.authenticate();
         });
 
 
@@ -325,18 +334,18 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
         AppNotice notice=new AppNotice(dummy.this);
         //  notice.setGravityBottomHorizontal();
-        notice.setCancelable(false);
+        notice.setCancelable(true);
          // notice.showToast();
 
-          if(notice.showToast()){
-              System.out.println("passed");
-          }
-          else{
-              System.out.println("failed");
-          }
+//          if(notice.showToast()){
+//              System.out.println("passed");
+//          }
+//          else{
+//              System.out.println("failed");
+//          }
         notice.setGravityCenter();
 
-        notice.askForConfirmationToDelete();
+        notice.showUnfollowedNotice(dummy.this,"jyanthi_rajkumar","Jayanthi");
        // notice.showSuccessPopup("Login successful",getString(R.string.insta_login_successful));
 
 
@@ -546,11 +555,11 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
             if (resultCode == RESULT_OK) {
                 //use the key for the actual authentication flow
-                Toast.makeText(this,"Success",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,"FF- Success",Toast.LENGTH_SHORT).show();
             } else {
                 // The user canceled or didn’t complete the lock screen
                 // operation. Go to error/cancellation flow.
-                Toast.makeText(this,"Failure",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,"FF- Failure",Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -560,10 +569,60 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
 
     //new auth
+//
+//    TranslateAnimation anim1 = new TranslateAnimation(0, 0, 900, 0);
+//        anim1.setDuration(200);
+//        progres_layout.setAnimation(anim1);
 
 
+    public void ScreenShot(View view) throws IOException {
 
+      /*  try
+        {
+            root_layout.setDrawingCacheEnabled(true);
 
+            root_layout.buildDrawingCache();
+
+            Bitmap bitmap = root_layout.getDrawingCache();
+
+            // Bitmap bitmap = Bitmap.createBitmap(root_layout.getWidth(), root_layout.getHeight(), Bitmap.Config.ARGB_8888);
+            //  Bitmap bitmap = Bitmap.createBitmap(root_layout.getDrawingCache());
+//        Canvas canvas = new Canvas(bitmap);
+//        root_layout.draw(canvas);
+
+            File tempDir= Environment.getExternalStorageDirectory();
+            tempDir=new File(tempDir.getAbsolutePath()+"/Rado/");
+            if(tempDir.exists())
+            {
+
+            }
+            else{
+                tempDir.mkdir();
+            }
+
+            File tempFile = File.createTempFile("temp", ".jpg", tempDir);
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+            byte[] bitmapData = bytes.toByteArray();
+
+            //write the bytes in file
+            FileOutputStream fos = new FileOutputStream(tempFile);
+            fos.write(bitmapData);
+            fos.flush();
+            fos.close();
+
+            Uri uri = Uri.fromFile(tempFile);
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("image/*");
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Star App");
+            shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+            startActivity(Intent.createChooser(shareIntent, "hello hello"));
+        }catch (Exception e){
+            Log.d("SCREEN", "ScreenShot: "+e);
+
+        }*/
+
+    }
 
 
 
