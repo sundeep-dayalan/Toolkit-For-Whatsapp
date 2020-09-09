@@ -1061,15 +1061,15 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     }
 
     public void viewProfile(View view) {
-        final String[] Options = {"View profile", "Logout"};
+        final String[] Options = {"View profile", "Logout","My Downloads"};
         AlertDialog.Builder window;
 
         window = new AlertDialog.Builder(this);
         // window.setTitle("Pick a color");
         window.setItems(Options, new DialogInterface.OnClickListener() {
             @Override
-            public void onClick(DialogInterface dialog, int which) {
-                if (which == 0) {
+            public void onClick(DialogInterface dialog, int position) {
+                if (position == 0) {
                     Toast.makeText(getApplicationContext(), "View Profile", Toast.LENGTH_LONG).show();
 
                     String intentURL = "https://www.instagram.com/_u/" + presentUserName;
@@ -1087,10 +1087,16 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     }
 
 
-                } else if (which == 1) {
+                } else if (position == 1) {
                     // Toast.makeText(getApplicationContext(), "Log out", Toast.LENGTH_LONG).show();
                     logoutUser();
 
+                }
+                else if (position == 2) {
+                    Intent in = new Intent(Insta_Downloader.this, ViewFiles_GridView.class);
+                    in.putExtra("title", "DOWNLOADS");
+                    in.putExtra("path", Constants.INSTA_DOWNLOADS_FILES_PATH);
+                    startActivity(in);
                 }
             }
         });

@@ -663,7 +663,7 @@
             android:layout_width="80dp"
             android:layout_height="80dp"
             android:layout_centerHorizontal="true"
-            android:background="@drawable/no_internet"/>
+            android:background="@drawable/no_network_instadownloader"/>
 
         <TextView
             android:id="@+id/no_internet_desc"
@@ -673,7 +673,7 @@
             android:text="No Internet Connection"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="20dp"
-            android:textColor="#D8CFCF"
+            android:textColor="#8A8080"
             android:textSize="18sp"/>
 
     </RelativeLayout>

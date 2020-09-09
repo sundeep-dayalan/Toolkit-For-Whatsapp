@@ -1091,7 +1091,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
           //new logic
         for (int i=both.size()-1;i>=0;i--)
         {
- 
+
             for(int j=0;j<list.size();j++){
                 System.out.println("ITERATION: i="+i+" j="+j);
                 if(new File(list.get(j)).getName().equalsIgnoreCase(both.get(i).getName())){
