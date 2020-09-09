@@ -9,7 +9,9 @@ import android.content.Intent;
 import android.media.AudioAttributes;
 import android.media.RingtoneManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Environment;
+import android.os.PowerManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
@@ -52,8 +54,12 @@ public class RemainderWorker extends Worker {
     String NOTIFICATION_CHANNEL = "appName_channel_01";
     String filename= Environment.getExternalStorageDirectory() + "/Rado/timestamp.txt";
 
+    Context mContext;
+
     public RemainderWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
+
         super(context, workerParams);
+        mContext=context;
     }
 
 
@@ -72,9 +78,25 @@ public class RemainderWorker extends Worker {
             e.printStackTrace();
         }
 
-        //sendNotification("","","");
+        sendNotification("","CRADO_TEST","");
 
-       try {
+        try {
+            PowerManager pm = (PowerManager) mContext.getSystemService(Context.POWER_SERVICE);
+
+            boolean isScreenOn = Build.VERSION.SDK_INT >= 20 ? pm.isInteractive() : pm.isScreenOn(); // check if screen is on
+            if (!isScreenOn) {
+                PowerManager.WakeLock wl = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK | PowerManager.ACQUIRE_CAUSES_WAKEUP, "myApp:notificationLock");
+                wl.acquire(3000); //set your time in milliseconds
+            }
+        } catch (Exception e) {
+            System.out.println("Error in PowerManager");
+            e.printStackTrace();
+        }
+
+
+
+
+     /*  try {
         JSONObject broadcastObj= Broadcaster_JSON.getBroadcastObjUsingReminderWorkId(workId);
         System.out.println("JSON::"+broadcastObj.toString());
         String broadcastId=broadcastObj.getString("id");
@@ -100,7 +122,7 @@ public class RemainderWorker extends Worker {
         } catch (JSONException e) {
             e.printStackTrace();
         }
-
+*/
 
 
 
@@ -179,6 +201,7 @@ public class RemainderWorker extends Worker {
                 .setContentTitle("Broadcast !").setContentText("You have broadcast pending to be sent:"+broadcastName)
                 .setPriority(PRIORITY_MAX)
                 .addAction(openAction)
+//                .setCategory(NotificationCompat.CATEGORY_CALL)  //newly added
                 .setAutoCancel(true)
                 .addAction(R.drawable.ic_done_white, "Share", pShareBroadcast)
                 .setDefaults(DEFAULT_ALL).setContentIntent(pendingIntent).setAutoCancel(true);

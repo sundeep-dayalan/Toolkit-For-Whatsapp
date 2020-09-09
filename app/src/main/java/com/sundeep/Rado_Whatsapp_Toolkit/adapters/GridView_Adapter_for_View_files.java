@@ -58,6 +58,9 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
     public GridView_Adapter_for_View_files(ArrayList<File> files, ViewFiles_GridView viewFilesContext) {
 //        this.files = files;
 //        files_arr_static=files;
+
+
+        System.out.println("Received files in Adapter: "+files.size());
         this.new_file_list=files;
         new_file_list_static=files;
         this.viewFilesContext=viewFilesContext;
@@ -81,6 +84,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
 
 
         String file_path=new_file_list.get(i).getAbsolutePath();
+        System.out.println("Processing item in adapter file path: "+file_path);
 //        Random rnd = new Random();
 //        int currentColor = Color.argb(255, rnd.nextInt(256), rnd.nextInt(256), rnd.nextInt(256));
 //        myViewHolder.parent.setBackgroundColor(currentColor);
@@ -327,6 +331,8 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
                    else {
                       viewFilesContext.menu_selected_count_TV.setText(selectedItems.size()+" items");
                    }
+
+                   isSelectAll=false;
 
                    System.out.println("Removed: Pos="+myViewHolder.getAdapterPosition()+" "+myViewHolder.name.getText().toString());
                }

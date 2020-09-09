@@ -1047,6 +1047,9 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
     public void deleteFiles(ArrayList<String> list)
     {
+
+
+
         for (int i=0;i<list.size();i++)
         {
             File file=new File(list.get(i));
@@ -1058,6 +1061,8 @@ public class ViewFiles_GridView extends AppCompatActivity {
             }
 
         }
+
+        System.out.println("Files selected to delete: "+list);
 
         if(list.size()==1)
         {
@@ -1071,9 +1076,9 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         //Toast.makeText(getApplicationContext(),"Deleted "+list.size()+" items",Toast.LENGTH_SHORT).show();
 
-       // System.out.println("Both SIze 1 "+both.size());
+        System.out.println("Both SIze  "+both.size());
 
-                for (int i=0;i<both.size();i++)
+       /*   for (int i=0;i<both.size();i++)
         {
             if(list.contains(both.get(i).getAbsolutePath()))
             {
@@ -1081,7 +1086,26 @@ public class ViewFiles_GridView extends AppCompatActivity {
                 both.remove(i);
             }
 
+        }*/
+
+          //new logic
+        for (int i=both.size()-1;i>=0;i--)
+        {
+ 
+            for(int j=0;j<list.size();j++){
+                System.out.println("ITERATION: i="+i+" j="+j);
+                if(new File(list.get(j)).getName().equalsIgnoreCase(both.get(i).getName())){
+                    both.remove(i);
+
+                    System.out.println("FOUND FFF"+i);
+                    break;
+                }
+
+            }
+
         }
+
+        System.out.println("After Both SIze  "+both.size()+"\n"+both);
 
                 if(GridView_Adapter_for_View_files.isSelectAll)
                 {
