@@ -922,6 +922,7 @@ public class PhotoEditor implements BrushViewChangeListener {
                             return null;
                         } catch (Exception e) {
                             e.printStackTrace();
+                            file.delete();
                             Log.d(TAG, "Failed to save File");
                             return e;
                         }

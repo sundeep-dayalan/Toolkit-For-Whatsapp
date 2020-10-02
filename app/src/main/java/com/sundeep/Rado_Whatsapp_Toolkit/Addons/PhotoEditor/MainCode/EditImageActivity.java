@@ -6,10 +6,12 @@ import android.content.ContentResolver;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -64,9 +66,11 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 import com.wang.avi.AVLoadingIndicatorView;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.text.DecimalFormat;
 
 public class EditImageActivity extends BaseActivity implements OnPhotoEditorListener,
         View.OnClickListener,
@@ -947,9 +951,11 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
                         if(addingImageLayer)
                         {
-                            addingImageLayer=false;
+
                             Bitmap addBitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), data.getData());
-                            mPhotoEditor.addImage(addBitmap);
+
+                            CompressAndSetImage compressAndSetImage=new CompressAndSetImage();
+                            compressAndSetImage.execute(addBitmap);
 
                             Log.d("LAYER_IMAGE_SET_SUCCESS", "success");
                         }
@@ -958,7 +964,26 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                             mPhotoEditor.clearAllViews();
                             Uri uri = data.getData();
                             Bitmap bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), uri);
-                            mPhotoEditorView.getSource().setImageBitmap(bitmap);
+
+
+                            showProgressDiolog();
+                            messageProgressDiolog("Processing...");
+
+                            CompressAndSetImage compressAndSetImage=new CompressAndSetImage();
+                            compressAndSetImage.execute(bitmap);
+
+//                            System.out.println("ORIGINAL SIZE: "+
+//                                    convertToStringRepresentation((long)byteSizeOf(bitmap)));
+//                           // compressImage(bitmap);
+//                            Bitmap compressedBitmap=getResizedBitmap(bitmap,1000);
+//                            System.out.println("COMPRESSED SIZE: "+
+//                                    convertToStringRepresentation((long)byteSizeOf(compressedBitmap)));
+//
+//
+//                            mPhotoEditorView.getSource().setImageBitmap(compressedBitmap);
+
+
+
                             //pngBackground.setImageResource(0);
 
                             //new
@@ -1025,6 +1050,142 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         if (isGranted) {
             saveImage();
         }
+    }
+
+    private class CompressAndSetImage extends AsyncTask<Bitmap, String, Bitmap> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            runOnUiThread(() -> {
+
+                showProgressDiolog();
+                messageProgressDiolog("Processing...");
+
+            });
+
+
+        }
+
+        @Override
+        protected Bitmap doInBackground(Bitmap... bitmaps) {
+
+            Bitmap receivedBitmap =bitmaps[0];
+
+            System.out.println("ORIGINAL SIZE: "+
+                    convertToStringRepresentation((long)byteSizeOf(receivedBitmap)/1024));
+            // compressImage(bitmap);
+            //Bitmap compressedBitmap=receivedBitmap;
+            Bitmap compressedBitmap=getResizedBitmap(receivedBitmap,1000);
+            System.out.println("COMPRESSED SIZE: "+
+                    convertToStringRepresentation((long)byteSizeOf(compressedBitmap)/1024));
+
+            return compressedBitmap;
+
+        }
+
+        @Override
+        protected void onPostExecute(Bitmap compressedBitmap) {
+            super.onPostExecute(compressedBitmap);
+
+
+            if(addingImageLayer){
+                mPhotoEditor.addImage(compressedBitmap);
+                addingImageLayer=false;
+            }
+            else{
+                mPhotoEditorView.getSource().setImageBitmap(compressedBitmap);
+            }
+
+
+            runOnUiThread(() -> {
+
+                dismissProgressDiolog();
+
+            });
+
+
+        }
+    }
+
+    private Bitmap compressImage(Bitmap image) {
+
+        System.out.println("ORIGINAL SIZE: "+byteSizeOf(image));
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        image.compress(Bitmap.CompressFormat.JPEG, 90, baos);//Compression quality, here 100 means no compression, the storage of compressed data to baos
+        int options = 90;
+        while (baos.toByteArray().length / 1024 > 400) {  //Loop if compressed picture is greater than 400kb, than to compression
+            System.out.println("Compressing Image: baos.toByteArray().length :----------------"+baos.toByteArray().length );
+            baos.reset();//Reset baos is empty baos
+            image.compress(Bitmap.CompressFormat.JPEG, options, baos);//The compression options%, storing the compressed data to the baos
+            options -= 10;//Every time reduced by 10
+        }
+        ByteArrayInputStream isBm = new ByteArrayInputStream(baos.toByteArray());//The storage of compressed data in the baos to ByteArrayInputStream
+        Bitmap bitmap = BitmapFactory.decodeStream(isBm, null, null);//The ByteArrayInputStream data generation
+        System.out.println("COMPRESSED SIZE: "+byteSizeOf(bitmap));
+        return bitmap;
+    }
+
+    public Bitmap getResizedBitmap(Bitmap image, int maxSize) {
+        int width = image.getWidth();
+        int height = image.getHeight();
+
+        float bitmapRatio = (float)width / (float) height;
+        if (bitmapRatio > 1) {
+            width = maxSize;
+            height = (int) (width / bitmapRatio);
+        } else {
+            height = maxSize;
+            width = (int) (height * bitmapRatio);
+        }
+        return Bitmap.createScaledBitmap(image, width, height, true);
+    }
+
+    public   int byteSizeOf(Bitmap data) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.HONEYCOMB_MR1) {
+            return data.getRowBytes() * data.getHeight();
+        } else if (Build.VERSION.SDK_INT<Build.VERSION_CODES.KITKAT){
+            return data.getByteCount();
+        } else{
+            return data.getAllocationByteCount();
+        }
+    }
+
+    public String convertToStringRepresentation(final long value) {
+
+        long K = 1024;
+        final long M = K * K;
+        final long G = M * K;
+        final long T = G * K;
+        final long[] dividers = new long[]{T, G, M, K, 1};
+        final String[] units = new String[]{"TB", "GB", "MB", "KB", "B"};
+        if (value < 1)
+            return "Empty";
+        String result = null;
+        for (int i = 0; i < dividers.length; i++) {
+            final long divider = dividers[i];
+            if (value >= divider) {
+                result = format(value, divider, units[i]);
+                break;
+            }
+        }
+
+        if (result == null) {
+            result = "Empty";
+            System.out.println("Error in convertToStringRepresentation");
+        }
+
+        return result;
+    }
+
+    private String format(final long value,
+                          final long divider,
+                          final String unit) {
+        final double result =
+                divider > 1 ? (double) value / (double) divider : (double) value;
+
+
+        return new DecimalFormat("#,##0.#").format(result) + " " + unit;
     }
 
     private void showSaveDialog() {
