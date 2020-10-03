@@ -1459,12 +1459,37 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         }
         else {
 
-            mPhotoEditor.clearAllViews();
+
+            alertAndClearAllViews();
 
         }
       //
 
 
+
+    }
+
+    private void alertAndClearAllViews() {
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(EditImageActivity.this);
+        builder.setTitle("Revert changes")
+                .setMessage("Are you sure, you want to undo all changes?")
+                .setCancelable(true)
+                .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        mPhotoEditor.clearAllViews();
+                    }
+                })
+                .setNegativeButton("No", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                    }
+                });
+
+        AlertDialog dialog  = builder.create();
+        dialog.show();
 
     }
 

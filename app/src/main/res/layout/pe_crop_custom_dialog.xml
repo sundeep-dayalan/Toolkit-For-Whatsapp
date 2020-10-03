@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="#B3989898"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
+
+    <com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.CropIwaView
+        android:id="@+id/crop_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:ci_dynamic_aspect_ratio="true"
+        android:layout_above="@id/crop_options"
+        android:layout_margin="5dp"
+        />
+
+    <com.yarolegovich.mp.MaterialPreferenceScreen
+        android:layout_above="@id/crop_toolbar"
+        android:id="@+id/crop_options"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <include layout="@layout/crp_pref_card_crop_mode" />
+    </com.yarolegovich.mp.MaterialPreferenceScreen>
+
+    <LinearLayout
+        android:id="@+id/crop_toolbar"
+        android:layout_alignParentBottom="true"
+        android:layout_gravity="center_horizontal"
+        android:layout_centerHorizontal="true"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/rotate_image"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/rotate"/>
+        <TextView
+            android:id="@+id/flip_vertical"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/flip_ver"/>
+        <TextView
+            android:id="@+id/flip_horizontal"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/flip_hori"/>
+
+        <Button
+            android:id="@+id/btn_crop"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text="Crop"
+            />
+
+    </LinearLayout>
+
+
+
+
+</RelativeLayout>

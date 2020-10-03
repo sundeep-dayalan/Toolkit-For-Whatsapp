@@ -43,6 +43,7 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
             context.startActivity(in);
         }
         else{
+
             Intent in=new Intent(context,EditImageActivity.class);
             in.setData(croppedImageUri);
             in.putExtra("IDENTIFIER",CropActivity.identifier_data);
