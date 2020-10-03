@@ -30,7 +30,9 @@ public class CropActivity extends AppCompatActivity {
     private TextView  rotateImage,flipHorizontal,flipVertical;
     private TextView freeHandCrop;
     String IDENTIFIER="IDENTIFIER";
-    public static String identifier_data;
+    public String identifier_data;
+
+    public   String identifier_data_1;
 
 
 

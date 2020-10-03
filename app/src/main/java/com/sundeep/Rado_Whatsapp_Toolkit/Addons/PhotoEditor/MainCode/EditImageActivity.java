@@ -2,18 +2,22 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.Dialog;
 import android.content.ContentResolver;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.provider.MediaStore;
 
 import androidx.annotation.NonNull;
@@ -28,6 +32,7 @@ import android.transition.ChangeBounds;
 import android.transition.TransitionManager;
 import android.util.Log;
 import android.view.View;
+import android.view.Window;
 import android.view.animation.Animation;
 import android.view.animation.AnticipateOvershootInterpolator;
 import android.view.animation.TranslateAnimation;
@@ -46,6 +51,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.Crop_Adjust_BOTTOM_FRAGMENT;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.CropIwaView;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.image.CropIwaResultReceiver;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.config.CropViewConfigurator;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.base.BaseActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.filters.FilterListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.filters.FilterViewAdapter;
@@ -65,6 +73,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Const
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 import com.wang.avi.AVLoadingIndicatorView;
+import com.yarolegovich.mp.MaterialPreferenceScreen;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -76,8 +85,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         View.OnClickListener,
         PropertiesBSFragment.Properties,
         EmojiBSFragment.EmojiListener,
-        StickerBSFragment.StickerListener, EditingToolsAdapter.OnItemSelected, FilterListener {
-
+        StickerBSFragment.StickerListener, EditingToolsAdapter.OnItemSelected, FilterListener, CropIwaResultReceiver.Listener {
+    private CropIwaResultReceiver cropResultReceiver;
     private static final String TAG = EditImageActivity.class.getSimpleName();
     public static final String FILE_PROVIDER_AUTHORITY = "com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.fileprovider";
     private static final int CAMERA_REQUEST = 52;
@@ -145,6 +154,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     @Nullable
     @VisibleForTesting
     Uri mSaveImageUri;
+
+    Bitmap compressedImageBitmap;
 
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -288,6 +299,9 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         }
 
 
+        cropResultReceiver = new CropIwaResultReceiver();
+        cropResultReceiver.setListener(this);
+        cropResultReceiver.register(this);
 
 
 
@@ -662,6 +676,10 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 mPhotoEditor.redo();
                 break;
 
+//            case R.id.imgCrop:
+//                enableCropDialog();
+//                break;
+
 //            case R.id.imgSave:
 //                saveImage();
 //                break;
@@ -692,6 +710,96 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 //                //newcode
 //                break;
         }
+    }
+
+
+    // new crop diolog functionality -Rathish
+    public void enableCropDialog(View v){
+        System.out.println("Crop Clicked");
+        final Dialog dialog=new Dialog(this,android.R.style.Theme_Light_NoTitleBar_Fullscreen);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.pe_crop_custom_dialog);
+
+//        TextView text = (TextView) dialog.findViewById(R.id.text_dialog);
+//        text.setText(msg);
+
+        CropIwaView cropView = (CropIwaView) dialog.findViewById(R.id.crop_view);
+      //  cropView.setImageUri(Uri.fromFile(new File(Environment.getExternalStorageDirectory()+"/Temp/jpeg.jpeg")));
+//        cropView.setImageUri(Uri.parse("android.resource://"+this.getPackageName()+"/"+mPhotoEditorView.getSource().getDrawable().getBitmap()));
+      //  Bitmap bm=((BitmapDrawable)mPhotoEditorView.getSource().getDrawable()).getBitmap();
+        System.out.println("bitmpa:"+compressedImageBitmap);
+        MaterialPreferenceScreen cropPrefScreen = (MaterialPreferenceScreen) dialog.findViewById(R.id.crop_options);
+        CropViewConfigurator configurator = new CropViewConfigurator(cropView, cropPrefScreen);
+        cropPrefScreen.setStorageModule(configurator);
+
+       // cropView.setImage(compressedImageBitmap);
+//        mPhotoEditorView.getSource().setImageBitmap(bm);
+        cropView.setImageUri(getImageUri(getApplicationContext(),compressedImageBitmap));
+//        ImageView sampleImage=(ImageView) findViewById(R.id.sampleImage);
+//        sampleImage.setImageBitmap(bm);
+
+
+        Button cropBtn=(Button) dialog.findViewById(R.id.btn_crop);
+        Button cancelBtn=(Button) dialog.findViewById(R.id.btn_cancel);
+
+        cancelBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.dismiss();
+            }
+        });
+
+
+        cropBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                cropView.crop(configurator.getSelectedSaveConfig());
+                dialog.dismiss();
+            }
+        });
+
+        TextView  rotateImage,flipHorizontal,flipVertical;
+        rotateImage=dialog.findViewById(R.id.rotate_image);
+        flipHorizontal=dialog.findViewById(R.id.flip_horizontal);
+        flipVertical=dialog.findViewById(R.id.flip_vertical);
+
+
+
+
+        rotateImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                cropView.RotateBitmap(90);
+            }
+        });
+
+        flipHorizontal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                cropView.flipHorizontalBitmap();
+            }
+        });
+
+        flipVertical.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                cropView.flipVerticalBitmap();
+            }
+        });
+
+
+
+        dialog.show();
+    }
+
+    // new crop diolog functionality -Rathish
+
+    public Uri getImageUri(Context inContext, Bitmap inImage) {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+        String path = MediaStore.Images.Media.insertImage(inContext.getContentResolver(), inImage, "Title", null);
+        return Uri.parse(path);
     }
 
     private void shareImage() {
@@ -944,6 +1052,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                     add_photo_RL_layout.setVisibility(View.GONE);
                     mPhotoEditor.clearAllViews();
                     Bitmap photo = (Bitmap) data.getExtras().get("data");
+                    compressedImageBitmap=photo;
                     mPhotoEditorView.getSource().setImageBitmap(photo);
                     break;
                 case PICK_REQUEST:
@@ -1052,6 +1161,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         }
     }
 
+
+
     private class CompressAndSetImage extends AsyncTask<Bitmap, String, Bitmap> {
         @Override
         protected void onPreExecute() {
@@ -1076,11 +1187,12 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                     convertToStringRepresentation((long)byteSizeOf(receivedBitmap)/1024));
             // compressImage(bitmap);
             //Bitmap compressedBitmap=receivedBitmap;
-            Bitmap compressedBitmap=getResizedBitmap(receivedBitmap,1000);
+            compressedImageBitmap=getResizedBitmap(receivedBitmap,1000);
             System.out.println("COMPRESSED SIZE: "+
-                    convertToStringRepresentation((long)byteSizeOf(compressedBitmap)/1024));
+                    convertToStringRepresentation((long)byteSizeOf(compressedImageBitmap)/1024));
 
-            return compressedBitmap;
+
+            return compressedImageBitmap;
 
         }
 
@@ -1554,5 +1666,31 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     public void messageProgressDiolog(String message){
         progressText.setText(message);
     }
+    @Override
+    public void onCropSuccess(Uri croppedUri) {
+        //cropGalleryAdapter.addImage(croppedUri);
 
+        Bitmap bitmap = null;
+        try {
+            bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), croppedUri);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        mPhotoEditorView.getSource().setImageBitmap(bitmap);
+        System.out.println("Crop Success!!!!!!!!!!!!!!!!!!!");
+        //Toast.makeText(this,"Crop failed",Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void onCropFailed(Throwable e) {
+
+        System.out.println("Crop Failed!!!!!!!!!!!!!!!!!!!");
+        Toast.makeText(this,"Crop failed",Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        cropResultReceiver.unregister(this);
+    }
 }

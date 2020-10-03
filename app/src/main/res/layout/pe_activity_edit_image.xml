@@ -178,6 +178,18 @@
                 android:layout_marginRight="5dp"
                 android:src="@drawable/pe_add_photo" />
 
+            <ImageView
+
+                android:onClick="enableCropDialog"
+                android:id="@+id/imgCrop"
+                android:layout_weight="1"
+                android:scaleType="centerCrop"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:padding="8dp"
+                android:layout_marginRight="5dp"
+                android:src="@drawable/crop1" />
+
 
 
         </LinearLayout>
