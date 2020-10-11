@@ -117,7 +117,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
                 e.printStackTrace();
             } catch (JSONException e) {
                 e.printStackTrace();
-            }
+            } 
 
 
 
