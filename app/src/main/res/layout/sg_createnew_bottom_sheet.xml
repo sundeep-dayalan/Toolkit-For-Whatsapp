@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:paddingBottom="8dp"
@@ -74,16 +75,38 @@
                 android:text="Invalid Pack name"
                 android:textColor="#FD0000"/>
 
-            <Button
-                android:id="@+id/btn_create"
-                android:layout_width="wrap_content"
+            <RelativeLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:text="Create"
-                android:textColor="#fff"
-                android:backgroundTint="#4055BA"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="20dp"/>
+                android:layout_marginBottom="50dp"
+                android:layout_marginTop="30dp">
+
+                <com.wang.avi.AVLoadingIndicatorView
+                    android:id="@+id/camera_avi"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    style="@style/AVLoadingIndicatorView"
+                    android:visibility="visible"
+                    app:indicatorName="LineScaleIndicator"
+                    app:indicatorColor="@color/blueish_theme_dark"
+                    android:layout_centerVertical="true"
+                    android:layout_centerHorizontal="true"
+                    />
+
+                <Button
+                    android:visibility="visible"
+                    android:id="@+id/btn_create"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:text="Create"
+                    android:letterSpacing="0.2"
+                    android:textColor="#fff"
+                    android:backgroundTint="#4055BA"
+                    />
+            </RelativeLayout>
+
+
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>

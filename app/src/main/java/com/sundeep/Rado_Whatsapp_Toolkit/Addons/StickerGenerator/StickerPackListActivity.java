@@ -50,6 +50,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 
@@ -60,14 +61,14 @@ public class StickerPackListActivity extends AddStickerPackActivity {
     private RecyclerView packRecyclerView;
     private StickerPackListAdapter allStickerPacksListAdapter;
     private WhiteListCheckAsyncTask whiteListCheckAsyncTask;
-    public static ArrayList<StickerPack> stickerPackList;
-    public static List<StickerPack> stickerPackList_Async;
-    public static TextView error_message;
-    public static boolean JSON_FILE_AVAILABLE=false;
-    public static Uri imageUri;
-    public  static ContentResolver contentResolver;
-    public  static Context context;
-    public  static  TextView create_pack_btn,header_text;
+    public ArrayList<StickerPack> stickerPackList;
+    public List<StickerPack> stickerPackList_Async;
+    public TextView error_message;
+    public boolean JSON_FILE_AVAILABLE=false;
+    public Uri imageUri;
+    public ContentResolver contentResolver;
+    public Context context;
+    public TextView create_pack_btn,header_text;
     AVLoadingIndicatorView avi;
     Create_New_Sticker_MODAL_FRAGMENT bottomSheetFragment;
     Typeface customFont,sans_bold,sans_light;
@@ -152,6 +153,8 @@ public class StickerPackListActivity extends AddStickerPackActivity {
                      StickerPack stickerPack = null;
 
                      stickerPack=stickerPackList_Async.get(stickerPackList_Async.size()-1);
+
+
 //                    for(int i=0;i<stickerPackList_Async.size();i++)
 //                    {
 //                        if(stickerPackList_Async.get(i).identifier.equals(identifier))
@@ -332,6 +335,14 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         packRecyclerView.getViewTreeObserver().addOnGlobalLayoutListener(this::recalculateColumnCount);
 
         setScrollListener();
+
+        if (imageUri!=null) {
+            try {
+                packRecyclerView.smoothScrollToPosition(Objects.requireNonNull(packRecyclerView.getAdapter()).getItemCount()-1);
+            } catch(Exception e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     private void setScrollListener() {
@@ -542,12 +553,12 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 //        }
 //    }
 
-    public static void show_createStickerInfo()
-    {
-        error_message.setVisibility(View.GONE);
-    }
+//    public static void show_createStickerInfo()
+//    {
+//        error_message.setVisibility(View.GONE);
+//    }
 
-    public static void addFileToStickerDirectory(long identifier,String timeStamp) throws IOException {
+    public void addFileToStickerDirectory(long identifier,String timeStamp) throws IOException {
 //        File file=new File(Constants.STICKERS_DIRECTORY_PATH+identifier);
 //
 //        if(!file.exists()){

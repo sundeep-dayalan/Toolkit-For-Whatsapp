@@ -6,6 +6,7 @@ public class Constants {
 
   public final static String SHARED_PREF_NAME="crado";
 
+  public final static String COMPANY_NAME="Crado";
 
   String rootDirectory=Environment.getExternalStorageDirectory() + "/Crado";
     //public final static String STICKERS_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/Rado/Stickers/";

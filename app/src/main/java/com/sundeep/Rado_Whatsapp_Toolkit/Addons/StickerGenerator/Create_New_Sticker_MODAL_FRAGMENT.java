@@ -54,6 +54,8 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
     public  static  ArrayList <String> availableStickerPacks=new ArrayList<>();
 //    public static String FILE_LOCATION=Environment.getExternalStorageDirectory()+"/Rado/.temp/StickerData/";
     public static String FILE_LOCATION= Constants.STICKERS_CONTENTS_JSON_FILE;
+    Context context;
+    Button btnCreate;
 
 
     public Create_New_Sticker_MODAL_FRAGMENT() {
@@ -64,7 +66,8 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
     public void onDismiss(DialogInterface dialog) {
         super.onDismiss(dialog);
        // Toast.makeText(getContext(),"Closed",Toast.LENGTH_SHORT).show();
-        StickerPackListActivity.create_pack_btn.setVisibility(View.VISIBLE);
+       // StickerPackListActivity.create_pack_btn.setVisibility(View.VISIBLE);
+        ((StickerPackListActivity)context).create_pack_btn.setVisibility(View.VISIBLE);
         packName.setText("");
         creatorName.setText("");
     }
@@ -73,8 +76,9 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.sg_createnew_bottom_sheet, container, false);
-         View layoutOutView=v;
 
+         View layoutOutView=v;
+        context=getContext();
         root_LL=v.findViewById(R.id.root_LL);
         //v.setAlpha(0);
 
@@ -84,6 +88,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
         head_TV.setTypeface(customFont_B);
         packName=v.findViewById(R.id.pack_Name_ET);
         creatorName=v.findViewById(R.id.creator_Name_ET);
+        creatorName.setText(Constants.COMPANY_NAME);
         packName.setTypeface(customFont_L);
         creatorName.setTypeface(customFont_L);
 
@@ -92,7 +97,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
 
 
 
-        Button btnCreate = (Button)v.findViewById(R.id.btn_create);
+        btnCreate =  v.findViewById(R.id.btn_create);
         btnCreate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -101,6 +106,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
                 {
                     PACK_NAME=packName.getText().toString().trim();
                     CREATOR_NAME=creatorName.getText().toString().trim();
+                    btnCreate.setVisibility(View.GONE);
                     //Toast.makeText(getContext(),"Done",Toast.LENGTH_SHORT).show();
 //                    Intent intent = new Intent();
 //                    intent.setType("image/*");
@@ -183,6 +189,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
         if (resultCode == RESULT_OK) {
 
             Log.d("IMAGE_PICK_SUCCESS", "result");
+            btnCreate.setVisibility(View.VISIBLE);
             switch (requestCode) {
                 case PICK_REQUEST:
 
@@ -203,6 +210,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
             }
         }else {
             Log.d("IMAGE_PICK_FAILURE", "result");
+            btnCreate.setVisibility(View.VISIBLE);
         }
     }
 
