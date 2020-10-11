@@ -1,5 +1,6 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.tools;
 
+import android.content.Context;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,6 +27,8 @@ public class EditingToolsAdapter extends RecyclerView.Adapter<EditingToolsAdapte
 
     private List<ToolModel> mToolList = new ArrayList<>();
     private OnItemSelected mOnItemSelected;
+
+    Context context;
 
     public EditingToolsAdapter(OnItemSelected onItemSelected) {
 
@@ -77,6 +80,7 @@ public class EditingToolsAdapter extends RecyclerView.Adapter<EditingToolsAdapte
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.pe_row_editing_tools, parent, false);
+        context=view.getContext();
         return new ViewHolder(view);
     }
 
@@ -134,9 +138,12 @@ public class EditingToolsAdapter extends RecyclerView.Adapter<EditingToolsAdapte
                         {
                            System.out.println("Filter selecetd");
                            //EditImageActivity.discard_button.setVisibility(View.GONE);
-                           EditImageActivity.saveImage.setVisibility(View.GONE);
-                           EditImageActivity.pe_close_button.setVisibility(View.VISIBLE);
-                           EditImageActivity.undo_redo_tools_SUB_layout.setVisibility(View.GONE);
+                            ((EditImageActivity)context).saveImage.setVisibility(View.GONE);
+                          // EditImageActivity.saveImage.setVisibility(View.GONE);
+                            ((EditImageActivity)context).pe_close_button.setVisibility(View.VISIBLE);
+                           //EditImageActivity.pe_close_button.setVisibility(View.VISIBLE);
+                            ((EditImageActivity)context).undo_redo_tools_SUB_layout.setVisibility(View.GONE);
+                          // EditImageActivity.undo_redo_tools_SUB_layout.setVisibility(View.GONE);
                         }
                     }
 

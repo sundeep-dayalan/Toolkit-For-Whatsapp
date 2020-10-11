@@ -19,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.FreeHandCrop.FreeHandCropActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.CropIwaView;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.image.CropIwaResultReceiver;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.config.CropViewConfigurator;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -30,7 +31,7 @@ public class CropActivity extends AppCompatActivity {
     private TextView  rotateImage,flipHorizontal,flipVertical;
     private TextView freeHandCrop;
     String IDENTIFIER="IDENTIFIER";
-    public String identifier_data;
+    public static String identifier_data;
 
     public   String identifier_data_1;
 
@@ -90,6 +91,8 @@ public class CropActivity extends AppCompatActivity {
             public void onClick(View v) {
 
 
+//                CropIwaResultReceiver cropResultReceiver = new CropIwaResultReceiver();
+//                cropResultReceiver.setListener(null);
 //                Log.d("FreeHandCrop","Success");
 //                Intent intent=new Intent(getApplicationContext(), FreeHandCropActivity.class);
 //                intent.putExtra("imgUri", imageUri);
@@ -181,6 +184,7 @@ public class CropActivity extends AppCompatActivity {
 
     public void continueMethod(View view) {
         cropView.crop(configurator.getSelectedSaveConfig());
+
            // finish();
     }
 

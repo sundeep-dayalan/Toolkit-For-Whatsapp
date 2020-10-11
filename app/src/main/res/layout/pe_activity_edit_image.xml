@@ -22,6 +22,8 @@
 
 
     <ImageView
+        android:visibility="visible"
+        android:alpha="0.5"
         android:id="@+id/pngBackground"
         android:scaleType="centerCrop"
         android:layout_width="0dp"
@@ -111,84 +113,64 @@
             android:visibility="visible"
             android:id="@+id/undo_redo_tools_SUB_layout"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="30dp"
             android:layout_marginStart="8dp"
-            android:layout_marginLeft="8dp"
             android:singleLine="true"
-            android:weightSum="8"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@+id/save_button"
+            android:weightSum="5"
             android:text="@string/app_name"
             android:orientation="horizontal"
             android:textColor="@android:color/white"
             >
 
-            <ImageView
+            <TextView
                 android:id="@+id/imgUndo"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:scaleType="centerCrop"
-                android:layout_height="40dp"
+                android:layout_width="30dp"
+                android:layout_height="match_parent"
                 android:padding="8dp"
-                android:src="@drawable/pe_undo"/>
+                android:background="@drawable/pe_undo"/>
 
 
-            <ImageView
+            <TextView
                 android:id="@+id/imgRedo"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:scaleType="centerCrop"
-                android:layout_height="40dp"
+                android:layout_width="30dp"
+                android:layout_height="match_parent"
                 android:padding="8dp"
-                android:src="@drawable/pe_redo" />
+                android:layout_marginStart="10dp"
+                android:background="@drawable/pe_redo" />
 
 
-            <ImageView
+            <TextView
 
                 android:onClick="clearAll"
-                android:scaleType="centerCrop"
                 android:id="@+id/imgClearAll"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="40dp"
+                android:layout_width="30dp"
+                android:layout_height="match_parent"
                 android:padding="8dp"
-                android:src="@drawable/pe_clear_all" />
+                android:layout_marginStart="10dp"
+                android:background="@drawable/pe_clear_all" />
 
 
-<!--            <TextView-->
-<!--                android:visibility="gone"-->
-<!--                android:id="@+id/Add_Image_head"-->
-<!--                android:onClick="addImageLayer"-->
-<!--                android:layout_width="0dp"-->
-<!--                android:layout_weight="2"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:textColor="#FFF"-->
-<!--                android:paddingTop="10dp"-->
-<!--                android:gravity="end"-->
-<!--                android:paddingBottom="10dp"-->
-<!--                android:layout_gravity="center_vertical"-->
-<!--                android:text="Add Image"/>-->
-
-            <ImageView
+            <TextView
                 android:onClick="addImageLayer"
                 android:id="@+id/imgAddNew"
-                android:layout_weight="1"
-                android:scaleType="centerCrop"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_width="30dp"
+                android:layout_height="match_parent"
                 android:padding="8dp"
-                android:layout_marginRight="5dp"
-                android:src="@drawable/pe_add_photo" />
+                android:layout_marginStart="10dp"
+                android:background="@drawable/pe_add_photo" />
 
-            <ImageView
-
+            <TextView
                 android:onClick="enableCropDialog"
                 android:id="@+id/imgCrop"
-                android:layout_weight="1"
-                android:scaleType="centerCrop"
-                android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_width="30dp"
+                android:layout_height="match_parent"
                 android:padding="8dp"
-                android:layout_marginRight="5dp"
-                android:src="@drawable/crop1" />
+                android:layout_marginEnd="5dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/pe_crop" />
 
 
 
@@ -198,11 +180,18 @@
             android:layout_alignParentRight="true"
             android:onClick="saveImage"
             android:id="@+id/save_button"
-            android:layout_width="60dp"
-            android:layout_height="25dp"
+            android:layout_width="wrap_content"
+            android:text="SAVE"
+            android:gravity="center"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:textColor="#FFFFFF"
+            android:layout_height="30dp"
             android:layout_centerVertical="true"
             android:layout_marginRight="10dp"
-            android:background="@drawable/pe_save"/>
+            android:background="@drawable/blue_rounded_button"/>
+
+
     </RelativeLayout>
 
 
@@ -274,13 +263,16 @@
             android:text="PHOTO EDITOR"/>
 
         <TextView
+            android:layout_toEndOf="@id/header_text"
             android:id="@+id/makeSkip"
             android:onClick="makeSkip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="10dp"
-            android:layout_alignParentRight="true"
+            android:layout_alignParentEnd="true"
+            android:textAlignment="viewEnd"
             android:text="Skip"
+            android:maxLines="1"
             android:layout_centerVertical="true"
             android:textSize="18sp"
             android:layout_marginTop="-20dp"

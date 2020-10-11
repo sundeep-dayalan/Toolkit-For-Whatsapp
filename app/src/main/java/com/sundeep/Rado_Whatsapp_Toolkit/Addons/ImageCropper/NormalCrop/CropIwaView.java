@@ -23,9 +23,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.shape.Cr
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.CropIwaLog;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.LoadBitmapCommand;
 
-/**
- * Created by yarolegovich on 02.02.2017.
- */
+
 public class CropIwaView extends FrameLayout {
 
     private CropIwaImageView imageView;

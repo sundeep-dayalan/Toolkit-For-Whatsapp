@@ -38,14 +38,32 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
 //        context.startActivity(intent);
 
 
+        if ( EditImageActivity.isCropingForPhotoEditor ) {
 
+            Intent intent = new Intent(ACTION_CROP_COMPLETED);
+            System.out.println("Intent:"+intent);
+            intent.putExtra(EXTRA_URI, croppedImageUri);
+            context.sendBroadcast(intent);
 
+        } else {
 
-        Intent intent = new Intent(ACTION_CROP_COMPLETED);
-        System.out.println("Intent:"+intent);
-        intent.putExtra(EXTRA_URI, croppedImageUri);
-        context.sendBroadcast(intent);
+           // String identifier_data= ((CropActivity)context).identifier_data;
 
+            if(CropActivity.identifier_data==null){
+
+                Intent in=new Intent(context, EditImageActivity.class);
+                in.setData(croppedImageUri);
+                in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(in);
+            }
+            else{
+                Intent in=new Intent(context,EditImageActivity.class);
+                in.setData(croppedImageUri);
+                in.putExtra("IDENTIFIER",CropActivity.identifier_data);
+                in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(in);
+            }
+        }
 
 
     }
@@ -62,6 +80,9 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         Bundle extras = intent.getExtras();
         System.out.println("OnReceive");
+
+          boolean isCropingForPhotoEditor=EditImageActivity.isCropingForPhotoEditor;
+
         if (listener != null) {
 
 //            try {
@@ -71,35 +92,39 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
 //            }
 
             if (extras.containsKey(EXTRA_ERROR)) {
+                System.out.println(" listener.onCropFailed");
                 listener.onCropFailed((Throwable) extras.getSerializable(EXTRA_ERROR));
             } else if (extras.containsKey(EXTRA_URI)) {
-                if(context instanceof EditImageActivity){
+
+                if( (context instanceof EditImageActivity)  ){
                     System.out.println("Instance of : EditImageActivity");
                     listener.onCropSuccess((Uri) extras.getParcelable(EXTRA_URI));
-                }else{
+                    EditImageActivity.isCropingForPhotoEditor=false;
+                    //listener=null;
+                }else if( !(context instanceof EditImageActivity) && ! isCropingForPhotoEditor){
                     listener=null;
-                    System.out.println("Other:");
+                    System.out.println("Other ELSE:"+context.toString());
 
-                    String identifier_data= ((CropActivity)context).identifier_data;
-                    if(identifier_data==null){
-
-                        System.out.println("CropIwaResultReceiver: Opening Photo editor...");
-                        Uri croppedImageUri=((Uri)extras.getParcelable(EXTRA_URI));
-                        Intent in=new Intent(context, EditImageActivity.class);
-                        in.setData(croppedImageUri);
-                        in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        context.startActivity(in);
-                    }
-                    else{
-                        System.out.println("CropIwaResultReceiver: Opening Sticker editor...");
-
-                        Intent in=new Intent(context,EditImageActivity.class);
-                        Uri croppedImageUri=((Uri)extras.getParcelable(EXTRA_URI));
-                        in.setData(croppedImageUri);
-                        in.putExtra("IDENTIFIER",identifier_data);
-                        in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        context.startActivity(in);
-                    }
+//                    String identifier_data= ((CropActivity)context).identifier_data;
+//                    if(identifier_data==null){
+//
+//                        System.out.println("CropIwaResultReceiver: Opening Photo editor...");
+//                        Uri croppedImageUri=((Uri)extras.getParcelable(EXTRA_URI));
+//                        Intent in=new Intent(context, EditImageActivity.class);
+//                        in.setData(croppedImageUri);
+//                        in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//                        context.startActivity(in);
+//                    }
+//                    else{
+//                        System.out.println("CropIwaResultReceiver: Opening Sticker editor...");
+//
+//                        Intent in=new Intent(context,EditImageActivity.class);
+//                        Uri croppedImageUri=((Uri)extras.getParcelable(EXTRA_URI));
+//                        in.setData(croppedImageUri);
+//                        in.putExtra("IDENTIFIER",identifier_data);
+//                        in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//                        context.startActivity(in);
+//                    }
 
 
 
@@ -114,13 +139,6 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
         }
     }
 
-    private void killBroadCastReceiver(Context context) {
-        PackageManager pm = context.getPackageManager();
-        ComponentName componentName = new ComponentName(context, CropIwaResultReceiver.class);
-        pm.setComponentEnabledSetting(componentName, PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                PackageManager.DONT_KILL_APP);
-        Toast.makeText(context, "BroadCast Receiver Killed", Toast.LENGTH_LONG).show();
-    }
 
     public void register(Context context) {
         IntentFilter filter = new IntentFilter(ACTION_CROP_COMPLETED);

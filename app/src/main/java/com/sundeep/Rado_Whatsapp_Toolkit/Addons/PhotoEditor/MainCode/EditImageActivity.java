@@ -114,23 +114,19 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     Uri intent_uri;
     String IDENTIFIER="IDENTIFIER";
     String identifier_data;
-    ImageView imgUndo;
-    ImageView imgRedo;
-    ImageView imgCamera;
-    ImageView imgGallery;
-    ImageView imgSave;
-    ImageView imgClose;
-    ImageView imgShare;
-    TextView save_button,clearAll_head;
+    TextView imgUndo;
+    TextView imgRedo,imgCrop;
+
+    TextView save_button;
 
     RelativeLayout add_photo_RL_layout;
     TextView addPhoto_head,addPhoto_desc;
     Button fromCamera_BTN,fromGallery_BTN;
     Boolean addingImageLayer=false;
-    public static TextView discard_button,saveImage,pe_close_button;
+    public  TextView discard_button,saveImage,pe_close_button;
     AVLoadingIndicatorView avi;
     RelativeLayout progressBarLayout;
-    public static LinearLayout undo_redo_tools_SUB_layout;
+    public LinearLayout undo_redo_tools_SUB_layout;
     TextView progressText;
     public static boolean previewForPhotoEditor=false;
     Switch stickerOutlineSwitch;
@@ -143,6 +139,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     AVLoadingIndicatorView camera_avi,gallery_avi;
 
 
+    public static boolean isCropingForPhotoEditor=false;
 
 
 //    CustomListViewDialog customDialog;
@@ -179,6 +176,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         header_text2.setTypeface(mWonderFont);
         makeSkip=findViewById(R.id.makeSkip);
         save_button=findViewById(R.id.save_button);
+        save_button.setTypeface(sans_light);
         add_photo_RL_layout=findViewById(R.id.add_photo_RL_layout);
         addPhoto_head=findViewById(R.id.addPhoto_head);
         addPhoto_head.setTypeface(sans_bold);
@@ -202,6 +200,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         camera_avi.hide();
         gallery_avi.hide();
 
+        imgCrop=findViewById(R.id.imgCrop);
+
 
 
         if(intent_uri!=null)
@@ -210,7 +210,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             //imgGallery.setVisibility(View.GONE);
             //imgCamera.setVisibility(View.GONE);
             //imgShare.setVisibility(View.GONE);
-            save_button.setBackgroundResource(R.drawable.pe_create);
+           // save_button.setBackgroundResource(R.drawable.pe_create);
+            save_button.setText("CREATE");
 
             Log.d("ENABLING_FILTER_REMOVAL","sdgsdgds");
 
@@ -225,6 +226,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         else {
           //  mPhotoEditor.clearAllViews();
 
+            isEditingForSticker=false;
 
             makeSkip.setVisibility(View.GONE);
             showAddImageLayout();
@@ -258,9 +260,12 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         if(isEditingForSticker)
         {
             stickerOutlineCustomizer.setVisibility(View.VISIBLE);
+            imgCrop.setVisibility(View.GONE);
+
         }
         else {
             stickerOutlineCustomizer.setVisibility(View.GONE);
+            imgCrop.setVisibility(View.VISIBLE);
         }
 
         seekBarListeners();
@@ -715,6 +720,11 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
     // new crop diolog functionality -Rathish
     public void enableCropDialog(View v){
+
+        isCropingForPhotoEditor=true;
+
+        cropResultReceiver.setListener(this);
+
         System.out.println("Crop Clicked");
         final Dialog dialog=new Dialog(this,android.R.style.Theme_Light_NoTitleBar_Fullscreen);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -1403,6 +1413,9 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     public void onBackPressed() {
         if (mIsFilterVisible) {
             showFilter(false);
+            saveImage.setVisibility(View.VISIBLE);
+            pe_close_button.setVisibility(View.GONE);
+            undo_redo_tools_SUB_layout.setVisibility(View.VISIBLE);
            // mTxtCurrentTool.setText(R.string.app_name);
         } else if (!mPhotoEditor.isCacheEmpty()) {
             showSaveDialog();
@@ -1670,6 +1683,15 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     public void onCropSuccess(Uri croppedUri) {
         //cropGalleryAdapter.addImage(croppedUri);
 
+        isCropingForPhotoEditor=false;
+
+        if(croppedUri==null){
+            System.out.println("Received null URI");
+        }
+        else{
+            System.out.println("Received not null URI");
+        }
+
         Bitmap bitmap = null;
         try {
             bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), croppedUri);
@@ -1684,6 +1706,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     @Override
     public void onCropFailed(Throwable e) {
 
+        isCropingForPhotoEditor=false;
+
         System.out.println("Crop Failed!!!!!!!!!!!!!!!!!!!");
         Toast.makeText(this,"Crop failed",Toast.LENGTH_SHORT).show();
     }
@@ -1691,6 +1715,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        isCropingForPhotoEditor=false;
         cropResultReceiver.unregister(this);
     }
 }

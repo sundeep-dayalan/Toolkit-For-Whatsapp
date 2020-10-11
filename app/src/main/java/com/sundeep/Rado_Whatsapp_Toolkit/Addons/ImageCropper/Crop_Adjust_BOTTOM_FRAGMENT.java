@@ -33,6 +33,8 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
     Typeface customFont;
 
 
+
+
     public Crop_Adjust_BOTTOM_FRAGMENT() {
         // Required empty public constructor
     }
