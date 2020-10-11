@@ -124,9 +124,19 @@ public class StickerPackListActivity extends AddStickerPackActivity {
                     if(!file.exists()){
                         file.mkdir();
                     }
-                    long stickers_count=getFolderCount(file)+1;
-                    JSON_Engine.addStickerPack(String.valueOf(identifier),Create_New_Sticker_MODAL_FRAGMENT.PACK_NAME,Create_New_Sticker_MODAL_FRAGMENT.CREATOR_NAME,"1",stickers_count+"_tray"+".png",stickers_count+".webp");
-                    addFileToStickerDirectory(identifier);
+                    //long stickers_count=getFolderCount(file)+1;
+
+                    //new logic
+                    String timeStamp=String.valueOf(System.currentTimeMillis());
+
+                    JSON_Engine.addStickerPack(
+                            String.valueOf(identifier),
+                            Create_New_Sticker_MODAL_FRAGMENT.PACK_NAME,
+                            Create_New_Sticker_MODAL_FRAGMENT.CREATOR_NAME,
+                            "1",timeStamp+"_tray"+".png",
+                            timeStamp+".webp");
+
+                    addFileToStickerDirectory(identifier,timeStamp);
 
                     try {
                         stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
@@ -171,9 +181,19 @@ public class StickerPackListActivity extends AddStickerPackActivity {
                     if(!file.exists()){
                         file.mkdir();
                     }
-                    long stickers_count=getFolderCount(file)+1;
-                    JSON_Engine.createJsonFile(String.valueOf(identifier),Create_New_Sticker_MODAL_FRAGMENT.PACK_NAME,Create_New_Sticker_MODAL_FRAGMENT.CREATOR_NAME,"1",stickers_count+"_tray"+".png",stickers_count+".webp");
-                    addFileToStickerDirectory(identifier);
+                   // long stickers_count=getFolderCount(file)+1;
+                    //new logic
+                    String timeStamp=String.valueOf(System.currentTimeMillis());
+
+                    JSON_Engine.createJsonFile(
+                            String.valueOf(identifier),
+                            Create_New_Sticker_MODAL_FRAGMENT.PACK_NAME,
+                            Create_New_Sticker_MODAL_FRAGMENT.CREATOR_NAME,
+                            "1",
+                            timeStamp+"_tray"+".png",
+                            timeStamp+".webp");
+
+                    addFileToStickerDirectory(identifier,timeStamp);
 
                     try {
                         stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
@@ -493,7 +513,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         error_message.setVisibility(View.GONE);
     }
 
-    public static void addFileToStickerDirectory(long identifier) throws IOException {
+    public static void addFileToStickerDirectory(long identifier,String timeStamp) throws IOException {
 //        File file=new File(Constants.STICKERS_DIRECTORY_PATH+identifier);
 //
 //        if(!file.exists()){
@@ -501,15 +521,15 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 //        }
 
         File dir=new File(Constants.STICKERS_DIRECTORY_PATH+identifier);
-        long stickers_count=getFolderCount(dir)+1;
+       // long stickers_count=getFolderCount(dir)+1;
 
-        File file = new File(Constants.STICKERS_DIRECTORY_PATH+identifier+"/", stickers_count+".webp");
+        File file = new File(Constants.STICKERS_DIRECTORY_PATH+identifier+"/", timeStamp+".webp");
         System.out.println(file.getAbsolutePath());
         if(!file.exists()){
             file.createNewFile();
         }
 
-        File tray_file = new File(Constants.STICKERS_DIRECTORY_PATH+identifier+"/", stickers_count+"_tray"+".png");
+        File tray_file = new File(Constants.STICKERS_DIRECTORY_PATH+identifier+"/", timeStamp+"_tray"+".png");
         System.out.println(tray_file.getAbsolutePath());
         if(!tray_file.exists()){
             tray_file.createNewFile();

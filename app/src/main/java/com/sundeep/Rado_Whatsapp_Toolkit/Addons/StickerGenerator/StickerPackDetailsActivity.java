@@ -110,14 +110,15 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
             Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
 
             try {
-                addStickerToJSON();
-                addStickerToFILE(imageUri);
+                String timeStamp=String.valueOf(System.currentTimeMillis());
+                addStickerToJSON(timeStamp);
+                addStickerToFILE(imageUri,timeStamp);
                 JSON_Engine.updateImageVersion(identifier_data);
             } catch (IOException e) {
                 e.printStackTrace();
             } catch (JSONException e) {
                 e.printStackTrace();
-            } 
+            }
 
 
 
@@ -255,20 +256,31 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         startActivity(in);
     }
 
-    private void addStickerToJSON() throws IOException, JSONException {
+    private void addStickerToJSON(String timeStamp) throws IOException, JSONException {
                 File file=new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
         if(!file.exists()){
             file.mkdir();
         }
-        long stickers_count=getFolderCount(file)+1;
-        JSON_Engine.addSticker(identifier_data,stickers_count+".webp");
+//        long stickers_count=getFolderCount(file)+1;
+//        JSON_Engine.addSticker(identifier_data,stickers_count+".webp");
+
+        //new logic
+        //long stickers_count=getFolderCount(file)+1;
+        JSON_Engine.addSticker(identifier_data,timeStamp+".webp");
     }
 
-    private void addStickerToFILE(Uri imageUri) throws IOException {
+    private void addStickerToFILE(Uri imageUri , String timeStamp) throws IOException {
 
+//        File dir=new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
+//        long stickers_count=getFolderCount(dir)+1;
+//        File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data +"/", stickers_count+".webp");
+//
+        //new logic
         File dir=new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
-        long stickers_count=getFolderCount(dir)+1;
-        File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data +"/", stickers_count+".webp");
+        //long stickers_count=getFolderCount(dir)+1;
+        File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data +"/", timeStamp+".webp");
+
+
         System.out.println(file.getAbsolutePath());
         if(!file.exists()){
             file.createNewFile();
