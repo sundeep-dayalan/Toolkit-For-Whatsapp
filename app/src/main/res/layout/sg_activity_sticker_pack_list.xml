@@ -2,6 +2,8 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Addons.StickerGenerator.StickerPackListActivity"
@@ -44,18 +46,18 @@
         </RelativeLayout>
 
 
-        <TextView
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:background="@drawable/bg_one"
-            android:layout_alignParentBottom="true"
-            android:layout_alignParentRight="true"/>
-        <TextView
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:background="@drawable/bg_fdf"
-            android:layout_alignParentBottom="true"
-            android:layout_alignParentLeft="true"/>
+<!--        <TextView-->
+<!--            android:layout_width="150dp"-->
+<!--            android:layout_height="150dp"-->
+<!--            android:background="@drawable/bg_one"-->
+<!--            android:layout_alignParentBottom="true"-->
+<!--            android:layout_alignParentRight="true"/>-->
+<!--        <TextView-->
+<!--            android:layout_width="150dp"-->
+<!--            android:layout_height="150dp"-->
+<!--            android:background="@drawable/bg_fdf"-->
+<!--            android:layout_alignParentBottom="true"-->
+<!--            android:layout_alignParentLeft="true"/>-->
 
         <FrameLayout
             android:layout_below="@id/header"
@@ -64,6 +66,7 @@
             android:layout_marginTop="20dp"
             >
             <TextView
+                android:visibility="gone"
                 android:id="@+id/error_message"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -81,19 +84,103 @@
         </FrameLayout>
 
 
-        <TextView
-            android:clickable="true"
-            android:onClick="create_New_Sticker_Pack"
-            android:id="@+id/create_pack_btn"
-            android:layout_width="match_parent"
-            android:layout_marginLeft="100dp"
-            android:layout_height="70dp"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
-            android:layout_marginBottom="50dp"
-            android:background="@drawable/create_sticker_pack_button"
+<!--        <TextView-->
+<!--            android:clickable="true"-->
+<!--            android:onClick="create_New_Sticker_Pack"-->
+<!--            android:id="@+id/create_pack_btn"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_marginLeft="100dp"-->
+<!--            android:layout_height="70dp"-->
+<!--            android:layout_alignParentBottom="true"-->
+<!--            android:layout_centerHorizontal="true"-->
+<!--            android:layout_marginBottom="50dp"-->
+<!--            android:background="@drawable/create_sticker_pack_button"-->
 
-            />
+<!--            />-->
+
+<!--        new button-->
+
+<!--        <RelativeLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_alignParentBottom="true"-->
+<!--            android:background="@drawable/create_sticker_bg">-->
+
+<!--            <TextView-->
+<!--                android:layout_centerHorizontal="true"-->
+<!--                android:layout_centerVertical="true"-->
+<!--                android:clickable="true"-->
+<!--                android:layout_marginTop="50dp"-->
+<!--                android:onClick="create_New_Sticker_Pack"-->
+<!--                android:id="@+id/create_pack_btn"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="NEW PACK +"-->
+<!--                android:paddingTop="8dp"-->
+<!--                android:paddingBottom="8dp"-->
+<!--                android:textSize="18sp"-->
+<!--                android:paddingStart="25dp"-->
+<!--                android:paddingEnd="25dp"-->
+<!--                android:textColor="#000"-->
+<!--                android:gravity="center_horizontal|center_vertical"-->
+<!--                android:background="@drawable/ash_rounded_button"-->
+
+<!--                />-->
+
+<!--        </RelativeLayout>-->
+
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="wrap_content"
+            android:layout_height="90dp"
+            app:cardCornerRadius="40dp"
+            app:cardUseCompatPadding="true"
+            android:layout_alignParentBottom="true"
+            app:cardBackgroundColor="#FFFFFF"
+            android:onClick="create_New_Sticker_Pack"
+            android:layout_alignParentEnd="true"
+            android:layout_marginBottom="10dp"
+            android:layout_marginEnd="10dp"
+            card_view:cardElevation="5dp">
+
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                >
+
+                <TextView
+                    android:layout_centerVertical="true"
+                    android:id="@+id/create_pack_btn_logo"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:background="@drawable/plus_blue_theme_color"/>
+
+                <TextView
+                    android:visibility="visible"
+                    android:layout_centerVertical="true"
+                    android:layout_toRightOf="@id/create_pack_btn_logo"
+                    android:clickable="true"
+                    android:layout_marginEnd="20dp"
+                    android:onClick="create_New_Sticker_Pack"
+                    android:id="@+id/create_pack_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Create pack"
+                    android:textSize="16sp"
+                    android:textColor="@color/blueish_theme_dark"
+                    android:gravity="center_horizontal|center_vertical"
+
+                    />
+
+
+            </RelativeLayout>
+        </androidx.cardview.widget.CardView>
+
+
+
 
     </RelativeLayout>
 

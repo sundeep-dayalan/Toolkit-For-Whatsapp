@@ -23,6 +23,7 @@ import android.view.View;
 import android.widget.TextView;
 
 
+import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -69,7 +70,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
     public  static  TextView create_pack_btn,header_text;
     AVLoadingIndicatorView avi;
     Create_New_Sticker_MODAL_FRAGMENT bottomSheetFragment;
-    Typeface customFont;
+    Typeface customFont,sans_bold,sans_light;
 
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -93,6 +94,10 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         header_text=findViewById(R.id.header_text);
         customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
         header_text.setTypeface(customFont);
+
+        sans_bold = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
+        sans_light = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        create_pack_btn.setTypeface(sans_light);
 
 
 
@@ -325,6 +330,35 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         packRecyclerView.addItemDecoration(dividerItemDecoration);
         packRecyclerView.setLayoutManager(packLayoutManager);
         packRecyclerView.getViewTreeObserver().addOnGlobalLayoutListener(this::recalculateColumnCount);
+
+        setScrollListener();
+    }
+
+    private void setScrollListener() {
+        packRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+
+//                int currentFirstVisible = packLayoutManager.findFirstVisibleItemPosition();
+//
+//                if(currentFirstVisible > firstVisibleInListview)
+//                    System.out.println("RecyclerView scrolled: scroll up!");
+//                else
+//                    System.out.println("RecyclerView scrolled: scroll down!");
+
+                if (dy > 0) {
+                    System.out.println("RecyclerView scrolled: scroll up!");
+                    create_pack_btn.setVisibility(View.GONE);
+                } else {
+                    System.out.println("RecyclerView scrolled: scroll down!");
+                    create_pack_btn.setVisibility(View.VISIBLE);
+                }
+
+               // firstVisibleInListview = currentFirstVisible;
+
+            }
+        });
     }
 
 
