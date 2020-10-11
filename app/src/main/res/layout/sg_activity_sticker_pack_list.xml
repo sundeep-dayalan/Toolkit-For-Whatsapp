@@ -7,7 +7,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Addons.StickerGenerator.StickerPackListActivity"
-    tools:showIn="@layout/sg_activity_sticker_pack_list">
+    tools:showIn="@layout/sg_activity_sticker_pack_list"
+    android:background="#FFFFFF">
 
 
 
@@ -58,12 +59,20 @@
 <!--            android:background="@drawable/bg_fdf"-->
 <!--            android:layout_alignParentBottom="true"-->
 <!--            android:layout_alignParentLeft="true"/>-->
+        <TextView
+            android:id="@+id/seperator"
+            android:layout_below="@id/header"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#C1CCC3C3">
+
+        </TextView>
 
         <FrameLayout
-            android:layout_below="@id/header"
+            android:layout_below="@id/seperator"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginTop="20dp"
             >
             <TextView
                 android:visibility="gone"
@@ -79,6 +88,13 @@
                 android:id="@+id/sticker_pack_list"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:background="#FFFFFF"
+                android:paddingBottom="150dp"
+                android:clipToPadding="false"
+                android:scrollIndicators="none"
+                android:scrollbars="none"
+                android:overScrollMode="never"
+
                 />
 
         </FrameLayout>

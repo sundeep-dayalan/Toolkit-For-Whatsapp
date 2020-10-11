@@ -11,14 +11,18 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.text.Html;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 
@@ -114,7 +118,7 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
                 e.printStackTrace();
             }
         }
-        setAddButtonAppearance(viewHolder.addButton, pack);
+        setAddButtonAppearance(viewHolder.addButton, pack ,viewHolder.add_to_whatsapp_button_bg,viewHolder.add_to_whatsapp_button_TV);
 
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
 
@@ -164,18 +168,32 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
         });
     }
 
-    private void setAddButtonAppearance(ImageView addButton, StickerPack pack) {
+    private void setAddButtonAppearance(ImageView addButton, StickerPack pack, RelativeLayout bg, TextView txt) {
         if (pack.getIsWhitelisted()) {
             addButton.setImageResource(R.drawable.sticker_3rdparty_added);
             addButton.setClickable(false);
             addButton.setOnClickListener(null);
             setBackground(addButton, null);
+
+            //new
+            bg.setBackgroundColor(Color.parseColor("#ffffff"));
+            String s = "<i>Added to WhatsApp</i>";
+            txt.setText(Html.fromHtml(s));
+            txt.setTextColor(Color.parseColor("#ABB5A0A0"));
+            bg.setClickable(false);
+            txt.setClickable(false);
+            //txt.setText("Added to WhatsApp");
+
         } else {
             addButton.setImageResource(R.drawable.sticker_3rdparty_add);
-            addButton.setOnClickListener(v -> onAddButtonClickedListener.onAddButtonClicked(pack));
+            bg.setOnClickListener(v -> onAddButtonClickedListener.onAddButtonClicked(pack));
             TypedValue outValue = new TypedValue();
             addButton.getContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground, outValue, true);
             addButton.setBackgroundResource(outValue.resourceId);
+
+            //new
+            bg.setBackgroundResource(R.drawable.ash_rounded_button);
+            txt.setText("Add to WhatsApp");
         }
     }
 
