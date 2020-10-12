@@ -102,10 +102,14 @@ public class AppNotice {
         setGravityCenter();
         setCancelable(false);
 
+        image_card.setVisibility(View.VISIBLE);
         image_card.setBackgroundResource(R.drawable.login_expired);
+        head.setVisibility(View.VISIBLE);
         head.setText("Login Expired");
+        message.setVisibility(View.VISIBLE);
         message.setText(context.getString(R.string.insta_auto_logout_message));
 
+        ok_btn.setVisibility(View.VISIBLE);
         ok_btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

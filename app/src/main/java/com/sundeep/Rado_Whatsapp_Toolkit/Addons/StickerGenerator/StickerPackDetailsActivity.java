@@ -21,11 +21,13 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -35,6 +37,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.ImageUtil
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.StickerPacksManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.wang.avi.AVLoadingIndicatorView;
 
 import org.json.JSONException;
 
@@ -43,6 +46,8 @@ import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
+
+import me.grantland.widget.AutofitTextView;
 
 public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
@@ -66,19 +71,22 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
     private GridLayoutManager layoutManager;
     private StickerPreviewAdapter stickerPreviewAdapter;
     private int numColumns;
-    private View addButton;
-    private View alreadyAddedText;
     private StickerPack stickerPack;
     private View divider;
     private WhiteListCheckAsyncTask whiteListCheckAsyncTask;
-    Typeface customFont_B,customFont_L;
-    TextView packNameTextView,packPublisherTextView,packSizeTextView;
+    Typeface customFont_B,customFont_L,customFont_R;
+    TextView packPublisherTextView,packSizeTextView;
+    AutofitTextView packNameTextView;
     String IDENTIFIER="IDENTIFIER";
     public static  String identifier_data;
     public static ArrayList<StickerPack> stickerPackList;
     public static List<StickerPack> stickerPackList_Async;
     public static Uri imageUri;
-    TextView warning;
+    TextView create_sticker_btn;
+    CardView createStickerBtnLayout;
+    TextView create_sticker_btn_logo,add_to_whatsapp_button_TV,warningNote;
+    AVLoadingIndicatorView loading_avi;
+    RelativeLayout add_to_whatsapp_button_bg;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,14 +100,26 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
          packPublisherTextView = findViewById(R.id.author);
         ImageView packTrayIcon = findViewById(R.id.tray_image);
          packSizeTextView = findViewById(R.id.pack_size);
+        create_sticker_btn=findViewById(R.id.create_sticker_btn);
+        createStickerBtnLayout=findViewById(R.id.createStickerBtnLayout);
+        create_sticker_btn_logo=findViewById(R.id.create_sticker_btn_logo);
+        loading_avi=findViewById(R.id.loading_avi);
+        loading_avi.setVisibility(View.GONE);
+        add_to_whatsapp_button_TV=findViewById(R.id.add_to_whatsapp_button_TV);
+        add_to_whatsapp_button_bg=findViewById(R.id.add_to_whatsapp_button_bg);
+        add_to_whatsapp_button_bg.setVisibility(View.GONE);
 
         customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
         customFont_L= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        create_sticker_btn.setTypeface(customFont_R);
+        add_to_whatsapp_button_TV.setTypeface(customFont_L);
+        warningNote=findViewById(R.id.warningNote);
+        warningNote.setTypeface(customFont_R);
 
         packNameTextView.setTypeface(customFont_B);
         packPublisherTextView.setTypeface(customFont_L);
         packSizeTextView.setTypeface(customFont_L);
-        warning=findViewById(R.id.warning);
 
         identifier_data= getIntent().getStringExtra(IDENTIFIER);
         imageUri=getIntent().getData();
@@ -146,31 +166,33 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         }
 
 
-
-        addButton = findViewById(R.id.add_to_whatsapp_button);
-        alreadyAddedText = findViewById(R.id.already_added_text);
         layoutManager = new GridLayoutManager(this, 1);
         recyclerView = findViewById(R.id.sticker_list);
         recyclerView.setLayoutManager(layoutManager);
         recyclerView.getViewTreeObserver().addOnGlobalLayoutListener(pageLayoutListener);
         recyclerView.addOnScrollListener(dividerScrollListener);
         divider = findViewById(R.id.divider);
-        TextView alreadyAddedText_TV = findViewById(R.id.already_added_text);
-        alreadyAddedText_TV.setTypeface(customFont_L);
 
+
+        setRecyclerViewListener();
 
         if(stickerPack!=null){
 
             if(stickerPack.getStickers().size()>=3)
             {
-                warning.setVisibility(View.GONE);
-                addButton.setEnabled(true);
-                addButton.setVisibility(View.VISIBLE);
+                //warning.setVisibility(View.GONE);
+                warningNote.setVisibility(View.GONE);
+//                addButton.setEnabled(true);
+//                addButton.setVisibility(View.VISIBLE);
+                add_to_whatsapp_button_bg.setVisibility(View.VISIBLE);
             }
             else{
-                warning.setVisibility(View.VISIBLE);
-                addButton.setEnabled(false);
-                addButton.setVisibility(View.INVISIBLE);
+               // warning.setVisibility(View.VISIBLE);
+                warningNote.setVisibility(View.VISIBLE);
+                warningNote.setText(R.string.sticker_add_to_pack_warning_msg);
+//                addButton.setEnabled(false);
+//                addButton.setVisibility(View.INVISIBLE);
+                add_to_whatsapp_button_bg.setVisibility(View.GONE);
             }
 
             if (stickerPreviewAdapter == null) {
@@ -180,7 +202,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
 
 
-            addButton.setOnClickListener(new View.OnClickListener() {
+            add_to_whatsapp_button_bg.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
 
@@ -216,6 +238,33 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         identifier_data=stickerPack.identifier;
 
 
+    }
+
+    private void setRecyclerViewListener() {
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+
+//                int currentFirstVisible = packLayoutManager.findFirstVisibleItemPosition();
+//
+//                if(currentFirstVisible > firstVisibleInListview)
+//                    System.out.println("RecyclerView scrolled: scroll up!");
+//                else
+//                    System.out.println("RecyclerView scrolled: scroll down!");
+
+                if (dy > 0) {
+                    System.out.println("RecyclerView scrolled: scroll up!");
+                    create_sticker_btn.setVisibility(View.GONE);
+                } else {
+                    System.out.println("RecyclerView scrolled: scroll down!");
+                    create_sticker_btn.setVisibility(View.VISIBLE);
+                }
+
+                // firstVisibleInListview = currentFirstVisible;
+
+            }
+        });
     }
 
     public void updateDetails()
@@ -381,11 +430,17 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
     private void updateAddUI(Boolean isWhitelisted) {
         if (isWhitelisted) {
-            addButton.setVisibility(View.GONE);
-            alreadyAddedText.setVisibility(View.VISIBLE);
+            //addButton.setVisibility(View.GONE);
+            //alreadyAddedText.setVisibility(View.VISIBLE);
+            warningNote.setVisibility(View.VISIBLE);
+            warningNote.setText(R.string.sticker_added_msg);
+            add_to_whatsapp_button_bg.setVisibility(View.GONE);
         } else {
-            addButton.setVisibility(View.VISIBLE);
-            alreadyAddedText.setVisibility(View.GONE);
+            //addButton.setVisibility(View.VISIBLE);
+           // alreadyAddedText.setVisibility(View.GONE);
+           // warningNote.setVisibility(View.VISIBLE);
+           // warningNote.setText(R.string.sticker_add_to_pack_warning_msg);
+            //add_to_whatsapp_button_bg.setVisibility(View.VISIBLE);
         }
     }
 
@@ -414,6 +469,10 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
     public void addNewSticker(View view) throws IOException, JSONException {
 
+        create_sticker_btn.setVisibility(View.GONE);
+        loading_avi.setVisibility(View.VISIBLE);
+        create_sticker_btn_logo.setVisibility(View.GONE);
+        //createStickerBtnLayout.setVisibility(View.GONE);
 
         Intent i = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         i.setType("image/*");
@@ -426,6 +485,12 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
         Log.d("CALLED", "result code "+requestCode);
         if (resultCode == RESULT_OK) {
+
+           // createStickerBtnLayout.setVisibility(View.VISIBLE);
+            create_sticker_btn.setVisibility(View.VISIBLE);
+            loading_avi.setVisibility(View.GONE);
+            create_sticker_btn_logo.setVisibility(View.VISIBLE);
+
 
             Log.d("IMAGE_PICK_SUCCESS", "result");
             switch (requestCode) {
@@ -449,6 +514,11 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
             }
         }else {
             Log.d("IMAGE_PICK_FAILURE", "result");
+            //createStickerBtnLayout.setVisibility(View.VISIBLE);
+
+            create_sticker_btn.setVisibility(View.VISIBLE);
+            loading_avi.setVisibility(View.GONE);
+            create_sticker_btn_logo.setVisibility(View.VISIBLE);
         }
     }
 

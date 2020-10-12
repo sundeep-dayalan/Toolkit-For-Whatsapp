@@ -2,41 +2,38 @@
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layout_marginBottom="@dimen/preview_side_margin">
+    android:background="#FFFFFF"
+    android:layout_height="match_parent">
 
-  <TextView
-      android:onClick="goBack"
-      android:id="@+id/back"
-      android:layout_width="20dp"
-      android:layout_height="20dp"
-      android:background="@drawable/back"
-      android:layout_margin="20dp"/>
 
-    <TextView
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:layout_alignParentTop="true"
-        android:layout_alignParentRight="true"
-        android:background="@drawable/memory_manager_bg_design"/>
+
 
     <RelativeLayout
-        android:layout_below="@+id/back"
+
+        android:background="#FFFFFF"
+        android:layout_marginTop="10dp"
         android:id="@+id/constraintLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/preview_side_margin"
-        android:layout_marginLeft="@dimen/preview_side_margin"
-        android:layout_marginEnd="@dimen/preview_side_margin"
-        android:layout_marginRight="@dimen/preview_side_margin"
-        android:layout_marginBottom="24dp">
+        android:layout_marginEnd="20dp" >
 
+        <TextView
+            android:onClick="goBack"
+            android:id="@+id/back"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/back"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="20dp"
+            android:layout_centerVertical="true"
+            />
 
         <ImageView
-            android:visibility="gone"
-            android:layout_alignParentLeft="true"
+            android:visibility="visible"
+             android:layout_toEndOf="@id/back"
             android:id="@+id/tray_image"
             android:layout_width="50dp"
             android:layout_height="50dp"
@@ -48,38 +45,40 @@
             android:src="@color/colorAccent"
             tools:src="@color/colorAccent" />
 
-        <TextView
+        <me.grantland.widget.AutofitTextView
+            android:layout_toEndOf="@id/tray_image"
             android:textColor="#000"
             android:id="@+id/pack_name"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_from_tray_to_name"
-            android:layout_marginLeft="@dimen/margin_from_tray_to_name"
             android:layout_marginTop="8dp"
-            android:textSize="22sp"
+            android:textSize="16sp"
             android:textStyle="bold"
-            android:layout_toRightOf="@id/tray_image"
-            tools:text="Pack Name" />
+            android:maxLines="1"
+            app:minTextSize="12sp"
+            android:gravity="start"
+            tools:text="Name" />
 
         <TextView
             android:id="@+id/author"
-            android:layout_toRightOf="@id/tray_image"
+            android:layout_toEndOf="@id/tray_image"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_from_tray_to_name"
-            android:layout_marginLeft="@dimen/margin_from_tray_to_name"
             android:layout_marginTop="10dp"
             android:layout_below="@id/pack_name"
             app:layout_constraintStart_toEndOf="@+id/tray_image"
             app:layout_constraintTop_toBottomOf="@+id/pack_name"
+            android:maxLines="1"
             tools:text="Author" />
 
         <TextView
-            android:layout_toRightOf="@id/author"
+            android:layout_toEndOf="@id/author"
             android:id="@+id/dot"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
+            android:layout_marginStart="10dp"
             android:layout_below="@id/pack_name"
             android:layout_marginTop="6dp"
             android:textSize="20sp"
@@ -97,104 +96,151 @@
             android:layout_marginTop="10dp"
             tools:text="Size" />
 
+<!--        <TextView-->
+<!--            android:id="@+id/addNew"-->
+<!--            android:onClick="addNewSticker"-->
+<!--            android:layout_width="140dp"-->
+<!--            android:layout_height="50dp"-->
+<!--            android:background="@drawable/add_sticker_button"-->
+<!--            android:layout_alignParentRight="true"-->
+<!--            android:layout_centerVertical="true"/>-->
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/add_to_whatsapp_layout"
+        android:layout_below="@id/constraintLayout"
+        android:layout_width="match_parent"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp"
+        android:layout_height="wrap_content">
+
         <TextView
-            android:onClick="addNewSticker"
-            android:layout_width="140dp"
-            android:layout_height="50dp"
-            android:background="@drawable/add_sticker_button"
-            android:layout_alignParentRight="true"
-            android:layout_centerVertical="true"/>
+            android:id="@+id/warningNote"
+            android:layout_centerVertical="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sticker_add_to_pack_warning_msg"
+            android:textSize="12sp"
+            android:layout_centerHorizontal="true"
+            android:textAlignment="center"
+            android:maxLines="2"/>
+
+        <RelativeLayout
+
+            android:id="@+id/add_to_whatsapp_button_bg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/whatsapp_color_rounded_button">
+
+            <TextView
+                android:id="@+id/add_to_whatsapp_button_TV"
+                android:padding="10dp"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add to WhatsApp"/>
+
+        </RelativeLayout>
 
     </RelativeLayout>
 
     <FrameLayout
         android:id="@+id/frame_sticekrs"
-        android:layout_below="@id/constraintLayout"
+        android:layout_below="@id/add_to_whatsapp_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginLeft="10dp"
         android:layout_marginRight="10dp"
-        android:layout_marginBottom="120dp">
+        android:layout_marginBottom="20dp">
 
         <com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.BottomFadingRecyclerView
             android:id="@+id/sticker_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:fadingEdgeLength="@dimen/fading_edge_length"
-            android:paddingStart="@dimen/preview_side_margin"
-            android:paddingLeft="@dimen/preview_side_margin"
-            android:paddingEnd="@dimen/preview_side_margin"
-            android:paddingRight="@dimen/preview_side_margin"
-            android:requiresFadingEdge="vertical" />
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            android:paddingBottom="100dp" />
 
-        <View
-            android:id="@+id/divider"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:alpha="0.1"
-            android:background="#000000"
-            android:visibility="invisible"
-            tools:visibility="visible" />
 
     </FrameLayout>
 
-    <TextView
-        android:id="@+id/warning"
-        android:layout_width="250dp"
-        android:layout_height="20dp"
-        android:layout_marginBottom="20dp"
-        android:layout_centerHorizontal="true"
-        android:background="@drawable/sticker_info"
-        android:layout_above="@id/bottom_frame"/>
 
 
-    <FrameLayout
-        android:id="@+id/bottom_frame"
+
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/createStickerBtnLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="90dp"
+        app:cardCornerRadius="40dp"
+        app:cardUseCompatPadding="true"
         android:layout_alignParentBottom="true"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_marginBottom="40dp"
-        android:layout_marginLeft="@dimen/preview_side_margin"
-        android:layout_marginRight="@dimen/preview_side_margin">
+        app:cardBackgroundColor="#FFFFFF"
+        android:onClick="addNewSticker"
+        android:layout_alignParentEnd="true"
+        android:layout_marginBottom="10dp"
+        android:layout_marginEnd="10dp"
+        card_view:cardElevation="5dp">
 
-        <TextView
-            android:id="@+id/already_added_text"
+
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:text="@string/details_pack_already_added"
-            android:textColor="#9B9B9B"
-            android:textSize="14sp"
-            android:visibility="gone"
-            tools:visibility="visible" />
+            android:layout_height="match_parent"
+            >
 
-        <FrameLayout
-            android:visibility="visible"
-            android:id="@+id/add_to_whatsapp_button"
-            android:layout_width="250dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:background="@drawable/add_to_whatsapp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackgroundBorderless">
+            <com.wang.avi.AVLoadingIndicatorView
+                android:id="@+id/loading_avi"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                style="@style/AVLoadingIndicatorView"
+                android:visibility="visible"
+                app:indicatorName="LineScaleIndicator"
+                app:indicatorColor="@color/blueish_theme_dark"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:layout_centerVertical="true"
+                />
+
 
             <TextView
-                android:visibility="gone"
-                style="@style/StickerPreviewButtonText"
+                android:visibility="visible"
+                android:layout_toEndOf="@id/loading_avi"
+                android:layout_centerVertical="true"
+                android:id="@+id/create_sticker_btn_logo"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:background="@drawable/create_sticker_logo"/>
+
+            <TextView
+                android:visibility="visible"
+                android:layout_centerVertical="true"
+                android:layout_toRightOf="@id/create_sticker_btn_logo"
+                android:clickable="true"
+                android:layout_marginEnd="20dp"
+                android:onClick="addNewSticker"
+                android:id="@+id/create_sticker_btn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:background="@android:color/transparent"
-                android:clickable="false"
-                android:drawableStart="@drawable/sticker_3rdparty_wa"
-                android:drawableLeft="@drawable/sticker_3rdparty_wa"
-                android:drawablePadding="8dp"
-                android:focusable="false"
-                android:foreground="@android:color/transparent"
-                android:text="" />
-        </FrameLayout>
-    </FrameLayout>
+                android:text="Create sticker"
+                android:textSize="16sp"
+                android:textColor="@color/blueish_theme_dark"
+                android:gravity="center_horizontal|center_vertical"
+
+                />
+
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+
 </RelativeLayout>

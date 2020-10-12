@@ -793,5 +793,7 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="open_file"><u>Open file</u></string>
     <string name="confirm_to_delete_desc">Are you sure you want to permanently remove selected files? Once deleted files can\'t be retrieved in the future.</string>
     <string name="cancel"><u>Cancel</u></string>
+    <string name="sticker_add_to_pack_warning_msg">Requires minimum of 3 stickers to add in WhatsApp</string>
+    <string name="sticker_added_msg">Sticker pack added to WhatsApp</string>
 
 </resources>
