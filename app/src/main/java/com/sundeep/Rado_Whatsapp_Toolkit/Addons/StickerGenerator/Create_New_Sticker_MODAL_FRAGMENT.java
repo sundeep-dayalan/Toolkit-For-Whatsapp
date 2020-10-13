@@ -88,7 +88,8 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
         head_TV.setTypeface(customFont_B);
         packName=v.findViewById(R.id.pack_Name_ET);
         creatorName=v.findViewById(R.id.creator_Name_ET);
-        creatorName.setText(Constants.COMPANY_NAME);
+        String defaultAuthor="by "+Constants.COMPANY_NAME;
+        creatorName.setText(defaultAuthor);
         packName.setTypeface(customFont_L);
         creatorName.setTypeface(customFont_L);
 

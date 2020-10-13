@@ -127,7 +127,14 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         {
             Log.d(IDENTIFIER, "onStickerDetails: "+identifier_data);
 
-            Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
+            if(stickerPack.getStickers().size()>=Constants.STICKER_PACK_STICKERS_COUNT_LIMIT){
+                Toast.makeText(getApplicationContext(),"Sticker added and limit reached",Toast.LENGTH_SHORT).show();
+               // Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
+            }
+            else{
+                Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
+            }
+
 
             try {
                 String timeStamp=String.valueOf(System.currentTimeMillis());
@@ -237,6 +244,10 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
         identifier_data=stickerPack.identifier;
 
+
+        if(stickerPack.getStickers().size()>=Constants.STICKER_PACK_STICKERS_COUNT_LIMIT){
+            createStickerBtnLayout.setVisibility(View.GONE);
+        }
 
     }
 

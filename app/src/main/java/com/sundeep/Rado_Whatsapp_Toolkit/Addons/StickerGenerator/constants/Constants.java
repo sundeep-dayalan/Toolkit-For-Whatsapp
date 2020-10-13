@@ -15,6 +15,8 @@ public class Constants {
   public final static String TEMP_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/Rado/.temp";
   //  public final static String STICKERS_CREATED_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/stickersCreated/";
     public final static int STICKER_PACK_IDENTIFIER_LENGHT = 20;
+
+  public final static int STICKER_PACK_STICKERS_COUNT_LIMIT = 20;
     public final static String STICKERS_CONTENTS_JSON_FILE=Environment.getExternalStorageDirectory()+"/Rado/.temp/StickerData/";
    // public final static String STICKERS_CONTENTS_JSON_FILE=Environment.getExternalStorageDirectory()+"/Rado/";
 
