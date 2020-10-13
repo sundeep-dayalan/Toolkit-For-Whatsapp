@@ -32,8 +32,8 @@ public class EntryActivity extends BaseActivity {
     private View progressBar;
     private LoadListAsyncTask loadListAsyncTask;
     private List<StickerPack> stickerPackList;
-    public static Context context;
-    public static   TextView errorMessageTV;
+    public Context context;
+    public TextView errorMessageTV;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {

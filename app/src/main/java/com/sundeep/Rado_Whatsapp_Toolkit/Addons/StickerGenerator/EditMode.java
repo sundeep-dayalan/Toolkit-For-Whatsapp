@@ -11,7 +11,9 @@ import android.util.Log;
 import android.view.View;
 import android.view.animation.TranslateAnimation;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -19,13 +21,18 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.C
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
+import me.grantland.widget.AutofitTextView;
+
 public class EditMode extends AppCompatActivity {
     Uri uri;
     ImageView image;
     String IDENTIFIER="IDENTIFIER";
     String identifier_data;
-    Typeface customfont;
-    TextView header_text,option_1,option_2;
+    Typeface customfont,sans_bold,sans_light,sans_medium;
+    TextView header_text;
+    RelativeLayout option_1,option_2;
+
+    AutofitTextView option_1_head,option_1_desc,option_2_head,option_2_desc;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +41,9 @@ public class EditMode extends AppCompatActivity {
 
 
         customfont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+        sans_bold = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
+        sans_light = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        sans_medium = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         header_text=findViewById(R.id.header_text);
         header_text.setTypeface(customfont);
        uri=getIntent().getData();
@@ -42,6 +52,16 @@ public class EditMode extends AppCompatActivity {
         identifier_data= getIntent().getStringExtra(IDENTIFIER);
         option_1=findViewById(R.id.option_1);
         option_2=findViewById(R.id.option_2);
+
+        option_1_head=findViewById(R.id.option_1_head);
+        option_1_desc=findViewById(R.id.option_1_desc);
+        option_1_head.setTypeface(sans_medium);
+        option_1_desc.setTypeface(sans_light);
+
+        option_2_head=findViewById(R.id.option_2_head);
+        option_2_desc=findViewById(R.id.option_2_desc);
+        option_2_head.setTypeface(sans_medium);
+        option_2_desc.setTypeface(sans_light);
 
         Log.d(IDENTIFIER, "onEdit: "+identifier_data);
 
@@ -53,10 +73,10 @@ public class EditMode extends AppCompatActivity {
         //dummy
 
         TranslateAnimation anim1 = new TranslateAnimation(0, 0, 200, 0);
-        anim1.setDuration(200);
+        anim1.setDuration(400);
         option_1.setAnimation(anim1);
         TranslateAnimation anim2 = new TranslateAnimation(0, 0, 200, 0);
-        anim2.setDuration(400);
+        anim2.setDuration(600);
         option_2.setAnimation(anim2);
 
 
@@ -64,11 +84,7 @@ public class EditMode extends AppCompatActivity {
 
     public void gotoEditor(View view) {
 
-//        TranslateAnimation anim1 = new TranslateAnimation(0, 200, 0, 0);
-//        anim1.setDuration(2000);
-//        option_1.setAnimation(anim1);
-
-
+        view.setClickable(false);
 
         if(identifier_data==null){
             //Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
@@ -90,6 +106,8 @@ public class EditMode extends AppCompatActivity {
 
     public void addImage(View view) {
 
+        view.setClickable(false);
+
         if(identifier_data==null){
             Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
             //Intent in=new Intent(EditMode.this, EditImageActivity.class);
@@ -109,5 +127,10 @@ public class EditMode extends AppCompatActivity {
 
     public void goBack(View view) {
         super.onBackPressed();
+    }
+
+    public void dummy(View view) {
+        view.setClickable(false);
+        Toast.makeText(getApplicationContext(),"Clicked",Toast.LENGTH_SHORT).show();
     }
 }

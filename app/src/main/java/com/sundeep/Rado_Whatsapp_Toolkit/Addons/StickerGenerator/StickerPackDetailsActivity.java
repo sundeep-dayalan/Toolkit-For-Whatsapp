@@ -79,9 +79,8 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
     AutofitTextView packNameTextView;
     String IDENTIFIER="IDENTIFIER";
     public static  String identifier_data;
-    public static ArrayList<StickerPack> stickerPackList;
-    public static List<StickerPack> stickerPackList_Async;
-    public static Uri imageUri;
+    public List<StickerPack> stickerPackList_Async;
+    public Uri imageUri;
     TextView create_sticker_btn;
     CardView createStickerBtnLayout;
     TextView create_sticker_btn_logo,add_to_whatsapp_button_TV,warningNote;
@@ -127,13 +126,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         {
             Log.d(IDENTIFIER, "onStickerDetails: "+identifier_data);
 
-            if(stickerPack.getStickers().size()>=Constants.STICKER_PACK_STICKERS_COUNT_LIMIT){
-                Toast.makeText(getApplicationContext(),"Sticker added and limit reached",Toast.LENGTH_SHORT).show();
-               // Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
-            }
-            else{
-                Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
-            }
+
 
 
             try {
@@ -166,6 +159,14 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
                 }
 
                 StickerContentProvider.addStickerToMatcher(stickerPack);  //imp method
+
+                if(stickerPack.getStickers().size()>=Constants.STICKER_PACK_STICKERS_COUNT_LIMIT){
+                    Toast.makeText(getApplicationContext(),"Sticker added and limit reached",Toast.LENGTH_SHORT).show();
+                    // Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
+                }
+                else{
+                    Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
+                }
 
                 //System.out.println("DATA"+Arrays.deepToString(stickerPackList.toArray()));
 

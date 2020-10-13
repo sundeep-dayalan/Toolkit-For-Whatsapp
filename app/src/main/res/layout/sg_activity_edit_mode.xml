@@ -46,14 +46,14 @@
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
         android:layout_marginTop="20dp"
-        android:layout_above="@id/option_1"
+        android:layout_above="@id/options"
         android:layout_height="match_parent"
         android:layout_centerHorizontal="true"
         android:background="#FFF"
         card_view:cardElevation="0dp"
         card_view:cardMaxElevation="0dp"
         card_view:cardCornerRadius="10dp"
-        android:layout_marginBottom="20dp">
+        android:layout_marginBottom="30dp">
 
         <ImageView
             android:visibility="visible"
@@ -63,29 +63,145 @@
             android:id="@+id/image"/>
     </androidx.cardview.widget.CardView>
 
-    <TextView
-        android:onClick="gotoEditor"
-        android:id="@+id/option_1"
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
-        android:background="@drawable/new_edit_mode_option_one"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="10dp"
-        android:layout_above="@id/option_2"/>
 
-    <TextView
-        android:onClick="addImage"
-        android:id="@+id/option_2"
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
+
+
+    <LinearLayout
+        android:id="@+id/options"
         android:layout_alignParentBottom="true"
-        android:background="@drawable/new_edit_mode_option_two"
-        android:layout_marginLeft="20dp"
-        android:layout_marginRight="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginBottom="50dp"
-        android:layout_marginTop="10dp"/>
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:id="@+id/option_1"
+            android:onClick="gotoEditor"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            android:background="@drawable/blue_rounded_button">
+
+            <TextView
+                android:id="@+id/option_1_logo"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"
+                android:background="@drawable/create_sticker_logo_white"/>
+
+            <LinearLayout
+                android:layout_toEndOf="@id/option_1_logo"
+                android:layout_toStartOf="@id/option_1_go"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_centerVertical="true"
+                android:orientation="vertical">
+
+                <me.grantland.widget.AutofitTextView
+                    android:id="@+id/option_1_head"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Edit sticker"
+                    android:textSize="18sp"
+                    app:minTextSize="12sp"
+                    android:maxLines="1"
+                    android:textColor="#FFFFFF"/>
+
+                <me.grantland.widget.AutofitTextView
+                    android:id="@+id/option_1_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Create awesome stickers with multiple tools"
+                    android:textSize="12sp"
+                    app:minTextSize="8sp"
+                    android:maxLines="2"
+                    android:layout_marginTop="5dp"
+                    android:textColor="#97E6F1"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/option_1_go"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/go_button_dark"/>
 
 
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/option_2"
+            android:onClick="addImage"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/blue_rounded_button">
+
+            <TextView
+                android:id="@+id/option_2_logo"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"
+                android:background="@drawable/continue_as_image_white"/>
+
+            <LinearLayout
+                android:layout_toEndOf="@id/option_2_logo"
+                android:layout_toStartOf="@id/option_2_go"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_centerVertical="true"
+                android:orientation="vertical">
+
+                <me.grantland.widget.AutofitTextView
+                    android:id="@+id/option_2_head"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Skip editing"
+                    android:textSize="18sp"
+                    app:minTextSize="12sp"
+                    android:maxLines="1"
+                    android:textColor="#FFFFFF"/>
+
+                <me.grantland.widget.AutofitTextView
+                    android:id="@+id/option_2_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Continue as image"
+                    android:textSize="12sp"
+                    app:minTextSize="8sp"
+                    android:maxLines="2"
+                    android:layout_marginTop="5dp"
+                    android:textColor="#97E6F1"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/option_2_go"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/go_button_dark"/>
+
+
+
+        </RelativeLayout>
+
+    </LinearLayout>
 
 
 </RelativeLayout>
