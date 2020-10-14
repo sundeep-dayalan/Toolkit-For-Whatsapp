@@ -64,7 +64,7 @@
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
         android:layout_marginTop="20dp"
-        android:layout_above="@id/free_hand_crop"
+        android:layout_above="@id/free_hand_crop_shimmer"
         android:layout_height="match_parent"
         android:layout_centerHorizontal="true"
         android:background="#FFF"
@@ -85,23 +85,31 @@
     </androidx.cardview.widget.CardView>
 
 
+
+    <io.supercharge.shimmerlayout.ShimmerLayout
+        android:layout_width="wrap_content"
+        android:id="@+id/free_hand_crop_shimmer"
+        android:layout_above="@id/scroll"
+        app:shimmer_auto_start="true"
+        android:layout_centerHorizontal="true"
+        app:shimmer_color="#6BEDEDE9"
+        android:layout_height="wrap_content">
     <TextView
         android:id="@+id/free_hand_crop"
-        android:layout_above="@id/scroll"
         android:layout_width="220dp"
-        android:layout_centerHorizontal="true"
         android:layout_height="80dp"
         android:background="@drawable/free_hand_button"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="10dp"/>
+    </io.supercharge.shimmerlayout.ShimmerLayout>
 
 
     <ScrollView
         android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@id/btn_continue"
-        android:layout_marginBottom="10dp"
+        android:layout_above="@id/upNextSection"
+        android:layout_marginBottom="20dp"
         android:layout_marginTop="5dp"
         android:scrollbars="none"
         >
@@ -162,21 +170,85 @@
 
 
 
-
-
-    <TextView
-        android:clickable="true"
-        android:onClick="continueMethod"
-        android:id="@+id/btn_continue"
+    <RelativeLayout
+        android:id="@+id/upNextSection"
         android:layout_width="match_parent"
-        android:layout_marginLeft="100dp"
-        android:layout_height="70dp"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="30dp"
-        android:background="@drawable/crop_button_continue"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_alignParentBottom="true">
+        
+        <me.grantland.widget.AutofitTextView
+            android:id="@+id/upNextDesc"
+            android:layout_centerVertical="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="2"
+            android:gravity="center_vertical"
+            android:textSize="14sp"
+            android:textColor="#000"
+            app:minTextSize="8sp"
+            android:layout_marginEnd="20dp"
+            android:text="Upnext: Sticker editor"
+            android:layout_toStartOf="@id/continue_section"/>
 
-        />
+
+        <RelativeLayout
+            android:onClick="continueMethod"
+            android:id="@+id/continue_section"
+            android:layout_alignParentEnd="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:background="@drawable/blue_rounded_button"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <TextView
+
+                android:id="@+id/btn_continue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:text="Continue"
+                android:gravity="center"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:maxLines="1"
+                />
+
+            <TextView
+                android:layout_toEndOf="@id/btn_continue"
+                android:id="@+id/go"
+                android:layout_centerVertical="true"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/go_button_dark"/>
+
+
+        </RelativeLayout>
+
+
+
+    </RelativeLayout>
+
+<!--    <TextView-->
+<!--        android:clickable="true"-->
+<!--        android:onClick="continueMethod"-->
+<!--        android:id="@+id/btn_continue"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_marginLeft="100dp"-->
+<!--        android:layout_height="70dp"-->
+<!--        android:layout_centerHorizontal="true"-->
+<!--        android:layout_marginBottom="30dp"-->
+<!--        android:background="@drawable/crop_button_continue"-->
+
+<!--        />-->
+
+
 
 <!--    <TextView-->
 <!--        android:onClick="skip"-->

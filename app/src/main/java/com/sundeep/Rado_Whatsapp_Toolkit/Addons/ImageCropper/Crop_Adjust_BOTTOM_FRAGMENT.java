@@ -28,9 +28,10 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
 
     ImageView previewImage;
     Bitmap bitmap;
-    TextView btn_continue,head;
+    TextView head,btn_continue_TV;
     Button adjust,redo;
     Typeface customFont;
+    RelativeLayout btn_continue;
 
 
 
@@ -68,6 +69,8 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
         previewImage=v.findViewById(R.id.previewImage);
         previewImage.setImageBitmap(bitmap);
 
+        btn_continue_TV=v.findViewById(R.id.btn_continue_TV);
+
         btn_continue=v.findViewById(R.id.btn_continue);
 
         adjust=v.findViewById(R.id.adjust);
@@ -80,15 +83,17 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
         }
        // customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/GOTHICB.TTF");
         customFont= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
+
         head=v.findViewById(R.id.head);
         head.setTypeface(customFont);
-
+        btn_continue_TV.setTypeface(customFont);
 
 
         redo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 
+                view.setClickable(false);
                 if(!EditImageActivity.previewForPhotoEditor)
                 {
                     ((FreeHandCropActivity) getContext()).resetView();
@@ -101,6 +106,9 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
         adjust.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                view.setClickable(false);
+
                 ((FreeHandCropActivity) getContext()).makeIntentToAdjust(bitmap);
             }
         });
@@ -109,6 +117,7 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
             @Override
             public void onClick(View view) {
 
+                view.setClickable(false);
 
                 if(EditImageActivity.previewForPhotoEditor)
                 {

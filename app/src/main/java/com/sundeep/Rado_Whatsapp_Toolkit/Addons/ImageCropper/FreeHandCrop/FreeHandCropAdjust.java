@@ -17,6 +17,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -36,13 +37,13 @@ import java.io.FileOutputStream;
 
 import belka.us.androidtoggleswitch.widgets.BaseToggleSwitch;
 import belka.us.androidtoggleswitch.widgets.ToggleSwitch;
+import me.grantland.widget.AutofitTextView;
 
 public class FreeHandCropAdjust extends AppCompatActivity {
     private Bitmap mBitmap;
     private SomeView mSomeView;
     private Uri imageUri;
     ToggleButton toggleButton1;
-    Button saveImage,zoomButton;
     private GestureView gestureView;
     public boolean isAdd=true;
     private static final float MAX_ZOOM = 4F;
@@ -50,8 +51,11 @@ public class FreeHandCropAdjust extends AppCompatActivity {
     String IDENTIFIER="IDENTIFIER";
     public  String identifier_data;
     TextView headerText,Brush_info,add,remove,brush_size;
-    Typeface customFont,sans;
+    Typeface customFont,sans,sans_medium;
     ToggleSwitch toggle;
+    AutofitTextView upNextDesc;
+    RelativeLayout continue_section;
+    TextView btn_continue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,12 +69,18 @@ public class FreeHandCropAdjust extends AppCompatActivity {
         headerText=findViewById(R.id.header_text);
         customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
         sans = Typeface.createFromAsset(getAssets(),  "fonts/googlesans_regular.ttf");
+        sans_medium = Typeface.createFromAsset(getAssets(),  "fonts/googlesans_medium.ttf");
         headerText.setTypeface(customFont);
         Brush_info=findViewById(R.id.Brush_info);
         Brush_info.setTypeface(sans);
         add=findViewById(R.id.add);
         remove=findViewById(R.id.remove);
         brush_size=findViewById(R.id.brush_size);
+        upNextDesc=findViewById(R.id.upNextDesc);
+        upNextDesc.setTypeface(sans);
+        continue_section=findViewById(R.id.continue_section);
+        btn_continue=findViewById(R.id.btn_continue);
+        btn_continue.setTypeface(sans_medium);
 
         toggle=findViewById(R.id.toggle);
 
@@ -78,7 +88,7 @@ public class FreeHandCropAdjust extends AppCompatActivity {
             @Override
             public void onToggleSwitchChangeListener(int position, boolean isChecked) {
 
-                Toast.makeText(getApplicationContext(),""+position,Toast.LENGTH_SHORT).show();
+                //Toast.makeText(getApplicationContext(),""+position,Toast.LENGTH_SHORT).show();
 
              //   isZoom=!isZoom;
                 if(position==1){   //inZoom
@@ -103,10 +113,11 @@ public class FreeHandCropAdjust extends AppCompatActivity {
 
 
 
-        saveImage=findViewById(R.id.button_continue);
-        saveImage.setOnClickListener(new View.OnClickListener() {
+        continue_section.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                view.setClickable(false);
                 saveImageAndPassToIntent();
             }
         });

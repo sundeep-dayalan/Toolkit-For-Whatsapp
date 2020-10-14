@@ -223,7 +223,8 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
             });
 
             packNameTextView.setText(stickerPack.name);
-            packPublisherTextView.setText("by "+stickerPack.publisher);
+            //packPublisherTextView.setText("by "+stickerPack.publisher);
+            packPublisherTextView.setText(stickerPack.publisher);
             // packTrayIcon.setImageURI(StickerPackLoader.getStickerAssetUri(stickerPack.identifier, stickerPack.trayImageFile));
             packTrayIcon.setImageURI(ImageUtils.getStickerImageAsset(stickerPack.identifier, stickerPack.trayImageFile));
             packSizeTextView.setText(FileUtils.getFolderSizeLabel(Constants.STICKERS_DIRECTORY_PATH + stickerPack.identifier));

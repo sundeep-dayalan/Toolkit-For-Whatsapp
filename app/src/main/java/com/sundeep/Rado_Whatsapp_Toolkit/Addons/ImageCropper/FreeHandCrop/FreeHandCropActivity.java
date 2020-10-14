@@ -56,6 +56,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
     public static float bitmapLeftAdjustTemp=0;
     public static float bitmapTopAdjustTemp=0;
 
+    TextView infoTv;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -109,6 +110,8 @@ public class FreeHandCropActivity extends AppCompatActivity {
         headerText=findViewById(R.id.header_text);
         customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
         sans = Typeface.createFromAsset(getAssets(),  "fonts/googlesans_regular.ttf");
+        infoTv=findViewById(R.id.infoTv);
+        infoTv.setTypeface(sans);
         headerText.setTypeface(customFont);
 
 

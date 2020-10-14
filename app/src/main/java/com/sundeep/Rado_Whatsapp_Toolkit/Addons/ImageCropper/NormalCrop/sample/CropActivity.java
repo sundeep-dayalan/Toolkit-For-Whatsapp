@@ -22,8 +22,11 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.CropIwaV
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.image.CropIwaResultReceiver;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.config.CropViewConfigurator;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.yarolegovich.mp.MaterialPreferenceScreen;
+
+import me.grantland.widget.AutofitTextView;
 
 public class CropActivity extends AppCompatActivity {
 
@@ -47,8 +50,9 @@ public class CropActivity extends AppCompatActivity {
     private CropIwaView cropView;
     private CropViewConfigurator configurator;
     private Uri imageUri;
-    TextView headerText;
-    Typeface customFont,sans;
+    TextView headerText,btn_continue;
+    Typeface customfont,sans_bold,sans_light,sans_medium;
+    AutofitTextView upNextDesc;
 
     @Override
     @SuppressWarnings("ConstantConditions")
@@ -75,10 +79,18 @@ public class CropActivity extends AppCompatActivity {
         cropPrefScreen.setStorageModule(configurator);
         Log.d("InsideCropActivity","SyncTest123");
         headerText=findViewById(R.id.header_text);
-        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
-        sans = Typeface.createFromAsset(getAssets(),  "fonts/googlesans_regular.ttf");
-        headerText.setTypeface(customFont);
+        customfont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+        sans_bold = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
+        sans_light = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        sans_medium = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        headerText.setTypeface(customfont);
+        btn_continue=findViewById(R.id.btn_continue);
+        btn_continue.setTypeface(sans_medium);
+        upNextDesc=findViewById(R.id.upNextDesc);
+        String desc="Upnext: "+ Constants.STICKER_EDITOR_ACTIVITY_LABEL;
+        upNextDesc.setText(desc);
 
+        upNextDesc.setTypeface(sans_light);
         freeHandCrop=findViewById(R.id.free_hand_crop);
         rotateImage=findViewById(R.id.rotate_image);
         flipHorizontal=findViewById(R.id.flip_horizontal);
@@ -183,6 +195,8 @@ public class CropActivity extends AppCompatActivity {
     }
 
     public void continueMethod(View view) {
+
+        view.setClickable(false);
         cropView.crop(configurator.getSelectedSaveConfig());
 
            // finish();

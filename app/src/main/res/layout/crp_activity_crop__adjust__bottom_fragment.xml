@@ -15,15 +15,15 @@
         android:orientation="vertical">
 
         <TextView
-            android:visibility="gone"
+            android:visibility="visible"
             android:id="@+id/head"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:text="Crop Preview"
-            android:textColor="#000"
-            android:textSize="18sp"
-            android:layout_marginTop="30dp"/>
+            android:text="Preview window"
+            android:textColor="#BFAAAA"
+            android:textSize="12sp"
+            android:layout_marginTop="10dp"/>
 
         <ImageView
             android:id="@+id/previewImage"
@@ -39,9 +39,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="55dp"
             android:layout_marginTop="20dp"
-            android:layout_marginRight="60dp"
             android:orientation="horizontal">
 
             <Button
@@ -51,10 +49,11 @@
                 android:layout_gravity="center_horizontal"
                 android:text="REDO"
                 android:textAlignment="center"
-                android:gravity="center_horizontal"
+                android:gravity="center"
                 android:textColor="#fff"
-                android:backgroundTint="#4055BA"
+                android:backgroundTint="@color/blueish_theme_dark"
                 android:layout_marginTop="20dp"
+                android:background="@drawable/blue_rounded_button"
                 android:layout_marginBottom="10dp"/>
 
             <Button
@@ -65,27 +64,69 @@
                 android:layout_height="40dp"
                 android:layout_gravity="center_horizontal"
                 android:text="ADJUST"
+                android:gravity="center"
                 android:textColor="#fff"
-                android:backgroundTint="#4055BA"
+                android:backgroundTint="@color/blueish_theme_dark"
                 android:layout_marginTop="10dp"
+                android:background="@drawable/blue_rounded_button"
                 android:layout_marginBottom="20dp"/>
         </LinearLayout>
 
 
-        <TextView
-            android:clickable="true"
-            android:gravity="center_horizontal"
-            android:id="@+id/btn_continue"
-            android:layout_width="match_parent"
-            android:layout_marginLeft="40dp"
-            android:layout_marginRight="40dp"
-            android:layout_height="70dp"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
-            android:layout_marginBottom="50dp"
-            android:background="@drawable/crop_button_continue"
+<!--        <TextView-->
+<!--            android:visibility="gone"-->
+<!--            android:clickable="true"-->
+<!--            android:gravity="center_horizontal"-->
+<!--            android:id="@+id/btn_continue"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_marginLeft="40dp"-->
+<!--            android:layout_marginRight="40dp"-->
+<!--            android:layout_height="70dp"-->
+<!--            android:layout_alignParentBottom="true"-->
+<!--            android:layout_centerHorizontal="true"-->
+<!--            android:layout_marginBottom="50dp"-->
+<!--            android:background="@drawable/crop_button_continue"-->
 
-            />
+<!--            />-->
+
+        <RelativeLayout
+            android:id="@+id/btn_continue"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="30dp"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:background="@drawable/blue_rounded_button"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <TextView
+
+                android:id="@+id/btn_continue_TV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_centerHorizontal="true"
+                android:text="Continue"
+                android:gravity="center"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:maxLines="1"
+                />
+
+            <TextView
+                android:layout_toEndOf="@id/btn_continue_TV"
+                android:id="@+id/go"
+                android:layout_centerVertical="true"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="20dp"
+                android:background="@drawable/go_button_dark"/>
+
+
+        </RelativeLayout>
+
 
     </LinearLayout>
 

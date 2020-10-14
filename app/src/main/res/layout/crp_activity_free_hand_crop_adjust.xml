@@ -103,7 +103,7 @@
         android:id="@+id/controls"
         android:layout_marginBottom="20dp"
         android:layout_centerHorizontal="true"
-        android:layout_above="@id/button_continue"
+        android:layout_above="@id/upNextSection"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -129,7 +129,7 @@
             android:layout_height="wrap_content"
             custom:textToggleLeft="ADJUST"
             custom:activeBgColor=" #2196F3"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:layout_marginStart="20dp"
             android:layout_gravity="center_vertical"
             custom:toggleWidth="80dp"
@@ -150,18 +150,69 @@
 <!--        custom:textToggleRight="ZOOM"/>-->
 
 
-    <Button
-        android:clickable="true"
-        android:id="@+id/button_continue"
+    <RelativeLayout
+        android:id="@+id/upNextSection"
         android:layout_width="match_parent"
-        android:layout_marginLeft="100dp"
-        android:layout_height="70dp"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="30dp"
-        android:background="@drawable/crop_button_continue"
-        android:focusable="true" />
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_alignParentBottom="true">
 
+        <me.grantland.widget.AutofitTextView
+            android:id="@+id/upNextDesc"
+            android:layout_centerVertical="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="2"
+            android:gravity="center_vertical"
+            android:textSize="14sp"
+            android:textColor="#000"
+            app:minTextSize="8sp"
+            android:layout_marginEnd="20dp"
+            android:text="Upnext: Sticker editor"
+            android:layout_toStartOf="@id/continue_section"/>
+
+
+        <RelativeLayout
+            android:id="@+id/continue_section"
+            android:layout_alignParentEnd="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:background="@drawable/blue_rounded_button"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
+
+            <TextView
+
+                android:id="@+id/btn_continue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:text="Continue"
+                android:gravity="center"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:maxLines="1"
+                />
+
+            <TextView
+                android:layout_toEndOf="@id/btn_continue"
+                android:id="@+id/go"
+                android:layout_centerVertical="true"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/go_button_dark"/>
+
+
+        </RelativeLayout>
+
+
+
+    </RelativeLayout>
 
     <!--        edges-->
 

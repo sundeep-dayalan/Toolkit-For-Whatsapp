@@ -88,4 +88,9 @@ public class Constants {
   public static String approachingClassForConfirmToDelete_MEMORY_MANAGER="memory_manager";
 
 
+
+  // ACTIVITY LABELS
+
+  public static String STICKER_EDITOR_ACTIVITY_LABEL="Sticker Editor";
+
 }
