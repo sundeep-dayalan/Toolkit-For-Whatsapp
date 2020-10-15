@@ -9,6 +9,10 @@ public class Constants {
   public final static String COMPANY_NAME="Crado";
 
   String rootDirectory=Environment.getExternalStorageDirectory() + "/Crado";
+
+
+
+
     //public final static String STICKERS_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/Rado/Stickers/";
   public final static String STICKERS_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/Rado/.temp/Stickers/";
 
@@ -92,5 +96,9 @@ public class Constants {
   // ACTIVITY LABELS
 
   public static String STICKER_EDITOR_ACTIVITY_LABEL="Sticker Editor";
+  public static String MY_FILES_ACTIVITY_LABEL="My Files";
+  public static String WHATSAPP_STATUS_ACTIVITY_LABEL="WhastApp Status";
+
+  public final static String WHATSAPPSTATUS_DIRECTORY_PATH =  "/Rado/"+WHATSAPP_STATUS_ACTIVITY_LABEL;
 
 }

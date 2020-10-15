@@ -32,7 +32,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StoriesActivity extends AppCompatActivity {
+public class WhatsappStories extends AppCompatActivity {
 
     TabLayout tabLayout;
     TextView header;
@@ -50,6 +50,11 @@ public class StoriesActivity extends AppCompatActivity {
     private static ArrayList<File> whatsAppFilesVideos = new ArrayList<>();
     private static ArrayList<File> savedFilesImages = new ArrayList<>();
     private static ArrayList<File> savedFilesVideos = new ArrayList<>();
+
+    TextView grid_icon,list_icon;
+
+    String iconDimValue="0.5";
+    String iconNonDimValue="1";
 
     Boolean inGridView=false,inVideoTab=false,inRecentStoriesPage;
 
@@ -71,6 +76,9 @@ public class StoriesActivity extends AppCompatActivity {
         header=findViewById(R.id.header_text);
         header.setTypeface(customFont);
         container=findViewById(R.id.container);
+        grid_icon=findViewById(R.id.grid_icon);
+        list_icon=findViewById(R.id.list_icon);
+        list_icon.setAlpha(Float.parseFloat(iconDimValue));  //default activity
 
         gridView=findViewById(R.id.gridView);
         gridView.setOnTouchListener(new View.OnTouchListener() {
@@ -100,11 +108,11 @@ public class StoriesActivity extends AppCompatActivity {
 
         if(FilesData.getRecentOrSaved().equals("recent")) {
             toolbar.setTitle(getString(R.string.title_activity_recent_stories));
-            header.setText("Recent Status");
+            header.setText("RECENT STATUS");
             inRecentStoriesPage=true;
         }else{
             toolbar.setTitle(getString(R.string.title_activity_saved_stories));
-            header.setText("Saved Status");
+            header.setText("SAVED STATUS");
             inRecentStoriesPage=false;
         }
         setSupportActionBar(toolbar);
@@ -225,11 +233,15 @@ public class StoriesActivity extends AppCompatActivity {
 
     public void goBack(View view) {
         //super.onBackPressed();  to stop back animation
-        Intent i=new Intent(StoriesActivity.this,HomeActivity.class);
+        Intent i=new Intent(WhatsappStories.this,HomeActivity.class);
         startActivity(i);
     }
 
     public void openGridView(View view) {
+
+        list_icon.setAlpha(Float.parseFloat(iconNonDimValue));
+        grid_icon.setAlpha(Float.parseFloat(iconDimValue));
+
         inGridView=true;
         gridView.setVisibility(View.VISIBLE);
         container.setVisibility(View.GONE);
@@ -266,6 +278,10 @@ public class StoriesActivity extends AppCompatActivity {
     }
 
     public void openListView(View view) {
+
+        grid_icon.setAlpha(Float.parseFloat(iconNonDimValue));
+        list_icon.setAlpha(Float.parseFloat(iconDimValue));
+
         inGridView=false;
         gridView.setVisibility(View.GONE);
         container.setVisibility(View.VISIBLE);
@@ -318,9 +334,9 @@ public class StoriesActivity extends AppCompatActivity {
     @Override
     public void onBackPressed()
     {
-//        Intent in=new Intent(StoriesActivity.this,HomeActivity.class);
+//        Intent in=new Intent(WhatsappStories.this,HomeActivity.class);
 //        startActivity(in);
-        Intent i=new Intent(StoriesActivity.this,HomeActivity.class);
+        Intent i=new Intent(WhatsappStories.this,HomeActivity.class);
         startActivity(i);
         //super.onBackPressed();
     }
@@ -403,7 +419,7 @@ public class StoriesActivity extends AppCompatActivity {
             super.onPostExecute(aLong);
 
 
-            gridView.setAdapter(new Grid_View_Adapter_for_Stories(StoriesActivity.this, WhatsAppImagesArr));
+            gridView.setAdapter(new Grid_View_Adapter_for_Stories(WhatsappStories.this, WhatsAppImagesArr));
 
             gridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
                 public void onItemClick(AdapterView<?> parent, View v,
@@ -415,13 +431,13 @@ public class StoriesActivity extends AppCompatActivity {
                     {
                         if(tabLayout.getSelectedTabPosition()==0)
                         {
-                            Intent i = new Intent(StoriesActivity.this, ImageViewerActivity.class);
+                            Intent i = new Intent(WhatsappStories.this, ImageViewerActivity.class);
                             i.putExtra("path",path_TV.getText().toString());
                             startActivity(i);
                         }
                         else
                         {
-                            Intent i = new Intent(StoriesActivity.this, VideoViewerActivity.class);
+                            Intent i = new Intent(WhatsappStories.this, VideoViewerActivity.class);
                             i.putExtra("position",position);
                             i.putExtra("path",path_TV.getText().toString());
                             startActivity(i);
@@ -431,13 +447,13 @@ public class StoriesActivity extends AppCompatActivity {
                     else {
                         if(tabLayout.getSelectedTabPosition()==0)
                         {
-                            Intent i = new Intent(StoriesActivity.this, ImageViewerActivity.class);
+                            Intent i = new Intent(WhatsappStories.this, ImageViewerActivity.class);
                             i.putExtra("path",path_TV.getText().toString());
                             startActivity(i);
                         }
                         else
                         {
-                            Intent i = new Intent(StoriesActivity.this, VideoViewerActivity.class);
+                            Intent i = new Intent(WhatsappStories.this, VideoViewerActivity.class);
                             i.putExtra("position",position);
                             i.putExtra("path",path_TV.getText().toString());
                             startActivity(i);

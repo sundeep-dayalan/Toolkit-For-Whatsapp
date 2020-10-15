@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.cardview.widget.CardView;
@@ -14,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.google.android.gms.ads.InterstitialAd;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ImageViewerActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.VideoViewerActivity;
@@ -181,7 +183,8 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
                             //Toast.makeText(mContext,mDataset.get(ourPosition).toString(), Toast.LENGTH_SHORT).show();
 
                             FileOperations.saveAndRefreshFiles(mDataset.get(ourPosition));
-                            Toast.makeText(mContext, mContext.getString(R.string.story_saved), Toast.LENGTH_SHORT).show();
+                            String msg="Saved to - "+ Constants.MY_FILES_ACTIVITY_LABEL+"/"+Constants.WHATSAPP_STATUS_ACTIVITY_LABEL;
+                            Toast.makeText(mContext, msg, Toast.LENGTH_SHORT).show();
 
 
                         } catch (IOException e) {
@@ -269,7 +272,7 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
     protected class ViewHolder extends RecyclerView.ViewHolder {
 
         private ImageView mImageView;
-        private Button shareButton, saveOrDelete;
+        private TextView shareButton, saveOrDelete;
 
 
 

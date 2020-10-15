@@ -2,6 +2,8 @@ package com.sundeep.Rado_Whatsapp_Toolkit.data;
 
 import android.os.Environment;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,7 +13,7 @@ public class FilesData {
 
 
     private static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
-    private static final String SAVED_FILES_LOCATION = "/Rado/Saved Stories";
+    private static final String SAVED_FILES_LOCATION = Constants.WHATSAPPSTATUS_DIRECTORY_PATH;
     private static ArrayList<File> whatsAppFilesImages = new ArrayList<>();
     private static ArrayList<File> whatsAppFilesVideos = new ArrayList<>();
     private static ArrayList<File> savedFilesImages = new ArrayList<>();

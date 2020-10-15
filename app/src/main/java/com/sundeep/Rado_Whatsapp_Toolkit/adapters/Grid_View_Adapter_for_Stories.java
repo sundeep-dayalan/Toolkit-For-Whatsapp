@@ -41,7 +41,7 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
 
         if (convertView == null) {
 
-            gridView = new View(context);
+          //  gridView = new View(context);
 
             gridView = inflater.inflate(R.layout.grid_item_for_stories, null);
 

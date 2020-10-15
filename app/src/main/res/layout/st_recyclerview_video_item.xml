@@ -6,8 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="300dp"
     android:layout_margin="20dp"
-    card_view:cardCornerRadius="5dp"
-    card_view:cardBackgroundColor="@color/colorCardview">
+    card_view:cardCornerRadius="5dp">
 
 
 
@@ -26,112 +25,50 @@
             android:layout_height="match_parent"/>
 
         <TextView
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:layout_centerHorizontal="true"
             android:layout_centerVertical="true"
-            android:background="@drawable/play"/>
+            android:background="@drawable/play_white"/>
+
+
+
+        <RelativeLayout
+            android:layout_height="50dp"
+            android:layout_width="match_parent"
+            android:background="#000"
+            android:alpha="0.2"
+            android:layout_alignParentBottom="true">
+
+
+
+        </RelativeLayout>
+
 
         <TextView
-            android:layout_width="50dp"
-            android:layout_height="20dp"
-            android:background="@drawable/rado_logo"
-            android:layout_alignParentRight="true"
-            android:layout_margin="20dp"/>
-
-        <Button
-            android:layout_alignParentBottom="true"
-            android:background="@drawable/save_button"
             android:id="@+id/saveORdelete"
-            android:layout_width="80dp"
-            android:layout_alignParentLeft="true"
-            android:layout_marginBottom="20dp"
-
-            android:layout_height="50dp">
-        </Button>
-
-        <Button
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:background="@drawable/down_load_btn"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
             android:layout_alignParentBottom="true"
-            android:background="@drawable/share_button"
+            android:layout_marginBottom="10dp"
+            android:layout_marginEnd="25dp"/>
+
+        <TextView
             android:id="@+id/sharefilebutton"
-            android:layout_width="80dp"
-            android:layout_alignParentRight="true"
-            android:layout_marginBottom="20dp"
-
-            android:layout_height="50dp">
-        </Button>
-
-
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginBottom="10dp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/ic_share"
+            android:layout_toStartOf="@id/saveORdelete"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="25dp"/>
 
 
     </RelativeLayout>
-
-<!--    //new-->
-
-<!--    <android.support.constraint.ConstraintLayout-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content">-->
-
-
-<!--        <FrameLayout-->
-<!--            android:layout_width="0dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            app:layout_constraintBottom_toTopOf="@+id/saveORdelete"-->
-<!--            app:layout_constraintEnd_toEndOf="parent"-->
-<!--            app:layout_constraintStart_toStartOf="parent"-->
-<!--            app:layout_constraintTop_toTopOf="parent">-->
-
-
-<!--            <ImageView-->
-<!--                android:id="@+id/vvr"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginBottom="8dp"-->
-<!--                android:layout_marginTop="8dp"-->
-<!--                android:contentDescription="@string/app_name"-->
-<!--                app:srcCompat="@android:drawable/stat_notify_error" />-->
-
-
-<!--            <ImageView-->
-<!--                android:id="@+id/VideoPreviewPlayButton"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_gravity="center"-->
-<!--                android:src="@android:drawable/ic_media_play"-->
-<!--                android:visibility="visible" />-->
-
-<!--        </FrameLayout>-->
-
-
-<!--        <Button-->
-<!--            style="@style/mybutton"-->
-<!--            android:id="@+id/saveORdelete"-->
-<!--            android:layout_width="0dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="@string/save"-->
-<!--            app:layout_constraintBaseline_toBaselineOf="@+id/sharefilebutton"-->
-<!--            app:layout_constraintEnd_toStartOf="@+id/sharefilebutton"-->
-<!--            app:layout_constraintHorizontal_bias="0.5"-->
-<!--            app:layout_constraintStart_toStartOf="parent" />-->
-
-<!--        <Button-->
-<!--            style="@style/mybutton"-->
-<!--            android:id="@+id/sharefilebutton"-->
-<!--            android:layout_width="0dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginBottom="8dp"-->
-<!--            android:layout_marginEnd="8dp"-->
-<!--            android:text="@string/share"-->
-<!--            app:layout_constraintBottom_toBottomOf="parent"-->
-<!--            app:layout_constraintEnd_toEndOf="parent"-->
-<!--            app:layout_constraintStart_toEndOf="@+id/saveORdelete" />-->
-
-
-
-
-<!--    </android.support.constraint.ConstraintLayout>-->
-
-
 
 
 </androidx.cardview.widget.CardView>

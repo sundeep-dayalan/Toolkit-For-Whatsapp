@@ -1139,12 +1139,12 @@ public class HomeActivity extends AppCompatActivity
 
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            Intent intent = new Intent(this, StoriesActivity.class);
+            Intent intent = new Intent(this, WhatsappStories.class);
             ActivityOptionsCompat options = ActivityOptionsCompat.
                     makeSceneTransitionAnimation(this, recent_stories_head, "header");
             startActivity(intent, options.toBundle());
         }else{
-            Intent i = new Intent(HomeActivity.this,StoriesActivity.class);
+            Intent i = new Intent(HomeActivity.this, WhatsappStories.class);
             startActivity(i);
         }
 
@@ -1162,13 +1162,13 @@ public class HomeActivity extends AppCompatActivity
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 
-                Intent intent = new Intent(this, StoriesActivity.class);
+                Intent intent = new Intent(this, WhatsappStories.class);
                 ActivityOptionsCompat options = ActivityOptionsCompat.
                         makeSceneTransitionAnimation(this, saved_stories_head, "header");
                 startActivity(intent, options.toBundle());
             }else
             {
-                            Intent i = new Intent(HomeActivity.this,StoriesActivity.class);
+                            Intent i = new Intent(HomeActivity.this, WhatsappStories.class);
             startActivity(i);
             }
 
