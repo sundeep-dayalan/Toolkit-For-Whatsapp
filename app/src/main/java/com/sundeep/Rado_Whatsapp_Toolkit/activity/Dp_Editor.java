@@ -585,8 +585,11 @@ public class Dp_Editor extends AppCompatActivity {
 
             ///storage/emulated/0/Rado/DP Editor/MyAwesomeDP_1598882568211.jpg
             ///storage/emulated/0/Rado/DP Editor/MyAwesomeDP_1598882568211.jpg
-            //new RecentGalleryRefresher().refreshGallery(this);
-
+            try {
+                new RecentGalleryRefresher().addToRecents(this,tempFile);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
 
 
             Intent in=new Intent(Dp_Editor.this,ViewFiles_GridView.class);

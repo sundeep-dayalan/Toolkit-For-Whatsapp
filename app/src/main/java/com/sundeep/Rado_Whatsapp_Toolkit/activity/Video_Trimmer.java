@@ -67,6 +67,7 @@ import android.provider.DocumentsContract;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.wang.avi.AVLoadingIndicatorView;
 
 import me.grantland.widget.AutofitTextView;
@@ -1081,7 +1082,16 @@ public class Video_Trimmer extends AppCompatActivity {
             try{
                 System.out.println("Trim details:\nsrcFilePath: "+srcFilePath+"\ndesFilePath: "+desFilePath);
                 VideoTrimmer_Util.cutVideo(srcFilePath,desFilePath,startMs,endMs,isAudioRequired,isVideoRequired);
+
+
+
             }catch ( Exception e){
+                e.printStackTrace();
+            }
+
+            try {
+                new RecentGalleryRefresher().addToRecents(this,new File(desFilePath));
+            } catch (Exception e) {
                 e.printStackTrace();
             }
 

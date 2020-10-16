@@ -5,7 +5,9 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Environment;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.sundeep.Rado_Whatsapp_Toolkit.data.FilesData;
 
 import java.io.File;
@@ -56,7 +58,16 @@ public  class FileOperations {
             }
         }
 
+
+        try {
+            new RecentGalleryRefresher().addToRecents(App.getAppContext(),destFile);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
         FilesData.scrapSavedFiles();
+
+
 
     }
 

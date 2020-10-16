@@ -71,6 +71,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackDeta
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackListActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 import com.wang.avi.AVLoadingIndicatorView;
 import com.yarolegovich.mp.MaterialPreferenceScreen;
@@ -885,6 +886,12 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                         @Override
                         public void onSuccess(@NonNull String imagePath) {
 
+                            try {
+                                new RecentGalleryRefresher().addToRecents(getApplicationContext(),new File(imagePath));
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                            }
+
                             mSaveImageUri = Uri.fromFile(new File(imagePath));
                             stickerUri=mSaveImageUri;
 
@@ -899,7 +906,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                                 bottom_fragment.show(getSupportFragmentManager(), bottom_fragment.getTag());
 
                             }catch (Exception e){
-
+                                e.printStackTrace();
                             }
 
                         }
@@ -919,6 +926,13 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                     mPhotoEditor.saveAsFile(file.getAbsolutePath(), saveSettings, new PhotoEditor.OnSaveListener() {
                         @Override
                         public void onSuccess(@NonNull String imagePath) {
+
+
+                            try {
+                                new RecentGalleryRefresher().addToRecents(getApplicationContext(),new File(imagePath));
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                            }
 
                             mSaveImageUri = Uri.fromFile(new File(imagePath));
                             //mPhotoEditorView.getSource().setImageURI(mSaveImageUri);

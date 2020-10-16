@@ -25,6 +25,7 @@ import com.karumi.dexter.listener.single.PermissionListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 
 import java.io.File;
@@ -162,11 +163,20 @@ public class ViewProfileActivity extends BaseActivity {
             out.flush();
             out.close();
 
+
+
             Toast.makeText(this, "Download Complete", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        try {
+            new RecentGalleryRefresher().addToRecents(this,newImage);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 
 
