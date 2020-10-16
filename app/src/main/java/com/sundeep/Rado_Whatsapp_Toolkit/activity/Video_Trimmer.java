@@ -18,20 +18,18 @@ import android.provider.OpenableColumns;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.ActivityCompat;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 
@@ -71,6 +69,9 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Const
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.wang.avi.AVLoadingIndicatorView;
 
+import me.grantland.widget.AutofitTextView;
+import pl.droidsonroids.gif.GifImageView;
+
 public class Video_Trimmer extends AppCompatActivity {
 
     private static final int REQUEST_TAKE_GALLERY_VIDEO = 100;
@@ -78,7 +79,8 @@ public class Video_Trimmer extends AppCompatActivity {
     private RangeSeekBar rangeSeekBar;
     private int stopPosition;
     private Uri selectedVideoUri;
-    private TextView tvLeft, tvRight,bg_design;
+    private TextView tvLeft, tvRight;
+    ConstraintLayout introLayout;
     private int duration;
     private Runnable r;
     private int choice = 0;
@@ -108,7 +110,7 @@ public class Video_Trimmer extends AppCompatActivity {
     EditText VideoName_ET;
     ImageView edit_icon;
     Boolean edit_mode=false;
-    Typeface customFont,customFont_M,customFont_R;
+    Typeface customFont,customFont_M,customFont_R,customFont_B;
 
     String srcFilePath;
 
@@ -144,6 +146,8 @@ public class Video_Trimmer extends AppCompatActivity {
     RelativeLayout settings_layout;
 
 
+    AutofitTextView intro_head;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -166,7 +170,7 @@ public class Video_Trimmer extends AppCompatActivity {
         progressDialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
         progressDialog.setProgress(0);//initially progress is 0
         progressDialog.setMax(100);//sets the maximum value 100
-        bg_design=findViewById(R.id.bg_design);
+        introLayout =findViewById(R.id.introLayout);
         player_control=findViewById(R.id.player_control);
         player=findViewById(R.id.player);
         play_pause=findViewById(R.id.play_pause);
@@ -183,9 +187,13 @@ public class Video_Trimmer extends AppCompatActivity {
         customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
         customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         customFont_R= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        customFont_B= Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
+        uploadVideo.setTypeface(customFont_M);
         videoName_TV.setTypeface(customFont_R);
         VideoName_ET.setTypeface(customFont_R);
         header_text.setTypeface(customFont);
+        intro_head=findViewById(R.id.intro_head);
+        intro_head.setTypeface(customFont_B);
 
         settings_btn=findViewById(R.id.settings_btn);
 
@@ -241,6 +249,13 @@ public class Video_Trimmer extends AppCompatActivity {
 
 
 
+        TranslateAnimation anim1 = new TranslateAnimation(0, 0, 800, 0);
+        anim1.setDuration(300);
+        avi.setAnimation(anim1);
+
+        TranslateAnimation anim2 = new TranslateAnimation(0, 0, 800, 0);
+        anim2.setDuration(300);
+        uploadVideo.setAnimation(anim2);
 
 
 //        loadFFMpegBinary();
@@ -538,7 +553,7 @@ public class Video_Trimmer extends AppCompatActivity {
                     videoView.stopPlayback();
                     progressBarLayout.setVisibility(View.VISIBLE);
                     editLayout.setVisibility(View.GONE);
-                    bg_design.setVisibility(View.GONE);
+                    introLayout.setVisibility(View.GONE);
                     uploadVideo.setVisibility(View.GONE);
                     cutVideo.setVisibility(View.GONE);
                     player_control.setVisibility(View.GONE);
@@ -597,7 +612,7 @@ public class Video_Trimmer extends AppCompatActivity {
                     videoView.stopPlayback();
                     progressBarLayout.setVisibility(View.VISIBLE);
                     editLayout.setVisibility(View.GONE);
-                    bg_design.setVisibility(View.GONE);
+                    introLayout.setVisibility(View.GONE);
                     uploadVideo.setVisibility(View.GONE);
                     cutVideo.setVisibility(View.GONE);
                     player_control.setVisibility(View.GONE);
@@ -884,7 +899,7 @@ public class Video_Trimmer extends AppCompatActivity {
                 selectedVideoUri = data.getData();
                 videoView.setVideoURI(selectedVideoUri);
                 videoView.start();
-                bg_design.setVisibility(View.GONE);
+                introLayout.setVisibility(View.GONE);
                 uploadVideo.setVisibility(View.GONE);
                 avi.hide();
                 cutVideo.setVisibility(View.VISIBLE);
@@ -1565,7 +1580,7 @@ public class Video_Trimmer extends AppCompatActivity {
             isVideoRequired=true;
             splitAndTrim=false;
 
-            bg_design.setVisibility(View.VISIBLE);
+            introLayout.setVisibility(View.VISIBLE);
             uploadVideo.setVisibility(View.VISIBLE);
             cutVideo.setVisibility(View.GONE);
             player_control.setVisibility(View.GONE);
@@ -1597,7 +1612,7 @@ public class Video_Trimmer extends AppCompatActivity {
             isVideoRequired=true;
             splitAndTrim=false;
 
-            bg_design.setVisibility(View.VISIBLE);
+            introLayout.setVisibility(View.VISIBLE);
             uploadVideo.setVisibility(View.VISIBLE);
             cutVideo.setVisibility(View.GONE);
             player_control.setVisibility(View.GONE);
@@ -1620,7 +1635,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
     public void closeErrorPopUp(View view) {
         uploadVideo.setVisibility(View.VISIBLE);
-        bg_design.setVisibility(View.VISIBLE);
+        introLayout.setVisibility(View.VISIBLE);
         error_PopUp.setVisibility(View.GONE);
     }
 
@@ -1632,7 +1647,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
         editLayout.setVisibility(View.GONE);
 
-        bg_design.setVisibility(View.GONE);
+        introLayout.setVisibility(View.GONE);
         uploadVideo.setVisibility(View.GONE);
         cutVideo.setVisibility(View.GONE);
         player_control.setVisibility(View.GONE);

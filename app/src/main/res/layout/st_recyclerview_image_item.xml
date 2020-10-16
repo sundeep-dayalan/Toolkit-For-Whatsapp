@@ -26,33 +26,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
 
-<!--    <TextView-->
-<!--        android:layout_width="50dp"-->
-<!--        android:layout_height="20dp"-->
-<!--        android:background="@drawable/rado_logo"-->
-<!--        android:layout_alignParentRight="true"-->
-<!--        android:layout_margin="20dp"/>-->
-
-<!--    <Button-->
-<!--        android:visibility="gone"-->
-<!--        android:layout_alignParentBottom="true"-->
-<!--        android:background="@drawable/save_button"-->
-<!--        android:id="@+id/saveORdelete"-->
-<!--        android:layout_width="80dp"-->
-<!--        android:layout_alignParentLeft="true"-->
-<!--        android:layout_marginBottom="20dp"-->
-<!--        android:layout_height="50dp"/>-->
-
-
-<!--    <Button-->
-<!--        android:visibility="gone"-->
-<!--        android:layout_alignParentBottom="true"-->
-<!--        android:background="@drawable/share_button"-->
-<!--        android:id="@+id/sharefilebutton"-->
-<!--        android:layout_width="80dp"-->
-<!--        android:layout_alignParentRight="true"-->
-<!--        android:layout_marginBottom="20dp"-->
-<!--        android:layout_height="50dp"/>-->
 
     <RelativeLayout
         android:layout_height="50dp"

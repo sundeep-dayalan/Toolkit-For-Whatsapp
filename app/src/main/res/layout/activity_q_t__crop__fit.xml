@@ -44,7 +44,7 @@
             android:background="@drawable/quick_tool_bg"
             />
 
-        <TextView
+        <me.grantland.widget.AutofitTextView
             android:id="@+id/info_head"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -53,6 +53,7 @@
             android:textSize="25sp"
             android:maxLines="2"
             android:textColor="#000"
+            app:minTextSize="18sp"
             android:layout_marginTop="30dp"/>
 
     </LinearLayout>
@@ -595,28 +596,34 @@
 
     <com.wang.avi.AVLoadingIndicatorView
         android:id="@+id/avi"
-        android:layout_width="60dp"
-        android:layout_height="40dp"
+        android:layout_width="50dp"
+        android:layout_height="30dp"
         style="@style/AVLoadingIndicatorView"
         android:visibility="visible"
         app:indicatorName="LineScaleIndicator"
         app:indicatorColor="#757575"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
-        android:layout_marginBottom="70dp"
+        android:layout_marginBottom="60dp"
         />
 
     <TextView
-        android:visibility="visible"
-        android:onClick="pick"
         android:id="@+id/uploadVideo"
-        android:layout_width="match_parent"
-        android:layout_marginLeft="100dp"
-        android:layout_height="70dp"
+        android:onClick="pick"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="50dp"
-        android:background="@drawable/upload_trin"
+        android:background="@drawable/blue_rounded_button"
+        android:gravity="center"
+        android:paddingStart="50dp"
+        android:paddingTop="15dp"
+        android:paddingEnd="50dp"
+        android:paddingBottom="15dp"
+        android:text="Upload"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
 
         />
 

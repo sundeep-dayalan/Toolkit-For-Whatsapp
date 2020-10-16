@@ -370,6 +370,11 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
     }
 
+    public void timePicker(View view) {
+
+
+    }
+
     public interface ValueChangeListener {
         void onChanged(Boolean value);
     }

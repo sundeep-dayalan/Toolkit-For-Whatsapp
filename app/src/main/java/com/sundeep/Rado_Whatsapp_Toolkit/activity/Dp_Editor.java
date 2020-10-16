@@ -15,6 +15,7 @@ import android.provider.MediaStore;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.animation.TranslateAnimation;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.SeekBar;
@@ -26,6 +27,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.otaliastudios.zoom.ZoomLayout;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.wang.avi.AVLoadingIndicatorView;
 
 import java.io.ByteArrayOutputStream;
@@ -35,6 +37,7 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 
 import io.alterac.blurkit.BlurLayout;
+import me.grantland.widget.AutofitTextView;
 
 public class Dp_Editor extends AppCompatActivity {
     private static final String TEMP_PHOTO_FILE = "rado.jpg";
@@ -61,7 +64,8 @@ public class Dp_Editor extends AppCompatActivity {
     RelativeLayout editor;
     TextView header_text,info_bg,save_TV;
     RelativeLayout btn_save;
-    TextView dp_editor_info_tv,styles_TV,info_head;
+    TextView dp_editor_info_tv,styles_TV;
+    AutofitTextView info_head;
 
     TextView style_blur,style_solid_bg,style_love, style_scrub,style_birthday,style_fame,style_holy,style_black,style_dark,style_tint;
     float initialZoom,initialX,initialY;
@@ -108,6 +112,7 @@ public class Dp_Editor extends AppCompatActivity {
         customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
         customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         customFont_R= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        uploadVideo.setTypeface(customFont_M);
         background_color_TV.setTypeface(customFont_R);
         margin_TV.setTypeface(customFont_R);
         margin_color_TV.setTypeface(customFont_R);
@@ -158,6 +163,13 @@ public class Dp_Editor extends AppCompatActivity {
         style_tint.setTypeface(customFont_B);
 
 
+        TranslateAnimation anim1 = new TranslateAnimation(0, 0, 800, 0);
+        anim1.setDuration(300);
+        avi.setAnimation(anim1);
+
+        TranslateAnimation anim2 = new TranslateAnimation(0, 0, 800, 0);
+        anim2.setDuration(300);
+        uploadVideo.setAnimation(anim2);
 
 
 
@@ -573,6 +585,7 @@ public class Dp_Editor extends AppCompatActivity {
 
             ///storage/emulated/0/Rado/DP Editor/MyAwesomeDP_1598882568211.jpg
             ///storage/emulated/0/Rado/DP Editor/MyAwesomeDP_1598882568211.jpg
+            //new RecentGalleryRefresher().refreshGallery(this);
 
 
 
