@@ -6,34 +6,51 @@
 
 
 
-            <item
-                android:id="@+id/nav_share"
-                android:icon="@drawable/ic_menu_share"
-                android:title="@string/share"
-                />
-
-            <item
-                android:id="@+id/nav_rate_us"
-                android:icon="@drawable/ic_action_star"
-                android:title="@string/rate_us" />
-
-
-            <item
-                android:id="@+id/nav_help"
-                android:icon="@drawable/ic_help"
-                android:title="@string/help" />
+    <item android:title="Toolkit">
+        <menu>
+            <group android:checkableBehavior="single">
 
                 <item
-                    android:id="@+id/nav_send_mail"
-                    android:icon="@drawable/ic_send"
-                    android:title="@string/send_us_mail" />
+                    android:id="@+id/nav_myfiles"
+                    android:icon="@drawable/nav_logo_my_files"
+                    android:title="My Files" />
+                <item
+                    android:id="@+id/nav_settings"
+                    android:icon="@drawable/nav_settings"
+                    android:title="Settings" />
 
+                <item
+                    android:id="@+id/nav_help"
+                    android:icon="@drawable/nav_help_logo"
+                    android:title="Help center" />
 
+                <item
+                    android:id="@+id/nav_share"
+                    android:icon="@drawable/nav_logo_suggest"
+                    android:title="Suggest your friend" />
+            </group>
+        </menu>
+    </item>
 
-            <item
-                android:id="@+id/nav_about"
-                android:icon="@drawable/ic_about"
-                android:title="@string/about" />
+        <item android:title="Crado">
+            <menu>
+                <group android:checkableBehavior="single">
+
+                    <item
+                        android:id="@+id/nav_crado"
+                        android:icon="@drawable/nav_web_logo"
+                        android:title="Cradoapps.com" />
+                    <item
+                        android:id="@+id/nav_privacy"
+                        android:icon="@drawable/nav_logo_privacy"
+                        android:title="Privacy Policy" />
+<!--                    <item-->
+<!--                        android:id="@+id/nav_terms"-->
+<!--                        android:icon="@drawable/ic_send"-->
+<!--                        android:title="Terms of service" />-->
+                </group>
+            </menu>
+        </item>
 
 
 </menu>

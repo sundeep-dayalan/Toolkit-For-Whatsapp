@@ -112,7 +112,16 @@
         <activity android:name=".Addons.InstaDownloader.Stories.ViewProfileActivity" /> <!-- <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" /> -->
         <activity android:name=".activity.Broadcaster.Broadcaster" />
         <activity android:name=".activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles" />
-        <activity android:name=".activity.Broadcaster.SettingsActivity" /> <!-- //services -->
+        <activity android:name=".activity.Broadcaster.SettingsActivity" />
+
+        <activity
+            android:name="com.thefinestartist.finestwebview.FinestWebViewActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="sensor"
+            android:theme="@style/FinestWebViewTheme.Light" />
+
+
+        <!-- //services -->
         <service
             android:name=".activity.Broadcaster.DriveBackup.DriveUploadService"
             android:enabled="true"

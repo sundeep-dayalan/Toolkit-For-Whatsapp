@@ -101,4 +101,9 @@ public class Constants {
 
   public final static String WHATSAPPSTATUS_DIRECTORY_PATH =  "/Rado/"+WHATSAPP_STATUS_ACTIVITY_LABEL;
 
+  //website links
+
+  public static String CRADO_WEBSITE_URL="https://www.cradoapps.com";
+  public static String CRADO_PRIVACY_POLICY_URL="https://www.cradoapps.com/privacy-policy";
+
 }

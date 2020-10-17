@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.view.menu.MenuAdapter;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.ActivityOptionsCompat;
@@ -28,6 +29,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.navigation.ui.AppBarConfiguration;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import android.view.Menu;
@@ -52,6 +54,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
 import com.sundeep.Rado_Whatsapp_Toolkit.data.FilesData;
+import com.thefinestartist.finestwebview.FinestWebView;
 
 import java.io.File;
 import java.text.DecimalFormat;
@@ -237,8 +240,11 @@ public class HomeActivity extends AppCompatActivity
 
 
 
+
+
         Toolbar toolbar =  findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+
 
 
         drawer =  findViewById(R.id.drawer_layout);
@@ -1073,29 +1079,39 @@ public class HomeActivity extends AppCompatActivity
         return super.onOptionsItemSelected(item);
     }
 
-    @SuppressWarnings("StatementWithEmptyBody")
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
 
         int id = item.getItemId();
 
-        if (id == R.id.nav_about) {
+        if (id == R.id.nav_crado) {
 
-            showAbout();
+            new FinestWebView.Builder(this).show(Constants.CRADO_WEBSITE_URL);
 
-        } else if (id == R.id.nav_rate_us) {
-            askForRating();
+        } else if (id == R.id.nav_privacy) {
+            new FinestWebView.Builder(this).show(Constants.CRADO_PRIVACY_POLICY_URL);
 
-
-        } else if (id == R.id.nav_share) {
-            shareApp();
-        }else if(id == R.id.nav_help){
-
-            goToHelp();
-        }else if(id == R.id.nav_send_mail){
-            sendUsMail();
 
         }
+        else
+            if (id == R.id.nav_myfiles) {
+
+                try {
+                    Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
+                    in.putExtra("title","MY FILES");
+                    in.putExtra("path",Constants.RADO_ROOT_FILES_PATH);
+                    startActivity(in);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+//        else if(id == R.id.nav_help){
+//
+//            goToHelp();
+//        }else if(id == R.id.nav_send_mail){
+//            sendUsMail();
+//
+//        }
 
         DrawerLayout drawer =  findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);
