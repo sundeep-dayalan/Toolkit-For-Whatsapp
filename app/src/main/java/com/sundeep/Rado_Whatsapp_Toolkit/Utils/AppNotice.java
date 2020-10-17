@@ -102,6 +102,8 @@ public class AppNotice {
         setGravityCenter();
         setCancelable(false);
 
+        cancel_btn.setVisibility(View.GONE);
+
         image_card.setVisibility(View.VISIBLE);
         image_card.setBackgroundResource(R.drawable.login_expired);
         head.setVisibility(View.VISIBLE);

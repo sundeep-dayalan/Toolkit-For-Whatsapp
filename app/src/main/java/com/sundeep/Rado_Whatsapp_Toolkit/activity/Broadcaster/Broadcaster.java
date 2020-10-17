@@ -46,6 +46,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.wang.avi.AVLoadingIndicatorView;
@@ -1293,14 +1294,13 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
 
     public void goBack(View view) {
         //super.onBackPressed();
-        startActivity(new Intent(this, HomeActivity.class));
-        Animatoo.animateSlideRight(this);  //fire the zoom animation
+
+        new ActivityTransitionStyle().animateAndMakeTransition(this,HomeActivity.class);
     }
 
     @Override
     public void onBackPressed() {
-        startActivity(new Intent(this, HomeActivity.class));
-        Animatoo.animateSlideRight(this);  //fire the zoom animation
+        new ActivityTransitionStyle().animateAndMakeTransition(this,HomeActivity.class);
 
     }
 

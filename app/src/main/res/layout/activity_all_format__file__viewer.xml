@@ -62,8 +62,8 @@
             android:id="@+id/back"
             android:layout_width="20dp"
             android:layout_height="20dp"
-            android:layout_marginLeft="10dp"
-            android:background="@drawable/back"/>
+            android:layout_marginStart="10dp"
+            android:background="@drawable/goback_logo"/>
    <!--     <TextView
             android:visibility="gone"
             android:layout_centerHorizontal="true"

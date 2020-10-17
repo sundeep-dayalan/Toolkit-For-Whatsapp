@@ -57,6 +57,7 @@ import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
@@ -65,6 +66,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveS
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveUploadService;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.FloatingViewService;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.SettingsActivity;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.wang.avi.AVLoadingIndicatorView;
 
 import org.json.JSONArray;
@@ -340,8 +342,7 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 //                Intent in =new Intent(getContext(), Broadcaster.class);
 //                startActivity(in);
 
-                startActivity(new Intent(getContext(), Broadcaster.class));
-                Animatoo.animateSlideRight(getContext());  //fire the zoom animation
+                new ActivityTransitionStyle().animateAndMakeTransition(getContext(), Broadcaster.class);
             }
         });
 

@@ -42,10 +42,12 @@ import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveUploadService;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 
 import java.util.Collections;
 
@@ -102,8 +104,7 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
             e.printStackTrace();
         }
 
-        startActivity(new Intent(this, Broadcaster.class));
-        Animatoo.animateSlideRight(this);  //fire the zoom animation
+        new ActivityTransitionStyle().animateAndMakeTransition(this, Broadcaster.class);
     }
 
 

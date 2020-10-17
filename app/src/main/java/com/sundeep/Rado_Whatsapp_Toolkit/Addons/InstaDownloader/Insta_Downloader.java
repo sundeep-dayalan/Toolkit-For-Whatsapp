@@ -68,7 +68,9 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Consta
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.HtmlParser;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_download_result;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_signin;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -1056,8 +1058,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         stopAllAsyncTasks();
 
-        Intent intent = new Intent(this, HomeActivity.class);
-        startActivity(intent);
+        new ActivityTransitionStyle().animateAndMakeTransition(this,HomeActivity.class);
     }
 
     public void viewProfile(View view) {
@@ -1419,6 +1420,14 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     // closing streams
                     output.close();
                     input.close();
+
+                    try {
+                        new RecentGalleryRefresher().addToRecents(getApplicationContext(),file);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+
+
                 } catch (Exception e) {
                     e.printStackTrace();
                 }

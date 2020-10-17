@@ -22,6 +22,7 @@ import android.widget.GridView;
 import android.widget.TextView;
 
 import com.google.android.material.tabs.TabLayout;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.adapters.Grid_View_Adapter_for_Stories;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.data.FilesData;
@@ -233,8 +234,7 @@ public class WhatsappStories extends AppCompatActivity {
 
     public void goBack(View view) {
         //super.onBackPressed();  to stop back animation
-        Intent i=new Intent(WhatsappStories.this,HomeActivity.class);
-        startActivity(i);
+        new ActivityTransitionStyle().animateAndMakeTransition(this,HomeActivity.class);
     }
 
     public void openGridView(View view) {
@@ -336,8 +336,7 @@ public class WhatsappStories extends AppCompatActivity {
     {
 //        Intent in=new Intent(WhatsappStories.this,HomeActivity.class);
 //        startActivity(in);
-        Intent i=new Intent(WhatsappStories.this,HomeActivity.class);
-        startActivity(i);
+        new ActivityTransitionStyle().animateAndMakeTransition(this,HomeActivity.class);
         //super.onBackPressed();
     }
 

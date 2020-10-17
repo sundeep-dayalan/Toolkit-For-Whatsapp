@@ -19,7 +19,7 @@
             android:layout_width="25dp"
             android:layout_height="25dp"
             android:layout_margin="20dp"
-            android:background="@drawable/back"/>
+            android:background="@drawable/goback_logo"/>
         <TextView
             android:id="@+id/header_text"
             android:layout_width="100dp"
