@@ -100,7 +100,7 @@ public class VideoTrimmer_Util {
                         trackIndex = extractor.getSampleTrackIndex();
                         muxer.writeSampleData(indexMap.get(trackIndex), dstBuf,
                                 bufferInfo);
-                        extractor.advance();
+                        extractor.advance();  
                     }
                 }
             }
