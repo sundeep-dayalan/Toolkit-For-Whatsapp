@@ -3,18 +3,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.sundeep.Rado_Whatsapp_Toolkit">
 
-
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.ACCESS_ALL_DOWNLOADS" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <!--<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />-->
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /> -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.WAKE_LOCK"/>
-
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
-
-
+<!--    <uses-permission android:name="android.permission.WAKE_LOCK" />-->
+<!--    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />-->
 
     <application
         android:name=".Addons.ImageCropper.NormalCrop.sample.App"
@@ -25,7 +20,8 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Bottom_Fragment.Instadownloader_signin"></activity>
+        <activity android:name=".activity.Settings"></activity>
+        <activity android:name=".Bottom_Fragment.Instadownloader_signin" />
         <activity android:name=".Bottom_Fragment.Instadownloader_download_result" />
         <activity android:name=".activity.FileViewer.All_Format_File_Viewer" />
         <activity android:name=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT" />
@@ -112,16 +108,12 @@
         <activity android:name=".Addons.InstaDownloader.Stories.ViewProfileActivity" /> <!-- <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" /> -->
         <activity android:name=".activity.Broadcaster.Broadcaster" />
         <activity android:name=".activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles" />
-        <activity android:name=".activity.Broadcaster.SettingsActivity" />
-
+        <activity android:name=".activity.Broadcaster.BroadcasterSettings" />
         <activity
             android:name="com.thefinestartist.finestwebview.FinestWebViewActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="sensor"
-            android:theme="@style/FinestWebViewTheme.Light" />
-
-
-        <!-- //services -->
+            android:theme="@style/FinestWebViewTheme.Light" /> <!-- //services -->
         <service
             android:name=".activity.Broadcaster.DriveBackup.DriveUploadService"
             android:enabled="true"

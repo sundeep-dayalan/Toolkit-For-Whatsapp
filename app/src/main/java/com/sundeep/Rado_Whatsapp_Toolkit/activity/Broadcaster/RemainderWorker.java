@@ -24,14 +24,12 @@ import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broa
 
 import org.json.JSONArray;
 import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Calendar;
 import java.util.Random;
 
 import static android.content.Context.NOTIFICATION_SERVICE;
@@ -186,7 +184,7 @@ public class RemainderWorker extends Worker {
         PendingIntent pOpenBroadcast = PendingIntent.getActivity(getApplicationContext(), 0,
                 openBroadcastIntent,PendingIntent.FLAG_UPDATE_CURRENT);
 
-        Intent shareBroadcastIntent = new Intent(getApplicationContext(), SettingsActivity.class);
+        Intent shareBroadcastIntent = new Intent(getApplicationContext(), BroadcasterSettings.class);
 //        shareBroadcastIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |Intent.FLAG_ACTIVITY_CLEAR_TASK);
         shareBroadcastIntent.putExtra("filePaths", localFilePaths);
         shareBroadcastIntent.putExtra("notification_id", notificationId);

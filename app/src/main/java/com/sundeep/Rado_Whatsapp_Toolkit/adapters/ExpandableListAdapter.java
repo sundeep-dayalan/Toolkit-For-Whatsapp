@@ -2,8 +2,6 @@ package com.sundeep.Rado_Whatsapp_Toolkit.adapters;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
@@ -20,10 +18,9 @@ import android.widget.Toast;
 import androidx.core.content.FileProvider;
 
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.BroadcasterSettings;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.FloatingViewService;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.SettingsActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -34,8 +31,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-
-import kotlin.jvm.internal.TypeReference;
 
 public class ExpandableListAdapter extends BaseExpandableListAdapter {
 
@@ -164,11 +159,11 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         groupNamesSpinner.setFocusable(false);
         ArrayList<String> groupStringArrayList=new ArrayList<String>();
         ArrayList<JSONObject> groupJsonArray=_listDataChild.get(headerTitle);
-        int start=SettingsActivity.isSettingsMode?1:0;
+        int start= BroadcasterSettings.isSettingsMode?1:0;
 
         int groupSize=groupJsonArray.size()==0?0:groupJsonArray.size();
 
-        System.out.println("isSettingsMode: "+SettingsActivity.isSettingsMode);
+        System.out.println("isSettingsMode: "+ BroadcasterSettings.isSettingsMode);
 
 
         //System.out.println("groupSize: "+groupSize);
@@ -208,7 +203,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int position, long l) {
 
-                if(SettingsActivity.isSettingsMode){
+                if(BroadcasterSettings.isSettingsMode){
                     position+=1;
                 }
 
@@ -307,7 +302,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
 
         }else{
 
-            if (SettingsActivity.isShareInLoop) {
+            if (BroadcasterSettings.isShareInLoop) {
                 sendData(groupAddress);
             } else {
                 ArrayList<String> filesList=getFilesList();

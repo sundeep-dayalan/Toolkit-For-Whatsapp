@@ -4,99 +4,128 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
-    tools:context=".activity.Broadcaster.SettingsActivity">
+    tools:context=".activity.Settings">
 
     <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
         android:gravity="top"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:id="@+id/header"
-        android:layout_width="match_parent"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="10dp"
-        android:layout_height="wrap_content">
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-            android:onClick="goBack"
             android:id="@+id/back"
             android:layout_width="20dp"
             android:layout_height="20dp"
             android:layout_marginStart="10dp"
-            android:background="@drawable/goback_logo"/>
+            android:background="@drawable/goback_logo"
+            android:onClick="goBack" />
+
         <TextView
-            android:layout_centerHorizontal="true"
             android:id="@+id/header_text"
-            android:gravity="center"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textStyle="bold"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="SETTINGS"
             android:textColor="#000000"
             android:textSize="20sp"
-            android:text="SETTINGS"/>
+            android:textStyle="bold" />
 
 
     </RelativeLayout>
 
 
-        <RelativeLayout
-            android:layout_below="@id/header"
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/header"
+        android:layout_marginTop="10dp">
+
+
+        <LinearLayout
             android:id="@+id/settings"
-            android:layout_above="@id/share"
-            android:layout_marginTop="10dp"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:orientation="vertical"
             >
 
 
+            <RelativeLayout
+                android:id="@+id/head_permissions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#F6F0F0">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="App Permissions"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
 
             <RelativeLayout
-                android:visibility="gone"
-                android:id="@+id/permissions"
+                android:id="@+id/reminder_permission"
                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="30dp"
-                android:layout_height="wrap_content">
+                android:visibility="visible">
 
                 <RelativeLayout
                     android:id="@+id/permissions_head_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
-                    <TextView
+                    <me.grantland.widget.AutofitTextView
                         android:id="@+id/permisions_head"
-                        android:layout_centerVertical="true"
+                        android:fontFamily="@font/googlesans_regular"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/allowAutostart_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:text="Reminder permissions"
                         android:textColor="#000"
                         android:textSize="18sp"
-                        android:layout_alignParentStart="true"
-                        android:maxLines="2"
-                        android:layout_toStartOf="@id/allowAutostart_Btn_RL"
-                        android:text="Reminder permissions"/>
+                        app:minTextSize="12sp"/>
 
                     <RelativeLayout
-                        android:onClick="openAutostartPermission"
-                        android:layout_centerVertical="true"
                         android:id="@+id/allowAutostart_Btn_RL"
-                        android:background="@drawable/button_theme_bg"
-                        android:layout_alignParentEnd="true"
                         android:layout_width="wrap_content"
-                        android:layout_height="35dp">
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/button_theme_bg"
+                        android:onClick="openAutostartPermission">
 
-                        <TextView
+                        <me.grantland.widget.AutofitTextView
                             android:id="@+id/allowAutostart_Btn_TV"
-                            android:layout_centerInParent="true"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/allow_str"
+                            android:layout_centerInParent="true"
                             android:layout_marginStart="10dp"
                             android:layout_marginEnd="10dp"
+                            android:text="@string/allow_str"
+                            android:textColor="#008EB5"
                             android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="#008EB5"/>
+                            app:minTextSize="10sp"
+                            android:textStyle="bold" />
 
                     </RelativeLayout>
 
@@ -104,376 +133,325 @@
 
                 <TextView
                     android:id="@+id/autoStart_desc"
-                    android:layout_marginTop="10dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/permissions_head_layout"
-                    android:text="@string/autoStartDesc"/>
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/autoStartDesc" />
 
             </RelativeLayout>
 
             <RelativeLayout
-
-                android:id="@+id/quickAccess"
-                android:layout_below="@id/permissions"
+                android:id="@+id/floating_window_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
 
                 <RelativeLayout
-                    android:id="@+id/quickAccess_head_layout"
+                    android:id="@+id/floating_window_permissions_head_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
-                    <TextView
-                        android:id="@+id/quickAccess_head"
-                        android:layout_centerVertical="true"
-                        android:layout_width="wrap_content"
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/floating_window_permisions_head"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/allowfloatingWindow_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Display over other apps"
                         android:textColor="#000"
                         android:textSize="18sp"
-                        android:layout_alignParentStart="true"
-                        android:maxLines="2"
-                        android:layout_toStartOf="@id/quickAccessTools"
-                        android:text="Quick access"/>
+                        app:minTextSize="12sp"/>
 
-                    <LinearLayout
-                        android:layout_alignParentEnd="true"
-                        android:id="@+id/quickAccessTools"
+                    <RelativeLayout
+                        android:id="@+id/allowfloatingWindow_Btn_RL"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/button_theme_bg"
+                        android:onClick="openFloatingWindowPermission">
 
-                        <com.chivorn.smartmaterialspinner.SmartMaterialSpinner
-                            android:id="@+id/category_Dropdown"
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="center_vertical"
-                            android:background="@drawable/search_semidark_small_inside"
-                            app:smsp_selectedItemListColor="#008EB5"
-                            app:smsp_isSearchable="true"
-                            app:smsp_searchTextColor="#000"
-                            android:layout_marginEnd="15dp"
-                            app:smsp_searchHeaderText="Search Folders"
-                            app:smsp_searchHeaderBackgroundColor="#008EB5"
-                            app:smsp_arrowColor="#00000000"
-                            app:smsp_isReSelectable="true"
-                            app:smsp_underlineColor="#00000000"   />
-
-                        <RelativeLayout
-                            android:visibility="visible"
-                            android:id="@+id/addNewFolder_Btn_RL"
-                            android:background="@drawable/button_theme_bg"
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/allowfloatingWindow_Btn_TV"
                             android:layout_width="wrap_content"
-                            android:layout_height="35dp">
-
-                            <TextView
-                                android:visibility="visible"
-                                android:id="@+id/addNewFolder_Btn_TV"
-                                android:layout_marginStart="10dp"
-                                android:layout_marginEnd="10dp"
-                                android:layout_centerInParent="true"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/new_folder"
-                                android:textSize="16sp"
-                                android:textStyle="bold"
-                                android:textColor="#008EB5"/>
-
-                        </RelativeLayout>
-
-                      <!--  <TextView
-                            android:id="@+id/folderLogo"
-                            android:layout_width="50dp"
-                            android:layout_height="50dp"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="10dp"
                             android:layout_marginEnd="10dp"
-                            android:background="@drawable/folder_logo_withsearch"/>
--->
-                    </LinearLayout>
+                            android:text="@string/allow_str"
+                            android:textColor="#008EB5"
+                            android:textSize="16sp"
+                            app:minTextSize="10sp"
+                            android:textStyle="bold" />
 
-
+                    </RelativeLayout>
 
                 </RelativeLayout>
 
                 <TextView
-                    android:id="@+id/quickAccess_desc"
-                    android:layout_marginTop="10dp"
+                    android:id="@+id/floatingWindow_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/quickAccess_head_layout"
-                    android:text="@string/quick_access_desc"/>
-
-                <RelativeLayout
-                    android:visibility="gone"
-                    android:layout_marginTop="20dp"
-                    android:layout_below="@id/quickAccess_desc"
-                    android:id="@+id/searchResults_desc"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <TextView
-                        android:id="@+id/searchResult"
-                        android:textStyle="italic"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:paddingEnd="10dp"
-                        android:text="Search results for Amway"
-                        android:textColor="#989595"
-                        android:maxLines="2"
-                        android:layout_toEndOf="@id/reset_filter"
-                        android:layout_marginStart="5dp"
-                        android:textSize="14sp"/>
-
-                    <TextView
-                        android:layout_centerVertical="true"
-                        android:id="@+id/reset_filter"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_alignParentStart="true"
-                        android:background="@drawable/category_close_semidark"/>
-
-                    <TextView
-                        android:visibility="gone"
-                        android:layout_toStartOf="@id/collapseAll"
-                        android:id="@+id/expandAll"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:background="@drawable/close_search_semidark"/>
-
-                    <TextView
-                        android:visibility="gone"
-                        android:layout_alignParentEnd="true"
-                        android:id="@+id/collapseAll"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:background="@drawable/category_close_semidark"/>
-
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:layout_below="@id/searchResults_desc"
+                    android:layout_below="@id/floating_window_permissions_head_layout"
                     android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/floatingOverAppsDesc" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/storage_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/storage_head_layout"
                     android:layout_width="match_parent"
-                    android:paddingBottom="20dp"
                     android:layout_height="wrap_content">
 
-                    <LinearLayout
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/storage_permisions_head"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:background="#FFFFFF">
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/storage_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Read/Write storage"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
 
-                        <RelativeLayout
-                            android:id="@+id/guide"
-                            android:layout_width="match_parent"
-                            android:background="#FFFFFF"
-                            android:layout_height="wrap_content">
+                    <RelativeLayout
+                        android:id="@+id/storage_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/button_theme_bg"
+                        android:onClick="openStoragePermission">
 
-                            <TextView
-                                android:id="@+id/guideText1"
-                                android:layout_width="wrap_content"
-                                android:maxLines="1"
-                                android:layout_height="wrap_content"
-                                android:layout_centerHorizontal="false"
-                                android:text="Add new: Braoadcasts > "
-                                />
-
-                            <TextView
-                                android:layout_centerVertical="true"
-                                android:id="@+id/guideIcon"
-                                android:layout_width="10dp"
-                                android:maxLines="1"
-                                android:layout_height="10dp"
-                                android:background="@drawable/settings_black"
-                                android:layout_toEndOf="@id/guideText1"/>
-
-                            <TextView
-                                android:id="@+id/guideText2"
-                                android:maxLines="1"
-                                android:layout_toEndOf="@id/guideIcon"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_centerHorizontal="false"
-                                android:text=" (Top right corner)"
-                                />
-
-
-                        </RelativeLayout>
-
-
-
-                        <TextView
-                            android:id="@+id/noFoldersFound"
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/storage_Btn_TV"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="No folders found"
-                            android:layout_marginTop="30dp"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text="@string/allow_str"
+                            android:textColor="#008EB5"
                             android:textSize="16sp"
-                            android:background="#FFFFFF"
-                            android:maxLines="2"
-                            android:layout_gravity="center_horizontal"/>
+                            app:minTextSize="10sp"
+                            android:textStyle="bold" />
 
-                        <ExpandableListView
-
-                            android:scrollbars="none"
-                            android:id="@+id/lvExp"
-                            android:overScrollMode="never"
-                            android:background="#FFF"
-                            android:layout_height="wrap_content"
-                            android:layout_width="match_parent"/>
-
-                    </LinearLayout>
+                    </RelativeLayout>
 
                 </RelativeLayout>
 
-
+                <TextView
+                    android:id="@+id/storage_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/storage_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/storagePermissionDesc" />
 
             </RelativeLayout>
 
 
-        </RelativeLayout>
-
-
-
-
-
- <!--   <Button
-        android:visibility="gone"
-        android:id="@+id/btn_share"
-        android:layout_width="200dp"
-        android:layout_height="70dp"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="50dp"
-        android:text="Share"
-        android:textStyle="bold"
-        android:textSize="18dip"
-        android:background="#03A9F4"
-        android:textColor="@android:color/white"
-        />-->
-
-    <!--<CheckBox
-        android:visibility="gone"
-        android:id="@+id/cb_description"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_above="@+id/btn_share"
-        android:text="Description"
-        />-->
-
-    <RelativeLayout
-        android:visibility="gone"
-        android:id="@+id/share"
-        android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="20dp">
-
-        <com.wang.avi.AVLoadingIndicatorView
-            android:id="@+id/avi"
-            android:layout_above="@id/superShare"
-            android:layout_width="60dp"
-            android:layout_height="40dp"
-            style="@style/AVLoadingIndicatorView"
-            android:visibility="visible"
-            app:indicatorName="LineScaleIndicator"
-            app:indicatorColor="#757575"
-            android:layout_centerHorizontal="true"
-            />
-
-        <RelativeLayout
-            android:id="@+id/btn_share"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_centerHorizontal="true"
-            android:layout_above="@id/superShare"
-            android:background="@drawable/blue_rounded_button">
-
-            <TextView
-                android:id="@+id/share_TV"
-                android:layout_width="wrap_content"
+            <RelativeLayout
+                android:id="@+id/head_myfiles_permission"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
+                android:layout_marginBottom="20dp"
+                android:background="#F6F0F0">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="My Files"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/myfiles_auth_delete_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:maxLines="1"
-                android:text="Share ➜"
-                android:textColor="#FFFFFF"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
 
-
-        </RelativeLayout>
-
-
-
-        <LinearLayout
-            android:layout_marginTop="30dp"
-            android:id="@+id/superShare"
-            android:layout_above="@id/superShareDesc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:orientation="horizontal">
-
-            <Switch
-                android:id="@+id/cb_description"
-                android:layout_gravity="center_vertical"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
-            <io.supercharge.shimmerlayout.ShimmerLayout
-                android:layout_width="wrap_content"
-                app:shimmer_auto_start="true"
-                android:layout_gravity="center_vertical"
-                app:shimmer_color="#EDEDE9"
-                android:layout_height="wrap_content">
-
-
-                <LinearLayout
+                <RelativeLayout
+                    android:id="@+id/myfiles_auth_delete_head_layout"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal">
+                    android:layout_height="wrap_content">
 
-                    <TextView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        android:layout_gravity="center_vertical"
-                        android:background="@drawable/supershare_logo"/>
-
-                    <TextView
-                        android:id="@+id/superShare_head"
-                        android:layout_gravity="center_vertical"
-                        android:textSize="18sp"
-                        android:textColor="#534F4F"
-                        android:layout_width="wrap_content"
-                        android:maxLines="1"
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/myfiles_auth_delete_head"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Super share" />
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/myfiles_auth_delete_Btn_RL"
+                        android:maxLines="1"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:gravity="center_vertical"
+                        android:text="Authenticate to delete files"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
 
-                </LinearLayout>
+                    <RelativeLayout
+                        android:id="@+id/myfiles_auth_delete_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/button_theme_bg">
+
+                      <Switch
+                          android:layout_centerVertical="true"
+                          android:id="@+id/myfiles_auth_delete_switch"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"/>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/myfiles_auth_delete_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/myfiles_auth_delete_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/authToDeleteMyFilesDesc" />
+
+            </RelativeLayout>
 
 
 
-            </io.supercharge.shimmerlayout.ShimmerLayout>
+
+            <RelativeLayout
+                android:id="@+id/head_broadcaster_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#F6F0F0">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="Broadcaster"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/broadcaster_reset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/broadcaster_resets_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/broadcaster_reset_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/broadcaster_reset_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Reset  Broadcaster data"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <RelativeLayout
+                        android:id="@+id/broadcaster_reset_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/red_rounded_btn"
+                        android:onClick="resetBroadcasterFunctionality">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/broadcaster_reset_Btn_TV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:paddingStart="5dp"
+                            android:paddingEnd="5dp"
+                            android:text="@string/reset_str"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            app:minTextSize="10sp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/broadcaster_reset_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/broadcaster_resets_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/resetBroadcasterData" />
+
+            </RelativeLayout>
+
+
 
 
         </LinearLayout>
 
-        <TextView
-            android:layout_alignParentBottom="true"
-            android:id="@+id/superShareDesc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:layout_marginStart="20dp"
-            android:textAlignment="center"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="10dp"
-            android:maxLines="5"
-            android:text="@string/supershare_description"/>
-
-    </RelativeLayout>
+    </ScrollView>
 
 </RelativeLayout>

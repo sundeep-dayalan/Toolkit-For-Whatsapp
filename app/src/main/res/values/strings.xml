@@ -744,12 +744,24 @@ Go to navigation bar. Click on \"Download Post\".\n\n
 
     <string name="autoStarthead">Reminders help sharing timely broadcasts</string>
     <string name="autoStartDesc">Allow/Whitelist Toolkit to send you broadcast reminders. Ignore if you already granted it.</string>
+<!--    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App considers this as mandatory permission-->
+<!--    to use supershare functionality while sharing your broadcasts.</string>-->
+    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. Compulsorily app requires this permission
+    to provide supershare functionality while sharing your broadcasts.</string>
+    <string name="storagePermissionDesc">Permit Toolkit to read/write phone storage. By default app requires this permission
+    to work.</string>
+    <string name="authToDeleteMyFilesDesc">For security reasons, app authenticates while deleting any file in My-Files.</string>
+    <string name="resetBroadcasterData">Incase of any problems (includes application crash, malfunctions), try resetting
+        your broadcaster data. All your broadcaster related files/data will be deleted.</string>
     <!--    <string name="save_txt"><u>Save</u></string>-->
     <!--    <string name="cancel_txt"><u>Cancel</u></string>-->
 
     <string name="save_txt">Save</string>
     <string name="cancel_txt">Cancel</string>
     <string name="allow_str">Allow »</string>
+    <string name="deny_str">Deny »</string>
+    <string name="granted_str">Granted</string>
+    <string name="reset_str">Reset</string>
 
     <string name="noteForAddBroadcaster_STATUS">Organize your photos, videos, and share them daily or on specific dates. Set reminders for your timely WhatsApp status. Sharing social media marketing status will become an ease.</string>
 
@@ -779,7 +791,7 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="supershare_description"><u>(Recommended for WhatsApp only)</u> \nWhy supershare? If your broadcast contents contain text messages and media files with the caption, supershare helps you in that case.</string>
     <string name="widget_permission_desc">Allow display over the apps</string>
     <string name="instagram_signin_privacy_desc">While signing in, the app collects some of your account details including Instagram Username, profile picture, sessions, and cookies in order to view/download posts from private accounts. All details that the app collects are securely stored by the latest encryption and will be deleted when the user logouts. App promises that it won\'t steal any of your sensitive information.</string>
-<!--    <string name="agreement_insta_signin">  I agree to the <u>privacy policy</u> and above-mentioned statement</string>-->
+    <!--    <string name="agreement_insta_signin">  I agree to the <u>privacy policy</u> and above-mentioned statement</string>-->
     <string name="agreement_insta_signin">  By signing in, you agree to our <u>privacy policy</u> and that you have read above, including our Cookie use</string>
 
 

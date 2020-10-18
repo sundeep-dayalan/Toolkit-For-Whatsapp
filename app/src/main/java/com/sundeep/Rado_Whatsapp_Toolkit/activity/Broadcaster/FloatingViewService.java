@@ -182,7 +182,7 @@ public class FloatingViewService extends Service {
                     }
                     else{
 //
-//                        Intent stopSelf = new Intent(this, SettingsActivity.class);
+//                        Intent stopSelf = new Intent(this, BroadcasterSettings.class);
                         Intent dialogIntent = new Intent(FloatingViewService.this, HomeActivity.class);
                         dialogIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         startActivity(dialogIntent);

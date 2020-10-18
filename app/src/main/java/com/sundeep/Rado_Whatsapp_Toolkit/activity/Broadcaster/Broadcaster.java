@@ -38,7 +38,6 @@ import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
 
-import com.blogspot.atifsoftwares.animatoolib.Animatoo;
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
 import com.dpro.widgets.OnWeekdaysChangeListener;
 import com.dpro.widgets.WeekdaysPicker;
@@ -387,7 +386,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
 
     public void openBroadcasterSettings(View view) {
 
-        Intent in =new Intent(this,SettingsActivity.class);
+        Intent in =new Intent(this, BroadcasterSettings.class);
         startActivity(in);
 
     }

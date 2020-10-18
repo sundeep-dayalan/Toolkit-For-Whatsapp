@@ -53,6 +53,10 @@ public class Constants {
 
   public final static String BROADCASTER_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/Broadcasts/";
 
+  public final static String APP_SETTINGS_RECORDS_JSON_FILE=Environment.getExternalStorageDirectory()+"/Rado/.temp/Toolkit/";
+
+  public final static String APP_SETTINGS_RECORDS_JSON_FILE_NAME="appconfig.json";
+
   public final static String BROADCASTER_RECORDS_JSON_FILE_NAME="records.json";
 
   public final static String VIDEOTRIMMER_FILES_PATH=Environment.getExternalStorageDirectory()+"/Rado/Video Trimmer/";

@@ -43,37 +43,22 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.blogspot.atifsoftwares.animatoolib.Animatoo;
-import com.google.android.gms.auth.api.signin.GoogleSignIn;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.snackbar.Snackbar;
-import com.google.api.client.extensions.android.http.AndroidHttp;
-import com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential;
-import com.google.api.client.json.gson.GsonFactory;
-import com.google.api.services.drive.Drive;
-import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.BroadcasterSettings;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveUploadService;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.FloatingViewService;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.SettingsActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
-import com.wang.avi.AVLoadingIndicatorView;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -405,7 +390,7 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 
                         System.out.println("selectedArray:  "+selectedArray.size()+"\n"+selectedArray);
 
-                        Intent settingsIntent = new Intent(getContext(), SettingsActivity.class);
+                        Intent settingsIntent = new Intent(getContext(), BroadcasterSettings.class);
                         Bundle args = new Bundle();
                         args.putSerializable("UrlArray",shareArray_JsonArr.toString());
                         settingsIntent.putExtra("BUNDLE",args);
@@ -542,7 +527,7 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             }
             else{
 
-                Intent settingsIntent = new Intent(App.getAppContext(), SettingsActivity.class);
+                Intent settingsIntent = new Intent(App.getAppContext(), BroadcasterSettings.class);
                 settingsIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 Bundle args = new Bundle();
                 args.putSerializable("UrlArray",arr.toString());

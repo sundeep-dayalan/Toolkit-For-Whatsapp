@@ -12,7 +12,6 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.StrictMode;
 import android.provider.Settings;
 import android.view.View;
@@ -51,7 +50,7 @@ import java.util.List;
 
 //import static com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON.getPinnedJsonFile_Availability;
 
-public class SettingsActivity extends AppCompatActivity {
+public class BroadcasterSettings extends AppCompatActivity {
 
 
     ExpandableListAdapter listAdapter;
@@ -106,7 +105,7 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_settings);
+        setContentView(R.layout.activity_broadcaster_settings);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         gothic_B = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
@@ -125,7 +124,7 @@ public class SettingsActivity extends AppCompatActivity {
         header_text = findViewById(R.id.header_text);
         header_text.setTypeface(gothic_B);
 
-        permissions = findViewById(R.id.permissions);
+        permissions = findViewById(R.id.reminder_permission);
         permisions_head = findViewById(R.id.permisions_head);
         permisions_head.setTypeface(customFont_M);
         allowAutostart_Btn_TV = findViewById(R.id.allowAutostart_Btn_TV);
@@ -295,13 +294,13 @@ public class SettingsActivity extends AppCompatActivity {
 
                 if (isEnabled) {
 
-                    if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (Settings.canDrawOverlays(SettingsActivity.this)))) {
+                    if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (Settings.canDrawOverlays(BroadcasterSettings.this)))) {
                         superShareSwitch.setChecked(false);
 
 
                         askPermission();
 
-//                        Intent serviceIntent = new Intent(SettingsActivity.this, Autostart_Permission_Service.class);
+//                        Intent serviceIntent = new Intent(BroadcasterSettings.this, Autostart_Permission_Service.class);
 //                        serviceIntent.putExtra("type","widget");
 //                        startService(serviceIntent);
 
@@ -543,7 +542,7 @@ public class SettingsActivity extends AppCompatActivity {
             public void onClick(View view) {
                 showAddFolderPopup();
 
-//                Intent serviceIntent = new Intent(SettingsActivity.this, FloatingViewService.class);
+//                Intent serviceIntent = new Intent(BroadcasterSettings.this, FloatingViewService.class);
 //                /*Bundle args = new Bundle();
 //                JSONArray urlJsonArray = new JSONArray(intentUrlArray);
 //                args.putSerializable("UrlArray", (Serializable) urlJsonArray.toString());
@@ -833,7 +832,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     void showAddFolderPopup() {
 // custom dialog
-        final Dialog dialog = new Dialog(SettingsActivity.this);
+        final Dialog dialog = new Dialog(BroadcasterSettings.this);
         dialog.setContentView(R.layout.popup_add_file_or_group);
         // set the custom dialog components - text, image and button
 //        Button dialogButton = (Button) dialog.findViewById(R.id.dialogButtonOK);
@@ -880,7 +879,7 @@ public class SettingsActivity extends AppCompatActivity {
                         e.printStackTrace();
                     }
 
-                    listAdapter = new ExpandableListAdapter(SettingsActivity.this, FolderHeaderArray, listDataChild, intentUrlArray == null, intentUrlArray);
+                    listAdapter = new ExpandableListAdapter(BroadcasterSettings.this, FolderHeaderArray, listDataChild, intentUrlArray == null, intentUrlArray);
 
                     // setting list adapter
                     expListView.setAdapter(listAdapter);
@@ -892,9 +891,9 @@ public class SettingsActivity extends AppCompatActivity {
                     dialog.dismiss();
 
                 } else if (isFolderNameEmpty) {
-                    Toast.makeText(SettingsActivity.this, "Folder name cannot be empty", Toast.LENGTH_LONG).show();
+                    Toast.makeText(BroadcasterSettings.this, "Folder name cannot be empty", Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(SettingsActivity.this, "Folder already exists", Toast.LENGTH_LONG).show();
+                    Toast.makeText(BroadcasterSettings.this, "Folder already exists", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -1074,7 +1073,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     void showUpdateGroupPopup(String folderName, int groupPosition) {
 // custom dialog
-        final Dialog dialog = new Dialog(SettingsActivity.this);
+        final Dialog dialog = new Dialog(BroadcasterSettings.this);
         dialog.setContentView(R.layout.popup_add_file_or_group);
 
         // set the custom dialog components - text, image and button
@@ -1119,9 +1118,9 @@ public class SettingsActivity extends AppCompatActivity {
                     dialog.dismiss();
 
                 } else if (!isTextEntered) {
-                    Toast.makeText(SettingsActivity.this, "Contact/Group name cannot be empty", Toast.LENGTH_LONG).show();
+                    Toast.makeText(BroadcasterSettings.this, "Contact/Group name cannot be empty", Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(SettingsActivity.this, "Contact/Group already exists", Toast.LENGTH_LONG).show();
+                    Toast.makeText(BroadcasterSettings.this, "Contact/Group already exists", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -1181,7 +1180,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     void showUpdateFolderPopup(String oldFolderName) {
 // custom dialog
-        final Dialog dialog = new Dialog(SettingsActivity.this);
+        final Dialog dialog = new Dialog(BroadcasterSettings.this);
         dialog.setContentView(R.layout.popup_add_file_or_group);
 
         // set the custom dialog components - text, image and button
@@ -1229,9 +1228,9 @@ public class SettingsActivity extends AppCompatActivity {
                     }
                     dialog.dismiss();
                 } else if (isFolderNameEmpty) {
-                    Toast.makeText(SettingsActivity.this, "Folder name cannot be empty", Toast.LENGTH_LONG).show();
+                    Toast.makeText(BroadcasterSettings.this, "Folder name cannot be empty", Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(SettingsActivity.this, "Folder name already exists", Toast.LENGTH_LONG).show();
+                    Toast.makeText(BroadcasterSettings.this, "Folder name already exists", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -1261,7 +1260,7 @@ public class SettingsActivity extends AppCompatActivity {
     void ResetExpandableList() {
 
 
-        listAdapter = new ExpandableListAdapter(SettingsActivity.this, FolderHeaderArray, listDataChild, intentUrlArray == null, intentUrlArray);
+        listAdapter = new ExpandableListAdapter(BroadcasterSettings.this, FolderHeaderArray, listDataChild, intentUrlArray == null, intentUrlArray);
 
         // setting list adapter
         expListView.setAdapter(listAdapter);
@@ -1293,14 +1292,14 @@ public class SettingsActivity extends AppCompatActivity {
         try {
             startActivityForResult(intent, activitycode);
         } catch (Exception e) {
-            Toast.makeText(SettingsActivity.this, "Error", Toast.LENGTH_SHORT).show();  //no activity found to handle this intent means whatsapp is not installed
+            Toast.makeText(BroadcasterSettings.this, "Error", Toast.LENGTH_SHORT).show();  //no activity found to handle this intent means whatsapp is not installed
         }
     }
 
 
     void sendDataToWhatsapp(String groupAddress) {
 
-        Intent serviceIntent = new Intent(SettingsActivity.this, FloatingViewService.class);
+        Intent serviceIntent = new Intent(BroadcasterSettings.this, FloatingViewService.class);
         Bundle args = new Bundle();
         JSONArray urlJsonArray = new JSONArray(intentUrlArray);
         args.putSerializable("UrlArray", (Serializable) urlJsonArray.toString());
@@ -1381,7 +1380,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     void showAddGroupPopup(String address) {
 // custom dialog
-        final Dialog dialog = new Dialog(SettingsActivity.this);
+        final Dialog dialog = new Dialog(BroadcasterSettings.this);
         dialog.setContentView(R.layout.popup_add_file_or_group);
 
         TextView popupHeader = (TextView) dialog.findViewById(R.id.tv_custom_popup_header);
@@ -1430,9 +1429,9 @@ public class SettingsActivity extends AppCompatActivity {
                     dialog.dismiss();
 
                 } else if (!isTextEntered) {
-                    Toast.makeText(SettingsActivity.this, "Contact/Group name cannot be empty", Toast.LENGTH_LONG).show();
+                    Toast.makeText(BroadcasterSettings.this, "Contact/Group name cannot be empty", Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(SettingsActivity.this, "Contact/Group already exists", Toast.LENGTH_LONG).show();
+                    Toast.makeText(BroadcasterSettings.this, "Contact/Group already exists", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -1548,7 +1547,7 @@ public class SettingsActivity extends AppCompatActivity {
         makeIntentToWhatsappGroupPicker(GLOBAL_SHARE_WHATSAPP);
 //
 ////        checkWidgetPermission();
-//        Intent intent = new Intent(SettingsActivity.this, FloatingViewService.class);
+//        Intent intent = new Intent(BroadcasterSettings.this, FloatingViewService.class);
 //        Bundle args = new Bundle();
 //        JSONArray urlJsonArray=new JSONArray(intentUrlArray);
 ////        JSONObject urlObject=new JSONObject();
@@ -1566,10 +1565,10 @@ public class SettingsActivity extends AppCompatActivity {
 
     void checkWidgetPermission() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-            startService(new Intent(SettingsActivity.this, FloatingViewService.class));
+            startService(new Intent(BroadcasterSettings.this, FloatingViewService.class));
             finish();
         } else if (Settings.canDrawOverlays(this)) {
-            startService(new Intent(SettingsActivity.this, FloatingViewService.class));
+            startService(new Intent(BroadcasterSettings.this, FloatingViewService.class));
             finish();
         } else {
             askPermission();
@@ -1643,7 +1642,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         getAutostartPermission();
 
-        Intent serviceIntent = new Intent(SettingsActivity.this, Autostart_Permission_Service.class);
+        Intent serviceIntent = new Intent(BroadcasterSettings.this, Autostart_Permission_Service.class);
         serviceIntent.putExtra("type", "autostart");
         startService(serviceIntent);
 

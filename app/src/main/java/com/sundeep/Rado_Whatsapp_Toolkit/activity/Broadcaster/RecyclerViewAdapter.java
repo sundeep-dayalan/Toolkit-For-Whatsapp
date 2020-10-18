@@ -3,12 +3,9 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.TranslateAnimation;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -26,7 +23,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.text.DateFormatSymbols;
-import java.util.ArrayList;
 
 import me.grantland.widget.AutofitTextView;
 
@@ -309,7 +305,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
             }
             else{
 
-                Intent settingsIntent = new Intent(App.getAppContext(), SettingsActivity.class);
+                Intent settingsIntent = new Intent(App.getAppContext(), BroadcasterSettings.class);
                 settingsIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 Bundle args = new Bundle();
                 args.putSerializable("UrlArray",arr.toString());

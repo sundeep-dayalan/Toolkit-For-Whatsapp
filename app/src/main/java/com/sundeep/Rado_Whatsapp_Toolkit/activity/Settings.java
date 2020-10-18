@@ -1,0 +1,362 @@
+package com.sundeep.Rado_Whatsapp_Toolkit.activity;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+
+import android.Manifest;
+import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.Html;
+import android.view.View;
+import android.widget.CompoundButton;
+import android.widget.Switch;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppSettingsDatabase;
+import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.BroadcasterSettings;
+
+import org.json.JSONException;
+import org.w3c.dom.Text;
+
+import java.io.File;
+import java.io.IOException;
+
+import me.grantland.widget.AutofitTextView;
+
+public class Settings extends AppCompatActivity {
+
+    private static final int SYSTEM_ALERT_WINDOW_PERMISSION = 2084;
+    private static final int STORAGE_PERMISSION = 0412;
+    AutofitTextView allowfloatingWindow_Btn_TV,storage_Btn_TV;
+    TextView header_text;
+    Typeface gothic_B;
+    Switch myfiles_auth_delete_switch;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings);
+
+        initViews();
+
+        checkDefaultPermissions();
+
+    }
+
+    private void checkDefaultPermissions()  {
+
+
+        if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(Settings.this)))) {
+
+            allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
+        } else {
+
+
+            allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.deny_str));
+        }
+
+
+        if (Build.VERSION.SDK_INT >= 23) {
+            final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE,Manifest.permission.WRITE_EXTERNAL_STORAGE};
+
+            if (ContextCompat.checkSelfPermission(Settings.this,
+                    Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                storage_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
+
+            }else{
+
+                storage_Btn_TV.setText(getApplicationContext().getString(R.string.granted_str));
+
+            }
+        }
+
+        try {
+
+            if (AppSettingsDatabase.getJsonFile_Availability()) {
+
+            } else {
+                AppSettingsDatabase.createJsonFile();
+            }
+
+            myfiles_auth_delete_switch.setChecked(AppSettingsDatabase.getIsAuthRequiredToDeleteMyFiles());
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+    }//checkDefaultPermissions
+
+    private void initViews() {
+
+        gothic_B = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+
+        allowfloatingWindow_Btn_TV = findViewById(R.id.allowfloatingWindow_Btn_TV);
+        storage_Btn_TV=findViewById(R.id.storage_Btn_TV);
+        header_text=findViewById(R.id.header_text);
+        header_text.setTypeface(gothic_B);
+        myfiles_auth_delete_switch=findViewById(R.id.myfiles_auth_delete_switch);
+
+        setMyfiles_auth_delete_switch_Listener();
+    }
+
+    private void setMyfiles_auth_delete_switch_Listener() {
+        myfiles_auth_delete_switch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean isAuthenticationRequired) {
+
+                try {
+                    if(isAuthenticationRequired){
+
+
+                            if (AppSettingsDatabase.getJsonFile_Availability()) {
+                                AppSettingsDatabase.updateIsAuthRequiredToDeleteMyFiles(isAuthenticationRequired);
+                            } else {
+                                AppSettingsDatabase.createJsonFile();
+                                AppSettingsDatabase.updateIsAuthRequiredToDeleteMyFiles(isAuthenticationRequired);
+                            }
+
+
+                    }else {
+
+
+                        if (AppSettingsDatabase.getJsonFile_Availability()) {
+                            AppSettingsDatabase.updateIsAuthRequiredToDeleteMyFiles(isAuthenticationRequired);
+                        } else {
+                            AppSettingsDatabase.createJsonFile();
+                            AppSettingsDatabase.updateIsAuthRequiredToDeleteMyFiles(isAuthenticationRequired);
+                        }
+
+                    }
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+            }
+        });
+    }
+
+    public void goBack(View view) {
+        super.onBackPressed();
+    }
+
+    public void openAutostartPermission(View view) {
+
+        getAutostartPermission();
+
+        Intent serviceIntent = new Intent(Settings.this, Autostart_Permission_Service.class);
+        serviceIntent.putExtra("type", "autostart");
+        startService(serviceIntent);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        System.out.println("requestCode: " + requestCode);
+
+        switch (requestCode) {
+
+            case SYSTEM_ALERT_WINDOW_PERMISSION: {
+
+                if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(Settings.this)))) {
+
+                    allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
+                } else {
+
+
+                    allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.deny_str));
+                }
+            }
+            case STORAGE_PERMISSION:{
+
+                if (Build.VERSION.SDK_INT >= 23) {
+                    final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE,Manifest.permission.WRITE_EXTERNAL_STORAGE};
+
+                    if (ContextCompat.checkSelfPermission(Settings.this,
+                            Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                        storage_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
+
+                    }else{
+
+                        storage_Btn_TV.setText(getApplicationContext().getString(R.string.granted_str));
+
+                    }
+                }
+
+            }
+
+        }
+    }
+
+    public void openFloatingWindowPermission(View view) {
+
+        Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:" + getPackageName()));
+        startActivityForResult(intent, SYSTEM_ALERT_WINDOW_PERMISSION);
+    }
+
+    private void getAutostartPermission() {
+
+        try {
+
+            Intent intent = new Intent();
+            String manufacturer = android.os.Build.MANUFACTURER;
+            if ("xiaomi".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"));
+            } else if ("oppo".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"));
+            } else if ("vivo".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"));
+            } else if ("Letv".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity"));
+            } else if ("Honor".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"));
+            } else if ("oneplus".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.oneplus.security", "com.oneplus.security.chainlaunch.view.ChainLaunchAppListAct‌​ivity"));
+            } else if ("asus".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.asus.mobilemanager", "com.asus.mobilemanager.entry.FunctionActivity")).setData(android.net.Uri.parse("mobilemanager://function/entry/AutoStart"));
+            }
+
+            startActivity(intent);
+
+        } catch (Exception e) {
+            Toast.makeText(getApplicationContext(), R.string.AutostartNotSupported, Toast.LENGTH_LONG).show();
+        }
+
+
+    }
+
+    public void openStoragePermission(View view) {
+
+        if (Build.VERSION.SDK_INT >= 23) {
+
+
+            final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE,Manifest.permission.WRITE_EXTERNAL_STORAGE};
+
+
+            ActivityCompat.requestPermissions(this, permissions, STORAGE_PERMISSION);
+
+
+        }
+
+    }
+
+    public void resetBroadcasterFunctionality(View view) {
+
+        String option_1="1. PARTIAL RESET \n(Only broadcaster details will be deleted and Media " +
+                "files won't be deleted. After reset, you can access " +
+                "media files in Interal storage>"+Constants.COMPANY_NAME+")  "+"(Recommended)";
+
+        String option_2="2. FULL RESET\n(Media files/broadcaster details be deleted)";
+
+        final String[] Options = {"RESET OPTIONS"," ",
+                option_1," ",
+                option_2," "};
+        android.app.AlertDialog.Builder window;
+
+        window = new AlertDialog.Builder(this);
+        // window.setTitle("Pick a color");
+        window.setItems(Options, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int position) {
+                if (position == 2) {
+
+                    try {
+                        File fileToBeDeleted=new File(Constants.BROADCASTER_RECORDS_JSON_FILE+Constants.BROADCASTER_RECORDS_JSON_FILE_NAME);
+                        if(fileToBeDeleted.exists()){
+                            fileToBeDeleted.delete();
+                        }
+
+                        Toast.makeText(getApplicationContext(),"PARTIAL RESET Completed!",Toast.LENGTH_SHORT).show();
+
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Toast.makeText(getApplicationContext(),"Something went wrong! Try again later",Toast.LENGTH_SHORT).show();
+                    }
+
+
+                } else if (position == 4) {
+
+                    try {
+                        deleteRecursive(new File(Constants.BROADCASTER_FILES_PATH));
+                        Toast.makeText(getApplicationContext(),"FULL RESET Completed!",Toast.LENGTH_SHORT).show();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Toast.makeText(getApplicationContext(),"Something went wrong! Try again later",Toast.LENGTH_SHORT).show();
+                    }
+
+
+                }
+            }
+        });
+
+        window.show();
+    }
+
+    public boolean deleteFilesInFolder(String path) {
+
+        Boolean result = false;
+
+        try {
+            File f = new File(path);
+
+            if (f.exists()) {
+                File[] flist = f.listFiles();
+                System.out.println("DELETING ALL FILES IN THIS PATH : " + f.getAbsolutePath());
+                System.out.println("FILE CONTAINS " + flist.length + " FILES");
+
+                for (int i = 0; i < flist.length; i++) {
+                    if (flist[i].isDirectory()) {
+                        if (path.contains("WhatsApp Voice Notes")) {
+                            System.out.println("Deleting directory " + flist[i].getAbsolutePath());
+                            deleteRecursive(flist[i]);
+
+                        }
+                    } else {
+                        flist[i].delete();
+                    }
+                }
+
+                result = true;
+
+
+            } else {
+                result = false;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return result;
+    }
+
+
+    void deleteRecursive(File fileOrDirectory) {
+        if (fileOrDirectory.isDirectory())
+            for (File child : fileOrDirectory.listFiles())
+                deleteRecursive(child);
+
+        fileOrDirectory.delete();
+    }
+}

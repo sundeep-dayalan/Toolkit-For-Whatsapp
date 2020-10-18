@@ -1105,10 +1105,12 @@ public class HomeActivity extends AppCompatActivity
                     e.printStackTrace();
                 }
             }
-//        else if(id == R.id.nav_help){
+        else if(id == R.id.nav_settings){
+                Intent in=new Intent(HomeActivity.this,Settings.class);
+                startActivity(in);
+        }
 //
-//            goToHelp();
-//        }else if(id == R.id.nav_send_mail){
+//        else if(id == R.id.nav_send_mail){
 //            sendUsMail();
 //
 //        }
