@@ -43,6 +43,7 @@ public class AppNotice {
 
 
 
+
     public  AppNotice(Context context){
 
         this.context=context;
@@ -216,6 +217,48 @@ public class AppNotice {
         this.message.setText(context.getString(R.string.confirm_to_delete_desc));
         swipe_to_delete.setVisibility(View.VISIBLE);
 
+        swipe_to_delete.setOnStateChangeListener(new OnStateChangeListener() {
+            @Override
+            public void onStateChange(boolean active) {
+                if(active){
+                    System.out.println("DLETE");
+
+                    if(Constants.isAuthenticationRequiredToDeleteFiles){
+                        PhoneAuthenticationHelper phoneAuthenticationHelper=new PhoneAuthenticationHelper(activity,approachingClass);
+                        phoneAuthenticationHelper.authenticate();
+                    }else{
+                        ((Memory_Manager)activity).deleteRequestedFiles();
+                    }
+
+                    dialog.dismiss();
+                }
+                else {
+                    System.out.println("NO DLETE");
+                    dialog.dismiss();
+                }
+            }
+        });
+
+        dialog.show();
+    }
+
+    public void askForConfirmationToChangeSettings(Activity activity, String approachingClass)
+    {
+
+        this.approachingClass=approachingClass;
+        this.approachingActivity=activity;
+
+        cancel_btn.setVisibility(View.GONE);
+
+        image_card.setVisibility(View.VISIBLE);
+        image_card.setBackgroundResource(R.drawable.swipte_to_delete_warning_icon);
+        head.setVisibility(View.VISIBLE);
+        head.setText("Authentication required");
+        this.message.setVisibility(View.VISIBLE);
+        this.message.setText(context.getString(R.string.confirm_to_change_auth_settings_desc));
+        swipe_to_delete.setVisibility(View.VISIBLE);
+
+        swipe_to_delete.setText("Swipe to allow");
         swipe_to_delete.setOnStateChangeListener(new OnStateChangeListener() {
             @Override
             public void onStateChange(boolean active) {

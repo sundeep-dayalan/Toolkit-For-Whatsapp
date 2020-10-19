@@ -21,13 +21,14 @@ public class JSON_Engine {
     public  static File file;
     public static FileReader fileReader;
     public static String FILE_LOCATION= Constants.STICKERS_CONTENTS_JSON_FILE;
+    public static String FILE_NAME= Constants.STICKERS_CONTENTS_JSON_FILE_NAME;
     public static String PLAYSTORE_LINK="https://play.google.com/store/apps/details?id=com.sundeep.Rado_Whatsapp_Toolkit";
     public static boolean cahce=false;
 
     public static boolean getJsonFile_Availability(){
         boolean result=true;
 
-        file=new File(FILE_LOCATION+"contents.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
         if(!file.exists())
         {
            result=false;
@@ -45,7 +46,7 @@ public class JSON_Engine {
         }
 
 
-        file=new File(FILE_LOCATION+"contents.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
         if(!file.exists())
         {
             file.createNewFile();
@@ -118,7 +119,7 @@ public class JSON_Engine {
 
         }
 
-        file=new File(FILE_LOCATION+"contents.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -162,7 +163,7 @@ public class JSON_Engine {
 
         Whole_obj.put("sticker_packs", Packs_arr_obj);
 
-        file=new File(FILE_LOCATION+"contents.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         Log.d("JSON_DATA", "addStickerPack: "+Whole_obj.toString());
@@ -204,7 +205,7 @@ public class JSON_Engine {
         if(found)
         Packs_arr_obj.remove(position);
 
-        file=new File(FILE_LOCATION+"contents.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -259,7 +260,7 @@ public class JSON_Engine {
             System.out.println("Added "+fileName);
         }
 
-        file=new File(FILE_LOCATION+"contents.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -320,7 +321,7 @@ public class JSON_Engine {
             System.out.println("Removed "+fileName);
         }
 
-        file=new File(FILE_LOCATION+"contents.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -333,7 +334,7 @@ public class JSON_Engine {
 
     public static String loadJSONFromAsset() {
         String json = null;
-        File  file=new File(FILE_LOCATION+"contents.json");
+        File  file=new File(FILE_LOCATION+FILE_NAME);
         try {
             InputStream contentsInputStream = new FileInputStream(file);
             InputStream is = contentsInputStream;

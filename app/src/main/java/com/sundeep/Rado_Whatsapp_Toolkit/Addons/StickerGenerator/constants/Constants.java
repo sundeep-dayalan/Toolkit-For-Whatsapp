@@ -22,6 +22,9 @@ public class Constants {
 
   public final static int STICKER_PACK_STICKERS_COUNT_LIMIT = 20;
     public final static String STICKERS_CONTENTS_JSON_FILE=Environment.getExternalStorageDirectory()+"/Rado/.temp/StickerData/";
+
+  public final static String STICKERS_CONTENTS_JSON_FILE_NAME="contents.json";
+
    // public final static String STICKERS_CONTENTS_JSON_FILE=Environment.getExternalStorageDirectory()+"/Rado/";
 
   public final static String DOWNLOADED_RECORDS_JSON_FILE=Environment.getExternalStorageDirectory()+"/Rado/.temp/InstaDownloadRecords/";
@@ -94,6 +97,9 @@ public class Constants {
   public static boolean isAuthenticationRequiredToDeleteFiles=true;
 
   public static String approachingClassForConfirmToDelete_MEMORY_MANAGER="memory_manager";
+  public static String approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity="settings_myfiles_auth_settings";
+  public static String approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity="settings_memorymanager_auth_settings";
+
 
 
 

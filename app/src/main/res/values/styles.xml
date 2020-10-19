@@ -206,5 +206,12 @@
         <item name="android:colorControlNormal" tools:targetApi="lollipop">@color/colorAccent</item>
     </style>
 
+    <style name="AppNoticeBackground"  >
+<!--        <item name="android:windowNoTitle">true</item>-->
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+<!--        <item name="android:background">#00000000</item>-->
+    </style>
+
 
 </resources>

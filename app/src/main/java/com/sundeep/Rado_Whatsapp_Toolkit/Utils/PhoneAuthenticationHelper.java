@@ -14,7 +14,11 @@ import androidx.fragment.app.FragmentActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Settings;
 
+import org.json.JSONException;
+
+import java.io.IOException;
 import java.util.concurrent.Executor;
 
 import static android.app.Activity.RESULT_OK;
@@ -65,6 +69,23 @@ public class PhoneAuthenticationHelper {
  
                     ((Memory_Manager)activity).deleteRequestedFiles();
                 }
+                else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)){
+                    try {
+                        ((Settings)activity).updateMyFilesAuthSettings();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                } else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)){
+                    try {
+                        ((Settings)activity).updateMemoryManagerAuthSettings();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                }
 
 
             }
@@ -82,8 +103,17 @@ public class PhoneAuthenticationHelper {
                 if(attempt_count>=3){
                     System.out.println( "Authentication failed" );
 
-                    ((Memory_Manager)activity).notAgreed_AuthenticationFailed();
-                    biometricPrompt.cancelAuthentication();
+                    if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER)){
+                        ((Memory_Manager)activity).notAgreed_AuthenticationFailed();
+                        biometricPrompt.cancelAuthentication();
+                    } else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)){
+
+                    }
+                    else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)){
+
+                    }
+
+
                 }
 
 
@@ -92,7 +122,7 @@ public class PhoneAuthenticationHelper {
 
         promptInfo = new BiometricPrompt.PromptInfo.Builder()
                 .setTitle("Authentication required!")
-                .setSubtitle("Kindly verify to delete the selected files")
+                .setSubtitle("Kindly verify to complete pending action item")
                 .setNegativeButtonText(negativeButtonText)
                 .build();
 
@@ -110,6 +140,23 @@ public class PhoneAuthenticationHelper {
             if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER)){
 
                 ((Memory_Manager)activity).deleteRequestedFiles();
+            }
+            else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)){
+                try {
+                    ((Settings)activity).updateMyFilesAuthSettings();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            } else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)){
+                try {
+                    ((Settings)activity).updateMemoryManagerAuthSettings();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
             }
             //add text
            // System.out.println("No lock screen");
