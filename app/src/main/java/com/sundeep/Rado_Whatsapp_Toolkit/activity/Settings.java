@@ -81,6 +81,12 @@ public class Settings extends AppCompatActivity {
         settings.setAnimation(anim1);
     }
 
+    public void resetToolkit(View view) {
+
+
+
+    }
+
     private class CheckDefaultPermissions extends AsyncTask<String, String, Long> {
         @Override
         protected void onPreExecute() {

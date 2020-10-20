@@ -10,9 +10,6 @@ public class Constants {
 
   String rootDirectory=Environment.getExternalStorageDirectory() + "/Crado";
 
-
-
-
     //public final static String STICKERS_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/Rado/Stickers/";
   public final static String STICKERS_DIRECTORY_PATH = Environment.getExternalStorageDirectory() + "/Rado/.temp/Stickers/";
 

@@ -44,6 +44,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/header"
+        android:scrollbars="none"
+        android:overScrollMode="never"
         android:layout_marginTop="10dp">
 
 
@@ -52,6 +54,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
+            android:paddingBottom="10dp"
             >
 
 
@@ -617,6 +620,109 @@
 
             </RelativeLayout>
 
+
+            <RelativeLayout
+                android:id="@+id/head_factory_reset_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="WhatsApp Toolkit"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/factory_reset_reset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/factory_reset_resets_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/factory_reset_reset_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Reset Toolkit"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/factory_reset_reset_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/factory_reset_resets_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:gravity="start"
+                    android:text="@string/resetToolkit" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/factory_reset_reset_Btn_RL"
+                android:layout_width="wrap_content"
+                android:layout_height="35dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/red_rounded_btn"
+                android:onClick="resetToolkit">
+
+                <me.grantland.widget.AutofitTextView
+                    android:id="@+id/factory_reset_reset_Btn_TV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="5dp"
+                    android:text="@string/eraseAllData_str"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    app:minTextSize="10sp"
+                    android:textStyle="bold" />
+
+            </RelativeLayout>
+
+
+            <me.grantland.widget.AutofitTextView
+                android:layout_marginTop="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/cradoSettingsInformation"
+                android:gravity="center_horizontal"
+                app:minTextSize="8sp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:textSize="12sp"/>
 
         </LinearLayout>
 
