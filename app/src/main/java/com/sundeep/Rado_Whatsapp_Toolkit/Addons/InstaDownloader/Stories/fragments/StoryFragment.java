@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
-import android.media.MediaPlayer;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -19,8 +18,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.ImageButton;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -35,11 +32,6 @@ import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
-import com.github.chrisbanes.photoview.PhotoView;
-import com.github.ybq.android.spinkit.SpinKitView;
-import com.google.android.exoplayer2.SimpleExoPlayer;
-import com.google.android.exoplayer2.ui.SimpleExoPlayerView;
-import com.jarvanmo.exoplayerview.ui.ExoVideoView;
 import com.jsibbold.zoomage.ZoomageView;
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.PermissionToken;
@@ -193,7 +185,7 @@ public class StoryFragment extends Fragment {
 
                 Intent in=new Intent(getActivity(), ViewFiles_GridView.class);
             in.putExtra("title","STORIES");
-            in.putExtra("path",Constants.INSTA_DOWNLOADS_STORIES_FILES_PATH);
+            in.putExtra("path",Constants.INSTADOWNLOADER_STORIES_FILES_PATH);
             view.getContext().startActivity(in);
 
         });
@@ -372,7 +364,7 @@ public class StoryFragment extends Fragment {
 
 
     private void saveImage(Bitmap bitmap) {
-        File file = new File(Constants.INSTA_DOWNLOADS_STORIES_FILES_PATH);
+        File file = new File(Constants.INSTADOWNLOADER_STORIES_FILES_PATH);
         if (!file.exists())
             file.mkdirs();
 
@@ -473,7 +465,7 @@ public class StoryFragment extends Fragment {
         protected List<String> doInBackground(String... args) {
             String fileName = "04-12-97" + "-" + System.currentTimeMillis() + ".mp4";
 
-            File file = new File(Constants.INSTA_DOWNLOADS_STORIES_FILES_PATH);
+            File file = new File(Constants.INSTADOWNLOADER_STORIES_FILES_PATH);
             if (storyItem == null) storyItem = new StoryModel();
             storyItem.setFilePath(file.getPath());
             storyItem.setFileName(fileName);

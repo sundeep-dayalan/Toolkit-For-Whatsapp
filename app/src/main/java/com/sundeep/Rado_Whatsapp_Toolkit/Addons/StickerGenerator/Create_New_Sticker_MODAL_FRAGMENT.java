@@ -53,7 +53,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
     private static final int PICK_REQUEST = 53;
     public  static  ArrayList <String> availableStickerPacks=new ArrayList<>();
 //    public static String FILE_LOCATION=Environment.getExternalStorageDirectory()+"/Rado/.temp/StickerData/";
-    public static String FILE_LOCATION= Constants.STICKERS_CONTENTS_JSON_FILE;
+    public static String FILE_LOCATION= Constants.STICKERS_DATABASE_FILE_LOCATION;
     Context context;
     Button btnCreate;
 

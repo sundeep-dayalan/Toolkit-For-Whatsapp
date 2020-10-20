@@ -7,7 +7,6 @@ import androidx.core.content.ContextCompat;
 
 import android.Manifest;
 import android.app.AlertDialog;
-import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -17,27 +16,20 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
-import android.text.Html;
 import android.view.View;
 import android.view.animation.TranslateAnimation;
-import android.widget.CompoundButton;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppSettingsDatabase;
 import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.BroadcasterSettings;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
 
 import org.json.JSONException;
-import org.w3c.dom.Text;
 
 import java.io.File;
 import java.io.IOException;
@@ -468,7 +460,7 @@ public class Settings extends AppCompatActivity {
 
 
         try {
-            File fileToBeDeleted = new File(Constants.BROADCASTER_RECORDS_JSON_FILE + Constants.BROADCASTER_RECORDS_JSON_FILE_NAME);
+            File fileToBeDeleted = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION + Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
             if (fileToBeDeleted.exists()) {
                 fileToBeDeleted.delete();
             }
@@ -486,7 +478,7 @@ public class Settings extends AppCompatActivity {
 
         try {
 
-            File fileToBeDeleted = new File(Constants.STICKERS_CONTENTS_JSON_FILE + Constants.STICKERS_CONTENTS_JSON_FILE_NAME);
+            File fileToBeDeleted = new File(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME);
             if (fileToBeDeleted.exists()) {
                 fileToBeDeleted.delete();
             }
@@ -503,7 +495,7 @@ public class Settings extends AppCompatActivity {
 
 
         try {
-            File fileToBeDeleted = new File(Constants.BROADCASTER_RECORDS_JSON_FILE + Constants.BROADCASTER_RECORDS_JSON_FILE_NAME);
+            File fileToBeDeleted = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION + Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
             if (fileToBeDeleted.exists()) {
                 fileToBeDeleted.delete();
             }
@@ -522,7 +514,7 @@ public class Settings extends AppCompatActivity {
 
 
         try {
-            File fileToBeDeleted = new File(Constants.STICKERS_CONTENTS_JSON_FILE + Constants.STICKERS_CONTENTS_JSON_FILE_NAME);
+            File fileToBeDeleted = new File(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME);
             if (fileToBeDeleted.exists()) {
                 fileToBeDeleted.delete();
             }

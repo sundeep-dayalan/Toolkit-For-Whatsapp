@@ -21,7 +21,6 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Environment;
@@ -350,7 +349,7 @@ public class ExampleDataProvider extends AbstractDataProvider {
                     if(TextUtils.isEmpty(filePath.trim())){
 
                         //uri= Uri.parse("android.resource://" + App.getAppContext().getPackageName() + "/" + R.drawable.message_icon);
-                        uri=Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE));
+                        uri=Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE_PATH));
                         isTextMessage=true;
 
 

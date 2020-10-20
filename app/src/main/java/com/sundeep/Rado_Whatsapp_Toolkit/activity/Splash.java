@@ -17,6 +17,7 @@ import android.widget.TextView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.FileUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 import org.json.JSONException;
@@ -136,6 +137,13 @@ public class Splash extends AppCompatActivity {
                 System.out.println("Error in reseting backup status");
                 e.printStackTrace();
             }
+
+            try {
+                new FileUtils().initializeAppFolders();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
             return null;
 
         }

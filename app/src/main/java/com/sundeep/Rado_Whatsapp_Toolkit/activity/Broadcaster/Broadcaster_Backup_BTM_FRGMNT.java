@@ -2,7 +2,6 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
 import android.content.Context;
@@ -34,22 +33,15 @@ import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
-import com.google.api.client.extensions.android.http.AndroidHttp;
-import com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential;
-import com.google.api.client.json.gson.GsonFactory;
-import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.DriveScopes;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.ExampleDataProvider;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.Collections;
 import java.util.Objects;
 
 import static android.app.Activity.RESULT_OK;
@@ -264,7 +256,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         }
 
         drivePath.setText(Html.fromHtml("Drive path: "+"<font color='#7a72e8'><u>"+
-                Constants.BROADCASTER_BACKUP_ROOT_FOLDER
+                Constants.BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE
                 +"/"+broadcasterName+"</u></font>"));
 
         drivePath.setOnClickListener(new View.OnClickListener() {

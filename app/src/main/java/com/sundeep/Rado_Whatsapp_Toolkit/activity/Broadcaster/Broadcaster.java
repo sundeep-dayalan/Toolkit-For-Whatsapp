@@ -600,13 +600,13 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
         @Override
         protected Long doInBackground(String... paths) {
 
-            File file = new File(Constants.BROADCASTER_MESSAGE_ICON_FILE);
+            File file = new File(Constants.BROADCASTER_MESSAGE_ICON_FILE_PATH);
 
-            File dir = new File(Constants.BROADCASTER_RECORDS_JSON_FILE);
+            File dir = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION);
 
             if (!file.exists()) {
                 Bitmap bm = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
-                saveBitmapToFile(dir,Constants.BROADCASTER_MESSAGE_ICON_FILENAME , bm , Bitmap.CompressFormat.PNG,100);
+                saveBitmapToFile(dir,Constants.BROADCASTER_TEMP_MESSAGE_ICON_FILENAME, bm , Bitmap.CompressFormat.PNG,100);
             }
 
             return null;

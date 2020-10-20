@@ -1099,7 +1099,7 @@ public class HomeActivity extends AppCompatActivity
                 try {
                     Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
                     in.putExtra("title","MY FILES");
-                    in.putExtra("path",Constants.RADO_ROOT_FILES_PATH);
+                    in.putExtra("path",Constants.ROOT_DIRECTORY);
                     startActivity(in);
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -1446,7 +1446,7 @@ public class HomeActivity extends AppCompatActivity
     public void openMyFiles(View view) {
         Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
         in.putExtra("title","MY FILES");
-        in.putExtra("path",Constants.RADO_ROOT_FILES_PATH);
+        in.putExtra("path",Constants.ROOT_DIRECTORY);
         startActivity(in);
     }
 }

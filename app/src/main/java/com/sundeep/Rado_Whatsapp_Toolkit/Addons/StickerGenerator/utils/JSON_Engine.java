@@ -2,7 +2,6 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils;
 
 import android.util.Log;
 
-import com.google.gson.JsonArray;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 
 import org.json.JSONArray;
@@ -20,8 +19,8 @@ public class JSON_Engine {
     public  static FileWriter fileWriter;
     public  static File file;
     public static FileReader fileReader;
-    public static String FILE_LOCATION= Constants.STICKERS_CONTENTS_JSON_FILE;
-    public static String FILE_NAME= Constants.STICKERS_CONTENTS_JSON_FILE_NAME;
+    public static String FILE_LOCATION= Constants.STICKERS_DATABASE_FILE_LOCATION;
+    public static String FILE_NAME= Constants.STICKERS_DATABASE_JSON_FILE_NAME;
     public static String PLAYSTORE_LINK="https://play.google.com/store/apps/details?id=com.sundeep.Rado_Whatsapp_Toolkit";
     public static boolean cahce=false;
 

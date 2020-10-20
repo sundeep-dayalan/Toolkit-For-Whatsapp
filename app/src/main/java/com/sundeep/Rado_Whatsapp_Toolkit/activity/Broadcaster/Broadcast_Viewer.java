@@ -192,7 +192,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
                 FILES.clear();
                // FILES.add(getImageUri(myLogo, Bitmap.CompressFormat.PNG,100));
 
-                FILES.add(Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE)));
+                FILES.add(Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE_PATH)));
                 System.out.println("temp_localFilePaths CREATED: \n"+temp_localFilePaths.toString());
             }catch (Exception e){
                 e.printStackTrace();
@@ -341,7 +341,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
                   //  Bitmap messageIcon = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
 
-                    FILES.add(Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE)));
+                    FILES.add(Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE_PATH)));
                     textMessagePositions.add(i);
 
                 }else{

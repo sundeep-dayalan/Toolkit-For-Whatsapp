@@ -14,8 +14,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.SimpleDateFormat;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
@@ -24,13 +22,14 @@ import static com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JS
 
 public class DownloadRecords {
 
-    public static String FILE_LOCATION= Constants.DOWNLOADED_RECORDS_JSON_FILE;
+    public static String FILE_LOCATION= Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION;
+    public static String FILE_NAME= Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME;
 
     public static boolean getJsonFile_Availability() throws IOException, JSONException {
         boolean result=true;
 
         File file;
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
         if(!file.exists())
         {
             result=false;
@@ -50,7 +49,7 @@ public class DownloadRecords {
 
     public static String loadJSONFromAsset() {
         String json = null;
-        File file=new File(FILE_LOCATION+"records.json");
+        File file=new File(FILE_LOCATION+FILE_NAME);
         try {
             InputStream contentsInputStream = new FileInputStream(file);
             InputStream is = contentsInputStream;
@@ -77,7 +76,7 @@ public class DownloadRecords {
 
 
         File file;
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
         if(!file.exists())
         {
             file.createNewFile();
@@ -135,7 +134,7 @@ public class DownloadRecords {
 
         File file;
 
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         Log.d("JSON_DATA", "addStickerPack: "+Whole_obj.toString());
@@ -201,7 +200,7 @@ public class DownloadRecords {
 
 
         File file;
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -258,7 +257,7 @@ public class DownloadRecords {
 
         File file;
 
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -280,7 +279,7 @@ public class DownloadRecords {
 
         File file;
 
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -330,7 +329,7 @@ public class DownloadRecords {
 
 
         File file;
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
         if(!file.exists())
         {
             file.createNewFile();
@@ -476,7 +475,7 @@ public class DownloadRecords {
 //
 //
 //        File file;
-//        file=new File(FILE_LOCATION+"records.json");
+//        file=new File(FILE_LOCATION+FILE_NAME);
 //
 //        fileWriter = new FileWriter(file.getAbsolutePath());
 //        fileWriter.write(Whole_obj.toString());
@@ -514,7 +513,7 @@ public class DownloadRecords {
 
         File file;
 
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -572,7 +571,7 @@ public class DownloadRecords {
 //        }
 //
 //        File file;
-//        file=new File(FILE_LOCATION+"records.json");
+//        file=new File(FILE_LOCATION+FILE_NAME);
 //
 //        fileWriter = new FileWriter(file.getAbsolutePath());
 //        fileWriter.write(Whole_obj.toString());
@@ -629,7 +628,7 @@ public class DownloadRecords {
 //        }
 
         File file;
-        file=new File(FILE_LOCATION+"records.json");
+        file=new File(FILE_LOCATION+FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());

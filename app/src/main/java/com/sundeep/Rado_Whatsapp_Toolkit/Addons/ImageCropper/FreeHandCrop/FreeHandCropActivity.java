@@ -390,7 +390,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
         File file=null;
         try
         {
-             file=new File(Constants.FREEHANDCROP_OUTPUT_TEMP +"/DUMMY.png");
+             file=new File(Constants.FREEHANDCROP_OUTPUT_TEMP +"DUMMY.png");
             FileOutputStream out = new FileOutputStream(file);
             croppedBitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
             out.flush();
@@ -445,7 +445,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
         File file=null;
         try
         {
-            file=new File(Constants.FREEHANDCROP_OUTPUT_TEMP +"/DUMMY12345.png");
+            file=new File(Constants.FREEHANDCROP_OUTPUT_TEMP +"DUMMY12345.png");
             FileOutputStream out = new FileOutputStream(file);
             croppedBitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
             out.flush();

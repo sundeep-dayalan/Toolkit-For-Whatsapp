@@ -61,7 +61,6 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.SearchDataHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.StorySearch.StorySuggestions;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesOverview;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
@@ -269,9 +268,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         long diff = date2.getTime() - date1.getTime();
                         long days = TimeUnit.DAYS.convert(diff, TimeUnit.MILLISECONDS);
                         System.out.println("Difference Days: " + days);
-                        System.out.println("Days limit: " + Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT);
+                        System.out.println("Days limit: " + Constants.INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT);
 
-                        if (Constants.INSTAGRAM_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT < days) {
+                        if (Constants.INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT < days) {
                             logoutUser();
                             System.out.println("%%%%%%%%%%%%%%%%%%%%%  Auto logout- %%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
 
@@ -599,17 +598,17 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
     private void createDirectory() {
-        File dir = new File(Constants.INSTA_DOWNLOADS_FILES_PATH);
+        File dir = new File(Constants.INSTADOWNLOADER_FILES_PATH);
         if (!dir.exists()) {
             dir.mkdir();
         }
 
-        File dir2 = new File(Constants.INSTA_DOWNLOADS_STORIES_FILES_PATH);
+        File dir2 = new File(Constants.INSTADOWNLOADER_STORIES_FILES_PATH);
         if (!dir2.exists()) {
             dir2.mkdir();
         }
 
-        File dir3 = new File(Constants.INSTA_DOWNLOADS_PROPIC_FILES_PATH);
+        File dir3 = new File(Constants.INSTADOWNLOADER_PROPIC_FILES_PATH);
         if (!dir3.exists()) {
             dir3.mkdir();
         }
@@ -643,7 +642,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     public void myDownloads() {
         Intent in = new Intent(Insta_Downloader.this, ViewFiles_GridView.class);
         in.putExtra("title", "DOWNLOADS");
-        in.putExtra("path", Constants.INSTA_DOWNLOADS_FILES_PATH);
+        in.putExtra("path", Constants.INSTADOWNLOADER_FILES_PATH);
         startActivity(in);
     }
 
@@ -1096,7 +1095,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 else if (position == 2) {
                     Intent in = new Intent(Insta_Downloader.this, ViewFiles_GridView.class);
                     in.putExtra("title", "DOWNLOADS");
-                    in.putExtra("path", Constants.INSTA_DOWNLOADS_FILES_PATH);
+                    in.putExtra("path", Constants.INSTADOWNLOADER_FILES_PATH);
                     startActivity(in);
                 }
             }
@@ -1376,7 +1375,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-mm-dd-hh-mm-ss");
                     //File myFile = null;
 
-                    File direct = new File(Constants.INSTA_DOWNLOADS_FILES_PATH);
+                    File direct = new File(Constants.INSTADOWNLOADER_FILES_PATH);
                     if (!direct.exists()) {
                         direct.mkdirs();
                     }
@@ -1622,7 +1621,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             if (outPutFiles.size() > 1) {
                 Intent in = new Intent(Insta_Downloader.this, ViewFiles_GridView.class);
                 in.putExtra("title", "DOWNLOADS");
-                in.putExtra("path", Constants.INSTA_DOWNLOADS_FILES_PATH);
+                in.putExtra("path", Constants.INSTADOWNLOADER_FILES_PATH);
                 startActivity(in);
             } else {
                 Intent in = new Intent(Insta_Downloader.this, VideoViewerActivity.class);
@@ -1636,7 +1635,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             if (outPutFiles.size() > 1) {
                 Intent in = new Intent(Insta_Downloader.this, ViewFiles_GridView.class);
                 in.putExtra("title", "DOWNLOADS");
-                in.putExtra("path", Constants.INSTA_DOWNLOADS_FILES_PATH);
+                in.putExtra("path", Constants.INSTADOWNLOADER_FILES_PATH);
                 startActivity(in);
             } else {
                 Intent in = new Intent(Insta_Downloader.this, ImageViewerActivity.class);

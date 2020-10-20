@@ -83,7 +83,7 @@ public class ViewProfileActivity extends BaseActivity {
         downloads.setOnClickListener(v->{
             Intent in=new Intent(ViewProfileActivity.this, ViewFiles_GridView.class);
             in.putExtra("title","PROFILE PICTURES");
-            in.putExtra("path",Constants.INSTA_DOWNLOADS_PROPIC_FILES_PATH);
+            in.putExtra("path",Constants.INSTADOWNLOADER_PROPIC_FILES_PATH);
             startActivity(in);
         });
 
@@ -149,7 +149,7 @@ public class ViewProfileActivity extends BaseActivity {
     }
 
     private void saveImage(Bitmap bitmap) {
-        File file = new File(Constants.INSTA_DOWNLOADS_PROPIC_FILES_PATH);
+        File file = new File(Constants.INSTADOWNLOADER_PROPIC_FILES_PATH);
         if (!file.exists())
             file.mkdirs();
 

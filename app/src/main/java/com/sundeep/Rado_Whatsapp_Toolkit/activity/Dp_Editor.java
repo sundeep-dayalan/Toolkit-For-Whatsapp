@@ -566,7 +566,7 @@ public class Dp_Editor extends AppCompatActivity {
                 tempDir.mkdir();
             }
 
-            File tempFile = new File(tempDir, Constants.DP_EDITOR_FILES_FILENAME_SUFFIX+System.currentTimeMillis()+Constants.DP_EDITOR_FILES_FILEEXTENSION);
+            File tempFile = new File(tempDir, Constants.DP_EDITOR_FILES_FILENAME_PREFIX +System.currentTimeMillis()+Constants.DP_EDITOR_FILES_FILEEXTENSION);
 
             System.out.println("Saving DP");
 

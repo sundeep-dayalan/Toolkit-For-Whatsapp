@@ -1,10 +1,7 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
 import android.text.TextUtils;
-import android.util.Log;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 
@@ -13,19 +10,15 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import timber.log.Timber;
-
 public class Broadcaster_JSON {
 
-    public static String FILE_LOCATION= Constants.BROADCASTER_RECORDS_JSON_FILE;
-    public static String FILE_NAME= Constants.BROADCASTER_RECORDS_JSON_FILE_NAME;
+    public static String FILE_LOCATION= Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION;
+    public static String FILE_NAME= Constants.BROADCASTER_DATABASE_JSON_FILE_NAME;
     static FileWriter fileWriter;
 
     public static boolean getJsonFile_Availability() {

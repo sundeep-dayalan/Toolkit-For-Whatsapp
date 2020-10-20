@@ -14,7 +14,6 @@ import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
-import android.text.format.Formatter;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -44,7 +43,6 @@ import org.json.JSONException;
 import java.io.File;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
-import java.util.ArrayList;
 import java.util.List;
 
 import me.grantland.widget.AutofitTextView;
@@ -602,7 +600,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
     public void deleteTempDataOfPhotoEditor()
     {
-        File dir=new File(Constants.STICKERS_TEMP_STORAGE_IN_EDITOR);
+        File dir=new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE);
         if(dir.exists())
         {
             deleteDirectory(dir);

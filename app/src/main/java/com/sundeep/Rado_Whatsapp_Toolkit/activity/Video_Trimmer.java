@@ -71,7 +71,6 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.wang.avi.AVLoadingIndicatorView;
 
 import me.grantland.widget.AutofitTextView;
-import pl.droidsonroids.gif.GifImageView;
 
 public class Video_Trimmer extends AppCompatActivity {
 
@@ -674,14 +673,14 @@ public class Video_Trimmer extends AppCompatActivity {
     private void setEditingVideoName() {
 
         try {
-            File file = new File(Constants.RADO_ROOT_FILES_PATH);
+            File file = new File(Constants.ROOT_DIRECTORY);
             if (!file.exists()) {
                 //Toast.makeText(getApplicationContext(),"Not Exists",Toast.LENGTH_SHORT).show();
                 file.mkdir();
                // Toast.makeText(getApplicationContext(),"Created "+file.getPath().toString(),Toast.LENGTH_SHORT).show();
             }
 
-            File file2 = new File(Constants.VIDEOTRIMMER_FILES_PATH);
+            File file2 = new File(Constants.VIDEOTRIMMER_FILES_DIRECTORY_PATH);
             if (!file2.exists()) {
                // Toast.makeText(getApplicationContext(),"Not Exists",Toast.LENGTH_SHORT).show();
                 file2.mkdir();
@@ -1051,7 +1050,7 @@ public class Video_Trimmer extends AppCompatActivity {
 //            dest = new File(moviesDir, "Part "+ fileNo + fileExtn);
 //        }
 
-        File file = new File(Constants.RADO_ROOT_FILES_PATH);
+        File file = new File(Constants.ROOT_DIRECTORY);
         if (!file.exists()) {
             file.mkdir();
         }
@@ -1059,19 +1058,19 @@ public class Video_Trimmer extends AppCompatActivity {
 
         long time = dateDT.getTime();
 
-        File dir1 = new File(Constants.VIDEOTRIMMER_FILES_PATH);
+        File dir1 = new File(Constants.VIDEOTRIMMER_FILES_DIRECTORY_PATH);
         if (!dir1.exists()) {
             dir1.mkdir();
         }
 
-            File dir2 = new File(Constants.VIDEOTRIMMER_FILES_PATH + EditingVideoName);
+            File dir2 = new File(Constants.VIDEOTRIMMER_FILES_DIRECTORY_PATH + EditingVideoName);
             if (!dir2.exists()) {
                 dir2.mkdir();
             }
 
             destinationFilePath=dir2.getAbsolutePath();
 
-            desFilePath = Constants.VIDEOTRIMMER_FILES_PATH + EditingVideoName + "/" +"Part "+ filePrefix + fileExtn;
+            desFilePath = Constants.VIDEOTRIMMER_FILES_DIRECTORY_PATH + EditingVideoName + "/" +"Part "+ filePrefix + fileExtn;
         cutFileNames.add(desFilePath);
         Log.d("filepath123", desFilePath);
 
@@ -1720,12 +1719,12 @@ public class Video_Trimmer extends AppCompatActivity {
     @SuppressLint("SetWorldWritable")
     private  String createFileFromInputStream(Uri uri) throws FileNotFoundException {
 
-        File dir=new File(Constants.VIDEOTRIMMER_TEMP_FILES_PATH);
+        File dir=new File(Constants.VIDEOTRIMMER_TEMP_FILES_DIRECTORY_PATH);
         if( ! dir.exists()){
             dir.mkdirs();
         }
 
-        String desFilePath = Constants.VIDEOTRIMMER_TEMP_FILES_PATH+System.currentTimeMillis()+".mp4";
+        String desFilePath = Constants.VIDEOTRIMMER_TEMP_FILES_DIRECTORY_PATH +System.currentTimeMillis()+".mp4";
 
         InputStream in = getContentResolver().openInputStream(uri);
 
@@ -1753,8 +1752,8 @@ public class Video_Trimmer extends AppCompatActivity {
     }
 
     private void deleteTempFiles() {
-        if(new File(Constants.VIDEOTRIMMER_TEMP_FILES_PATH).exists()){
-            deleteRecursive(new File(Constants.VIDEOTRIMMER_TEMP_FILES_PATH));
+        if(new File(Constants.VIDEOTRIMMER_TEMP_FILES_DIRECTORY_PATH).exists()){
+            deleteRecursive(new File(Constants.VIDEOTRIMMER_TEMP_FILES_DIRECTORY_PATH));
         }
 
     }

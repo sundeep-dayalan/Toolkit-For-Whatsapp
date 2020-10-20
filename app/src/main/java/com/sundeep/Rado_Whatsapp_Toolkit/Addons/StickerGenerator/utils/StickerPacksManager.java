@@ -1,7 +1,6 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils;
 
 import android.content.Context;
-import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.util.Log;
@@ -73,7 +72,7 @@ public class StickerPacksManager {
 
            // File contentFile = new File(context.getAssets()+"/contents.json");
 //            new FileInputStream(contentFile)
-            File contentFile = new File(Constants.STICKERS_CONTENTS_JSON_FILE+"contents.json");
+            File contentFile = new File(Constants.STICKERS_DATABASE_FILE_LOCATION +"contents.json");
             try (InputStream contentsInputStream = new FileInputStream(contentFile)) {
                 stickerPackList = ContentFileParser.parseStickerPacks(contentsInputStream);
             } catch (IOException | IllegalStateException e) {

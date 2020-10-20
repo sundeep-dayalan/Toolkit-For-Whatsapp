@@ -37,15 +37,11 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.wang.avi.AVLoadingIndicatorView;
 
-import org.json.JSONObject;
-
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -688,7 +684,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 
     public void deleteTempDataOfPhotoEditor()
     {
-        File dir=new File(Constants.STICKERS_TEMP_STORAGE_IN_EDITOR);
+        File dir=new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE);
         if(dir.exists())
         {
             deleteDirectory(dir);

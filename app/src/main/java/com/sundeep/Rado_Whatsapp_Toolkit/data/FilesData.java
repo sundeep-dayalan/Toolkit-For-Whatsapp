@@ -88,7 +88,7 @@ public class FilesData {
 
         savedFilesVideos.clear();
         File[] files;
-        File parentDir = new File(Environment.getExternalStorageDirectory().toString()+SAVED_FILES_LOCATION);
+        File parentDir = new File(SAVED_FILES_LOCATION);
 
         if (!parentDir.exists())
             parentDir.mkdirs();

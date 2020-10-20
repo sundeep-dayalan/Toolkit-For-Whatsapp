@@ -11,13 +11,11 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.provider.MediaStore;
 
 import androidx.annotation.NonNull;
@@ -839,11 +837,11 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             File file;
 
             if(intent_uri!=null){
-                File dir = new File(Constants.STICKERS_TEMP_STORAGE_IN_EDITOR);
+                File dir = new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE);
                 if(!dir.exists()){
                     dir.mkdir();
                 }
-                 file = new File(Constants.STICKERS_TEMP_STORAGE_IN_EDITOR
+                 file = new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE
                         + File.separator + ""
                         + System.currentTimeMillis() + ".jpg");
                 //showLoading("Creating sticker...");
@@ -851,11 +849,11 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 messageProgressDiolog("Creating sticker...");
             }else{
 
-                File dir = new File(Constants.PHOTO_EDITOR_FILES_PATH);
+                File dir = new File(Constants.PHOTOEDITOR_FILES_STORAGE_PATH);
                 if(!dir.exists()){
                     dir.mkdir();
                 }
-                file = new File(Constants.PHOTO_EDITOR_FILES_PATH
+                file = new File(Constants.PHOTOEDITOR_FILES_STORAGE_PATH
                         + File.separator + ""
                         + System.currentTimeMillis() + ".jpg");
                 //showLoading("Saving...");
@@ -944,7 +942,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                             Intent in=new Intent(EditImageActivity.this, ViewFiles_GridView.class);
                             in.putExtra("title","EDITED");
                             in.putExtra("go_back",true);
-                            in.putExtra("path",Constants.PHOTO_EDITOR_FILES_PATH);
+                            in.putExtra("path",Constants.PHOTOEDITOR_FILES_STORAGE_PATH);
                             startActivity(in);
 
 

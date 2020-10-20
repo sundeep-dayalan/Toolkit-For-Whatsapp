@@ -3,7 +3,6 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Utils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -12,7 +11,7 @@ import java.io.IOException;
 
 public class AppSettingsDatabase {
 
-    public static String FILE_LOCATION= Constants.APP_SETTINGS_RECORDS_JSON_FILE;
+    public static String FILE_LOCATION= Constants.APP_SETTINGS_RECORDS_JSON_FILE_PATH;
     public static String FILE_NAME= Constants.APP_SETTINGS_RECORDS_JSON_FILE_NAME;
 
     public static boolean getJsonFile_Availability() {

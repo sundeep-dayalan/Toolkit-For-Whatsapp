@@ -225,7 +225,7 @@ public class FreeHandCropAdjust extends AppCompatActivity {
         File file=null;
         try
         {
-            file=new File(Constants.FREEHANDCROP_OUTPUT_TEMP +"/DUMMY_ADJUST.png");
+            file=new File(Constants.FREEHANDCROP_OUTPUT_TEMP +"DUMMY_ADJUST.png");
             FileOutputStream out = new FileOutputStream(file);
             croppedBitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
             out.flush();

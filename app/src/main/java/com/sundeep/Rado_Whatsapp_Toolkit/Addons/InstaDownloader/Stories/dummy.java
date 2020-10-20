@@ -1,6 +1,5 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories;
 
-import android.Manifest;
 import android.app.AlarmManager;
 import android.app.DatePickerDialog;
 import android.app.KeyguardManager;
@@ -12,18 +11,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.graphics.Bitmap;
-import android.hardware.fingerprint.FingerprintManager;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
-import android.view.animation.TranslateAnimation;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TextView;
@@ -32,10 +27,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
-import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.hardware.fingerprint.FingerprintManagerCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleObserver;
@@ -50,20 +43,15 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.dummy_NotificationPublisher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
-import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PhoneAuthenticationHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PowerSaverHelper_Doze;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 import org.json.JSONException;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -202,7 +190,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 //                myCalendar.get(Calendar.DAY_OF_MONTH)
 //        ).show();
 
-        String content = storage.readTextFile(Constants.BROADCASTER_RECORDS_JSON_FILE+"encrypt.json");
+        String content = storage.readTextFile(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION +"encrypt.json");
 
        // JSONObject json=new JSONObject(content);
 
@@ -301,19 +289,19 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     public void generateBroadcasterDBFile(View view) throws IOException {
 
         File file;
-        file=new File(Constants.BROADCASTER_RECORDS_JSON_FILE+Constants.BROADCASTER_RECORDS_JSON_FILE_NAME);
+        file=new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION +Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
         if(file.exists())
         {
            String DB= RadoFileEncryption.decrypt(file.getAbsolutePath());
 
-           File outputFile=new File(Constants.RADO_ROOT_FILES_PATH+"DB_FILE.txt");
+           File outputFile=new File(Constants.ROOT_DIRECTORY+"DB_FILE.txt");
            if(!outputFile.exists()){
                outputFile.createNewFile();
            }else{
                outputFile.delete();
                outputFile.createNewFile();
            }
-                  FileWriter  fileWriter = new FileWriter(Constants.RADO_ROOT_FILES_PATH+"DB_FILE.txt");
+                  FileWriter  fileWriter = new FileWriter(Constants.ROOT_DIRECTORY+"DB_FILE.txt");
         fileWriter.write(DB.toString());
 
         fileWriter.flush();
