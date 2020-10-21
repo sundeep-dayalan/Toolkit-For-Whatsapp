@@ -28,6 +28,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppSettingsDatabase;
 import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 import org.json.JSONException;
 
@@ -460,13 +461,22 @@ public class Settings extends AppCompatActivity {
 
 
         try {
+
+            if (Broadcaster_JSON.getJsonFile_Availability()) {
+                Broadcaster_JSON.ClearAllRemindersWorkId();
+            }
+
+
             File fileToBeDeleted = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION + Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
             if (fileToBeDeleted.exists()) {
                 fileToBeDeleted.delete();
             }
 
             deleteRecursive(new File(Constants.BROADCASTER_FILES_PATH));
-            Toast.makeText(getApplicationContext(), "FULL RESET Completed!", Toast.LENGTH_SHORT).show();
+
+
+
+            Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
@@ -484,7 +494,7 @@ public class Settings extends AppCompatActivity {
             }
 
             deleteRecursive(new File(Constants.STICKERS_DIRECTORY_PATH));
-            Toast.makeText(getApplicationContext(), "FULL RESET Completed!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
@@ -495,12 +505,18 @@ public class Settings extends AppCompatActivity {
 
 
         try {
+
+            if (Broadcaster_JSON.getJsonFile_Availability()) {
+                Broadcaster_JSON.ClearAllRemindersWorkId();
+            }
+
+
             File fileToBeDeleted = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION + Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
             if (fileToBeDeleted.exists()) {
                 fileToBeDeleted.delete();
             }
 
-            Toast.makeText(getApplicationContext(), "PARTIAL RESET Completed!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -519,7 +535,7 @@ public class Settings extends AppCompatActivity {
                 fileToBeDeleted.delete();
             }
 
-            Toast.makeText(getApplicationContext(), "PARTIAL RESET Completed!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
             e.printStackTrace();

@@ -2,6 +2,9 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
 import android.text.TextUtils;
 
+import androidx.work.WorkManager;
+
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 
@@ -14,6 +17,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.UUID;
 
 public class Broadcaster_JSON {
 
@@ -1734,6 +1738,30 @@ public class Broadcaster_JSON {
         }
 
         return remainderWorkId;
+    }
+
+    public static void ClearAllRemindersWorkId() {
+        JSONObject Whole_obj = null;
+        String reminderWorkId ;
+        try {
+            Whole_obj = new JSONObject(loadJSONFromAsset());
+
+            int broadcasts_size = Whole_obj.getJSONArray("broadcasts").length();
+            JSONArray broadcasts_arr = Whole_obj.getJSONArray("broadcasts");
+
+            for (int i = 0; i < broadcasts_size; i++) {
+                JSONObject broadcastObject = broadcasts_arr.getJSONObject(i);
+                reminderWorkId = broadcastObject.getString("workManagerID");
+                if(!(reminderWorkId.trim().equals("null"))){
+                    WorkManager workManager = WorkManager.getInstance(App.getAppContext());
+                    workManager.cancelWorkById(UUID.fromString(reminderWorkId));
+                }
+
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
     }
 
 
