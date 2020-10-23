@@ -744,8 +744,8 @@ Go to navigation bar. Click on \"Download Post\".\n\n
 
     <string name="autoStarthead">Reminders help sharing timely broadcasts</string>
     <string name="autoStartDesc">Allow/Whitelist Toolkit to send you broadcast reminders. Ignore if you already granted it.</string>
-<!--    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App considers this as mandatory permission-->
-<!--    to use supershare functionality while sharing your broadcasts.</string>-->
+    <!--    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App considers this as mandatory permission-->
+    <!--    to use supershare functionality while sharing your broadcasts.</string>-->
     <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. Compulsorily app requires this permission
     to provide supershare functionality while sharing your broadcasts.</string>
     <string name="storagePermissionDesc">Permit Toolkit to read/write phone storage. By default app requires this permission
@@ -823,5 +823,12 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="cancel"><u>Cancel</u></string>
     <string name="sticker_add_to_pack_warning_msg">Requires minimum of 3 stickers to add in WhatsApp</string>
     <string name="sticker_added_msg">Sticker pack added to WhatsApp</string>
+
+    <string name="crash_repost_activity_desc">Brace yourself till we get the error fixed.\n
+    You may also try reset options in Settings or update the app.</string>
+
+    <string name="share_error_desc">Help us to improve and stabilize the application by sharing the Crash Report.
+        Trust us, we don\'t collect any of your personal/sensitive information including name, location, etc.
+        Information we collect is safe and transparent and you can ensure that by clicking below.</string>
 
 </resources>

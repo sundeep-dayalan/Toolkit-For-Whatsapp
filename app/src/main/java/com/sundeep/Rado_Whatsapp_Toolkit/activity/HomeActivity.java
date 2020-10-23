@@ -51,6 +51,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageAc
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackListActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.FileUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
 import com.sundeep.Rado_Whatsapp_Toolkit.data.FilesData;
@@ -112,6 +113,12 @@ public class HomeActivity extends AppCompatActivity
         setContentView(R.layout.h_activity_home);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
+
+        try {
+            new FileUtils().initializeAppFolders();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         updateLayoutReferences();
         whatsapp_tools_TV=findViewById(R.id.whatsapp_tools_TV);

@@ -16,6 +16,7 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
+import android.provider.AlarmClock;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
@@ -41,10 +42,12 @@ import com.snatik.storage.Storage;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.dummy_NotificationPublisher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PowerSaverHelper_Doze;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.ErrorHandler;
 
 import org.json.JSONException;
 
@@ -52,6 +55,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -71,7 +75,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     String username = "";
     String profileImage = "";
     private String user_id = "", database_id = "";
-//    private List<DrawerMenuPojo> allLoginUserList = new ArrayList<>();
+    //    private List<DrawerMenuPojo> allLoginUserList = new ArrayList<>();
     DatePicker myCalender;
 
     NavigationView navigationView;
@@ -81,7 +85,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     public static final String NOTIFICATION_CHANNEL_ID = "10001";
     private final static String default_notification_channel_id = "default";
     Button btnDate;
-    final Calendar myCalendar = Calendar. getInstance () ;
+    final Calendar myCalendar = Calendar.getInstance();
     private static final int IGNORE_BATTERY_OPTIMIZATION_REQUEST = 1002;
 
 
@@ -89,19 +93,22 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     AlarmManager alarmManager;
     Intent alarmIntent;
 
-    String negativeButtonText="Use account password";
+    String negativeButtonText = "Use account password";
 
 
     Storage storage;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dummy);
         btnDate = findViewById(R.id.button);
-        myCalender=findViewById(R.id.datePicker);
+        myCalender = findViewById(R.id.datePicker);
 
-        System.out.println("DOZE MODE STATUS: "+ PowerSaverHelper_Doze.getDozeState(getApplicationContext()));
-        System.out.println("WHITELIST STATUS: "+ PowerSaverHelper_Doze.getIfAppIsWhiteListedFromBatteryOptimizations(
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+
+        System.out.println("DOZE MODE STATUS: " + PowerSaverHelper_Doze.getDozeState(getApplicationContext()));
+        System.out.println("WHITELIST STATUS: " + PowerSaverHelper_Doze.getIfAppIsWhiteListedFromBatteryOptimizations(
                 getApplicationContext(),
                 getApplicationContext().getPackageName()));
 
@@ -126,7 +133,6 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 //        storage.createFile(Constants.BROADCASTER_RECORDS_JSON_FILE+"encrypt.json", "this is the sgg");
 
 
-
         executor = ContextCompat.getMainExecutor(this);
         biometricPrompt = new BiometricPrompt(dummy.this,
                 executor, new BiometricPrompt.AuthenticationCallback() {
@@ -137,7 +143,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
                 Toast.makeText(getApplicationContext(),
                         "Authentication error: " + errString, Toast.LENGTH_SHORT)
                         .show();
-                if(errString.equals(negativeButtonText)){
+                if (errString.equals(negativeButtonText)) {
                     authenticateUsingPassword();
                 }
             }
@@ -174,12 +180,11 @@ public class dummy extends BaseActivity implements LifecycleObserver {
             //authenticate();
 
             //PhoneAuthenticationHelper phoneAuthenticationHelper=new PhoneAuthenticationHelper(this);
-           // phoneAuthenticationHelper.authenticate();
+            // phoneAuthenticationHelper.authenticate();
         });
 
 
     }//oncreate
-
 
 
     public void setDate(View view) throws JSONException {
@@ -190,9 +195,9 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 //                myCalendar.get(Calendar.DAY_OF_MONTH)
 //        ).show();
 
-        String content = storage.readTextFile(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION +"encrypt.json");
+        String content = storage.readTextFile(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION + "encrypt.json");
 
-       // JSONObject json=new JSONObject(content);
+        // JSONObject json=new JSONObject(content);
 
 
         Gson gson = new Gson();
@@ -220,17 +225,17 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     }
 
     private void askIgnoreOptimization() {
-        Toast.makeText(getApplicationContext(),"Asking",Toast.LENGTH_LONG).show();
+        Toast.makeText(getApplicationContext(), "Asking", Toast.LENGTH_LONG).show();
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
 
-            Toast.makeText(getApplicationContext(),"Enterted",Toast.LENGTH_LONG).show();
+            Toast.makeText(getApplicationContext(), "Enterted", Toast.LENGTH_LONG).show();
 
             Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
             intent.setData(Uri.parse("package:" + getPackageName()));
             startActivityForResult(intent, IGNORE_BATTERY_OPTIMIZATION_REQUEST);
         } else {
-            Toast.makeText(getApplicationContext(),"Moving",Toast.LENGTH_LONG).show();
+            Toast.makeText(getApplicationContext(), "Moving", Toast.LENGTH_LONG).show();
         }
     }
 
@@ -239,11 +244,13 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         Log.d("AppController", "Foreground");
         isAppInBackground(false);
     }
+
     @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
     public void onEnterBackground() {
         Log.d("AppController", "Background");
         isAppInBackground(true);
     }
+
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
     public void onDestroy() {
         super.onDestroy();
@@ -282,6 +289,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     }
 
     private ValueChangeListener visibilityChangeListener;
+
     public void setOnVisibilityChangeListener(ValueChangeListener listener) {
         this.visibilityChangeListener = listener;
     }
@@ -289,23 +297,22 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     public void generateBroadcasterDBFile(View view) throws IOException {
 
         File file;
-        file=new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION +Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
-        if(file.exists())
-        {
-           String DB= RadoFileEncryption.decrypt(file.getAbsolutePath());
+        file = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION + Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
+        if (file.exists()) {
+            String DB = RadoFileEncryption.decrypt(file.getAbsolutePath());
 
-           File outputFile=new File(Constants.ROOT_DIRECTORY+"DB_FILE.txt");
-           if(!outputFile.exists()){
-               outputFile.createNewFile();
-           }else{
-               outputFile.delete();
-               outputFile.createNewFile();
-           }
-                  FileWriter  fileWriter = new FileWriter(Constants.ROOT_DIRECTORY+"DB_FILE.txt");
-        fileWriter.write(DB.toString());
+            File outputFile = new File(Constants.ROOT_DIRECTORY + "DB_FILE.txt");
+            if (!outputFile.exists()) {
+                outputFile.createNewFile();
+            } else {
+                outputFile.delete();
+                outputFile.createNewFile();
+            }
+            FileWriter fileWriter = new FileWriter(Constants.ROOT_DIRECTORY + "DB_FILE.txt");
+            fileWriter.write(DB.toString());
 
-        fileWriter.flush();
-        fileWriter.close();
+            fileWriter.flush();
+            fileWriter.close();
         }
     }
 
@@ -320,10 +327,10 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 //        }
 
 
-        AppNotice notice=new AppNotice(dummy.this);
+        AppNotice notice = new AppNotice(dummy.this);
         //  notice.setGravityBottomHorizontal();
         notice.setCancelable(true);
-         // notice.showToast();
+        // notice.showToast();
 
 //          if(notice.showToast()){
 //              System.out.println("passed");
@@ -333,10 +340,8 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 //          }
         notice.setGravityCenter();
 
-        notice.showUnfollowedNotice(dummy.this,"jyanthi_rajkumar","Jayanthi");
-       // notice.showSuccessPopup("Login successful",getString(R.string.insta_login_successful));
-
-
+        notice.showUnfollowedNotice(dummy.this, "jyanthi_rajkumar", "Jayanthi");
+        // notice.showSuccessPopup("Login successful",getString(R.string.insta_login_successful));
 
 
     }
@@ -363,15 +368,52 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
     }
 
+    public void setIntentAlarm(View view) {
+
+//        Intent i = new Intent(AlarmClock.ACTION_SET_ALARM);
+//        i.putExtra(AlarmClock.EXTRA_SKIP_UI, true);
+//        i.putExtra(AlarmClock.EXTRA_HOUR, 20);
+//        i.putExtra(AlarmClock.EXTRA_MINUTES, 25);
+//        i.putExtra(AlarmClock.EXTRA_MESSAGE, "Good Morning");
+//        startActivity(i);
+
+
+        ArrayList<Integer> days = new ArrayList<>();
+        days.add(Calendar.MONDAY);
+        days.add(Calendar.WEDNESDAY);
+        days.add(Calendar.THURSDAY);
+        days.add(Calendar.SATURDAY);
+        Intent i = new Intent(AlarmClock.ACTION_SET_ALARM);
+        i.putExtra(AlarmClock.EXTRA_SKIP_UI, true);
+        i.putExtra(AlarmClock.EXTRA_HOUR, 8);
+        i.putExtra(AlarmClock.EXTRA_MINUTES, 25);
+        i.putExtra(AlarmClock.EXTRA_IS_PM, false);
+        i.putExtra(AlarmClock.EXTRA_DAYS, days);
+        i.putExtra(AlarmClock.EXTRA_MESSAGE, "Good Morning");
+        startActivity(i);
+    }
+
+    public void errorHandlerCheck(View view) {
+        ArrayList<String> dummy = null;
+        dummy.get(5);
+
+//        try {
+//            Intent in = new Intent(context, ErrorHandler.class);
+//            context.startActivity(in);
+//        } catch (Exception e) {
+//            System.out.println("Can't open activity");
+//        }
+    }
+
     public interface ValueChangeListener {
         void onChanged(Boolean value);
     }
 
     private static dummy mInstance;
+
     public static dummy getInstance() {
         return mInstance;
     }
-
 
 
     private void AutoUpdateDataInBackground() {
@@ -381,12 +423,12 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         pendingIntent = PendingIntent.getBroadcast(dummy.this, 0, alarmIntent, 0);
         alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
 
-        long interval =  5 * 1000;
+        long interval = 5 * 1000;
 
         // Repeating on every 15 minutes interval
 
         Calendar calendar = Calendar.getInstance();
-       // Calendar calendar = new GregorianCalendar();
+        // Calendar calendar = new GregorianCalendar();
 //        calendar.setTimeInMillis(System.currentTimeMillis());
 //        calendar.set(Calendar.HOUR, 10);
 //        calendar.set(Calendar.MINUTE, 43);
@@ -395,9 +437,9 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 //        calendar.set(Calendar.MONTH,5);
 //        calendar.set(Calendar.YEAR,2020);
 //        calendar.set(Calendar.DAY_OF_MONTH,26);
-        calendar.set(Calendar.HOUR_OF_DAY,10);
-        calendar.set(Calendar.MINUTE,54);
-        System.out.println("Seconds: "+ calendar.getTime());
+        calendar.set(Calendar.HOUR_OF_DAY, 10);
+        calendar.set(Calendar.MINUTE, 54);
+        System.out.println("Seconds: " + calendar.getTime());
         alarmManager.set(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), pendingIntent);
 
     }
@@ -440,7 +482,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         Date date = myCalendar.getTime();
         btnDate.setText(sdf.format(date));
 
-        Toast.makeText(getApplicationContext(),"Set for "+sdf.format(date),Toast.LENGTH_LONG).show();
+        Toast.makeText(getApplicationContext(), "Set for " + sdf.format(date), Toast.LENGTH_LONG).show();
         scheduleNotification(getNotification(btnDate.getText().toString()), 5000);
     }
 
@@ -451,7 +493,6 @@ public class dummy extends BaseActivity implements LifecycleObserver {
             super.onPreExecute();
 
             runOnUiThread(() -> {
-
 
 
             });
@@ -494,34 +535,32 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     private BiometricPrompt.PromptInfo promptInfo;
 
 
-
-    void authenticate(){
+    void authenticate() {
         BiometricManager biometricManager = BiometricManager.from(dummy.this);
         switch (biometricManager.canAuthenticate()) {
             case BiometricManager.BIOMETRIC_SUCCESS:
 //                Log.d("MY_APP_TAG", "App can authenticate using biometrics.");
-                Toast.makeText(this,"App can authenticate using biometrics.",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "App can authenticate using biometrics.", Toast.LENGTH_SHORT).show();
                 biometricPrompt.authenticate(promptInfo);
                 break;
             case BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE:
 //                Log.e("MY_APP_TAG", "No biometric features available on this device.");
-                Toast.makeText(this,"No biometric features available on this device.",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "No biometric features available on this device.", Toast.LENGTH_SHORT).show();
                 authenticateUsingPassword();
                 break;
             case BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE:
                 Log.e("MY_APP_TAG", "Biometric features are currently unavailable.");
-                Toast.makeText(this,"Biometric features are currently unavailable.",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Biometric features are currently unavailable.", Toast.LENGTH_SHORT).show();
                 authenticateUsingPassword();
                 break;
             case BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED:
                 Log.e("MY_APP_TAG", "The user hasn't associated " +
                         "any biometric credentials with their account.");
-                Toast.makeText(this,"The user hasn't associated with any biometric credentials with their account.",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "The user hasn't associated with any biometric credentials with their account.", Toast.LENGTH_SHORT).show();
                 authenticateUsingPassword();
                 break;
         }
     }
-
 
 
     public void authenticateUsingPassword() {
@@ -530,8 +569,8 @@ public class dummy extends BaseActivity implements LifecycleObserver {
             // Show a message that the user hasn't set up a lock screen.
 
             //add text
-            Toast.makeText(this,"No lock screen",Toast.LENGTH_SHORT).show();
-        }else{
+            Toast.makeText(this, "No lock screen", Toast.LENGTH_SHORT).show();
+        } else {
             Intent intent = mKeyguardManager.createConfirmDeviceCredentialIntent(null, null);
             if (intent != null) {
                 startActivityForResult(intent, REQUEST_CODE_CONFIRM_DEVICE_CREDENTIALS);
@@ -548,17 +587,14 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
             if (resultCode == RESULT_OK) {
                 //use the key for the actual authentication flow
-                Toast.makeText(this,"FF- Success",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "FF- Success", Toast.LENGTH_SHORT).show();
             } else {
                 // The user canceled or didn’t complete the lock screen
                 // operation. Go to error/cancellation flow.
-                Toast.makeText(this,"FF- Failure",Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "FF- Failure", Toast.LENGTH_SHORT).show();
             }
         }
     }
-
-
-
 
 
     //new auth
@@ -616,15 +652,6 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         }*/
 
     }
-
-
-
-
-
-
-
-
-
 
 
 }

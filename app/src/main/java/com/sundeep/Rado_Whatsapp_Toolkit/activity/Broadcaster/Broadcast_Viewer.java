@@ -92,8 +92,8 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
         initViews();
 
-        Thread t = Thread.currentThread();
-        t.setDefaultUncaughtExceptionHandler(new saveFilesErrorHandler(getApplicationContext()));
+//        Thread t = Thread.currentThread();
+//        t.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(getApplicationContext()));
 
          intent = getIntent();
         MODE = intent.getStringExtra("mode");
