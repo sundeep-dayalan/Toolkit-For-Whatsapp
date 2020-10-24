@@ -26,6 +26,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.otaliastudios.zoom.ZoomLayout;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.wang.avi.AVLoadingIndicatorView;
@@ -79,6 +80,8 @@ public class Dp_Editor extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_q_t__crop__fit);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
         imageView = findViewById(R.id.imageView);
         //imageView.setImageResource(R.drawable.logo);

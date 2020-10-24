@@ -22,6 +22,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.image.Cr
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.shape.CropIwaShapeMask;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.CropIwaLog;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.LoadBitmapCommand;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 
 
 public class CropIwaView extends FrameLayout {
@@ -50,6 +51,7 @@ public class CropIwaView extends FrameLayout {
 
     public CropIwaView(Context context) {
         super(context);
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
         init(null);
     }
 

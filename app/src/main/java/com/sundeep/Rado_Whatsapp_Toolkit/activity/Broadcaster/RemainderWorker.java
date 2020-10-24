@@ -19,8 +19,11 @@ import androidx.core.app.NotificationCompat;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -58,6 +61,7 @@ public class RemainderWorker extends Worker {
 
         super(context, workerParams);
         mContext=context;
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(mContext));
     }
 
 
@@ -73,6 +77,7 @@ public class RemainderWorker extends Worker {
         try {
             writeBroadcasterTimestamp();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
 
@@ -87,6 +92,7 @@ public class RemainderWorker extends Worker {
                 wl.acquire(3000); //set your time in milliseconds
             }
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             System.out.println("Error in PowerManager");
             e.printStackTrace();
         }
@@ -144,6 +150,7 @@ public class RemainderWorker extends Worker {
             myWriter.close();
             System.out.println("Successfully wrote to the file.");
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             System.out.println("An error occurred.");
             e.printStackTrace();
         }

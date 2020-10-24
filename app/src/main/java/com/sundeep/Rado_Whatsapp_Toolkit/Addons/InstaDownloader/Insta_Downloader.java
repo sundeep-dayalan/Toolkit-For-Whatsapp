@@ -67,6 +67,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Consta
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.HtmlParser;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_download_result;
 import com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment.Instadownloader_signin;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
@@ -206,7 +207,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.insta_downloader);
-
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
         setTheme();
         initViews();

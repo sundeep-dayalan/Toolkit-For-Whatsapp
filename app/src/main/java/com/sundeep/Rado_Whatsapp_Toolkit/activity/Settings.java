@@ -6,8 +6,11 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import android.Manifest;
+import android.app.AlarmManager;
 import android.app.AlertDialog;
+import android.app.PendingIntent;
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -24,6 +27,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppSettingsDatabase;
@@ -45,7 +49,7 @@ public class Settings extends AppCompatActivity {
     AutofitTextView allowfloatingWindow_Btn_TV, storage_Btn_TV;
     TextView header_text;
     Typeface gothic_B;
-    Switch myfiles_auth_delete_switch,MemoryManager_auth_delete_switch;
+    Switch myfiles_auth_delete_switch, MemoryManager_auth_delete_switch;
     static String currentAskForConfirmationKey;
     boolean myFilesIsAuthToDelete = true;
     boolean memoryManagerIsAuthToDelete = true;
@@ -56,13 +60,14 @@ public class Settings extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         initViews();
 
         //animate();
 
-        CheckDefaultPermissions checkDefaultPermissions=new CheckDefaultPermissions();
+        CheckDefaultPermissions checkDefaultPermissions = new CheckDefaultPermissions();
         checkDefaultPermissions.execute();
 
     }
@@ -74,11 +79,6 @@ public class Settings extends AppCompatActivity {
         settings.setAnimation(anim1);
     }
 
-    public void resetToolkit(View view) {
-
-
-
-    }
 
     private class CheckDefaultPermissions extends AsyncTask<String, String, Long> {
         @Override
@@ -89,7 +89,6 @@ public class Settings extends AppCompatActivity {
 
         @Override
         protected Long doInBackground(String... paths) {
-
 
 
             if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(Settings.this)))) {
@@ -131,7 +130,7 @@ public class Settings extends AppCompatActivity {
 
             try {
 
-                if ( ! AppSettingsDatabase.getJsonFile_Availability()) {
+                if (!AppSettingsDatabase.getJsonFile_Availability()) {
                     AppSettingsDatabase.createJsonFile();
                 }
 
@@ -151,7 +150,7 @@ public class Settings extends AppCompatActivity {
 
             try {
 
-                if ( ! AppSettingsDatabase.getJsonFile_Availability()) {
+                if (!AppSettingsDatabase.getJsonFile_Availability()) {
                     AppSettingsDatabase.createJsonFile();
                 }
 
@@ -191,12 +190,12 @@ public class Settings extends AppCompatActivity {
         header_text = findViewById(R.id.header_text);
         header_text.setTypeface(gothic_B);
         myfiles_auth_delete_switch = findViewById(R.id.myfiles_auth_delete_switch);
-        MemoryManager_auth_delete_switch=findViewById(R.id.MemoryManager_auth_delete_switch);
+        MemoryManager_auth_delete_switch = findViewById(R.id.MemoryManager_auth_delete_switch);
 
         setMyfiles_auth_delete_switch_Listener();
         setMemoryManager_auth_delete_switch_Listener();
 
-        settings=findViewById(R.id.settings);
+        settings = findViewById(R.id.settings);
     }
 
     private void setMemoryManager_auth_delete_switch_Listener() {
@@ -354,8 +353,7 @@ public class Settings extends AppCompatActivity {
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
-                    }
-                    else if(currentAskForConfirmationKey.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)){
+                    } else if (currentAskForConfirmationKey.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)) {
                         try {
                             updateMemoryManagerAuthSettings();
                         } catch (IOException e) {
@@ -475,7 +473,6 @@ public class Settings extends AppCompatActivity {
             deleteRecursive(new File(Constants.BROADCASTER_FILES_PATH));
 
 
-
             Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             e.printStackTrace();
@@ -545,6 +542,103 @@ public class Settings extends AppCompatActivity {
 
     }
 
+    public void resetToolkit(View view) {
+
+
+        AlertDialog diaBox = AskOption();
+        diaBox.show();
+
+    }
+
+    private class ForceReset extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+//            runOnUiThread(() -> {
+//
+//
+//            });
+//
+//            runOnUiThread(() -> {
+//
+//            });
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            try {
+                deleteRecursive(new File(Constants.ROOT_DIRECTORY));
+                runOnUiThread(() -> {
+                    Toast.makeText(getApplicationContext(), "Completed!", Toast.LENGTH_SHORT).show();
+                });
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+            try {
+                restart();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+
+    private void restart() {
+        Intent mStartActivity = new Intent(getApplicationContext(), Splash.class);
+        int mPendingIntentId = 41297;
+
+        PendingIntent mPendingIntent = PendingIntent.getActivity(getApplicationContext(),
+                mPendingIntentId,
+                mStartActivity,
+                PendingIntent.FLAG_CANCEL_CURRENT);
+
+        AlarmManager mgr = (AlarmManager) getApplicationContext().getSystemService(Context.ALARM_SERVICE);
+        mgr.set(AlarmManager.RTC, System.currentTimeMillis() + 100, mPendingIntent);
+        System.exit(0);
+    }
+
+    private AlertDialog AskOption()
+    {
+        AlertDialog myQuittingDialogBox = new AlertDialog.Builder(this)
+                // set message, title, and icon
+                .setTitle("Reset Toolkit")
+                .setMessage("Do you want to delete all app generated data & app settings? ")
+                .setIcon(R.drawable.delete_icon)
+
+                .setPositiveButton("Force reset", new DialogInterface.OnClickListener() {
+
+                    public void onClick(DialogInterface dialog, int whichButton) {
+                        ForceReset reset = new ForceReset();
+                        reset.execute();
+                        dialog.dismiss();
+                    }
+
+                })
+                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        dialog.dismiss();
+
+                    }
+                })
+                .create();
+
+        return myQuittingDialogBox;
+    }
 
     private void askForConfirmationToDelete(String key) {
         AppNotice notice = new AppNotice(Settings.this);

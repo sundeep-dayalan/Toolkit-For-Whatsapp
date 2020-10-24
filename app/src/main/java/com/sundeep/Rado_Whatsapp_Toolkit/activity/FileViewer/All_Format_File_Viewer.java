@@ -29,6 +29,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.VideoView;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Bottom_Fragment_Caption;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Slider_Adapter;
@@ -118,9 +119,12 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 
         setContentView(R.layout.activity_all_format__file__viewer);
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         initViews();
+
 
         // Create a file object
       //  File parentDir = new File(WHATSAPP_MEDIA_PHOTOS);

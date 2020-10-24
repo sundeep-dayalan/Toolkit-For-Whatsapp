@@ -24,7 +24,9 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 
 import org.json.JSONArray;
@@ -51,6 +53,7 @@ public class FloatingViewService extends Service {
 
 
     public FloatingViewService() {
+
     }
 
     @Override
@@ -60,12 +63,16 @@ public class FloatingViewService extends Service {
 
     @Override
     public void onCreate() {
+
+
         super.onCreate();
     }
 
         @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         super.onCreate();
+
+            Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
             //new code from rathish
             int screenWidth;
@@ -89,6 +96,7 @@ public class FloatingViewService extends Service {
             try {
                 jsonArray=new JSONArray(urlArrayString);
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,this);
                 e.printStackTrace();
             }
 
@@ -96,6 +104,7 @@ public class FloatingViewService extends Service {
                 try {
                     urlArray.add(jsonArray.getJSONObject(i));
                 } catch (JSONException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,this);
                     e.printStackTrace();
                 }
             }
@@ -355,6 +364,7 @@ public class FloatingViewService extends Service {
             StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
             StrictMode.setVmPolicy(builder.build());
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
             System.out.println("Error in strcit mode");
             e.printStackTrace();
         }
@@ -384,6 +394,7 @@ public class FloatingViewService extends Service {
                 textBody=obj.getString("caption");
 //                textBody="abc";
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,this);
                 e.printStackTrace();
             }
 
@@ -411,10 +422,9 @@ public class FloatingViewService extends Service {
 
             startActivity(chooserIntent);
 
-        } catch (PackageManager.NameNotFoundException e) {
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
 
-            e.printStackTrace();
-        }catch ( Exception e){
             e.printStackTrace();
         }
     }

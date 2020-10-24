@@ -14,7 +14,8 @@ public class FileUtils {
         createOrCheck_fileAvailability(Constants.COMPANY_ROOT_DIRECTORY,true);
         createOrCheck_fileAvailability(Constants.ROOT_DIRECTORY,true);
         createOrCheck_fileAvailability(Constants.COMPANY_TEMP_DIRECTORY,true);
-        createOrCheck_fileAvailability(Constants.ROOT_TEMP_DIRECTORY,true);
+        //createOrCheck_fileAvailability(Constants.ROOT_TEMP_DIRECTORY,true);
+        createOrCheck_fileAvailability(Constants.ERRORLOGS_ROOT,true);
         createOrCheck_fileAvailability(Constants.ERRORLOGS_ROOT_DIRECTORY,true);
         createOrCheck_fileAvailability(Constants.TEMP_DIRECTORY_PATH,true);
         createOrCheck_fileAvailability(Constants.WHATSAPPSTATUS_DIRECTORY_PATH,true);

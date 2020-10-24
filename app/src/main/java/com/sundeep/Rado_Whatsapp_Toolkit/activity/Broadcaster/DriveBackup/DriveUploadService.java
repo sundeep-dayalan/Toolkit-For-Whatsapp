@@ -27,6 +27,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.DraggableGridExampleFragment;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 
 import org.json.JSONException;
@@ -70,6 +71,7 @@ public class DriveUploadService extends Service implements DriveServiceHelper.Dr
                 }
 
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
                 e.printStackTrace();
             }
 
@@ -81,21 +83,26 @@ public class DriveUploadService extends Service implements DriveServiceHelper.Dr
         Log.d("BROADCASTER ID: ",broadcastId+"");
 
 
-        GoogleAccountCredential credential= GoogleAccountCredential.usingOAuth2(App.getAppContext(), Collections.singleton(DriveScopes.DRIVE_FILE));
+        try {
+            GoogleAccountCredential credential= GoogleAccountCredential.usingOAuth2(App.getAppContext(), Collections.singleton(DriveScopes.DRIVE_FILE));
 
-        GoogleSignInAccount account=  GoogleSignIn.getLastSignedInAccount(App.getAppContext());
-        credential.setSelectedAccount(account.getAccount());
+            GoogleSignInAccount account=  GoogleSignIn.getLastSignedInAccount(App.getAppContext());
+            credential.setSelectedAccount(account.getAccount());
 
-        Drive googleDriveService=new Drive.Builder(
-                AndroidHttp.newCompatibleTransport(),
-                new GsonFactory(),
-                credential)
-                .setApplicationName("My Drive Tutorial")
-                .build();
+            Drive googleDriveService=new Drive.Builder(
+                    AndroidHttp.newCompatibleTransport(),
+                    new GsonFactory(),
+                    credential)
+                    .setApplicationName("Crado")
+                    .build();
 
-        DriveServiceHelper driveServiceHelper=new DriveServiceHelper(googleDriveService,App.getAppContext());
-        driveServiceHelper.setDriveDataInterface(this);
-        driveServiceHelper.backupFiles(broadcastId);
+            DriveServiceHelper driveServiceHelper=new DriveServiceHelper(googleDriveService,App.getAppContext());
+            driveServiceHelper.setDriveDataInterface(this);
+            driveServiceHelper.backupFiles(broadcastId);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+            e.printStackTrace();
+        }
 
         return START_NOT_STICKY;
     }
@@ -166,71 +173,85 @@ public class DriveUploadService extends Service implements DriveServiceHelper.Dr
 
     void startForegroundNotification(String content,int total,int progress){
 
-        Intent notificationIntent = new Intent(this, Broadcaster_ViewFiles.class);
-        notificationIntent.putExtra("broadcaster_id", Constants.CURRENTLY_UPLOADING_BROADCASTERID);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this,
-                0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+        try {
+            Intent notificationIntent = new Intent(this, Broadcaster_ViewFiles.class);
+            notificationIntent.putExtra("broadcaster_id", Constants.CURRENTLY_UPLOADING_BROADCASTERID);
+            PendingIntent pendingIntent = PendingIntent.getActivity(this,
+                    0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
-        Intent stopSelf = new Intent(this, DriveUploadService.class);
-        stopSelf.setAction(ACTION_STOP_SERVICE);
+            Intent stopSelf = new Intent(this, DriveUploadService.class);
+            stopSelf.setAction(ACTION_STOP_SERVICE);
 
-        PendingIntent pStopSelf = PendingIntent.getService(this, 0,
-                stopSelf,PendingIntent.FLAG_CANCEL_CURRENT);
+            PendingIntent pStopSelf = PendingIntent.getService(this, 0,
+                    stopSelf,PendingIntent.FLAG_CANCEL_CURRENT);
 
-        notification = new NotificationCompat.Builder(this, LOW_IMP_CHANNEL_ID)
-                .setContentTitle("Broadcaster Backup")
-                .setContentText(content)
-                .setSmallIcon(R.drawable.logo)
-                .setContentIntent(pendingIntent)
-                .setProgress(total,progress,false)
-                .setAutoCancel(false)
-                .addAction(R.drawable.ic_done_white, "Cancel Upload", pStopSelf)
-                .build();
+            notification = new NotificationCompat.Builder(this, LOW_IMP_CHANNEL_ID)
+                    .setContentTitle("Broadcaster Backup")
+                    .setContentText(content)
+                    .setSmallIcon(R.drawable.logo)
+                    .setContentIntent(pendingIntent)
+                    .setProgress(total,progress,false)
+                    .setAutoCancel(false)
+                    .addAction(R.drawable.ic_done_white, "Cancel Upload", pStopSelf)
+                    .build();
 
 
-
-        startForeground(1,notification);
+            startForeground(1,notification);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+            e.printStackTrace();
+        }
 
 
     }
 
     void completedForegroundNotification(String content){
 
-        Intent notificationIntent = new Intent(this, Broadcaster_ViewFiles.class);
-     notificationIntent.putExtra("broadcaster_id",Constants.CURRENTLY_UPLOADING_BROADCASTERID);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this,
-                0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+        try {
+            Intent notificationIntent = new Intent(this, Broadcaster_ViewFiles.class);
+            notificationIntent.putExtra("broadcaster_id",Constants.CURRENTLY_UPLOADING_BROADCASTERID);
+            PendingIntent pendingIntent = PendingIntent.getActivity(this,
+                    0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
-        Intent stopSelf = new Intent(this, DriveUploadService.class);
-        stopSelf.setAction(ACTION_STOP_SERVICE);
+            Intent stopSelf = new Intent(this, DriveUploadService.class);
+            stopSelf.setAction(ACTION_STOP_SERVICE);
 
-        PendingIntent pStopSelf = PendingIntent.getService(this, 0, stopSelf,PendingIntent.FLAG_CANCEL_CURRENT);
+            PendingIntent pStopSelf = PendingIntent.getService(this, 0, stopSelf,PendingIntent.FLAG_CANCEL_CURRENT);
 
-        notification = new NotificationCompat.Builder(this, HIGH_IMP_CHANNEL_ID)
-                .setContentTitle("Broadcaster Backup")
-                .setContentText(content)
-                .setSmallIcon(R.drawable.logo)
-                .setContentIntent(pendingIntent)
-                .setSound(null)
-                .build();
+            notification = new NotificationCompat.Builder(this, HIGH_IMP_CHANNEL_ID)
+                    .setContentTitle("Broadcaster Backup")
+                    .setContentText(content)
+                    .setSmallIcon(R.drawable.logo)
+                    .setContentIntent(pendingIntent)
+                    .setSound(null)
+                    .build();
 
-        startForeground(1,notification);
-
+            startForeground(1,notification);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+            e.printStackTrace();
+        }
 
 
     }
 
 
     private void applyStatusBar(String iconTitle, int notificationId) {
-        NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(this)
-                .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle(iconTitle);
-        Intent resultIntent = new Intent(this, HomeActivity.class);
-        PendingIntent resultPendingIntent = PendingIntent.getActivity(this, 0, resultIntent, PendingIntent.FLAG_UPDATE_CURRENT);
-        mBuilder.setContentIntent(resultPendingIntent);
-        Notification notification = mBuilder.build();
-        notification.flags |= Notification.FLAG_NO_CLEAR|Notification.FLAG_ONGOING_EVENT;
+        try {
+            NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(this)
+                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setContentTitle(iconTitle);
+            Intent resultIntent = new Intent(this, HomeActivity.class);
+            PendingIntent resultPendingIntent = PendingIntent.getActivity(this, 0, resultIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+            mBuilder.setContentIntent(resultPendingIntent);
+            Notification notification = mBuilder.build();
+            notification.flags |= Notification.FLAG_NO_CLEAR|Notification.FLAG_ONGOING_EVENT;
 
-        NotificationManager mNotifyMgr = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        mNotifyMgr.notify(notificationId, notification);}
+            NotificationManager mNotifyMgr = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            mNotifyMgr.notify(notificationId, notification);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+            e.printStackTrace();
+        }
+    }
 }

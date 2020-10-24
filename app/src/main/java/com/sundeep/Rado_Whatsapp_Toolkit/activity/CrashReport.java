@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.Html;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -19,9 +20,11 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.Date;
 
-public class ErrorHandler extends AppCompatActivity implements Thread.UncaughtExceptionHandler {
+public class CrashReport extends AppCompatActivity implements Thread.UncaughtExceptionHandler {
 
     String stackTrace;
     String className_erroroccured;
@@ -54,7 +57,7 @@ public class ErrorHandler extends AppCompatActivity implements Thread.UncaughtEx
             System.out.println("Error received in Error Handler: \n" + stackTrace);
 
             if (stackTrace != null && className_erroroccured != null && !stackTrace.isEmpty() && !className_erroroccured.isEmpty()) {
-                writeExceptionToErrorLogs(stackTrace, className_erroroccured);
+                writeExceptionToCrashReport(stackTrace, className_erroroccured);
             }
 
 
@@ -76,7 +79,7 @@ public class ErrorHandler extends AppCompatActivity implements Thread.UncaughtEx
         goBack(null);
     }
 
-    public static void writeExceptionToErrorLogs(String stackTrace, String Filename) {
+    public static void writeExceptionToCrashReport(String stackTrace, String Filename) {
 
         String currentDateTimeString = java.text.DateFormat.getDateTimeInstance().format(new Date());
 
@@ -104,6 +107,46 @@ public class ErrorHandler extends AppCompatActivity implements Thread.UncaughtEx
         }
     }
 
+    public static  void convertAndWriteExceptionToCrashReport(Exception e, Context activity) {
+
+        String exceptionAsString="No error received";
+        if (e!=null) {
+            StringWriter sw = new StringWriter();
+            e.printStackTrace(new PrintWriter(sw));
+            exceptionAsString = sw.toString();
+        }
+
+        String currentDateTimeString = java.text.DateFormat.getDateTimeInstance().format(new Date());
+
+        String sStackTrace = exceptionAsString;
+
+        String Filename="Unknown Class";
+        if(activity!=null){
+             Filename=activity.getClass().getSimpleName();
+        }
+
+
+        try {
+            File myObj = new File(Constants.ERRORLOGS_FILE_PATH);
+            if (!myObj.exists()) {
+                myObj.createNewFile();
+            }
+            FileWriter myWriter = new FileWriter(Constants.ERRORLOGS_FILE_PATH, true);
+            myWriter.write("-----------------------------------------------\n");
+            myWriter.write("HD: " + "CRADO-WHATSAPP TOOLKIT-CRASH REPORT" + "\n");  //do not alter this header
+            myWriter.write("TS: " + currentDateTimeString + "\n");
+            myWriter.write("CN: " + Filename + "\n");
+            myWriter.write("-----------------------------------------------\n");
+            myWriter.write(sStackTrace + "\n\n\n\n");
+
+            myWriter.close();
+            System.out.println("Exception written in file");
+        } catch (IOException ex) {
+            System.out.println("An error occurred while writing exception in error-logs.");
+            ex.printStackTrace();
+        }
+    }
+
     public void mailExceptionFile() {
 
         File filelocation = new File(Constants.ERRORLOGS_FILE_PATH);
@@ -120,8 +163,9 @@ public class ErrorHandler extends AppCompatActivity implements Thread.UncaughtEx
             emailIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{Constants.ERROR_LOG_SHARE_EMAIL_ADDRESS});
             emailIntent.putExtra(Intent.EXTRA_STREAM, path);
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, Constants.ERROR_LOG_SHARE_SUBJECT);
+            //emailIntent.putExtra(Intent.EXTRA_SUBJECT, Constants.ERROR_LOG_SHARE_SUBJECT);
             emailIntent.putExtra(Intent.EXTRA_TEXT, Constants.ERROR_LOG_SHARE_BODY);
+            emailIntent.putExtra(Intent.EXTRA_TEXT,  Html.fromHtml(Constants.ERROR_LOG_SHARE_HTML_BODY));
             emailIntent.setSelector(selectorIntent);
 
             startActivity(Intent.createChooser(emailIntent, "Sending Crash Report... "));
@@ -139,7 +183,7 @@ public class ErrorHandler extends AppCompatActivity implements Thread.UncaughtEx
     }
 
     public void goToSettings(View view) {
-        Intent in = new Intent(ErrorHandler.this, Settings.class);
+        Intent in = new Intent(CrashReport.this, Settings.class);
         startActivity(in);
     }
 

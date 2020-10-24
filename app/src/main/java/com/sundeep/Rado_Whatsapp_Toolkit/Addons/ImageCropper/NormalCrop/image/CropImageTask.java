@@ -10,6 +10,7 @@ import android.util.Log;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.config.CropIwaSaveConfig;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.shape.CropIwaShapeMask;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.CropIwaUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -40,6 +41,8 @@ class CropImageTask extends AsyncTask<Void, Void, Throwable> {
         this.rotateAngle=rotateAngle;
         this.flipHorizontal=flipHorizontal;
         this.flipVertical=flipVertical;
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
     }
 
     @Override

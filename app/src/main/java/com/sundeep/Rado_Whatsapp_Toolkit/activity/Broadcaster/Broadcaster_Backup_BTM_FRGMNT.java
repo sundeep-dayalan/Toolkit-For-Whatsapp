@@ -35,9 +35,11 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.ExampleDataProvider;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -85,6 +87,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                              Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.activity_broadcaster_backup, container, false);
         View layoutOutView=v;
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(getContext()));
 
         initViews(v);
 
@@ -251,6 +255,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         try {
               broadcasterName=WholeObject.getString("name");
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
             e.printStackTrace();
             drivePath.setVisibility(View.GONE);
         }
@@ -268,6 +273,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                             (Broadcaster_JSON.getDriveLink(Broadcaster_ViewFiles.BROADCASTER_ID)));
                     startActivity(browserIntent);
                 } catch (JSONException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
                     e.printStackTrace();
                 }
             }
@@ -295,6 +301,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                    break;
            }
        } catch (JSONException e) {
+           CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
             e.printStackTrace();
         }
     }
@@ -330,6 +337,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
 
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
             e.printStackTrace();
             Toast.makeText(getContext(),"Try again after sometime!",Toast.LENGTH_SHORT).show();
             dismiss();
@@ -345,6 +353,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
             ((Broadcaster_ViewFiles)getContext()).stopService();
             Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID,Constants.BROADCASTER_INCOMPLETE_STATUS);
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
             e.printStackTrace();
         }
     }
@@ -432,6 +441,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
             }
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
             e.printStackTrace();
         }
 
@@ -500,6 +510,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                                 setYetToBackup_State();
                             }
                         } catch (JSONException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
                             e.printStackTrace();
                         }
 
@@ -568,6 +579,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
             }
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
             e.printStackTrace();
         }
 
@@ -585,6 +597,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
             googleSignInClient=GoogleSignIn.getClient(getContext(),signInOptions);
             googleSignInClient.signOut();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
             e.printStackTrace();
         }
     }

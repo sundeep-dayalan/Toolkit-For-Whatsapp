@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.google.android.gms.ads.InterstitialAd;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ImageViewerActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.VideoViewerActivity;
@@ -44,6 +45,8 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
         mDataset = myDataset;
         mContext =c;
         contentType = k;
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(mContext));
 
     }
 

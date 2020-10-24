@@ -14,6 +14,7 @@ import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ViewStoryActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.SquareLayout;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
@@ -33,7 +34,7 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
 
     public StoriesOverViewAdapter(Context context) {
         this.context = context;
-
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
     }
 
 
@@ -69,6 +70,8 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
 
     @Override
     public void onBindViewHolder(final RecyclerView.ViewHolder holder1, final int position) {
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(holder1.itemView.getContext()));
 
 
         int viewType = getItemViewType(position);

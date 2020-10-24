@@ -20,7 +20,7 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".activity.ErrorHandler"
+        <activity android:name=".activity.CrashReport"
             android:process=":report_process">
         </activity>
         <activity android:name=".activity.Settings" />
@@ -30,7 +30,12 @@
         <activity android:name=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT" />
         <activity android:name=".activity.Broadcaster.dummy_Broadcaster" />
         <activity android:name=".activity.Broadcaster.Bottom_Fragment_Caption" />
-        <activity android:name=".Addons.InstaDownloader.Stories.dummy" />
+        <activity android:name=".Addons.InstaDownloader.Stories.dummy">
+<!--            <intent-filter>-->
+<!--                <action android:name="android.intent.action.SET_ALARM" />-->
+<!--                <category android:name="android.intent.category.DEFAULT" />-->
+<!--            </intent-filter>-->
+        </activity>
         <activity android:name=".activity.Broadcaster.Broadcast_Viewer" />
         <activity android:name=".Addons.InstaDownloader.Insta_Downloader" />
         <activity android:name=".Bottom_Fragment.sort_viewfiles" />

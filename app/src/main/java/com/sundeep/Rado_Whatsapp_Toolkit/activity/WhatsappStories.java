@@ -22,6 +22,7 @@ import android.widget.GridView;
 import android.widget.TextView;
 
 import com.google.android.material.tabs.TabLayout;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.adapters.Grid_View_Adapter_for_Stories;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -65,6 +66,8 @@ public class WhatsappStories extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
         try
         {

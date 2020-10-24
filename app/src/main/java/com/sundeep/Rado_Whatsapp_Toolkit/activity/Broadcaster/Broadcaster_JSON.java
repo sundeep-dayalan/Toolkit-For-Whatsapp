@@ -7,6 +7,8 @@ import androidx.work.WorkManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -25,7 +27,10 @@ public class Broadcaster_JSON {
     public static String FILE_NAME= Constants.BROADCASTER_DATABASE_JSON_FILE_NAME;
     static FileWriter fileWriter;
 
+
     public static boolean getJsonFile_Availability() {
+
+
         boolean result=true;
 
         File file;
@@ -65,7 +70,8 @@ public class Broadcaster_JSON {
             //Log.d("RESPONSE: ", ""+json);
 
             System.out.println("RESPONSE:  \n"+json);
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in retrieving encrypted content:  \n"+json);
             ex.printStackTrace();
@@ -122,7 +128,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -205,7 +212,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -290,7 +298,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -344,7 +353,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -404,7 +414,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -439,7 +450,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -577,7 +589,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -629,7 +642,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -688,7 +702,8 @@ public class Broadcaster_JSON {
         try {
             encryptAndSave(Whole_obj.toString());
             System.out.println("Encrypted and added \n");
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -751,7 +766,8 @@ public class Broadcaster_JSON {
         try {
             encryptAndSave(Whole_obj.toString());
             System.out.println("Encrypted and added \n");
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -817,7 +833,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -909,7 +926,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -1027,7 +1045,8 @@ public class Broadcaster_JSON {
 
             try {
                 encryptAndSave(Whole_obj.toString());
-            } catch (Exception ex) {
+            }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
                 System.out.println("Error in encryption \n");
                 ex.printStackTrace();
@@ -1102,7 +1121,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -1141,7 +1161,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -1165,7 +1186,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -1193,7 +1215,8 @@ public class Broadcaster_JSON {
 
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -1235,7 +1258,8 @@ public class Broadcaster_JSON {
 
             try {
                 encryptAndSave(Whole_obj.toString());
-            } catch (Exception ex) {
+            }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
                 System.out.println("Error in encryption \n");
                 ex.printStackTrace();
@@ -1344,7 +1368,8 @@ public class Broadcaster_JSON {
 
             try {
                 encryptAndSave(Whole_obj.toString());
-            } catch (Exception ex) {
+            }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
                 System.out.println("Error in encryption \n");
                 ex.printStackTrace();
@@ -1352,6 +1377,7 @@ public class Broadcaster_JSON {
             }
 
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
     }
@@ -1371,6 +1397,7 @@ public class Broadcaster_JSON {
                 }
             }
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
 
@@ -1409,7 +1436,8 @@ public class Broadcaster_JSON {
 
             try {
                 encryptAndSave(Whole_obj.toString());
-            } catch (Exception ex) {
+            }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
                 System.out.println("Error in encryption \n");
                 ex.printStackTrace();
@@ -1417,6 +1445,7 @@ public class Broadcaster_JSON {
             }
 
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
 
@@ -1484,7 +1513,8 @@ public class Broadcaster_JSON {
         Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -1505,6 +1535,7 @@ public class Broadcaster_JSON {
             foldersResultObject.put("FolderNames",folderNamesArray);
             foldersResultObject.put("FolderDetailsHashmap",foldersDetailsHashmap);
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
         return foldersResultObject;
@@ -1523,7 +1554,8 @@ public class Broadcaster_JSON {
         Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
@@ -1545,7 +1577,8 @@ public class Broadcaster_JSON {
         Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
         }
@@ -1568,7 +1601,8 @@ public class Broadcaster_JSON {
         Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
         }
@@ -1593,7 +1627,8 @@ public class Broadcaster_JSON {
         Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
         }
@@ -1612,7 +1647,8 @@ public class Broadcaster_JSON {
         Whole_obj.put("FolderDetailsHashmap",foldersDetailsHashmap);
         try {
             encryptAndSave(Whole_obj.toString());
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
         }
@@ -1646,12 +1682,14 @@ public class Broadcaster_JSON {
 
             try {
                 encryptAndSave(Whole_obj.toString());
-            } catch (Exception ex) {
+            }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
                 System.out.println("Error in encryption \n");
                 ex.printStackTrace();
             }
 
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
     }
@@ -1685,12 +1723,14 @@ public class Broadcaster_JSON {
 //
 //            try {
 //                encryptAndSave(Whole_obj.toString());
-//            } catch (Exception ex) {
+//            }catch (Exception ex) {
+  //          CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 //                System.out.println("Error in encryption \n");
 //                ex.printStackTrace();
 //            }
 
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
 
@@ -1716,6 +1756,7 @@ public class Broadcaster_JSON {
 
             }
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
 
@@ -1734,6 +1775,7 @@ public class Broadcaster_JSON {
             remainderWorkId = broadcastObject.getString("workManagerID");
 //                return remainderWorkId;
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
 
@@ -1759,6 +1801,7 @@ public class Broadcaster_JSON {
 
             }
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
 
@@ -1825,7 +1868,8 @@ public class Broadcaster_JSON {
 
         try {
             RadoFileEncryption.encrypt(content,FILE_LOCATION+FILE_NAME);
-        } catch (Exception ex) {
+        }catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex,App.getAppContext());
 
             System.out.println("Error in encrypting content: \n");
             ex.printStackTrace();

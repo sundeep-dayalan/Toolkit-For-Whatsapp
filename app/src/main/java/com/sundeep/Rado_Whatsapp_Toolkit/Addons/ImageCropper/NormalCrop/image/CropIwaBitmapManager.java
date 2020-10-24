@@ -15,6 +15,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.shape.Cr
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.CropIwaLog;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.CropIwaUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.ImageHeaderParser;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -54,6 +55,9 @@ public class CropIwaBitmapManager {
     }
 
     public void load(@NonNull Context context, @NonNull Uri uri, int width, int height, BitmapLoadListener listener) {
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+
         synchronized (loadRequestLock) {
             boolean requestInProgress = requestResultListeners.containsKey(uri);
             requestResultListeners.put(uri, listener);

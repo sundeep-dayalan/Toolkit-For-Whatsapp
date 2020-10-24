@@ -54,6 +54,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.BroadcasterSetting
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -134,57 +135,62 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
+        try {
+            super.onViewCreated(view, savedInstanceState);
 
-        initView();
+            initView();
 
-        //noinspection ConstantConditions
-        mRecyclerView = getView().findViewById(R.id.recycler_view);
-        mLayoutManager = new GridLayoutManager(requireContext(), 3, RecyclerView.VERTICAL, false);
+            //noinspection ConstantConditions
+            mRecyclerView = getView().findViewById(R.id.recycler_view);
+            mLayoutManager = new GridLayoutManager(requireContext(), 3, RecyclerView.VERTICAL, false);
 
-        // drag & drop manager
-        mRecyclerViewDragDropManager = new RecyclerViewDragDropManager();
-        mRecyclerViewDragDropManager.setDraggingItemShadowDrawable(
-                (NinePatchDrawable) ContextCompat.getDrawable(requireContext(), R.drawable.material_shadow_z3));
-        // Start dragging after long press
-        mRecyclerViewDragDropManager.setInitiateOnLongPress(true);
-        mRecyclerViewDragDropManager.setInitiateOnMove(false);
-        mRecyclerViewDragDropManager.setLongPressTimeout(750);
+            // drag & drop manager
+            mRecyclerViewDragDropManager = new RecyclerViewDragDropManager();
+            mRecyclerViewDragDropManager.setDraggingItemShadowDrawable(
+                    (NinePatchDrawable) ContextCompat.getDrawable(requireContext(), R.drawable.material_shadow_z3));
+            // Start dragging after long press
+            mRecyclerViewDragDropManager.setInitiateOnLongPress(true);
+            mRecyclerViewDragDropManager.setInitiateOnMove(false);
+            mRecyclerViewDragDropManager.setLongPressTimeout(750);
 
-        // setup dragging item effects (NOTE: DraggableItemAnimator is required)
-        mRecyclerViewDragDropManager.setDragStartItemAnimationDuration(250);
-        mRecyclerViewDragDropManager.setDraggingItemAlpha(0.8f);
-        mRecyclerViewDragDropManager.setDraggingItemScale(1.3f);
-        mRecyclerViewDragDropManager.setDraggingItemRotation(15.0f);
+            // setup dragging item effects (NOTE: DraggableItemAnimator is required)
+            mRecyclerViewDragDropManager.setDragStartItemAnimationDuration(250);
+            mRecyclerViewDragDropManager.setDraggingItemAlpha(0.8f);
+            mRecyclerViewDragDropManager.setDraggingItemScale(1.3f);
+            mRecyclerViewDragDropManager.setDraggingItemRotation(15.0f);
 
-        //adapter
-        final DraggableGridExampleAdapter myItemAdapter = new DraggableGridExampleAdapter(getDataProvider(), this, getContext());
-        mAdapter = myItemAdapter;
+            //adapter
+            final DraggableGridExampleAdapter myItemAdapter = new DraggableGridExampleAdapter(getDataProvider(), this, getContext());
+            mAdapter = myItemAdapter;
 
 
-        System.out.println(getDataProvider().getCount());
+            System.out.println(getDataProvider().getCount());
 
-        mWrappedAdapter = mRecyclerViewDragDropManager.createWrappedAdapter(myItemAdapter);      // wrap for dragging
+            mWrappedAdapter = mRecyclerViewDragDropManager.createWrappedAdapter(myItemAdapter);      // wrap for dragging
 
-        GeneralItemAnimator animator = new DraggableItemAnimator(); // DraggableItemAnimator is required to make item animations properly.
+            GeneralItemAnimator animator = new DraggableItemAnimator(); // DraggableItemAnimator is required to make item animations properly.
 
-        mRecyclerView.setLayoutManager(mLayoutManager);
-        mRecyclerView.setAdapter(mWrappedAdapter);  // requires *wrapped* adapter
-        mRecyclerView.setItemAnimator(animator);
+            mRecyclerView.setLayoutManager(mLayoutManager);
+            mRecyclerView.setAdapter(mWrappedAdapter);  // requires *wrapped* adapter
+            mRecyclerView.setItemAnimator(animator);
 
-        // additional decorations
-        //noinspection StatementWithEmptyBody
-        if (supportsViewElevation()) {
-            // Lollipop or later has native drop shadow feature. ItemShadowDecorator is not required.
-        } else {
-            mRecyclerView.addItemDecoration(new ItemShadowDecorator((NinePatchDrawable) ContextCompat.getDrawable(requireContext(), R.drawable.material_shadow_z1)));
-        }
+            // additional decorations
+            //noinspection StatementWithEmptyBody
+            if (supportsViewElevation()) {
+                // Lollipop or later has native drop shadow feature. ItemShadowDecorator is not required.
+            } else {
+                mRecyclerView.addItemDecoration(new ItemShadowDecorator((NinePatchDrawable) ContextCompat.getDrawable(requireContext(), R.drawable.material_shadow_z1)));
+            }
 
-        mRecyclerViewDragDropManager.attachRecyclerView(mRecyclerView);
+            mRecyclerViewDragDropManager.attachRecyclerView(mRecyclerView);
 
-        // for debugging
+            // for debugging
 //        animator.setDebug(true);
 //        animator.setMoveDuration(2000);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            e.printStackTrace();
+        }
     }
 
     @Override

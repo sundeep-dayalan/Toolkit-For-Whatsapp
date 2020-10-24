@@ -41,12 +41,14 @@ import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveServiceHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DriveBackup.DriveUploadService;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 
 import java.util.Collections;
@@ -68,6 +70,9 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dg_activity_demo);
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+
 //        System.out.println("ID Received: "+BROADCASTER_ID);
 
         //DraggableGridExampleFragment (UI)
@@ -101,6 +106,7 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
         try{
             getDataProvider().deleteButtonClicked();
         }catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
             e.printStackTrace();
         }
 
@@ -130,6 +136,7 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
 
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
             e.printStackTrace();
         }
     }
@@ -142,14 +149,24 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
 
         Constants.isUploadCancelled=true;
 
-        Intent serviceIntent = new Intent(this, DriveUploadService.class);
-        stopService(serviceIntent);
+        try {
+            Intent serviceIntent = new Intent(this, DriveUploadService.class);
+            stopService(serviceIntent);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            e.printStackTrace();
+        }
     }
 
 
     public void startUpload(){
 
-        startService();
+        try {
+            startService();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            e.printStackTrace();
+        }
 
 
     }

@@ -15,8 +15,10 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -114,6 +116,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
             }
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
     }
@@ -126,6 +129,8 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
     @Override
     public void onBindViewHolder(MyViewHolder holder, int position) {
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(holder.itemView.getContext()));
 
 //        TranslateAnimation anim  = new TranslateAnimation(-100, 0, 0, 0);
 //        anim.setDuration(300);
@@ -143,6 +148,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                     setMargins(holder.itemView, 0, 0, 0, 400);
                 }
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                 e.printStackTrace();
             }
 
@@ -199,6 +205,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                 }
                 catch (Exception e)
                 {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                     e.printStackTrace();
                 }
 
@@ -231,6 +238,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                     try {
                         share(getId(holder.getAdapterPosition()));
                     } catch (JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                         e.printStackTrace();
                     }
 
@@ -276,6 +284,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                     try {
                         share(getId(holder.getAdapterPosition()));
                     } catch (JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                         e.printStackTrace();
                     }
 
@@ -285,6 +294,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             System.out.println("Item not added\n" + e);
             e.printStackTrace();
             holder.itemView.setVisibility(View.GONE);
@@ -317,6 +327,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
 
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
     }
@@ -346,6 +357,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
             }
         }catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
 
         }
     }

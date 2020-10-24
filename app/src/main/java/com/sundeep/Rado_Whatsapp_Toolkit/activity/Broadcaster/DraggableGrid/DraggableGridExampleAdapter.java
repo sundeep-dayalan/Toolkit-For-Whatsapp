@@ -35,9 +35,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Slider_Adapter;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.util.ArrayList;
 
@@ -150,6 +152,7 @@ class DraggableGridExampleAdapter
         this.mOnGridClickListener=onGridClickListener;
         this.mContext=context;
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(mContext));
         // DraggableItemAdapter requires stable ID, and also
         // have to implement the getItemId() method appropriately.
         setHasStableIds(true);
@@ -180,54 +183,57 @@ class DraggableGridExampleAdapter
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-        final AbstractDataProvider.Data item = mProvider.getItem(position);
 
-        String mimeType="";
 
-        if(item!=null){
-            Glide.with(holder.mImageView.getContext())
-                    .load(item.getImageUri())
-                    //.override(900, 900)
-                    .placeholder(R.drawable.image_placeholder)
-                    .centerCrop()
-                    .into(holder.mImageView);
+        try {
+            final AbstractDataProvider.Data item = mProvider.getItem(position);
 
-            try{
-                mimeType= Broadcaster_Slider_Adapter.getMimeType(App.getAppContext(),item.getImageUri());
-            }catch (Exception e){
-                e.printStackTrace();
+            String mimeType="";
+
+            if(item!=null){
+                Glide.with(holder.mImageView.getContext())
+                        .load(item.getImageUri())
+                        //.override(900, 900)
+                        .placeholder(R.drawable.image_placeholder)
+                        .centerCrop()
+                        .into(holder.mImageView);
+
+                try{
+                    mimeType= Broadcaster_Slider_Adapter.getMimeType(App.getAppContext(),item.getImageUri());
+                }catch (Exception e){
+                    e.printStackTrace();
+                }
+
             }
 
-        }
+
+            if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp")  || mimeType.equals("wmv")){
+    //            System.out.println("Inside mp4");
+    //            caption+=filePath.substring(filePath.lastIndexOf("/")+1);
+                holder.mPlayButton.setVisibility(View.VISIBLE);
+            }else{
+                holder.mPlayButton.setVisibility(View.GONE);
+            }
+
+            if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp")
+                    || mimeType.equals("wmv") ||
+            mimeType.equals("jpg") || mimeType.equals("jpeg") || mimeType.equals("gif") ||
+                    mimeType.equals("png") || mimeType.equals("webp"))
+            {
+                    // do nothing for image and videoFiles  Text message also comes under this(png)
+                holder.fileName_layout.setVisibility(View.GONE);
+            }else{
+
+                holder.fileName_layout.setVisibility(View.VISIBLE);
+                holder.mCaption.setText(item.getText());
+
+            }
 
 
-        if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp")  || mimeType.equals("wmv")){
-//            System.out.println("Inside mp4");
-//            caption+=filePath.substring(filePath.lastIndexOf("/")+1);
-            holder.mPlayButton.setVisibility(View.VISIBLE);
-        }else{
-            holder.mPlayButton.setVisibility(View.GONE);
-        }
+            // set background resource (target view ID: container)
+            final DraggableItemState dragState = holder.getDragState();
 
-        if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp")
-                || mimeType.equals("wmv") ||
-        mimeType.equals("jpg") || mimeType.equals("jpeg") || mimeType.equals("gif") ||
-                mimeType.equals("png") || mimeType.equals("webp"))
-        {
-                // do nothing for image and videoFiles  Text message also comes under this(png)
-            holder.fileName_layout.setVisibility(View.GONE);
-        }else{
-
-            holder.fileName_layout.setVisibility(View.VISIBLE);
-            holder.mCaption.setText(item.getText());
-
-        }
-
-
-        // set background resource (target view ID: container)
-        final DraggableItemState dragState = holder.getDragState();
-
-        System.out.println("Hello123"+position);
+            System.out.println("Hello123"+position);
 
 //        if(mSelectedArray.contains(position)){
 //
@@ -235,109 +241,60 @@ class DraggableGridExampleAdapter
 
 //        holder.selectCheckBox.setButtonDrawable(R.drawable.audio);
 
-        if(select){
-            holder.selectCheckBox.setVisibility(View.VISIBLE);
+            if(select){
+                holder.selectCheckBox.setVisibility(View.VISIBLE);
 
-            if(mSelectedArray.contains(position)){
-                holder.selectCheckBox.setChecked(true);
-            }else{
-                holder.selectCheckBox.setChecked(false);
-            }
-
-        }else{
-            holder.selectCheckBox.setVisibility(View.GONE);
-
-        }
-
-
-//        Start
-//        mContainer = v.findViewById(R.id.container);
-//        mDragHandle = v.findViewById(R.id.drag_handle);
-////            mTextView = v.findViewById(android.R.id.text1);
-//        selectCheckBox=v.findViewById(R.id.select_check_box);
-//        mImageView=v.findViewById(R.id.grid_image);
-//        mClickListener=v.findViewById(R.id.clickListener);
-//        this.onGridClickListener=onGridClickListener;
-//        System.out.println("Inside myViewHolder");
-//            this.selectedArray=selectedArray;
-
-//        if(select){
-//
-//            selectCheckBox.setVisibility(View.VISIBLE);
-//        }else{
-//            selectCheckBox.setVisibility(View.GONE);
-//        }
-//
-//        if(selectAll){
-////                selectedArray.add(getAdapterPosition());
-//            selectCheckBox.setChecked(true);
-//            System.out.println("selected count:"+selectedArray.size());
-//        }
-
-
-//            System.out.println("selectedItemsArray"+selectedItemsArray.size());
-
-//            mImageView.setOnClickListener(new View.OnClickListener() {
-//                @Override
-//                public void onClick(View view) {
-////                    System.out.println("Click received1");
-//                    Toast.makeText(App.getAppContext(),"Hello"+getAdapterPosition(),Toast.LENGTH_SHORT).show();
-//                }
-//            });
-//            v.setOnClickListener(this);
-        holder.mClickListener.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(select){
-                    if(holder.selectCheckBox.isChecked()){
-                        //remove from list
-//
-                        mSelectedArray.remove(new Integer(position));
-                        holder.selectCheckBox.setChecked(false);
-                        holder.onGridClickListener.sendSelectedArray(mSelectedArray);
-                    }else{
-                        //Add to list
-                        mSelectedArray.add(position);
-                        holder.selectCheckBox.setChecked(true);
-                        holder.onGridClickListener.sendSelectedArray(mSelectedArray);
-                    }
-//                    holder.onGridClickListener.onGridClick(position);
-//                    System.out.println("Hello12345678");
-                }else {
-                    System.out.println("Clicked : "+position);
-                    Intent intent = new Intent(holder.itemView.getContext(), Broadcast_Viewer.class);
-                    intent.putExtra("broadcaster_id", Broadcaster_ViewFiles.BROADCASTER_ID);
-                    intent.putExtra("mode", Broadcast_Viewer.MODE_BROADCAST_VIEWER);
-//                    Bundle b = new Bundle();
-//                    b.putString("broadcaster_object", resultObject.toString());
-//                    intent.putExtras(b);
-                    intent.putExtra("position", position);
-                    holder.itemView.getContext().startActivity(intent);
+                if(mSelectedArray.contains(position)){
+                    holder.selectCheckBox.setChecked(true);
+                }else{
+                    holder.selectCheckBox.setChecked(false);
                 }
+
+            }else{
+                holder.selectCheckBox.setVisibility(View.GONE);
+
             }
-        });
+
+
+            holder.mClickListener.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if(select){
+                        if(holder.selectCheckBox.isChecked()){
+                            //remove from list
+    //
+                            mSelectedArray.remove(new Integer(position));
+                            holder.selectCheckBox.setChecked(false);
+                            holder.onGridClickListener.sendSelectedArray(mSelectedArray);
+                        }else{
+                            //Add to list
+                            mSelectedArray.add(position);
+                            holder.selectCheckBox.setChecked(true);
+                            holder.onGridClickListener.sendSelectedArray(mSelectedArray);
+                        }
+    //                    holder.onGridClickListener.onGridClick(position);
+    //                    System.out.println("Hello12345678");
+                    }else {
+                        System.out.println("Clicked : "+position);
+                        Intent intent = new Intent(holder.itemView.getContext(), Broadcast_Viewer.class);
+                        intent.putExtra("broadcaster_id", Broadcaster_ViewFiles.BROADCASTER_ID);
+                        intent.putExtra("mode", Broadcast_Viewer.MODE_BROADCAST_VIEWER);
+    //                    Bundle b = new Bundle();
+    //                    b.putString("broadcaster_object", resultObject.toString());
+    //                    intent.putExtras(b);
+                        intent.putExtra("position", position);
+                        holder.itemView.getContext().startActivity(intent);
+                    }
+                }
+            });
 //        End
 
+        } catch (Exception e) {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(e,mContext);
+            e.printStackTrace();
 
-
-
-//        if (dragState.isUpdated()) {
-//            int bgResId;
-//
-//            if (dragState.isActive()) {
-//                bgResId = R.drawable.bg_item_dragging_active_state;
-//
-//                // need to clear drawable state here to get correct appearance of the dragging item.
-//                DrawableUtils.clearState(holder.mContainer.getForeground());
-//            } else if (dragState.isDragging()) {
-//                bgResId = R.drawable.bg_item_dragging_state;
-//            } else {
-//                bgResId = R.drawable.bg_item_normal_state;
-//            }
-//
-//            holder.mContainer.setBackgroundResource(bgResId);
-//        }
+        }
     }
 
     @Override
@@ -384,6 +341,7 @@ class DraggableGridExampleAdapter
         try{
             getDataProvider().deleteButtonClicked();
         }catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,mContext);
             e.printStackTrace();
         }
     }

@@ -47,7 +47,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PowerSaverHelper_Doze;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.ErrorHandler;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONException;
 
@@ -379,26 +379,37 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
 
         ArrayList<Integer> days = new ArrayList<>();
-        days.add(Calendar.MONDAY);
+        //days.add("Sun");
         days.add(Calendar.WEDNESDAY);
-        days.add(Calendar.THURSDAY);
-        days.add(Calendar.SATURDAY);
+       // days.add(Calendar.THURSDAY);
+       // days.add(3);
+
+
         Intent i = new Intent(AlarmClock.ACTION_SET_ALARM);
-        i.putExtra(AlarmClock.EXTRA_SKIP_UI, true);
-        i.putExtra(AlarmClock.EXTRA_HOUR, 8);
-        i.putExtra(AlarmClock.EXTRA_MINUTES, 25);
-        i.putExtra(AlarmClock.EXTRA_IS_PM, false);
         i.putExtra(AlarmClock.EXTRA_DAYS, days);
-        i.putExtra(AlarmClock.EXTRA_MESSAGE, "Good Morning");
+        //i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        i.putExtra(AlarmClock.EXTRA_SKIP_UI, false);
+        i.putExtra(AlarmClock.EXTRA_HOUR, 18);
+        i.putExtra(AlarmClock.EXTRA_MINUTES, 25);
+        //i.putExtra(AlarmClock.EXTRA_RINGTONE, true);
+       // i.putExtra(AlarmClock.EXTRA_IS_PM, false);
+        //i.putExtra(AlarmClock.EXTRA_DAYS, days);
+
+        i.putExtra(AlarmClock.EXTRA_MESSAGE, "Crado - Good Morning");
         startActivity(i);
     }
 
     public void errorHandlerCheck(View view) {
-        ArrayList<String> dummy = null;
-        dummy.get(5);
+        try {
+            ArrayList<String> dummy = null;
+            dummy.get(5);
+        } catch (Exception e) {
+             CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            e.printStackTrace();
+        }
 
 //        try {
-//            Intent in = new Intent(context, ErrorHandler.class);
+//            Intent in = new Intent(context, CrashReport.class);
 //            context.startActivity(in);
 //        } catch (Exception e) {
 //            System.out.println("Can't open activity");

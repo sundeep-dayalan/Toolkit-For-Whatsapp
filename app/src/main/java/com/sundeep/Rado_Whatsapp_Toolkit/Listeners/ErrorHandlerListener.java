@@ -3,15 +3,12 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Listeners;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
-import android.util.Log;
 import android.widget.Toast;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.ErrorHandler;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.util.Arrays;
 
 public class ErrorHandlerListener implements Thread.UncaughtExceptionHandler {
 
@@ -27,8 +24,7 @@ public class ErrorHandlerListener implements Thread.UncaughtExceptionHandler {
 
         //USAGE --------***
 
-        //        Thread t = Thread.currentThread();
-        //        t.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(getApplicationContext()));
+        //Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
         //USAGE --------***
 
@@ -40,7 +36,7 @@ public class ErrorHandlerListener implements Thread.UncaughtExceptionHandler {
 
         try {
 
-            Intent in = new Intent(context, ErrorHandler.class);
+            Intent in = new Intent(context, CrashReport.class);
             in.putExtra("EXTRA_STACKTRACE", exceptionAsString);
             in.putExtra("EXTRA_CLASS_NAME", context.getClass().getSimpleName());
             context.startActivity(in);

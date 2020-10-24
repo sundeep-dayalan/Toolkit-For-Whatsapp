@@ -17,6 +17,7 @@ import com.google.android.material.snackbar.Snackbar;
 import com.nabinbhandari.android.permissions.PermissionHandler;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.AppRater;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.CommonUtils;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.ArrayList;
@@ -33,6 +34,7 @@ public class BaseActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
         this.fragmentActivity = this;
         context = this;
 

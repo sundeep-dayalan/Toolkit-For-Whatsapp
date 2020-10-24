@@ -13,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.ArrayList;
@@ -81,6 +82,7 @@ public class EditingToolsAdapter extends RecyclerView.Adapter<EditingToolsAdapte
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.pe_row_editing_tools, parent, false);
         context=view.getContext();
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
         return new ViewHolder(view);
     }
 
@@ -102,6 +104,7 @@ public class EditingToolsAdapter extends RecyclerView.Adapter<EditingToolsAdapte
 
         ViewHolder(View itemView) {
             super(itemView);
+            Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(itemView.getContext()));
             imgToolIcon = itemView.findViewById(R.id.imgToolIcon);
             txtTool = itemView.findViewById(R.id.txtTool);
             itemView.setOnClickListener(new View.OnClickListener() {

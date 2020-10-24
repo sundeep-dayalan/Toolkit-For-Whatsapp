@@ -20,6 +20,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.FreeHandCrop.FreeHandCropActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.FreeHandCrop.SomeView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.Objects;
@@ -56,6 +57,7 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
         View layoutOutView=v;
 
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(getContext()));
 
         if(EditImageActivity.previewForPhotoEditor)
         {

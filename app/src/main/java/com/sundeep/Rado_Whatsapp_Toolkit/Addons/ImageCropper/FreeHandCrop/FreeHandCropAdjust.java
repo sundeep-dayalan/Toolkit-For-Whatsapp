@@ -29,6 +29,7 @@ import com.alexvasilkov.gestures.views.interfaces.GestureView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.BitmapTransform;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.io.File;
@@ -61,6 +62,7 @@ public class FreeHandCropAdjust extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.crp_activity_free_hand_crop_adjust);
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         FreeHandCropAdjustView freeHandCropAdjustView=(FreeHandCropAdjustView)findViewById(R.id.adjust_view);
         gestureView = findViewById(R.id.gestureView);

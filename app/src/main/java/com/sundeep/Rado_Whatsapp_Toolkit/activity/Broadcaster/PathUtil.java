@@ -21,7 +21,9 @@ import android.widget.Toast;
 
 import androidx.loader.content.CursorLoader;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -255,6 +257,7 @@ public class PathUtil {
             bis.close();
         }
         catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             Toast.makeText(context,"Failed to save.\nLarge file size!",Toast.LENGTH_LONG).show();
             e.printStackTrace();
 

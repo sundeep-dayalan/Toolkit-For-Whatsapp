@@ -14,6 +14,7 @@ import android.widget.Toast;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.CropResultReceiver.CropResultReceiver;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.CropActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 
 
 /**
@@ -36,6 +37,8 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
 //       Log.d("Intent","Intent");
 //        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 //        context.startActivity(intent);
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
 
 
         if ( EditImageActivity.isCropingForPhotoEditor ) {
@@ -69,6 +72,8 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
     }
 
     public static void onCropFailed(Context context, Throwable e) {
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
         Intent intent = new Intent(ACTION_CROP_COMPLETED);
         intent.putExtra(EXTRA_ERROR, e);
         context.sendBroadcast(intent);
@@ -80,6 +85,8 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         Bundle extras = intent.getExtras();
         System.out.println("OnReceive");
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
 
           boolean isCropingForPhotoEditor=EditImageActivity.isCropingForPhotoEditor;
 

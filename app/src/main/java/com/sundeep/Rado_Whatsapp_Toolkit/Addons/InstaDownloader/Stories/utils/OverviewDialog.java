@@ -27,6 +27,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ApiUtils
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.ViewProfileActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.retrofit_insta_downloader.response.IntagramProfileResponse;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import org.json.JSONException;
@@ -87,6 +88,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
         this.isFave = userObject.getFaved();
         this.userId = userObject.getUserId();
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(activity.getApplicationContext()));
     }
 
     @Override

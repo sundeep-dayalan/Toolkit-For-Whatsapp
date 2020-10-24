@@ -32,8 +32,11 @@ import com.bumptech.glide.Glide;
 import com.google.android.exoplayer2.Player;
 import com.jarvanmo.exoplayerview.media.SimpleMediaSource;
 import com.jarvanmo.exoplayerview.ui.ExoVideoView;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.File;
 import java.io.UnsupportedEncodingException;
@@ -70,6 +73,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 //        this.FILES=files;
 //        inflater = LayoutInflater.from(context);
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
         this.context = context;
         this.FILES=IMAGES;
         inflater = LayoutInflater.from(context);
@@ -123,6 +127,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                 String arr[]=UriString.split("/");
                 fileName=arr[arr.length-1];
             }catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
                 fileName="Unsupported File Format";
             }
@@ -133,6 +138,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
             try{
                 fileName=getFileName(context.getContentResolver(),FILES.get(((Broadcast_Viewer)context).currentPage));
             }catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
                 fileName="Unsupported File Format";
             }
@@ -251,6 +257,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
             }
 
@@ -414,6 +421,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
             }catch (Exception e)
             {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
             }
         }
@@ -522,6 +530,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         try {
            name = URLDecoder.decode(name, "UTF-8");
         } catch (UnsupportedEncodingException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             // TODO Auto-generated catch block
             e.printStackTrace();
         }

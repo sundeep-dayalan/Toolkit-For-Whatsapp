@@ -17,10 +17,12 @@ import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.model.About;
 import com.google.api.services.drive.model.File;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.DraggableGridExampleFragment;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -50,6 +52,7 @@ public class DriveServiceHelper{
     public DriveServiceHelper(Drive mDriveService, Context context){
         this.mDriveService=mDriveService;
         this.context=context;
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
     }
 
 //    public DriveServiceHelper(){
@@ -58,53 +61,63 @@ public class DriveServiceHelper{
 
     public Task<String> uploadFile(String parentId, String filePath){
         return Tasks.call(mExecutor,()->{
-            System.out.println("Uploading:123:"+parentId);
-            File fileMetaData=new File();
-            fileMetaData.setName(filePath.substring(filePath.lastIndexOf("/")+1));
-            fileMetaData.setParents(Collections.singletonList(parentId));
-//            fileMetaData.setParents(Collections.singletonList(parentId));
-            java.io.File file=new java.io.File(filePath);
-            System.out.println("Uploading:5:"+filePath);
-            FileContent mediaContent=new FileContent("application/octet-stream",file);
-            System.out.println("Uploading:6");
             File myFile=null;
+            try {
+                System.out.println("Uploading:123:"+parentId);
+                File fileMetaData=new File();
+                fileMetaData.setName(filePath.substring(filePath.lastIndexOf("/")+1));
+                fileMetaData.setParents(Collections.singletonList(parentId));
+//            fileMetaData.setParents(Collections.singletonList(parentId));
+                java.io.File file=new java.io.File(filePath);
+                System.out.println("Uploading:5:"+filePath);
+                FileContent mediaContent=new FileContent("application/octet-stream",file);
+                System.out.println("Uploading:6");
+
 //            Drive.Builder
-            try{
+                try{
 
-                About about=mDriveService.about().get().setFields("storageQuota").execute();
-                about.getStorageQuota().getLimit();
-                System.out.println("Storage Limit:"+about.getStorageQuota().getLimit());
-                System.out.println("Storage Usage:"+about.getStorageQuota().getUsage());
-//                myFile=mDriveService.files().create(fileMetaData,mediaContent).setFields("id, parents").execute();
-                myFile=mDriveService.files().create(fileMetaData,mediaContent).execute();
-                System.out.println("id:"+myFile.getId());
-//                myFile.execute();
-            }catch(GoogleJsonResponseException e){
-                e.printStackTrace();
-                System.out.println("Message: "+e);
+                    About about=mDriveService.about().get().setFields("storageQuota").execute();
+                    about.getStorageQuota().getLimit();
+                    System.out.println("Storage Limit:"+about.getStorageQuota().getLimit());
+                    System.out.println("Storage Usage:"+about.getStorageQuota().getUsage());
+    //                myFile=mDriveService.files().create(fileMetaData,mediaContent).setFields("id, parents").execute();
+                    myFile=mDriveService.files().create(fileMetaData,mediaContent).execute();
+                    System.out.println("id:"+myFile.getId());
+    //                myFile.execute();
+                }catch(GoogleJsonResponseException e){
+                    e.printStackTrace();
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                    System.out.println("Message: "+e);
 
-                //handle storage issues
+                    //handle storage issues
 
-             /*   {
-                    "code": 403,
-                        "errors": [
-                    {
-                        "domain": "global",
-                            "message": "The user's Drive storage quota has been exceeded.",
-                            "reason": "storageQuotaExceeded"
-                    }
-      ],
-                    "message": "The user's Drive storage quota has been exceeded."
-                }*/
+                 /*   {
+                        "code": 403,
+                            "errors": [
+                        {
+                            "domain": "global",
+                                "message": "The user's Drive storage quota has been exceeded.",
+                                "reason": "storageQuotaExceeded"
+                        }
+          ],
+                        "message": "The user's Drive storage quota has been exceeded."
+                    }*/
 
-            } catch ( Exception e){
+                } catch ( Exception e){
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                    e.printStackTrace();
+                }
+
+                if(myFile==null){
+                    throw new IOException("Not null when requesting file creation");
+                }
+                // System.out.println("Uploading:7");
+
+
+            } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
             }
-
-            if(myFile==null){
-                throw new IOException("Not null when requesting file creation");
-            }
-           // System.out.println("Uploading:7");
 
             return myFile.getId();
         });
@@ -132,6 +145,7 @@ public class DriveServiceHelper{
                         .setFields("id")
                         .execute();
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
             }
 
@@ -171,6 +185,7 @@ public class DriveServiceHelper{
                 }).addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                         e.printStackTrace();
 
                         Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
@@ -183,6 +198,7 @@ public class DriveServiceHelper{
                 System.out.println("bid:"+broadcastId);
             }
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             e.printStackTrace();
         }
     }
@@ -204,18 +220,23 @@ public class DriveServiceHelper{
                 broadcastRootFolderId=folderId;
                 try {
                     Broadcaster_JSON.writeBroadcastRootFolderId(folderId);
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                } catch (IOException e) {
+                } catch (JSONException | IOException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                     e.printStackTrace();
                 }
-                createBroadcastFolderInDrive(folderId,broadcastId);
+                try {
+                    createBroadcastFolderInDrive(folderId,broadcastId);
+                } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                    e.printStackTrace();
+                }
 //                performFileUpload();
             }
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
                 e.printStackTrace();
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
 //                progressDialog.dismiss();
                 Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
             }
@@ -240,15 +261,15 @@ public class DriveServiceHelper{
                 try {
                     Broadcaster_JSON.writeBroadcasterFolderId(broadcastId,folderId);
                     prepareDataForFileUpload();
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                } catch (IOException e) {
+                } catch (JSONException | IOException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                     e.printStackTrace();
                 }
             }
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
 //                progressDialog.dismiss();
                 Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
@@ -271,6 +292,7 @@ public class DriveServiceHelper{
                 filePath = fileObj.getString("path");
                 index=fileObj.getInt("index");
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
             }
             uploadFile(filePath,index);
@@ -283,6 +305,7 @@ public class DriveServiceHelper{
                     int removeIndex=removeObject.getInt("index");
                     removeFilePathIndex.add(removeIndex);
                 } catch (JSONException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                     e.printStackTrace();
                 }
             }
@@ -308,6 +331,7 @@ public class DriveServiceHelper{
                 }
 
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
             }
 
@@ -325,15 +349,18 @@ public class DriveServiceHelper{
             public void onSuccess(String s) {
 //                progressDialog.dismiss();
                 //Toast.makeText(context,"Uploaded successfully",Toast.LENGTH_LONG).show();
-                System.out.println("SID:"+s);
-                Broadcaster_JSON.updateUploadFileToTrue(broadcastId,fileIndexInJson);
-                uploadFilePaths.remove(0);
-                mDriveData.sendUploadedDetails(totalFilesToUpload-uploadFilePaths.length(),totalFilesToUpload);
+                try {
+                    System.out.println("SID:"+s);
+                    Broadcaster_JSON.updateUploadFileToTrue(broadcastId,fileIndexInJson);
+                    uploadFilePaths.remove(0);
+                    mDriveData.sendUploadedDetails(totalFilesToUpload-uploadFilePaths.length(),totalFilesToUpload);
 
-                if( ! Constants.isUploadCancelled){
-                    performFileUpload();
-                }else{
-
+                    if( ! Constants.isUploadCancelled){
+                        performFileUpload();
+                    }
+                } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                    e.printStackTrace();
                 }
 
             }
@@ -341,6 +368,7 @@ public class DriveServiceHelper{
             @Override
             public void onFailure(@NonNull Exception e) {
                 e.printStackTrace();
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
 //                progressDialog.dismiss();
                 Toast.makeText(context,"Something went wrong!",Toast.LENGTH_LONG).show();
             }
@@ -367,6 +395,7 @@ public class DriveServiceHelper{
 //            f.
             return !f.getTrashed();
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             e.printStackTrace();
             System.out.println("bad id: " + id);
         }
@@ -380,9 +409,8 @@ public class DriveServiceHelper{
             uploadFilePaths=filePathsJSON.getJSONArray("backupPaths");
             removeFilePaths=filePathsJSON.getJSONArray("removePaths");
 
-        } catch (JSONException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
+        } catch (JSONException | IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             e.printStackTrace();
         }
         totalFilesToUpload=uploadFilePaths.length();
@@ -403,6 +431,7 @@ public class DriveServiceHelper{
                 System.out.println(f.get("trashed"));
                 System.out.println("Trashed::"+ f);
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
                 System.out.println("bad id: ");
             }
@@ -432,6 +461,7 @@ public class DriveServiceHelper{
                 System.out.println(f.get("trashed"));
                 trashed=(Boolean) f.get("trashed");
             }catch(IOException e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 System.out.println(e);
                 trashed=true;
             }
@@ -450,6 +480,7 @@ public class DriveServiceHelper{
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
 
                 Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
@@ -463,6 +494,7 @@ public class DriveServiceHelper{
         try {
             broadCastDriveFolderId = Broadcaster_JSON.getBroadCastDriveFolderId(broadcastId);
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             e.printStackTrace();
         }
         System.out.println(broadCastDriveFolderId);
@@ -488,6 +520,7 @@ public class DriveServiceHelper{
                 public void onFailure(@NonNull Exception e) {
                     e.printStackTrace();
 
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                     Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
                 }
             });

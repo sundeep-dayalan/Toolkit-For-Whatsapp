@@ -5,12 +5,15 @@ import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 import android.util.Log;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+
 public class InternetConnectivityHelper {
 
     Context context;
 
     public InternetConnectivityHelper(Context context){
         this.context=context;
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
     }
 
     public  boolean isOnline() {

@@ -55,6 +55,7 @@ public class BrushDrawingView extends View {
     private BrushViewChangeListener mBrushViewChangeListener;
 
     public BrushDrawingView(Context context) {
+
         this(context, null);
     }
 

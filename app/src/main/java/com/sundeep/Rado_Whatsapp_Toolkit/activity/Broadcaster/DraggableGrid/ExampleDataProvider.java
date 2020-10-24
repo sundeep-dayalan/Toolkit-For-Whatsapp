@@ -35,6 +35,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Const
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Slider_Adapter;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -83,6 +84,7 @@ public class ExampleDataProvider extends AbstractDataProvider {
             itemsCount=sourceJsonArray.size();
             // sourceJsonArray = Broadcaster_JSON.getLocalFilesDetailsArrayList(mBroadcastId);
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
 

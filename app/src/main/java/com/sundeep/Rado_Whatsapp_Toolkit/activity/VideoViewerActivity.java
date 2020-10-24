@@ -11,6 +11,7 @@ import android.widget.Toast;
 import android.widget.VideoView;
 
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.data.FilesData;
@@ -31,6 +32,7 @@ public class VideoViewerActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_video_viewer);
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
         getWindow().setStatusBarColor(ContextCompat.getColor(VideoViewerActivity.this, R.color.black));// set status background white
 
 

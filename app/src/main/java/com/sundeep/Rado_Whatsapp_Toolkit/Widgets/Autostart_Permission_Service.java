@@ -24,6 +24,7 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 import com.suke.widget.SwitchButton;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.FloatingViewService;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
@@ -58,6 +59,8 @@ public class Autostart_Permission_Service extends Service {
 
 
         mFloatingView = LayoutInflater.from(this).inflate(R.layout.permission_autostart_service, null);
+
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(mFloatingView.getContext()));
 
         final WindowManager.LayoutParams params;
 

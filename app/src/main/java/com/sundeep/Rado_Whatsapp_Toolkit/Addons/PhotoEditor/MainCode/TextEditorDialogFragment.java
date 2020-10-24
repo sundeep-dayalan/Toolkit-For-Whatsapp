@@ -25,6 +25,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.PhotoEditor;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import static com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.PhotoEditor.typeFaceContext;
@@ -95,6 +96,7 @@ public class TextEditorDialogFragment extends DialogFragment {
     @Override
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(view.getContext()));
         mAddTextEditText = view.findViewById(R.id.add_text_edit_text);
         mInputMethodManager = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
         mAddTextDoneTextView = view.findViewById(R.id.add_text_done_tv);

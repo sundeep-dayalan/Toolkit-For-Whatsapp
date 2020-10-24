@@ -13,6 +13,7 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Settings;
 
@@ -39,6 +40,7 @@ public class PhoneAuthenticationHelper {
 
         this.activity=activity;
         this.approachingClass=approachingClass;
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(activity.getApplicationContext()));
 
         executor = ContextCompat.getMainExecutor(activity);
         biometricPrompt = new BiometricPrompt((FragmentActivity) activity,

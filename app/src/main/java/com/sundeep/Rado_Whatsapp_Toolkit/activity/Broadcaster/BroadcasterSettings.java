@@ -31,9 +31,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.adapters.ExpandableListAdapter;
 import com.wang.avi.AVLoadingIndicatorView;
 
@@ -108,6 +110,8 @@ public class BroadcasterSettings extends AppCompatActivity {
         setContentView(R.layout.activity_broadcaster_settings);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+
         gothic_B = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
         customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         customFont_R = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
@@ -169,9 +173,8 @@ public class BroadcasterSettings extends AppCompatActivity {
         if (!Broadcaster_JSON.getJsonFile_Availability()) {
             try {
                 Broadcaster_JSON.createJsonFile();
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (JSONException e) {
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -325,6 +328,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                 try {
                     SharedPrefs.saveSuperShareState(getApplicationContext(),isEnabled);
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -594,6 +598,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                     try {
                         intentUrlArray.add(jsonArray.getJSONObject(i));
                     } catch (JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
                 }
@@ -626,6 +631,7 @@ public class BroadcasterSettings extends AppCompatActivity {
             //intentUrlArray = null;
 
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
     }
@@ -759,6 +765,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
     }
@@ -866,6 +873,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                     try {
                         obj.put("groupName", "Add New Group/Contact");
                     } catch (JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
                     groupArrayList.add(obj);
@@ -873,9 +881,8 @@ public class BroadcasterSettings extends AppCompatActivity {
 
                     try {
                         Broadcaster_JSON.addFolderInJson(folderName);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    } catch (IOException e) {
+                    } catch (JSONException | IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -990,6 +997,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                             obj.put("groupName", "Add New Group/Contact");
                             obj.put("groupAddress", "12345");
                         } catch (JSONException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                             e.printStackTrace();
                         }
                         folderGroupArray.add(obj);
@@ -1009,9 +1017,8 @@ public class BroadcasterSettings extends AppCompatActivity {
             //UI Update
 
 
-        } catch (JSONException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
+        } catch (JSONException | IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -1104,12 +1111,14 @@ public class BroadcasterSettings extends AppCompatActivity {
                     try {
                         listDataChild.get(folderName).get(groupPosition).put("groupName", newGroupName);
                     } catch (JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
 
                     try {
                         Broadcaster_JSON.updateGroupInJson(folderName, groupPosition - 1, newGroupName);
                     } catch (JSONException | IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -1147,9 +1156,8 @@ public class BroadcasterSettings extends AppCompatActivity {
         groupArray.remove(groupPosition);
         try {
             Broadcaster_JSON.deleteGroupInJson(folderName, groupPosition - 1);
-        } catch (JSONException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
+        } catch (JSONException | IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -1169,9 +1177,8 @@ public class BroadcasterSettings extends AppCompatActivity {
 
         try {
             Broadcaster_JSON.deleteFolderInJson(folderName);
-        } catch (JSONException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
+        } catch (JSONException | IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
         ResetExpandableList();
@@ -1221,9 +1228,8 @@ public class BroadcasterSettings extends AppCompatActivity {
                     listDataChild.put(newFolderName, groupArrayList);
                     try {
                         Broadcaster_JSON.updateFolderInJson(oldFolderName, newFolderName);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    } catch (IOException e) {
+                    } catch (JSONException | IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
                     dialog.dismiss();
@@ -1292,6 +1298,7 @@ public class BroadcasterSettings extends AppCompatActivity {
         try {
             startActivityForResult(intent, activitycode);
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             Toast.makeText(BroadcasterSettings.this, "Error", Toast.LENGTH_SHORT).show();  //no activity found to handle this intent means whatsapp is not installed
         }
     }
@@ -1410,6 +1417,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                         obj.put("groupName", groupName);
                         obj.put("groupAddress", address);
                     } catch (JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
                     ArrayList<JSONObject> groupArrayList = listDataChild.get(gFolderName);
@@ -1417,9 +1425,8 @@ public class BroadcasterSettings extends AppCompatActivity {
                     listDataChild.put(gFolderName, groupArrayList);
                     try {
                         Broadcaster_JSON.addGroupInJson(gFolderName, obj);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    } catch (IOException e) {
+                    } catch (JSONException | IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -1477,6 +1484,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                     shareFilesList.add(filePath);
                 }
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -1587,6 +1595,7 @@ public class BroadcasterSettings extends AppCompatActivity {
             StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
             StrictMode.setVmPolicy(builder.build());
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             System.out.println("Error in strcit mode");
             e.printStackTrace();
         }
@@ -1613,11 +1622,10 @@ public class BroadcasterSettings extends AppCompatActivity {
 
             startActivity(chooserIntent);
 
-        } catch (PackageManager.NameNotFoundException e) {
-            //error message
-
-            e.printStackTrace();
         } catch (Exception e) {
+
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+
             e.printStackTrace();
         }
     }
@@ -1674,6 +1682,7 @@ public class BroadcasterSettings extends AppCompatActivity {
             startActivity(intent);
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             Toast.makeText(getApplicationContext(), R.string.AutostartNotSupported, Toast.LENGTH_LONG).show();
         }
 

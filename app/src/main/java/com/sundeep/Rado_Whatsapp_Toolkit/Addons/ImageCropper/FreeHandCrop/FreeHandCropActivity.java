@@ -31,6 +31,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.BitmapTransform;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.io.ByteArrayOutputStream;
@@ -61,7 +62,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
 
       //  getIntentData();

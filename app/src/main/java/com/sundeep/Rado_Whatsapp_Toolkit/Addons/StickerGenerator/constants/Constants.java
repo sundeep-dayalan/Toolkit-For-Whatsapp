@@ -22,9 +22,10 @@ public class Constants {
     public final static String ROOT_TEMP_DIRECTORY = COMPANY_TEMP_DIRECTORY + ROOT_TEMP_DIRECTORY_NAME;
 
     public final static String ERRORLOGS_FOLDERNAME="Logs/";
-    public final static String ERRORLOGS_ROOT_DIRECTORY = ROOT_TEMP_DIRECTORY + ERRORLOGS_FOLDERNAME;
+    public final static String ERRORLOGS_ROOT = COMPANY_TEMP_DIRECTORY + ERRORLOGS_FOLDERNAME;
+    public final static String ERRORLOGS_ROOT_DIRECTORY = ERRORLOGS_ROOT + ROOT_TEMP_DIRECTORY_NAME;
     public final static String ERRORLOGS_FILENAME="Crash-Report.txt";
-    public final static String ERRORLOGS_FILE_PATH= ERRORLOGS_ROOT_DIRECTORY + ERRORLOGS_FILENAME;
+    public final static String ERRORLOGS_FILE_PATH= ERRORLOGS_ROOT_DIRECTORY + ERRORLOGS_FILENAME ;
 
     public final static String TMP_FOLDER_NAME = ".temp/";
     public final static String TEMP_DIRECTORY_PATH = ROOT_DIRECTORY + TMP_FOLDER_NAME;
@@ -117,11 +118,14 @@ public class Constants {
 
 
     //Share error logs
-    public static String ERROR_LOG_SHARE_SUBJECT = "Crash-Report-Crado-WhatsApp-Toolkit";
+    public static String ERROR_LOG_SHARE_SUBJECT = "CrashReport-WhatsAppToolkit";
     public static String ERROR_LOG_SHARE_BODY =
             "Thanks for helping us to improve and stabilize the application.\n\n"+
                     "Kindly do not expect reply because our bots are not yet trained for that.";
     public static String ERROR_LOG_SHARE_EMAIL_ADDRESS = "noreply.cradoapps@gmail.com";
 
+
+    public static String ERROR_LOG_SHARE_HTML_BODY =
+            "<p style=\"font-size:2px\">This is a paragraph.</p>";
 
 }

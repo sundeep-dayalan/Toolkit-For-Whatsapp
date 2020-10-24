@@ -10,7 +10,7 @@ public class RadoFileEncryption {
 
     static Storage storage;
 
-    static String IVX = "radotoolkitappv1"; // 16 lenght - not secret
+    static String IVX = "cradowatoolkitv1"; // 16 lenght - not secret
     static String SECRET_KEY = "ratsun04121997$$"; // 16 lenght - secret
     static byte[] SALT = "0000111100001111".getBytes(); // random 16 bytes array
 

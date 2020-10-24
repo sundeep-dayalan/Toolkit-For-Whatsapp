@@ -16,6 +16,8 @@ import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.view.View;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+
 public class FreeHandCropAdjustView extends View {
 
     //drawing path
@@ -52,6 +54,7 @@ public class FreeHandCropAdjustView extends View {
         super(context);
         //setBackgroundColor(Color.CYAN);
 //        customFunction();
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
         setupDrawing();
         init();
     }

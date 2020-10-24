@@ -16,6 +16,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 public class SwipeToDelete extends ItemTouchHelper.Callback  {
@@ -44,6 +45,7 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
         intrinsicHeight = deleteDrawable.getIntrinsicHeight();
 
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
     }
 
     @Override

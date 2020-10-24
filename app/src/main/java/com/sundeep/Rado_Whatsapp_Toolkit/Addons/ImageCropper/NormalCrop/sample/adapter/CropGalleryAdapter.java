@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.ViewImageActivity;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.ArrayList;
@@ -38,6 +39,7 @@ public class CropGalleryAdapter extends RecyclerView.Adapter<CropGalleryAdapter.
         int layoutRes = viewType == VIEW_TYPE_IMAGE ? R.layout.crp_item_image : R.layout.crp_item_new_crop;
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
         View v = inflater.inflate(layoutRes, parent, false);
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(v.getContext()));
         v.setTag(viewType);
         return new ViewHolder(v);
     }

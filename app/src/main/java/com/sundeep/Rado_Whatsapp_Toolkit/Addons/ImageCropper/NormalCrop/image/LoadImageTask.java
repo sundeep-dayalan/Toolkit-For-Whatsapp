@@ -5,6 +5,8 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.AsyncTask;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+
 /**
  * Created by Yaroslav Polyakov on 22.03.2017.
  * https://github.com/polyak01
@@ -23,6 +25,7 @@ class LoadImageTask extends AsyncTask<Void, Void, Throwable> {
         this.uri = uri;
         this.desiredWidth = desiredWidth;
         this.desiredHeight = desiredHeight;
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
     }
 
     @Override

@@ -7,6 +7,7 @@ import android.content.pm.PackageManager;
 
 import androidx.core.content.ContextCompat;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Get_Permission;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Splash;
 
@@ -16,6 +17,7 @@ public class PermissionHelper {
 
     public PermissionHelper(Context context){
         this.context=context;
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
     }
 
     public boolean hasStorageReadWritePermission(){

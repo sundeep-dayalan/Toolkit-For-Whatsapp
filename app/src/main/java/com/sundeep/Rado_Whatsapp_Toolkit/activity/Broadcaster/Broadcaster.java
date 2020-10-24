@@ -43,10 +43,12 @@ import com.dpro.widgets.OnWeekdaysChangeListener;
 import com.dpro.widgets.WeekdaysPicker;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.Widgets.Autostart_Permission_Service;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.wang.avi.AVLoadingIndicatorView;
 import org.json.JSONArray;
@@ -155,78 +157,27 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
         setContentView(R.layout.activity_broadcaster);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        initViews();
-
-      /*  if(Broadcaster_JSON.getJsonFile_Availability())
-        {
-            try {
-                wholeBroadcasterDetailsJsonObject=Broadcaster_JSON.getBroadcastDetailsAsJsonObject();
-                //copyof_wholeBroadcasterDetailsJsonObject=Broadcaster_JSON.getBroadcastDetailsAsJsonObject();
-            } catch (JSONException e) {
-                e.printStackTrace();
-            }
-
-        }
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
         try {
-            if(!Broadcaster_JSON.getJsonFile_Availability())
-            {
-                Broadcaster_JSON.createJsonFile();
-            }
+            initViews();
 
-            try {
-                populateRecyclerView();
-            } catch (JSONException e) {
-                System.out.println("Error fetching details\n");
-                e.printStackTrace();
-            }
+            FetchFromJSON fetchFromJSON=new FetchFromJSON();
+            fetchFromJSON.execute();
 
-        }
-        catch (Exception e){
+
+            enableSwipeToDeleteAndUndo();
+
+            swipeDownListener();
+
+            //adding textmessage logo used for broadcaster   g
+
+            LogoCreatorForTextMessageTmp logoCreatorForTextMessageTmp=new LogoCreatorForTextMessageTmp();
+            logoCreatorForTextMessageTmp.execute();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
             e.printStackTrace();
         }
-
-        All_category_list.clear();
-
-        try{
-            All_category_list.addAll(Broadcaster_JSON.getCategories());
-            searchCategory_Dropdown.setItem(All_category_list);
-        }catch (Exception e){
-            e.printStackTrace();
-            System.out.println("Error geting Categories");
-        }
-
-       // showAddBroadcasterInfo();
-
-        try {
-            if(Broadcaster_JSON.getJsonFile_Availability())
-            {
-                Broadcaster_JSON.removeDeletedLocalFiles();
-            }
-        }
-        catch (Exception e){
-            e.printStackTrace();
-        }*/
-
-//        InputMethodManager imm = (InputMethodManager)getSystemService(getApplicationContext().INPUT_METHOD_SERVICE);
-//        imm.hideSoftInputFromWindow(search_category_ET.getWindowToken(), 0);
-//        search_category_ET.clearFocus();
-//        search_category_ET.setText("");
-
-
-         FetchFromJSON fetchFromJSON=new FetchFromJSON();
-         fetchFromJSON.execute();
-
-
-        enableSwipeToDeleteAndUndo();
-
-        swipeDownListener();
-
-        //adding textmessage logo used for broadcaster   g
-
-        LogoCreatorForTextMessageTmp logoCreatorForTextMessageTmp=new LogoCreatorForTextMessageTmp();
-        logoCreatorForTextMessageTmp.execute();
-
 
 
     }//oncreate******************************************************************
@@ -235,167 +186,172 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
     private void initViews() {
 
 
-        avi=findViewById(R.id.avi);
-        avi.show();
+        try {
+            avi=findViewById(R.id.avi);
+            avi.show();
 
-        category_Dropdown=findViewById(R.id.category_Dropdown);
-        category_Dropdown.setTypeface(customFont_M);
-        category_Dropdown.setSearchTypeFace(customFont_M);
+            category_Dropdown=findViewById(R.id.category_Dropdown);
+            category_Dropdown.setTypeface(customFont_M);
+            category_Dropdown.setSearchTypeFace(customFont_M);
 
-        searchCategory_Dropdown=findViewById(R.id.searchCategory_Dropdown);
-        searchCategory_Dropdown.setTypeface(customFont_M);
-        searchCategory_Dropdown.setSearchTypeFace(customFont_M);
+            searchCategory_Dropdown=findViewById(R.id.searchCategory_Dropdown);
+            searchCategory_Dropdown.setTypeface(customFont_M);
+            searchCategory_Dropdown.setSearchTypeFace(customFont_M);
 
-        //category_Dropdown.setTypeface(customFont_M);
-
-
-
-        //setting default values
-        DATA_Days.clear();
-        DATA_Days.add("Sun");
-        DATA_Days.add("Mon");
-        DATA_Days.add("Tue");
-        DATA_Days.add("Wed");
-        DATA_Days.add("Thu");
-        DATA_Days.add("Fri");
-        DATA_Days.add("Sat");
+            //category_Dropdown.setTypeface(customFont_M);
 
 
-        //category_Dropdown.setItems(DATA_Days);
+            //setting default values
+            DATA_Days.clear();
+            DATA_Days.add("Sun");
+            DATA_Days.add("Mon");
+            DATA_Days.add("Tue");
+            DATA_Days.add("Wed");
+            DATA_Days.add("Thu");
+            DATA_Days.add("Fri");
+            DATA_Days.add("Sat");
 
 
-
-        customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
-        customFont_L= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
-        customFont_EXO= Typeface.createFromAsset(getAssets(), "fonts/Exo2-Medium.ttf");
-        gothic= Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
-        once_repeat_TV=findViewById(R.id.once_repeat_TV);
-        once_repeat_TV.setTypeface(customFont_M);
-        date_card=findViewById(R.id.date_card);
-        time_card=findViewById(R.id.time_card);
-        day=findViewById(R.id.day);
-        month=findViewById(R.id.month);
-        time=findViewById(R.id.time);
-        time_desc=findViewById(R.id.time_desc);
-        day.setTypeface(gothic);
-        time.setTypeface(gothic);
-        month.setTypeface(customFont_L);
-        year_TV=findViewById(R.id.year);
-        year_TV.setTypeface(customFont_L);
-        time_desc.setTypeface(customFont_L);
-        details_head=findViewById(R.id.details_head);
-        details_head.setTypeface(customFont_B);
-        notification_head=findViewById(R.id.notification_head);
-        notification_head.setTypeface(customFont_B);
-        broadcaster_desc_ET=findViewById(R.id.broadcaster_desc_ET);
-        broadcaster_name_ET=findViewById(R.id.broadcaster_name_ET);
-        note_for_notification_service=findViewById(R.id.note_for_notification_service);
-        note_for_notification_service.setTypeface(customFont_M);
-        Backup_head=findViewById(R.id.Backup_head);
-        Backup_head.setTypeface(customFont_B);
-        show_reminder_checkBox=findViewById(R.id.show_reminder_checkBox);
-        save_broadcaster=findViewById(R.id.save_broadcaster);
-        save_broadcaster.setTypeface(customFont_M);
-        cancel_broadcaster=findViewById(R.id.cancel_broadcaster);
-        cancel_broadcaster.setTypeface(customFont_M);
-        autoBackupCheckBox=findViewById(R.id.autoBackupCheckBox);
-
-        show_reminder_checkBox_listener();
-        autoBackupCheckBox_Listener();
-
-        once_repeat_RL=findViewById(R.id.once_repeat_RL);
-        time_date_LL=findViewById(R.id.time_date_LL);
-        autostart_RL=findViewById(R.id.autostart_RL);
-        createNew_Broadcaster_SV=findViewById(R.id.createNew_Broadcaster_SV);
-        //FAB_BTN=findViewById(R.id.FAB_BTN);
-        broadcaster_Listview=findViewById(R.id.broadcaster_Listview);
+            //category_Dropdown.setItems(DATA_Days);
 
 
+            customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
+            customFont_L= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+            customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+            customFont_EXO= Typeface.createFromAsset(getAssets(), "fonts/Exo2-Medium.ttf");
+            gothic= Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+            once_repeat_TV=findViewById(R.id.once_repeat_TV);
+            once_repeat_TV.setTypeface(customFont_M);
+            date_card=findViewById(R.id.date_card);
+            time_card=findViewById(R.id.time_card);
+            day=findViewById(R.id.day);
+            month=findViewById(R.id.month);
+            time=findViewById(R.id.time);
+            time_desc=findViewById(R.id.time_desc);
+            day.setTypeface(gothic);
+            time.setTypeface(gothic);
+            month.setTypeface(customFont_L);
+            year_TV=findViewById(R.id.year);
+            year_TV.setTypeface(customFont_L);
+            time_desc.setTypeface(customFont_L);
+            details_head=findViewById(R.id.details_head);
+            details_head.setTypeface(customFont_B);
+            notification_head=findViewById(R.id.notification_head);
+            notification_head.setTypeface(customFont_B);
+            broadcaster_desc_ET=findViewById(R.id.broadcaster_desc_ET);
+            broadcaster_name_ET=findViewById(R.id.broadcaster_name_ET);
+            note_for_notification_service=findViewById(R.id.note_for_notification_service);
+            note_for_notification_service.setTypeface(customFont_M);
+            Backup_head=findViewById(R.id.Backup_head);
+            Backup_head.setTypeface(customFont_B);
+            show_reminder_checkBox=findViewById(R.id.show_reminder_checkBox);
+            save_broadcaster=findViewById(R.id.save_broadcaster);
+            save_broadcaster.setTypeface(customFont_M);
+            cancel_broadcaster=findViewById(R.id.cancel_broadcaster);
+            cancel_broadcaster.setTypeface(customFont_M);
+            autoBackupCheckBox=findViewById(R.id.autoBackupCheckBox);
+
+            show_reminder_checkBox_listener();
+            autoBackupCheckBox_Listener();
+
+            once_repeat_RL=findViewById(R.id.once_repeat_RL);
+            time_date_LL=findViewById(R.id.time_date_LL);
+            autostart_RL=findViewById(R.id.autostart_RL);
+            createNew_Broadcaster_SV=findViewById(R.id.createNew_Broadcaster_SV);
+            //FAB_BTN=findViewById(R.id.FAB_BTN);
+            broadcaster_Listview=findViewById(R.id.broadcaster_Listview);
 
 
+            setTimeDate();
 
-        setTimeDate();
 
+            header_text=findViewById(R.id.header_text);
+            header_text.setTypeface(gothic);
+            fabs_menu=findViewById(R.id.fabs_menu);
+            //FAB_messagebroadcast=findViewById(R.id.FAB_messagebroadcast);
+            //FAB_statusbroadcast=findViewById(R.id.FAB_statusbroadcast);
+            addBroadcaster=findViewById(R.id.addBroadcaster);
+            //fabListener();
+            weekdays=findViewById(R.id.weekdays);
+            weekdaysListener();
+            ArrayList<Integer>days_arr=new ArrayList<>();
 
-        header_text=findViewById(R.id.header_text);
-        header_text.setTypeface(gothic);
-        fabs_menu=findViewById(R.id.fabs_menu);
-        //FAB_messagebroadcast=findViewById(R.id.FAB_messagebroadcast);
-        //FAB_statusbroadcast=findViewById(R.id.FAB_statusbroadcast);
-        addBroadcaster=findViewById(R.id.addBroadcaster);
-        //fabListener();
-        weekdays=findViewById(R.id.weekdays);
-        weekdaysListener();
-        ArrayList<Integer>days_arr=new ArrayList<>();
-
-        days_arr.add(2);
-        days_arr.add(3);
-        days_arr.add(4);
-        days_arr.add(5);
-        days_arr.add(6);
+            days_arr.add(2);
+            days_arr.add(3);
+            days_arr.add(4);
+            days_arr.add(5);
+            days_arr.add(6);
 //
-        weekdays.setSelectedDays(days_arr);
+            weekdays.setSelectedDays(days_arr);
 
-        recyclerView = findViewById(R.id.recyclerView);
-        rootLayout=findViewById(R.id.rootLayout);
+            recyclerView = findViewById(R.id.recyclerView);
+            rootLayout=findViewById(R.id.rootLayout);
 
-        add_broadcaster_head=findViewById(R.id.add_broadcaster_head);
-        add_broadcaster_head.setTypeface(customFont_L);
-        noteForAddBroadcaster_STATUS=findViewById(R.id.noteForAddBroadcaster_STATUS);
-        noteForAddBroadcaster_STATUS.setTypeface(customFont_M);
-        status_thumb=findViewById(R.id.status_thumb);
-        add_broadcaster_thumb=findViewById(R.id.add_broadcaster_thumb);
+            add_broadcaster_head=findViewById(R.id.add_broadcaster_head);
+            add_broadcaster_head.setTypeface(customFont_L);
+            noteForAddBroadcaster_STATUS=findViewById(R.id.noteForAddBroadcaster_STATUS);
+            noteForAddBroadcaster_STATUS.setTypeface(customFont_M);
+            status_thumb=findViewById(R.id.status_thumb);
+            add_broadcaster_thumb=findViewById(R.id.add_broadcaster_thumb);
 
-        addBroadcaster_Layout=findViewById(R.id.addBroadcaster_Layout);
+            addBroadcaster_Layout=findViewById(R.id.addBroadcaster_Layout);
 
 
+            category_Dropdown_listener();
+            search_category_Dropdown_listener();
+            searchCategory_Dropdown.setItem(categories_list);
 
-        category_Dropdown_listener();
-        search_category_Dropdown_listener();
-        searchCategory_Dropdown.setItem(categories_list);
+            search_category_ET=findViewById(R.id.search_category_ET);
+            search_category_ET.setTypeface(customFont_M);
 
-        search_category_ET=findViewById(R.id.search_category_ET);
-        search_category_ET.setTypeface(customFont_M);
+            search_category_ET_Listener();
 
-        search_category_ET_Listener();
+            category_icon_search=findViewById(R.id.category_icon_search);
 
-        category_icon_search=findViewById(R.id.category_icon_search);
+            category_icon_search_listener();
 
-        category_icon_search_listener();
+            no_broadcast_found_info=findViewById(R.id.no_broadcast_found_info);
+            no_broadcast_found_info.setTypeface(customFont_M);
 
-        no_broadcast_found_info=findViewById(R.id.no_broadcast_found_info);
-        no_broadcast_found_info.setTypeface(customFont_M);
+            categorySearch_Info=findViewById(R.id.categorySearch_Info);
+            categorySearch_Info_TV=findViewById(R.id.categorySearch_Info_TV);
+            categorySearch_Info_TV.setTypeface(customFont_M);
 
-        categorySearch_Info=findViewById(R.id.categorySearch_Info);
-        categorySearch_Info_TV=findViewById(R.id.categorySearch_Info_TV);
-        categorySearch_Info_TV.setTypeface(customFont_M);
+            searchLayout=findViewById(R.id.searchLayout);
 
-        searchLayout=findViewById(R.id.searchLayout);
+            autoStart_Head=findViewById(R.id.autoStart_Head);
+            autoStart_Head.setTypeface(customFont_B);
+            autoStart_desc=findViewById(R.id.autoStart_desc);
+            autoStart_desc.setTypeface(customFont_B);
+            allowAutostart_Btn_TV=findViewById(R.id.allowAutostart_Btn_TV);
+            allowAutostart_Btn_TV.setTypeface(customFont_B);
 
-        autoStart_Head=findViewById(R.id.autoStart_Head);
-        autoStart_Head.setTypeface(customFont_B);
-        autoStart_desc=findViewById(R.id.autoStart_desc);
-        autoStart_desc.setTypeface(customFont_B);
-        allowAutostart_Btn_TV=findViewById(R.id.allowAutostart_Btn_TV);
-        allowAutostart_Btn_TV.setTypeface(customFont_B);
-
-        general_note_for_notification_service=findViewById(R.id.general_note_for_notification_service);
+            general_note_for_notification_service=findViewById(R.id.general_note_for_notification_service);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            e.printStackTrace();
+        }
 
     }//initViews*************************************************************************************************
 
     public void openBroadcasterSettings(View view) {
 
-        Intent in =new Intent(this, BroadcasterSettings.class);
-        startActivity(in);
+        try {
+            Intent in =new Intent(this, BroadcasterSettings.class);
+            startActivity(in);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            e.printStackTrace();
+        }
 
     }
 
     public void openTimePicker(View view) {
-        Calendar mCalendar=Calendar.getInstance();
+        try {
+            Calendar mCalendar=Calendar.getInstance();
 
-        int hour = mCalendar.get(Calendar.HOUR_OF_DAY);
-        int minute = mCalendar.get(Calendar.MINUTE);
+            int hour = mCalendar.get(Calendar.HOUR_OF_DAY);
+            int minute = mCalendar.get(Calendar.MINUTE);
 
 //        if(currentPM_AM_Time.equalsIgnoreCase("PM")){
 //            hour= currentHours_Time_12hrs +12;
@@ -405,11 +361,15 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
 //
 //        minute=currentMinutes_Time;
 
-        System.out.println("hour: "+hour);
-        System.out.println("currentHours_Time_24hrs: "+currentHours_Time_24hrs);
+            System.out.println("hour: "+hour);
+            System.out.println("currentHours_Time_24hrs: "+currentHours_Time_24hrs);
 
-        new TimePickerDialog(Broadcaster.this, this, currentHours_Time_12hrs,
-                currentMinutes_Time, false).show();
+            new TimePickerDialog(Broadcaster.this, this, currentHours_Time_12hrs,
+                    currentMinutes_Time, false).show();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            e.printStackTrace();
+        }
 
 
     }
@@ -417,33 +377,38 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
     @Override
     public void onTimeSet(TimePicker timePicker,  int hourOfDay, int minute) {
 
-        Calendar mCalendar=Calendar.getInstance();
-        mCalendar.set(Calendar.HOUR_OF_DAY, hourOfDay);
-        mCalendar.set(Calendar.MINUTE, minute);
+        try {
+            Calendar mCalendar=Calendar.getInstance();
+            mCalendar.set(Calendar.HOUR_OF_DAY, hourOfDay);
+            mCalendar.set(Calendar.MINUTE, minute);
 
 
             SimpleDateFormat mFormat = new SimpleDateFormat("hh:mm:aa", Locale.getDefault());
 
             //Toast.makeText(getApplicationContext(),""+mFormat.format(mCalendar.getTime()),Toast.LENGTH_LONG).show();
 
-        SimpleDateFormat mFormat_AM_PM = new SimpleDateFormat("aa", Locale.getDefault());
-        SimpleDateFormat mFormat_hour_minutes = new SimpleDateFormat("hh:mm", Locale.getDefault());
-        SimpleDateFormat mFormat_hour_minutes_24hrs = new SimpleDateFormat("HH:mm", Locale.getDefault());
-        SimpleDateFormat mFormat_hour_24hrs = new SimpleDateFormat("HH", Locale.getDefault());
-        SimpleDateFormat mFormat_hour_12hrs = new SimpleDateFormat("hh", Locale.getDefault());
-        SimpleDateFormat mFormat_minutes = new SimpleDateFormat("mm", Locale.getDefault());
+            SimpleDateFormat mFormat_AM_PM = new SimpleDateFormat("aa", Locale.getDefault());
+            SimpleDateFormat mFormat_hour_minutes = new SimpleDateFormat("hh:mm", Locale.getDefault());
+            SimpleDateFormat mFormat_hour_minutes_24hrs = new SimpleDateFormat("HH:mm", Locale.getDefault());
+            SimpleDateFormat mFormat_hour_24hrs = new SimpleDateFormat("HH", Locale.getDefault());
+            SimpleDateFormat mFormat_hour_12hrs = new SimpleDateFormat("hh", Locale.getDefault());
+            SimpleDateFormat mFormat_minutes = new SimpleDateFormat("mm", Locale.getDefault());
 
-        currentHours_Time_24hrs=Integer.parseInt(mFormat_hour_24hrs.format(mCalendar.getTime()));
-        currentHours_Time_12hrs=Integer.parseInt(mFormat_hour_12hrs.format(mCalendar.getTime()));
-        currentMinutes_Time=Integer.parseInt(mFormat_minutes.format(mCalendar.getTime()));
+            currentHours_Time_24hrs=Integer.parseInt(mFormat_hour_24hrs.format(mCalendar.getTime()));
+            currentHours_Time_12hrs=Integer.parseInt(mFormat_hour_12hrs.format(mCalendar.getTime()));
+            currentMinutes_Time=Integer.parseInt(mFormat_minutes.format(mCalendar.getTime()));
 
-        String AM_PM=mFormat_AM_PM.format(mCalendar.getTime());
-        String hour_minutes=mFormat_hour_minutes.format(mCalendar.getTime());
+            String AM_PM=mFormat_AM_PM.format(mCalendar.getTime());
+            String hour_minutes=mFormat_hour_minutes.format(mCalendar.getTime());
 
-        time.setText(hour_minutes);
-        time_desc.setText(AM_PM);
-        SelectedTime_TimePicker=mFormat_hour_minutes_24hrs.format(mCalendar.getTime());
-        DATA_Time=mFormat.format(mCalendar.getTime()).toString();
+            time.setText(hour_minutes);
+            time_desc.setText(AM_PM);
+            SelectedTime_TimePicker=mFormat_hour_minutes_24hrs.format(mCalendar.getTime());
+            DATA_Time=mFormat.format(mCalendar.getTime()).toString();
+        } catch (NumberFormatException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            e.printStackTrace();
+        }
 
     }
 
@@ -461,6 +426,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
 
             }
             catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
                 System.out.println("Error creating/checking JSON File");
             }
@@ -493,6 +459,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                 }
             }
             catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
                 System.out.println("Error removeDeletedLocalFiles");
             }
@@ -536,6 +503,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                 });
 
             }catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
                 System.out.println("Error geting Categories");
             }
@@ -571,6 +539,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
 
                 }
             }catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
                 System.out.println("Error geting Broadcaster DAta");
             }
@@ -587,6 +556,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                 avi.hide();
                 populateRecyclerView();
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 System.out.println("Error populating details\n");
                 e.printStackTrace();
             }
@@ -635,6 +605,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                     }
                     catch (Exception e)
                     {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                        e.printStackTrace();
                     }
 
@@ -691,6 +662,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                 }
                 catch (Exception e)
                 {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -724,6 +696,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
                         imm.showSoftInput(broadcaster_desc_ET, InputMethodManager.SHOW_IMPLICIT);
                     }catch (Exception e){
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
                 }
@@ -772,6 +745,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                     filterCategory(All_category_list.get(position));
                     populateRecyclerView();
                 } catch (JSONException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -804,6 +778,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
     }
@@ -909,6 +884,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
             System.out.println("currentHours_Time_12hrs: "+currentHours_Time_12hrs);
 
         }catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -1111,6 +1087,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
         try{
             categories_list.addAll(Broadcaster_JSON.getCategories());
         }catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
             System.out.println("Error geting Categories");
         }
@@ -1143,6 +1120,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                 //new code for items missing
                 recyclerView.setAdapter(mAdapter);
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -1157,6 +1135,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                 //new code for items missing
                 recyclerView.setAdapter(mAdapter);
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -1173,6 +1152,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                 //new code for items missing
                 recyclerView.setAdapter(mAdapter);
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -1227,14 +1207,14 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                             try {
                                 mAdapter.removeItem(position);
                             } catch (JSONException e) {
+                                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                                 e.printStackTrace();
                             }
 
                             try {
                                 Broadcaster_JSON.deleteBroadcaster(position);
-                            } catch (JSONException e) {
-                                e.printStackTrace();
-                            } catch (IOException e) {
+                            } catch (JSONException | IOException e) {
+                                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                                 e.printStackTrace();
                             }
 
@@ -1244,6 +1224,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                                 All_category_list.addAll(Broadcaster_JSON.getCategories());
                                 searchCategory_Dropdown.setItem(All_category_list);
                             }catch (Exception e){
+                                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                                 e.printStackTrace();
                                 System.out.println("Error geting Categories");
                             }
@@ -1278,6 +1259,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
                       populateForm_andOpen(RecyclerViewAdapter.getId(viewHolder.getAdapterPosition()));
                         mAdapter.restoreItem();
                     } catch (Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
                 }
@@ -1466,394 +1448,405 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
     }
 
     public void saveBroadcaster(View view) {
-        //Toast.makeText(getApplicationContext(),"save",Toast.LENGTH_SHORT).show();
-        closeKeyboard();
-        System.out.println("DATA_remindMe: "+DATA_remindMe);
+        try {
+            //Toast.makeText(getApplicationContext(),"save",Toast.LENGTH_SHORT).show();
+            closeKeyboard();
+            System.out.println("DATA_remindMe: "+DATA_remindMe);
 
-        boolean isValid=true;
+            boolean isValid=true;
 
-        DATA_Name=broadcaster_name_ET.getText().toString().trim();
-        DATA_New_Category=broadcaster_desc_ET.getText().toString().trim().toUpperCase();
+            DATA_Name=broadcaster_name_ET.getText().toString().trim();
+            DATA_New_Category=broadcaster_desc_ET.getText().toString().trim().toUpperCase();
 
 
-        if(DATA_Name.trim().length()==0)
-        {
-            isValid=false;
-            Toast.makeText(getApplicationContext(),"Enter broadcast name",Toast.LENGTH_SHORT).show();
-        }else if(isNewCategory)
-        {
-            if(DATA_New_Category.trim().length()==0)
-
+            if(DATA_Name.trim().length()==0)
             {
-                Toast.makeText(getApplicationContext(),"Enter new category",Toast.LENGTH_SHORT).show();
                 isValid=false;
-            }
-        }
-        else if(!isNewCategory)
-        {
-            if(DATA_Category==null  || DATA_Category.equals("") ||  DATA_Category.equals("null"))
+                Toast.makeText(getApplicationContext(),"Enter broadcast name",Toast.LENGTH_SHORT).show();
+            }else if(isNewCategory)
             {
-                Toast.makeText(getApplicationContext(),"Select Category",Toast.LENGTH_SHORT).show();
-                isValid=false;
-            }
-        }
+                if(DATA_New_Category.trim().length()==0)
 
-         if(DATA_remindMe)
-        {
-            System.out.println("Step1");
-
-            //new condition
-
-            if(DATA_reminderMode.trim().equals("Once"))
-            {
-                System.out.println("Step11");
-                if(DATA_Time==null || DATA_Time.equals("") ||  DATA_Time.equals("null"))
                 {
-                    if(DATA_Date ==null  || DATA_Date.equals("") ||  DATA_Date.equals("null"))
-                    {
-                        isValid=false;
-                        Toast.makeText(getApplicationContext(),"Provide either Date or Time details",Toast.LENGTH_SHORT).show();
-                    }
+                    Toast.makeText(getApplicationContext(),"Enter new category",Toast.LENGTH_SHORT).show();
+                    isValid=false;
                 }
-
-
-
-
             }
-            else{
-                System.out.println("Step12");
-                if(DATA_Time==null  || DATA_Time.equals("") ||  DATA_Time.equals("null"))
+            else if(!isNewCategory)
+            {
+                if(DATA_Category==null  || DATA_Category.equals("") ||  DATA_Category.equals("null"))
                 {
-
-                    if(DATA_Days.size()==0)
-                    {
-                        isValid=false;
-                        Toast.makeText(getApplicationContext(),"Provide either Date or Time",Toast.LENGTH_SHORT).show();
-                    }
-
+                    Toast.makeText(getApplicationContext(),"Select Category",Toast.LENGTH_SHORT).show();
+                    isValid=false;
                 }
             }
 
+            if(DATA_remindMe)
+           {
+               System.out.println("Step1");
+
+               //new condition
+
+               if(DATA_reminderMode.trim().equals("Once"))
+               {
+                   System.out.println("Step11");
+                   if(DATA_Time==null || DATA_Time.equals("") ||  DATA_Time.equals("null"))
+                   {
+                       if(DATA_Date ==null  || DATA_Date.equals("") ||  DATA_Date.equals("null"))
+                       {
+                           isValid=false;
+                           Toast.makeText(getApplicationContext(),"Provide either Date or Time details",Toast.LENGTH_SHORT).show();
+                       }
+                   }
 
 
-            //validate past time  - new
-            if(DATA_reminderMode.trim().equals("Once"))
+
+
+               }
+               else{
+                   System.out.println("Step12");
+                   if(DATA_Time==null  || DATA_Time.equals("") ||  DATA_Time.equals("null"))
+                   {
+
+                       if(DATA_Days.size()==0)
+                       {
+                           isValid=false;
+                           Toast.makeText(getApplicationContext(),"Provide either Date or Time",Toast.LENGTH_SHORT).show();
+                       }
+
+                   }
+               }
+
+
+
+               //validate past time  - new
+               if(DATA_reminderMode.trim().equals("Once"))
+               {
+
+                   System.out.println("Past time validation");
+
+
+                   try {
+
+                       DateFormat df1 = new SimpleDateFormat("dd-MM-yyyy");
+                       Date todayDate = df1.parse(currentDate);
+
+                       DateFormat df2 = new SimpleDateFormat("dd-MM-yyyy");
+                       Date selectedDate = df2.parse(DATA_Date);
+
+                       if (todayDate.equals(selectedDate)) {
+                           /*String time_arr[]=DATA_Time.split(":");
+                           int selectedHours_Time=Integer.parseInt(time_arr[0]);
+                           int selectedMinutes_Time=Integer.parseInt(time_arr[1]);
+                           String selectedPM_AM_Time= time_arr[2];
+
+                           System.out.println("selectedHours_Time: "+selectedHours_Time);
+                           System.out.println("selectedMinutes_Time: "+selectedMinutes_Time);
+                           System.out.println("selectedPM_AM_Time: "+selectedPM_AM_Time);
+
+                           System.out.println("currentHours_Time: "+currentHours_Time);
+                           System.out.println("currentMinutes_Time: "+currentMinutes_Time);
+                           System.out.println("currentPM_AM_Time: "+currentPM_AM_Time);*/
+
+                           System.out.println("Past time validation- Step0");
+
+
+                          /* if(selectedHours_Time<=currentHours_Time || selectedMinutes_Time<=currentMinutes_Time){
+                               System.out.println("Past time validation - Step1");
+                               if(selectedPM_AM_Time.toLowerCase().trim().equals(currentPM_AM_Time.toLowerCase().trim())){
+                                   System.out.println("Past time validation - Step2");
+                                   isValid=false;
+                                   Toast.makeText(getApplicationContext(),"Provide future time from now",Toast.LENGTH_SHORT).show();
+                               }
+                           }*/
+
+                           Date date = new Date() ;
+                           SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm") ;
+                           dateFormat.format(date);
+                           System.out.println("Right now time: "+dateFormat.format(date));
+                           System.out.println("Spinner selected time: "+SelectedTime_TimePicker);
+
+                           try {
+
+                               if( ! TextUtils.isEmpty(SelectedTime_TimePicker)){
+
+                                   System.out.println("Past time validation - Step1");
+
+                                   if(dateFormat.parse(dateFormat.format(date)).after(dateFormat.parse(SelectedTime_TimePicker)))
+                                   {
+                                       System.out.println("Past time validation - Step2");
+                                       Toast.makeText(getApplicationContext(),"Provide future time from now",Toast.LENGTH_SHORT).show();
+                                       isValid=false;
+                                   }
+
+                               }
+                               else {
+                                   System.out.println("Past time validation - Step3");
+
+                                   Toast.makeText(getApplicationContext(),"Provide future time from now",Toast.LENGTH_SHORT).show();
+                                   isValid=false;
+                               }
+
+                           } catch (ParseException e) {
+                               CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                               e.printStackTrace();
+                               isValid=false;
+                           }
+                       }
+                   } catch (Exception e) {
+                       CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                       e.printStackTrace();
+                   }
+               }
+
+               //validate past time - new
+
+
+               //validate past date  - new
+               if(DATA_reminderMode.trim().equals("Once"))
+               {
+
+                   System.out.println("Past DATE validation");
+
+
+                       try {
+                           DateFormat df1 = new SimpleDateFormat("dd-MM-yyyy");
+                           Date todayDate = df1.parse(currentDate);
+
+                           DateFormat df2 = new SimpleDateFormat("dd-MM-yyyy");
+                           Date selectedDate = df2.parse(DATA_Date);
+
+                           if (selectedDate.before(todayDate)) {
+
+                               System.out.println("Past DATE validation - Step1");
+
+                               Toast.makeText(getApplicationContext(), "Provide present/future date from now", Toast.LENGTH_SHORT).show();
+                               isValid = false;
+
+                           }
+
+                       } catch (ParseException e) {
+                           CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                           e.printStackTrace();
+                       }
+
+               }
+
+               //validate past date - new
+
+
+
+
+
+
+               //old condition
+
+               /* if(DATA_reminderMode.trim().equals("Once"))
+               {
+                   System.out.println("Step11");
+                   if(DATA_Time==null || DATA_Time.equals("") ||  DATA_Time.equals("null"))
+                   {
+                       isValid=false;
+                       Toast.makeText(getApplicationContext(),"Please select reminder time",Toast.LENGTH_SHORT).show();
+                   }
+                   else if(DATA_Date ==null  || DATA_Date.equals("") ||  DATA_Date.equals("null"))
+                   {
+                       isValid=false;
+                       Toast.makeText(getApplicationContext(),"Please select reminder date",Toast.LENGTH_SHORT).show();
+                   }
+               }
+               else{
+                   System.out.println("Step12");
+                   if(DATA_Time==null  || DATA_Time.equals("") ||  DATA_Time.equals("null"))
+                   {
+                       isValid=false;
+                       Toast.makeText(getApplicationContext(),"Please select reminder time",Toast.LENGTH_SHORT).show();
+                   }
+                   else if(DATA_Days.size()==0)
+                   {
+                       isValid=false;
+                       Toast.makeText(getApplicationContext(),"Please select reminder days",Toast.LENGTH_SHORT).show();
+                   }
+               }
+   */
+           }
+
+            if(isValid)
             {
 
-                System.out.println("Past time validation");
+                System.out.println("Name: "+DATA_Name);
+                System.out.println("New Catgpry: "+DATA_New_Category);
+                System.out.println("reminderMode: "+DATA_reminderMode);
+                System.out.println("Remind Me: "+DATA_remindMe);
+                System.out.println("Time: "+DATA_Time);
+                System.out.println("Date: "+DATA_Date);
+                System.out.println("Days: "+DATA_Days);
+                System.out.println("isAutoBackupRequired: "+DATA_isAutoBackupRequired);
+                System.out.println("isStatusBroadcaster: "+DATA_isStatusBroadcaster);
+                System.out.println("WorkManagerID: "+DATA_WorkManagerID);
 
+                if (isUpdatingForm)
+                {
+                    System.out.println("***UPDATE FORM*****");
+                }
+
+    //            String name, String desc,boolean isStatusBroadcaster,
+    //            String workManagerID, boolean remindMe,String reminderMode,
+    //                String reminderTime, String reminderDate, ArrayList<String> reminderDays,            //parameters
+    //            boolean isAutoBackupRequired
 
                 try {
 
-                    DateFormat df1 = new SimpleDateFormat("dd-MM-yyyy");
-                    Date todayDate = df1.parse(currentDate);
+                    if(isUpdatingForm)
+                    {
+                        if (Broadcaster_JSON.getJsonFile_Availability()) {
+                          try {
 
-                    DateFormat df2 = new SimpleDateFormat("dd-MM-yyyy");
-                    Date selectedDate = df2.parse(DATA_Date);
-
-                    if (todayDate.equals(selectedDate)) {
-                        /*String time_arr[]=DATA_Time.split(":");
-                        int selectedHours_Time=Integer.parseInt(time_arr[0]);
-                        int selectedMinutes_Time=Integer.parseInt(time_arr[1]);
-                        String selectedPM_AM_Time= time_arr[2];
-
-                        System.out.println("selectedHours_Time: "+selectedHours_Time);
-                        System.out.println("selectedMinutes_Time: "+selectedMinutes_Time);
-                        System.out.println("selectedPM_AM_Time: "+selectedPM_AM_Time);
-
-                        System.out.println("currentHours_Time: "+currentHours_Time);
-                        System.out.println("currentMinutes_Time: "+currentMinutes_Time);
-                        System.out.println("currentPM_AM_Time: "+currentPM_AM_Time);*/
-
-                        System.out.println("Past time validation- Step0");
-
-
-                       /* if(selectedHours_Time<=currentHours_Time || selectedMinutes_Time<=currentMinutes_Time){
-                            System.out.println("Past time validation - Step1");
-                            if(selectedPM_AM_Time.toLowerCase().trim().equals(currentPM_AM_Time.toLowerCase().trim())){
-                                System.out.println("Past time validation - Step2");
-                                isValid=false;
-                                Toast.makeText(getApplicationContext(),"Provide future time from now",Toast.LENGTH_SHORT).show();
-                            }
-                        }*/
-
-                        Date date = new Date() ;
-                        SimpleDateFormat dateFormat = new SimpleDateFormat("HH:mm") ;
-                        dateFormat.format(date);
-                        System.out.println("Right now time: "+dateFormat.format(date));
-                        System.out.println("Spinner selected time: "+SelectedTime_TimePicker);
-
-                        try {
-
-                            if( ! TextUtils.isEmpty(SelectedTime_TimePicker)){
-
-                                System.out.println("Past time validation - Step1");
-
-                                if(dateFormat.parse(dateFormat.format(date)).after(dateFormat.parse(SelectedTime_TimePicker)))
-                                {
-                                    System.out.println("Past time validation - Step2");
-                                    Toast.makeText(getApplicationContext(),"Provide future time from now",Toast.LENGTH_SHORT).show();
-                                    isValid=false;
-                                }
-
-                            }
-                            else {
-                                System.out.println("Past time validation - Step3");
-
-                                Toast.makeText(getApplicationContext(),"Provide future time from now",Toast.LENGTH_SHORT).show();
-                                isValid=false;
-                            }
-
-                        } catch (ParseException e) {
-                            e.printStackTrace();
-                            isValid=false;
-                        }
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-
-            //validate past time - new
-
-
-            //validate past date  - new
-            if(DATA_reminderMode.trim().equals("Once"))
-            {
-
-                System.out.println("Past DATE validation");
-
-
-                    try {
-                        DateFormat df1 = new SimpleDateFormat("dd-MM-yyyy");
-                        Date todayDate = df1.parse(currentDate);
-
-                        DateFormat df2 = new SimpleDateFormat("dd-MM-yyyy");
-                        Date selectedDate = df2.parse(DATA_Date);
-
-                        if (selectedDate.before(todayDate)) {
-
-                            System.out.println("Past DATE validation - Step1");
-
-                            Toast.makeText(getApplicationContext(), "Provide present/future date from now", Toast.LENGTH_SHORT).show();
-                            isValid = false;
-
-                        }
-
-                    } catch (ParseException e) {
-                        e.printStackTrace();
-                    }
-
-            }
-
-            //validate past date - new
+                                  if (isNewCategory) {
+                                      Broadcaster_JSON.addCategories(DATA_New_Category);
+                                  }
 
 
 
-
-
-
-            //old condition
-
-            /* if(DATA_reminderMode.trim().equals("Once"))
-            {
-                System.out.println("Step11");
-                if(DATA_Time==null || DATA_Time.equals("") ||  DATA_Time.equals("null"))
-                {
-                    isValid=false;
-                    Toast.makeText(getApplicationContext(),"Please select reminder time",Toast.LENGTH_SHORT).show();
-                }
-                else if(DATA_Date ==null  || DATA_Date.equals("") ||  DATA_Date.equals("null"))
-                {
-                    isValid=false;
-                    Toast.makeText(getApplicationContext(),"Please select reminder date",Toast.LENGTH_SHORT).show();
-                }
-            }
-            else{
-                System.out.println("Step12");
-                if(DATA_Time==null  || DATA_Time.equals("") ||  DATA_Time.equals("null"))
-                {
-                    isValid=false;
-                    Toast.makeText(getApplicationContext(),"Please select reminder time",Toast.LENGTH_SHORT).show();
-                }
-                else if(DATA_Days.size()==0)
-                {
-                    isValid=false;
-                    Toast.makeText(getApplicationContext(),"Please select reminder days",Toast.LENGTH_SHORT).show();
-                }
-            }
-*/
-        }
-
-        if(isValid)
-        {
-
-            System.out.println("Name: "+DATA_Name);
-            System.out.println("New Catgpry: "+DATA_New_Category);
-            System.out.println("reminderMode: "+DATA_reminderMode);
-            System.out.println("Remind Me: "+DATA_remindMe);
-            System.out.println("Time: "+DATA_Time);
-            System.out.println("Date: "+DATA_Date);
-            System.out.println("Days: "+DATA_Days);
-            System.out.println("isAutoBackupRequired: "+DATA_isAutoBackupRequired);
-            System.out.println("isStatusBroadcaster: "+DATA_isStatusBroadcaster);
-            System.out.println("WorkManagerID: "+DATA_WorkManagerID);
-
-            if (isUpdatingForm)
-            {
-                System.out.println("***UPDATE FORM*****");
-            }
-
-//            String name, String desc,boolean isStatusBroadcaster,
-//            String workManagerID, boolean remindMe,String reminderMode,
-//                String reminderTime, String reminderDate, ArrayList<String> reminderDays,            //parameters
-//            boolean isAutoBackupRequired
-
-            try {
-
-                if(isUpdatingForm)
-                {
-                    if (Broadcaster_JSON.getJsonFile_Availability()) {
-                      try {
-
+                              String CategoryTemp;
                               if (isNewCategory) {
-                                  Broadcaster_JSON.addCategories(DATA_New_Category);
+                                  CategoryTemp = DATA_New_Category.trim();
+                              } else {
+                                  CategoryTemp = DATA_Category.trim();
                               }
 
+                              //new code for reminder
+                              String reminderWorkId=Broadcaster_JSON.getCurrentRemainderWorkId(selectedItemID);
+                              System.out.println("WorkId:"+reminderWorkId.equals("null"));
+                              if(!(reminderWorkId.trim().equals("null"))){
+                                  WorkManager workManager = WorkManager.getInstance(App.getAppContext());
+                                  workManager.cancelWorkById(UUID.fromString(reminderWorkId));
+                              }
+                              //new code for reminder
 
+                              Broadcaster_JSON.updateBroadcastDetails( selectedItemID,DATA_Name,
+                                      "",CategoryTemp,DATA_isStatusBroadcaster,
+                                      DATA_remindMe,DATA_reminderMode,
+                                      DATA_Time, DATA_Date, DATA_Days,
+                                      DATA_isAutoBackupRequired);
 
-                          String CategoryTemp;
-                          if (isNewCategory) {
-                              CategoryTemp = DATA_New_Category.trim();
-                          } else {
-                              CategoryTemp = DATA_Category.trim();
+                              //new code for reminder
+                              if(DATA_remindMe){
+                                  System.out.println("Remind if");
+                                  new Remainder(this,selectedItemID,DATA_Date,DATA_Time,DATA_reminderMode);
+                              }
+                              //new code for reminder
+
+                              populateRecyclerView();
+                              Toast.makeText(getApplicationContext(),"Update successful",Toast.LENGTH_LONG).show();
+
                           }
-
-                          //new code for reminder
-                          String reminderWorkId=Broadcaster_JSON.getCurrentRemainderWorkId(selectedItemID);
-                          System.out.println("WorkId:"+reminderWorkId.equals("null"));
-                          if(!(reminderWorkId.trim().equals("null"))){
-                              WorkManager workManager = WorkManager.getInstance(App.getAppContext());
-                              workManager.cancelWorkById(UUID.fromString(reminderWorkId));
+                          catch (Exception e){
+                              CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                              e.printStackTrace();
+                              Toast.makeText(getApplicationContext(),"Update unsuccessful!\nTry again",Toast.LENGTH_LONG).show();
                           }
-                          //new code for reminder
-
-                          Broadcaster_JSON.updateBroadcastDetails( selectedItemID,DATA_Name,
-                                  "",CategoryTemp,DATA_isStatusBroadcaster,
-                                  DATA_remindMe,DATA_reminderMode,
-                                  DATA_Time, DATA_Date, DATA_Days,
-                                  DATA_isAutoBackupRequired);
-
-                          //new code for reminder
-                          if(DATA_remindMe){
-                              System.out.println("Remind if");
-                              new Remainder(this,selectedItemID,DATA_Date,DATA_Time,DATA_reminderMode);
-                          }
-                          //new code for reminder
-
-                          populateRecyclerView();
-                          Toast.makeText(getApplicationContext(),"Update successful",Toast.LENGTH_LONG).show();
-
-                      }
-                      catch (Exception e){
-                          e.printStackTrace();
-                          Toast.makeText(getApplicationContext(),"Update unsuccessful!\nTry again",Toast.LENGTH_LONG).show();
-                      }
+                        }
                     }
-                }
-                else {
-                    if (Broadcaster_JSON.getJsonFile_Availability()) {
-                        if (isNewCategory) {
-                            Broadcaster_JSON.addCategories(DATA_New_Category);
+                    else {
+                        if (Broadcaster_JSON.getJsonFile_Availability()) {
+                            if (isNewCategory) {
+                                Broadcaster_JSON.addCategories(DATA_New_Category);
+                            }
+
                         }
 
-                    }
 
+                        if (Broadcaster_JSON.getJsonFile_Availability()) {
+                            String CategoryTemp;
+                            if (isNewCategory) {
+                                CategoryTemp = DATA_New_Category.trim();
+                            } else {
+                                CategoryTemp = DATA_Category.trim();
+                            }
+                            String broadcastId=Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
+                                    DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
+                                    DATA_Time, DATA_Date, DATA_Days,
+                                    DATA_isAutoBackupRequired);
 
-                    if (Broadcaster_JSON.getJsonFile_Availability()) {
-                        String CategoryTemp;
-                        if (isNewCategory) {
-                            CategoryTemp = DATA_New_Category.trim();
+                            //new code for reminder
+                            if(DATA_remindMe){
+                                System.out.println("Remind if");
+                                new Remainder(this,broadcastId,DATA_Date,DATA_Time,DATA_reminderMode);
+                            }
+                            //new code for reminder
+
+                            Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
+                            populateRecyclerView();
+                            isNewCategory = false;
                         } else {
-                            CategoryTemp = DATA_Category.trim();
+                            Broadcaster_JSON.createJsonFile();
+
+                            String CategoryTemp;
+                            if (isNewCategory) {
+                                CategoryTemp = DATA_New_Category;
+                            } else {
+                                CategoryTemp = DATA_Category;
+                            }
+
+                            String broadcastId=Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
+                                    DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
+                                    DATA_Time, DATA_Date, DATA_Days,
+                                    DATA_isAutoBackupRequired);
+
+                            //new code for reminder
+                            if(DATA_remindMe){
+                                System.out.println("Remind if");
+                                new Remainder(this,broadcastId,DATA_Date,DATA_Time,DATA_reminderMode);
+                            }
+                            //new code for reminder
+
+                            Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
+                            populateRecyclerView();
+                            isNewCategory = false;
                         }
-                        String broadcastId=Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
-                                DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
-                                DATA_Time, DATA_Date, DATA_Days,
-                                DATA_isAutoBackupRequired);
-
-                        //new code for reminder
-                        if(DATA_remindMe){
-                            System.out.println("Remind if");
-                            new Remainder(this,broadcastId,DATA_Date,DATA_Time,DATA_reminderMode);
-                        }
-                        //new code for reminder
-
-                        Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
-                        populateRecyclerView();
-                        isNewCategory = false;
-                    } else {
-                        Broadcaster_JSON.createJsonFile();
-
-                        String CategoryTemp;
-                        if (isNewCategory) {
-                            CategoryTemp = DATA_New_Category;
-                        } else {
-                            CategoryTemp = DATA_Category;
-                        }
-
-                        String broadcastId=Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
-                                DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
-                                DATA_Time, DATA_Date, DATA_Days,
-                                DATA_isAutoBackupRequired);
-
-                        //new code for reminder
-                        if(DATA_remindMe){
-                            System.out.println("Remind if");
-                            new Remainder(this,broadcastId,DATA_Date,DATA_Time,DATA_reminderMode);
-                        }
-                        //new code for reminder
-
-                        Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
-                        populateRecyclerView();
-                        isNewCategory = false;
                     }
-                }
 
-                isUpdatingForm=false;
+                    isUpdatingForm=false;
 
-                try{
-                    All_category_list.clear();
-                    All_category_list.addAll(Broadcaster_JSON.getCategories());
-                    searchCategory_Dropdown.setItem(All_category_list);
+                    try{
+                        All_category_list.clear();
+                        All_category_list.addAll(Broadcaster_JSON.getCategories());
+                        searchCategory_Dropdown.setItem(All_category_list);
+                    }catch (Exception e){
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        e.printStackTrace();
+                        System.out.println("Error geting Categories");
+                    }
+
                 }catch (Exception e){
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    Toast.makeText(getApplicationContext(),"Something went wrong! Try again later",Toast.LENGTH_SHORT).show();
                     e.printStackTrace();
-                    System.out.println("Error geting Categories");
+                    isNewCategory=false;
+                    isUpdatingForm=false;
                 }
 
-            }catch (Exception e){
-                Toast.makeText(getApplicationContext(),"Something went wrong! Try again later",Toast.LENGTH_SHORT).show();
-                e.printStackTrace();
-                isNewCategory=false;
-                isUpdatingForm=false;
+
+                TranslateAnimation anim2 = new TranslateAnimation(0, 0, 0, 2000);
+                anim2.setDuration(300);
+                createNew_Broadcaster_SV.setAnimation(anim2);
+
+                createNew_Broadcaster_SV.setVisibility(View.GONE);
+                //FAB_BTN.setVisibility(VISIBLE);
+
+                addBroadcaster.setVisibility(VISIBLE);
+
+                broadcaster_Listview.setVisibility(VISIBLE);
+
+                closeKeyboard();
+
+
+
             }
-
-
-            TranslateAnimation anim2 = new TranslateAnimation(0, 0, 0, 2000);
-            anim2.setDuration(300);
-            createNew_Broadcaster_SV.setAnimation(anim2);
-
-            createNew_Broadcaster_SV.setVisibility(View.GONE);
-            //FAB_BTN.setVisibility(VISIBLE);
-
-            addBroadcaster.setVisibility(VISIBLE);
-
-            broadcaster_Listview.setVisibility(VISIBLE);
-
-            closeKeyboard();
-
-
-
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            e.printStackTrace();
         }
 
     }
@@ -1868,6 +1861,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -2054,6 +2048,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
             }
             catch (Exception e)
             {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
 
                 runOnUiThread(new Runnable() {
@@ -2189,6 +2184,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
 
                 }catch (Exception e)
                 {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                     System.out.println("Closing form1");
                     Toast.makeText(getApplicationContext(),"Something went wrong!",Toast.LENGTH_SHORT).show();
@@ -2447,6 +2443,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
       }
       catch (Exception e)
       {
+          CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             Toast.makeText(getApplicationContext(),R.string.AutostartNotSupported,Toast.LENGTH_LONG).show();
       }
 
@@ -2481,6 +2478,7 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
         catch (Exception e)
         {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
         }
 
         return result;
@@ -2504,11 +2502,13 @@ public class Broadcaster extends AppCompatActivity  implements TimePickerDialog.
             return true;
         }
         catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
             if (fos != null) {
                 try {
                     fos.close();
                 } catch (IOException e1) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e1.printStackTrace();
                 }
             }

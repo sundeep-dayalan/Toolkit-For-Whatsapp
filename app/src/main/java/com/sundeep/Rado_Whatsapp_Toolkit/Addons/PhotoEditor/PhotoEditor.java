@@ -30,6 +30,7 @@ import androidx.annotation.UiThread;
 import com.iambedant.text.OutlineTextView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.BitmapTransform;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.io.File;
@@ -74,7 +75,9 @@ public class PhotoEditor implements BrushViewChangeListener {
 
 
     public PhotoEditor(Builder builder) {
+
         this.context = builder.context;
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
         this.parentView = builder.parentView;
         this.imageView = builder.imageView;
         this.deleteView = builder.deleteView;

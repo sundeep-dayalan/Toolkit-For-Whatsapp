@@ -19,6 +19,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesOverview;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.OverviewDialog;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.view.BoldTextView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.view.RegularTextView;
@@ -45,6 +46,7 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         this.userObjects = new ArrayList<>();
         this.mDisplayedValues = new ArrayList<>();
         this.context = context;
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
 
     }
 
@@ -77,6 +79,7 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder1, final int position) {
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(holder1.itemView.getContext()));
 
         int viewType = getItemViewType(position);
 

@@ -18,6 +18,7 @@ import com.google.android.material.snackbar.Snackbar;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.image.CropIwaResultReceiver;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.adapter.CropGalleryAdapter;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.util.Permissions;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 public class CropGalleryActivity extends AppCompatActivity implements CropIwaResultReceiver.Listener {
@@ -39,7 +40,7 @@ public class CropGalleryActivity extends AppCompatActivity implements CropIwaRes
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.crp_activity_crop_gallery);
-
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 //        ***** My Code ******
         addNewImageButton=(Button) findViewById(R.id.AddNewImage);
 

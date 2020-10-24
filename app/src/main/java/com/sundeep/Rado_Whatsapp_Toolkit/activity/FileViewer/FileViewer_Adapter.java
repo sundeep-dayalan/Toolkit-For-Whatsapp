@@ -20,6 +20,7 @@ import androidx.viewpager.widget.PagerAdapter;
 
 import com.bumptech.glide.Glide;
 import com.jsibbold.zoomage.ZoomageView;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
 
@@ -56,6 +57,7 @@ public class FileViewer_Adapter extends PagerAdapter {
         this.FILES=IMAGES;
         inflater = LayoutInflater.from(context);
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
         System.out.println("Received FIles count in Adapter "+FILES.size());
     }
 

@@ -19,6 +19,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.PhotoFilter;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.io.IOException;
@@ -54,6 +55,7 @@ public class FilterViewAdapter extends RecyclerView.Adapter<FilterViewAdapter.Vi
         Bitmap fromAsset = getBitmapFromAsset(holder.itemView.getContext(), filterPair.first);
 
 
+        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(holder.itemView.getContext()));
         Glide.with(holder.itemView.getContext())
                 .load(getBitmapFromAsset(holder.itemView.getContext(), filterPair.first))
                 .apply(new RequestOptions()
