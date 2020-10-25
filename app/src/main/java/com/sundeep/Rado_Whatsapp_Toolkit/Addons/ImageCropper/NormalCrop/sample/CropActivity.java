@@ -11,7 +11,6 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.ScaleAnimation;
-import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -19,11 +18,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.FreeHandCrop.FreeHandCropActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.CropIwaView;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.image.CropIwaResultReceiver;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.config.CropViewConfigurator;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.yarolegovich.mp.MaterialPreferenceScreen;
 
@@ -60,7 +58,7 @@ public class CropActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.crp_activity_crop);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
 //        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);

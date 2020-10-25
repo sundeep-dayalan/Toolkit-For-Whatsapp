@@ -1,8 +1,5 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView;
-
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
@@ -21,8 +18,9 @@ import android.widget.Toast;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 
 public class Instadownloader_signin extends BottomSheetDialogFragment {
@@ -85,7 +83,7 @@ public class Instadownloader_signin extends BottomSheetDialogFragment {
         View v = inflater.inflate(R.layout.activity_instadownloader_signin, container, false);
         View layoutOutView=v;
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(v.getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(v.getContext()));
 
         customFont = Typeface.createFromAsset(getContext().getAssets(),  "fonts/GOTHICB.TTF");
         customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_bold.ttf");
@@ -106,6 +104,7 @@ public class Instadownloader_signin extends BottomSheetDialogFragment {
                     try {
                         ((Insta_Downloader)getContext()).loginToIntragram();
                     } catch (Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
                         e.printStackTrace();
                     }
                 }

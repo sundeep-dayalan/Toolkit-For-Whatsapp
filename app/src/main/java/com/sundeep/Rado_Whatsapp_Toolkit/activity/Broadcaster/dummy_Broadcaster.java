@@ -9,9 +9,8 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import org.json.JSONArray;
@@ -36,7 +35,7 @@ public class dummy_Broadcaster extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dummy_broadcaster);
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 
         image=findViewById(R.id.image);
         count=findViewById(R.id.count);

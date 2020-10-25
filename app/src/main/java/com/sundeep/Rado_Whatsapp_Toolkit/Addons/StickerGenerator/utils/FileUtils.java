@@ -28,32 +28,7 @@ public class FileUtils {
         return generatedIdentifier.toString();
     }
 
-    public static void initializeDirectories(Context context) {
-        File directory = new File(Constants.STICKERS_DIRECTORY_PATH);
-        if (!directory.exists()) {
-            directory.mkdir();
-            String value = "{\"androidPlayStoreLink\": \"\",\"iosAppStoreLink\": \"\",\"stickerPacks\": [ ]}";
-            try {
-                PrintWriter out = new PrintWriter(Constants.STICKERS_DIRECTORY_PATH + "/contents.json");
-                out.write(value);
-                out.close();
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            }
-        }
-    }
 
-    public static byte[] getBytes(InputStream inputStream) throws IOException {
-        ByteArrayOutputStream byteBuffer = new ByteArrayOutputStream();
-        int bufferSize = 1024;
-        byte[] buffer = new byte[bufferSize];
-
-        int len = 0;
-        while ((len = inputStream.read(buffer)) != -1) {
-            byteBuffer.write(buffer, 0, len);
-        }
-        return byteBuffer.toByteArray();
-    }
 
     static void deleteFolder(String path) {
         File dir = new File(path);
@@ -70,16 +45,6 @@ public class FileUtils {
         dir.delete();
     }
 
-    public static void deleteFile(String path, Context context) {
-        File file = new File(path);
-        if (file.exists()) {
-            file.delete();
-        }
-        context.getContentResolver().delete(
-                MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
-                MediaStore.MediaColumns.DATA + "='" + path + "'", null
-        );
-    }
 
 //    public static String getImageRealPathFromURI(Context context, Uri contentUri) {
 //        Cursor cursor = null;

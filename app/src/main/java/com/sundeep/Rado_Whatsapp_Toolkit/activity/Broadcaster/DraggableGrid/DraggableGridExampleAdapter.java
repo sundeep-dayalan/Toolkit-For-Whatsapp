@@ -18,7 +18,6 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid;
 
 import android.content.Context;
 import android.content.Intent;
-import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -27,15 +26,13 @@ import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Slider_Adapter;
@@ -152,7 +149,7 @@ class DraggableGridExampleAdapter
         this.mOnGridClickListener=onGridClickListener;
         this.mContext=context;
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(mContext));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(mContext));
         // DraggableItemAdapter requires stable ID, and also
         // have to implement the getItemId() method appropriately.
         setHasStableIds(true);

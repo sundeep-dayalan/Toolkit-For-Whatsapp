@@ -19,7 +19,9 @@ import android.net.Uri;
 
 import androidx.annotation.NonNull;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.BuildConfig;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 class WhitelistCheck {
     private static final String AUTHORITY_QUERY_PARAM = "authority";
@@ -40,6 +42,7 @@ class WhitelistCheck {
             boolean smbResult = isStickerPackWhitelistedInWhatsAppSmb(context, identifier);
             return consumerResult && smbResult;
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             return false;
         }
     }
@@ -77,6 +80,7 @@ class WhitelistCheck {
                 return false;
             }
         } catch (PackageManager.NameNotFoundException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             return false;
         }
     }

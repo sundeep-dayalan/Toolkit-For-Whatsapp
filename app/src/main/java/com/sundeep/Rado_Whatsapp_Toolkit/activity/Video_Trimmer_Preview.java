@@ -12,11 +12,10 @@ import android.widget.VideoView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.adapters.Grid_View_Adapter;
 
-import java.io.File;
 import java.util.ArrayList;
 
 public class Video_Trimmer_Preview extends AppCompatActivity {
@@ -34,7 +33,7 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_video__trimmer__preview);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         video_card=findViewById(R.id.video_card);

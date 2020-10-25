@@ -1,47 +1,31 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
 import android.content.ContentResolver;
-import android.content.ContentUris;
 import android.content.Context;
 import android.database.Cursor;
 import android.media.MediaPlayer;
 import android.net.Uri;
-import android.os.Build;
-import android.os.Environment;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.Parcelable;
-import android.provider.DocumentsContract;
-import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.TranslateAnimation;
 import android.webkit.MimeTypeMap;
 import android.widget.ImageView;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.VideoView;
 
-import androidx.annotation.NonNull;
 import androidx.viewpager.widget.PagerAdapter;
 
 import com.bumptech.glide.Glide;
-import com.google.android.exoplayer2.Player;
-import com.jarvanmo.exoplayerview.media.SimpleMediaSource;
-import com.jarvanmo.exoplayerview.ui.ExoVideoView;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.File;
 import java.io.UnsupportedEncodingException;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.net.URLDecoder;
 import java.util.ArrayList;
 
@@ -73,7 +57,7 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 //        this.FILES=files;
 //        inflater = LayoutInflater.from(context);
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
         this.context = context;
         this.FILES=IMAGES;
         inflater = LayoutInflater.from(context);

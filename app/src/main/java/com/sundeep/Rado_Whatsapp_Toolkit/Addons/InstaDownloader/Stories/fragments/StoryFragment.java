@@ -43,7 +43,7 @@ import com.karumi.dexter.listener.single.PermissionListener;
 import com.potyvideo.library.AndExoPlayerView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
@@ -147,7 +147,7 @@ public class StoryFragment extends Fragment {
 
         view = inflater.inflate(R.layout.fragment_story, container, false);
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(view.getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(view.getContext()));
 
         StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
         StrictMode.setVmPolicy(builder.build());

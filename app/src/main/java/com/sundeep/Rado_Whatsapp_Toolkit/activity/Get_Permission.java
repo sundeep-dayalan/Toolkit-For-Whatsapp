@@ -15,7 +15,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.Toast;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 public class Get_Permission extends AppCompatActivity {
@@ -26,7 +26,7 @@ public class Get_Permission extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_get__permission);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         logo=findViewById(R.id.logo);
     }
 

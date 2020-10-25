@@ -29,7 +29,7 @@ import android.widget.Toast;
 
 
 import com.bumptech.glide.Glide;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.FileViewer.All_Format_File_Viewer;
 import com.sundeep.Rado_Whatsapp_Toolkit.adapters.GridView_Adapter_for_View_files;
@@ -107,7 +107,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_files_grid_view);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         context = getApplicationContext();
 

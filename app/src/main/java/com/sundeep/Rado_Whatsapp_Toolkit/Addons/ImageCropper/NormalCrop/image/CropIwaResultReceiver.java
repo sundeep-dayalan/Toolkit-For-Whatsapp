@@ -1,20 +1,15 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.image;
 
 import android.content.BroadcastReceiver;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
-import android.widget.Toast;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.CropResultReceiver.CropResultReceiver;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.CropActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 
 
 /**
@@ -38,7 +33,7 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
 //        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 //        context.startActivity(intent);
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
 
 
         if ( EditImageActivity.isCropingForPhotoEditor ) {
@@ -73,7 +68,7 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
 
     public static void onCropFailed(Context context, Throwable e) {
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
         Intent intent = new Intent(ACTION_CROP_COMPLETED);
         intent.putExtra(EXTRA_ERROR, e);
         context.sendBroadcast(intent);
@@ -86,7 +81,7 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
         Bundle extras = intent.getExtras();
         System.out.println("OnReceive");
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
 
           boolean isCropingForPhotoEditor=EditImageActivity.isCropingForPhotoEditor;
 

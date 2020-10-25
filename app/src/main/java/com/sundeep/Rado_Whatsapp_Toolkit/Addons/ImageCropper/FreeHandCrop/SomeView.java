@@ -28,7 +28,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.Crop_Adjust_BOTTOM_FRAGMENT;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.ArrayList;
@@ -68,7 +68,7 @@ public class SomeView extends View implements View.OnTouchListener {
 
         mContext = c;
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(mContext));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(mContext));
 
         Log.d("TEST_TEST_1", "SomeView: ");
 

@@ -5,16 +5,17 @@ import android.content.Intent;
 import android.os.Handler;
 import android.widget.Toast;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
 
-public class ErrorHandlerListener implements Thread.UncaughtExceptionHandler {
+public class CrashReportListener implements Thread.UncaughtExceptionHandler {
 
     Context context;
 
-    public ErrorHandlerListener(Context applicationContext) {
+    public CrashReportListener(Context applicationContext) {
         this.context = applicationContext;
     }
 
@@ -24,7 +25,7 @@ public class ErrorHandlerListener implements Thread.UncaughtExceptionHandler {
 
         //USAGE --------***
 
-        //Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        //Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 
         //USAGE --------***
 
@@ -41,6 +42,7 @@ public class ErrorHandlerListener implements Thread.UncaughtExceptionHandler {
             in.putExtra("EXTRA_CLASS_NAME", context.getClass().getSimpleName());
             context.startActivity(in);
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             System.out.println("Can't open activity");
         }
 

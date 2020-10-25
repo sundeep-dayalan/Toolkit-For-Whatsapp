@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.PhotoEditor;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.ArrayList;
@@ -52,7 +52,7 @@ public class EmojiBSFragment extends BottomSheetDialogFragment {
     public void setupDialog(Dialog dialog, int style) {
         super.setupDialog(dialog, style);
         View contentView = View.inflate(getContext(), R.layout.pe_fragment_bottom_sticker_emoji_dialog, null);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(contentView.getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(contentView.getContext()));
         dialog.setContentView(contentView);
         CoordinatorLayout.LayoutParams params = (CoordinatorLayout.LayoutParams) ((View) contentView.getParent()).getLayoutParams();
         CoordinatorLayout.Behavior behavior = params.getBehavior();

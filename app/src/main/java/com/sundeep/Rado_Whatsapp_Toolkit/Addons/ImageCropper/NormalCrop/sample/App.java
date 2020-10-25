@@ -4,7 +4,7 @@ import android.app.Application;
 import android.content.Context;
 import android.util.Log;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 
 
@@ -26,7 +26,7 @@ public class App extends Application {
 
         //for Instadownloader
         SharedPrefs.init(this);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(mContext));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(mContext));
         mContext = getApplicationContext();
 
     }

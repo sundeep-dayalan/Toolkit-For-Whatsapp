@@ -5,12 +5,14 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.util.Log;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.ContentFileParser;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.Sticker;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPack;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.identities.StickerPacksContainer;
 import com.google.gson.Gson;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -76,6 +78,8 @@ public class StickerPacksManager {
             try (InputStream contentsInputStream = new FileInputStream(contentFile)) {
                 stickerPackList = ContentFileParser.parseStickerPacks(contentsInputStream);
             } catch (IOException | IllegalStateException e) {
+
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 //throw new RuntimeException("contents.json" + " file has some issues: " + e.getMessage(), e);
                 Log.i("Content provider: ", "contents.json" + " file has some issues: " + e.getMessage());
             }
@@ -91,6 +95,7 @@ public class StickerPacksManager {
             output.write(json);
             output.close();
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
     }
@@ -114,6 +119,7 @@ public class StickerPacksManager {
             fos.flush();
             fos.close();
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
     }
@@ -128,6 +134,7 @@ public class StickerPacksManager {
             fos.flush();
             fos.close();
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             e.printStackTrace();
         }
     }

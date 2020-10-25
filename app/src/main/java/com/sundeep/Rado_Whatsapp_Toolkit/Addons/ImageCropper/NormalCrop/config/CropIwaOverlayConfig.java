@@ -12,7 +12,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.shape.Cr
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.shape.CropIwaRectShape;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.shape.CropIwaShape;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.ResUtil;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.ArrayList;
@@ -28,7 +28,7 @@ public class CropIwaOverlayConfig {
 
     public static CropIwaOverlayConfig createDefault(Context context) {
         ResUtil r = new ResUtil(context);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
         CropIwaOverlayConfig config = new CropIwaOverlayConfig()
                 .setBorderColor(r.color(R.color.cropiwa_default_border_color))
                 .setCornerColor(r.color(R.color.cropiwa_default_corner_color))

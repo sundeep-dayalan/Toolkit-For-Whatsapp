@@ -35,7 +35,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.api.services.drive.DriveScopes;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.ExampleDataProvider;
@@ -88,7 +88,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         View v = inflater.inflate(R.layout.activity_broadcaster_backup, container, false);
         View layoutOutView=v;
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(getContext()));
 
         initViews(v);
 

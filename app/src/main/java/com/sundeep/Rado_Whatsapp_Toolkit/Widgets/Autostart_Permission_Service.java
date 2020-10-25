@@ -1,7 +1,6 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Widgets;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.Service;
 import android.content.Intent;
@@ -14,26 +13,15 @@ import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.bumptech.glide.Glide;
 import com.suke.widget.SwitchButton;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.FloatingViewService;
-import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -60,7 +48,7 @@ public class Autostart_Permission_Service extends Service {
 
         mFloatingView = LayoutInflater.from(this).inflate(R.layout.permission_autostart_service, null);
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(mFloatingView.getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(mFloatingView.getContext()));
 
         final WindowManager.LayoutParams params;
 

@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.ImageUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ImageViewerActivity;
 
 import org.json.JSONException;
@@ -114,9 +115,8 @@ public class StickerPreviewAdapter extends RecyclerView.Adapter<StickerPreviewVi
                                 JSON_Engine.deleteStickerPack(StickerPackDetailsActivity.identifier_data);
                             }
 
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        } catch (IOException e) {
+                        } catch (JSONException | IOException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                             e.printStackTrace();
                         }
 

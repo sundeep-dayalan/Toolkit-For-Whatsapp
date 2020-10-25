@@ -3,6 +3,7 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Encryption;
 import com.snatik.storage.EncryptConfiguration;
 import com.snatik.storage.Storage;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 public class RadoFileEncryption {
 
@@ -31,6 +32,7 @@ public class RadoFileEncryption {
 
         }catch (Exception e){
 
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             System.out.println("filePath: \n"+filePath);
             System.out.println("content: \n"+content);
             System.out.println("Error in encryption: \n"+e);
@@ -57,6 +59,7 @@ public class RadoFileEncryption {
 
         }catch (Exception e){
 
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             System.out.println("filePath: \n"+filePath);
             System.out.println("content: \n"+content);
 

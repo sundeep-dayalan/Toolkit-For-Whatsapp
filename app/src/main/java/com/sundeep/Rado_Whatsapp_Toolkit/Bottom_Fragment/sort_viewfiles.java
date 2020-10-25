@@ -15,7 +15,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 
@@ -43,7 +43,7 @@ public class sort_viewfiles extends BottomSheetDialogFragment {
         View v = inflater.inflate(R.layout.activity_sort_viewfiles, container, false);
         View layoutOutView=v;
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(v.getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(v.getContext()));
 
         list=v.findViewById(R.id.list);
         desc=v.findViewById(R.id.desc);

@@ -42,7 +42,7 @@ import com.snatik.storage.Storage;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.dummy_NotificationPublisher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PowerSaverHelper_Doze;
@@ -105,7 +105,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         btnDate = findViewById(R.id.button);
         myCalender = findViewById(R.id.datePicker);
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 
         System.out.println("DOZE MODE STATUS: " + PowerSaverHelper_Doze.getDozeState(getApplicationContext()));
         System.out.println("WHITELIST STATUS: " + PowerSaverHelper_Doze.getIfAppIsWhiteListedFromBatteryOptimizations(

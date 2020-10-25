@@ -1,7 +1,9 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Utils;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -38,6 +40,7 @@ public class AppSettingsDatabase {
             System.out.println("RESPONSE:  \n"+json);
         } catch (Exception ex) {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
             System.out.println("Error in retrieving encrypted content:  \n"+json);
             ex.printStackTrace();
 
@@ -77,6 +80,7 @@ public class AppSettingsDatabase {
             encryptAndSave(obj.toString());
         } catch (Exception ex) {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
 
@@ -91,6 +95,7 @@ public class AppSettingsDatabase {
             RadoFileEncryption.encrypt(content,FILE_LOCATION+FILE_NAME);
         } catch (Exception ex) {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
             System.out.println("Error in encrypting content: \n");
             ex.printStackTrace();
 
@@ -108,6 +113,7 @@ public class AppSettingsDatabase {
             encryptAndSave(Whole_obj.toString());
         } catch (Exception ex) {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
 
@@ -124,6 +130,7 @@ public class AppSettingsDatabase {
             encryptAndSave(Whole_obj.toString());
         } catch (Exception ex) {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
             System.out.println("Error in encryption \n");
             ex.printStackTrace();
 

@@ -1,7 +1,5 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.adapters;
 
-import android.app.Activity;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.view.LayoutInflater;
@@ -18,7 +16,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
@@ -66,7 +64,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
         this.new_file_list=files;
         new_file_list_static=files;
         this.viewFilesContext=viewFilesContext;
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(viewFilesContext));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(viewFilesContext));
 
     }
 

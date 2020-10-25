@@ -1,8 +1,5 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.room.util.StringUtil;
-
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -11,7 +8,6 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,11 +18,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.cooltechworks.views.WhatsAppEditText;
-import com.cooltechworks.views.WhatsappViewCompat;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
-import com.hendraanggrian.appcompat.widget.SocialEditText;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
@@ -34,8 +28,6 @@ import org.apache.commons.lang.StringUtils;
 import org.json.JSONException;
 
 import java.util.ArrayList;
-
-import timber.log.Timber;
 
 public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
 
@@ -109,7 +101,7 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
                              Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.activity_bottom_fragment_caption, container, false);
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(getContext()));
 
         String dummyText = v.getResources().getString(R.string.noteForNotification_general);
         // dummyText=dummyText;

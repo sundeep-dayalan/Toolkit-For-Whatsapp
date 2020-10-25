@@ -22,6 +22,7 @@ import com.ebanx.swipebtn.OnStateChangeListener;
 import com.ebanx.swipebtn.SwipeButton;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
 
 import java.util.List;
@@ -123,6 +124,7 @@ public class AppNotice {
         try {
             dialog.show();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             e.printStackTrace();
         }
     }

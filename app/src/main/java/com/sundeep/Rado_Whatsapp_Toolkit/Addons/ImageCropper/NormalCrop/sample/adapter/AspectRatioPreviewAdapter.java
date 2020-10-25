@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.AspectRatio;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.view.AspectRatioPreviewView;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.Arrays;
@@ -39,7 +39,7 @@ public class AspectRatioPreviewAdapter extends RecyclerView.Adapter<AspectRatioP
     public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
         View v = inflater.inflate(R.layout.crp_item_aspect_ratio, parent, false);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(v.getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(v.getContext()));
         return new ViewHolder(v);
     }
 

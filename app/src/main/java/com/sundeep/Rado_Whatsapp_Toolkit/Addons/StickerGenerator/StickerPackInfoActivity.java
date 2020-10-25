@@ -26,6 +26,7 @@ import android.widget.TextView;
 
 
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.FileNotFoundException;
 import java.io.InputStream;
@@ -60,6 +61,7 @@ public class StickerPackInfoActivity extends BaseActivity {
                 }
             }
         } catch (FileNotFoundException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             Log.e(TAG, "could not find the uri for the tray image:" + trayIconUriString);
         }
 

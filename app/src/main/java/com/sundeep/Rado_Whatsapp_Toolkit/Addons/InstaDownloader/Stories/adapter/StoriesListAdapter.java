@@ -1,6 +1,5 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.adapter;
 
-import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.os.Bundle;
@@ -13,14 +12,12 @@ import android.widget.LinearLayout;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.airbnb.lottie.LottieAnimationView;
 import com.bumptech.glide.Glide;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesOverview;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.OverviewDialog;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.constants.Constants_InstaDownloader;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
-import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.view.BoldTextView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.view.RegularTextView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
@@ -46,7 +43,7 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         this.userObjects = new ArrayList<>();
         this.mDisplayedValues = new ArrayList<>();
         this.context = context;
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
 
     }
 
@@ -79,7 +76,7 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder1, final int position) {
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(holder1.itemView.getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(holder1.itemView.getContext()));
 
         int viewType = getItemViewType(position);
 

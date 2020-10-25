@@ -5,7 +5,7 @@ import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 import android.util.Log;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 
 public class InternetConnectivityHelper {
 
@@ -13,7 +13,7 @@ public class InternetConnectivityHelper {
 
     public InternetConnectivityHelper(Context context){
         this.context=context;
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
     }
 
     public  boolean isOnline() {

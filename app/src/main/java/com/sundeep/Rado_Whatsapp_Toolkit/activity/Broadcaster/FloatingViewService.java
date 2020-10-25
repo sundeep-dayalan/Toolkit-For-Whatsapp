@@ -14,17 +14,15 @@ import android.os.IBinder;
 import android.os.StrictMode;
 import android.text.TextUtils;
 import android.view.Display;
-import android.view.DragEvent;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
@@ -72,7 +70,7 @@ public class FloatingViewService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         super.onCreate();
 
-            Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+            Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 
             //new code from rathish
             int screenWidth;

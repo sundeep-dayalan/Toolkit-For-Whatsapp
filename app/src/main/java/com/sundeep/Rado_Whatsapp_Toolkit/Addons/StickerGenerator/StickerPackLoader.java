@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.ImageUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.BuildConfig;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -74,6 +75,7 @@ class StickerPackLoader {
                 }
                 sticker.setSize(bytes.length);
             } catch (IOException | IllegalArgumentException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 throw new IllegalStateException("Asset file doesn't exist. pack: " + stickerPack.name + ", sticker: " + sticker.imageFileName, e);
             }
         }

@@ -5,7 +5,7 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.AsyncTask;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 /**
@@ -26,7 +26,7 @@ class LoadImageTask extends AsyncTask<Void, Void, Throwable> {
         this.uri = uri;
         this.desiredWidth = desiredWidth;
         this.desiredHeight = desiredHeight;
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
     }
 
     @Override

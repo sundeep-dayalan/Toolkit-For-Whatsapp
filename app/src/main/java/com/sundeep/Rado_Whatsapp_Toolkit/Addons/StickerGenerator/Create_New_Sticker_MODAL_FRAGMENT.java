@@ -22,9 +22,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -239,6 +241,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
            // System.out.println("ADD STATUS :"+JSON_Engine.addSticker("pack1","file80.png"));
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
             System.out.println("ERROR :"+"error in fetching file data");
         }
@@ -254,6 +257,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
           //  System.out.println("DATA :"+availableStickerPacks);
           //  System.out.println("DONE :");
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
 
@@ -297,6 +301,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
             is.close();
             json = new String(buffer, "UTF-8");
         } catch (IOException ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
             ex.printStackTrace();
             return null;
         }

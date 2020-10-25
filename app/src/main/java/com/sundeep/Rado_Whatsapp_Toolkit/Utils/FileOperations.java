@@ -1,4 +1,4 @@
-package com.sundeep.Rado_Whatsapp_Toolkit.filesoperations;
+package com.sundeep.Rado_Whatsapp_Toolkit.Utils;
 
 import android.content.Context;
 import android.content.Intent;
@@ -8,6 +8,7 @@ import android.os.Environment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.data.FilesData;
 
 import java.io.File;
@@ -49,7 +50,11 @@ public  class FileOperations {
             source = new FileInputStream(sourceFile).getChannel();
             destination = new FileOutputStream(destFile).getChannel();
             destination.transferFrom(source, 0, source.size());
-        } finally {
+        }
+        catch (Exception e){
+
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+        }finally {
             if (source != null) {
                 source.close();
             }
@@ -62,6 +67,7 @@ public  class FileOperations {
         try {
             new RecentGalleryRefresher().addToRecents(App.getAppContext(),destFile);
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
             e.printStackTrace();
         }
 

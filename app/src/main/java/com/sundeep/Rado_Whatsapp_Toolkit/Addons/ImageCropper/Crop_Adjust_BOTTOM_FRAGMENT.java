@@ -1,26 +1,22 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper;
 
 
-import android.content.Context;
 import android.content.DialogInterface;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.FreeHandCrop.FreeHandCropActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.FreeHandCrop.SomeView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.util.Objects;
@@ -57,7 +53,7 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
         View layoutOutView=v;
 
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(getContext()));
 
         if(EditImageActivity.previewForPhotoEditor)
         {

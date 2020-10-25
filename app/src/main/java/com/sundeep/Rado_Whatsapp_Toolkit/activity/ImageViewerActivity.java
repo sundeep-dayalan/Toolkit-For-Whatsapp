@@ -1,6 +1,5 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity;
 
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 
@@ -13,10 +12,10 @@ import android.widget.Toast;
 
 import com.github.chrisbanes.photoview.PhotoView;
 import com.squareup.picasso.Picasso;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
-import com.sundeep.Rado_Whatsapp_Toolkit.filesoperations.FileOperations;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.FileOperations;
 
 import java.io.File;
 import java.io.IOException;
@@ -32,7 +31,7 @@ public class ImageViewerActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.i_activity_image_viewer);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         getWindow().setStatusBarColor(ContextCompat.getColor(ImageViewerActivity.this, R.color.black));// set status background white
 
 

@@ -23,8 +23,10 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.BuildConfig;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 public abstract class AddStickerPackActivity extends BaseActivity {
     private static final int ADD_PACK = 200;
@@ -50,6 +52,7 @@ public abstract class AddStickerPackActivity extends BaseActivity {
                 Toast.makeText(this, R.string.add_pack_fail_prompt_update_whatsapp, Toast.LENGTH_LONG).show();
             }
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             Log.e(TAG, "error adding sticker pack to WhatsApp", e);
             Toast.makeText(this, R.string.add_pack_fail_prompt_update_whatsapp, Toast.LENGTH_LONG).show();
         }
@@ -75,6 +78,7 @@ public abstract class AddStickerPackActivity extends BaseActivity {
         try {
             startActivityForResult(intent, ADD_PACK);
         } catch (ActivityNotFoundException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             Toast.makeText(this, R.string.add_pack_fail_prompt_update_whatsapp, Toast.LENGTH_LONG).show();
         }
     }
@@ -85,6 +89,7 @@ public abstract class AddStickerPackActivity extends BaseActivity {
         try {
             startActivityForResult(Intent.createChooser(intent, getString(R.string.add_to_whatsapp)), ADD_PACK);
         } catch (ActivityNotFoundException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             Toast.makeText(this, R.string.add_pack_fail_prompt_update_whatsapp, Toast.LENGTH_LONG).show();
         }
     }
@@ -156,6 +161,7 @@ public abstract class AddStickerPackActivity extends BaseActivity {
             try {
                 startActivity(intent);
             } catch (ActivityNotFoundException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                 Toast.makeText(getActivity(), R.string.cannot_find_play_store, Toast.LENGTH_LONG).show();
             }
         }

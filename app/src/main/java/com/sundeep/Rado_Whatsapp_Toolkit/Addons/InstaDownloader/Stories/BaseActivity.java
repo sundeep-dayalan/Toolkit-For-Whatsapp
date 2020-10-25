@@ -3,22 +3,16 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories;
 import android.Manifest;
 import android.app.ProgressDialog;
 import android.content.Context;
-import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.ProgressBar;
-import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentActivity;
 
-import com.google.android.material.snackbar.Snackbar;
 import com.nabinbhandari.android.permissions.PermissionHandler;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.AppRater;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.CommonUtils;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
-import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 
 import java.util.ArrayList;
 
@@ -34,7 +28,7 @@ public class BaseActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         this.fragmentActivity = this;
         context = this;
 

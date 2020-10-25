@@ -2,10 +2,7 @@ package com.sundeep.Rado_Whatsapp_Toolkit.adapters;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
-import android.media.ThumbnailUtils;
-import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,11 +12,10 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import com.squareup.picasso.Picasso;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.io.File;
-import java.nio.file.Files;
 
 public class Grid_View_Adapter_for_Stories extends BaseAdapter {
 
@@ -31,7 +27,7 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
     public Grid_View_Adapter_for_Stories(Context context, String[] files) {
         this.context = context;
         this.FilesARR = files;
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
     }
 
     public View getView(int position, View convertView, ViewGroup parent) {

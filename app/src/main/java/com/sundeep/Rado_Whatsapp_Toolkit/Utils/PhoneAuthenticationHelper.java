@@ -11,9 +11,10 @@ import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentActivity;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Settings;
 
@@ -21,8 +22,6 @@ import org.json.JSONException;
 
 import java.io.IOException;
 import java.util.concurrent.Executor;
-
-import static android.app.Activity.RESULT_OK;
 
 public class PhoneAuthenticationHelper {
 
@@ -40,7 +39,7 @@ public class PhoneAuthenticationHelper {
 
         this.activity=activity;
         this.approachingClass=approachingClass;
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(activity.getApplicationContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(activity.getApplicationContext()));
 
         executor = ContextCompat.getMainExecutor(activity);
         biometricPrompt = new BiometricPrompt((FragmentActivity) activity,
@@ -74,17 +73,15 @@ public class PhoneAuthenticationHelper {
                 else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)){
                     try {
                         ((Settings)activity).updateMyFilesAuthSettings();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    } catch (JSONException e) {
+                    } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,activity);
                         e.printStackTrace();
                     }
                 } else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)){
                     try {
                         ((Settings)activity).updateMemoryManagerAuthSettings();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    } catch (JSONException e) {
+                    } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,activity);
                         e.printStackTrace();
                     }
                 }
@@ -146,17 +143,15 @@ public class PhoneAuthenticationHelper {
             else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)){
                 try {
                     ((Settings)activity).updateMyFilesAuthSettings();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                } catch (JSONException e) {
+                } catch (IOException | JSONException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,activity);
                     e.printStackTrace();
                 }
             } else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)){
                 try {
                     ((Settings)activity).updateMemoryManagerAuthSettings();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                } catch (JSONException e) {
+                } catch (IOException | JSONException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,activity);
                     e.printStackTrace();
                 }
             }

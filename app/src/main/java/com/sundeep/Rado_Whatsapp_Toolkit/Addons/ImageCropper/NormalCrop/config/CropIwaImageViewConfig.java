@@ -7,7 +7,7 @@ import android.util.AttributeSet;
 import androidx.annotation.FloatRange;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
@@ -37,7 +37,7 @@ public class CropIwaImageViewConfig {
 
     public static CropIwaImageViewConfig createFromAttributes(Context c, AttributeSet attrs) {
         CropIwaImageViewConfig config = createDefault();
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(c));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(c));
         if (attrs == null) {
             return config;
         }

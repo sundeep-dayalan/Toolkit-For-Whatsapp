@@ -68,7 +68,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.ViewType;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackDetailsActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackListActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
@@ -164,7 +164,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         setContentView(R.layout.pe_activity_edit_image);
         getWindow().setStatusBarColor(ContextCompat.getColor(EditImageActivity.this, R.color.black));// set status background white
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         initViews();
 
      //   handleIntentImage(mPhotoEditorView.getSource());

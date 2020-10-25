@@ -1,6 +1,8 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Utils;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.File;
 
@@ -54,6 +56,7 @@ public class FileUtils {
                     try {
                         fileOrFolder.mkdir();
                     } catch (Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                         e.printStackTrace();
                     }
                 }
@@ -61,12 +64,14 @@ public class FileUtils {
                     try {
                         fileOrFolder.createNewFile();
                     } catch (Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                         e.printStackTrace();
                     }
                 }
 
             }
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
     }

@@ -18,7 +18,7 @@ import android.widget.Toast;
 import androidx.core.content.FileProvider;
 
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.BroadcasterSettings;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.FloatingViewService;
@@ -53,7 +53,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         this._isUrlArrayNull=isUrlArrayNull;
         _intentUrlArray=intentUrlArray;
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(_context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(_context));
     }
 
     @Override

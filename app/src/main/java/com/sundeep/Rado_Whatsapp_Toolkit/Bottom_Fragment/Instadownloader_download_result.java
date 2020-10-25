@@ -1,7 +1,5 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.DialogInterface;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -16,8 +14,9 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.apache.commons.lang.StringEscapeUtils;
 
@@ -51,7 +50,7 @@ public class Instadownloader_download_result extends BottomSheetDialogFragment {
         View v = inflater.inflate(R.layout.activity_instadownloader_download_result, container, false);
         View layoutOutView=v;
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(v.getContext()));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(v.getContext()));
         customFont = Typeface.createFromAsset(getContext().getAssets(),  "fonts/GOTHICB.TTF");
         customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_bold.ttf");
         customFont_M= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
@@ -117,6 +116,7 @@ public class Instadownloader_download_result extends BottomSheetDialogFragment {
                 duration_tv.setText(((Insta_Downloader)getContext()).getDuration(path));
             }
             catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
                 System.out.println("Error geting duration: "+e);
                 dismiss();
                 ((Insta_Downloader)getContext()).showErrorDiolog();

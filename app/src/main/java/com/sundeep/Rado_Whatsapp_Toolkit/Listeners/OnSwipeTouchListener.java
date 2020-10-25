@@ -8,6 +8,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnTouchListener;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
+
 public class OnSwipeTouchListener implements OnTouchListener {
 
     private final GestureDetector gestureDetector;
@@ -68,6 +71,7 @@ public class OnSwipeTouchListener implements OnTouchListener {
                     result = true;
                 }
             } catch (Exception exception) {
+                CrashReport.convertAndWriteExceptionToCrashReport(exception, App.getAppContext());
                 exception.printStackTrace();
             }
             return result;

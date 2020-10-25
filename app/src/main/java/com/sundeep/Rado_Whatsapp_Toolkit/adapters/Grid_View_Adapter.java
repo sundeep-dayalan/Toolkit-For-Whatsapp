@@ -12,11 +12,8 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.bumptech.glide.Glide;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
-
-import java.io.File;
 
 public class Grid_View_Adapter  extends BaseAdapter {
 
@@ -30,7 +27,7 @@ public class Grid_View_Adapter  extends BaseAdapter {
     public Grid_View_Adapter(Context context, String[] files) {
         this.context = context;
         this.FilesARR = files;
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(context));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
     }
 
     public View getView(int position, View convertView, ViewGroup parent) {

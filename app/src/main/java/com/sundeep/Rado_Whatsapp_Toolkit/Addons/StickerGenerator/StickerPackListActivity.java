@@ -34,6 +34,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Const
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.StickerPacksManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.wang.avi.AVLoadingIndicatorView;
 
@@ -143,6 +144,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
                     try {
                         stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
                     } catch (IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -202,6 +204,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
                     try {
                         stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
                     } catch (IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -220,6 +223,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
                 }
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
                 System.out.println("ERROR :"+"error in fetching file data");
             }
@@ -238,6 +242,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
             try {
                 stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
             //System.out.println("DATA"+Arrays.deepToString(stickerPackList.toArray()));
@@ -306,6 +311,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
             try {
                 stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
             //System.out.println("DATA"+Arrays.deepToString(stickerPackList.toArray()));
@@ -336,6 +342,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
             try {
                 packRecyclerView.smoothScrollToPosition(Objects.requireNonNull(packRecyclerView.getAdapter()).getItemCount()-1);
             } catch(Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
         }

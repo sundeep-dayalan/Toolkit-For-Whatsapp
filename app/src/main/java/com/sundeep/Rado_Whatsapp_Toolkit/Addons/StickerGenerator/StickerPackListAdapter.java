@@ -37,6 +37,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.FileUtils
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.ImageUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONException;
 
@@ -114,6 +115,7 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
 
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
 
                 e.printStackTrace();
             }
@@ -141,9 +143,8 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
                         try {
                             JSON_Engine.deleteStickerPack(pack.identifier);
                             ((StickerPackListActivity)context).updateStickerList();
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        } catch (IOException e) {
+                        } catch (JSONException | IOException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                             e.printStackTrace();
                         }
 

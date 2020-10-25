@@ -27,7 +27,7 @@ import android.widget.Toast;
 import android.widget.VideoView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
-import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
@@ -92,12 +92,12 @@ public class Broadcast_Viewer extends AppCompatActivity {
         setContentView(R.layout.activity_broadcast__viewer);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 
         initViews();
 
 //        Thread t = Thread.currentThread();
-//        t.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(getApplicationContext()));
+//        t.setDefaultUncaughtExceptionHandler(new CrashReportListener(getApplicationContext()));
 
          intent = getIntent();
         MODE = intent.getStringExtra("mode");

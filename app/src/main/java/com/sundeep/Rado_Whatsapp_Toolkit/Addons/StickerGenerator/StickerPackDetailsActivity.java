@@ -36,6 +36,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.ImageUtil
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.StickerPacksManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.wang.avi.AVLoadingIndicatorView;
 
 import org.json.JSONException;
@@ -132,12 +133,10 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
                 addStickerToJSON(timeStamp);
                 addStickerToFILE(imageUri,timeStamp);
                 JSON_Engine.updateImageVersion(identifier_data);
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (JSONException e) {
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
-
 
 
             if(JSON_Engine.getJsonFile_Availability()){
@@ -145,6 +144,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
                 try {
                     stickerPackList_Async = StickerPacksManager.getStickerPacks(getApplicationContext());
                 } catch (IOException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -287,6 +287,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
             try {
                 stickerPackList_Async = StickerPacksManager.getStickerPacks(getApplicationContext());
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
