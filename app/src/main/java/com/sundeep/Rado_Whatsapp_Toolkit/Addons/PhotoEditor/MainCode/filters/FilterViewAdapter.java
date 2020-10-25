@@ -21,6 +21,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageAc
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.PhotoFilter;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -101,6 +102,7 @@ public class FilterViewAdapter extends RecyclerView.Adapter<FilterViewAdapter.Vi
             istr = assetManager.open(strName);
             return BitmapFactory.decodeStream(istr);
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             e.printStackTrace();
             return null;
         }

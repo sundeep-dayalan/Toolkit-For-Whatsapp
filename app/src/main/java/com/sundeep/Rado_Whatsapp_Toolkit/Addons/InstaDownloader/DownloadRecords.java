@@ -2,7 +2,9 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader;
 
 import android.util.Log;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -59,6 +61,7 @@ public class DownloadRecords {
             is.close();
             json = new String(buffer, "UTF-8");
         } catch (IOException ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
             ex.printStackTrace();
             return null;
         }
@@ -296,6 +299,7 @@ public class DownloadRecords {
             JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
             date = Whole_obj.getString("lastlogin");
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
 

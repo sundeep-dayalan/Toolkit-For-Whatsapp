@@ -5,6 +5,7 @@ import android.widget.Filter;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.fragments.StoriesFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -44,6 +45,7 @@ public class SearchDataHelper {
                 try {
                     Thread.sleep(simulatedDelay);
                 } catch (InterruptedException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                     e.printStackTrace();
                 }
 

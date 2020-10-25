@@ -2,6 +2,9 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils;
 
 import android.text.Html;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -83,6 +86,7 @@ public class HtmlParser {
 
 
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                     e.printStackTrace();
                 }
 
@@ -133,6 +137,7 @@ public class HtmlParser {
                             }
                         }
                     } catch (Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                         e.printStackTrace();
                     }
 
@@ -152,6 +157,7 @@ public class HtmlParser {
 
 
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                     e.printStackTrace();
                 }
 
@@ -223,6 +229,7 @@ public class HtmlParser {
 
 
                 } catch (JSONException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                     e.printStackTrace();
                 }
 

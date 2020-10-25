@@ -74,6 +74,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ImageViewerActivity;
@@ -209,14 +210,18 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         setContentView(R.layout.insta_downloader);
         Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
-        setTheme();
-        initViews();
-        createDirectory();
+        try {
+            setTheme();
+            initViews();
+            createDirectory();
 
 
-
-        ValidateAndStartBgProcess bgProcess = new ValidateAndStartBgProcess();
-        bgProcess.execute();
+            ValidateAndStartBgProcess bgProcess = new ValidateAndStartBgProcess();
+            bgProcess.execute();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            e.printStackTrace();
+        }
 
 
     }//on create
@@ -284,6 +289,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     }
 
                 } catch (ParseException | JSONException | IOException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -306,6 +312,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                 }
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -327,9 +334,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     logoutUser();
                 }
 
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (JSONException e) {
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -359,9 +365,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                             updateRecords updateRecords = new updateRecords();
                             updateRecords.execute();
                         }
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    } catch (JSONException e) {
+                    } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -555,10 +560,12 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         SearchDataHelper.userNames.clear();
                         SearchDataHelper.userObjects.clear();
                     } catch (Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
 
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                 }
             }
@@ -694,6 +701,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             try {
                 DownloadRecords.new_addRecords(link_edit_text.getText().toString(), outPutFiles, profilePicUrl, username, description);
             } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
                 showErrorDiolog();
                 System.out.println("Error in addding records: " + e);
@@ -729,6 +737,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     details.execute();
                     showPasteURLLayout(false);
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     System.out.println("Error while initiating Already Downloaded: " + e);
                     showErrorDiolog();
                     e.printStackTrace();
@@ -745,6 +754,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 try {
                     downloadVideo(link_edit_text.getText().toString());
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     System.out.println("Error while initiating Download: " + e);
                     showErrorDiolog();
                     e.printStackTrace();
@@ -770,6 +780,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             download_button.setVisibility(View.GONE);
             download();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             System.out.println("Error while Downloading: " + e);
             showErrorDiolog();
             e.printStackTrace();
@@ -895,9 +906,12 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             }
 
 
-        } catch (IllegalStateException ignore) {
+        } catch (IllegalStateException e) {
+            e.printStackTrace();
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -922,7 +936,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         } catch (IllegalStateException ignored) {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(ignored,getApplicationContext());
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -1053,6 +1069,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             SearchDataHelper.userNames.clear();
             SearchDataHelper.userObjects.clear();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -1081,6 +1098,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     try {
                         startActivity(likeIng);
                     } catch (ActivityNotFoundException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         startActivity(new Intent(Intent.ACTION_VIEW,
                                 Uri.parse(intentURL)));
 
@@ -1185,6 +1203,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     result = buildResultString(httpConn);
                     validLink_runtimeValidation = true;
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     System.out.println("Error with link: " + e);
                     validLink_runtimeValidation = false;
 
@@ -1221,6 +1240,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 try {
                     isFollowing = new HtmlParser().getIsFollowing(html);
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                     throw new InvalidParameterException("getIsFollowing method exception");
                 }
@@ -1260,6 +1280,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         array=new HtmlParser().getMediaData(html);
                         downloadImagesInArrayList(array);
                     } catch (Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                         showErrorDiolog();
                         throw new InvalidParameterException("getMediaData method exception");
@@ -1301,6 +1322,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 Log.e("Error", Log.getStackTraceString(e));
             }
 
@@ -1424,11 +1446,13 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     try {
                         new RecentGalleryRefresher().addToRecents(getApplicationContext(),file);
                     } catch (Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
 
 
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                 }
             }  //For loop end
@@ -1497,16 +1521,14 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 if (DownloadRecords.getJsonFile_Availability()) {
                     try {
                         DownloadRecords.new_updateRecords();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    } catch (JSONException e) {
+                    } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
                         e.printStackTrace();
                     }
 
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (JSONException e) {
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
                 e.printStackTrace();
             }
             return null;
@@ -1550,18 +1572,19 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         details = DownloadRecords.getUrlDetails(link_edit_text.getText().toString());
                         // DownloadRecords.addRecords("testurl2","testpath2");
                     } catch (IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                         showErrorDiolog();
                     } catch (JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                         showErrorDiolog();
                         System.out.println("Erro getting url details");
                     }
 
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (JSONException e) {
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
             return null;
@@ -1587,6 +1610,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 videoDownloadComplete(FilePath);
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
                 System.out.println("Error in fetched details from JSON: " + e);
                 showErrorDiolog();
@@ -1684,15 +1708,15 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         user_details = DownloadRecords.getUserDetails();
                         // DownloadRecords.addRecords("testurl2","testpath2");
                     } catch (JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                         System.out.println("Erro getting user details");
                         showErrorDiolog();
                     }
 
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (JSONException e) {
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
             return null;
@@ -1740,15 +1764,15 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         DownloadRecords.addUserDetails(username, profilePicURL);
 
                     } catch (JSONException | IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                         System.out.println("Erro adding user details");
                         showErrorDiolog();
                     }
 
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (JSONException e) {
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
             return null;
@@ -1787,6 +1811,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     .setTransitionStyle(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
                     .commit();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
             hidePreloader(false);
         }
@@ -1816,6 +1841,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 HttpEntity httpEntity = response.getEntity();
                 return EntityUtils.toString(httpEntity);
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
             return null;
@@ -1913,6 +1939,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                                     populateStoryFragment.execute(new StoriesFragment());
 
                                 } catch (Exception e) {
+                                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                                     e.printStackTrace();
                                 }
                             }
@@ -1922,6 +1949,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
                 } catch (JSONException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -2237,8 +2265,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         .setTransitionStyle(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
                         .commit();
             } catch (IllegalStateException ignore) {
+                CrashReport.convertAndWriteExceptionToCrashReport(ignore,getApplicationContext());
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
                 hidePreloader(false);
             }

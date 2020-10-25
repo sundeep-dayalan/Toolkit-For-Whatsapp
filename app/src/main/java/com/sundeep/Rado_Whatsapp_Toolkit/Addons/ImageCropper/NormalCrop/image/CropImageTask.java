@@ -11,6 +11,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.config.C
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.shape.CropIwaShapeMask;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.CropIwaUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -88,6 +89,7 @@ class CropImageTask extends AsyncTask<Void, Void, Throwable> {
             bitmap.recycle();
             cropped.recycle();
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             return e;
         }
         return null;
@@ -95,10 +97,16 @@ class CropImageTask extends AsyncTask<Void, Void, Throwable> {
 
     @Override
     protected void onPostExecute(Throwable throwable) {
-        if (throwable == null) {
-            CropIwaResultReceiver.onCropCompleted(context, saveConfig.getDstUri());
-        } else {
-            CropIwaResultReceiver.onCropFailed(context, throwable);
+        try {
+            if (throwable == null) {
+                CropIwaResultReceiver.onCropCompleted(context, saveConfig.getDstUri());
+            } else {
+                CropIwaResultReceiver.onCropFailed(context, throwable);
+            }
+        } catch (Exception e) {
+
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            e.printStackTrace();
         }
     }
 }

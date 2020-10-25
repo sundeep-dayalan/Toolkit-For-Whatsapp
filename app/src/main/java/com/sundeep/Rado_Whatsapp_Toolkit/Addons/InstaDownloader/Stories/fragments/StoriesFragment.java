@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.adapter.StoriesListAdapter;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
@@ -27,6 +28,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -101,6 +103,7 @@ public class StoriesFragment extends Fragment {
                 userObjectListForSearching.addAll(userObjectListCopy);
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                 e.printStackTrace();
                 System.out.println("hidePreloader1");
                 ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(false);
@@ -118,6 +121,7 @@ public class StoriesFragment extends Fragment {
                 try {
                     ((Insta_Downloader) Objects.requireNonNull(getContext())).noRecentStories();
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                     e.printStackTrace();
                 }
 
@@ -136,6 +140,7 @@ public class StoriesFragment extends Fragment {
                     }
 
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                     e.printStackTrace();
                 }
             }
@@ -181,6 +186,7 @@ public class StoriesFragment extends Fragment {
         try {
             loadStories();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             System.out.println("hidePreloader3");
             ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(false);
             e.printStackTrace();
@@ -209,6 +215,7 @@ public class StoriesFragment extends Fragment {
         try {
             loadStories();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             System.out.println("hidePreloader4");
             ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(false);
             e.printStackTrace();

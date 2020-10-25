@@ -33,6 +33,9 @@ import android.media.ExifInterface;
 import android.text.TextUtils;
 import android.util.Log;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -416,6 +419,7 @@ public class ImageHeaderParser {
             newExif.saveAttributes();
 
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             Log.d(TAG, e.getMessage());
         }
     }

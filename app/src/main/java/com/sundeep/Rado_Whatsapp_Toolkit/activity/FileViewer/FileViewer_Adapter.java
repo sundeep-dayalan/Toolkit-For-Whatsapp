@@ -23,6 +23,7 @@ import com.jsibbold.zoomage.ZoomageView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.File;
 import java.io.UnsupportedEncodingException;
@@ -119,6 +120,7 @@ public class FileViewer_Adapter extends PagerAdapter {
                 String arr[]=UriString.split("/");
                 fileName=arr[arr.length-1];
             }catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
                 fileName="Unsupported File Format";
             }
@@ -227,6 +229,7 @@ public class FileViewer_Adapter extends PagerAdapter {
 
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                 e.printStackTrace();
             }
 
@@ -370,13 +373,6 @@ public class FileViewer_Adapter extends PagerAdapter {
             play_button.setVisibility(View.GONE);
 
 
-
-            try{
-
-            }catch (Exception e)
-            {
-                e.printStackTrace();
-            }
         }
 
 
@@ -462,6 +458,7 @@ public class FileViewer_Adapter extends PagerAdapter {
         try {
             name = URLDecoder.decode(name, "UTF-8");
         } catch (UnsupportedEncodingException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             // TODO Auto-generated catch block
             e.printStackTrace();
         }

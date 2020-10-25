@@ -53,14 +53,12 @@ public class WhatsappStories extends AppCompatActivity {
     private static ArrayList<File> savedFilesImages = new ArrayList<>();
     private static ArrayList<File> savedFilesVideos = new ArrayList<>();
 
-    TextView grid_icon,list_icon;
+    TextView grid_icon, list_icon;
 
-    String iconDimValue="0.5";
-    String iconNonDimValue="1";
+    String iconDimValue = "0.5";
+    String iconNonDimValue = "1";
 
-    Boolean inGridView=false,inVideoTab=false,inRecentStoriesPage;
-
-
+    Boolean inGridView = false, inVideoTab = false, inRecentStoriesPage;
 
 
     @Override
@@ -69,22 +67,22 @@ public class WhatsappStories extends AppCompatActivity {
 
         Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
-        try
-        {
+        try {
             this.getSupportActionBar().hide();
+        } catch (NullPointerException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
         }
-        catch (NullPointerException e){}
         setContentView(R.layout.st_activity_saved_stories);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
-        header=findViewById(R.id.header_text);
+        customFont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+        header = findViewById(R.id.header_text);
         header.setTypeface(customFont);
-        container=findViewById(R.id.container);
-        grid_icon=findViewById(R.id.grid_icon);
-        list_icon=findViewById(R.id.list_icon);
+        container = findViewById(R.id.container);
+        grid_icon = findViewById(R.id.grid_icon);
+        list_icon = findViewById(R.id.list_icon);
         list_icon.setAlpha(Float.parseFloat(iconDimValue));  //default activity
 
-        gridView=findViewById(R.id.gridView);
+        gridView = findViewById(R.id.gridView);
         gridView.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent event) {
@@ -95,29 +93,21 @@ public class WhatsappStories extends AppCompatActivity {
 
         detector = new GestureDetectorCompat(this, new MyGestureListener());
 
-        AsyncTask_Get_files asyncTask=new AsyncTask_Get_files();
+        AsyncTask_Get_files asyncTask = new AsyncTask_Get_files();
         asyncTask.execute();
 
 
-
-
-
-
-
-
-
-
-        Toolbar toolbar =  findViewById(R.id.toolbar);
+        Toolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setVisibility(View.GONE);
 
-        if(FilesData.getRecentOrSaved().equals("recent")) {
+        if (FilesData.getRecentOrSaved().equals("recent")) {
             toolbar.setTitle(getString(R.string.title_activity_recent_stories));
             header.setText("RECENT STATUS");
-            inRecentStoriesPage=true;
-        }else{
+            inRecentStoriesPage = true;
+        } else {
             toolbar.setTitle(getString(R.string.title_activity_saved_stories));
             header.setText("SAVED STATUS");
-            inRecentStoriesPage=false;
+            inRecentStoriesPage = false;
         }
         setSupportActionBar(toolbar);
 
@@ -131,23 +121,17 @@ public class WhatsappStories extends AppCompatActivity {
         SectionsPagerAdapter mSectionsPagerAdapter = new SectionsPagerAdapter(getSupportFragmentManager());
 
         // Set up the ViewPager with the sections adapter.
-        ViewPager mViewPager =  findViewById(R.id.container);
+        ViewPager mViewPager = findViewById(R.id.container);
         mViewPager.setAdapter(mSectionsPagerAdapter);
 
-        tabLayout =  findViewById(R.id.tabs);
+        tabLayout = findViewById(R.id.tabs);
         tabLayout.setVisibility(View.GONE);
 
         mViewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
         tabLayout.addOnTabSelectedListener(new TabLayout.ViewPagerOnTabSelectedListener(mViewPager));
 
 
-
-
-
     }
-
-
-
 
 
     @Override
@@ -157,79 +141,63 @@ public class WhatsappStories extends AppCompatActivity {
     }
 
     public void openImageTab(View view) {
-        inVideoTab=false;
-       // Toast.makeText(getApplicationContext(),"CLICKED"+inGridView,Toast.LENGTH_SHORT).show();
-        if(inGridView)
-        {
-            if(inRecentStoriesPage)
-            {
-                if(!inVideoTab)
-                {
-                   // Toast.makeText(getApplicationContext(),"Opening images",Toast.LENGTH_SHORT).show();
+        inVideoTab = false;
+        // Toast.makeText(getApplicationContext(),"CLICKED"+inGridView,Toast.LENGTH_SHORT).show();
+        if (inGridView) {
+            if (inRecentStoriesPage) {
+                if (!inVideoTab) {
+                    // Toast.makeText(getApplicationContext(),"Opening images",Toast.LENGTH_SHORT).show();
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppImagesArr));
                     tabLayout.getTabAt(0).select();
-                }
-                else {
-                  //  Toast.makeText(getApplicationContext(),"Opening videos",Toast.LENGTH_SHORT).show();
+                } else {
+                    //  Toast.makeText(getApplicationContext(),"Opening videos",Toast.LENGTH_SHORT).show();
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppVidoesArr));
                     tabLayout.getTabAt(1).select();
                 }
-            }
-            else{
-                if(inVideoTab)
-                {
+            } else {
+                if (inVideoTab) {
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedImagesArr));
                     tabLayout.getTabAt(0).select();
-                }
-                else {
+                } else {
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedVideosArr));
                     tabLayout.getTabAt(1).select();
                 }
             }
 
-        }
-        else {
+        } else {
             tabLayout.getTabAt(0).select();
-            inVideoTab=false;
+            inVideoTab = false;
         }
 
     }
 
     public void openVideoTab(View view) {
-        inVideoTab=true;
-       // Toast.makeText(getApplicationContext(),"CLICKED"+inGridView,Toast.LENGTH_SHORT).show();
-        if(inGridView)
-        {
-            if(inRecentStoriesPage)
-            {
-                if(!inVideoTab)
-                {
+        inVideoTab = true;
+        // Toast.makeText(getApplicationContext(),"CLICKED"+inGridView,Toast.LENGTH_SHORT).show();
+        if (inGridView) {
+            if (inRecentStoriesPage) {
+                if (!inVideoTab) {
                     //Toast.makeText(getApplicationContext(),"Opening images",Toast.LENGTH_SHORT).show();
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppImagesArr));
                     tabLayout.getTabAt(0).select();
-                }
-                else {
+                } else {
                     //Toast.makeText(getApplicationContext(),"Opening videos",Toast.LENGTH_SHORT).show();
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppVidoesArr));
                     tabLayout.getTabAt(1).select();
                 }
-            }
-            else{
-                if(inVideoTab)
-                {
+            } else {
+                if (inVideoTab) {
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedImagesArr));
                     tabLayout.getTabAt(0).select();
-                }
-                else {
+                } else {
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedVideosArr));
                     tabLayout.getTabAt(1).select();
                 }
             }
 
-        }
-        else {
+        } else {
             tabLayout.getTabAt(1).select();
-            inVideoTab=true;
+            inVideoTab = true;
         }
 
 
@@ -237,7 +205,7 @@ public class WhatsappStories extends AppCompatActivity {
 
     public void goBack(View view) {
         //super.onBackPressed();  to stop back animation
-        new ActivityTransitionStyle().animateAndMakeTransition(this,HomeActivity.class);
+        new ActivityTransitionStyle().animateAndMakeTransition(this, HomeActivity.class);
     }
 
     public void openGridView(View view) {
@@ -245,34 +213,26 @@ public class WhatsappStories extends AppCompatActivity {
         list_icon.setAlpha(Float.parseFloat(iconNonDimValue));
         grid_icon.setAlpha(Float.parseFloat(iconDimValue));
 
-        inGridView=true;
+        inGridView = true;
         gridView.setVisibility(View.VISIBLE);
         container.setVisibility(View.GONE);
 
-        if(inRecentStoriesPage)
-        {
-            if(tabLayout.getSelectedTabPosition()==0)
-            {
+        if (inRecentStoriesPage) {
+            if (tabLayout.getSelectedTabPosition() == 0) {
                 gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppImagesArr));
-                inVideoTab=false;
-            }
-            else
-            {
+                inVideoTab = false;
+            } else {
                 gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppVidoesArr));
-                inVideoTab=true;
+                inVideoTab = true;
 
             }
-        }
-        else {
-            if(tabLayout.getSelectedTabPosition()==0)
-            {
+        } else {
+            if (tabLayout.getSelectedTabPosition() == 0) {
                 gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedImagesArr));
-                inVideoTab=false;
-            }
-            else
-            {
+                inVideoTab = false;
+            } else {
                 gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedVideosArr));
-                inVideoTab=true;
+                inVideoTab = true;
 
             }
         }
@@ -285,7 +245,7 @@ public class WhatsappStories extends AppCompatActivity {
         grid_icon.setAlpha(Float.parseFloat(iconNonDimValue));
         list_icon.setAlpha(Float.parseFloat(iconDimValue));
 
-        inGridView=false;
+        inGridView = false;
         gridView.setVisibility(View.GONE);
         container.setVisibility(View.VISIBLE);
     }
@@ -298,9 +258,8 @@ public class WhatsappStories extends AppCompatActivity {
     public class SectionsPagerAdapter extends FragmentPagerAdapter {
 
 
-        private final List<Fragment>fragments = new ArrayList<>();
-        private final List<String>fragmentNames = new ArrayList<>();
-
+        private final List<Fragment> fragments = new ArrayList<>();
+        private final List<String> fragmentNames = new ArrayList<>();
 
 
         public SectionsPagerAdapter(FragmentManager fm) {
@@ -335,29 +294,28 @@ public class WhatsappStories extends AppCompatActivity {
 
 
     @Override
-    public void onBackPressed()
-    {
+    public void onBackPressed() {
 //        Intent in=new Intent(WhatsappStories.this,HomeActivity.class);
 //        startActivity(in);
-        new ActivityTransitionStyle().animateAndMakeTransition(this,HomeActivity.class);
+        new ActivityTransitionStyle().animateAndMakeTransition(this, HomeActivity.class);
         //super.onBackPressed();
     }
 
-    public static int removeDuplicates(String arr[]){
-        int n=arr.length;
-        if (n==0 || n==1){
+    public static int removeDuplicates(String arr[]) {
+        int n = arr.length;
+        if (n == 0 || n == 1) {
             return n;
         }
         String[] temp = new String[n];
         int j = 0;
-        for (int i=0; i<n-1; i++){
-            if (arr[i] != arr[i+1]){
+        for (int i = 0; i < n - 1; i++) {
+            if (arr[i] != arr[i + 1]) {
                 temp[j++] = arr[i];
             }
         }
-        temp[j++] = arr[n-1];
+        temp[j++] = arr[n - 1];
         // Changing original array
-        for (int i=0; i<j; i++){
+        for (int i = 0; i < j; i++) {
             arr[i] = temp[i];
         }
         return j;
@@ -376,41 +334,36 @@ public class WhatsappStories extends AppCompatActivity {
 //            FilesData.scrapWhatsAppFiles();
 //            FilesData.scrapSavedFiles();
 
-            whatsAppFilesImages=FilesData.getWhatsAppFilesImages();
-            whatsAppFilesVideos=FilesData.getWhatsAppFilesVideos();
-            savedFilesImages=FilesData.getSavedFilesImages();
-            savedFilesVideos=FilesData.getSavedFilesVideos();
+            whatsAppFilesImages = FilesData.getWhatsAppFilesImages();
+            whatsAppFilesVideos = FilesData.getWhatsAppFilesVideos();
+            savedFilesImages = FilesData.getSavedFilesImages();
+            savedFilesVideos = FilesData.getSavedFilesVideos();
 
 
-             WhatsAppImagesArr=new String[whatsAppFilesImages.size()];
-             WhatsAppVidoesArr=new String[whatsAppFilesVideos.size()];
-            SavedImagesArr=new String[savedFilesImages.size()];
-            SavedVideosArr=new String[savedFilesVideos.size()];
+            WhatsAppImagesArr = new String[whatsAppFilesImages.size()];
+            WhatsAppVidoesArr = new String[whatsAppFilesVideos.size()];
+            SavedImagesArr = new String[savedFilesImages.size()];
+            SavedVideosArr = new String[savedFilesVideos.size()];
 
-            for (int i=0;i<whatsAppFilesImages.size();i++)
-            {
+            for (int i = 0; i < whatsAppFilesImages.size(); i++) {
 
-                WhatsAppImagesArr[i]=whatsAppFilesImages.get(i).getAbsolutePath();
+                WhatsAppImagesArr[i] = whatsAppFilesImages.get(i).getAbsolutePath();
             }
 
-            for (int i=0;i<whatsAppFilesVideos.size();i++)
-            {
+            for (int i = 0; i < whatsAppFilesVideos.size(); i++) {
 
-                WhatsAppVidoesArr[i]=whatsAppFilesVideos.get(i).getAbsolutePath();
+                WhatsAppVidoesArr[i] = whatsAppFilesVideos.get(i).getAbsolutePath();
             }
 
-            for (int i=0;i<savedFilesImages.size();i++)
-            {
+            for (int i = 0; i < savedFilesImages.size(); i++) {
 
-                SavedImagesArr[i]=savedFilesImages.get(i).getAbsolutePath();
+                SavedImagesArr[i] = savedFilesImages.get(i).getAbsolutePath();
             }
 
-            for (int i=0;i<savedFilesVideos.size();i++)
-            {
+            for (int i = 0; i < savedFilesVideos.size(); i++) {
 
-                SavedVideosArr[i]=savedFilesVideos.get(i).getAbsolutePath();
+                SavedVideosArr[i] = savedFilesVideos.get(i).getAbsolutePath();
             }
-
 
 
             return null;
@@ -427,37 +380,29 @@ public class WhatsappStories extends AppCompatActivity {
                 public void onItemClick(AdapterView<?> parent, View v,
                                         int position, long id) {
 
-                    TextView path_TV=v.findViewById(R.id.path);
+                    TextView path_TV = v.findViewById(R.id.path);
 
-                    if(inRecentStoriesPage)
-                    {
-                        if(tabLayout.getSelectedTabPosition()==0)
-                        {
+                    if (inRecentStoriesPage) {
+                        if (tabLayout.getSelectedTabPosition() == 0) {
                             Intent i = new Intent(WhatsappStories.this, ImageViewerActivity.class);
-                            i.putExtra("path",path_TV.getText().toString());
+                            i.putExtra("path", path_TV.getText().toString());
                             startActivity(i);
-                        }
-                        else
-                        {
+                        } else {
                             Intent i = new Intent(WhatsappStories.this, VideoViewerActivity.class);
-                            i.putExtra("position",position);
-                            i.putExtra("path",path_TV.getText().toString());
+                            i.putExtra("position", position);
+                            i.putExtra("path", path_TV.getText().toString());
                             startActivity(i);
 
                         }
-                    }
-                    else {
-                        if(tabLayout.getSelectedTabPosition()==0)
-                        {
+                    } else {
+                        if (tabLayout.getSelectedTabPosition() == 0) {
                             Intent i = new Intent(WhatsappStories.this, ImageViewerActivity.class);
-                            i.putExtra("path",path_TV.getText().toString());
+                            i.putExtra("path", path_TV.getText().toString());
                             startActivity(i);
-                        }
-                        else
-                        {
+                        } else {
                             Intent i = new Intent(WhatsappStories.this, VideoViewerActivity.class);
-                            i.putExtra("position",position);
-                            i.putExtra("path",path_TV.getText().toString());
+                            i.putExtra("position", position);
+                            i.putExtra("path", path_TV.getText().toString());
                             startActivity(i);
 
                         }
@@ -508,89 +453,73 @@ public class WhatsappStories extends AppCompatActivity {
     }
 
     private void onSwipeLeft() {
-      //  Toast.makeText(getApplicationContext(),"LEFT",Toast.LENGTH_SHORT).show();
-        inVideoTab=true;
+        //  Toast.makeText(getApplicationContext(),"LEFT",Toast.LENGTH_SHORT).show();
+        inVideoTab = true;
         // Toast.makeText(getApplicationContext(),"CLICKED"+inGridView,Toast.LENGTH_SHORT).show();
-        if(inGridView)
-        {
-            if(inRecentStoriesPage)
-            {
-                if(!inVideoTab)
-                {
+        if (inGridView) {
+            if (inRecentStoriesPage) {
+                if (!inVideoTab) {
                     //Toast.makeText(getApplicationContext(),"Opening images",Toast.LENGTH_SHORT).show();
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppImagesArr));
                     tabLayout.getTabAt(0).select();
-                }
-                else {
+                } else {
                     //Toast.makeText(getApplicationContext(),"Opening videos",Toast.LENGTH_SHORT).show();
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppVidoesArr));
                     tabLayout.getTabAt(1).select();
                 }
-            }
-            else{
-                if(inVideoTab)
-                {
+            } else {
+                if (inVideoTab) {
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedImagesArr));
                     tabLayout.getTabAt(0).select();
-                }
-                else {
+                } else {
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedVideosArr));
                     tabLayout.getTabAt(1).select();
                 }
             }
 
-        }
-        else {
+        } else {
             tabLayout.getTabAt(1).select();
-            inVideoTab=true;
+            inVideoTab = true;
         }
 
     }
 
     private void onSwipeRight() {
-      //  Toast.makeText(getApplicationContext(),"RIGHT",Toast.LENGTH_SHORT).show();
-        inVideoTab=false;
+        //  Toast.makeText(getApplicationContext(),"RIGHT",Toast.LENGTH_SHORT).show();
+        inVideoTab = false;
         // Toast.makeText(getApplicationContext(),"CLICKED"+inGridView,Toast.LENGTH_SHORT).show();
-        if(inGridView)
-        {
-            if(inRecentStoriesPage)
-            {
-                if(!inVideoTab)
-                {
+        if (inGridView) {
+            if (inRecentStoriesPage) {
+                if (!inVideoTab) {
                     // Toast.makeText(getApplicationContext(),"Opening images",Toast.LENGTH_SHORT).show();
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppImagesArr));
                     tabLayout.getTabAt(0).select();
-                }
-                else {
+                } else {
                     //  Toast.makeText(getApplicationContext(),"Opening videos",Toast.LENGTH_SHORT).show();
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, WhatsAppVidoesArr));
                     tabLayout.getTabAt(1).select();
                 }
-            }
-            else{
-                if(inVideoTab)
-                {
+            } else {
+                if (inVideoTab) {
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedImagesArr));
                     tabLayout.getTabAt(0).select();
-                }
-                else {
+                } else {
                     gridView.setAdapter(new Grid_View_Adapter_for_Stories(this, SavedVideosArr));
                     tabLayout.getTabAt(1).select();
                 }
             }
 
-        }
-        else {
+        } else {
             tabLayout.getTabAt(0).select();
-            inVideoTab=false;
+            inVideoTab = false;
         }
     }
 
     private void onSwipeTop() {
-      //  Toast.makeText(getApplicationContext(),"TOP",Toast.LENGTH_SHORT).show();
+        //  Toast.makeText(getApplicationContext(),"TOP",Toast.LENGTH_SHORT).show();
     }
 
     private void onSwipeBottom() {
-      //  Toast.makeText(getApplicationContext(),"BOTTOM",Toast.LENGTH_SHORT).show();
+        //  Toast.makeText(getApplicationContext(),"BOTTOM",Toast.LENGTH_SHORT).show();
     }
 }

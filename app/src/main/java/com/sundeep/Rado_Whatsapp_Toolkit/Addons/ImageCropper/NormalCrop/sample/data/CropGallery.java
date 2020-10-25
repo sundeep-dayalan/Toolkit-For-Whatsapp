@@ -6,6 +6,7 @@ import androidx.annotation.DrawableRes;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -72,11 +73,14 @@ public class CropGallery {
             try {
                 timestamp1 = tryExtractTimeStamp(o1.getName());
             } catch (Exception e) {
+
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                 return -1;
             }
             try {
                 timestamp2 = tryExtractTimeStamp(o2.getName());
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                 return 1;
             }
             return timestamp1 > timestamp2 ? -1 : timestamp1 == timestamp2 ? 0 : 1;

@@ -5,10 +5,12 @@ import android.net.Uri.Builder;
 import android.os.StrictMode;
 import android.util.Log;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.BuildConfig;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -97,18 +99,21 @@ public class InstaUtils {
         try {
             urlString = new URL("https://i.instagram.com/api/v1/users/search?q=" + input_username);
         } catch (MalformedURLException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
         URLConnection urlConn = null;
         try {
             urlConn = urlString.openConnection();
         } catch (IOException e2) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e2, context);
             e2.printStackTrace();
         }
         HttpURLConnection httpConn = (HttpURLConnection) urlConn;
         try {
             httpConn.setRequestMethod(HttpGet.METHOD_NAME);
         } catch (ProtocolException e3) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e3, context);
             e3.printStackTrace();
         }
         httpConn.setRequestProperty("accept-encoding", "gzip, deflate, br");
@@ -122,12 +127,14 @@ public class InstaUtils {
         try {
             httpConn.getResponseCode();
         } catch (IOException e22) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e22, context);
             e22.printStackTrace();
         }
         String result = null;
         try {
             result = buildResultString(httpConn);
         } catch (Exception e4) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e4, context);
             e4.printStackTrace();
         }
         List<UserObject> userListResp = new ArrayList();
@@ -149,6 +156,7 @@ public class InstaUtils {
                 }
             }
         } catch (Exception e42) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e42, context);
             System.out.println(e42);
         }
         return userListResp;
@@ -160,6 +168,7 @@ public class InstaUtils {
         try {
             url = new URL(storiesFeed);
         } catch (MalformedURLException e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
 
@@ -167,6 +176,7 @@ public class InstaUtils {
         try {
             connection = url.openConnection();
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
 
@@ -174,6 +184,7 @@ public class InstaUtils {
         try {
             httpURLConnection.setRequestMethod(HttpGet.METHOD_NAME);
         } catch (ProtocolException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
 
@@ -195,12 +206,14 @@ public class InstaUtils {
         try {
             httpURLConnection.getResponseCode();
         } catch (IOException e22) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e22, context);
             e22.printStackTrace();
         }
         String result = null;
         try {
             result = buildResultString(httpURLConnection);
         } catch (Exception e4) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e4, context);
             e4.printStackTrace();
         }
 
@@ -219,6 +232,7 @@ public class InstaUtils {
                 userListResp.add(object);
             }
         } catch (Exception e42) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e42, context);
             System.out.println(e42);
         }
         return userListResp;
@@ -265,6 +279,7 @@ public class InstaUtils {
 
             }catch (Exception e)
             {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 //System.out.println("Failed to get Response code "+e);
                 e.printStackTrace();
             }
@@ -310,12 +325,14 @@ public class InstaUtils {
                     Log.d("stories", "" + model);
                 }*/
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             //    System.out.println("Error fetching stories "+e);
                 e.printStackTrace();
             }
         } catch (Exception e2) {
            // System.out.println("Error fetching stories 2 "+e2);
 
+            CrashReport.convertAndWriteExceptionToCrashReport(e2, context);
             e2.printStackTrace();
         }
         return stories;
@@ -385,9 +402,11 @@ public class InstaUtils {
                 getStories.addAll(videoList);
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 System.out.println(e);
             }
         } catch (Exception e2) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e2, context);
             System.out.println(e2);
         }
         return getStories;

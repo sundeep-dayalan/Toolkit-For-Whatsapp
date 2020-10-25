@@ -25,6 +25,7 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.otaliastudios.zoom.ZoomLayout;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -380,12 +381,14 @@ public class Dp_Editor extends AppCompatActivity {
                         try {
                              bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), Image_uri);
                         } catch (IOException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                             e.printStackTrace();
                         }
 
                         try {
                             Image_path=getFullPath(this,Image_uri);
                         } catch (URISyntaxException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                             e.printStackTrace();
                         }
 
@@ -456,6 +459,7 @@ public class Dp_Editor extends AppCompatActivity {
                     return cursor.getString(column_index);
                 }
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             }
         } else if ("file".equalsIgnoreCase(uri.getScheme())) {
             return uri.getPath();
@@ -591,6 +595,7 @@ public class Dp_Editor extends AppCompatActivity {
             try {
                 new RecentGalleryRefresher().addToRecents(this,tempFile);
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -608,6 +613,7 @@ public class Dp_Editor extends AppCompatActivity {
             shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
             startActivity(Intent.createChooser(shareIntent, "hello hello"));*/
         }catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             Log.d("SCREEN", "ScreenShot: "+e);
 
         }
@@ -757,6 +763,7 @@ public class Dp_Editor extends AppCompatActivity {
             editor.setVisibility(View.GONE);
             avi.hide();
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
     }
@@ -779,6 +786,7 @@ public class Dp_Editor extends AppCompatActivity {
                 String zoom="0.8";
                 zoomLayout.zoomTo(Float.parseFloat(zoom),true);
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -807,6 +815,7 @@ public class Dp_Editor extends AppCompatActivity {
                 String zoom="0.8";
                 zoomLayout.zoomTo(Float.parseFloat(zoom),true);
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -827,6 +836,7 @@ public class Dp_Editor extends AppCompatActivity {
             String zoom="0.8";
             zoomLayout.zoomTo(Float.parseFloat(zoom),true);
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 

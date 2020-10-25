@@ -33,6 +33,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageAc
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -64,22 +65,6 @@ public class FreeHandCropActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
 
-
-      //  getIntentData();
-//        if(mBitmap==null){
-//            Bitmap tempBitmap=BitmapFactory.decodeResource(getResources(), R.drawable.bb);
-//            float width=tempBitmap.getWidth();
-//            float height=tempBitmap.getHeight();
-//            float bitmapRatio=width/height;
-//
-//            mBitmap = getResizedBitmap(tempBitmap,getScreenWidth()-100,(getScreenWidth()-100)/bitmapRatio);
-//        }
-//        mSomeView = new SomeView(this, mBitmap);
-//        LinearLayout layout = findViewById(R.id.layout);
-//        LinearLayout.LayoutParams lp =
-//                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-//                        LinearLayout.LayoutParams.MATCH_PARENT);
-//        layout.addView(mSomeView, lp);
 
         setContentView(R.layout.crp_activity_free_hand_crop);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
@@ -118,39 +103,6 @@ public class FreeHandCropActivity extends AppCompatActivity {
 
     }
 
-//    void getIntentData(float _width,float _height){
-//        Intent intent = getIntent();
-//        imageUri=null;
-//        if (intent != null) {
-//            imageUri = intent.getParcelableExtra("imgUri");
-//            if (imageUri != null) {
-//                Log.d("EditImageActivity","Success");
-////                    source.setImageURI(imageUri);
-//            }
-//        }
-//        try {
-//            Bitmap tempBitmap=MediaStore.Images.Media.getBitmap(this.getContentResolver(), imageUri);
-//            float width=tempBitmap.getWidth();
-//            float height=tempBitmap.getHeight();
-//            float bitmapRatio=width/height;
-//            float viewRatio=_width/_height;
-//            float widthToWidthRatio=_width/width;
-//            float heightToHeightRatio=_height/height;
-//            if(bitmapRatio>viewRatio){
-//                mBitmap = getResizedBitmap(tempBitmap,_width,height*widthToWidthRatio);
-//            }
-//            else{
-//                mBitmap = getResizedBitmap(tempBitmap,width*heightToHeightRatio,_height);
-////                mBitmap = getResizedBitmap(tempBitmap,100,100);
-//            }
-//
-//
-//
-////            mPhotoEditor.addImage(bitmap);
-//        }catch(Exception e){
-//            Log.d("EditImageActivity",e.toString());
-//        }
-//    }
 
 
 
@@ -189,6 +141,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
 
 //            mPhotoEditor.addImage(bitmap);
         }catch(Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             Log.d("EditImageActivity",e.toString());
         }
     }
@@ -218,6 +171,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
 
 //            mPhotoEditor.addImage(bitmap);
         }catch(Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             Log.d("EditImageActivity",e.toString());
         }
     }
@@ -297,6 +251,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
         try {
             getWindowManager().getDefaultDisplay().getMetrics(dm);
         } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, getApplicationContext());
         }
         widthOfscreen = dm.widthPixels;
         heightOfScreen = dm.heightPixels;
@@ -399,6 +354,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
 
         }
 
@@ -455,6 +411,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
         catch (Exception e)
         {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
         }
 
 
@@ -493,6 +450,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
             inImage.compress(Bitmap.CompressFormat.PNG, 95, out);
 
         }catch(IOException e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
         String path = MediaStore.Images.Media.insertImage(inContext.getContentResolver(), inImage, "Title", null);

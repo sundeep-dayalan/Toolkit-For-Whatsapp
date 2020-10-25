@@ -54,6 +54,7 @@ public class ImageViewerActivity extends AppCompatActivity {
             show_save_button=getIntent().getExtras().getString("save");
 
         }catch (NullPointerException e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             Toast.makeText(this,getString(R.string.imageviewer_error)+e,Toast.LENGTH_SHORT).show();
         }
 
@@ -129,6 +130,7 @@ public class ImageViewerActivity extends AppCompatActivity {
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             Toast.makeText(getApplicationContext(),"Something went wroung",Toast.LENGTH_SHORT).show();
         }
 
@@ -142,6 +144,7 @@ public class ImageViewerActivity extends AppCompatActivity {
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             Toast.makeText(getApplicationContext(),"Something went wroung"+e,Toast.LENGTH_SHORT).show();
         }
     }

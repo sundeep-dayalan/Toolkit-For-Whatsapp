@@ -28,6 +28,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.util.ArrayList;
 
@@ -151,6 +152,7 @@ public class StoriesOverview extends DialogFragment {
                 modelListCopy.addAll(InstaUtils.stories(id, getActivity()));
                 stories.addAll(InstaUtils.fetchStories(id, getActivity()));
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                 e.printStackTrace();
             }
 

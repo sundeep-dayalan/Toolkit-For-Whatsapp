@@ -27,6 +27,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 
 import java.io.File;
@@ -67,6 +68,7 @@ public class ViewProfileActivity extends BaseActivity {
             bitmap = BitmapFactory.decodeStream(ViewProfileActivity.this.openFileInput("myImage"));
             Glide.with(this).load(bitmap).into(imageView);
         } catch (FileNotFoundException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
@@ -170,12 +172,14 @@ public class ViewProfileActivity extends BaseActivity {
             Toast.makeText(this, "Download Complete", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
         try {
             new RecentGalleryRefresher().addToRecents(this,newImage);
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 

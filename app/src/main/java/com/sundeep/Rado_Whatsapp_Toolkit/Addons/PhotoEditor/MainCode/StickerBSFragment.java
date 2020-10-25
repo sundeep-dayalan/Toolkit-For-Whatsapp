@@ -20,6 +20,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 public class StickerBSFragment extends BottomSheetDialogFragment {
 
@@ -129,6 +130,7 @@ public class StickerBSFragment extends BottomSheetDialogFragment {
             int convertEmojiToInt = Integer.parseInt(emoji.substring(2), 16);
             returnedEmoji = getEmojiByUnicode(convertEmojiToInt);
         } catch (NumberFormatException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
             returnedEmoji = "";
         }
         return returnedEmoji;

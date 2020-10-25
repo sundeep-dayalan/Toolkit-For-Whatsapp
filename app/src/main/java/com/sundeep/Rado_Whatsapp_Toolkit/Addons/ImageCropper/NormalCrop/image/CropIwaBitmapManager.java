@@ -16,6 +16,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.Cro
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.CropIwaUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.util.ImageHeaderParser;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -139,7 +140,8 @@ public class CropIwaBitmapManager {
             InputStream is = context.getContentResolver().openInputStream(uri);
             try {
                 result = BitmapFactory.decodeStream(is, null, options);
-            } catch (OutOfMemoryError error) {
+            } catch (Exception error) {
+                CrashReport.convertAndWriteExceptionToCrashReport(error, context);
                 if (options.inSampleSize < 64) {
                     options.inSampleSize *= 2;
                     continue;
@@ -178,7 +180,10 @@ public class CropIwaBitmapManager {
                 bos.write(buffer, 0, read);
             }
             bos.flush();
-        } finally {
+        }catch (Exception e){
+
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+        }finally {
             closeSilently(bis);
             closeSilently(bos);
         }

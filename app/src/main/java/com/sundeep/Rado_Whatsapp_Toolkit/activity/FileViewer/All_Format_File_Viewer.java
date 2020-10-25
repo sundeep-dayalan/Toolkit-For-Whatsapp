@@ -34,6 +34,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Bottom_Fragment_Caption;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Slider_Adapter;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 import com.viewpagerindicator.CirclePageIndicator;
@@ -137,11 +138,13 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 
 //        files_arr=ViewFiles_GridView.files_arr;
 
-        InitalizeAndPopulateViewPager_FILEVIEWER_MODE popuate=new InitalizeAndPopulateViewPager_FILEVIEWER_MODE();
-        popuate.execute();
-
-
-
+        try {
+            InitalizeAndPopulateViewPager_FILEVIEWER_MODE popuate=new InitalizeAndPopulateViewPager_FILEVIEWER_MODE();
+            popuate.execute();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            e.printStackTrace();
+        }
 
 
     }
@@ -209,6 +212,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 
 
         }catch ( Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
             e.printStackTrace();
         }
 
@@ -248,6 +252,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
         try {
             shareFile(files_arr[currentPage]);
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
             e.printStackTrace();
         }
 
@@ -255,8 +260,8 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 
     public void shareFile(File file)
     {
-        ArrayList<Uri> uris = new ArrayList<>();
-
+        try {
+            ArrayList<Uri> uris = new ArrayList<>();
 
 
             Uri fileURI = FileProvider.getUriForFile(
@@ -266,16 +271,20 @@ public class All_Format_File_Viewer extends AppCompatActivity {
             uris.add(fileURI);
 
 
-        Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
+            Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
 
-        String [] mimeTypes = {"image/*", "video/*","application/*","text/*","audio/*","application/vnd.android.package-archive"};
-        intent.setType("*/*");
-        //intent.setPackage("com.whatsapp");   // restrict to whatsapp
-        intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        //intent.putExtra(Intent.EXTRA_TEXT, "I'm the body.");    //new
-        intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-        startActivityForResult(Intent.createChooser(intent,"Sharing "+uris.size()+" files.."),200);
+            String [] mimeTypes = {"image/*", "video/*","application/*","text/*","audio/*","application/vnd.android.package-archive"};
+            intent.setType("*/*");
+            //intent.setPackage("com.whatsapp");   // restrict to whatsapp
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            //intent.putExtra(Intent.EXTRA_TEXT, "I'm the body.");    //new
+            intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+            startActivityForResult(Intent.createChooser(intent,"Sharing "+uris.size()+" files.."),200);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            e.printStackTrace();
+        }
 
 
     }
@@ -321,6 +330,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
                 files_arr=ViewFiles_GridView.files_arr;
 
             }catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -333,6 +343,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
             try{
                 getFileUrisFromIntentArray();
             }catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
             return null;
@@ -343,7 +354,12 @@ public class All_Format_File_Viewer extends AppCompatActivity {
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
 
-            populateSliderAdapter(FILES);
+            try {
+                populateSliderAdapter(FILES);
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                e.printStackTrace();
+            }
 
         }
     }
@@ -351,80 +367,86 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 
     private void populateSliderAdapter(ArrayList<Uri> Files) {
 
-        mPager =findViewById(R.id.pager);
-        mPager.setAdapter(new FileViewer_Adapter(All_Format_File_Viewer.this,Files));
+        try {
+            mPager =findViewById(R.id.pager);
+            mPager.setAdapter(new FileViewer_Adapter(All_Format_File_Viewer.this,Files));
 
-        CirclePageIndicator indicator = findViewById(R.id.indicator);
-        indicator.setViewPager(mPager);
-        final float density = getResources().getDisplayMetrics().density;
-        indicator.setRadius(5 * density);
-        NUM_PAGES =Files.size();
-        currentPage=0;
-
-
-        if(isFileViewerMode()){
-            mPager.setCurrentItem(fileViewerDefaultPosition);
-            setFileName(fileViewerDefaultPosition);
-            view_pager_count.setText((fileViewerDefaultPosition+1)+"/"+NUM_PAGES);
-            currentPage=fileViewerDefaultPosition;
-        }
-        else {
-            mPager.setCurrentItem(0);
-            setFileName(currentPage);
-            view_pager_count.setText(1+"/"+NUM_PAGES);
-        }
+            CirclePageIndicator indicator = findViewById(R.id.indicator);
+            indicator.setViewPager(mPager);
+            final float density = getResources().getDisplayMetrics().density;
+            indicator.setRadius(5 * density);
+            NUM_PAGES =Files.size();
+            currentPage=0;
 
 
-        // Pager listener over indicator
-        indicator.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
-
-            @Override
-            public void onPageSelected(int position) {
-                currentPage = position;
-                view_pager_count.setText((position+1)+"/"+NUM_PAGES);
-
-                System.out.println("CURRENT PAGE: "+position);
-
-
+            if(isFileViewerMode()){
+                mPager.setCurrentItem(fileViewerDefaultPosition);
+                setFileName(fileViewerDefaultPosition);
+                view_pager_count.setText((fileViewerDefaultPosition+1)+"/"+NUM_PAGES);
+                currentPage=fileViewerDefaultPosition;
+            }
+            else {
+                mPager.setCurrentItem(0);
                 setFileName(currentPage);
+                view_pager_count.setText(1+"/"+NUM_PAGES);
+            }
 
 
-                if(isFileViewerMode()){
-                    fileViewerDefaultPosition=position;
-                }
+            // Pager listener over indicator
+            indicator.setOnPageChangeListener(new ViewPager.OnPageChangeListener() {
 
-                // for Video Support @Authro Rathish
-                for(int i=0;i<mPager.getChildCount();i++){
-                    View pagerView=mPager.getChildAt(i);
-                    if(pagerView!=null){
-                        VideoView vv=(VideoView)pagerView.findViewById(R.id.audioPlayerContainer);
-                        if(vv!=null){
-                            vv.seekTo(0);
-//                            vv.get
-                            vv.pause();
-                            TextView play_button=pagerView.findViewById(R.id.play_button);
-                            if(play_button!=null && (vv.getVisibility() == View.VISIBLE) ){
+                @Override
+                public void onPageSelected(int position) {
+                    currentPage = position;
+                    view_pager_count.setText((position+1)+"/"+NUM_PAGES);
 
-                                play_button.setVisibility(View.VISIBLE);
+                    System.out.println("CURRENT PAGE: "+position);
+
+
+                    setFileName(currentPage);
+
+
+                    if(isFileViewerMode()){
+                        fileViewerDefaultPosition=position;
+                    }
+
+                    // for Video Support @Authro Rathish
+                    for(int i=0;i<mPager.getChildCount();i++){
+                        View pagerView=mPager.getChildAt(i);
+                        if(pagerView!=null){
+                            VideoView vv=(VideoView)pagerView.findViewById(R.id.audioPlayerContainer);
+                            if(vv!=null){
+                                vv.seekTo(0);
+    //                            vv.get
+                                vv.pause();
+                                TextView play_button=pagerView.findViewById(R.id.play_button);
+                                if(play_button!=null && (vv.getVisibility() == View.VISIBLE) ){
+
+                                    play_button.setVisibility(View.VISIBLE);
+                                }
+
                             }
-
                         }
                     }
+
+
                 }
 
+                @Override
+                public void onPageScrolled(int pos, float arg1, int arg2) {
 
-            }
+                }
 
-            @Override
-            public void onPageScrolled(int pos, float arg1, int arg2) {
+                @Override
+                public void onPageScrollStateChanged(int pos) {
 
-            }
+                }
+            });
+        } catch (Exception e){
 
-            @Override
-            public void onPageScrollStateChanged(int pos) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
 
-            }
-        });
+        }
 
     }
 
@@ -455,6 +477,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
                     String arr[]=UriString.split("/");
                     fileName=arr[arr.length-1];
                 }catch (Exception e){
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                     fileName="Unsupported File Format";
                 }
@@ -462,7 +485,8 @@ public class All_Format_File_Viewer extends AppCompatActivity {
                 try {
                     fileName= URLDecoder.decode(fileName, "UTF-8");
                 } catch (UnsupportedEncodingException e) {
-                    // TODO Auto-generated catch block
+
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -474,6 +498,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
                     add_caption.setText(getFileName(getContentResolver(),FILES.get(index)));
                 }
                 catch (Exception e){
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     e.printStackTrace();
                     add_caption.setText("Unsupported File Format");
 
@@ -558,7 +583,8 @@ public class All_Format_File_Viewer extends AppCompatActivity {
         try {
             name = URLDecoder.decode(name, "UTF-8");
         } catch (UnsupportedEncodingException e) {
-            // TODO Auto-generated catch block
+
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -616,6 +642,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
                     }
                 }catch (Exception e)
                 {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                     Toast.makeText(getApplicationContext(),"No app found to open this file",Toast.LENGTH_SHORT).show();
 
                 }

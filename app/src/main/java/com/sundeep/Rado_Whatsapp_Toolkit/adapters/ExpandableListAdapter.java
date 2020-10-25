@@ -22,6 +22,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.BroadcasterSettings;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.FloatingViewService;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -76,6 +77,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
             childText = ((JSONObject) getChild(groupPosition, childPosition)).getString("groupName");
             groupAddress=((JSONObject) getChild(groupPosition, childPosition)).getString("groupAddress");
         } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, _context);
             e.printStackTrace();
         }
 
@@ -176,6 +178,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
                 //System.out.println("Adding Group: "+i+"   "+(String)groupJsonArray.get(i).get("groupName"));
                 groupStringArrayList.add((String)groupJsonArray.get(i).get("groupName"));
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, _context);
                 e.printStackTrace();
             }
         }
@@ -218,6 +221,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
                     groupAddress=(String)(_listDataChild.get(folderName).get(position).get("groupAddress"));
                     System.out.println("groupAddress: "+groupAddress);
                 } catch (JSONException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, _context);
                     e.printStackTrace();
                 }
                 sendDataToWhatsapp(groupAddress);
@@ -238,6 +242,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
                 StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
                 StrictMode.setVmPolicy(builder.build());
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, _context);
                 System.out.println("Error in strcit mode");
                 e.printStackTrace();
             }
@@ -262,6 +267,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
 
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,_context);
                 e.printStackTrace();
             }
 
@@ -331,7 +337,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
     }
 
     ArrayList<String> getFilesList(){
-//        Toast.makeText(getApplicationContext(),"Without Description",Toast.LENGTH_SHORT).show();
+//        Toast.makeText(_context,"Without Description",Toast.LENGTH_SHORT).show();
         ArrayList<String> shareFilesList=new ArrayList<String>();
 
         for(int i=0;i<_intentUrlArray.size();i++){
@@ -342,6 +348,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
                     shareFilesList.add(filePath);
                 }
             } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, _context);
                 e.printStackTrace();
             }
         }

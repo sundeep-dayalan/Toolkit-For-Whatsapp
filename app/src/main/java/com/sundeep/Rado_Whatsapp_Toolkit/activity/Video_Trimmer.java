@@ -538,6 +538,7 @@ public class Video_Trimmer extends AppCompatActivity {
         try{
             trim();
         }catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -580,6 +581,7 @@ public class Video_Trimmer extends AppCompatActivity {
             try {
                 srcFilePath=createFileFromInputStream(selectedVideoUri);
             } catch (FileNotFoundException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 srcFilePath=null;
                 e.printStackTrace();
             }
@@ -701,6 +703,7 @@ public class Video_Trimmer extends AppCompatActivity {
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
 
         }
 
@@ -871,6 +874,7 @@ public class Video_Trimmer extends AppCompatActivity {
             intent.setAction(Intent.ACTION_GET_CONTENT);
             startActivityForResult(Intent.createChooser(intent, "Select Video"), REQUEST_TAKE_GALLERY_VIDEO);
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
 
         }
     }
@@ -895,111 +899,116 @@ public class Video_Trimmer extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RESULT_OK) {
-            if (requestCode == REQUEST_TAKE_GALLERY_VIDEO) {
-                Log.d("Main", "onActivityResult: data.getData()");
-                selectedVideoUri = data.getData();
-                videoView.setVideoURI(selectedVideoUri);
-                videoView.start();
-                introLayout.setVisibility(View.GONE);
-                uploadVideo.setVisibility(View.GONE);
-                avi.hide();
-                cutVideo.setVisibility(View.VISIBLE);
-                player_control.setVisibility(View.VISIBLE);
-                player.setVisibility(View.VISIBLE);
-                VideoStatus=true;
-                editLayout.setVisibility(View.VISIBLE);
+            if (requestCode == REQUEST_TAKE_GALLERY_VIDEO) try {
+                {
+                    Log.d("Main", "onActivityResult: data.getData()");
+                    selectedVideoUri = data.getData();
+                    videoView.setVideoURI(selectedVideoUri);
+                    videoView.start();
+                    introLayout.setVisibility(View.GONE);
+                    uploadVideo.setVisibility(View.GONE);
+                    avi.hide();
+                    cutVideo.setVisibility(View.VISIBLE);
+                    player_control.setVisibility(View.VISIBLE);
+                    player.setVisibility(View.VISIBLE);
+                    VideoStatus=true;
+                    editLayout.setVisibility(View.VISIBLE);
 
-                //header_text.setBackgroundResource(R.drawable.pick_head);
-                header_text.setText("EDIT");
-                Edit_Mode=true;
-
-
-
-                //new code
-
-                //Toast.makeText(getApplicationContext(),FileUtils_Dummy.getRealPathFromURI(this,selectedVideoUri)+"@@@"+"\n"+selectedVideoUri.getPath(),Toast.LENGTH_SHORT).show();
-                dummy_URL=selectedVideoUri.getPath().toString();
-               // Toast.makeText(getApplicationContext(),"Dummy URL: "+dummy_URL,Toast.LENGTH_SHORT).show();
-
-
-                Uri uri= data.getData();
-                File file= new File(uri.getPath());
-                file.getName();
-
-                //Toast.makeText(getApplicationContext(),"File  Name: "+file.getName().toString(),Toast.LENGTH_SHORT).show();
-
-                String src = selectedVideoUri.getPath();
-                source = new File(src);
-                Log.d("SOURCE", source.toString());
-                String filename = selectedVideoUri.getLastPathSegment();
-                Log.d("FILENAME",filename);
-                File destination = new File(Environment.getExternalStorageDirectory().getAbsolutePath() + "/Test/TestTest/" + filename);
-                Log.d("DESTINATION", destination.toString());
-
-                //new code
+                    //header_text.setBackgroundResource(R.drawable.pick_head);
+                    header_text.setText("EDIT");
+                    Edit_Mode=true;
 
 
 
+                    //new code
 
-                videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
-
-                    @Override
-                    public void onPrepared(MediaPlayer mp) {
-                        // TODO Auto-generated method stub
-                        duration = mp.getDuration() / 1000;
-                        tvLeft.setText("00:00:00");
-
-                        selectedVideoDuration=mp.getDuration();
-                        selectedVideoDuration_Orginal=mp.getDuration();
-
-                        Log.d("SELECTED VIDEO DURATION", "duration: "+mp.getDuration());
-
-                        tvRight.setText(getTime(mp.getDuration() / 1000));
-                        mp.setLooping(true);
-                        rangeSeekBar.setRangeValues(0, duration);
-                        rangeSeekBar.setSelectedMinValue(0);
-                       // Toast.makeText(getApplicationContext(),mp.getDuration()+"",Toast.LENGTH_LONG).show();
-                        rangeSeekBar.setSelectedMaxValue(mp.getDuration());
-                        rangeSeekBar.setEnabled(true);
-
-                        rangeSeekBar.setOnRangeSeekBarChangeListener(new RangeSeekBar.OnRangeSeekBarChangeListener() {
+                    //Toast.makeText(getApplicationContext(),FileUtils_Dummy.getRealPathFromURI(this,selectedVideoUri)+"@@@"+"\n"+selectedVideoUri.getPath(),Toast.LENGTH_SHORT).show();
+                    dummy_URL=selectedVideoUri.getPath().toString();
+                   // Toast.makeText(getApplicationContext(),"Dummy URL: "+dummy_URL,Toast.LENGTH_SHORT).show();
 
 
-                            @Override
-                            public void onRangeSeekBarValuesChanged(RangeSeekBar bar, Object minValue, Object maxValue) {
+                    Uri uri= data.getData();
+                    File file= new File(uri.getPath());
+                    file.getName();
+
+                    //Toast.makeText(getApplicationContext(),"File  Name: "+file.getName().toString(),Toast.LENGTH_SHORT).show();
+
+                    String src = selectedVideoUri.getPath();
+                    source = new File(src);
+                    Log.d("SOURCE", source.toString());
+                    String filename = selectedVideoUri.getLastPathSegment();
+                    Log.d("FILENAME",filename);
+                    File destination = new File(Environment.getExternalStorageDirectory().getAbsolutePath() + "/Test/TestTest/" + filename);
+                    Log.d("DESTINATION", destination.toString());
+
+                    //new code
 
 
-                                videoView.seekTo((int) minValue * 1000);
-
-                               // selectedVideoDuration = selectedVideoDuration_Orginal-((int) bar.getSelectedMaxValue());
-
-                               // selectedVideoDuration = selectedVideoDuration-((int) bar.getSelectedMinValue());
-
-                                //System.out.println("Selected Duration: "+selectedVideoDuration);
 
 
-                                tvLeft.setText(getTime((int) bar.getSelectedMinValue()));
+                    videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
 
-                                tvRight.setText(getTime((int) bar.getSelectedMaxValue()));
+                        @Override
+                        public void onPrepared(MediaPlayer mp) {
+                            // TODO Auto-generated method stub
+                            duration = mp.getDuration() / 1000;
+                            tvLeft.setText("00:00:00");
 
-                            }
-                        });
+                            selectedVideoDuration=mp.getDuration();
+                            selectedVideoDuration_Orginal=mp.getDuration();
 
-                        final Handler handler = new Handler();
-                        handler.postDelayed(r = new Runnable() {
-                            @Override
-                            public void run() {
+                            Log.d("SELECTED VIDEO DURATION", "duration: "+mp.getDuration());
 
-                                if (videoView.getCurrentPosition() >= rangeSeekBar.getSelectedMaxValue().intValue() * 1000)
-                                    videoView.seekTo(rangeSeekBar.getSelectedMinValue().intValue() * 1000);
-                                handler.postDelayed(r, 1000);
-                            }
-                        }, 1000);
+                            tvRight.setText(getTime(mp.getDuration() / 1000));
+                            mp.setLooping(true);
+                            rangeSeekBar.setRangeValues(0, duration);
+                            rangeSeekBar.setSelectedMinValue(0);
+                           // Toast.makeText(getApplicationContext(),mp.getDuration()+"",Toast.LENGTH_LONG).show();
+                            rangeSeekBar.setSelectedMaxValue(mp.getDuration());
+                            rangeSeekBar.setEnabled(true);
 
-                    }
-                });
+                            rangeSeekBar.setOnRangeSeekBarChangeListener(new RangeSeekBar.OnRangeSeekBarChangeListener() {
 
-//                }
+
+                                @Override
+                                public void onRangeSeekBarValuesChanged(RangeSeekBar bar, Object minValue, Object maxValue) {
+
+
+                                    videoView.seekTo((int) minValue * 1000);
+
+                                   // selectedVideoDuration = selectedVideoDuration_Orginal-((int) bar.getSelectedMaxValue());
+
+                                   // selectedVideoDuration = selectedVideoDuration-((int) bar.getSelectedMinValue());
+
+                                    //System.out.println("Selected Duration: "+selectedVideoDuration);
+
+
+                                    tvLeft.setText(getTime((int) bar.getSelectedMinValue()));
+
+                                    tvRight.setText(getTime((int) bar.getSelectedMaxValue()));
+
+                                }
+                            });
+
+                            final Handler handler = new Handler();
+                            handler.postDelayed(r = new Runnable() {
+                                @Override
+                                public void run() {
+
+                                    if (videoView.getCurrentPosition() >= rangeSeekBar.getSelectedMaxValue().intValue() * 1000)
+                                        videoView.seekTo(rangeSeekBar.getSelectedMinValue().intValue() * 1000);
+                                    handler.postDelayed(r, 1000);
+                                }
+                            }, 1000);
+
+                        }
+                    });
+
+    //                }
+                }
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                e.printStackTrace();
             }
         }
         else
@@ -1086,12 +1095,14 @@ public class Video_Trimmer extends AppCompatActivity {
 
 
             }catch ( Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
             try {
                 new RecentGalleryRefresher().addToRecents(this,new File(desFilePath));
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -1194,6 +1205,7 @@ public class Video_Trimmer extends AppCompatActivity {
             }
         }
         catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             Toast.makeText(getApplicationContext(),"Invalid file"+e,Toast.LENGTH_LONG).show();
 
             Log.d(TAG,e.toString());
@@ -1380,7 +1392,11 @@ public class Video_Trimmer extends AppCompatActivity {
                 final int column_index = cursor.getColumnIndexOrThrow(column);
                 return cursor.getString(column_index);
             }
-        } finally {
+        }
+        catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+
+        }finally {
             if (cursor != null)
                 cursor.close();
         }
@@ -1498,6 +1514,9 @@ public class Video_Trimmer extends AppCompatActivity {
                 if (cursor != null && cursor.moveToFirst()) {
                     result = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME));
                 }
+            } catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+
             } finally {
                 cursor.close();
             }
@@ -1531,7 +1550,10 @@ public class Video_Trimmer extends AppCompatActivity {
                     else
                         return null;
                 }
-            } finally {
+            } catch (Exception e){
+
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            }finally {
                 cursor.close();
             }
         }
@@ -1745,6 +1767,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
             return f.getAbsolutePath();
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             System.out.println("error in creating videotrimmer tmp file");
             e.printStackTrace();
         }

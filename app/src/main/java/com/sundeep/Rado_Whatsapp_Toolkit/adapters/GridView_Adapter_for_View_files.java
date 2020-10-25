@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 
 import java.io.File;
@@ -113,6 +114,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, viewFilesContext);
             System.out.println("error "+file_path);
         }
 
@@ -204,7 +206,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
                    viewFilesContext.loadOtherFileFormats(file_path);
 
                 }catch (Exception e)
-                {
+                {       CrashReport.convertAndWriteExceptionToCrashReport(e, viewFilesContext);
 
                 }
 
@@ -283,6 +285,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
 
                 }catch (Exception e)
                 {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, viewFilesContext);
                       System.out.println("ERROR :"+e);
                 }
 

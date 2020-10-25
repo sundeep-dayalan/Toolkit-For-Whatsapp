@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.AsyncTask;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 /**
  * Created by Yaroslav Polyakov on 22.03.2017.
@@ -39,6 +40,7 @@ class LoadImageTask extends AsyncTask<Void, Void, Throwable> {
                 return new NullPointerException("Failed to load bitmap");
             }
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
             return e;
         }
         return null;

@@ -31,6 +31,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageAc
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -236,6 +237,7 @@ public class FreeHandCropAdjust extends AppCompatActivity {
         catch (Exception e)
         {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
         }
 
 
@@ -271,6 +273,7 @@ public class FreeHandCropAdjust extends AppCompatActivity {
         try {
             out = new FileOutputStream(file);
         } catch (FileNotFoundException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 //        mBitmap.setHasAlpha(true);

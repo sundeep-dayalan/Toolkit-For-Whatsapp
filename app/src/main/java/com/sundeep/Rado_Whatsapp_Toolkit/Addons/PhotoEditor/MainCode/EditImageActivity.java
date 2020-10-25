@@ -71,6 +71,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Const
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 import com.wang.avi.AVLoadingIndicatorView;
 import com.yarolegovich.mp.MaterialPreferenceScreen;
@@ -220,6 +221,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             try {
                 setImage();   //disable clearAllViews before this
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 Log.d("PE_ERROR_E",e.toString());
             }
         }
@@ -579,6 +581,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
        //     mPhotoEditor.addImage(bitmap);
     }catch(Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
         Log.d("PE_ERROR",e.toString());
     }
     }
@@ -888,6 +891,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                             try {
                                 new RecentGalleryRefresher().addToRecents(getApplicationContext(),new File(imagePath));
                             } catch (Exception e) {
+                                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                                 e.printStackTrace();
                             }
 
@@ -905,6 +909,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                                 bottom_fragment.show(getSupportFragmentManager(), bottom_fragment.getTag());
 
                             }catch (Exception e){
+                                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                                 e.printStackTrace();
                             }
 
@@ -930,6 +935,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                             try {
                                 new RecentGalleryRefresher().addToRecents(getApplicationContext(),new File(imagePath));
                             } catch (Exception e) {
+                                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                                 e.printStackTrace();
                             }
 
@@ -1015,6 +1021,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
 
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
                 //hideLoading();
                 dismissProgressDiolog();
@@ -1044,6 +1051,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             showSnackbar("Something went wroung! Try again later");
         }
 
@@ -1130,6 +1138,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                         }
 
                     } catch (IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         Log.d("ERROR_IN_SETTING_IMAGE", "onActivityResult: "+e);
                         e.printStackTrace();
                         Toast.makeText(getApplicationContext(),"Something went wrong",Toast.LENGTH_SHORT).show();
@@ -1564,6 +1573,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             }
             catch (Exception e)
             {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 showSnackbar("Something went wroung! Try again later");
             }
 
@@ -1591,6 +1601,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 setImage();   //disable clearAllViews before this
                 mPhotoEditor.addImage(bitmapCroppedImage);
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 Log.d("PE_ERROR_E",e.toString());
             }
 
@@ -1709,6 +1720,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         try {
             bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), croppedUri);
         } catch (IOException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
         mPhotoEditorView.getSource().setImageBitmap(bitmap);

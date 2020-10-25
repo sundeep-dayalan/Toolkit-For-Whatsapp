@@ -23,6 +23,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -30,6 +31,7 @@ import org.json.JSONObject;
 import java.io.IOException;
 
 import androidx.appcompat.app.AppCompatActivity;
+
 import cz.msebera.android.httpclient.HttpEntity;
 import cz.msebera.android.httpclient.HttpHeaders;
 import cz.msebera.android.httpclient.HttpResponse;
@@ -47,11 +49,12 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
     private WebView mWebView;
     private String mURL = Constants_InstaDownloader.INSTAGRAM_LOGIN_URL;
     private Toolbar toolbar;
-//    private SmoothProgressBar progressBar;
+    //    private SmoothProgressBar progressBar;
     private String cookies;
     private Boolean isSessionid = false;
     private String username = "";
     private String redirect_url;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -90,8 +93,8 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 
 
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                Log.e("InstagramLogin", "shouldOverrideUrlLoading: "+  url);
-                if(url.equalsIgnoreCase(redirect_url)){
+                Log.e("InstagramLogin", "shouldOverrideUrlLoading: " + url);
+                if (url.equalsIgnoreCase(redirect_url)) {
                     try {
                         view.loadUrl(url);
 //                        UrlQuerySanitizer.ValueSanitizer sanitizer = UrlQuerySanitizer.getAllButNulLegal();
@@ -100,13 +103,12 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 //                        if(MyBridge.getUsername()!=null)username = MyBridge.getUsername();
 
 
-
-
-                    }catch (Exception e){
-                        Log.e("WebViewClient", "shouldOverrideUrlLoading: "+e );
+                    } catch (Exception e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                        Log.e("WebViewClient", "shouldOverrideUrlLoading: " + e);
                     }
-                    return  true;
-                }else {
+                    return true;
+                } else {
                     return false;
                 }
 
@@ -142,9 +144,9 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 //                }
 
 
-                    if (isSessionid ) {
+                if (isSessionid) {
 //                        username = MyBridge.getUsername();
-                        //сохранение данных пользователя
+                    //сохранение данных пользователя
 //                        Logins logins = new Logins();
 //                        logins.setUserId(InstaUtils.getUserId());
 //                        logins.setUserName("");
@@ -155,17 +157,17 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 
 //                        long id = DataObjectRepositry.dataObjectRepositry.addNewUser(logins);
 
-                        SharedPrefs.savePref(Constants_InstaDownloader.USERNAME,username);
-                        //System.out.println("USERNAME: "+username);
-                        SharedPrefs.savePref(Constants_InstaDownloader.USER_ID, InstaUtils.getUserId());
-                        SharedPrefs.savePref(Constants_InstaDownloader.TOKEN, InstaUtils.getSessionid());
-                        SharedPrefs.savePref(Constants_InstaDownloader.PROFILE_PIC,"");
+                    SharedPrefs.savePref(Constants_InstaDownloader.USERNAME, username);
+                    //System.out.println("USERNAME: "+username);
+                    SharedPrefs.savePref(Constants_InstaDownloader.USER_ID, InstaUtils.getUserId());
+                    SharedPrefs.savePref(Constants_InstaDownloader.TOKEN, InstaUtils.getSessionid());
+                    SharedPrefs.savePref(Constants_InstaDownloader.PROFILE_PIC, "");
 
-                        SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCookies(), "cooki");
-                        SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCsrf(), "csrf");
-                        SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getSessionid(), "sessionid");
-                        SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getUserId(), "userid");
-                        SharedPrefs.setStringPreference(App.getAppContext(), "", "username");
+                    SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCookies(), "cooki");
+                    SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getCsrf(), "csrf");
+                    SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getSessionid(), "sessionid");
+                    SharedPrefs.setStringPreference(App.getAppContext(), InstaUtils.getUserId(), "userid");
+                    SharedPrefs.setStringPreference(App.getAppContext(), "", "username");
 
 
 //                        Intent intent = new Intent(InstagramOfficalLoginActivity.this, Insta_Downloader.class);
@@ -180,13 +182,13 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 //                        startActivity(intent);
 
 
-                        mWebView.destroy();
-                        mWebView = null;
+                    mWebView.destroy();
+                    mWebView = null;
 
-                        new GetUserInfo(InstaUtils.getUserId()).execute();
+                    new GetUserInfo(InstaUtils.getUserId()).execute();
 
 
-                    }
+                }
 
             }
 
@@ -197,13 +199,13 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
                 cookies = CookieManager.getInstance().getCookie(url);
 
                 try {
-                    System.out.println("URL: "+url);
+                    System.out.println("URL: " + url);
                     String session_id = getCookie(url, "sessionid");
-                    System.out.println("SESSION_ID: "+session_id);
+                    System.out.println("SESSION_ID: " + session_id);
                     String csrftoken = getCookie(url, "csrftoken");
-                    System.out.println("COOKIE_TOKEN: "+csrftoken);
+                    System.out.println("COOKIE_TOKEN: " + csrftoken);
                     String userid = getCookie(url, "ds_user_id");
-                    System.out.println("USER_ID: "+userid);
+                    System.out.println("USER_ID: " + userid);
                     if (session_id != null && csrftoken != null && userid != null) {
                         isSessionid = true;
                         InstaUtils.setSessionId(session_id);
@@ -212,7 +214,8 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
                         InstaUtils.setCsrf(csrftoken, cookies);
 
                     }
-                }catch (Exception e){
+                } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -246,7 +249,7 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 
         CookieManager cookieManager = CookieManager.getInstance();
         String cookies = cookieManager.getCookie(siteName);
-        if(cookies!=null && !cookies.isEmpty()) {
+        if (cookies != null && !cookies.isEmpty()) {
             String[] temp = cookies.split(";");
             for (String ar1 : temp) {
                 if (ar1.contains(CookieName)) {
@@ -284,12 +287,11 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
         public GetUserInfo(String userid) {
             this.userid = userid;
             this.final_url = url + userid + end_url;
-            System.out.println("url123:"+final_url);
+            System.out.println("url123:" + final_url);
         }
 
         @Override
         protected String doInBackground(Void... params) {
-
 
 
             HttpClient httpClient = new DefaultHttpClient();
@@ -301,6 +303,7 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
                 HttpEntity httpEntity = response.getEntity();
                 return EntityUtils.toString(httpEntity);
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
             return null;
@@ -310,7 +313,7 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
         protected void onPostExecute(String response) {
             super.onPostExecute(response);
 
-            System.out.println("USER DETAILS RESPONSE: "+response);
+            System.out.println("USER DETAILS RESPONSE: " + response);
 
             if (response != null) {
                 try {
@@ -342,24 +345,23 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 //                        if (usersObject.has("biography"))
 //                            bio = usersObject.getString("biography");
 
-                        DownloadRecords.addUserDetails(_username,profile_pic);
+                        DownloadRecords.addUserDetails(_username, profile_pic);
 
 
                     }
 
                     Intent intent = new Intent(InstagramOfficalLoginActivity.this, Insta_Downloader.class);
 
-                    SharedPrefs.savePref("isLogin",true);
+                    SharedPrefs.savePref("isLogin", true);
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
 //                        intent.putExtra("user", InstaUtils.getUserId());
 //                        intent.putExtra("database_id", String.valueOf(id));
-                    intent.putExtra("isNewLogin",true);
+                    intent.putExtra("isNewLogin", true);
 
                     try {
                         DownloadRecords.addLastLogin();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    } catch (JSONException e) {
+                    } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -367,23 +369,17 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
                     startActivity(intent);
 
 
-
-
-
-
-
                 } catch (JSONException | IOException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
                 }
 
             } else {
-                 Toast.makeText(getApplicationContext(), "Error in getting user details - LOGIN", Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplicationContext(), "Error in getting user details - LOGIN", Toast.LENGTH_LONG).show();
 
             }
         }
     }
-
-
 
 
 }

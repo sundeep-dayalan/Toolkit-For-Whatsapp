@@ -11,6 +11,7 @@ import android.widget.Toast;
 import android.widget.VideoView;
 
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.OnSwipeTouchListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -49,6 +50,7 @@ public class VideoViewerActivity extends AppCompatActivity {
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
 
         }
 
@@ -57,6 +59,8 @@ public class VideoViewerActivity extends AppCompatActivity {
             position = getIntent().getExtras().getInt("position");
             path= getIntent().getExtras().getString("path");
         }catch (NullPointerException e){
+
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             Toast.makeText(this,getString(R.string.imageviewer_error),Toast.LENGTH_SHORT).show();
         }
 
@@ -154,6 +158,7 @@ public class VideoViewerActivity extends AppCompatActivity {
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             Toast.makeText(getApplicationContext(),"Something went wroung",Toast.LENGTH_SHORT).show();
         }
 
@@ -167,6 +172,7 @@ public class VideoViewerActivity extends AppCompatActivity {
         }
         catch (Exception e)
         {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             Toast.makeText(getApplicationContext(),"Something went wroung"+e,Toast.LENGTH_SHORT).show();
         }
     }

@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 
 public class CropResultReceiver extends AppCompatActivity {
@@ -22,12 +23,17 @@ public class CropResultReceiver extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.crp_activity_main);
         Thread.setDefaultUncaughtExceptionHandler(new ErrorHandlerListener(this));
-        Intent intent = getIntent();
-        imageUri = intent.getParcelableExtra(intentUriGetter);
+        try {
+            Intent intent = getIntent();
+            imageUri = intent.getParcelableExtra(intentUriGetter);
 
-        ImageView image=(ImageView)findViewById(R.id.imageView);
-        Log.d("URI_TYPE", "onCreate: "+imageUri.getPath());
-        image.setImageURI(imageUri);
+            ImageView image=(ImageView)findViewById(R.id.imageView);
+            Log.d("URI_TYPE", "onCreate: "+imageUri.getPath());
+            image.setImageURI(imageUri);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+        }
 
     }
 

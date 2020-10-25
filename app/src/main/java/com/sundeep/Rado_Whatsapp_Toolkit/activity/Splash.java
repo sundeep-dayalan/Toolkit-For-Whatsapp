@@ -93,6 +93,7 @@ public class Splash extends AppCompatActivity {
                     //Remove activity
                     finish();
                 } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 }
             }
         };
@@ -136,6 +137,7 @@ public class Splash extends AppCompatActivity {
                 }
             }
             catch (Exception e){
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 System.out.println("Error in reseting backup status");
                 e.printStackTrace();
             }
@@ -143,6 +145,7 @@ public class Splash extends AppCompatActivity {
             try {
                 new FileUtils().initializeAppFolders();
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 

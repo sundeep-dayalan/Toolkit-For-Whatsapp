@@ -171,6 +171,7 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
             startActivity(Intent.createChooser(emailIntent, "Sending Crash Report... "));
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             System.out.println("Could'nt send crash report" + e);
         }
 

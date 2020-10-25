@@ -29,25 +29,18 @@ import androidx.annotation.UiThread;
 
 import com.iambedant.text.OutlineTextView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.BitmapTransform;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * <p>
- * This class in initialize by {@link PhotoEditor.Builder} using a builder pattern with multiple
- * editing attributes
- * </p>
- *
- * @author <a href="https://github.com/burhanrashid52">Burhanuddin Rashid</a>
- * @version 0.1.1
- * @since 18/01/2017
- */
+
 public class PhotoEditor implements BrushViewChangeListener {
 
     private static final String TAG = "PhotoEditor";
@@ -924,6 +917,7 @@ public class PhotoEditor implements BrushViewChangeListener {
                             Log.d(TAG, "Filed Saved Successfully");
                             return null;
                         } catch (Exception e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                             e.printStackTrace();
                             file.delete();
                             Log.d(TAG, "Failed to save File");
@@ -1019,6 +1013,7 @@ public class PhotoEditor implements BrushViewChangeListener {
                             Log.d(TAG, "Filed Saved Successfully");
                             return null;
                         } catch (Exception e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
                             e.printStackTrace();
                             Log.d(TAG, "Failed to save File");
                             return e;
@@ -1123,6 +1118,7 @@ public class PhotoEditor implements BrushViewChangeListener {
             }
 
         } catch (NumberFormatException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             returnedEmoji = "";
         }
         return returnedEmoji;
@@ -1288,7 +1284,7 @@ public class PhotoEditor implements BrushViewChangeListener {
             textView.setTypeface(typeFaceStyle);
         }catch (Exception e)
         {
-
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
 
@@ -1317,7 +1313,7 @@ public class PhotoEditor implements BrushViewChangeListener {
             }
         }catch (Exception e)
         {
-
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
 
@@ -1333,7 +1329,7 @@ public class PhotoEditor implements BrushViewChangeListener {
 
         }catch (Exception e)
         {
-
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
 
@@ -1346,7 +1342,7 @@ public class PhotoEditor implements BrushViewChangeListener {
             textView.setStrokeColor(Color.argb(255, r, g, b));
         }catch (Exception e)
         {
-
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
 
@@ -1361,6 +1357,7 @@ public class PhotoEditor implements BrushViewChangeListener {
         }catch (Exception e)
         {
 
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
     }

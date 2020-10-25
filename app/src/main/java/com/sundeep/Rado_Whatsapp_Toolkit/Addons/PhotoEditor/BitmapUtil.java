@@ -5,6 +5,9 @@ import android.graphics.Color;
 import android.opengl.GLException;
 import android.opengl.GLSurfaceView;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
+
 import java.nio.IntBuffer;
 
 import javax.microedition.khronos.opengles.GL10;
@@ -102,6 +105,7 @@ class BitmapUtil {
                 }
             }
         } catch (GLException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             return null;
         }
         return Bitmap.createBitmap(bitmapSource, w, h, Bitmap.Config.ARGB_8888);

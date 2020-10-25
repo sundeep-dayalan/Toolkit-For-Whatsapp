@@ -45,6 +45,7 @@ import android.widget.Toast;
 
 
 import com.google.android.material.navigation.NavigationView;
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
@@ -120,6 +121,7 @@ public class HomeActivity extends AppCompatActivity
         try {
             new FileUtils().initializeAppFolders();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
         }
 
@@ -179,11 +181,16 @@ public class HomeActivity extends AppCompatActivity
             updateMemoryManager();
 
         }catch (Exception e){
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
 
         }
 
-        createNecessaryFolders();
-
+        try {
+            createNecessaryFolders();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            e.printStackTrace();
+        }
 
 
     }//ON CREATE
@@ -290,13 +297,18 @@ public class HomeActivity extends AppCompatActivity
 
     public static void updateFileManager() {
 
-        getPhotosCount();
-        getVideosCount();
-        getStickersCount();
-        getVoiceCount();
-        getGIFCount();
-        getDocumentsCount();
-        getAudioCount();
+        try {
+            getPhotosCount();
+            getVideosCount();
+            getStickersCount();
+            getVoiceCount();
+            getGIFCount();
+            getDocumentsCount();
+            getAudioCount();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+            e.printStackTrace();
+        }
     }
 
     private static void getAudioCount() {
@@ -531,6 +543,7 @@ public class HomeActivity extends AppCompatActivity
                         photos_count_TV.setText(String.valueOf(total-2));
                         Sent_Photos_Calculated=false;
                     } catch (NumberFormatException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                         e.printStackTrace();
                     }
                 }

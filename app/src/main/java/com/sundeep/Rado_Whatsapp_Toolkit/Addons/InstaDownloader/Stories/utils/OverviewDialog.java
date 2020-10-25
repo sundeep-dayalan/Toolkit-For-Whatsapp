@@ -29,6 +29,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.ret
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -194,6 +195,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                 HttpEntity httpEntity = response.getEntity();
                 return EntityUtils.toString(httpEntity);
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                 e.printStackTrace();
             }
             return null;
@@ -274,6 +276,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                 connection.connect();
                 bitmap = BitmapFactory.decodeStream(connection.getInputStream());
             } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                 e.printStackTrace();
             }
 
@@ -330,6 +333,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
 
             fo.close();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
             fileName = null;
         }

@@ -141,9 +141,8 @@ public class Settings extends AppCompatActivity {
                 });
 
 
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (JSONException e) {
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -161,9 +160,8 @@ public class Settings extends AppCompatActivity {
 
                 });
 
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (JSONException e) {
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -218,9 +216,8 @@ public class Settings extends AppCompatActivity {
                     memoryManagerIsAuthToDelete = true;
                     try {
                         updateMemoryManagerAuthSettings();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    } catch (JSONException e) {
+                    } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
                 }
@@ -250,9 +247,8 @@ public class Settings extends AppCompatActivity {
                     myFilesIsAuthToDelete = true;
                     try {
                         updateMyFilesAuthSettings();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    } catch (JSONException e) {
+                    } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                         e.printStackTrace();
                     }
                 }
@@ -348,17 +344,15 @@ public class Settings extends AppCompatActivity {
                     if (currentAskForConfirmationKey.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)) {
                         try {
                             updateMyFilesAuthSettings();
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        } catch (JSONException e) {
+                        } catch (IOException | JSONException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                             e.printStackTrace();
                         }
                     } else if (currentAskForConfirmationKey.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)) {
                         try {
                             updateMemoryManagerAuthSettings();
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        } catch (JSONException e) {
+                        } catch (IOException | JSONException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                             e.printStackTrace();
                         }
                     }
@@ -475,6 +469,7 @@ public class Settings extends AppCompatActivity {
 
             Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
         }
@@ -493,6 +488,7 @@ public class Settings extends AppCompatActivity {
             deleteRecursive(new File(Constants.STICKERS_DIRECTORY_PATH));
             Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
         }
@@ -516,6 +512,7 @@ public class Settings extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
         }
@@ -535,6 +532,7 @@ public class Settings extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
         }
@@ -576,6 +574,7 @@ public class Settings extends AppCompatActivity {
                 });
 
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -591,6 +590,7 @@ public class Settings extends AppCompatActivity {
             try {
                 restart();
             } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
                 e.printStackTrace();
             }
         }

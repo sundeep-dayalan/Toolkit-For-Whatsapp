@@ -6,8 +6,10 @@ import android.util.AttributeSet;
 
 import androidx.annotation.FloatRange;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.ErrorHandlerListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,7 +54,11 @@ public class CropIwaImageViewConfig {
                     config.isImageScaleEnabled()));
             config.setImageInitialPosition(InitialPosition.values()[
                     ta.getInt(R.styleable.CropIwaView_ci_initial_position, 0)]);
-        } finally {
+        }
+        catch (Exception e){
+
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+        }finally {
             ta.recycle();
         }
         return config;

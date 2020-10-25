@@ -7,6 +7,9 @@ import android.util.DisplayMetrics;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
+
 import java.io.Closeable;
 import java.io.File;
 
@@ -43,7 +46,8 @@ public abstract class CropIwaUtils {
             if (c != null) {
                 c.close();
             }
-        } catch (Exception e) { /* NOP */ }
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext()); /* NOP */ }
     }
 
     public static RectF enlargeRectBy(float value, @NonNull RectF outRect) {
