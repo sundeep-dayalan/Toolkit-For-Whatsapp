@@ -48,16 +48,14 @@ public class EntryActivity extends BaseActivity {
         progressBar = findViewById(R.id.entry_activity_progress);
         progressBar.setVisibility(View.GONE);
 
-        context=getApplicationContext();
+        context = getApplicationContext();
 
         try {
             stickerPackList = StickerPacksManager.getStickerPacks(getApplicationContext());
             //System.out.println("DATA"+Arrays.deepToString(stickerPackList.toArray()));
-            System.out.println("STICKER_DATA"+stickerPackList.get(0).getTotalSize());
-        }
-        catch (Exception e)
-        {
-            System.out.println("ERROR :"+e);
+            System.out.println("STICKER_DATA" + stickerPackList.get(0).getTotalSize());
+        } catch (Exception e) {
+            System.out.println("ERROR :" + e);
         }
 
 
@@ -94,14 +92,13 @@ public class EntryActivity extends BaseActivity {
 //            startActivity(intent);
 
 
-
         }
     }
 
     private void showErrorMessage(String errorMessage) {
         progressBar.setVisibility(View.GONE);
         Log.e("EntryActivity", "error fetching sticker packs, " + errorMessage);
-         errorMessageTV = findViewById(R.id.error_message);
+        errorMessageTV = findViewById(R.id.error_message);
         errorMessageTV.setText(getString(R.string.error_message, errorMessage));
     }
 
@@ -113,7 +110,7 @@ public class EntryActivity extends BaseActivity {
         }
     }
 
-     class LoadListAsyncTask extends AsyncTask<Void, Void, Pair<String, ArrayList<StickerPack>>> {
+    class LoadListAsyncTask extends AsyncTask<Void, Void, Pair<String, ArrayList<StickerPack>>> {
         private final WeakReference<EntryActivity> contextWeakReference;
 
         LoadListAsyncTask(EntryActivity activity) {
@@ -126,8 +123,8 @@ public class EntryActivity extends BaseActivity {
             try {
                 final Context context1 = contextWeakReference.get();
                 if (context != null) {
-                   // stickerPackList = StickerPackLoader.fetchStickerPacks(context);
-                    stickerPackList= (ArrayList<StickerPack>) StickerPacksManager.getStickerPacks(context);
+                    // stickerPackList = StickerPackLoader.fetchStickerPacks(context);
+                    stickerPackList = (ArrayList<StickerPack>) StickerPacksManager.getStickerPacks(context);
                     if (stickerPackList.size() == 0) {
                         //return new Pair<>("could not find any packs", null);
 
@@ -137,7 +134,7 @@ public class EntryActivity extends BaseActivity {
 
                     }
                     for (StickerPack stickerPack : stickerPackList) {
-                       // StickerPackValidator.verifyStickerPackValidity(context, stickerPack);
+                        // StickerPackValidator.verifyStickerPackValidity(context, stickerPack);
                     }
                     return new Pair<>(null, stickerPackList);
                 } else {

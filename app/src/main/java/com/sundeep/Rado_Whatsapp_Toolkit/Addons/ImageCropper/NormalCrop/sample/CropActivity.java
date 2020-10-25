@@ -20,7 +20,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.FreeHandCrop.FreeHa
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.CropIwaView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.config.CropViewConfigurator;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.yarolegovich.mp.MaterialPreferenceScreen;
@@ -30,13 +30,12 @@ import me.grantland.widget.AutofitTextView;
 public class CropActivity extends AppCompatActivity {
 
     private static final String EXTRA_URI = "URI";
-    private TextView  rotateImage,flipHorizontal,flipVertical;
+    private TextView rotateImage, flipHorizontal, flipVertical;
     private TextView freeHandCrop;
-    String IDENTIFIER="IDENTIFIER";
+    String IDENTIFIER = "IDENTIFIER";
     public static String identifier_data;
 
-    public   String identifier_data_1;
-
+    public String identifier_data_1;
 
 
     public static Intent callingIntent(Context context, Uri imageUri) {
@@ -49,8 +48,8 @@ public class CropActivity extends AppCompatActivity {
     private CropIwaView cropView;
     private CropViewConfigurator configurator;
     private Uri imageUri;
-    TextView headerText,btn_continue;
-    Typeface customfont,sans_bold,sans_light,sans_medium;
+    TextView headerText, btn_continue;
+    Typeface customfont, sans_bold, sans_light, sans_medium;
     AutofitTextView upNextDesc;
 
     @Override
@@ -67,8 +66,7 @@ public class CropActivity extends AppCompatActivity {
 //        setSupportActionBar(toolbar);
 //        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        identifier_data= getIntent().getStringExtra(IDENTIFIER);
-
+        identifier_data = getIntent().getStringExtra(IDENTIFIER);
 
 
         imageUri = getIntent().getParcelableExtra(EXTRA_URI);
@@ -77,24 +75,24 @@ public class CropActivity extends AppCompatActivity {
         MaterialPreferenceScreen cropPrefScreen = (MaterialPreferenceScreen) findViewById(R.id.crop_preference_screen);
         configurator = new CropViewConfigurator(cropView, cropPrefScreen);
         cropPrefScreen.setStorageModule(configurator);
-        Log.d("InsideCropActivity","SyncTest123");
-        headerText=findViewById(R.id.header_text);
+        Log.d("InsideCropActivity", "SyncTest123");
+        headerText = findViewById(R.id.header_text);
         customfont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
         sans_bold = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
         sans_light = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
         sans_medium = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         headerText.setTypeface(customfont);
-        btn_continue=findViewById(R.id.btn_continue);
+        btn_continue = findViewById(R.id.btn_continue);
         btn_continue.setTypeface(sans_medium);
-        upNextDesc=findViewById(R.id.upNextDesc);
-        String desc="Upnext: "+ Constants.STICKER_EDITOR_ACTIVITY_LABEL;
+        upNextDesc = findViewById(R.id.upNextDesc);
+        String desc = "Upnext: " + Constants.STICKER_EDITOR_ACTIVITY_LABEL;
         upNextDesc.setText(desc);
 
         upNextDesc.setTypeface(sans_light);
-        freeHandCrop=findViewById(R.id.free_hand_crop);
-        rotateImage=findViewById(R.id.rotate_image);
-        flipHorizontal=findViewById(R.id.flip_horizontal);
-        flipVertical=findViewById(R.id.flip_vertical);
+        freeHandCrop = findViewById(R.id.free_hand_crop);
+        rotateImage = findViewById(R.id.rotate_image);
+        flipHorizontal = findViewById(R.id.flip_horizontal);
+        flipVertical = findViewById(R.id.flip_vertical);
 
         scaleAnimateView(freeHandCrop);
 
@@ -111,24 +109,22 @@ public class CropActivity extends AppCompatActivity {
 //                Log.d("Intent","Intent");
 //                startActivity(intent);
 
-                if(identifier_data==null){
+                if (identifier_data == null) {
                     //Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
-                    Intent in=new Intent(CropActivity.this, FreeHandCropActivity.class);
+                    Intent in = new Intent(CropActivity.this, FreeHandCropActivity.class);
                     //Log.d("SENDING", " "+uri.getPath());
                     //in.setData(imageUri);
                     in.putExtra("imgUri", imageUri);
                     // in.putExtra("URI", imageUri);
                     startActivity(in);
-                }
-                else{
-                    Intent in=new Intent(CropActivity.this,FreeHandCropActivity.class);
+                } else {
+                    Intent in = new Intent(CropActivity.this, FreeHandCropActivity.class);
                     //in.setData(imageUri);
                     // in.putExtra("URI", imageUri);
                     in.putExtra("imgUri", imageUri);
-                    in.putExtra(IDENTIFIER,identifier_data);
+                    in.putExtra(IDENTIFIER, identifier_data);
                     startActivity(in);
                 }
-
 
 
             }
@@ -163,12 +159,12 @@ public class CropActivity extends AppCompatActivity {
 //        scal.setFillAfter(true);
 //        freeHandCrop.setAnimation(scal);
 
-        ScaleAnimation scal1=new ScaleAnimation(1f, 2f, 1f, 2f, Animation.RELATIVE_TO_SELF, (float)0.5,Animation.RELATIVE_TO_SELF, (float)0.5);
+        ScaleAnimation scal1 = new ScaleAnimation(1f, 2f, 1f, 2f, Animation.RELATIVE_TO_SELF, (float) 0.5, Animation.RELATIVE_TO_SELF, (float) 0.5);
         scal1.setDuration(500);
         scal1.setFillAfter(true);
         freeHandCrop.setAnimation(scal1);
 
-        ScaleAnimation scal2=new ScaleAnimation(2f, 1f, 2f, 1f, Animation.RELATIVE_TO_SELF, (float)0.5,Animation.RELATIVE_TO_SELF, (float)0.5);
+        ScaleAnimation scal2 = new ScaleAnimation(2f, 1f, 2f, 1f, Animation.RELATIVE_TO_SELF, (float) 0.5, Animation.RELATIVE_TO_SELF, (float) 0.5);
         scal2.setDuration(500);
         scal2.setFillAfter(true);
         freeHandCrop.setAnimation(scal2);
@@ -199,24 +195,23 @@ public class CropActivity extends AppCompatActivity {
         view.setClickable(false);
         cropView.crop(configurator.getSelectedSaveConfig());
 
-           // finish();
+        // finish();
     }
 
     public void skip(View view) {
 
-        if(identifier_data==null){
+        if (identifier_data == null) {
             //Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
-            Intent in=new Intent(CropActivity.this, EditImageActivity.class);
+            Intent in = new Intent(CropActivity.this, EditImageActivity.class);
             //Log.d("SENDING", " "+uri.getPath());
             in.setData(imageUri);
-           // in.putExtra("URI", imageUri);
+            // in.putExtra("URI", imageUri);
             startActivity(in);
-        }
-        else{
-            Intent in=new Intent(CropActivity.this,EditImageActivity.class);
+        } else {
+            Intent in = new Intent(CropActivity.this, EditImageActivity.class);
             in.setData(imageUri);
-           // in.putExtra("URI", imageUri);
-            in.putExtra(IDENTIFIER,identifier_data);
+            // in.putExtra("URI", imageUri);
+            in.putExtra(IDENTIFIER, identifier_data);
             startActivity(in);
         }
 

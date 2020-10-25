@@ -26,6 +26,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+
 import android.transition.ChangeBounds;
 import android.transition.TransitionManager;
 import android.util.Log;
@@ -67,7 +68,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.ViewType;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackDetailsActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackListActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
@@ -98,49 +99,49 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     private EmojiBSFragment mEmojiBSFragment;
     private StickerBSFragment mStickerBSFragment;
     private TextView mTxtCurrentTool;
-    private Typeface mWonderFont,sans_light,sans_bold;
+    private Typeface mWonderFont, sans_light, sans_bold;
     private RecyclerView mRvTools, mRvFilters;
-    private EditingToolsAdapter mEditingToolsAdapter ;
+    private EditingToolsAdapter mEditingToolsAdapter;
     private FilterViewAdapter mFilterViewAdapter = new FilterViewAdapter(this);
     private ConstraintLayout mRootView;
     private ConstraintSet mConstraintSet = new ConstraintSet();
     private boolean mIsFilterVisible;
-    public static boolean isEditingForSticker=false;
-    TextView header_text,header_text2;
-    int allignmentStyle=1;
-    TextView allignment_TV,outline_width_size_TV,color_palette,makeSkip,stickerColor_palette;
-    SeekBar sneek_outlineSize,sneek_outlineColor,sneek_stickerOutlineColor;
-    public static LinearLayout textCustomizer,outlineCustomizer;
+    public static boolean isEditingForSticker = false;
+    TextView header_text, header_text2;
+    int allignmentStyle = 1;
+    TextView allignment_TV, outline_width_size_TV, color_palette, makeSkip, stickerColor_palette;
+    SeekBar sneek_outlineSize, sneek_outlineColor, sneek_stickerOutlineColor;
+    public static LinearLayout textCustomizer, outlineCustomizer;
     ImageView pngBackground;
     Uri intent_uri;
-    String IDENTIFIER="IDENTIFIER";
+    String IDENTIFIER = "IDENTIFIER";
     String identifier_data;
     TextView imgUndo;
-    TextView imgRedo,imgCrop;
+    TextView imgRedo, imgCrop;
 
     TextView save_button;
 
     RelativeLayout add_photo_RL_layout;
-    TextView addPhoto_head,addPhoto_desc;
-    Button fromCamera_BTN,fromGallery_BTN;
-    Boolean addingImageLayer=false;
-    public  TextView discard_button,saveImage,pe_close_button;
+    TextView addPhoto_head, addPhoto_desc;
+    Button fromCamera_BTN, fromGallery_BTN;
+    Boolean addingImageLayer = false;
+    public TextView discard_button, saveImage, pe_close_button;
     AVLoadingIndicatorView avi;
     RelativeLayout progressBarLayout;
     public LinearLayout undo_redo_tools_SUB_layout;
     TextView progressText;
-    public static boolean previewForPhotoEditor=false;
+    public static boolean previewForPhotoEditor = false;
     Switch stickerOutlineSwitch;
     LinearLayout stickerOutlineCustomizer;
-    boolean addStickerOutline=false;
+    boolean addStickerOutline = false;
     int StickerOutline_r = 0;
     int StickerOutline_g = 0;
     int StickerOutline_b = 0;
 
-    AVLoadingIndicatorView camera_avi,gallery_avi;
+    AVLoadingIndicatorView camera_avi, gallery_avi;
 
 
-    public static boolean isCropingForPhotoEditor=false;
+    public static boolean isCropingForPhotoEditor = false;
 
 
 //    CustomListViewDialog customDialog;
@@ -167,75 +168,69 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         initViews();
 
-     //   handleIntentImage(mPhotoEditorView.getSource());
+        //   handleIntentImage(mPhotoEditorView.getSource());
         mWonderFont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
         sans_bold = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
         sans_light = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
-        header_text=findViewById(R.id.header_text);
-        header_text2=findViewById(R.id.header_text2);
+        header_text = findViewById(R.id.header_text);
+        header_text2 = findViewById(R.id.header_text2);
         header_text.setTypeface(mWonderFont);
         header_text2.setTypeface(mWonderFont);
-        makeSkip=findViewById(R.id.makeSkip);
-        save_button=findViewById(R.id.save_button);
+        makeSkip = findViewById(R.id.makeSkip);
+        save_button = findViewById(R.id.save_button);
         save_button.setTypeface(sans_light);
-        add_photo_RL_layout=findViewById(R.id.add_photo_RL_layout);
-        addPhoto_head=findViewById(R.id.addPhoto_head);
+        add_photo_RL_layout = findViewById(R.id.add_photo_RL_layout);
+        addPhoto_head = findViewById(R.id.addPhoto_head);
         addPhoto_head.setTypeface(sans_bold);
-        addPhoto_desc=findViewById(R.id.addPhoto_desc);
+        addPhoto_desc = findViewById(R.id.addPhoto_desc);
         addPhoto_desc.setTypeface(sans_light);
-        fromCamera_BTN=findViewById(R.id.fromCamera_BTN);
-        fromGallery_BTN=findViewById(R.id.fromGallery_BTN);
+        fromCamera_BTN = findViewById(R.id.fromCamera_BTN);
+        fromGallery_BTN = findViewById(R.id.fromGallery_BTN);
         //discard_button=findViewById(R.id.discard_button);
-        saveImage=findViewById(R.id.save_button);
-        pe_close_button=findViewById(R.id.pe_close_button);
-        avi=findViewById(R.id.avi);
-        progressBarLayout=findViewById(R.id.progressBarLayout);
-        progressText=findViewById(R.id.progress_text);
+        saveImage = findViewById(R.id.save_button);
+        pe_close_button = findViewById(R.id.pe_close_button);
+        avi = findViewById(R.id.avi);
+        progressBarLayout = findViewById(R.id.progressBarLayout);
+        progressText = findViewById(R.id.progress_text);
         progressText.setTypeface(sans_light);
 
-        intent_uri=getIntent().getData();
-        identifier_data= getIntent().getStringExtra(IDENTIFIER);
+        intent_uri = getIntent().getData();
+        identifier_data = getIntent().getStringExtra(IDENTIFIER);
 
-        camera_avi=findViewById(R.id.camera_avi);
-        gallery_avi=findViewById(R.id.gallery_avi);
+        camera_avi = findViewById(R.id.camera_avi);
+        gallery_avi = findViewById(R.id.gallery_avi);
         camera_avi.hide();
         gallery_avi.hide();
 
-        imgCrop=findViewById(R.id.imgCrop);
+        imgCrop = findViewById(R.id.imgCrop);
 
 
-
-        if(intent_uri!=null)
-        {
-            isEditingForSticker=true;
+        if (intent_uri != null) {
+            isEditingForSticker = true;
             //imgGallery.setVisibility(View.GONE);
             //imgCamera.setVisibility(View.GONE);
             //imgShare.setVisibility(View.GONE);
-           // save_button.setBackgroundResource(R.drawable.pe_create);
+            // save_button.setBackgroundResource(R.drawable.pe_create);
             save_button.setText("CREATE");
 
-            Log.d("ENABLING_FILTER_REMOVAL","sdgsdgds");
-
+            Log.d("ENABLING_FILTER_REMOVAL", "sdgsdgds");
 
 
             try {
                 setImage();   //disable clearAllViews before this
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
-                Log.d("PE_ERROR_E",e.toString());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                Log.d("PE_ERROR_E", e.toString());
             }
-        }
-        else {
-          //  mPhotoEditor.clearAllViews();
+        } else {
+            //  mPhotoEditor.clearAllViews();
 
-            isEditingForSticker=false;
+            isEditingForSticker = false;
 
             makeSkip.setVisibility(View.GONE);
             showAddImageLayout();
 
         }
-
-
 
 
         mPropertiesBSFragment = new PropertiesBSFragment();
@@ -244,28 +239,26 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         mStickerBSFragment.setStickerListener(this);
         mEmojiBSFragment.setEmojiListener(this);
         mPropertiesBSFragment.setPropertiesChangeListener(this);
-        allignment_TV=findViewById(R.id.allignment_TV);
-        textCustomizer=findViewById(R.id.textCustomizer);
-        sneek_outlineSize=findViewById(R.id.sneek_outlineSize);
-        sneek_outlineColor=findViewById(R.id.sneek_outlineColor);
-        sneek_stickerOutlineColor=findViewById(R.id.sneek_stickerOutlineColor);
-        outlineCustomizer=findViewById(R.id.outlineCustomizer);
-        outline_width_size_TV=findViewById(R.id.outline_width_size_TV);
-        color_palette=findViewById(R.id.color_palette);
-        pngBackground=findViewById(R.id.pngBackground);
-        stickerColor_palette=findViewById(R.id.stickerColor_palette);
-        stickerOutlineSwitch=findViewById(R.id.stickerOutlineSwitch);
-        stickerOutlineCustomizer=findViewById(R.id.stickerOutlineCustomizer);
-        undo_redo_tools_SUB_layout=findViewById(R.id.undo_redo_tools_SUB_layout);
+        allignment_TV = findViewById(R.id.allignment_TV);
+        textCustomizer = findViewById(R.id.textCustomizer);
+        sneek_outlineSize = findViewById(R.id.sneek_outlineSize);
+        sneek_outlineColor = findViewById(R.id.sneek_outlineColor);
+        sneek_stickerOutlineColor = findViewById(R.id.sneek_stickerOutlineColor);
+        outlineCustomizer = findViewById(R.id.outlineCustomizer);
+        outline_width_size_TV = findViewById(R.id.outline_width_size_TV);
+        color_palette = findViewById(R.id.color_palette);
+        pngBackground = findViewById(R.id.pngBackground);
+        stickerColor_palette = findViewById(R.id.stickerColor_palette);
+        stickerOutlineSwitch = findViewById(R.id.stickerOutlineSwitch);
+        stickerOutlineCustomizer = findViewById(R.id.stickerOutlineCustomizer);
+        undo_redo_tools_SUB_layout = findViewById(R.id.undo_redo_tools_SUB_layout);
 
 
-        if(isEditingForSticker)
-        {
+        if (isEditingForSticker) {
             stickerOutlineCustomizer.setVisibility(View.VISIBLE);
             imgCrop.setVisibility(View.GONE);
 
-        }
-        else {
+        } else {
             stickerOutlineCustomizer.setVisibility(View.GONE);
             imgCrop.setVisibility(View.VISIBLE);
         }
@@ -296,12 +289,11 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
         mPhotoEditor.setOnPhotoEditorListener(this);
         mPhotoEditor.addImage(bitmapCroppedImage);
-       // mPhotoEditor.clearAllViews();
+        // mPhotoEditor.clearAllViews();
         //Set Image Dynamically
         // mPhotoEditorView.getSource().setImageResource(R.drawable.color_palette);
 
-        if(intent_uri==null)
-        {
+        if (intent_uri == null) {
             mPhotoEditor.clearAllViews();
         }
 
@@ -311,23 +303,20 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         cropResultReceiver.register(this);
 
 
-
-
     }
 
     private void switchListener() {
         stickerOutlineSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                Toast.makeText(getApplicationContext(),"OUTLINE "+b,Toast.LENGTH_SHORT).show();
-                addStickerOutline=b;
+                Toast.makeText(getApplicationContext(), "OUTLINE " + b, Toast.LENGTH_SHORT).show();
+                addStickerOutline = b;
             }
         });
     }
 
 
-    private void showAddImageLayout()
-    {
+    private void showAddImageLayout() {
         add_photo_RL_layout.setVisibility(View.VISIBLE);
 
 
@@ -361,34 +350,28 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         });
 
 
-
-
     }
 
     private void deleteTempDataOfFreeHandCrop() {
 
-        File dir=new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
-        if(dir.exists())
-        {
-           deleteDirectory(dir);
+        File dir = new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
+        if (dir.exists()) {
+            deleteDirectory(dir);
         }
 
 
     }
 
-    public static void deleteDirectory( File dir )
-    {
+    public static void deleteDirectory(File dir) {
 
-        if ( dir.isDirectory() )
-        {
-            String [] children = dir.list();
-            for ( int i = 0 ; i < children.length ; i ++ )
-            {
-                File child =    new File( dir , children[i] );
-                if(child.isDirectory()){
-                    deleteDirectory( child );
+        if (dir.isDirectory()) {
+            String[] children = dir.list();
+            for (int i = 0; i < children.length; i++) {
+                File child = new File(dir, children[i]);
+                if (child.isDirectory()) {
+                    deleteDirectory(child);
                     child.delete();
-                }else{
+                } else {
                     child.delete();
 
                 }
@@ -409,8 +392,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
                 PhotoEditor.outLineSize((float) getConvertedValue(i));
 
-                if(!String.valueOf(getConvertedValue(i)).equals("0.0"))
-                outline_width_size_TV.setText(String.valueOf(getConvertedValue(i)));
+                if (!String.valueOf(getConvertedValue(i)).equals("0.0"))
+                    outline_width_size_TV.setText(String.valueOf(getConvertedValue(i)));
 
             }
 
@@ -426,43 +409,43 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         });
 
 
-        sneek_outlineColor.setMax(256*7-1);
+        sneek_outlineColor.setMax(256 * 7 - 1);
         sneek_outlineColor.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if(fromUser){
+                if (fromUser) {
                     int r = 0;
                     int g = 0;
                     int b = 0;
 
-                    if(progress < 256){
+                    if (progress < 256) {
                         b = progress;
-                    } else if(progress < 256*2) {
-                        g = progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*3) {
+                    } else if (progress < 256 * 2) {
+                        g = progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 3) {
                         g = 255;
-                        b = progress%256;
-                    } else if(progress < 256*4) {
-                        r = progress%256;
-                        g = 256 - progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*5) {
+                        b = progress % 256;
+                    } else if (progress < 256 * 4) {
+                        r = progress % 256;
+                        g = 256 - progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 5) {
                         r = 255;
                         g = 0;
-                        b = progress%256;
-                    } else if(progress < 256*6) {
+                        b = progress % 256;
+                    } else if (progress < 256 * 6) {
                         r = 255;
-                        g = progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*7) {
+                        g = progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 7) {
                         r = 255;
                         g = 255;
-                        b = progress%256;
+                        b = progress % 256;
                     }
 
 //                    editArea.setBackgroundColor(Color.argb(255, r, g, b));
-                    PhotoEditor.outLineColor(r,g,b);
+                    PhotoEditor.outLineColor(r, g, b);
                     color_palette.setBackgroundColor(Color.argb(255, r, g, b));
                 }
             }
@@ -479,47 +462,47 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         });
 
 
-        sneek_stickerOutlineColor.setMax(256*7-1);
+        sneek_stickerOutlineColor.setMax(256 * 7 - 1);
         sneek_stickerOutlineColor.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if(fromUser){
+                if (fromUser) {
                     int r = 0;
                     int g = 0;
                     int b = 0;
 
-                    if(progress < 256){
+                    if (progress < 256) {
                         b = progress;
-                    } else if(progress < 256*2) {
-                        g = progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*3) {
+                    } else if (progress < 256 * 2) {
+                        g = progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 3) {
                         g = 255;
-                        b = progress%256;
-                    } else if(progress < 256*4) {
-                        r = progress%256;
-                        g = 256 - progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*5) {
+                        b = progress % 256;
+                    } else if (progress < 256 * 4) {
+                        r = progress % 256;
+                        g = 256 - progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 5) {
                         r = 255;
                         g = 0;
-                        b = progress%256;
-                    } else if(progress < 256*6) {
+                        b = progress % 256;
+                    } else if (progress < 256 * 6) {
                         r = 255;
-                        g = progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*7) {
+                        g = progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 7) {
                         r = 255;
                         g = 255;
-                        b = progress%256;
+                        b = progress % 256;
                     }
 
 //                    editArea.setBackgroundColor(Color.argb(255, r, g, b));
 //                    PhotoEditor.outLineColor(r,g,b);
                     stickerColor_palette.setBackgroundColor(Color.argb(255, r, g, b));
-                    StickerOutline_r=r;
-                    StickerOutline_g=g;
-                    StickerOutline_b=b;
+                    StickerOutline_r = r;
+                    StickerOutline_g = g;
+                    StickerOutline_b = b;
                 }
             }
 
@@ -537,7 +520,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
     }
 
-    public double getConvertedValue(int intVal){
+    public double getConvertedValue(int intVal) {
         float floatVal;
         floatVal = .1f * intVal;
         double rounded2 = Math.round(floatVal * 10) / 10.0;
@@ -545,9 +528,9 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     }
 
     private void setImage() throws IOException {
-       // mPhotoEditor.clearAllViews();
-      //  Uri imageUri=Uri.fromFile(new File(Environment.getExternalStorageDirectory()+"/Image2.png"));
-        Uri imageUri=intent_uri;
+        // mPhotoEditor.clearAllViews();
+        //  Uri imageUri=Uri.fromFile(new File(Environment.getExternalStorageDirectory()+"/Image2.png"));
+        Uri imageUri = intent_uri;
         header_text.setText("STICKER EDITOR");
 
         Drawable drawable;
@@ -562,7 +545,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 //
 //        mPhotoEditorView.setBackground(drawable);
 
-       // mPhotoEditor.clearAllViews();
+        // mPhotoEditor.clearAllViews();
 //        Uri uri = imageUri;
 //        Bitmap bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), uri);
 //        mPhotoEditorView.getSource().setImageBitmap(bitmap);
@@ -572,30 +555,30 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
             Uri imageUri_Draw = Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE +
                     "://" + getResources().getResourcePackageName(R.drawable.dummy_png)
-                    + '/' + getResources().getResourceTypeName(R.drawable.dummy_png) + '/' + getResources().getResourceEntryName(R.drawable.dummy_png) );
+                    + '/' + getResources().getResourceTypeName(R.drawable.dummy_png) + '/' + getResources().getResourceEntryName(R.drawable.dummy_png));
             Bitmap bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), imageUri_Draw);
             mPhotoEditorView.getSource().setImageBitmap(bitmap);
 
-        bitmapCroppedImage = MediaStore.Images.Media.getBitmap(this.getContentResolver(), imageUri);
-            Log.d("SETTING_SUCCESSFULL", " "+intent_uri.getPath());
+            bitmapCroppedImage = MediaStore.Images.Media.getBitmap(this.getContentResolver(), imageUri);
+            Log.d("SETTING_SUCCESSFULL", " " + intent_uri.getPath());
 
-       //     mPhotoEditor.addImage(bitmap);
-    }catch(Exception e){
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
-        Log.d("PE_ERROR",e.toString());
-    }
+            //     mPhotoEditor.addImage(bitmap);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            Log.d("PE_ERROR", e.toString());
+        }
     }
 
-    private void handleIntentImage(ImageView source)  {
+    private void handleIntentImage(ImageView source) {
         Intent intent = getIntent();
-        Uri imageUri=null;
-        Log.d("EditImageActivity","Success");
+        Uri imageUri = null;
+        Log.d("EditImageActivity", "Success");
         if (intent != null) {
-                imageUri = intent.getParcelableExtra("extra_uri");
-                if (imageUri != null) {
-                    Log.d("EditImageActivity","Success");
+            imageUri = intent.getParcelableExtra("extra_uri");
+            if (imageUri != null) {
+                Log.d("EditImageActivity", "Success");
 //                    source.setImageURI(imageUri);
-                }
+            }
         }
 
 
@@ -606,7 +589,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
 
         mPhotoEditorView = findViewById(R.id.photoEditorView);
-       // mTxtCurrentTool = findViewById(R.id.txtCurrentTool);
+        // mTxtCurrentTool = findViewById(R.id.txtCurrentTool);
 //        mTxtCurrentTool.setTypeface(mWonderFont);
         mRvTools = findViewById(R.id.rvConstraintTools);
         mRvFilters = findViewById(R.id.rvFilterView);
@@ -647,7 +630,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 styleBuilder.withTextColor(colorCode);
 
                 mPhotoEditor.editText(rootView, inputText, styleBuilder);
-               // mTxtCurrentTool.setText(R.string.label_text);
+                // mTxtCurrentTool.setText(R.string.label_text);
             }
         });
     }
@@ -722,14 +705,14 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
 
     // new crop diolog functionality -Rathish
-    public void enableCropDialog(View v){
+    public void enableCropDialog(View v) {
 
-        isCropingForPhotoEditor=true;
+        isCropingForPhotoEditor = true;
 
         cropResultReceiver.setListener(this);
 
         System.out.println("Crop Clicked");
-        final Dialog dialog=new Dialog(this,android.R.style.Theme_Light_NoTitleBar_Fullscreen);
+        final Dialog dialog = new Dialog(this, android.R.style.Theme_Light_NoTitleBar_Fullscreen);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setCancelable(false);
         dialog.setContentView(R.layout.pe_crop_custom_dialog);
@@ -738,23 +721,23 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 //        text.setText(msg);
 
         CropIwaView cropView = (CropIwaView) dialog.findViewById(R.id.crop_view);
-      //  cropView.setImageUri(Uri.fromFile(new File(Environment.getExternalStorageDirectory()+"/Temp/jpeg.jpeg")));
+        //  cropView.setImageUri(Uri.fromFile(new File(Environment.getExternalStorageDirectory()+"/Temp/jpeg.jpeg")));
 //        cropView.setImageUri(Uri.parse("android.resource://"+this.getPackageName()+"/"+mPhotoEditorView.getSource().getDrawable().getBitmap()));
-      //  Bitmap bm=((BitmapDrawable)mPhotoEditorView.getSource().getDrawable()).getBitmap();
-        System.out.println("bitmpa:"+compressedImageBitmap);
+        //  Bitmap bm=((BitmapDrawable)mPhotoEditorView.getSource().getDrawable()).getBitmap();
+        System.out.println("bitmpa:" + compressedImageBitmap);
         MaterialPreferenceScreen cropPrefScreen = (MaterialPreferenceScreen) dialog.findViewById(R.id.crop_options);
         CropViewConfigurator configurator = new CropViewConfigurator(cropView, cropPrefScreen);
         cropPrefScreen.setStorageModule(configurator);
 
-       // cropView.setImage(compressedImageBitmap);
+        // cropView.setImage(compressedImageBitmap);
 //        mPhotoEditorView.getSource().setImageBitmap(bm);
-        cropView.setImageUri(getImageUri(getApplicationContext(),compressedImageBitmap));
+        cropView.setImageUri(getImageUri(getApplicationContext(), compressedImageBitmap));
 //        ImageView sampleImage=(ImageView) findViewById(R.id.sampleImage);
 //        sampleImage.setImageBitmap(bm);
 
 
-        Button cropBtn=(Button) dialog.findViewById(R.id.btn_crop);
-        Button cancelBtn=(Button) dialog.findViewById(R.id.btn_cancel);
+        Button cropBtn = (Button) dialog.findViewById(R.id.btn_crop);
+        Button cancelBtn = (Button) dialog.findViewById(R.id.btn_cancel);
 
         cancelBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -772,12 +755,10 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             }
         });
 
-        TextView  rotateImage,flipHorizontal,flipVertical;
-        rotateImage=dialog.findViewById(R.id.rotate_image);
-        flipHorizontal=dialog.findViewById(R.id.flip_horizontal);
-        flipVertical=dialog.findViewById(R.id.flip_vertical);
-
-
+        TextView rotateImage, flipHorizontal, flipVertical;
+        rotateImage = dialog.findViewById(R.id.rotate_image);
+        flipHorizontal = dialog.findViewById(R.id.flip_horizontal);
+        flipVertical = dialog.findViewById(R.id.flip_vertical);
 
 
         rotateImage.setOnClickListener(new View.OnClickListener() {
@@ -800,7 +781,6 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 cropView.flipVerticalBitmap();
             }
         });
-
 
 
         dialog.show();
@@ -840,21 +820,21 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
             File file;
 
-            if(intent_uri!=null){
+            if (intent_uri != null) {
                 File dir = new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE);
-                if(!dir.exists()){
+                if (!dir.exists()) {
                     dir.mkdir();
                 }
-                 file = new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE
+                file = new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE
                         + File.separator + ""
                         + System.currentTimeMillis() + ".jpg");
                 //showLoading("Creating sticker...");
                 showProgressDiolog();
                 messageProgressDiolog("Creating sticker...");
-            }else{
+            } else {
 
                 File dir = new File(Constants.PHOTOEDITOR_FILES_STORAGE_PATH);
-                if(!dir.exists()){
+                if (!dir.exists()) {
                     dir.mkdir();
                 }
                 file = new File(Constants.PHOTOEDITOR_FILES_STORAGE_PATH
@@ -872,7 +852,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 //                mPhotoEditorView.setDrawingCacheEnabled(true);
 //                Bitmap b = mPhotoEditorView.getDrawingCache();
 //                b.compress(Bitmap.CompressFormat.PNG, 100, new FileOutputStream(file.getAbsolutePath()));
-               // hideLoading();
+                // hideLoading();
 //                showSnackbar("Image Saved Successfully");
 
                 SaveSettings saveSettings = new SaveSettings.Builder()
@@ -881,35 +861,33 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                         .build();
 
 
-                if(intent_uri!=null)
-                {
-                    previewForPhotoEditor=true;
+                if (intent_uri != null) {
+                    previewForPhotoEditor = true;
                     mPhotoEditor.saveAsFile_Sticker(file.getAbsolutePath(), saveSettings, new PhotoEditor.OnSaveListener() {
                         @Override
                         public void onSuccess(@NonNull String imagePath) {
 
                             try {
-                                new RecentGalleryRefresher().addToRecents(getApplicationContext(),new File(imagePath));
+                                new RecentGalleryRefresher().addToRecents(getApplicationContext(), new File(imagePath));
                             } catch (Exception e) {
-                                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                                 e.printStackTrace();
                             }
 
                             mSaveImageUri = Uri.fromFile(new File(imagePath));
-                            stickerUri=mSaveImageUri;
+                            stickerUri = mSaveImageUri;
 
                             dismissProgressDiolog();
 
-                         // makeIntent();
+                            // makeIntent();
 
-                            try
-                            {
+                            try {
                                 stickerBitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), mSaveImageUri);
-                                Crop_Adjust_BOTTOM_FRAGMENT bottom_fragment=new Crop_Adjust_BOTTOM_FRAGMENT();
+                                Crop_Adjust_BOTTOM_FRAGMENT bottom_fragment = new Crop_Adjust_BOTTOM_FRAGMENT();
                                 bottom_fragment.show(getSupportFragmentManager(), bottom_fragment.getTag());
 
-                            }catch (Exception e){
-                                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                            } catch (Exception e) {
+                                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                                 e.printStackTrace();
                             }
 
@@ -922,34 +900,33 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                             //showSnackbar("Failed to save Image");
                             saveImage();
                         }
-                    }, addStickerOutline,StickerOutline_r,StickerOutline_g,StickerOutline_b);
+                    }, addStickerOutline, StickerOutline_r, StickerOutline_g, StickerOutline_b);
 
 
-                }
-                else{
+                } else {
                     mPhotoEditor.saveAsFile(file.getAbsolutePath(), saveSettings, new PhotoEditor.OnSaveListener() {
                         @Override
                         public void onSuccess(@NonNull String imagePath) {
 
 
                             try {
-                                new RecentGalleryRefresher().addToRecents(getApplicationContext(),new File(imagePath));
+                                new RecentGalleryRefresher().addToRecents(getApplicationContext(), new File(imagePath));
                             } catch (Exception e) {
-                                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                                 e.printStackTrace();
                             }
 
                             mSaveImageUri = Uri.fromFile(new File(imagePath));
                             //mPhotoEditorView.getSource().setImageURI(mSaveImageUri);
 
-                            stickerUri=mSaveImageUri;
+                            stickerUri = mSaveImageUri;
 
                             dismissProgressDiolog();
 
-                            Intent in=new Intent(EditImageActivity.this, ViewFiles_GridView.class);
-                            in.putExtra("title","EDITED");
-                            in.putExtra("go_back",true);
-                            in.putExtra("path",Constants.PHOTOEDITOR_FILES_STORAGE_PATH);
+                            Intent in = new Intent(EditImageActivity.this, ViewFiles_GridView.class);
+                            in.putExtra("title", "EDITED");
+                            in.putExtra("go_back", true);
+                            in.putExtra("path", Constants.PHOTOEDITOR_FILES_STORAGE_PATH);
                             startActivity(in);
 
 
@@ -1005,7 +982,6 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 //                            }
 
 
-
                         }
 
                         @Override
@@ -1019,9 +995,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 }
 
 
-
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
                 //hideLoading();
                 dismissProgressDiolog();
@@ -1035,23 +1010,20 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
             //stickerUri=getImageUri(stickerBitmap, Bitmap.CompressFormat.PNG,100);
 
-            if(identifier_data==null){
+            if (identifier_data == null) {
                 //Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
-                Intent in=new Intent(EditImageActivity.this, StickerPackListActivity.class);
-                Log.d("SENDING", " "+stickerUri.getPath());
+                Intent in = new Intent(EditImageActivity.this, StickerPackListActivity.class);
+                Log.d("SENDING", " " + stickerUri.getPath());
                 in.setData(stickerUri);
                 startActivity(in);
-            }
-            else{
-                Intent in=new Intent(EditImageActivity.this, StickerPackDetailsActivity.class);
+            } else {
+                Intent in = new Intent(EditImageActivity.this, StickerPackDetailsActivity.class);
                 in.setData(stickerUri);
-                in.putExtra(IDENTIFIER,identifier_data);
+                in.putExtra(IDENTIFIER, identifier_data);
                 startActivity(in);
             }
-        }
-        catch (Exception e)
-        {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             showSnackbar("Something went wroung! Try again later");
         }
 
@@ -1066,14 +1038,11 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     }
 
 
-
-
-
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        Log.d("CALLED", "result code "+requestCode);
+        Log.d("CALLED", "result code " + requestCode);
         if (resultCode == RESULT_OK) {
 
             Log.d("IMAGE_PICK_SUCCESS", "result");
@@ -1083,23 +1052,21 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                     add_photo_RL_layout.setVisibility(View.GONE);
                     mPhotoEditor.clearAllViews();
                     Bitmap photo = (Bitmap) data.getExtras().get("data");
-                    compressedImageBitmap=photo;
+                    compressedImageBitmap = photo;
                     mPhotoEditorView.getSource().setImageBitmap(photo);
                     break;
                 case PICK_REQUEST:
                     try {
 
-                        if(addingImageLayer)
-                        {
+                        if (addingImageLayer) {
 
                             Bitmap addBitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), data.getData());
 
-                            CompressAndSetImage compressAndSetImage=new CompressAndSetImage();
+                            CompressAndSetImage compressAndSetImage = new CompressAndSetImage();
                             compressAndSetImage.execute(addBitmap);
 
                             Log.d("LAYER_IMAGE_SET_SUCCESS", "success");
-                        }
-                        else{
+                        } else {
                             add_photo_RL_layout.setVisibility(View.GONE);
                             mPhotoEditor.clearAllViews();
                             Uri uri = data.getData();
@@ -1109,7 +1076,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                             showProgressDiolog();
                             messageProgressDiolog("Processing...");
 
-                            CompressAndSetImage compressAndSetImage=new CompressAndSetImage();
+                            CompressAndSetImage compressAndSetImage = new CompressAndSetImage();
                             compressAndSetImage.execute(bitmap);
 
 //                            System.out.println("ORIGINAL SIZE: "+
@@ -1121,7 +1088,6 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 //
 //
 //                            mPhotoEditorView.getSource().setImageBitmap(compressedBitmap);
-
 
 
                             //pngBackground.setImageResource(0);
@@ -1138,17 +1104,17 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                         }
 
                     } catch (IOException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
-                        Log.d("ERROR_IN_SETTING_IMAGE", "onActivityResult: "+e);
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                        Log.d("ERROR_IN_SETTING_IMAGE", "onActivityResult: " + e);
                         e.printStackTrace();
-                        Toast.makeText(getApplicationContext(),"Something went wrong",Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getApplicationContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
                         showAddImageLayout();
                         fromGallery_BTN.setVisibility(View.VISIBLE);
                         fromCamera_BTN.setVisibility(View.VISIBLE);
                     }
                     break;
             }
-        }else {
+        } else {
             Log.d("IMAGE_PICK_FAILURE", "result");
 
             fromGallery_BTN.setVisibility(View.VISIBLE);
@@ -1159,31 +1125,31 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     @Override
     public void onColorChanged(int colorCode) {
         mPhotoEditor.setBrushColor(colorCode);
-      //  mTxtCurrentTool.setText(R.string.label_brush);
+        //  mTxtCurrentTool.setText(R.string.label_brush);
     }
 
     @Override
     public void onOpacityChanged(int opacity) {
         mPhotoEditor.setOpacity(opacity);
-       // mTxtCurrentTool.setText(R.string.label_brush);
+        // mTxtCurrentTool.setText(R.string.label_brush);
     }
 
     @Override
     public void onBrushSizeChanged(int brushSize) {
         mPhotoEditor.setBrushSize(brushSize);
-       // mTxtCurrentTool.setText(R.string.label_brush);
+        // mTxtCurrentTool.setText(R.string.label_brush);
     }
 
     @Override
     public void onEmojiClick(String emojiUnicode) {
         mPhotoEditor.addEmoji(emojiUnicode);
-     //   mTxtCurrentTool.setText(R.string.label_emoji);
+        //   mTxtCurrentTool.setText(R.string.label_emoji);
     }
 
     @Override
     public void onStickerClick(Bitmap bitmap) {
         mPhotoEditor.addImage(bitmap);
-       // mTxtCurrentTool.setText(R.string.label_sticker);
+        // mTxtCurrentTool.setText(R.string.label_sticker);
     }
 
     @Override
@@ -1192,7 +1158,6 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             saveImage();
         }
     }
-
 
 
     private class CompressAndSetImage extends AsyncTask<Bitmap, String, Bitmap> {
@@ -1213,15 +1178,15 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         @Override
         protected Bitmap doInBackground(Bitmap... bitmaps) {
 
-            Bitmap receivedBitmap =bitmaps[0];
+            Bitmap receivedBitmap = bitmaps[0];
 
-            System.out.println("ORIGINAL SIZE: "+
-                    convertToStringRepresentation((long)byteSizeOf(receivedBitmap)/1024));
+            System.out.println("ORIGINAL SIZE: " +
+                    convertToStringRepresentation((long) byteSizeOf(receivedBitmap) / 1024));
             // compressImage(bitmap);
             //Bitmap compressedBitmap=receivedBitmap;
-            compressedImageBitmap=getResizedBitmap(receivedBitmap,1000);
-            System.out.println("COMPRESSED SIZE: "+
-                    convertToStringRepresentation((long)byteSizeOf(compressedImageBitmap)/1024));
+            compressedImageBitmap = getResizedBitmap(receivedBitmap, 1000);
+            System.out.println("COMPRESSED SIZE: " +
+                    convertToStringRepresentation((long) byteSizeOf(compressedImageBitmap) / 1024));
 
 
             return compressedImageBitmap;
@@ -1233,11 +1198,10 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             super.onPostExecute(compressedBitmap);
 
 
-            if(addingImageLayer){
+            if (addingImageLayer) {
                 mPhotoEditor.addImage(compressedBitmap);
-                addingImageLayer=false;
-            }
-            else{
+                addingImageLayer = false;
+            } else {
                 mPhotoEditorView.getSource().setImageBitmap(compressedBitmap);
             }
 
@@ -1254,19 +1218,19 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
     private Bitmap compressImage(Bitmap image) {
 
-        System.out.println("ORIGINAL SIZE: "+byteSizeOf(image));
+        System.out.println("ORIGINAL SIZE: " + byteSizeOf(image));
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         image.compress(Bitmap.CompressFormat.JPEG, 90, baos);//Compression quality, here 100 means no compression, the storage of compressed data to baos
         int options = 90;
         while (baos.toByteArray().length / 1024 > 400) {  //Loop if compressed picture is greater than 400kb, than to compression
-            System.out.println("Compressing Image: baos.toByteArray().length :----------------"+baos.toByteArray().length );
+            System.out.println("Compressing Image: baos.toByteArray().length :----------------" + baos.toByteArray().length);
             baos.reset();//Reset baos is empty baos
             image.compress(Bitmap.CompressFormat.JPEG, options, baos);//The compression options%, storing the compressed data to the baos
             options -= 10;//Every time reduced by 10
         }
         ByteArrayInputStream isBm = new ByteArrayInputStream(baos.toByteArray());//The storage of compressed data in the baos to ByteArrayInputStream
         Bitmap bitmap = BitmapFactory.decodeStream(isBm, null, null);//The ByteArrayInputStream data generation
-        System.out.println("COMPRESSED SIZE: "+byteSizeOf(bitmap));
+        System.out.println("COMPRESSED SIZE: " + byteSizeOf(bitmap));
         return bitmap;
     }
 
@@ -1274,7 +1238,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         int width = image.getWidth();
         int height = image.getHeight();
 
-        float bitmapRatio = (float)width / (float) height;
+        float bitmapRatio = (float) width / (float) height;
         if (bitmapRatio > 1) {
             width = maxSize;
             height = (int) (width / bitmapRatio);
@@ -1285,12 +1249,12 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         return Bitmap.createScaledBitmap(image, width, height, true);
     }
 
-    public   int byteSizeOf(Bitmap data) {
+    public int byteSizeOf(Bitmap data) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.HONEYCOMB_MR1) {
             return data.getRowBytes() * data.getHeight();
-        } else if (Build.VERSION.SDK_INT<Build.VERSION_CODES.KITKAT){
+        } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT) {
             return data.getByteCount();
-        } else{
+        } else {
             return data.getAllocationByteCount();
         }
     }
@@ -1368,7 +1332,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         switch (toolType) {
             case BRUSH:
                 mPhotoEditor.setBrushDrawingMode(true);
-               // mTxtCurrentTool.setText(R.string.label_brush);
+                // mTxtCurrentTool.setText(R.string.label_brush);
                 mPhotoEditor.addBrushView();
                 mPropertiesBSFragment.show(getSupportFragmentManager(), mPropertiesBSFragment.getTag());
                 break;
@@ -1382,16 +1346,16 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                         styleBuilder.withTextColor(colorCode);
 
                         mPhotoEditor.addText(inputText, styleBuilder);
-                      //  mTxtCurrentTool.setText(R.string.label_text);
+                        //  mTxtCurrentTool.setText(R.string.label_text);
                     }
                 });
                 break;
             case ERASER:
                 mPhotoEditor.brushEraser();
-               // mTxtCurrentTool.setText(R.string.label_eraser_mode);
+                // mTxtCurrentTool.setText(R.string.label_eraser_mode);
                 break;
             case FILTER:
-               // mTxtCurrentTool.setText(R.string.label_filter);
+                // mTxtCurrentTool.setText(R.string.label_filter);
                 mPhotoEditor.disableDrawingMode();
                 showFilter(true);
                 break;
@@ -1438,14 +1402,13 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             saveImage.setVisibility(View.VISIBLE);
             pe_close_button.setVisibility(View.GONE);
             undo_redo_tools_SUB_layout.setVisibility(View.VISIBLE);
-           // mTxtCurrentTool.setText(R.string.app_name);
+            // mTxtCurrentTool.setText(R.string.app_name);
         } else if (!mPhotoEditor.isCacheEmpty()) {
             showSaveDialog();
         } else {
             super.onBackPressed();
         }
     }
-
 
 
     public void clickHere() {
@@ -1474,7 +1437,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 //        availableTextStyles.add("fonts/Exo2-Medium.ttf");
 
 
-//
+    //
     public void applyCustomText_bebas(View view) {
         PhotoEditor.setCustomText("fonts/Bebas-Regular.ttf");
     }
@@ -1520,31 +1483,31 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     }
 
     private void applyAllignment() {
-        if(allignmentStyle==1)
-        {
+        if (allignmentStyle == 1) {
             allignmentStyle++;
             PhotoEditor.setTextAllignment("right");
             allignment_TV.setBackgroundResource(R.drawable.right_align);
-        }else if(allignmentStyle==2){
+        } else if (allignmentStyle == 2) {
             allignmentStyle++;
             PhotoEditor.setTextAllignment("center");
             allignment_TV.setBackgroundResource(R.drawable.center_align);
-        }
-        else if(allignmentStyle==3){
-            allignmentStyle=1;
+        } else if (allignmentStyle == 3) {
+            allignmentStyle = 1;
             PhotoEditor.setTextAllignment("left");
             allignment_TV.setBackgroundResource(R.drawable.left_align);
         }
     }
-//
-//
-  public static void hideTextStyle(){
-      //textCustomizer.setVisibility(View.GONE);
-      outlineCustomizer.setVisibility(View.GONE);
 
-  }
+    //
 //
-    public static void unHideTextStyle(){
+    public static void hideTextStyle() {
+        //textCustomizer.setVisibility(View.GONE);
+        outlineCustomizer.setVisibility(View.GONE);
+
+    }
+
+    //
+    public static void unHideTextStyle() {
         //textCustomizer.setVisibility(View.VISIBLE);
         outlineCustomizer.setVisibility(View.VISIBLE);
 
@@ -1557,25 +1520,22 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
     public void makeSkip(View view) {
 
-            try {
+        try {
 
-                if(identifier_data==null){
-                    Intent in=new Intent(EditImageActivity.this, StickerPackListActivity.class);
-                    in.setData(intent_uri);
-                    startActivity(in);
-                }
-                else{
-                    Intent in=new Intent(EditImageActivity.this, StickerPackDetailsActivity.class);
-                    in.setData(intent_uri);
-                    in.putExtra(IDENTIFIER,identifier_data);
-                    startActivity(in);
-                }
+            if (identifier_data == null) {
+                Intent in = new Intent(EditImageActivity.this, StickerPackListActivity.class);
+                in.setData(intent_uri);
+                startActivity(in);
+            } else {
+                Intent in = new Intent(EditImageActivity.this, StickerPackDetailsActivity.class);
+                in.setData(intent_uri);
+                in.putExtra(IDENTIFIER, identifier_data);
+                startActivity(in);
             }
-            catch (Exception e)
-            {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
-                showSnackbar("Something went wroung! Try again later");
-            }
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            showSnackbar("Something went wroung! Try again later");
+        }
 
 
     }
@@ -1589,11 +1549,10 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     }
 
     public void clearAll(View view) {
-       // Toast.makeText(getApplicationContext(),""+mPhotoEditor.getAddedViews(),Toast.LENGTH_SHORT).show();
+        // Toast.makeText(getApplicationContext(),""+mPhotoEditor.getAddedViews(),Toast.LENGTH_SHORT).show();
 
 
-        if(intent_uri!=null)
-        {
+        if (intent_uri != null) {
             //mPhotoEditor.deleteAllViewsExceptSticker();
 
             mPhotoEditor.clearAllViews();
@@ -1601,19 +1560,17 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 setImage();   //disable clearAllViews before this
                 mPhotoEditor.addImage(bitmapCroppedImage);
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
-                Log.d("PE_ERROR_E",e.toString());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                Log.d("PE_ERROR_E", e.toString());
             }
 
-        }
-        else {
+        } else {
 
 
             alertAndClearAllViews();
 
         }
-      //
-
+        //
 
 
     }
@@ -1637,7 +1594,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                     }
                 });
 
-        AlertDialog dialog  = builder.create();
+        AlertDialog dialog = builder.create();
         dialog.show();
 
     }
@@ -1673,7 +1630,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 //        intent.setAction(Intent.ACTION_GET_CONTENT);
 //        startActivityForResult(Intent.createChooser(intent, "Select Picture"), PICK_REQUEST);
 
-        addingImageLayer=true;
+        addingImageLayer = true;
         Intent i = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
         i.setType("image/*");
         startActivityForResult(i, PICK_REQUEST);
@@ -1692,27 +1649,27 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     }
 
 
-    public void showProgressDiolog(){
+    public void showProgressDiolog() {
         progressBarLayout.setVisibility(View.VISIBLE);
     }
 
-    public void dismissProgressDiolog(){
+    public void dismissProgressDiolog() {
         progressBarLayout.setVisibility(View.GONE);
     }
 
-    public void messageProgressDiolog(String message){
+    public void messageProgressDiolog(String message) {
         progressText.setText(message);
     }
+
     @Override
     public void onCropSuccess(Uri croppedUri) {
         //cropGalleryAdapter.addImage(croppedUri);
 
-        isCropingForPhotoEditor=false;
+        isCropingForPhotoEditor = false;
 
-        if(croppedUri==null){
+        if (croppedUri == null) {
             System.out.println("Received null URI");
-        }
-        else{
+        } else {
             System.out.println("Received not null URI");
         }
 
@@ -1720,7 +1677,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         try {
             bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), croppedUri);
         } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
         mPhotoEditorView.getSource().setImageBitmap(bitmap);
@@ -1731,16 +1688,16 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     @Override
     public void onCropFailed(Throwable e) {
 
-        isCropingForPhotoEditor=false;
+        isCropingForPhotoEditor = false;
 
         System.out.println("Crop Failed!!!!!!!!!!!!!!!!!!!");
-        Toast.makeText(this,"Crop failed",Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Crop failed", Toast.LENGTH_SHORT).show();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        isCropingForPhotoEditor=false;
+        isCropingForPhotoEditor = false;
         cropResultReceiver.unregister(this);
     }
 }

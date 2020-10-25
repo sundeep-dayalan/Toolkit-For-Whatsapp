@@ -1,7 +1,6 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator;
 
 
-
 import android.content.ContentResolver;
 import android.content.Intent;
 import android.graphics.Typeface;
@@ -26,13 +25,13 @@ import me.grantland.widget.AutofitTextView;
 public class EditMode extends AppCompatActivity {
     Uri uri;
     ImageView image;
-    String IDENTIFIER="IDENTIFIER";
+    String IDENTIFIER = "IDENTIFIER";
     String identifier_data;
-    Typeface customfont,sans_bold,sans_light,sans_medium;
+    Typeface customfont, sans_bold, sans_light, sans_medium;
     TextView header_text;
-    RelativeLayout option_1,option_2;
+    RelativeLayout option_1, option_2;
 
-    AutofitTextView option_1_head,option_1_desc,option_2_head,option_2_desc;
+    AutofitTextView option_1_head, option_1_desc, option_2_head, option_2_desc;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,26 +43,26 @@ public class EditMode extends AppCompatActivity {
         sans_bold = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
         sans_light = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
         sans_medium = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
-        header_text=findViewById(R.id.header_text);
+        header_text = findViewById(R.id.header_text);
         header_text.setTypeface(customfont);
-       uri=getIntent().getData();
-        image=findViewById(R.id.image);
+        uri = getIntent().getData();
+        image = findViewById(R.id.image);
         image.setImageURI(uri);
-        identifier_data= getIntent().getStringExtra(IDENTIFIER);
-        option_1=findViewById(R.id.option_1);
-        option_2=findViewById(R.id.option_2);
+        identifier_data = getIntent().getStringExtra(IDENTIFIER);
+        option_1 = findViewById(R.id.option_1);
+        option_2 = findViewById(R.id.option_2);
 
-        option_1_head=findViewById(R.id.option_1_head);
-        option_1_desc=findViewById(R.id.option_1_desc);
+        option_1_head = findViewById(R.id.option_1_head);
+        option_1_desc = findViewById(R.id.option_1_desc);
         option_1_head.setTypeface(sans_medium);
         option_1_desc.setTypeface(sans_light);
 
-        option_2_head=findViewById(R.id.option_2_head);
-        option_2_desc=findViewById(R.id.option_2_desc);
+        option_2_head = findViewById(R.id.option_2_head);
+        option_2_desc = findViewById(R.id.option_2_desc);
         option_2_head.setTypeface(sans_medium);
         option_2_desc.setTypeface(sans_light);
 
-        Log.d(IDENTIFIER, "onEdit: "+identifier_data);
+        Log.d(IDENTIFIER, "onEdit: " + identifier_data);
 
         //dummy
 //        uri = Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE +
@@ -86,19 +85,18 @@ public class EditMode extends AppCompatActivity {
 
         view.setClickable(false);
 
-        if(identifier_data==null){
+        if (identifier_data == null) {
             //Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
-            Intent in=new Intent(EditMode.this, CropActivity.class);
-            Log.d("SENDING", " "+uri.getPath());
+            Intent in = new Intent(EditMode.this, CropActivity.class);
+            Log.d("SENDING", " " + uri.getPath());
             //in.setData(uri);
             in.putExtra("URI", uri);
             startActivity(in);
-        }
-        else{
-            Intent in=new Intent(EditMode.this,CropActivity.class);
+        } else {
+            Intent in = new Intent(EditMode.this, CropActivity.class);
             //in.setData(uri);
             in.putExtra("URI", uri);
-            in.putExtra(IDENTIFIER,identifier_data);
+            in.putExtra(IDENTIFIER, identifier_data);
             startActivity(in);
         }
 
@@ -108,17 +106,16 @@ public class EditMode extends AppCompatActivity {
 
         view.setClickable(false);
 
-        if(identifier_data==null){
-            Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
+        if (identifier_data == null) {
+            Intent in = new Intent(EditMode.this, StickerPackListActivity.class);
             //Intent in=new Intent(EditMode.this, EditImageActivity.class);
-            Log.d("SENDING", " "+uri.getPath());
+            Log.d("SENDING", " " + uri.getPath());
             in.setData(uri);
             startActivity(in);
-        }
-        else{
-            Intent in=new Intent(EditMode.this,StickerPackDetailsActivity.class);
+        } else {
+            Intent in = new Intent(EditMode.this, StickerPackDetailsActivity.class);
             in.setData(uri);
-            in.putExtra(IDENTIFIER,identifier_data);
+            in.putExtra(IDENTIFIER, identifier_data);
             startActivity(in);
         }
 
@@ -131,6 +128,6 @@ public class EditMode extends AppCompatActivity {
 
     public void dummy(View view) {
         view.setClickable(false);
-        Toast.makeText(getApplicationContext(),"Clicked",Toast.LENGTH_SHORT).show();
+        Toast.makeText(getApplicationContext(), "Clicked", Toast.LENGTH_SHORT).show();
     }
 }

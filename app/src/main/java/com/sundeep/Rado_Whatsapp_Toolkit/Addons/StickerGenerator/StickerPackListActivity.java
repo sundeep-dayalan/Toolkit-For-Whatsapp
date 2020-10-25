@@ -30,7 +30,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.facebook.drawee.backends.pipeline.Fresco;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.StickerPacksManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
@@ -61,14 +61,14 @@ public class StickerPackListActivity extends AddStickerPackActivity {
     public ArrayList<StickerPack> stickerPackList;
     public List<StickerPack> stickerPackList_Async;
     public TextView error_message;
-    public boolean JSON_FILE_AVAILABLE=false;
+    public boolean JSON_FILE_AVAILABLE = false;
     public Uri imageUri;
     public ContentResolver contentResolver;
     public Context context;
-    public TextView create_pack_btn,header_text;
+    public TextView create_pack_btn, header_text;
     AVLoadingIndicatorView avi;
     Create_New_Sticker_MODAL_FRAGMENT bottomSheetFragment;
-    Typeface customFont,sans_bold,sans_light;
+    Typeface customFont, sans_bold, sans_light;
 
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -81,16 +81,16 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 
         Fresco.initialize(this);
         packRecyclerView = findViewById(R.id.sticker_pack_list);
-        error_message=findViewById(R.id.error_message);
-        create_pack_btn=findViewById(R.id.create_pack_btn);
+        error_message = findViewById(R.id.error_message);
+        create_pack_btn = findViewById(R.id.create_pack_btn);
         bottomSheetFragment = new Create_New_Sticker_MODAL_FRAGMENT();
 
 
-        contentResolver=this.getContentResolver();
-        context=getApplicationContext();
-        imageUri=getIntent().getData();
-        header_text=findViewById(R.id.header_text);
-        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
+        contentResolver = this.getContentResolver();
+        context = getApplicationContext();
+        imageUri = getIntent().getData();
+        header_text = findViewById(R.id.header_text);
+        customFont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
         header_text.setTypeface(customFont);
 
         sans_bold = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
@@ -98,59 +98,56 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         create_pack_btn.setTypeface(sans_light);
 
 
-
-        if(imageUri!=null)
-        {
+        if (imageUri != null) {
 //            AsyncTask_MainTask asyncTask=new AsyncTask_MainTask();
 //            asyncTask.execute();
 
             try {
-                System.out.println("EXECUTING :"+JSON_Engine.getJsonFile_Availability());
+                System.out.println("EXECUTING :" + JSON_Engine.getJsonFile_Availability());
 
 
-
-                if(JSON_Engine.getJsonFile_Availability()){
+                if (JSON_Engine.getJsonFile_Availability()) {
 
                     String ts = String.valueOf(TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()));
-                    ts="04121997"+ts;
+                    ts = "04121997" + ts;
                     //System.out.println("TIME "+ts);
 
-                    File dir=new File(Constants.STICKERS_DIRECTORY_PATH);
+                    File dir = new File(Constants.STICKERS_DIRECTORY_PATH);
 
-                    if(!dir.exists()){
+                    if (!dir.exists()) {
                         dir.mkdir();
                     }
-                   // long identifier=getFolderCount(dir)+1;
-                    long identifier=Long.parseLong(ts);                       //new
+                    // long identifier=getFolderCount(dir)+1;
+                    long identifier = Long.parseLong(ts);                       //new
                     //System.out.println("IDENTIFIER :"+identifier);
-                    File file=new File(Constants.STICKERS_DIRECTORY_PATH+identifier);
-                    if(!file.exists()){
+                    File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier);
+                    if (!file.exists()) {
                         file.mkdir();
                     }
                     //long stickers_count=getFolderCount(file)+1;
 
                     //new logic
-                    String timeStamp=String.valueOf(System.currentTimeMillis());
+                    String timeStamp = String.valueOf(System.currentTimeMillis());
 
                     JSON_Engine.addStickerPack(
                             String.valueOf(identifier),
                             Create_New_Sticker_MODAL_FRAGMENT.PACK_NAME,
                             Create_New_Sticker_MODAL_FRAGMENT.CREATOR_NAME,
-                            "1",timeStamp+"_tray"+".png",
-                            timeStamp+".webp");
+                            "1", timeStamp + "_tray" + ".png",
+                            timeStamp + ".webp");
 
-                    addFileToStickerDirectory(identifier,timeStamp);
+                    addFileToStickerDirectory(identifier, timeStamp);
 
                     try {
                         stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
                     } catch (IOException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
 
-                     StickerPack stickerPack = null;
+                    StickerPack stickerPack = null;
 
-                     stickerPack=stickerPackList_Async.get(stickerPackList_Async.size()-1);
+                    stickerPack = stickerPackList_Async.get(stickerPackList_Async.size() - 1);
 
 
 //                    for(int i=0;i<stickerPackList_Async.size();i++)
@@ -165,46 +162,43 @@ public class StickerPackListActivity extends AddStickerPackActivity {
                     StickerContentProvider.addStickerToMatcher(stickerPack);
 
 
-
-
-                }
-                else{
+                } else {
                     String ts = String.valueOf(TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()));
-                    ts="04121997"+ts;
-                   // System.out.println("TIME "+ts);
+                    ts = "04121997" + ts;
+                    // System.out.println("TIME "+ts);
 
-                    File dir=new File(Constants.STICKERS_DIRECTORY_PATH);
+                    File dir = new File(Constants.STICKERS_DIRECTORY_PATH);
 
-                    if(!dir.exists()){
+                    if (!dir.exists()) {
                         dir.mkdir();
                     }
 //                    long identifier=getFolderCount(dir)+1;
 
-                    long identifier=Long.parseLong(ts);  //new
+                    long identifier = Long.parseLong(ts);  //new
 
-                    System.out.println("IDENTIFIER :"+identifier);
-                    File file=new File(Constants.STICKERS_DIRECTORY_PATH+identifier);
-                    if(!file.exists()){
+                    System.out.println("IDENTIFIER :" + identifier);
+                    File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier);
+                    if (!file.exists()) {
                         file.mkdir();
                     }
-                   // long stickers_count=getFolderCount(file)+1;
+                    // long stickers_count=getFolderCount(file)+1;
                     //new logic
-                    String timeStamp=String.valueOf(System.currentTimeMillis());
+                    String timeStamp = String.valueOf(System.currentTimeMillis());
 
                     JSON_Engine.createJsonFile(
                             String.valueOf(identifier),
                             Create_New_Sticker_MODAL_FRAGMENT.PACK_NAME,
                             Create_New_Sticker_MODAL_FRAGMENT.CREATOR_NAME,
                             "1",
-                            timeStamp+"_tray"+".png",
-                            timeStamp+".webp");
+                            timeStamp + "_tray" + ".png",
+                            timeStamp + ".webp");
 
-                    addFileToStickerDirectory(identifier,timeStamp);
+                    addFileToStickerDirectory(identifier, timeStamp);
 
                     try {
                         stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
                     } catch (IOException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -216,16 +210,16 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 //                            stickerPack=stickerPackList_Async.get(i);
 //                        }
 //                    }
-                    stickerPack=stickerPackList_Async.get(stickerPackList_Async.size()-1);
+                    stickerPack = stickerPackList_Async.get(stickerPackList_Async.size() - 1);
 
                     StickerContentProvider.addStickerToMatcher(stickerPack);
 
                 }
 
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
-                System.out.println("ERROR :"+"error in fetching file data");
+                System.out.println("ERROR :" + "error in fetching file data");
             }
 
 
@@ -234,28 +228,28 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 
         }
 
-        if(JSON_Engine.getJsonFile_Availability()){
+        if (JSON_Engine.getJsonFile_Availability()) {
 
             String ts = String.valueOf(TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()));
-            System.out.println("TIME "+ts); //1591552554
+            System.out.println("TIME " + ts); //1591552554
             System.out.println("Updating in Oncreate");
             try {
                 stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
             //System.out.println("DATA"+Arrays.deepToString(stickerPackList.toArray()));
             //System.out.println("STICKER_DATA"+stickerPackList_Async.get(0).trayImageFile);
-            stickerPackList= (ArrayList<StickerPack>) stickerPackList_Async;
+            stickerPackList = (ArrayList<StickerPack>) stickerPackList_Async;
             showStickerPackList(stickerPackList_Async);
         }
 //        Uri imageUri = Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE +
 //                "://" + getResources().getResourcePackageName(R.drawable.logo)
 //                + '/' + getResources().getResourceTypeName(R.drawable.logo) + '/' + getResources().getResourceEntryName(R.drawable.logo) );
 
-     //  imageUri= Uri.fromFile(new File(Environment.getExternalStorageDirectory()+"/test.png"));
-      //  imageUri  = Uri.parse("android.resource://com.sundeep.Rado_Whatsapp_Toolkit/drawable/logo");
+        //  imageUri= Uri.fromFile(new File(Environment.getExternalStorageDirectory()+"/test.png"));
+        //  imageUri  = Uri.parse("android.resource://com.sundeep.Rado_Whatsapp_Toolkit/drawable/logo");
 
 
 //        if(imageUri!=null)
@@ -263,7 +257,6 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 //                    AsyncTask_MainTask asyncTask=new AsyncTask_MainTask();
 //                     asyncTask.execute();
 //        }
-
 
 
 //        AsyncTask_getPackNames asyncTask=new AsyncTask_getPackNames();
@@ -286,7 +279,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if(JSON_Engine.getJsonFile_Availability() && stickerPackList!=null){
+        if (JSON_Engine.getJsonFile_Availability() && stickerPackList != null) {
             whiteListCheckAsyncTask = new WhiteListCheckAsyncTask(this);
             whiteListCheckAsyncTask.execute(stickerPackList.toArray(new StickerPack[0]));
         }
@@ -296,7 +289,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        if(JSON_Engine.getJsonFile_Availability()&& stickerPackList!=null){
+        if (JSON_Engine.getJsonFile_Availability() && stickerPackList != null) {
             if (whiteListCheckAsyncTask != null && !whiteListCheckAsyncTask.isCancelled()) {
                 whiteListCheckAsyncTask.cancel(true);
             }
@@ -304,19 +297,18 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 
     }
 
-    public  void updateStickerList()
-    {
-        if(JSON_Engine.getJsonFile_Availability()){
+    public void updateStickerList() {
+        if (JSON_Engine.getJsonFile_Availability()) {
             System.out.println("Updating in Oncreate");
             try {
                 stickerPackList_Async = StickerPacksManager.getStickerPacks(context);
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
             //System.out.println("DATA"+Arrays.deepToString(stickerPackList.toArray()));
             //System.out.println("STICKER_DATA"+stickerPackList_Async.get(0).trayImageFile);
-            stickerPackList= (ArrayList<StickerPack>) stickerPackList_Async;
+            stickerPackList = (ArrayList<StickerPack>) stickerPackList_Async;
             showStickerPackList(stickerPackList_Async);
         }
     }
@@ -338,11 +330,11 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 
         setScrollListener();
 
-        if (imageUri!=null) {
+        if (imageUri != null) {
             try {
-                packRecyclerView.smoothScrollToPosition(Objects.requireNonNull(packRecyclerView.getAdapter()).getItemCount()-1);
-            } catch(Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                packRecyclerView.smoothScrollToPosition(Objects.requireNonNull(packRecyclerView.getAdapter()).getItemCount() - 1);
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -369,7 +361,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
                     create_pack_btn.setVisibility(View.VISIBLE);
                 }
 
-               // firstVisibleInListview = currentFirstVisible;
+                // firstVisibleInListview = currentFirstVisible;
 
             }
         });
@@ -399,8 +391,8 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 //            super.onBackPressed();
 //        }
 //        else{
-            Intent in=new Intent(StickerPackListActivity.this, HomeActivity.class);
-            startActivity(in);
+        Intent in = new Intent(StickerPackListActivity.this, HomeActivity.class);
+        startActivity(in);
 //        }
 
     }
@@ -561,33 +553,33 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 //        error_message.setVisibility(View.GONE);
 //    }
 
-    public void addFileToStickerDirectory(long identifier,String timeStamp) throws IOException {
+    public void addFileToStickerDirectory(long identifier, String timeStamp) throws IOException {
 //        File file=new File(Constants.STICKERS_DIRECTORY_PATH+identifier);
 //
 //        if(!file.exists()){
 //            file.mkdir();
 //        }
 
-        File dir=new File(Constants.STICKERS_DIRECTORY_PATH+identifier);
-       // long stickers_count=getFolderCount(dir)+1;
+        File dir = new File(Constants.STICKERS_DIRECTORY_PATH + identifier);
+        // long stickers_count=getFolderCount(dir)+1;
 
-        File file = new File(Constants.STICKERS_DIRECTORY_PATH+identifier+"/", timeStamp+".webp");
+        File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier + "/", timeStamp + ".webp");
         System.out.println(file.getAbsolutePath());
-        if(!file.exists()){
+        if (!file.exists()) {
             file.createNewFile();
         }
 
-        File tray_file = new File(Constants.STICKERS_DIRECTORY_PATH+identifier+"/", timeStamp+"_tray"+".png");
+        File tray_file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier + "/", timeStamp + "_tray" + ".png");
         System.out.println(tray_file.getAbsolutePath());
-        if(!tray_file.exists()){
+        if (!tray_file.exists()) {
             tray_file.createNewFile();
         }
-        StickerPacksManager.createStickerPackTrayIconFile(imageUri,tray_file.getPath(),context);
-        StickerPacksManager.createStickerImageFile(imageUri,null,context, Bitmap.CompressFormat.WEBP,file.getPath());
+        StickerPacksManager.createStickerPackTrayIconFile(imageUri, tray_file.getPath(), context);
+        StickerPacksManager.createStickerImageFile(imageUri, null, context, Bitmap.CompressFormat.WEBP, file.getPath());
 //        OutputStream stream = new FileOutputStream(file);
 //        Bitmap bitmap = MediaStore.Images.Media.getBitmap(contentResolver, imageUri);
 //        compressImage(bitmap,file);
-            //    bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file.getAbsolutePath()));
+        //    bitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(file.getAbsolutePath()));
 //
 //        Uri uri =imageUri;
 //        String uriStr = uri.toString();
@@ -606,7 +598,7 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         return Uri.parse(path);
     }
 
-    public static Bitmap compressImage(Bitmap image,File file) throws IOException {
+    public static Bitmap compressImage(Bitmap image, File file) throws IOException {
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         image.compress(Bitmap.CompressFormat.WEBP, 100, baos);//Compression quality, here 100 means no compression, the storage of compressed data to baos
@@ -655,13 +647,11 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         File[] files;
 
 
-        if (!dir.exists())
-        {
+        if (!dir.exists()) {
             count = 0;
-        }
-        else{
+        } else {
             files = dir.listFiles();
-            count=0;
+            count = 0;
             if (files != null) {
                 for (File file : files) {
 
@@ -670,9 +660,8 @@ public class StickerPackListActivity extends AddStickerPackActivity {
             }
         }
 
-        if(count<0)
-        {
-            count=0;
+        if (count < 0) {
+            count = 0;
         }
         return count;
     }
@@ -680,20 +669,17 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 
     private void deleteTempDataOfFreeHandCrop() {
 
-        File dir=new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
-        if(dir.exists())
-        {
+        File dir = new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
+        if (dir.exists()) {
             deleteDirectory(dir);
         }
 
 
     }
 
-    public void deleteTempDataOfPhotoEditor()
-    {
-        File dir=new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE);
-        if(dir.exists())
-        {
+    public void deleteTempDataOfPhotoEditor() {
+        File dir = new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE);
+        if (dir.exists()) {
             deleteDirectory(dir);
         }
 
@@ -701,23 +687,20 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 
     @Override
     public void onBackPressed() {
-        Intent in=new Intent(StickerPackListActivity.this, HomeActivity.class);
+        Intent in = new Intent(StickerPackListActivity.this, HomeActivity.class);
         startActivity(in);
     }
 
-    public static void deleteDirectory(File dir )
-    {
+    public static void deleteDirectory(File dir) {
 
-        if ( dir.isDirectory() )
-        {
-            String [] children = dir.list();
-            for ( int i = 0 ; i < children.length ; i ++ )
-            {
-                File child =    new File( dir , children[i] );
-                if(child.isDirectory()){
-                    deleteDirectory( child );
+        if (dir.isDirectory()) {
+            String[] children = dir.list();
+            for (int i = 0; i < children.length; i++) {
+                File child = new File(dir, children[i]);
+                if (child.isDirectory()) {
+                    deleteDirectory(child);
                     child.delete();
-                }else{
+                } else {
                     child.delete();
 
                 }

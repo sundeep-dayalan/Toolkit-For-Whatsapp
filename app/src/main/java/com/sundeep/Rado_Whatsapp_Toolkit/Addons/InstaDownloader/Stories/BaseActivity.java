@@ -25,6 +25,7 @@ public class BaseActivity extends AppCompatActivity {
     protected ProgressDialog mProgressDialog;
     public Context context;
     private FragmentActivity fragmentActivity;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,8 +41,6 @@ public class BaseActivity extends AppCompatActivity {
         mProgressDialog.setCanceledOnTouchOutside(false);
 
     }
-
-
 
 
     @Override

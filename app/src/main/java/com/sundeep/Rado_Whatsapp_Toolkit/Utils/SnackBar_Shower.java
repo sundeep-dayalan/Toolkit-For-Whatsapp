@@ -8,11 +8,11 @@ public class SnackBar_Shower {
 
     View rootLayout;
 
-    public SnackBar_Shower(View layout){
-        rootLayout=layout;
+    public SnackBar_Shower(View layout) {
+        rootLayout = layout;
     }
 
-    public void show(String message){
+    public void show(String message) {
         Snackbar snackbar = Snackbar
                 .make(rootLayout, message, Snackbar.LENGTH_LONG);
         snackbar.show();

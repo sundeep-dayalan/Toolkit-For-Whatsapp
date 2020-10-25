@@ -27,7 +27,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.BitmapTransform;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
@@ -42,17 +42,17 @@ public class FreeHandCropActivity extends AppCompatActivity {
     public Bitmap mBitmap;
     private SomeView mSomeView;
     private Uri imageUri;
-    public static Bitmap publicBitmap,fullBitmap;
-    double POINTS_DISTANCE=25;
+    public static Bitmap publicBitmap, fullBitmap;
+    double POINTS_DISTANCE = 25;
     TextView headerText;
-    Typeface customFont,sans;
-    int VIEW_WIDTH,VIEW_HEIGHT;
-    String IDENTIFIER="IDENTIFIER";
-    public  String identifier_data;
-    public float bitmapLeftAdjust=0;
-    public float bitmapTopAdjust=0;
-    public static float bitmapLeftAdjustTemp=0;
-    public static float bitmapTopAdjustTemp=0;
+    Typeface customFont, sans;
+    int VIEW_WIDTH, VIEW_HEIGHT;
+    String IDENTIFIER = "IDENTIFIER";
+    public String identifier_data;
+    public float bitmapLeftAdjust = 0;
+    public float bitmapTopAdjust = 0;
+    public static float bitmapLeftAdjustTemp = 0;
+    public static float bitmapTopAdjustTemp = 0;
 
     TextView infoTv;
 
@@ -65,34 +65,34 @@ public class FreeHandCropActivity extends AppCompatActivity {
         setContentView(R.layout.crp_activity_free_hand_crop);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        mSomeView= findViewById(R.id.someViewLayout);
+        mSomeView = findViewById(R.id.someViewLayout);
 
         mSomeView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
             @Override
             public void onGlobalLayout() {
                 mSomeView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
 
-                VIEW_HEIGHT=mSomeView.getHeight();
-                VIEW_WIDTH=mSomeView.getWidth();
+                VIEW_HEIGHT = mSomeView.getHeight();
+                VIEW_WIDTH = mSomeView.getWidth();
                 //System.out.println("VIEW_HEIGHT "+mSomeView.getHeight()+" VIEW_WIDTH "+mSomeView.getWidth());
-                System.out.println("WINDOW_HEIGHT "+getScreenHeight()+" WINDOW_WIDTH "+getScreenWidth());
+                System.out.println("WINDOW_HEIGHT " + getScreenHeight() + " WINDOW_WIDTH " + getScreenWidth());
 
-                getIntentData(VIEW_WIDTH,VIEW_HEIGHT);
+                getIntentData(VIEW_WIDTH, VIEW_HEIGHT);
                 mSomeView.addResizedBitmap(mBitmap);
             }
         });
 
-       // getIntentData1();
-      //  mSomeView.addResizedBitmap(mBitmap,VIEW_WIDTH,VIEW_HEIGHT);
+        // getIntentData1();
+        //  mSomeView.addResizedBitmap(mBitmap,VIEW_WIDTH,VIEW_HEIGHT);
 
 
-        identifier_data= getIntent().getStringExtra(IDENTIFIER);
+        identifier_data = getIntent().getStringExtra(IDENTIFIER);
 
 
-        headerText=findViewById(R.id.header_text);
-        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
-        sans = Typeface.createFromAsset(getAssets(),  "fonts/googlesans_regular.ttf");
-        infoTv=findViewById(R.id.infoTv);
+        headerText = findViewById(R.id.header_text);
+        customFont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+        sans = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        infoTv = findViewById(R.id.infoTv);
         infoTv.setTypeface(sans);
         headerText.setTypeface(customFont);
 
@@ -100,75 +100,68 @@ public class FreeHandCropActivity extends AppCompatActivity {
     }
 
 
-
-
-    void getIntentData(float _width,float _height){
+    void getIntentData(float _width, float _height) {
         Intent intent = getIntent();
-        imageUri=null;
+        imageUri = null;
         if (intent != null) {
             imageUri = intent.getParcelableExtra("imgUri");
             if (imageUri != null) {
-                Log.d("EditImageActivity","Success");
+                Log.d("EditImageActivity", "Success");
 //                    source.setImageURI(imageUri);
             }
         }
         try {
-            Bitmap tempBitmap=MediaStore.Images.Media.getBitmap(this.getContentResolver(), imageUri);
-            float width=tempBitmap.getWidth();
-            float height=tempBitmap.getHeight();
-            float bitmapRatio=width/height;
-            float viewRatio=_width/_height;
-            float widthToWidthRatio=_width/width;
-            float heightToHeightRatio=_height/height;
-            if(bitmapRatio>viewRatio){
-                bitmapTopAdjust=(_height-(height*widthToWidthRatio))/2;
-                System.out.println("BitmapTopAdjust:"+bitmapTopAdjust);
-                mBitmap = getResizedBitmap(tempBitmap,_width,height*widthToWidthRatio);
-            }
-            else{
-                bitmapLeftAdjust=(_width-(width*heightToHeightRatio))/2;
-                System.out.println("BitmapLeftAdjust:"+bitmapLeftAdjust);
-                mBitmap = getResizedBitmap(tempBitmap,width*heightToHeightRatio,_height);
+            Bitmap tempBitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), imageUri);
+            float width = tempBitmap.getWidth();
+            float height = tempBitmap.getHeight();
+            float bitmapRatio = width / height;
+            float viewRatio = _width / _height;
+            float widthToWidthRatio = _width / width;
+            float heightToHeightRatio = _height / height;
+            if (bitmapRatio > viewRatio) {
+                bitmapTopAdjust = (_height - (height * widthToWidthRatio)) / 2;
+                System.out.println("BitmapTopAdjust:" + bitmapTopAdjust);
+                mBitmap = getResizedBitmap(tempBitmap, _width, height * widthToWidthRatio);
+            } else {
+                bitmapLeftAdjust = (_width - (width * heightToHeightRatio)) / 2;
+                System.out.println("BitmapLeftAdjust:" + bitmapLeftAdjust);
+                mBitmap = getResizedBitmap(tempBitmap, width * heightToHeightRatio, _height);
 //                mBitmap = getResizedBitmap(tempBitmap,100,100);
             }
 
 
-
-
 //            mPhotoEditor.addImage(bitmap);
-        }catch(Exception e){
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-            Log.d("EditImageActivity",e.toString());
+            Log.d("EditImageActivity", e.toString());
         }
     }
 
 
-
-
-    void getIntentData1(){
+    void getIntentData1() {
         Intent intent = getIntent();
-        imageUri=null;
+        imageUri = null;
         if (intent != null) {
             imageUri = intent.getParcelableExtra("imgUri");
             if (imageUri != null) {
-                Log.d("EditImageActivity","Success");
+                Log.d("EditImageActivity", "Success");
 //                    source.setImageURI(imageUri);
             }
         }
         try {
-            Bitmap tempBitmap=MediaStore.Images.Media.getBitmap(this.getContentResolver(), imageUri);
-            float width=tempBitmap.getWidth();
-            float height=tempBitmap.getHeight();
-            float bitmapRatio=width/height;
+            Bitmap tempBitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), imageUri);
+            float width = tempBitmap.getWidth();
+            float height = tempBitmap.getHeight();
+            float bitmapRatio = width / height;
             //mBitmap = getResizedBitmap(tempBitmap,getScreenWidth()-100,(getScreenWidth()-100)/bitmapRatio);
 //            mBitmap = getResizedBitmap(tempBitmap,VIEW_WIDTH,VIEW_HEIGHT);
-            mBitmap = getResizedBitmap(tempBitmap,width,height);
+            mBitmap = getResizedBitmap(tempBitmap, width, height);
 
 
 //            mPhotoEditor.addImage(bitmap);
-        }catch(Exception e){
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-            Log.d("EditImageActivity",e.toString());
+            Log.d("EditImageActivity", e.toString());
         }
     }
 
@@ -253,7 +246,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
         heightOfScreen = dm.heightPixels;
 
         Bitmap bitmap2 = mBitmap;
-        fullBitmap=mBitmap;
+        fullBitmap = mBitmap;
 //    Uri uri=getImageUri(getApplicationContext(),mBitmap);
 
         Bitmap resultingImage = Bitmap.createBitmap(widthOfscreen,
@@ -270,43 +263,43 @@ public class FreeHandCropActivity extends AppCompatActivity {
 
         List<Point> points = mSomeView.getPoints();
 
-        Log.d("pointsSize",""+points.size());
+        Log.d("pointsSize", "" + points.size());
 
 //        draw path
-        Point prevPoint=points.get(0);
-        path.lineTo(prevPoint.x,prevPoint.y);
+        Point prevPoint = points.get(0);
+        path.lineTo(prevPoint.x, prevPoint.y);
 
         for (int i = 0; i < points.size(); i++) {
-            if(getDistanceBetweenPoints(prevPoint,points.get(i))>POINTS_DISTANCE){
+            if (getDistanceBetweenPoints(prevPoint, points.get(i)) > POINTS_DISTANCE) {
                 path.lineTo(points.get(i).x, points.get(i).y);
-                prevPoint=points.get(i);
+                prevPoint = points.get(i);
             }
         }
-        path.lineTo(points.get(points.size()-1).x, points.get(points.size()-1).y);
+        path.lineTo(points.get(points.size() - 1).x, points.get(points.size() - 1).y);
 
         canvas.drawPath(path, paint);
         Canvas tempCanvas = new Canvas(bitmap2);
 
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        publicBitmap=resultingImage;
+        publicBitmap = resultingImage;
 //        canvas.drawBitmap(bitmap2, 0, 0, paint);
         canvas.drawBitmap(bitmap2, bitmapLeftAdjust, bitmapTopAdjust, paint);
 
 
-        Paint transparentPaint=new Paint();
+        Paint transparentPaint = new Paint();
 //        transparentPaint.setColor(Color.TRANSPARENT);
         transparentPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
 //        Remove extra red background
-        if(bitmapTopAdjust!=0){
-            canvas.drawRect(0,0,resultingImage.getWidth(),bitmapTopAdjust,transparentPaint);
-            canvas.drawRect(0,VIEW_HEIGHT-bitmapTopAdjust,resultingImage.getWidth(),resultingImage.getHeight(),transparentPaint);
+        if (bitmapTopAdjust != 0) {
+            canvas.drawRect(0, 0, resultingImage.getWidth(), bitmapTopAdjust, transparentPaint);
+            canvas.drawRect(0, VIEW_HEIGHT - bitmapTopAdjust, resultingImage.getWidth(), resultingImage.getHeight(), transparentPaint);
 //            canvas.drawRect(0,0,bitmapLeftAdjust,resultingImage.getHeight(),transparentPaint);
-            canvas.drawRect(mBitmap.getWidth(),0,mBitmap.getWidth()+600,resultingImage.getHeight(),transparentPaint);
-            System.out.println(resultingImage.getHeight()+" "+bitmapTopAdjust+" LOG!@#");
-        }else{
-            canvas.drawRect(0,0,bitmapLeftAdjust,resultingImage.getHeight(),transparentPaint);
-            canvas.drawRect(VIEW_WIDTH-bitmapLeftAdjust,0,resultingImage.getWidth(),resultingImage.getHeight(),transparentPaint);
-            canvas.drawRect(0,mBitmap.getHeight(),resultingImage.getWidth(),mBitmap.getHeight()+600,transparentPaint);
+            canvas.drawRect(mBitmap.getWidth(), 0, mBitmap.getWidth() + 600, resultingImage.getHeight(), transparentPaint);
+            System.out.println(resultingImage.getHeight() + " " + bitmapTopAdjust + " LOG!@#");
+        } else {
+            canvas.drawRect(0, 0, bitmapLeftAdjust, resultingImage.getHeight(), transparentPaint);
+            canvas.drawRect(VIEW_WIDTH - bitmapLeftAdjust, 0, resultingImage.getWidth(), resultingImage.getHeight(), transparentPaint);
+            canvas.drawRect(0, mBitmap.getHeight(), resultingImage.getWidth(), mBitmap.getHeight() + 600, transparentPaint);
         }
 //        canvas.drawBitmap(bitmap2,bitmapLeftAdjust, bitmapTopAdjust, paint);
 
@@ -321,63 +314,54 @@ public class FreeHandCropActivity extends AppCompatActivity {
 //                        bounds.width(), bounds.height());
 
         Bitmap croppedBitmap = BitmapTransform.trim(resultingImage);
-       // return BitmapTransform.addBorderCustom(croppedBitmap,20,"#ff0000");
+        // return BitmapTransform.addBorderCustom(croppedBitmap,20,"#ff0000");
 //        publicBitmap=resultingImage;
         return croppedBitmap;
     }
 
 
+    public void makeIntentToEditor(Bitmap croppedBitmap) {
 
-
-
-
-    public void makeIntentToEditor(Bitmap croppedBitmap){
-
-        File dir=new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
-        if(!dir.exists())
-        {
+        File dir = new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
+        if (!dir.exists()) {
             dir.mkdir();
         }
 
-        File file=null;
-        try
-        {
-             file=new File(Constants.FREEHANDCROP_OUTPUT_TEMP +"DUMMY.png");
+        File file = null;
+        try {
+            file = new File(Constants.FREEHANDCROP_OUTPUT_TEMP + "DUMMY.png");
             FileOutputStream out = new FileOutputStream(file);
             croppedBitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
             out.flush();
             out.close();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
 
         }
 
 
-        if(identifier_data==null){
+        if (identifier_data == null) {
             //Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
-            Intent in=new Intent(FreeHandCropActivity.this, EditImageActivity.class);
+            Intent in = new Intent(FreeHandCropActivity.this, EditImageActivity.class);
             //Log.d("SENDING", " "+uri.getPath());
             in.setData(Uri.fromFile(file));
             // in.putExtra("URI", imageUri);
             startActivity(in);
-        }
-        else{
-            Intent in=new Intent(FreeHandCropActivity.this,EditImageActivity.class);
+        } else {
+            Intent in = new Intent(FreeHandCropActivity.this, EditImageActivity.class);
             in.setData(Uri.fromFile(file));
             // in.putExtra("URI", imageUri);
-            in.putExtra(IDENTIFIER,identifier_data);
+            in.putExtra(IDENTIFIER, identifier_data);
             startActivity(in);
         }
 
-       // file.delete();   delete this folder in sticker list and details method name = deleteTempDataOfFreeHandCrop
+        // file.delete();   delete this folder in sticker list and details method name = deleteTempDataOfFreeHandCrop
 
 
     }
 
 
-    public void makeIntentToAdjust(Bitmap croppedBitmap){
+    public void makeIntentToAdjust(Bitmap croppedBitmap) {
 //        Intent intent = new Intent(getApplicationContext(), FreeHandCropAdjust.class);
 //        intent.putExtra("CroppedUri", getImageUri(getApplicationContext(),croppedBitmap));
 //        intent.putExtra("OriginalImageUri",imageUri);
@@ -387,53 +371,45 @@ public class FreeHandCropActivity extends AppCompatActivity {
 //        RelativeLayout rootLayout=(RelativeLayout) findViewById(R.id.activityMain);
 //        rootLayout.addView(freeHandCropAdjustView);
 
-        bitmapLeftAdjustTemp=this.bitmapLeftAdjust;
-        bitmapTopAdjustTemp=this.bitmapTopAdjust;
-        File dir=new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
-        if(!dir.exists())
-        {
+        bitmapLeftAdjustTemp = this.bitmapLeftAdjust;
+        bitmapTopAdjustTemp = this.bitmapTopAdjust;
+        File dir = new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
+        if (!dir.exists()) {
             dir.mkdir();
         }
 
-        File file=null;
-        try
-        {
-            file=new File(Constants.FREEHANDCROP_OUTPUT_TEMP +"DUMMY12345.png");
+        File file = null;
+        try {
+            file = new File(Constants.FREEHANDCROP_OUTPUT_TEMP + "DUMMY12345.png");
             FileOutputStream out = new FileOutputStream(file);
             croppedBitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
             out.flush();
             out.close();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
 
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
         }
 
 
-        if(identifier_data==null){
+        if (identifier_data == null) {
             //Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
-            Intent in=new Intent(FreeHandCropActivity.this, FreeHandCropAdjust.class);
+            Intent in = new Intent(FreeHandCropActivity.this, FreeHandCropAdjust.class);
             //Log.d("SENDING", " "+uri.getPath());
             in.putExtra("CroppedUri", Uri.fromFile(file));
-            in.putExtra("OriginalImageUri",imageUri);
+            in.putExtra("OriginalImageUri", imageUri);
             // in.putExtra("URI", imageUri);
             startActivity(in);
-        }
-        else{
-            Intent in=new Intent(FreeHandCropActivity.this,FreeHandCropAdjust.class);
+        } else {
+            Intent in = new Intent(FreeHandCropActivity.this, FreeHandCropAdjust.class);
             in.putExtra("CroppedUri", Uri.fromFile(file));
-            in.putExtra("OriginalImageUri",imageUri);
+            in.putExtra("OriginalImageUri", imageUri);
             // in.putExtra("URI", imageUri);
-            in.putExtra(IDENTIFIER,identifier_data);
+            in.putExtra(IDENTIFIER, identifier_data);
             startActivity(in);
         }
 
 
     }
-
-
-
 
 
     public Uri getImageUri(Context inContext, Bitmap inImage) {
@@ -445,7 +421,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
             FileOutputStream out = new FileOutputStream(file);
             inImage.compress(Bitmap.CompressFormat.PNG, 95, out);
 
-        }catch(IOException e){
+        } catch (IOException e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
@@ -470,8 +446,8 @@ public class FreeHandCropActivity extends AppCompatActivity {
     }
 
 
-    public double getDistanceBetweenPoints(Point point1,Point point2){
-        double distance=Math.sqrt((point2.x-point1.x)*(point2.x-point1.x) + (point2.y-point1.y)*(point2.y-point1.y));
+    public double getDistanceBetweenPoints(Point point1, Point point2) {
+        double distance = Math.sqrt((point2.x - point1.x) * (point2.x - point1.x) + (point2.y - point1.y) * (point2.y - point1.y));
         return distance;
     }
 
@@ -480,8 +456,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
         super.onBackPressed();
     }
 
-    public void resetView()
-    {
+    public void resetView() {
         mSomeView.resetView();
     }
 

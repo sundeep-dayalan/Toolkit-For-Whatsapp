@@ -27,7 +27,6 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
     boolean isDownloadPostImage, isAlreadyDownloaded, isFromDownloadScreen;
 
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,7 +35,6 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
         setContentView(R.layout.activity_view_story);
         viewPager = findViewById(R.id.story_view_pager);
-
 
 
         modelList = new ArrayList<>();
@@ -57,7 +55,6 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
 
 
     }
-
 
 
     private void loadStories() {
@@ -99,9 +96,6 @@ public class ViewStoryActivity extends BaseActivity implements ViewPager.OnPageC
     public void onPageScrollStateChanged(int state) {
 
     }
-
-
-
 
 
     @Override

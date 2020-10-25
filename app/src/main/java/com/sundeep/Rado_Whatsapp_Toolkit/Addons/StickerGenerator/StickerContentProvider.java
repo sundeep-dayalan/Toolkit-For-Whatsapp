@@ -16,7 +16,6 @@ import android.content.UriMatcher;
 import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.net.Uri;
-import android.os.Environment;
 import android.os.ParcelFileDescriptor;
 import android.text.TextUtils;
 import android.util.Log;
@@ -26,14 +25,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.gson.Gson;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.StickerPacksManager;
 import com.sundeep.Rado_Whatsapp_Toolkit.BuildConfig;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -107,14 +104,14 @@ public class StickerContentProvider extends ContentProvider {
                 }
             }
         } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
         }
 
         return true;
     }
 
-    public static void addStickerToMatcher(StickerPack stickerPack){
+    public static void addStickerToMatcher(StickerPack stickerPack) {
 
         Log.d("METHOD_CALLED", "addStickerToMatcher: ");
 
@@ -122,12 +119,9 @@ public class StickerContentProvider extends ContentProvider {
         MATCHER.addURI(authority, STICKERS_ASSET + "/" + stickerPack.identifier + "/" + stickerPack.trayImageFile, STICKER_PACK_TRAY_ICON_CODE);
         for (Sticker sticker : stickerPack.getStickers()) {
             MATCHER.addURI(authority, STICKERS_ASSET + "/" + stickerPack.identifier + "/" + sticker.imageFileName, STICKERS_ASSET_CODE);
-            Log.d("NEW_METHOD", ""+STICKERS_ASSET + "/" + stickerPack.identifier + "/" + sticker.imageFileName);
+            Log.d("NEW_METHOD", "" + STICKERS_ASSET + "/" + stickerPack.identifier + "/" + sticker.imageFileName);
         }
     }
-
-
-
 
 
     @Override
@@ -137,7 +131,7 @@ public class StickerContentProvider extends ContentProvider {
         try {
             stickerPackList = StickerPacksManager.getStickerPacks(getContext());
         } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
         }
         final int code = MATCHER.match(uri);
@@ -145,21 +139,21 @@ public class StickerContentProvider extends ContentProvider {
             try {
                 return getPackForAllStickerPacks(uri);
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                 e.printStackTrace();
             }
         } else if (code == METADATA_CODE_FOR_SINGLE_PACK) {
             try {
                 return getCursorForSingleStickerPack(uri);
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                 e.printStackTrace();
             }
         } else if (code == STICKERS_CODE) {
             try {
                 return getStickersForAStickerPack(uri);
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                 e.printStackTrace();
             }
         } else {
@@ -177,8 +171,8 @@ public class StickerContentProvider extends ContentProvider {
             ParcelFileDescriptor parcelFileDescriptor = null;
             try {
                 parcelFileDescriptor = ParcelFileDescriptor.open(getImageAsset(uri), ParcelFileDescriptor.MODE_READ_ONLY);
-            } catch ( Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                 e.printStackTrace();
             }
             return new ParcelFileDescriptor(parcelFileDescriptor);
@@ -190,8 +184,7 @@ public class StickerContentProvider extends ContentProvider {
     @Override
     public String getType(@NonNull Uri uri) {
         final int matchCode = MATCHER.match(uri);
-        Log.d("Match_Code", "getType: "+matchCode);
-
+        Log.d("Match_Code", "getType: " + matchCode);
 
 
         switch (matchCode) {
@@ -379,7 +372,7 @@ public class StickerContentProvider extends ContentProvider {
 //    }
 
 
-        @Override
+    @Override
     public int delete(@NonNull Uri uri, @Nullable String selection, String[] selectionArgs) {
         throw new UnsupportedOperationException("Not supported");
     }

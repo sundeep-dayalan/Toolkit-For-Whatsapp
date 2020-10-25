@@ -58,6 +58,7 @@ public abstract class CropIwaShape implements ConfigChangeListener {
         canvas.drawLine(x, y, x + deltaX, y, cornerPaint);
         canvas.drawLine(x, y, x, y + deltaY, cornerPaint);
     }
+
     public Paint getCornerPaint() {
         return cornerPaint;
     }

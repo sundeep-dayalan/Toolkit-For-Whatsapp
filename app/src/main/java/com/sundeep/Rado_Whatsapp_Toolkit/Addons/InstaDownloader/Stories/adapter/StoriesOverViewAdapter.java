@@ -27,8 +27,8 @@ import java.util.List;
  */
 
 public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    private List<Object> modelList=new ArrayList<>();
-    private List<String> storyModels= new ArrayList<>();
+    private List<Object> modelList = new ArrayList<>();
+    private List<String> storyModels = new ArrayList<>();
     private Context context;
 
 
@@ -38,15 +38,13 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
     }
 
 
-    public void addAll(List<Object> m,List<String> s){
+    public void addAll(List<Object> m, List<String> s) {
         modelList.clear();
         storyModels.clear();
         modelList.addAll(m);
         storyModels.addAll(s);
         notifyDataSetChanged();
     }
-
-
 
 
     @Override
@@ -61,9 +59,6 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
             default:
                 return null;
         }
-
-
-
 
 
     }
@@ -100,7 +95,7 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
                     public void onClick(View view) {
 
                         if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
-                            System.out.println("URL REQ: "+ storyModels.get(position));
+                            System.out.println("URL REQ: " + storyModels.get(position));
 
                             Intent intent = new Intent(context, ViewStoryActivity.class);
                             intent.putExtra("isFromNet", true);
@@ -109,7 +104,7 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
                             context.startActivity(intent);
                             //((Activity) context).overridePendingTransition(R.anim.enter_main, R.anim.exit_splash);
                         } else {
-                            Toast.makeText(App.getAppContext(),"No internet connection!",Toast.LENGTH_SHORT).show();
+                            Toast.makeText(App.getAppContext(), "No internet connection!", Toast.LENGTH_SHORT).show();
                         }
 
 
@@ -117,7 +112,6 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
                 });
 
                 break;
-
 
 
         }
@@ -146,11 +140,10 @@ public class StoriesOverViewAdapter extends RecyclerView.Adapter<RecyclerView.Vi
     }
 
 
-
     @Override
     public int getItemViewType(int position) {
         return Constants_InstaDownloader.CONTENT_TYPE;
-       // return modelList.get(position) instanceof String?Constants_InstaDownloader.CONTENT_TYPE:Constants_InstaDownloader.AD_TYPE;
+        // return modelList.get(position) instanceof String?Constants_InstaDownloader.CONTENT_TYPE:Constants_InstaDownloader.AD_TYPE;
     }
 
 

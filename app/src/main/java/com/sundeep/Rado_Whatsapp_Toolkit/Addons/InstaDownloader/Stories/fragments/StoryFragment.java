@@ -46,7 +46,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.utils.InstaUtils
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.InternetConnectivityHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.StoryModel;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 
@@ -67,8 +67,8 @@ import java.util.Objects;
 
 public class StoryFragment extends Fragment {
     private ZoomageView imageView;
-    private TextView save, share ;
-    TextView back,downloads,progress_text;
+    private TextView save, share;
+    TextView back, downloads, progress_text;
     private Bitmap bitmap;
 
     private StoryModel storyItem;
@@ -104,20 +104,18 @@ public class StoryFragment extends Fragment {
         // Required empty public constructor
     }
 
-    public void setUserVisibleHint(boolean isVisibleToUser)
-    {
+    public void setUserVisibleHint(boolean isVisibleToUser) {
         super.setUserVisibleHint(isVisibleToUser);
-        if (this.isVisible())
-        {
+        if (this.isVisible()) {
             if (!isVisibleToUser)   // If we are becoming invisible, then...
             {
-               if(videoView!=null) {
+                if (videoView != null) {
 
-                   videoView.pausePlayer();
+                    videoView.pausePlayer();
 
-               }
-            }else{
-                if(videoView!=null) {
+                }
+            } else {
+                if (videoView != null) {
 
                     videoView.setPlayWhenReady(true);
 
@@ -141,7 +139,6 @@ public class StoryFragment extends Fragment {
     }
 
 
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
@@ -162,8 +159,8 @@ public class StoryFragment extends Fragment {
         video = view.findViewById(R.id.video_layout);
         videoView = view.findViewById(R.id.video_view);
 
-        progressBarLayout=view.findViewById(R.id.progressBarLayout);
-        progress_text=view.findViewById(R.id.progress_text);
+        progressBarLayout = view.findViewById(R.id.progressBarLayout);
+        progress_text = view.findViewById(R.id.progress_text);
 
         setStory();
 
@@ -186,14 +183,12 @@ public class StoryFragment extends Fragment {
 
         downloads.setOnClickListener(v -> {
 
-                Intent in=new Intent(getActivity(), ViewFiles_GridView.class);
-            in.putExtra("title","STORIES");
-            in.putExtra("path",Constants.INSTADOWNLOADER_STORIES_FILES_PATH);
+            Intent in = new Intent(getActivity(), ViewFiles_GridView.class);
+            in.putExtra("title", "STORIES");
+            in.putExtra("path", Constants.INSTADOWNLOADER_STORIES_FILES_PATH);
             view.getContext().startActivity(in);
 
         });
-
-
 
 
         save.setOnClickListener(new View.OnClickListener() {
@@ -206,20 +201,19 @@ public class StoryFragment extends Fragment {
                             public void onPermissionGranted(PermissionGrantedResponse response) {
 
                                 if (isAlreadyDownloaded) {
-                                    Toast.makeText(context, "Already downloaded",Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
                                 } else {
                                     if (url.endsWith(".jpg") && bitmap != null) {
                                         saveImage(bitmap);
                                     } else {
                                         if (url.contains(".jpg") && isDownloadImagePost) {
                                             saveImage(bitmap);
-                                            Toast.makeText(context, "Already downloaded",Toast.LENGTH_SHORT).show();
-                                        } else{
-                                            if(new InternetConnectivityHelper(App.getAppContext()).isOnline()){
+                                            Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
+                                        } else {
+                                            if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
                                                 new saveVideo(vidUrl).execute(new String[0]);
-                                            }
-                                            else{
-                                                Toast.makeText(App.getAppContext(),"No internet connection!",Toast.LENGTH_SHORT).show();
+                                            } else {
+                                                Toast.makeText(App.getAppContext(), "No internet connection!", Toast.LENGTH_SHORT).show();
                                             }
 
                                         }
@@ -266,7 +260,7 @@ public class StoryFragment extends Fragment {
                             intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
                             startActivity(Intent.createChooser(intent, "Share via..."));
                         } else {
-                            Toast.makeText(getContext(), "Something went wrong",Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
                         }
                     } else {
                         if (url.contains(".jpg") && isDownloadImagePost) {
@@ -279,7 +273,7 @@ public class StoryFragment extends Fragment {
                                 intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
                                 startActivity(Intent.createChooser(intent, "Share via..."));
                             } else {
-                                Toast.makeText(getContext(), "Something went wrong",Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
                             }
                         } else
                             new ShareVid().execute(new String[0]);
@@ -287,8 +281,6 @@ public class StoryFragment extends Fragment {
                 }
             }
         });
-
-
 
 
         return view;
@@ -475,7 +467,6 @@ public class StoryFragment extends Fragment {
             if (!file.exists()) file.mkdirs();
 
 
-
             newVid = new File(file, fileName);
             if (!newVid.exists())
                 try {
@@ -513,7 +504,7 @@ public class StoryFragment extends Fragment {
         protected void onProgressUpdate(Integer... values) {
             super.onProgressUpdate(values);
 
-            messageProgressDiolog("Downloading "+values[0].intValue()+"%");
+            messageProgressDiolog("Downloading " + values[0].intValue() + "%");
         }
 
         protected void onPostExecute(List<String> list) {
@@ -532,7 +523,7 @@ public class StoryFragment extends Fragment {
             } catch (Exception e) {
                 try {
                     Toast.makeText(getActivity(), "Error downloading video. Please try again", Toast.LENGTH_SHORT).show();
-                }catch (Exception ew){
+                } catch (Exception ew) {
 
                 }
 
@@ -603,38 +594,37 @@ public class StoryFragment extends Fragment {
         }
 
         protected void onPostExecute(List<String> list) {
-          dismissProgressDiolog();
+            dismissProgressDiolog();
 
         }
     }
 
-    public void shareFiles(Uri uri)
-    {
+    public void shareFiles(Uri uri) {
         ArrayList<Uri> uris = new ArrayList<>();
         uris.add(uri);
 
 
         Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
 
-        String [] mimeTypes = {"video/*"};
+        String[] mimeTypes = {"video/*"};
         intent.setType("*/*");
         intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-        startActivity(Intent.createChooser(intent,"Sharing story.."));
+        startActivity(Intent.createChooser(intent, "Sharing story.."));
 
 
     }
 
-    public void showProgressDiolog(){
+    public void showProgressDiolog() {
         progressBarLayout.setVisibility(View.VISIBLE);
     }
 
-    public void dismissProgressDiolog(){
+    public void dismissProgressDiolog() {
         progressBarLayout.setVisibility(View.GONE);
     }
 
-    public void messageProgressDiolog(String message){
+    public void messageProgressDiolog(String message) {
         progress_text.setText(message);
     }
 

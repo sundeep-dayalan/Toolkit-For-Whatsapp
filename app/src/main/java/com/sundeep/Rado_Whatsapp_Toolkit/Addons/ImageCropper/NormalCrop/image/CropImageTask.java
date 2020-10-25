@@ -29,7 +29,7 @@ class CropImageTask extends AsyncTask<Void, Void, Throwable> {
     private Uri srcUri;
     private CropIwaSaveConfig saveConfig;
     private int rotateAngle;
-    private boolean flipHorizontal,flipVertical;
+    private boolean flipHorizontal, flipVertical;
 
     public CropImageTask(
             Context context, CropArea cropArea, CropIwaShapeMask mask,
@@ -39,9 +39,9 @@ class CropImageTask extends AsyncTask<Void, Void, Throwable> {
         this.mask = mask;
         this.srcUri = srcUri;
         this.saveConfig = saveConfig;
-        this.rotateAngle=rotateAngle;
-        this.flipHorizontal=flipHorizontal;
-        this.flipVertical=flipVertical;
+        this.rotateAngle = rotateAngle;
+        this.flipHorizontal = flipHorizontal;
+        this.flipVertical = flipVertical;
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
     }
@@ -59,22 +59,21 @@ class CropImageTask extends AsyncTask<Void, Void, Throwable> {
 
             Matrix matrix = new Matrix();
             matrix.postRotate(rotateAngle);
-            Bitmap bitmap=Bitmap.createBitmap(bitmap_temp, 0, 0, bitmap_temp.getWidth(), bitmap_temp.getHeight(), matrix, true);
+            Bitmap bitmap = Bitmap.createBitmap(bitmap_temp, 0, 0, bitmap_temp.getWidth(), bitmap_temp.getHeight(), matrix, true);
 
 
+            Log.d("FlipHorizontal", flipHorizontal + "");
 
-            Log.d("FlipHorizontal",flipHorizontal+"");
-
-            if(flipHorizontal){
+            if (flipHorizontal) {
                 Matrix matrix1 = new Matrix();
                 matrix1.preScale(-1.0f, 1.0f);
-                bitmap=Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix1, true);
+                bitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix1, true);
             }
 
-            if(flipVertical){
+            if (flipVertical) {
                 Matrix matrix1 = new Matrix();
                 matrix1.preScale(1.0f, -1.0f);
-                bitmap=Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix1, true);
+                bitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix1, true);
             }
 
             Bitmap cropped = cropArea.applyCropTo(bitmap);
@@ -89,7 +88,7 @@ class CropImageTask extends AsyncTask<Void, Void, Throwable> {
             bitmap.recycle();
             cropped.recycle();
         } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             return e;
         }
         return null;
@@ -105,7 +104,7 @@ class CropImageTask extends AsyncTask<Void, Void, Throwable> {
             }
         } catch (Exception e) {
 
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
     }

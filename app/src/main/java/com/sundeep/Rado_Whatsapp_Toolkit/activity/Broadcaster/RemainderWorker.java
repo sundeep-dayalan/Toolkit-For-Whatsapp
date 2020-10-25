@@ -53,14 +53,14 @@ public class RemainderWorker extends Worker {
     String NOTIFICATION_WORK = "appName_notification_work";
     String NOTIFICATION_NAME = "appName";
     String NOTIFICATION_CHANNEL = "appName_channel_01";
-    String filename= Environment.getExternalStorageDirectory() + "/Rado/timestamp.txt";
+    String filename = Environment.getExternalStorageDirectory() + "/Rado/timestamp.txt";
 
     Context mContext;
 
     public RemainderWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
 
         super(context, workerParams);
-        mContext=context;
+        mContext = context;
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(mContext));
     }
 
@@ -69,10 +69,10 @@ public class RemainderWorker extends Worker {
     @NonNull
     @Override
     public Result doWork() {
-        int id = ((Long)(getInputData().getLong(NOTIFICATION_ID, 0))).intValue();
-        String workId=getId().toString();
+        int id = ((Long) (getInputData().getLong(NOTIFICATION_ID, 0))).intValue();
+        String workId = getId().toString();
 
-        System.out.println("doWork"+workId);
+        System.out.println("doWork" + workId);
 
         try {
             writeBroadcasterTimestamp();
@@ -81,7 +81,7 @@ public class RemainderWorker extends Worker {
             e.printStackTrace();
         }
 
-        sendNotification("","CRADO_TEST","");
+        sendNotification("", "CRADO_TEST", "");
 
         try {
             PowerManager pm = (PowerManager) mContext.getSystemService(Context.POWER_SERVICE);
@@ -129,24 +129,23 @@ public class RemainderWorker extends Worker {
 */
 
 
-
-       // System.out.println("ID:"+getId());
+        // System.out.println("ID:"+getId());
 
         return success();
 
     }
 
     @RequiresApi(api = O)
-    void writeBroadcasterTimestamp(){
+    void writeBroadcasterTimestamp() {
         try {
             File myObj = new File(filename);
             if (!myObj.exists()) {
                 myObj.createNewFile();
             }
-            FileWriter myWriter = new FileWriter(filename,true);
+            FileWriter myWriter = new FileWriter(filename, true);
             DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss");
             LocalDateTime now = LocalDateTime.now();
-            myWriter.write(dtf.format(now)+"\n");
+            myWriter.write(dtf.format(now) + "\n");
             myWriter.close();
             System.out.println("Successfully wrote to the file.");
         } catch (IOException e) {
@@ -157,7 +156,7 @@ public class RemainderWorker extends Worker {
     }
 
 
-    void sendNotification(String broadcastId,String broadcastName,String localFilePaths){
+    void sendNotification(String broadcastId, String broadcastName, String localFilePaths) {
 //        System.out.println("aaaa"+broadcastId);
         Random rand = new Random();
         int notificationId = rand.nextInt(1000000) + 1;
@@ -170,7 +169,7 @@ public class RemainderWorker extends Worker {
         PendingIntent pendingIntent = PendingIntent.getActivity(getApplicationContext(), 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 
 
-        NotificationManager notificationManager =(NotificationManager) getApplicationContext().getSystemService(NOTIFICATION_SERVICE);
+        NotificationManager notificationManager = (NotificationManager) getApplicationContext().getSystemService(NOTIFICATION_SERVICE);
 //        NotificationManager.flags |= Notification.FLAG_AUTO_CANCEL;
 
 //        Bitmap bitmap = getApplicationContext().vectorToBitmap(R.drawable.ic_schedule_black_24dp)
@@ -185,11 +184,11 @@ public class RemainderWorker extends Worker {
         openBroadcastIntent.setAction(Long.toString(System.currentTimeMillis()));
         //openBroadcastIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |Intent.FLAG_ACTIVITY_CLEAR_TASK);
 //        intent.flags = FLAG_ACTIVITY_NEW_TASK || FLAG_ACTIVITY_CLEAR_TASK;
-       // openBroadcastIntent.putExtra(NOTIFICATION_ID, id);
+        // openBroadcastIntent.putExtra(NOTIFICATION_ID, id);
 
 
         PendingIntent pOpenBroadcast = PendingIntent.getActivity(getApplicationContext(), 0,
-                openBroadcastIntent,PendingIntent.FLAG_UPDATE_CURRENT);
+                openBroadcastIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
         Intent shareBroadcastIntent = new Intent(getApplicationContext(), BroadcasterSettings.class);
 //        shareBroadcastIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -198,12 +197,12 @@ public class RemainderWorker extends Worker {
         shareBroadcastIntent.setAction(Long.toString(System.currentTimeMillis()));
 
         PendingIntent pShareBroadcast = PendingIntent.getActivity(getApplicationContext(), 0,
-                shareBroadcastIntent,PendingIntent.FLAG_UPDATE_CURRENT);
+                shareBroadcastIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
         NotificationCompat.Action openAction = new NotificationCompat.Action.Builder(R.drawable.ic_done_white, "Open", pOpenBroadcast).build();
         NotificationCompat.Builder notification = new NotificationCompat.Builder(getApplicationContext(), NOTIFICATION_CHANNEL)
                 .setSmallIcon(R.drawable.ic_launcher_background)
-                .setContentTitle("Broadcast !").setContentText("You have broadcast pending to be sent:"+broadcastName)
+                .setContentTitle("Broadcast !").setContentText("You have broadcast pending to be sent:" + broadcastName)
                 .setPriority(PRIORITY_MAX)
                 .addAction(openAction)
 //                .setCategory(NotificationCompat.CATEGORY_CALL)  //newly added
@@ -218,10 +217,10 @@ public class RemainderWorker extends Worker {
             notification.setChannelId(NOTIFICATION_CHANNEL);
 
             Uri ringtoneManager = RingtoneManager.getDefaultUri(TYPE_NOTIFICATION);
-            AudioAttributes audioAttributes =new AudioAttributes.Builder().setUsage(USAGE_NOTIFICATION_RINGTONE)
+            AudioAttributes audioAttributes = new AudioAttributes.Builder().setUsage(USAGE_NOTIFICATION_RINGTONE)
                     .setContentType(CONTENT_TYPE_SONIFICATION).build();
 
-            @SuppressLint("WrongConstant") NotificationChannel channel =new NotificationChannel(NOTIFICATION_CHANNEL, NOTIFICATION_NAME, IMPORTANCE_HIGH);
+            @SuppressLint("WrongConstant") NotificationChannel channel = new NotificationChannel(NOTIFICATION_CHANNEL, NOTIFICATION_NAME, IMPORTANCE_HIGH);
 
             channel.enableLights(true);
             channel.setLightColor(RED);
@@ -235,23 +234,30 @@ public class RemainderWorker extends Worker {
         notificationManager.notify(notificationId, notification.build());
     }
 
-    boolean checkIfTodayNotify(int day,JSONArray remindDays ){
+    boolean checkIfTodayNotify(int day, JSONArray remindDays) {
 
-        String dayString=new String();
-        switch(day){
-            case 1:dayString="Mon";
-            break;
-            case 2:dayString="Tue";
+        String dayString = new String();
+        switch (day) {
+            case 1:
+                dayString = "Mon";
                 break;
-            case 3:dayString="Wed";
+            case 2:
+                dayString = "Tue";
                 break;
-            case 4:dayString="Thu";
+            case 3:
+                dayString = "Wed";
                 break;
-            case 5:dayString="Fri";
+            case 4:
+                dayString = "Thu";
                 break;
-            case 6:dayString="Sat";
+            case 5:
+                dayString = "Fri";
                 break;
-            case 7:dayString="Sun";
+            case 6:
+                dayString = "Sat";
+                break;
+            case 7:
+                dayString = "Sun";
                 break;
         }
         try {
@@ -260,7 +266,7 @@ public class RemainderWorker extends Worker {
                     return true;
                 }
             }
-        }catch(JSONException e){
+        } catch (JSONException e) {
             e.printStackTrace();
         }
         return false;

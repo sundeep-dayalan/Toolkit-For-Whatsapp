@@ -63,7 +63,7 @@ public class StickerPreviewAdapter extends RecyclerView.Adapter<StickerPreviewVi
     public StickerPreviewViewHolder onCreateViewHolder(@NonNull final ViewGroup viewGroup, final int i) {
         View itemView = layoutInflater.inflate(R.layout.sg_sticker_image_item, viewGroup, false);
         StickerPreviewViewHolder vh = new StickerPreviewViewHolder(itemView);
-        context=viewGroup.getContext();
+        context = viewGroup.getContext();
 
         ViewGroup.LayoutParams layoutParams = vh.stickerPreviewView.getLayoutParams();
         layoutParams.height = cellSize;
@@ -83,10 +83,10 @@ public class StickerPreviewAdapter extends RecyclerView.Adapter<StickerPreviewVi
         stickerPreviewViewHolder.stickerPreviewView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                       // Toast.makeText(context,"gg "+ImageUtils.getStickerImageAsset(stickerPack.identifier, stickerPack.getStickers().get(i).imageFileName).toString(),Toast.LENGTH_SHORT).show();
+                // Toast.makeText(context,"gg "+ImageUtils.getStickerImageAsset(stickerPack.identifier, stickerPack.getStickers().get(i).imageFileName).toString(),Toast.LENGTH_SHORT).show();
 
-                Intent in=new Intent(context, ImageViewerActivity.class);
-                in.putExtra("URI",ImageUtils.getStickerImageAsset(stickerPack.identifier, stickerPack.getStickers().get(i).imageFileName));
+                Intent in = new Intent(context, ImageViewerActivity.class);
+                in.putExtra("URI", ImageUtils.getStickerImageAsset(stickerPack.identifier, stickerPack.getStickers().get(i).imageFileName));
                 in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(in);
             }
@@ -106,21 +106,20 @@ public class StickerPreviewAdapter extends RecyclerView.Adapter<StickerPreviewVi
 
                         try {
                             JSON_Engine.deleteSticker(StickerPackDetailsActivity.identifier_data, stickerPack.getStickers().get(i).imageFileName);
-                            ((StickerPackDetailsActivity)context).updateDetails();
+                            ((StickerPackDetailsActivity) context).updateDetails();
                             JSON_Engine.updateImageVersion(StickerPackDetailsActivity.identifier_data);
 
-                            if(stickerPack.getStickers().size()==1)
-                            {
-                                ((StickerPackDetailsActivity)context).goBack();
+                            if (stickerPack.getStickers().size() == 1) {
+                                ((StickerPackDetailsActivity) context).goBack();
                                 JSON_Engine.deleteStickerPack(StickerPackDetailsActivity.identifier_data);
                             }
 
                         } catch (JSONException | IOException e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                             e.printStackTrace();
                         }
 
-                        Toast.makeText(context,"Sticker deleted ",Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Sticker deleted ", Toast.LENGTH_SHORT).show();
 
                         dialog.dismiss();
                     }

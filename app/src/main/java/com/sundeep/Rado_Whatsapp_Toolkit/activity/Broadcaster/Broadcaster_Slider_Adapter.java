@@ -37,10 +37,10 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
     private ArrayList<Uri> FILES;
     private LayoutInflater inflater;
     private Context context;
-    boolean play=true;
-   // boolean isThumbNailClosed=false;
-   // static VideoView audioPlayerContainer;
-    int currentPosition=0;
+    boolean play = true;
+    // boolean isThumbNailClosed=false;
+    // static VideoView audioPlayerContainer;
+    int currentPosition = 0;
 //
 //    private ArrayList<Integer> IMAGES;
 //    private LayoutInflater inflater;
@@ -51,27 +51,24 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
     }
 
 
-
-    public Broadcaster_Slider_Adapter(Context context,ArrayList<Uri> IMAGES) {
+    public Broadcaster_Slider_Adapter(Context context, ArrayList<Uri> IMAGES) {
 //        this.context = context;
 //        this.FILES=files;
 //        inflater = LayoutInflater.from(context);
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
         this.context = context;
-        this.FILES=IMAGES;
+        this.FILES = IMAGES;
         inflater = LayoutInflater.from(context);
 
 
-
-        System.out.println("Received FIles count in Adapter "+FILES.size());
+        System.out.println("Received FIles count in Adapter " + FILES.size());
     }
 
     @Override
     public void destroyItem(ViewGroup container, int position, Object object) {
         container.removeView((View) object);
     }
-
 
 
     @Override
@@ -87,64 +84,60 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         assert viewLayout != null;
         final ImageView imageView = (ImageView) viewLayout
                 .findViewById(R.id.image);
-         VideoView audioPlayerContainer=viewLayout.findViewById(R.id.audioPlayerContainer);
-        TextView play_button=viewLayout.findViewById(R.id.play_button);
-         play=false;
+        VideoView audioPlayerContainer = viewLayout.findViewById(R.id.audioPlayerContainer);
+        TextView play_button = viewLayout.findViewById(R.id.play_button);
+        play = false;
 
 
-        Uri DATA=FILES.get(position);
+        Uri DATA = FILES.get(position);
 
         File myFile = new File(DATA.toString());
         String path = myFile.getAbsolutePath();
 
-        System.out.println("ADAPTER POSITION "+position);
-        System.out.println("ADAPTER URI PATH "+DATA.getPath());
-        System.out.println("ADAPTER URI DATA"+DATA.toString());
-        System.out.println("FILE TYPE"+getMimeType(context,DATA));
+        System.out.println("ADAPTER POSITION " + position);
+        System.out.println("ADAPTER URI PATH " + DATA.getPath());
+        System.out.println("ADAPTER URI DATA" + DATA.toString());
+        System.out.println("FILE TYPE" + getMimeType(context, DATA));
 
-        String fileName="Unsupported File Format";
+        String fileName = "Unsupported File Format";
 
-        if(((Broadcast_Viewer)context).isBroadcastViewerMode()){
+        if (((Broadcast_Viewer) context).isBroadcastViewerMode()) {
 
-            try{
-                String UriString=DATA.toString();
-                String arr[]=UriString.split("/");
-                fileName=arr[arr.length-1];
-            }catch (Exception e){
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            try {
+                String UriString = DATA.toString();
+                String arr[] = UriString.split("/");
+                fileName = arr[arr.length - 1];
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
-                fileName="Unsupported File Format";
+                fileName = "Unsupported File Format";
             }
 
 
-        }else {
+        } else {
 
-            try{
-                fileName=getFileName(context.getContentResolver(),FILES.get(((Broadcast_Viewer)context).currentPage));
-            }catch (Exception e){
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            try {
+                fileName = getFileName(context.getContentResolver(), FILES.get(((Broadcast_Viewer) context).currentPage));
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
-                fileName="Unsupported File Format";
+                fileName = "Unsupported File Format";
             }
 
         }
 
 
         //String fileName=getFileNameForAdapter(FILES,position);
-        System.out.println("FILE NAME "+fileName);
+        System.out.println("FILE NAME " + fileName);
 
 
+        if (getMimeType(context, DATA).equals("jpg") ||
+                getMimeType(context, DATA).equals("jpeg") ||
+                getMimeType(context, DATA).equals("gif") ||
+                getMimeType(context, DATA).equals("png") ||
+                getMimeType(context, DATA).equals("webp")) {
 
-
-
-
-        if(getMimeType(context,DATA).equals("jpg") ||
-                getMimeType(context,DATA).equals("jpeg") ||
-                    getMimeType(context,DATA).equals("gif") ||
-                        getMimeType(context,DATA).equals("png") ||
-                            getMimeType(context,DATA).equals("webp")){
-
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " BLOCK" + " " + position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -155,10 +148,10 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
 
-        }  else if(getMimeType(context,DATA).equals("mp4") ||
-                         getMimeType(context,DATA).equals("3gp") ||
-                            getMimeType(context,DATA).equals("3gpp") ||
-                                getMimeType(context,DATA).equals("wmv")){
+        } else if (getMimeType(context, DATA).equals("mp4") ||
+                getMimeType(context, DATA).equals("3gp") ||
+                getMimeType(context, DATA).equals("3gpp") ||
+                getMimeType(context, DATA).equals("wmv")) {
 
 //            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
 //
@@ -190,21 +183,18 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                 play_button.setVisibility(View.VISIBLE);
 
 
-
-
                 play_button.setOnClickListener(new View.OnClickListener() {
 
                     @Override
                     public void onClick(View view) {
 
-                        if(play){
+                        if (play) {
                             audioPlayerContainer.pause();
-                            play=false;
+                            play = false;
                             play_button.setVisibility(View.VISIBLE);
-                        }
-                        else {
+                        } else {
                             audioPlayerContainer.start();
-                            play=true;
+                            play = true;
                             play_button.setVisibility(GONE);
                         }
                     }
@@ -219,29 +209,24 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                 });
 
 
-
                 audioPlayerContainer.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        if(play){
+                        if (play) {
                             audioPlayerContainer.pause();
-                            play=false;
+                            play = false;
                             play_button.setVisibility(View.VISIBLE);
-                        }
-                        else {
+                        } else {
                             audioPlayerContainer.start();
-                            play=true;
+                            play = true;
                             play_button.setVisibility(GONE);
                         }
                     }
                 });
 
 
-
-
-
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
             }
 
@@ -263,12 +248,12 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 //            //setFileName(getFileName(context.getContentResolver(),DATA));
 //
 //        }
-        else if(getMimeType(context,DATA).equals("zip")){
+        else if (getMimeType(context, DATA).equals("zip")) {
 
 
             setFileName(fileName);
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " BLOCK" + " " + position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -279,12 +264,11 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .into(imageView);
 
 
-
-        }  else if(getMimeType(context,DATA).equals("txt")){
+        } else if (getMimeType(context, DATA).equals("txt")) {
 
             setFileName(fileName);
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " BLOCK" + " " + position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -295,12 +279,11 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .into(imageView);
 
 
-        }
-        else if(getMimeType(context,DATA).equals("pdf")){
+        } else if (getMimeType(context, DATA).equals("pdf")) {
 
             setFileName(fileName);
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " BLOCK" + " " + position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -311,12 +294,11 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .into(imageView);
 
 
-        }
-        else if(getMimeType(context,DATA).equals("apk")){
+        } else if (getMimeType(context, DATA).equals("apk")) {
 
             setFileName(fileName);
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " BLOCK" + " " + position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -327,13 +309,12 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .into(imageView);
 
 
-        }
-        else if(getMimeType(context,DATA).equals("ppt") ||
-                    getMimeType(context,DATA).equals("pptx")){
+        } else if (getMimeType(context, DATA).equals("ppt") ||
+                getMimeType(context, DATA).equals("pptx")) {
 
             setFileName(fileName);
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " BLOCK" + " " + position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -344,13 +325,12 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .into(imageView);
 
 
-        }
-        else if(getMimeType(context,DATA).equals("docx") ||
-                getMimeType(context,DATA).equals("doc")){
+        } else if (getMimeType(context, DATA).equals("docx") ||
+                getMimeType(context, DATA).equals("doc")) {
 
             setFileName(fileName);
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " BLOCK" + " " + position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -360,16 +340,15 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
 
-        }
-        else if(getMimeType(context,DATA).equals("xls") ||
-                    getMimeType(context,DATA).equals("xlsx")  ||
-                         getMimeType(context,DATA).equals("xlw") ||
-                             getMimeType(context,DATA).equals("csv")){
+        } else if (getMimeType(context, DATA).equals("xls") ||
+                getMimeType(context, DATA).equals("xlsx") ||
+                getMimeType(context, DATA).equals("xlw") ||
+                getMimeType(context, DATA).equals("csv")) {
 
 
             setFileName(fileName);
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " BLOCK" + " " + position);
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
@@ -380,15 +359,14 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
                     .into(imageView);
 
 
-        }
-        else if(getMimeType(context,DATA).equals("mp3") ||
-                 getMimeType(context,DATA).equals("m4a")  ||
-                     getMimeType(context,DATA).equals("aac") ||
-                          getMimeType(context,DATA).equals("amr")){
+        } else if (getMimeType(context, DATA).equals("mp3") ||
+                getMimeType(context, DATA).equals("m4a") ||
+                getMimeType(context, DATA).equals("aac") ||
+                getMimeType(context, DATA).equals("amr")) {
 
             setFileName(fileName);
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " BLOCK" + " " + position);
 
             Glide.with(context)
                     .load(R.drawable.audio)
@@ -400,32 +378,26 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
             play_button.setVisibility(View.GONE);
 
 
+            try {
 
-            try{
-
-            }catch (Exception e)
-            {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
             }
-        }
-
-
-        else{
+        } else {
 
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
 
             setFileName(fileName);
 
-            System.out.println("ENTERING "+getMimeType(context,DATA)+" ?? BLOCK"+" "+position);
+            System.out.println("ENTERING " + getMimeType(context, DATA) + " ?? BLOCK" + " " + position);
 
             Glide.with(context)
                     .load(R.drawable.unknown_big)
                     .fitCenter()
                     .placeholder(R.drawable.image_placeholder)
                     .into(imageView);
-
 
 
         }
@@ -437,15 +409,14 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
     }
 
     private String getFileNameForAdapter(ArrayList<Uri> files, int position) {
-        String fileName="Unknown";
+        String fileName = "Unknown";
 
 //        position--;
 
-        if((position-1)==-1){
-            fileName=getFileName(context.getContentResolver(),files.get(files.size()-1));
-        }
-        else {
-            fileName=getFileName(context.getContentResolver(),files.get(position-1));
+        if ((position - 1) == -1) {
+            fileName = getFileName(context.getContentResolver(), files.get(files.size() - 1));
+        } else {
+            fileName = getFileName(context.getContentResolver(), files.get(position - 1));
         }
 
         return fileName;
@@ -482,8 +453,8 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
         }
 
-        if(extension==null){
-            extension="unknown";
+        if (extension == null) {
+            extension = "unknown";
         }
 
         return extension;
@@ -495,26 +466,26 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         Cursor returnCursor =
                 resolver.query(uri, null, null, null, null);
 
-        if(returnCursor==null){
-            name="Unsupported File Format";
-        }else{
+        if (returnCursor == null) {
+            name = "Unsupported File Format";
+        } else {
             assert returnCursor != null;
             int nameIndex = returnCursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
             returnCursor.moveToFirst();
-            Log.d("FILE NAME/PATH", "getFileName: "+returnCursor.toString());
+            Log.d("FILE NAME/PATH", "getFileName: " + returnCursor.toString());
             name = returnCursor.getString(nameIndex);
             returnCursor.close();
         }
 
 
-        if(name==null){
-            name="Unsupported File Format";
+        if (name == null) {
+            name = "Unsupported File Format";
         }
 
         try {
-           name = URLDecoder.decode(name, "UTF-8");
+            name = URLDecoder.decode(name, "UTF-8");
         } catch (UnsupportedEncodingException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
@@ -536,22 +507,24 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
         return null;
     }
 
-    public void swipeListener(View view,VideoView videoView)
-    {
+    public void swipeListener(View view, VideoView videoView) {
         view.setOnTouchListener(new OnSwipeTouchListener(context) {
             public void onSwipeTop() {
                 // Toast.makeText(ImageViewerActivity.this, "top", Toast.LENGTH_SHORT).show();
             }
+
             public void onSwipeRight() {
                 // Toast.makeText(ImageViewerActivity.this, "right", Toast.LENGTH_SHORT).show();
                 System.out.println("RIGHT");
                 videoView.stopPlayback();
             }
+
             public void onSwipeLeft() {
                 // Toast.makeText(ImageViewerActivity.this, "left", Toast.LENGTH_SHORT).show();
                 videoView.stopPlayback();
                 System.out.println("LEFT");
             }
+
             public void onSwipeBottom() {
 
 
@@ -559,9 +532,6 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
 
         });
     }
-
-
-
 
 
 }

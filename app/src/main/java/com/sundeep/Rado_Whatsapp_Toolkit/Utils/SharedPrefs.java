@@ -1,21 +1,11 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Utils;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
 import android.os.Build;
-import android.preference.PreferenceManager;
-import android.util.Log;
-import android.widget.Toast;
 
 import com.google.gson.Gson;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.models.UserObject;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.BuildConfig;
 
 import java.io.ByteArrayOutputStream;
@@ -40,9 +30,9 @@ public class SharedPrefs {
         c.getSharedPreferences(PREFS_NAME, 0).edit().clear().apply();
     }
 
-    public static Map getAllSharePreferences(Context c ) {
+    public static Map getAllSharePreferences(Context c) {
 
-        SharedPreferences sharedPreferences= c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        SharedPreferences sharedPreferences = c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
 
         Map<String, ?> allEntries = sharedPreferences.getAll();
 
@@ -148,14 +138,13 @@ public class SharedPrefs {
     }
 
 
-
-    public static Boolean saveSuperShareState(Context context,  Boolean value) {
+    public static Boolean saveSuperShareState(Context context, Boolean value) {
         android.content.SharedPreferences.Editor editor = context.getSharedPreferences(PREFS_NAME, 0).edit();
         editor.putBoolean(SUPERSHARE_KEY, value);
         return editor.commit();
     }
 
-    public static Boolean getSuperShareState(Context context ) {
+    public static Boolean getSuperShareState(Context context) {
         return context.getSharedPreferences(PREFS_NAME, 0).getBoolean(SUPERSHARE_KEY, false);
     }
 
@@ -187,7 +176,7 @@ public class SharedPrefs {
         return pref.edit();
     }
 
-    public static void init(Context context){
+    public static void init(Context context) {
 
 
         if (pref == null) {

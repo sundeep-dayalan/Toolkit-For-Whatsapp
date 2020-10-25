@@ -25,7 +25,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.alexvasilkov.gestures.views.interfaces.GestureView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.BitmapTransform;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
@@ -43,13 +43,13 @@ public class FreeHandCropAdjust extends AppCompatActivity {
     private Uri imageUri;
     ToggleButton toggleButton1;
     private GestureView gestureView;
-    public boolean isAdd=true;
+    public boolean isAdd = true;
     private static final float MAX_ZOOM = 4F;
-    public Boolean isZoom=false;
-    String IDENTIFIER="IDENTIFIER";
-    public  String identifier_data;
-    TextView headerText,Brush_info,add,remove,brush_size;
-    Typeface customFont,sans,sans_medium;
+    public Boolean isZoom = false;
+    String IDENTIFIER = "IDENTIFIER";
+    public String identifier_data;
+    TextView headerText, Brush_info, add, remove, brush_size;
+    Typeface customFont, sans, sans_medium;
     ToggleSwitch toggle;
     AutofitTextView upNextDesc;
     RelativeLayout continue_section;
@@ -61,27 +61,27 @@ public class FreeHandCropAdjust extends AppCompatActivity {
         setContentView(R.layout.crp_activity_free_hand_crop_adjust);
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        FreeHandCropAdjustView freeHandCropAdjustView=(FreeHandCropAdjustView)findViewById(R.id.adjust_view);
+        FreeHandCropAdjustView freeHandCropAdjustView = (FreeHandCropAdjustView) findViewById(R.id.adjust_view);
         gestureView = findViewById(R.id.gestureView);
 
-        identifier_data= getIntent().getStringExtra(IDENTIFIER);
-        headerText=findViewById(R.id.header_text);
-        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
-        sans = Typeface.createFromAsset(getAssets(),  "fonts/googlesans_regular.ttf");
-        sans_medium = Typeface.createFromAsset(getAssets(),  "fonts/googlesans_medium.ttf");
+        identifier_data = getIntent().getStringExtra(IDENTIFIER);
+        headerText = findViewById(R.id.header_text);
+        customFont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+        sans = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        sans_medium = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         headerText.setTypeface(customFont);
-        Brush_info=findViewById(R.id.Brush_info);
+        Brush_info = findViewById(R.id.Brush_info);
         Brush_info.setTypeface(sans);
-        add=findViewById(R.id.add);
-        remove=findViewById(R.id.remove);
-        brush_size=findViewById(R.id.brush_size);
-        upNextDesc=findViewById(R.id.upNextDesc);
+        add = findViewById(R.id.add);
+        remove = findViewById(R.id.remove);
+        brush_size = findViewById(R.id.brush_size);
+        upNextDesc = findViewById(R.id.upNextDesc);
         upNextDesc.setTypeface(sans);
-        continue_section=findViewById(R.id.continue_section);
-        btn_continue=findViewById(R.id.btn_continue);
+        continue_section = findViewById(R.id.continue_section);
+        btn_continue = findViewById(R.id.btn_continue);
         btn_continue.setTypeface(sans_medium);
 
-        toggle=findViewById(R.id.toggle);
+        toggle = findViewById(R.id.toggle);
 
         toggle.setOnToggleSwitchChangeListener(new ToggleSwitch.OnToggleSwitchChangeListener() {
             @Override
@@ -89,19 +89,18 @@ public class FreeHandCropAdjust extends AppCompatActivity {
 
                 //Toast.makeText(getApplicationContext(),""+position,Toast.LENGTH_SHORT).show();
 
-             //   isZoom=!isZoom;
-                if(position==1){   //inZoom
+                //   isZoom=!isZoom;
+                if (position == 1) {   //inZoom
                     activateGestureView();
-                    isZoom=true;
+                    isZoom = true;
 
 //                    add.setVisibility(View.INVISIBLE);
 //                    remove.setVisibility(View.INVISIBLE);
 
 
-                }
-                else{
+                } else {
                     deactivateGestureView();
-                    isZoom=false;
+                    isZoom = false;
 
 //                    add.setVisibility(View.VISIBLE);
 //                    remove.setVisibility(View.VISIBLE);
@@ -109,7 +108,6 @@ public class FreeHandCropAdjust extends AppCompatActivity {
                 }
             }
         });
-
 
 
         continue_section.setOnClickListener(new View.OnClickListener() {
@@ -122,7 +120,7 @@ public class FreeHandCropAdjust extends AppCompatActivity {
         });
 
 
-        SeekBar seekbar=findViewById(R.id.seekBar);
+        SeekBar seekbar = findViewById(R.id.seekBar);
         seekbar.setMax(50);
         seekbar.setProgress(25);
         seekbar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -140,7 +138,7 @@ public class FreeHandCropAdjust extends AppCompatActivity {
                 //setMargins(brush_size,0,51-i,0,0);
 
 
-             brush_size.setLayoutParams(new LinearLayout.LayoutParams(i*3, i*3));
+                brush_size.setLayoutParams(new LinearLayout.LayoutParams(i * 3, i * 3));
             }
 
             @Override
@@ -155,49 +153,47 @@ public class FreeHandCropAdjust extends AppCompatActivity {
         });
 
 
-
-
         deactivateGestureView();
     }
 
-    private void setMargins (View view, int left, int top, int right, int bottom) {
+    private void setMargins(View view, int left, int top, int right, int bottom) {
         if (view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams p = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
 
             final float scale = getBaseContext().getResources().getDisplayMetrics().density;
             // convert the DP into pixel
-            int l =  (int)(left * scale + 0.5f);
-            int r =  (int)(right * scale + 0.5f);
-            int t =  (int)(top * scale + 0.5f);
-            int b =  (int)(bottom * scale + 0.5f);
+            int l = (int) (left * scale + 0.5f);
+            int r = (int) (right * scale + 0.5f);
+            int t = (int) (top * scale + 0.5f);
+            int b = (int) (bottom * scale + 0.5f);
 
             p.setMargins(l, t, r, b);
             view.requestLayout();
         }
     }
 
-    void saveImageAndPassToIntent(){
-        Bitmap background= FreeHandCropAdjustView.backgroundBitmap;
-        Bitmap originalBitmap=FreeHandCropActivity.fullBitmap;
-        Bitmap originalBitmapMutable=Bitmap.createBitmap(originalBitmap.getWidth()+(int)FreeHandCropActivity.bitmapLeftAdjustTemp,originalBitmap.getHeight()+(int)FreeHandCropActivity.bitmapTopAdjustTemp, Bitmap.Config.ARGB_8888);
-        Canvas canvas=new Canvas(originalBitmapMutable);
+    void saveImageAndPassToIntent() {
+        Bitmap background = FreeHandCropAdjustView.backgroundBitmap;
+        Bitmap originalBitmap = FreeHandCropActivity.fullBitmap;
+        Bitmap originalBitmapMutable = Bitmap.createBitmap(originalBitmap.getWidth() + (int) FreeHandCropActivity.bitmapLeftAdjustTemp, originalBitmap.getHeight() + (int) FreeHandCropActivity.bitmapTopAdjustTemp, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(originalBitmapMutable);
 //        Paint p1=new Paint();
 
-        canvas.drawBitmap(originalBitmap,FreeHandCropActivity.bitmapLeftAdjustTemp,FreeHandCropActivity.bitmapTopAdjustTemp,new Paint());
-        Paint paint=new Paint();
-        Canvas backgroundCanvas=new Canvas();
+        canvas.drawBitmap(originalBitmap, FreeHandCropActivity.bitmapLeftAdjustTemp, FreeHandCropActivity.bitmapTopAdjustTemp, new Paint());
+        Paint paint = new Paint();
+        Canvas backgroundCanvas = new Canvas();
         backgroundCanvas.setBitmap(background);
-        Paint paintBackground=new Paint();
+        Paint paintBackground = new Paint();
         paintBackground.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
-        backgroundCanvas.drawBitmap(background,0,0,paintBackground);
-        backgroundCanvas.drawBitmap(background,0,0,paintBackground);
-        backgroundCanvas.drawBitmap(background,0,0,paintBackground);
+        backgroundCanvas.drawBitmap(background, 0, 0, paintBackground);
+        backgroundCanvas.drawBitmap(background, 0, 0, paintBackground);
+        backgroundCanvas.drawBitmap(background, 0, 0, paintBackground);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        canvas.drawBitmap(background,0,0,paint);
+        canvas.drawBitmap(background, 0, 0, paint);
 
-        Bitmap clippedBitmap=BitmapTransform.trim(originalBitmapMutable);
+        Bitmap clippedBitmap = BitmapTransform.trim(originalBitmapMutable);
 
-       // Uri uri=getImageUri(getApplicationContext(),clippedBitmap);
+        // Uri uri=getImageUri(getApplicationContext(),clippedBitmap);
 //        Intent intent = new Intent(getApplicationContext(), CropResultReceiver.class);
 //        intent.putExtra("CroppedUri", uri);
 ////        Log.d("Intent","Intent");
@@ -213,43 +209,38 @@ public class FreeHandCropAdjust extends AppCompatActivity {
 
     }
 
-    public void makeIntentToEditor(Bitmap croppedBitmap){
+    public void makeIntentToEditor(Bitmap croppedBitmap) {
 
-        File dir=new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
-        if(!dir.exists())
-        {
+        File dir = new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
+        if (!dir.exists()) {
             dir.mkdir();
         }
 
-        File file=null;
-        try
-        {
-            file=new File(Constants.FREEHANDCROP_OUTPUT_TEMP +"DUMMY_ADJUST.png");
+        File file = null;
+        try {
+            file = new File(Constants.FREEHANDCROP_OUTPUT_TEMP + "DUMMY_ADJUST.png");
             FileOutputStream out = new FileOutputStream(file);
             croppedBitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
             out.flush();
             out.close();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
 
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
         }
 
 
-        if(identifier_data==null){
+        if (identifier_data == null) {
             //Intent in=new Intent(EditMode.this,StickerPackListActivity.class);
-            Intent in=new Intent(FreeHandCropAdjust.this, EditImageActivity.class);
+            Intent in = new Intent(FreeHandCropAdjust.this, EditImageActivity.class);
             //Log.d("SENDING", " "+uri.getPath());
             in.setData(Uri.fromFile(file));
             // in.putExtra("URI", imageUri);
             startActivity(in);
-        }
-        else{
-            Intent in=new Intent(FreeHandCropAdjust.this,EditImageActivity.class);
+        } else {
+            Intent in = new Intent(FreeHandCropAdjust.this, EditImageActivity.class);
             in.setData(Uri.fromFile(file));
             // in.putExtra("URI", imageUri);
-            in.putExtra(IDENTIFIER,identifier_data);
+            in.putExtra(IDENTIFIER, identifier_data);
             startActivity(in);
         }
 
@@ -264,8 +255,8 @@ public class FreeHandCropAdjust extends AppCompatActivity {
 
         String root = Environment.getExternalStorageDirectory().getPath();
         String fname = "Image4.png";
-        File file = new File (root, fname);
-        FileOutputStream out=null;
+        File file = new File(root, fname);
+        FileOutputStream out = null;
         try {
             out = new FileOutputStream(file);
         } catch (FileNotFoundException e) {
@@ -306,13 +297,13 @@ public class FreeHandCropAdjust extends AppCompatActivity {
 
         add.setBackgroundResource(R.drawable.adjust_add);
         remove.setBackgroundResource(R.drawable.adjust_remove_false);
-        isAdd=true;
+        isAdd = true;
     }
 
     public void remove(View view) {
         add.setBackgroundResource(R.drawable.adjust_add_false);
         remove.setBackgroundResource(R.drawable.adjust_remove);
-        isAdd=false;
+        isAdd = false;
     }
 }
 

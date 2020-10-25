@@ -101,7 +101,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 
     TextView share_TV;
 
-    public static boolean isSettingsMode=false;
+    public static boolean isSettingsMode = false;
 
 
     @Override
@@ -158,13 +158,13 @@ public class BroadcasterSettings extends AppCompatActivity {
 
         superShare_head.setTypeface(customFont_M);
 
-        avi=findViewById(R.id.avi);
+        avi = findViewById(R.id.avi);
 
         avi.show();
 
         avi.setVisibility(View.GONE);
 
-        share_TV=findViewById(R.id.share_TV);
+        share_TV = findViewById(R.id.share_TV);
         share_TV.setTypeface(customFont_M);
 
 
@@ -174,12 +174,10 @@ public class BroadcasterSettings extends AppCompatActivity {
             try {
                 Broadcaster_JSON.createJsonFile();
             } catch (IOException | JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
         }
-
-
 
 
         //System.out.println("Saved Shared Preferences: \n"+SharedPrefs.getAllSharePreferences(getApplicationContext()));
@@ -192,15 +190,13 @@ public class BroadcasterSettings extends AppCompatActivity {
         initView(); //3    */
 
 
-        GetIntentData getIntentData=new GetIntentData();
+        GetIntentData getIntentData = new GetIntentData();
         getIntentData.execute();
 
-        PrepareListData prepareListData=new PrepareListData();
+        PrepareListData prepareListData = new PrepareListData();
         prepareListData.execute();
 
-       // clickListeners();
-
-
+        // clickListeners();
 
 
     } // ONCREATE *********************
@@ -221,7 +217,7 @@ public class BroadcasterSettings extends AppCompatActivity {
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
 
-            InitViews initViews=new InitViews();
+            InitViews initViews = new InitViews();
             initViews.execute();
 
         }
@@ -245,7 +241,7 @@ public class BroadcasterSettings extends AppCompatActivity {
             super.onPostExecute(aLong);
 
 
-            InitSearchFolderDropdown initSearchFolderDropdown=new InitSearchFolderDropdown();
+            InitSearchFolderDropdown initSearchFolderDropdown = new InitSearchFolderDropdown();
             initSearchFolderDropdown.execute();
 
             clickListeners();
@@ -269,8 +265,6 @@ public class BroadcasterSettings extends AppCompatActivity {
         @Override
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
-
-
 
 
         }
@@ -308,14 +302,13 @@ public class BroadcasterSettings extends AppCompatActivity {
 //                        startService(serviceIntent);
 
 
-                    }
-                    else {
+                    } else {
                         isShareInLoop = true;
 
 
                     }
 
-                   // isShareInLoop = true;
+                    // isShareInLoop = true;
 
 
                 } else {
@@ -326,9 +319,9 @@ public class BroadcasterSettings extends AppCompatActivity {
                 //save state in SharePreferences
 
                 try {
-                    SharedPrefs.saveSuperShareState(getApplicationContext(),isEnabled);
+                    SharedPrefs.saveSuperShareState(getApplicationContext(), isEnabled);
                 } catch (Exception e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -589,21 +582,20 @@ public class BroadcasterSettings extends AppCompatActivity {
             intentUrlArray = new ArrayList<JSONObject>();
 
             Bundle args = getIntent().getBundleExtra("BUNDLE");
-            if(args!=null){
+            if (args != null) {
                 String urlArrayString = (String) args.getSerializable("UrlArray");
-                JSONArray jsonArray=new JSONArray();
-                jsonArray=new JSONArray(urlArrayString);
+                JSONArray jsonArray = new JSONArray();
+                jsonArray = new JSONArray(urlArrayString);
 
-                for(int i = 0; i < jsonArray.length(); i++){
+                for (int i = 0; i < jsonArray.length(); i++) {
                     try {
                         intentUrlArray.add(jsonArray.getJSONObject(i));
                     } catch (JSONException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
                 }
             }
-
 
 
 //            JSONObject file0 = new JSONObject();
@@ -631,7 +623,7 @@ public class BroadcasterSettings extends AppCompatActivity {
             //intentUrlArray = null;
 
         } catch (JSONException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
     }
@@ -669,14 +661,13 @@ public class BroadcasterSettings extends AppCompatActivity {
 
     private boolean isSettingsMode() {
 
-        boolean result=false;
-        if(intentUrlArray.size()==0){
-            result=true;
-            isSettingsMode=true;
-        }
-        else{
-            isSettingsMode=false;
-            result=false;
+        boolean result = false;
+        if (intentUrlArray.size() == 0) {
+            result = true;
+            isSettingsMode = true;
+        } else {
+            isSettingsMode = false;
+            result = false;
         }
 
         return result;
@@ -765,7 +756,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
     }
@@ -873,7 +864,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                     try {
                         obj.put("groupName", "Add New Group/Contact");
                     } catch (JSONException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
                     groupArrayList.add(obj);
@@ -882,7 +873,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                     try {
                         Broadcaster_JSON.addFolderInJson(folderName);
                     } catch (JSONException | IOException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -930,10 +921,9 @@ public class BroadcasterSettings extends AppCompatActivity {
 
             if (FolderHeaderArray.size() == 0) {     //to check presence of folders
 
-                if(isSettingsMode()){
+                if (isSettingsMode()) {
                     guide.setVisibility(View.GONE);  //in settings mode
-                }
-                else{
+                } else {
                     guide.setVisibility(View.VISIBLE);  //in share mode
 
                 }
@@ -997,7 +987,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                             obj.put("groupName", "Add New Group/Contact");
                             obj.put("groupAddress", "12345");
                         } catch (JSONException e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                             e.printStackTrace();
                         }
                         folderGroupArray.add(obj);
@@ -1018,7 +1008,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 
 
         } catch (JSONException | IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
@@ -1111,14 +1101,14 @@ public class BroadcasterSettings extends AppCompatActivity {
                     try {
                         listDataChild.get(folderName).get(groupPosition).put("groupName", newGroupName);
                     } catch (JSONException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
 
                     try {
                         Broadcaster_JSON.updateGroupInJson(folderName, groupPosition - 1, newGroupName);
                     } catch (JSONException | IOException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -1157,7 +1147,7 @@ public class BroadcasterSettings extends AppCompatActivity {
         try {
             Broadcaster_JSON.deleteGroupInJson(folderName, groupPosition - 1);
         } catch (JSONException | IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
@@ -1178,7 +1168,7 @@ public class BroadcasterSettings extends AppCompatActivity {
         try {
             Broadcaster_JSON.deleteFolderInJson(folderName);
         } catch (JSONException | IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
         ResetExpandableList();
@@ -1229,7 +1219,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                     try {
                         Broadcaster_JSON.updateFolderInJson(oldFolderName, newFolderName);
                     } catch (JSONException | IOException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
                     dialog.dismiss();
@@ -1272,7 +1262,7 @@ public class BroadcasterSettings extends AppCompatActivity {
         expListView.setAdapter(listAdapter);
         // setExpandableListViewHeight(expListView);
 
-      refreshUiElements();
+        refreshUiElements();
 
     }
 
@@ -1298,7 +1288,7 @@ public class BroadcasterSettings extends AppCompatActivity {
         try {
             startActivityForResult(intent, activitycode);
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             Toast.makeText(BroadcasterSettings.this, "Error", Toast.LENGTH_SHORT).show();  //no activity found to handle this intent means whatsapp is not installed
         }
     }
@@ -1376,10 +1366,10 @@ public class BroadcasterSettings extends AppCompatActivity {
                 break;
         }
 
-        if(resultCode!=RESULT_OK){
+        if (resultCode != RESULT_OK) {
             System.out.println("CAnceled");
             shareButton.setVisibility(View.VISIBLE);
-        }else{
+        } else {
             shareButton.setVisibility(View.VISIBLE);
         }
     }
@@ -1417,7 +1407,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                         obj.put("groupName", groupName);
                         obj.put("groupAddress", address);
                     } catch (JSONException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
                     ArrayList<JSONObject> groupArrayList = listDataChild.get(gFolderName);
@@ -1426,7 +1416,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                     try {
                         Broadcaster_JSON.addGroupInJson(gFolderName, obj);
                     } catch (JSONException | IOException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
 
@@ -1484,7 +1474,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                     shareFilesList.add(filePath);
                 }
             } catch (JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -1494,7 +1484,6 @@ public class BroadcasterSettings extends AppCompatActivity {
 
 
     public void shareFiles(ArrayList<String> list) {
-
 
 
         shareButton.setVisibility(View.GONE);
@@ -1520,7 +1509,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 //        intent.putExtra(Intent.EXTRA_TEXT, "I'm the body.");    //new
         //intent.putCharSequenceArrayListExtra(Intent.EXTRA_TEXT, desc);  //new
         intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-        startActivityForResult(Intent.createChooser(intent, "Sharing " + list.size() + " files.."),0412);
+        startActivityForResult(Intent.createChooser(intent, "Sharing " + list.size() + " files.."), 0412);
     }
 
 
@@ -1595,7 +1584,7 @@ public class BroadcasterSettings extends AppCompatActivity {
             StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
             StrictMode.setVmPolicy(builder.build());
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             System.out.println("Error in strcit mode");
             e.printStackTrace();
         }
@@ -1604,7 +1593,7 @@ public class BroadcasterSettings extends AppCompatActivity {
             Intent waIntent = new Intent(Intent.ACTION_SEND);
             waIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             System.out.println("GroupTest1 - NORMAL");
-            System.out.println("groupAddress: "+address);
+            System.out.println("groupAddress: " + address);
             waIntent.setType("text/txt");
 
             waIntent.putExtra(Intent.EXTRA_TEXT, "\u200E");   // a unicode space
@@ -1624,7 +1613,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 
         } catch (Exception e) {
 
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
 
             e.printStackTrace();
         }
@@ -1682,7 +1671,7 @@ public class BroadcasterSettings extends AppCompatActivity {
             startActivity(intent);
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             Toast.makeText(getApplicationContext(), R.string.AutostartNotSupported, Toast.LENGTH_LONG).show();
         }
 

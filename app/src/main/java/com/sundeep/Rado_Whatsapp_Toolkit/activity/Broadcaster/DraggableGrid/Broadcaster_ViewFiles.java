@@ -24,7 +24,7 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
@@ -61,7 +61,7 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
         Intent intent = getIntent();
         BROADCASTER_ID = intent.getStringExtra("broadcaster_id");
 
-       System.out.println("ID Received$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$: "+BROADCASTER_ID);
+        System.out.println("ID Received$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$: " + BROADCASTER_ID);
 
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
@@ -83,10 +83,10 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
 //       Intent in =new Intent(getApplicationContext(), Broadcaster.class);
 //       startActivity(in);
 
-        try{
+        try {
             getDataProvider().deleteButtonClicked();
-        }catch (Exception e){
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             e.printStackTrace();
         }
 
@@ -94,57 +94,55 @@ public class Broadcaster_ViewFiles extends AppCompatActivity {
     }
 
 
-     //1596299230334
+    //1596299230334
     //1596299740434
 
     // FOR DRIVE
 
 
-
     public void startService() {
 
-        Constants.isUploadCancelled=false;
+        Constants.isUploadCancelled = false;
 
         try {
 
-            Constants.CURRENTLY_UPLOADING_BROADCASTERID=BROADCASTER_ID;
-            Constants.isCurrentlyUploading=true;
+            Constants.CURRENTLY_UPLOADING_BROADCASTERID = BROADCASTER_ID;
+            Constants.isCurrentlyUploading = true;
 
             Intent serviceIntent = new Intent(this, DriveUploadService.class);
             ContextCompat.startForegroundService(this, serviceIntent);
 
 
-
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             e.printStackTrace();
         }
     }
 
     public void stopService() {
 
-        Constants.isCurrentlyUploading=false;
+        Constants.isCurrentlyUploading = false;
 
         System.out.println("UI SERVICE STOPPED$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$  : ");
 
-        Constants.isUploadCancelled=true;
+        Constants.isUploadCancelled = true;
 
         try {
             Intent serviceIntent = new Intent(this, DriveUploadService.class);
             stopService(serviceIntent);
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             e.printStackTrace();
         }
     }
 
 
-    public void startUpload(){
+    public void startUpload() {
 
         try {
             startService();
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             e.printStackTrace();
         }
 

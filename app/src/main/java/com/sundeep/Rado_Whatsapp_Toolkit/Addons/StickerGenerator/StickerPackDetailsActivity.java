@@ -30,7 +30,7 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.FileUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.ImageUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
@@ -73,16 +73,16 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
     private StickerPack stickerPack;
     private View divider;
     private WhiteListCheckAsyncTask whiteListCheckAsyncTask;
-    Typeface customFont_B,customFont_L,customFont_R;
-    TextView packPublisherTextView,packSizeTextView;
+    Typeface customFont_B, customFont_L, customFont_R;
+    TextView packPublisherTextView, packSizeTextView;
     AutofitTextView packNameTextView;
-    String IDENTIFIER="IDENTIFIER";
-    public static  String identifier_data;
+    String IDENTIFIER = "IDENTIFIER";
+    public static String identifier_data;
     public List<StickerPack> stickerPackList_Async;
     public Uri imageUri;
     TextView create_sticker_btn;
     CardView createStickerBtnLayout;
-    TextView create_sticker_btn_logo,add_to_whatsapp_button_TV,warningNote;
+    TextView create_sticker_btn_logo, add_to_whatsapp_button_TV, warningNote;
     AVLoadingIndicatorView loading_avi;
     RelativeLayout add_to_whatsapp_button_bg;
 
@@ -94,76 +94,70 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
         boolean showUpButton = getIntent().getBooleanExtra(EXTRA_SHOW_UP_BUTTON, false);
         stickerPack = getIntent().getParcelableExtra(EXTRA_STICKER_PACK_DATA);
-         packNameTextView = findViewById(R.id.pack_name);
-         packPublisherTextView = findViewById(R.id.author);
+        packNameTextView = findViewById(R.id.pack_name);
+        packPublisherTextView = findViewById(R.id.author);
         ImageView packTrayIcon = findViewById(R.id.tray_image);
-         packSizeTextView = findViewById(R.id.pack_size);
-        create_sticker_btn=findViewById(R.id.create_sticker_btn);
-        createStickerBtnLayout=findViewById(R.id.createStickerBtnLayout);
-        create_sticker_btn_logo=findViewById(R.id.create_sticker_btn_logo);
-        loading_avi=findViewById(R.id.loading_avi);
+        packSizeTextView = findViewById(R.id.pack_size);
+        create_sticker_btn = findViewById(R.id.create_sticker_btn);
+        createStickerBtnLayout = findViewById(R.id.createStickerBtnLayout);
+        create_sticker_btn_logo = findViewById(R.id.create_sticker_btn_logo);
+        loading_avi = findViewById(R.id.loading_avi);
         loading_avi.setVisibility(View.GONE);
-        add_to_whatsapp_button_TV=findViewById(R.id.add_to_whatsapp_button_TV);
-        add_to_whatsapp_button_bg=findViewById(R.id.add_to_whatsapp_button_bg);
+        add_to_whatsapp_button_TV = findViewById(R.id.add_to_whatsapp_button_TV);
+        add_to_whatsapp_button_bg = findViewById(R.id.add_to_whatsapp_button_bg);
         add_to_whatsapp_button_bg.setVisibility(View.GONE);
 
         customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
-        customFont_L= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_L = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         customFont_R = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
         create_sticker_btn.setTypeface(customFont_R);
         add_to_whatsapp_button_TV.setTypeface(customFont_L);
-        warningNote=findViewById(R.id.warningNote);
+        warningNote = findViewById(R.id.warningNote);
         warningNote.setTypeface(customFont_R);
 
         packNameTextView.setTypeface(customFont_B);
         packPublisherTextView.setTypeface(customFont_L);
         packSizeTextView.setTypeface(customFont_L);
 
-        identifier_data= getIntent().getStringExtra(IDENTIFIER);
-        imageUri=getIntent().getData();
-        if(identifier_data!=null)
-        {
-            Log.d(IDENTIFIER, "onStickerDetails: "+identifier_data);
-
-
+        identifier_data = getIntent().getStringExtra(IDENTIFIER);
+        imageUri = getIntent().getData();
+        if (identifier_data != null) {
+            Log.d(IDENTIFIER, "onStickerDetails: " + identifier_data);
 
 
             try {
-                String timeStamp=String.valueOf(System.currentTimeMillis());
+                String timeStamp = String.valueOf(System.currentTimeMillis());
                 addStickerToJSON(timeStamp);
-                addStickerToFILE(imageUri,timeStamp);
+                addStickerToFILE(imageUri, timeStamp);
                 JSON_Engine.updateImageVersion(identifier_data);
             } catch (IOException | JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
 
-            if(JSON_Engine.getJsonFile_Availability()){
+            if (JSON_Engine.getJsonFile_Availability()) {
                 System.out.println("Updating in Oncreate");
                 try {
                     stickerPackList_Async = StickerPacksManager.getStickerPacks(getApplicationContext());
                 } catch (IOException e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
                 }
 
-                for(int i=0;i<stickerPackList_Async.size();i++)
-                {
-                    if(stickerPackList_Async.get(i).identifier.equals(identifier_data))
-                    {
-                        stickerPack=stickerPackList_Async.get(i);
+                for (int i = 0; i < stickerPackList_Async.size(); i++) {
+                    if (stickerPackList_Async.get(i).identifier.equals(identifier_data)) {
+                        stickerPack = stickerPackList_Async.get(i);
                     }
                 }
 
                 StickerContentProvider.addStickerToMatcher(stickerPack);  //imp method
 
-                if(stickerPack.getStickers().size()>=Constants.STICKER_PACK_STICKERS_COUNT_LIMIT){
-                    Toast.makeText(getApplicationContext(),"Sticker added and limit reached",Toast.LENGTH_SHORT).show();
+                if (stickerPack.getStickers().size() >= Constants.STICKER_PACK_STICKERS_COUNT_LIMIT) {
+                    Toast.makeText(getApplicationContext(), "Sticker added and limit reached", Toast.LENGTH_SHORT).show();
                     // Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
-                }
-                else{
-                    Toast.makeText(getApplicationContext(),"Sticker added",Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(getApplicationContext(), "Sticker added", Toast.LENGTH_SHORT).show();
                 }
 
                 //System.out.println("DATA"+Arrays.deepToString(stickerPackList.toArray()));
@@ -182,18 +176,16 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
         setRecyclerViewListener();
 
-        if(stickerPack!=null){
+        if (stickerPack != null) {
 
-            if(stickerPack.getStickers().size()>=3)
-            {
+            if (stickerPack.getStickers().size() >= 3) {
                 //warning.setVisibility(View.GONE);
                 warningNote.setVisibility(View.GONE);
 //                addButton.setEnabled(true);
 //                addButton.setVisibility(View.VISIBLE);
                 add_to_whatsapp_button_bg.setVisibility(View.VISIBLE);
-            }
-            else{
-               // warning.setVisibility(View.VISIBLE);
+            } else {
+                // warning.setVisibility(View.VISIBLE);
                 warningNote.setVisibility(View.VISIBLE);
                 warningNote.setText(R.string.sticker_add_to_pack_warning_msg);
 //                addButton.setEnabled(false);
@@ -207,13 +199,11 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
             }
 
 
-
             add_to_whatsapp_button_bg.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
 
-                    if(stickerPack.getStickers().size()>=3)
-                    {
+                    if (stickerPack.getStickers().size() >= 3) {
                         addStickerPackToWhatsApp(stickerPack.identifier, stickerPack.name);
                     }
 
@@ -242,10 +232,10 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         deleteTempDataOfFreeHandCrop();
         deleteTempDataOfPhotoEditor();
 
-        identifier_data=stickerPack.identifier;
+        identifier_data = stickerPack.identifier;
 
 
-        if(stickerPack.getStickers().size()>=Constants.STICKER_PACK_STICKERS_COUNT_LIMIT){
+        if (stickerPack.getStickers().size() >= Constants.STICKER_PACK_STICKERS_COUNT_LIMIT) {
             createStickerBtnLayout.setVisibility(View.GONE);
         }
 
@@ -278,24 +268,21 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         });
     }
 
-    public void updateDetails()
-    {
+    public void updateDetails() {
 
 
-        if(JSON_Engine.getJsonFile_Availability()){
+        if (JSON_Engine.getJsonFile_Availability()) {
             System.out.println("Updating in Oncreate");
             try {
                 stickerPackList_Async = StickerPacksManager.getStickerPacks(getApplicationContext());
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
-            for(int i=0;i<stickerPackList_Async.size();i++)
-            {
-                if(stickerPackList_Async.get(i).identifier.equals(identifier_data))
-                {
-                    stickerPack=stickerPackList_Async.get(i);
+            for (int i = 0; i < stickerPackList_Async.size(); i++) {
+                if (stickerPackList_Async.get(i).identifier.equals(identifier_data)) {
+                    stickerPack = stickerPackList_Async.get(i);
                 }
             }
 
@@ -306,20 +293,19 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         }
 
 
-            stickerPreviewAdapter = new StickerPreviewAdapter(getLayoutInflater(), R.drawable.sticker_error, getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_size), getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_padding), stickerPack);
-            recyclerView.setAdapter(stickerPreviewAdapter);
+        stickerPreviewAdapter = new StickerPreviewAdapter(getLayoutInflater(), R.drawable.sticker_error, getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_size), getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_padding), stickerPack);
+        recyclerView.setAdapter(stickerPreviewAdapter);
 
     }
 
-    public void goBack()
-    {
-        Intent in = new Intent(StickerPackDetailsActivity.this,StickerPackListActivity.class);
+    public void goBack() {
+        Intent in = new Intent(StickerPackDetailsActivity.this, StickerPackListActivity.class);
         startActivity(in);
     }
 
     private void addStickerToJSON(String timeStamp) throws IOException, JSONException {
-                File file=new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
-        if(!file.exists()){
+        File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
+        if (!file.exists()) {
             file.mkdir();
         }
 //        long stickers_count=getFolderCount(file)+1;
@@ -327,27 +313,27 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
         //new logic
         //long stickers_count=getFolderCount(file)+1;
-        JSON_Engine.addSticker(identifier_data,timeStamp+".webp");
+        JSON_Engine.addSticker(identifier_data, timeStamp + ".webp");
     }
 
-    private void addStickerToFILE(Uri imageUri , String timeStamp) throws IOException {
+    private void addStickerToFILE(Uri imageUri, String timeStamp) throws IOException {
 
 //        File dir=new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
 //        long stickers_count=getFolderCount(dir)+1;
 //        File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data +"/", stickers_count+".webp");
 //
         //new logic
-        File dir=new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
+        File dir = new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data);
         //long stickers_count=getFolderCount(dir)+1;
-        File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data +"/", timeStamp+".webp");
+        File file = new File(Constants.STICKERS_DIRECTORY_PATH + identifier_data + "/", timeStamp + ".webp");
 
 
         System.out.println(file.getAbsolutePath());
-        if(!file.exists()){
+        if (!file.exists()) {
             file.createNewFile();
         }
 
-        StickerPacksManager.createStickerImageFile(imageUri,null,getApplicationContext(), Bitmap.CompressFormat.WEBP,file.getPath());
+        StickerPacksManager.createStickerImageFile(imageUri, null, getApplicationContext(), Bitmap.CompressFormat.WEBP, file.getPath());
     }
 
 
@@ -420,8 +406,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if(stickerPack!=null)
-        {
+        if (stickerPack != null) {
             whiteListCheckAsyncTask = new WhiteListCheckAsyncTask(this);
             whiteListCheckAsyncTask.execute(stickerPack);
         }
@@ -431,8 +416,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        if(stickerPack!=null)
-        {
+        if (stickerPack != null) {
             if (whiteListCheckAsyncTask != null && !whiteListCheckAsyncTask.isCancelled()) {
                 whiteListCheckAsyncTask.cancel(true);
             }
@@ -449,20 +433,19 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
             add_to_whatsapp_button_bg.setVisibility(View.GONE);
         } else {
             //addButton.setVisibility(View.VISIBLE);
-           // alreadyAddedText.setVisibility(View.GONE);
-           // warningNote.setVisibility(View.VISIBLE);
-           // warningNote.setText(R.string.sticker_add_to_pack_warning_msg);
+            // alreadyAddedText.setVisibility(View.GONE);
+            // warningNote.setVisibility(View.VISIBLE);
+            // warningNote.setText(R.string.sticker_add_to_pack_warning_msg);
             //add_to_whatsapp_button_bg.setVisibility(View.VISIBLE);
         }
     }
 
     @Override
     public void onBackPressed() {
-        if(identifier_data==null){
+        if (identifier_data == null) {
             super.onBackPressed();
-        }
-        else{
-            Intent in=new Intent(StickerPackDetailsActivity.this,StickerPackListActivity.class);
+        } else {
+            Intent in = new Intent(StickerPackDetailsActivity.this, StickerPackListActivity.class);
             startActivity(in);
         }
     }
@@ -470,11 +453,10 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
     public void goBack(View view) {
 
 
-        if(identifier_data==null){
+        if (identifier_data == null) {
             super.onBackPressed();
-        }
-        else{
-            Intent in=new Intent(StickerPackDetailsActivity.this,StickerPackListActivity.class);
+        } else {
+            Intent in = new Intent(StickerPackDetailsActivity.this, StickerPackListActivity.class);
             startActivity(in);
         }
     }
@@ -491,14 +473,15 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         //i.putExtra("crop", "true");
         startActivityForResult(i, PICK_REQUEST);
     }
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        Log.d("CALLED", "result code "+requestCode);
+        Log.d("CALLED", "result code " + requestCode);
         if (resultCode == RESULT_OK) {
 
-           // createStickerBtnLayout.setVisibility(View.VISIBLE);
+            // createStickerBtnLayout.setVisibility(View.VISIBLE);
             create_sticker_btn.setVisibility(View.VISIBLE);
             loading_avi.setVisibility(View.GONE);
             create_sticker_btn_logo.setVisibility(View.VISIBLE);
@@ -515,16 +498,16 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
                     }
 
                     Uri uri = data.getData();
-                    Intent in=new Intent(getApplicationContext(),EditMode.class);   //took from photo editor
+                    Intent in = new Intent(getApplicationContext(), EditMode.class);   //took from photo editor
                     //in.putExtra("URI", getImageUri(getContext(),photo).toString());
                     //   in.setData(getImageUri(getContext(),photo));
                     in.setData(uri);
-                    in.putExtra("IDENTIFIER",stickerPack.identifier);
+                    in.putExtra("IDENTIFIER", stickerPack.identifier);
                     startActivity(in);
                     Log.d("IMAGE_SET_SUCCESS", "success");
                     break;
             }
-        }else {
+        } else {
             Log.d("IMAGE_PICK_FAILURE", "result");
             //createStickerBtnLayout.setVisibility(View.VISIBLE);
 
@@ -539,13 +522,11 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         File[] files;
 
 
-        if (!dir.exists())
-        {
+        if (!dir.exists()) {
             count = 0;
-        }
-        else{
+        } else {
             files = dir.listFiles();
-            count=0;
+            count = 0;
             if (files != null) {
                 for (File file : files) {
 
@@ -554,9 +535,8 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
             }
         }
 
-        if(count<0)
-        {
-            count=0;
+        if (count < 0) {
+            count = 0;
         }
         return count;
     }
@@ -590,38 +570,32 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
     private void deleteTempDataOfFreeHandCrop() {
 
-        File dir=new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
-        if(dir.exists())
-        {
+        File dir = new File(Constants.FREEHANDCROP_OUTPUT_TEMP);
+        if (dir.exists()) {
             deleteDirectory(dir);
         }
 
 
     }
 
-    public void deleteTempDataOfPhotoEditor()
-    {
-        File dir=new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE);
-        if(dir.exists())
-        {
+    public void deleteTempDataOfPhotoEditor() {
+        File dir = new File(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE);
+        if (dir.exists()) {
             deleteDirectory(dir);
         }
 
     }
 
-    public static void deleteDirectory( File dir )
-    {
+    public static void deleteDirectory(File dir) {
 
-        if ( dir.isDirectory() )
-        {
-            String [] children = dir.list();
-            for ( int i = 0 ; i < children.length ; i ++ )
-            {
-                File child =    new File( dir , children[i] );
-                if(child.isDirectory()){
-                    deleteDirectory( child );
+        if (dir.isDirectory()) {
+            String[] children = dir.list();
+            for (int i = 0; i < children.length; i++) {
+                File child = new File(dir, children[i]);
+                if (child.isDirectory()) {
+                    deleteDirectory(child);
                     child.delete();
-                }else{
+                } else {
                     child.delete();
 
                 }

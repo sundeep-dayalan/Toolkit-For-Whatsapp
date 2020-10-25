@@ -43,15 +43,15 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
     private boolean _isUrlArrayNull;
     ArrayList<JSONObject> _intentUrlArray;
 
-    Typeface customFont_M,customFont_R;
+    Typeface customFont_M, customFont_R;
 
     public ExpandableListAdapter(Context context, List<String> listDataHeader,
                                  HashMap<String, ArrayList<JSONObject>> listChildData, boolean isUrlArrayNull, ArrayList<JSONObject> intentUrlArray) {
         this._context = context;
         this._listDataHeader = listDataHeader;
         this._listDataChild = listChildData;
-        this._isUrlArrayNull=isUrlArrayNull;
-        _intentUrlArray=intentUrlArray;
+        this._isUrlArrayNull = isUrlArrayNull;
+        _intentUrlArray = intentUrlArray;
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(_context));
     }
@@ -71,11 +71,11 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
     public View getChildView(int groupPosition, final int childPosition,
                              boolean isLastChild, View convertView, ViewGroup parent) {
 
-        String childText="";
-        String groupAddress="";
+        String childText = "";
+        String groupAddress = "";
         try {
             childText = ((JSONObject) getChild(groupPosition, childPosition)).getString("groupName");
-            groupAddress=((JSONObject) getChild(groupPosition, childPosition)).getString("groupAddress");
+            groupAddress = ((JSONObject) getChild(groupPosition, childPosition)).getString("groupAddress");
         } catch (JSONException e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, _context);
             e.printStackTrace();
@@ -87,15 +87,15 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
             convertView = infalInflater.inflate(R.layout.group_list_item, null);
         }
 
-        ImageView listIcon=(ImageView)convertView.findViewById(R.id.list_icon);
+        ImageView listIcon = (ImageView) convertView.findViewById(R.id.list_icon);
 
-        if(childPosition==0 && _isUrlArrayNull){
+        if (childPosition == 0 && _isUrlArrayNull) {
             listIcon.setImageResource(R.drawable.add_user_wa);
             listIcon.setVisibility(View.GONE);
-        }else if(groupAddress.contains("@g.us")){
+        } else if (groupAddress.contains("@g.us")) {
             listIcon.setImageResource(R.drawable.group_wa);
             listIcon.setVisibility(View.VISIBLE);
-        }else{
+        } else {
             listIcon.setImageResource(R.drawable.contact_wa);
             listIcon.setVisibility(View.VISIBLE);
         }
@@ -146,8 +146,8 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
 
         }
 
-        customFont_M= Typeface.createFromAsset(_context.getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_R= Typeface.createFromAsset(_context.getAssets(), "fonts/googlesans_regular.ttf");
+        customFont_M = Typeface.createFromAsset(_context.getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R = Typeface.createFromAsset(_context.getAssets(), "fonts/googlesans_regular.ttf");
 
         TextView lblListHeader = (TextView) convertView
                 .findViewById(R.id.lblListHeader);
@@ -159,24 +159,24 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         lblListHeader.setText(headerTitle);
 
 
-        SmartMaterialSpinner groupNamesSpinner=(SmartMaterialSpinner) convertView.findViewById(R.id.groupSearchDropdown);
+        SmartMaterialSpinner groupNamesSpinner = (SmartMaterialSpinner) convertView.findViewById(R.id.groupSearchDropdown);
 
         groupNamesSpinner.setFocusable(false);
-        ArrayList<String> groupStringArrayList=new ArrayList<String>();
-        ArrayList<JSONObject> groupJsonArray=_listDataChild.get(headerTitle);
-        int start= BroadcasterSettings.isSettingsMode?1:0;
+        ArrayList<String> groupStringArrayList = new ArrayList<String>();
+        ArrayList<JSONObject> groupJsonArray = _listDataChild.get(headerTitle);
+        int start = BroadcasterSettings.isSettingsMode ? 1 : 0;
 
-        int groupSize=groupJsonArray.size()==0?0:groupJsonArray.size();
+        int groupSize = groupJsonArray.size() == 0 ? 0 : groupJsonArray.size();
 
-        System.out.println("isSettingsMode: "+ BroadcasterSettings.isSettingsMode);
+        System.out.println("isSettingsMode: " + BroadcasterSettings.isSettingsMode);
 
 
         //System.out.println("groupSize: "+groupSize);
 
-        for(int i=start;i<groupSize;i++){
+        for (int i = start; i < groupSize; i++) {
             try {
                 //System.out.println("Adding Group: "+i+"   "+(String)groupJsonArray.get(i).get("groupName"));
-                groupStringArrayList.add((String)groupJsonArray.get(i).get("groupName"));
+                groupStringArrayList.add((String) groupJsonArray.get(i).get("groupName"));
             } catch (JSONException e) {
                 CrashReport.convertAndWriteExceptionToCrashReport(e, _context);
                 e.printStackTrace();
@@ -184,10 +184,9 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         }
 
 
-
         groupNamesSpinner.setItem(groupStringArrayList);
 
-        addSmartSpinnerListener(groupNamesSpinner,headerTitle);
+        addSmartSpinnerListener(groupNamesSpinner, headerTitle);
 
         return convertView;
     }
@@ -203,23 +202,22 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
     }
 
 
-
-    private void addSmartSpinnerListener(SmartMaterialSpinner materialSpinner,String folderName){
+    private void addSmartSpinnerListener(SmartMaterialSpinner materialSpinner, String folderName) {
         materialSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int position, long l) {
 
-                if(BroadcasterSettings.isSettingsMode){
-                    position+=1;
+                if (BroadcasterSettings.isSettingsMode) {
+                    position += 1;
                 }
 
-                System.out.println("BugCheck:"+_isUrlArrayNull);
+                System.out.println("BugCheck:" + _isUrlArrayNull);
 
-                Toast.makeText(_context,position+"",Toast.LENGTH_SHORT).show();
-                String groupAddress="";
+                Toast.makeText(_context, position + "", Toast.LENGTH_SHORT).show();
+                String groupAddress = "";
                 try {
-                    groupAddress=(String)(_listDataChild.get(folderName).get(position).get("groupAddress"));
-                    System.out.println("groupAddress: "+groupAddress);
+                    groupAddress = (String) (_listDataChild.get(folderName).get(position).get("groupAddress"));
+                    System.out.println("groupAddress: " + groupAddress);
                 } catch (JSONException e) {
                     CrashReport.convertAndWriteExceptionToCrashReport(e, _context);
                     e.printStackTrace();
@@ -235,9 +233,9 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
     }
 
 
-    void sendDataToWhatsapp(String groupAddress){
+    void sendDataToWhatsapp(String groupAddress) {
 
-        if(_intentUrlArray.size()==0){
+        if (_intentUrlArray.size() == 0) {
             try {
                 StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
                 StrictMode.setVmPolicy(builder.build());
@@ -251,7 +249,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
                 Intent waIntent = new Intent(Intent.ACTION_SEND);
                 waIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 System.out.println("GroupTest1");
-                System.out.println("groupAddress: "+groupAddress);
+                System.out.println("groupAddress: " + groupAddress);
                 waIntent.setType("text/txt");
 
                 waIntent.putExtra("jid", groupAddress);
@@ -267,7 +265,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
 
 
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,_context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, _context);
                 e.printStackTrace();
             }
 
@@ -309,13 +307,13 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
             }*/
 
 
-        }else{
+        } else {
 
             if (BroadcasterSettings.isShareInLoop) {
                 sendData(groupAddress);
             } else {
-                ArrayList<String> filesList=getFilesList();
-                shareFilesToWhatsappWithoutDes(filesList,groupAddress);
+                ArrayList<String> filesList = getFilesList();
+                shareFilesToWhatsappWithoutDes(filesList, groupAddress);
             }
 
         }
@@ -327,24 +325,24 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         Intent serviceIntent = new Intent(_context, FloatingViewService.class);
         serviceIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         Bundle args = new Bundle();
-        JSONArray urlJsonArray=new JSONArray(_intentUrlArray);
-        args.putSerializable("UrlArray",(Serializable)urlJsonArray.toString());
-        serviceIntent.putExtra("BUNDLE",args);
-        serviceIntent.putExtra("WhatsappAddress",groupAddress);
+        JSONArray urlJsonArray = new JSONArray(_intentUrlArray);
+        args.putSerializable("UrlArray", (Serializable) urlJsonArray.toString());
+        serviceIntent.putExtra("BUNDLE", args);
+        serviceIntent.putExtra("WhatsappAddress", groupAddress);
         _context.startService(serviceIntent);
 
 
     }
 
-    ArrayList<String> getFilesList(){
+    ArrayList<String> getFilesList() {
 //        Toast.makeText(_context,"Without Description",Toast.LENGTH_SHORT).show();
-        ArrayList<String> shareFilesList=new ArrayList<String>();
+        ArrayList<String> shareFilesList = new ArrayList<String>();
 
-        for(int i=0;i<_intentUrlArray.size();i++){
-            JSONObject obj=_intentUrlArray.get(i);
+        for (int i = 0; i < _intentUrlArray.size(); i++) {
+            JSONObject obj = _intentUrlArray.get(i);
             try {
-                String filePath=obj.getString("path");
-                if(!(filePath.trim().isEmpty())){
+                String filePath = obj.getString("path");
+                if (!(filePath.trim().isEmpty())) {
                     shareFilesList.add(filePath);
                 }
             } catch (JSONException e) {
@@ -357,12 +355,9 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
     }
 
 
-
-    public void shareFilesToWhatsappWithoutDes(ArrayList<String> list,String jid)
-    {
+    public void shareFilesToWhatsappWithoutDes(ArrayList<String> list, String jid) {
         ArrayList<Uri> uris = new ArrayList<>();
-        for(int i=0;i<list.size();i++)
-        {
+        for (int i = 0; i < list.size(); i++) {
             File file = new File(list.get(i));
             Uri fileURI = FileProvider.getUriForFile(
                     _context,
@@ -374,7 +369,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
-        String [] mimeTypes = {"image/*", "video/*","application/*","text/*","audio/*","application/vnd.android.package-archive"};
+        String[] mimeTypes = {"image/*", "video/*", "application/*", "text/*", "audio/*", "application/vnd.android.package-archive"};
         intent.setType("*/*");
         intent.setPackage("com.whatsapp");   // restrict to whatsapp
         intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
@@ -384,7 +379,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
         //intent.putExtra(Intent.EXTRA_TEXT, "I'm the body.");    //new
         //intent.putCharSequenceArrayListExtra(Intent.EXTRA_TEXT, desc);  //new
         intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-        _context.startActivity(Intent.createChooser(intent,"Sharing "+list.size()+" files.."));
+        _context.startActivity(Intent.createChooser(intent, "Sharing " + list.size() + " files.."));
     }
 
 }

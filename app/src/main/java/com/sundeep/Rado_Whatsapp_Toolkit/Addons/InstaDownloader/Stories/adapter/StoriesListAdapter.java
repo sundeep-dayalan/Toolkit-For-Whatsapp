@@ -29,7 +29,7 @@ import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
-public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>{
+public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private Activity context;
     private List<UserObject> userObjects;
@@ -69,7 +69,6 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         }
 
 
-
     }
 
     @SuppressLint("StaticFieldLeak")
@@ -95,8 +94,6 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
 
                 Glide.with(context).load(object.getImage()).thumbnail(0.2f).into(holder.userIcon);
-
-
 
 
                 holder.userIcon.setOnClickListener(new View.OnClickListener() {
@@ -137,7 +134,6 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     }
 
 
-
     @Override
     public int getItemCount() {
         return mDisplayedValues.size();
@@ -166,7 +162,7 @@ public class StoriesListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public int getItemViewType(int position) {
 
-        return Constants_InstaDownloader.CONTENT_TYPE ;
+        return Constants_InstaDownloader.CONTENT_TYPE;
 
         //return mDisplayedValues.get(position) instanceof UserObject ? Constants_InstaDownloader.CONTENT_TYPE : Constants_InstaDownloader.AD_TYPE;
     }

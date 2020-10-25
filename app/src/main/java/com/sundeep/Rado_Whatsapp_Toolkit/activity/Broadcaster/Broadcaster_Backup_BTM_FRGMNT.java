@@ -34,7 +34,7 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.api.services.drive.DriveScopes;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
@@ -50,16 +50,16 @@ import static android.app.Activity.RESULT_OK;
 
 public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
-    static TextView head,upToDate_TV,backupStatus,status_logo;
-    Typeface customFont_B,customFont_L,customFont_R;
+    static TextView head, upToDate_TV, backupStatus, status_logo;
+    Typeface customFont_B, customFont_L, customFont_R;
     static Button backup_btn;
     static RelativeLayout upToDate_Layout;
     String BACKUP_STATUS;
     static ProgressBar progressBarLayout;
 
-    boolean isBackupNowClicked=false;
+    boolean isBackupNowClicked = false;
 
-    TextView headEmail,openAccount,desc,accountName,accountEmail,welcome_greet;
+    TextView headEmail, openAccount, desc, accountName, accountEmail, welcome_greet;
     Button signOut_btn;
     ImageView profileImageView;
 
@@ -68,11 +68,11 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
     CardView signInCard;
 
-    boolean isAccountDetailsOpened=false;
+    boolean isAccountDetailsOpened = false;
 
     GoogleSignInClient googleSignInClient;
 
-    String AccountName,AccountEmail;
+    String AccountName, AccountEmail;
     Uri AccountProfileURI;
 
     static TextView drivePath;
@@ -86,14 +86,14 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.activity_broadcaster_backup, container, false);
-        View layoutOutView=v;
+        View layoutOutView = v;
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(getContext()));
 
         initViews(v);
 
 
-        if(isAuthenticated()){
+        if (isAuthenticated()) {
 
             populateAccountDeatils();
 
@@ -103,7 +103,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
             backupControl.setVisibility(View.VISIBLE);
             updateStatus();
 
-        }else {
+        } else {
 
             accountInfo.setVisibility(View.GONE);
             setSigninRequired_State();
@@ -114,8 +114,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
             @Override
             public void onClick(View view) {
 
-                if(isAccountDetailsOpened){
-                    isAccountDetailsOpened=false;
+                if (isAccountDetailsOpened) {
+                    isAccountDetailsOpened = false;
                     openAccount.setBackgroundResource(R.drawable.down_arrow);
                     backupControl.setVisibility(View.VISIBLE);
                     accountInfo.setVisibility(View.GONE);
@@ -123,10 +123,9 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                     TranslateAnimation headAnim = new TranslateAnimation(0, 0, 50, 0);
                     headAnim.setDuration(100);
                     head.setAnimation(headAnim);
-                }
-                else{
+                } else {
                     openAccount.setBackgroundResource(R.drawable.up_arrow);
-                    isAccountDetailsOpened=true;
+                    isAccountDetailsOpened = true;
                     backupControl.setVisibility(View.GONE);
                     accountInfo.setVisibility(View.VISIBLE);
 
@@ -160,22 +159,22 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
                 if (isAuthenticated()) {
 
-                    if(isBackupNowClicked){
-                        isBackupNowClicked=false;
+                    if (isBackupNowClicked) {
+                        isBackupNowClicked = false;
                         cancelBackup();
                         setInComplete_State();
 
-                    }else{
+                    } else {
 
-                        if(isConnected()){
+                        if (isConnected()) {
 
                             //isBackupNowClicked update done inside below method
 
                             startBackup();
 
-                        }else{
+                        } else {
 
-                            Toast.makeText(getContext(),"No Internet Connectivity",Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getContext(), "No Internet Connectivity", Toast.LENGTH_SHORT).show();
                             dismiss();
                         }
 
@@ -184,10 +183,10 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
                 } else {
 
-                    if(isConnected()){
+                    if (isConnected()) {
                         requestSignIn();
-                    }else{
-                        Toast.makeText(getContext(),"No Internet Connectivity",Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(getContext(), "No Internet Connectivity", Toast.LENGTH_SHORT).show();
                         dismiss();
                     }
 
@@ -204,65 +203,65 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     private void initViews(View v) {
 
         customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/GOTHICB.TTF");
-        customFont_L= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_R= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_regular.ttf");
+        customFont_L = Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R = Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_regular.ttf");
 
-        head=v.findViewById(R.id.head);
+        head = v.findViewById(R.id.head);
         head.setTypeface(customFont_R);
-        backup_btn=v.findViewById(R.id.backup_btn);
+        backup_btn = v.findViewById(R.id.backup_btn);
         backup_btn.setTypeface(customFont_L);
-        upToDate_Layout=v.findViewById(R.id.upToDate_Layout);
-        upToDate_TV=v.findViewById(R.id.upToDate_TV);
+        upToDate_Layout = v.findViewById(R.id.upToDate_Layout);
+        upToDate_TV = v.findViewById(R.id.upToDate_TV);
         upToDate_TV.setTypeface(customFont_R);
-        backupStatus=v.findViewById(R.id.backupStatus);
-        status_logo=v.findViewById(R.id.status_logo);
-        progressBarLayout=v.findViewById(R.id.progressBarLayout);
-        headEmail=v.findViewById(R.id.headEmail);
+        backupStatus = v.findViewById(R.id.backupStatus);
+        status_logo = v.findViewById(R.id.status_logo);
+        progressBarLayout = v.findViewById(R.id.progressBarLayout);
+        headEmail = v.findViewById(R.id.headEmail);
         headEmail.setTypeface(customFont_R);
-        openAccount=v.findViewById(R.id.openAccount);
-        desc=v.findViewById(R.id.desc);
+        openAccount = v.findViewById(R.id.openAccount);
+        desc = v.findViewById(R.id.desc);
         desc.setTypeface(customFont_R);
-        accountName=v.findViewById(R.id.accountName);
+        accountName = v.findViewById(R.id.accountName);
         accountName.setTypeface(customFont_L);
-        accountEmail=v.findViewById(R.id.accountEmail);
+        accountEmail = v.findViewById(R.id.accountEmail);
         accountEmail.setTypeface(customFont_R);
-        signOut_btn=v.findViewById(R.id.signOut_btn);
+        signOut_btn = v.findViewById(R.id.signOut_btn);
         signOut_btn.setTypeface(customFont_L);
-        profileImageView=v.findViewById(R.id.profileImageView);
+        profileImageView = v.findViewById(R.id.profileImageView);
 
-        backupControl=v.findViewById(R.id.backupControl);
-        accountInfo=v.findViewById(R.id.accountInfo);
+        backupControl = v.findViewById(R.id.backupControl);
+        accountInfo = v.findViewById(R.id.accountInfo);
 
-        signInCard=v.findViewById(R.id.signInCard);
+        signInCard = v.findViewById(R.id.signInCard);
 
-        welcome_greet=v.findViewById(R.id.welcome_greet);
+        welcome_greet = v.findViewById(R.id.welcome_greet);
         welcome_greet.setTypeface(customFont_R);
         welcome_greet.setVisibility(View.GONE);
 
 
         progressBarLayout.setVisibility(View.GONE);
 
-        drivePath=v.findViewById(R.id.drivePath);
+        drivePath = v.findViewById(R.id.drivePath);
         drivePath.setVisibility(View.GONE);
 
         setDrivePath();
     }
 
     private void setDrivePath() {
-        JSONObject WholeObject= ExampleDataProvider.wholeBroadcasterData;
-        String broadcasterName="";
+        JSONObject WholeObject = ExampleDataProvider.wholeBroadcasterData;
+        String broadcasterName = "";
 
         try {
-              broadcasterName=WholeObject.getString("name");
+            broadcasterName = WholeObject.getString("name");
         } catch (JSONException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
             drivePath.setVisibility(View.GONE);
         }
 
-        drivePath.setText(Html.fromHtml("Drive path: "+"<font color='#7a72e8'><u>"+
+        drivePath.setText(Html.fromHtml("Drive path: " + "<font color='#7a72e8'><u>" +
                 Constants.BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE
-                +"/"+broadcasterName+"</u></font>"));
+                + "/" + broadcasterName + "</u></font>"));
 
         drivePath.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -273,7 +272,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                             (Broadcaster_JSON.getDriveLink(Broadcaster_ViewFiles.BROADCASTER_ID)));
                     startActivity(browserIntent);
                 } catch (JSONException e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                     e.printStackTrace();
                 }
             }
@@ -281,27 +280,26 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     }
 
     private void updateStatus() {
-       try {
-           BACKUP_STATUS=Broadcaster_JSON.getBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID);
-           System.out.println( );
-           switch(BACKUP_STATUS)
-           {
-               case Constants.BROADCASTER_UPTODATE_STATUS:
-                   setUpToDate_State();
-                   break;
-               case Constants.BROADCASTER_INPROGRESS_STATUS:
-                   setInProgress_State();
-                   isBackupNowClicked=true;
-                   break;
-               case Constants.BROADCASTER_INCOMPLETE_STATUS:
-                  setInComplete_State();
-                   break;
-               case Constants.BROADCASTER_YETTOBACKUP_STATUS:
-                   setYetToBackup_State();
-                   break;
-           }
-       } catch (JSONException e) {
-           CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+        try {
+            BACKUP_STATUS = Broadcaster_JSON.getBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID);
+            System.out.println();
+            switch (BACKUP_STATUS) {
+                case Constants.BROADCASTER_UPTODATE_STATUS:
+                    setUpToDate_State();
+                    break;
+                case Constants.BROADCASTER_INPROGRESS_STATUS:
+                    setInProgress_State();
+                    isBackupNowClicked = true;
+                    break;
+                case Constants.BROADCASTER_INCOMPLETE_STATUS:
+                    setInComplete_State();
+                    break;
+                case Constants.BROADCASTER_YETTOBACKUP_STATUS:
+                    setYetToBackup_State();
+                    break;
+            }
+        } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
         }
     }
@@ -323,23 +321,22 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
         try {
 
-            if(Constants.isCurrentlyUploading){
-                Toast.makeText(getContext(),"Wait for existing backup to be completed",Toast.LENGTH_SHORT).show();
+            if (Constants.isCurrentlyUploading) {
+                Toast.makeText(getContext(), "Wait for existing backup to be completed", Toast.LENGTH_SHORT).show();
                 dismiss();
-            }else{
-                isBackupNowClicked=true;
+            } else {
+                isBackupNowClicked = true;
                 setInProgress_State();
                 ((Broadcaster_ViewFiles) Objects.requireNonNull(getContext())).startUpload();
-                Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID,Constants.BROADCASTER_INPROGRESS_STATUS);
+                Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID, Constants.BROADCASTER_INPROGRESS_STATUS);
 
             }
 
 
-
         } catch (JSONException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
-            Toast.makeText(getContext(),"Try again after sometime!",Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Try again after sometime!", Toast.LENGTH_SHORT).show();
             dismiss();
         }
 
@@ -348,19 +345,19 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     private void cancelBackup() {
 
         try {
-            Constants.isCurrentlyUploading=false;
+            Constants.isCurrentlyUploading = false;
 
-            ((Broadcaster_ViewFiles)getContext()).stopService();
-            Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID,Constants.BROADCASTER_INCOMPLETE_STATUS);
+            ((Broadcaster_ViewFiles) getContext()).stopService();
+            Broadcaster_JSON.updateBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID, Constants.BROADCASTER_INCOMPLETE_STATUS);
         } catch (JSONException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
         }
     }
 
-  public static void setUpToDate_State(){
+    public static void setUpToDate_State() {
 
-      drivePath.setVisibility(View.VISIBLE);
+        drivePath.setVisibility(View.VISIBLE);
 
         progressBarLayout.setVisibility(View.GONE);
 
@@ -373,9 +370,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     }
 
 
-
-
-    public static void setInComplete_State(){
+    public static void setInComplete_State() {
 
         drivePath.setVisibility(View.VISIBLE);
 
@@ -391,7 +386,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     }
 
 
-    void setYetToBackup_State(){
+    void setYetToBackup_State() {
 
         drivePath.setVisibility(View.GONE);
 
@@ -405,7 +400,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         backupStatus.setTextColor(Color.parseColor("#FF0000"));
     }
 
-    void setSigninRequired_State(){
+    void setSigninRequired_State() {
 
         drivePath.setVisibility(View.GONE);
 
@@ -423,25 +418,24 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     }
 
 
-    public boolean isAuthenticated(){
+    public boolean isAuthenticated() {
 
-        boolean auth=false;
+        boolean auth = false;
 
-        GoogleSignInAccount account=null;
+        GoogleSignInAccount account = null;
 
         try {
             account = GoogleSignIn.getLastSignedInAccount(getContext());
-            if(account!=null)
-            {
-                auth=true;
+            if (account != null) {
+                auth = true;
 
-                if(account.getEmail()!=null){
-                    System.out.println("Already Authtenticated!\nSigned in as "+account.getEmail().toString());
+                if (account.getEmail() != null) {
+                    System.out.println("Already Authtenticated!\nSigned in as " + account.getEmail().toString());
                 }
 
             }
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
         }
 
@@ -449,41 +443,40 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
     }
 
-    public void requestSignIn(){
+    public void requestSignIn() {
 
         System.out.println("Signin Requested");
 
-        GoogleSignInOptions signInOptions=new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+        GoogleSignInOptions signInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestEmail()
                 .requestProfile()
                 .requestScopes(new Scope(DriveScopes.DRIVE_FILE))
                 .build();
 
-        googleSignInClient= GoogleSignIn.getClient(getContext(),signInOptions);
-        startActivityForResult(googleSignInClient.getSignInIntent(),400);
+        googleSignInClient = GoogleSignIn.getClient(getContext(), signInOptions);
+        startActivityForResult(googleSignInClient.getSignInIntent(), 400);
     }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        System.out.println("requestCode: "+requestCode);
-        System.out.println("resultCode: "+resultCode);
+        System.out.println("requestCode: " + requestCode);
+        System.out.println("resultCode: " + resultCode);
 
-        if(requestCode==400){
+        if (requestCode == 400) {
 
-            if(resultCode==RESULT_OK){
+            if (resultCode == RESULT_OK) {
                 handleSignInIntent(data);
                 System.out.println("Inside activityResult");
-            }else{
-                Toast.makeText(getContext(),"Try again after sometime!",Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(getContext(), "Try again after sometime!", Toast.LENGTH_SHORT).show();
                 dismiss();
             }
-        }else{
-            Toast.makeText(getContext(),"Try again after sometime!",Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(getContext(), "Try again after sometime!", Toast.LENGTH_SHORT).show();
             dismiss();
         }
-
 
 
     }
@@ -500,26 +493,24 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                         accountInfo.setVisibility(View.GONE);
                         signInCard.setVisibility(View.VISIBLE);
                         openAccount.setBackgroundResource(R.drawable.down_arrow);
-                        isAccountDetailsOpened=false;
+                        isAccountDetailsOpened = false;
 
                         try {
-                            if(Broadcaster_JSON.getBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID).equals(Constants.BROADCASTER_UPTODATE_STATUS)){
+                            if (Broadcaster_JSON.getBackupStatus(Broadcaster_ViewFiles.BROADCASTER_ID).equals(Constants.BROADCASTER_UPTODATE_STATUS)) {
                                 setUpToDate_State();
-                            }
-                            else{
+                            } else {
                                 setYetToBackup_State();
                             }
                         } catch (JSONException e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                             e.printStackTrace();
                         }
-
 
 
                         populateAccountDeatils();
 
                         welcome_greet.setVisibility(View.VISIBLE);
-                        welcome_greet.setText("Welcome "+AccountName);
+                        welcome_greet.setText("Welcome " + AccountName);
 
                     }
                 })
@@ -534,35 +525,34 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
     private void populateAccountDeatils() {
 
-        GoogleSignInAccount account=null;
+        GoogleSignInAccount account = null;
 
         try {
             account = GoogleSignIn.getLastSignedInAccount(getContext());
-            if(account!=null)
-            {
-                if(account.getEmail()!=null){
-                    AccountEmail=account.getEmail();
-                }else{
-                    AccountEmail="Unknown email";
+            if (account != null) {
+                if (account.getEmail() != null) {
+                    AccountEmail = account.getEmail();
+                } else {
+                    AccountEmail = "Unknown email";
                 }
 
-                if(account.getDisplayName()!=null){
-                    AccountName=account.getDisplayName();
-                }else{
-                    AccountName="Google user";
+                if (account.getDisplayName() != null) {
+                    AccountName = account.getDisplayName();
+                } else {
+                    AccountName = "Google user";
                 }
 
-                if(account.getPhotoUrl()!=null){
-                    AccountProfileURI=account.getPhotoUrl();
-                }else{
-                    AccountProfileURI=null;
+                if (account.getPhotoUrl() != null) {
+                    AccountProfileURI = account.getPhotoUrl();
+                } else {
+                    AccountProfileURI = null;
                 }
 
                 accountName.setText(AccountName);
                 accountEmail.setText(AccountEmail);
 
 
-                if (AccountProfileURI==null) {
+                if (AccountProfileURI == null) {
                     Glide.with(getContext())
                             .load(R.drawable.user_logo)
                             .circleCrop()
@@ -579,57 +569,56 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
             }
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
         }
 
     }
 
-    public void logout(){
+    public void logout() {
         try {
             welcome_greet.setVisibility(View.GONE);
 
-            GoogleSignInOptions signInOptions=new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            GoogleSignInOptions signInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                     .requestEmail()
                     .requestProfile()
                     .requestScopes(new Scope(DriveScopes.DRIVE_FILE))
                     .build();
-            googleSignInClient=GoogleSignIn.getClient(getContext(),signInOptions);
+            googleSignInClient = GoogleSignIn.getClient(getContext(), signInOptions);
             googleSignInClient.signOut();
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
         }
     }
 
-    public static void updateState(){
+    public static void updateState() {
 
-       setUpToDate_State();
+        setUpToDate_State();
 
     }
 
-    public static void incompleteState(){
+    public static void incompleteState() {
 
         setInComplete_State();
 
     }
 
-    public boolean isConnected(){
-        boolean status=true;
+    public boolean isConnected() {
+        boolean status = true;
         ConnectivityManager mgr = (ConnectivityManager) getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = mgr.getActiveNetworkInfo();
 
         if (netInfo != null) {
             if (!netInfo.isConnected()) {
-                status=false;
+                status = false;
             }
         } else {
-            status=false;
+            status = false;
         }
 
         return status;
     }
-
 
 
 }

@@ -14,7 +14,6 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 public class HelpActivity extends AppCompatActivity {
 
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,9 +30,6 @@ public class HelpActivity extends AppCompatActivity {
 //        getSupportActionBar().setDisplayShowHomeEnabled(true);
 
 
-
-
-
         Button buttonmail = findViewById(R.id.buttonmail);
         buttonmail.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -43,10 +39,7 @@ public class HelpActivity extends AppCompatActivity {
         });
 
 
-
     }
-
-
 
 
     @Override
@@ -55,14 +48,13 @@ public class HelpActivity extends AppCompatActivity {
         return true;
     }
 
-    private void sendToMail(){
+    private void sendToMail() {
 
 
         Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts(
                 "mailto", "sundeep0412@gmail.com", null));
         emailIntent.putExtra(Intent.EXTRA_SUBJECT, "RADO-Whatsapp Toolkit {your subject}");
         startActivity(Intent.createChooser(emailIntent, null));
-
 
 
     }

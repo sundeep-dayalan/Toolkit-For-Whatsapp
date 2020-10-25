@@ -15,14 +15,14 @@ import android.widget.TextView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
-public class Grid_View_Adapter  extends BaseAdapter {
+public class Grid_View_Adapter extends BaseAdapter {
 
 
     private Context context;
     Typeface customFont;
     private final String[] FilesARR;
 
-    int Rowcount=1;
+    int Rowcount = 1;
 
     public Grid_View_Adapter(Context context, String[] files) {
         this.context = context;
@@ -61,8 +61,8 @@ public class Grid_View_Adapter  extends BaseAdapter {
 
             String filepath = FilesARR[position];
 
-            System.out.println("Adapter position: "+position);
-            System.out.println("Adapter File Path: "+filepath);
+            System.out.println("Adapter position: " + position);
+            System.out.println("Adapter File Path: " + filepath);
 
             Bitmap thumb = ThumbnailUtils.createVideoThumbnail(filepath,
                     MediaStore.Images.Thumbnails.MINI_KIND);
@@ -74,7 +74,6 @@ public class Grid_View_Adapter  extends BaseAdapter {
 //                    .fitCenter()
 //                    .placeholder(R.drawable.image_placeholder)
 //                    .into(imageView);
-
 
 
         } else {

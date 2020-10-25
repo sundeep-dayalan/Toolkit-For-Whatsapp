@@ -59,7 +59,7 @@ public class InstaUtils {
         getInitCookies(ig);
 
         URLConnection connection = new URL(igAuth).openConnection();
-        if(connection instanceof HttpURLConnection){
+        if (connection instanceof HttpURLConnection) {
             HttpURLConnection httpURLConnection = (HttpURLConnection) connection;
             httpURLConnection.setRequestMethod(HttpPost.METHOD_NAME);
             httpURLConnection = addPostHeaders(httpURLConnection);
@@ -73,13 +73,13 @@ public class InstaUtils {
             outputStream.close();
             httpURLConnection.connect();
 
-            if(httpURLConnection.getResponseCode() != HttpStatus.SC_OK){
+            if (httpURLConnection.getResponseCode() != HttpStatus.SC_OK) {
                 return "bad_request";
             }
 
             extractAndSetCookies(httpURLConnection);
             JSONObject jsonObject = new JSONObject(buildResultString(httpURLConnection));
-            if(jsonObject.get("user").toString().isEmpty()){
+            if (jsonObject.get("user").toString().isEmpty()) {
                 return BuildConfig.VERSION_NAME;
             }
 
@@ -88,10 +88,6 @@ public class InstaUtils {
 
         throw new IOException("Url is not valid");
     }
-
-
-
-
 
 
     public static List<UserObject> searchUser(Context context, String input_username) {
@@ -162,12 +158,12 @@ public class InstaUtils {
         return userListResp;
     }
 
-    public static List<UserObject> usersList(Context context){
+    public static List<UserObject> usersList(Context context) {
 
         URL url = null;
         try {
             url = new URL(storiesFeed);
-        } catch (MalformedURLException e){
+        } catch (MalformedURLException e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
@@ -254,8 +250,6 @@ public class InstaUtils {
             httpConn.setRequestProperty("authority", "i.instagram.com/");
 
 
-
-
             if (getUserId() == null) {
                 setUserId(SharedPrefs.getStringPreference(context, "userid"));
             }
@@ -264,21 +258,18 @@ public class InstaUtils {
             }
 
 
-
             httpConn.setRequestProperty(SM.COOKIE, "ds_user_id=" + getUserId() + "; sessionid=" + getSessionid() + ";");
 
 
-            int responseCode=0;
-            try
-            {
+            int responseCode = 0;
+            try {
                 StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
 
                 StrictMode.setThreadPolicy(policy);
 
-                responseCode= httpConn.getResponseCode();
+                responseCode = httpConn.getResponseCode();
 
-            }catch (Exception e)
-            {
+            } catch (Exception e) {
                 CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 //System.out.println("Failed to get Response code "+e);
                 e.printStackTrace();
@@ -287,11 +278,11 @@ public class InstaUtils {
 
             System.out.println("Skipped");
 
-            System.out.println("FETCH STORIES RESPONSE_CODE: "+responseCode);
+            System.out.println("FETCH STORIES RESPONSE_CODE: " + responseCode);
 
             String result = buildResultString(httpConn);
 
-            System.out.println("STORY_RESULT: "+result);
+            System.out.println("STORY_RESULT: " + result);
 
             List<String> imageList = new ArrayList();
             List<String> videoList = new ArrayList();
@@ -307,7 +298,7 @@ public class InstaUtils {
                         JSONArray imageArray = itemObj.getJSONObject("image_versions2").getJSONArray("candidates");
                         videoThumbs.add(imageArray.getJSONObject(imageArray.length() - 1).getString("url"));
                         vids.put(imageArray.getJSONObject(imageArray.length() - 1).getString("url"), video.getJSONObject(0).getString("url"));
-                        Log.d("videos" , "" + video.getJSONObject(0).getString("url"));
+                        Log.d("videos", "" + video.getJSONObject(0).getString("url"));
                     } else {
                         String url = itemObj.getJSONObject("image_versions2").getJSONArray("candidates").getJSONObject(0).getString("url");
                         if (!url.endsWith(".jpg")) {
@@ -326,11 +317,11 @@ public class InstaUtils {
                 }*/
             } catch (Exception e) {
                 CrashReport.convertAndWriteExceptionToCrashReport(e, context);
-            //    System.out.println("Error fetching stories "+e);
+                //    System.out.println("Error fetching stories "+e);
                 e.printStackTrace();
             }
         } catch (Exception e2) {
-           // System.out.println("Error fetching stories 2 "+e2);
+            // System.out.println("Error fetching stories 2 "+e2);
 
             CrashReport.convertAndWriteExceptionToCrashReport(e2, context);
             e2.printStackTrace();
@@ -421,14 +412,14 @@ public class InstaUtils {
     }
 
     public static String buildResultString(HttpURLConnection httpconn) throws Exception {
-       // System.out.println("HEllo");
+        // System.out.println("HEllo");
         BufferedReader rd = new BufferedReader(new InputStreamReader(httpconn.getInputStream()));
         //System.out.println("HEllo1");
         if ("gzip".equals(httpconn.getContentEncoding())) {
             rd = new BufferedReader(new InputStreamReader(new GZIPInputStream(httpconn.getInputStream())));
         }
-       // System.out.println("HEllo2");
-       // int i=0;
+        // System.out.println("HEllo2");
+        // int i=0;
         StringBuffer result = new StringBuffer();
         String str;
         while (true) {
@@ -436,7 +427,7 @@ public class InstaUtils {
             if (str == null) {
                 return result.toString();
             }
-           // System.out.println("HEllo"+i++);
+            // System.out.println("HEllo"+i++);
             result.append(str);
         }
     }

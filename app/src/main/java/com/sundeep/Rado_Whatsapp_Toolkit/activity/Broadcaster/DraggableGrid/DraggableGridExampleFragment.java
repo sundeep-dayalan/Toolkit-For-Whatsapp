@@ -45,7 +45,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.ActivityTransitionStyle;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcast_Viewer;
@@ -188,7 +188,7 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 //        animator.setDebug(true);
 //        animator.setMoveDuration(2000);
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             e.printStackTrace();
         }
     }
@@ -285,7 +285,7 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
         share_all_btn = getView().findViewById(R.id.share_all_btn);
         backupFiles = getView().findViewById(R.id.backupFiles);
         fabs_menu = getView().findViewById(R.id.fabs_menu);
-        FAB_BTN=getView().findViewById(R.id.FAB_BTN);
+        FAB_BTN = getView().findViewById(R.id.FAB_BTN);
 
         //addFiles=getView().findViewById(R.id.addFiles);
 //        filepicker_avi=getView().findViewById(R.id.filepicker_avi);
@@ -376,12 +376,10 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             public void onClick(View view) {
 
 
-
                 if (selectedArray.size() > 0) {
 
 
                     JSONArray shareArray_JsonArr = new JSONArray();
-
 
 
                     try {
@@ -392,14 +390,14 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
                             shareArray_JsonArr.put(getDataProvider().getSourceJsonArray().get(selectedArray.get(i)));
                         }
 
-                        System.out.println("shareArray_JsonArr:  "+shareArray_JsonArr.length()+"\n"+shareArray_JsonArr);
+                        System.out.println("shareArray_JsonArr:  " + shareArray_JsonArr.length() + "\n" + shareArray_JsonArr);
 
-                        System.out.println("selectedArray:  "+selectedArray.size()+"\n"+selectedArray);
+                        System.out.println("selectedArray:  " + selectedArray.size() + "\n" + selectedArray);
 
                         Intent settingsIntent = new Intent(getContext(), BroadcasterSettings.class);
                         Bundle args = new Bundle();
-                        args.putSerializable("UrlArray",shareArray_JsonArr.toString());
-                        settingsIntent.putExtra("BUNDLE",args);
+                        args.putSerializable("UrlArray", shareArray_JsonArr.toString());
+                        settingsIntent.putExtra("BUNDLE", args);
                         startActivity(settingsIntent);
 
                     } catch (Exception e) {
@@ -434,9 +432,9 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
             public void onClick(View view) {
 
 
-                try{
-                   share(Broadcaster_ViewFiles.BROADCASTER_ID);
-                }catch (Exception e){
+                try {
+                    share(Broadcaster_ViewFiles.BROADCASTER_ID);
+                } catch (Exception e) {
                     e.printStackTrace();
                 }
 
@@ -525,19 +523,18 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
         //Toast.makeText(App.getAppContext(),"Share",Toast.LENGTH_LONG).show();
         try {
 
-            JSONArray arr=new JSONArray();
-            arr=Broadcaster_JSON.getLocalFilesDetailsJSONArray(broadcasterID);
+            JSONArray arr = new JSONArray();
+            arr = Broadcaster_JSON.getLocalFilesDetailsJSONArray(broadcasterID);
 
-            if(arr.length()==0){
-                Toast.makeText(App.getAppContext(),"Empty broadcast!",Toast.LENGTH_SHORT).show();
-            }
-            else{
+            if (arr.length() == 0) {
+                Toast.makeText(App.getAppContext(), "Empty broadcast!", Toast.LENGTH_SHORT).show();
+            } else {
 
                 Intent settingsIntent = new Intent(App.getAppContext(), BroadcasterSettings.class);
                 settingsIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 Bundle args = new Bundle();
-                args.putSerializable("UrlArray",arr.toString());
-                settingsIntent.putExtra("BUNDLE",args);
+                args.putSerializable("UrlArray", arr.toString());
+                settingsIntent.putExtra("BUNDLE", args);
                 App.getAppContext().startActivity(settingsIntent);
             }
 

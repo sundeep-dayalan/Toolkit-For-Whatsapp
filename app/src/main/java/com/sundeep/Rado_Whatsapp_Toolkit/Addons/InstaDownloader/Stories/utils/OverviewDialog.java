@@ -47,6 +47,7 @@ import cz.msebera.android.httpclient.client.HttpClient;
 import cz.msebera.android.httpclient.client.methods.HttpGet;
 import cz.msebera.android.httpclient.impl.client.DefaultHttpClient;
 import cz.msebera.android.httpclient.util.EntityUtils;
+
 /**
  * Created by Crado on 04-09-2020.
  */
@@ -56,7 +57,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
     private String image;
     private String username;
     private Button openInsta;
-    private ImageView imageView,user_profile_picImage;
+    private ImageView imageView, user_profile_picImage;
     private TextView userText;
     private String link = null;
     private Bitmap bitmap = null;
@@ -65,10 +66,10 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
     private Boolean isFave = false;
     private UserObject object;
     private Boolean isMe = false;
-    Typeface customFont_M,customFont_R;
-      boolean isVerified;
-      String biography;
-      TextView verifiedTV,biographyTV;
+    Typeface customFont_M, customFont_R;
+    boolean isVerified;
+    String biography;
+    TextView verifiedTV, biographyTV;
 
     public OverviewDialog(Activity activity, Bitmap bitmap, String username, Boolean isMe) {
         super(activity);
@@ -102,11 +103,11 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
         openInsta = findViewById(R.id.overview_button);
         userText = findViewById(R.id.overview_username);
         progressBar = findViewById(R.id.loading_overview_image);
-        user_profile_picImage=findViewById(R.id.user_profile_picImage);
-        customFont_M= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_R= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_regular.ttf");
-        verifiedTV=findViewById(R.id.isVerfied);
-        biographyTV=findViewById(R.id.biography);
+        user_profile_picImage = findViewById(R.id.user_profile_picImage);
+        customFont_M = Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R = Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_regular.ttf");
+        verifiedTV = findViewById(R.id.isVerfied);
+        biographyTV = findViewById(R.id.biography);
 
         userText.setTypeface(customFont_M);
 
@@ -115,7 +116,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
 
         progressBar.setVisibility(View.VISIBLE);
         new RequestInstagramAPI(ApiUtils_InstaDownloader.getUsernameUrl(username)).execute();
-        if (!isMe){
+        if (!isMe) {
             Glide.with(activity).load(image).thumbnail(0.2f).into(imageView);
 
             Glide.with(activity)
@@ -124,8 +125,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                     .into(user_profile_picImage);
 
 
-        }
-        else {
+        } else {
             imageView.setImageBitmap(bitmap);
 
             Glide.with(activity)
@@ -214,26 +214,24 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                     if (intagramProfileResponse.getGraphql() != null && intagramProfileResponse.getGraphql().getUser() != null) {
                         final String newLink = intagramProfileResponse.getGraphql().getUser().getProfilePicUrlHd();
 
-                         isVerified = intagramProfileResponse.getGraphql().getUser().getIsVerified();
-                        biography=intagramProfileResponse.getGraphql().getUser().getBiography();
+                        isVerified = intagramProfileResponse.getGraphql().getUser().getIsVerified();
+                        biography = intagramProfileResponse.getGraphql().getUser().getBiography();
 
 
-                        System.out.println("isVerified: "+isVerified+"\nbiography: "+biography );
+                        System.out.println("isVerified: " + isVerified + "\nbiography: " + biography);
 
-                        if(isVerified){
+                        if (isVerified) {
                             verifiedTV.setVisibility(View.VISIBLE);
-                            System.out.println(" Verified account" );
-                        }
-                        else{
+                            System.out.println(" Verified account");
+                        } else {
                             verifiedTV.setVisibility(View.GONE);
-                            System.out.println(" not Verified account" );
+                            System.out.println(" not Verified account");
                         }
 
-                        if(biography!=null && !(biography.isEmpty())){
+                        if (biography != null && !(biography.isEmpty())) {
                             biographyTV.setVisibility(View.VISIBLE);
                             biographyTV.setText(biography);
-                        }
-                        else {
+                        } else {
                             biographyTV.setVisibility(View.GONE);
                         }
 
@@ -300,8 +298,8 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
                             public void onClick(View view) {
                                 if (bitmap != null) {
                                     Intent intent = new Intent(activity, ViewProfileActivity.class);
-                                    intent.putExtra("username",username);
-                                    intent.putExtra("user_id",userId);
+                                    intent.putExtra("username", username);
+                                    intent.putExtra("user_id", userId);
                                     createImageFromBitmap(activity, bitmap);
                                     activity.startActivity(intent);
 
@@ -322,8 +320,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
     }
 
 
-
-    public  String createImageFromBitmap(Context context, Bitmap bitmap) {
+    public String createImageFromBitmap(Context context, Bitmap bitmap) {
         String fileName = "myImage";
         try {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();

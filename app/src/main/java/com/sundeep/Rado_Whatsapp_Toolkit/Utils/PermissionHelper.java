@@ -12,22 +12,22 @@ public class PermissionHelper {
 
     Context context;
 
-    public PermissionHelper(Context context){
-        this.context=context;
+    public PermissionHelper(Context context) {
+        this.context = context;
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
     }
 
-    public boolean hasStorageReadWritePermission(){
-        boolean result=true;
+    public boolean hasStorageReadWritePermission() {
+        boolean result = true;
 
         if (ContextCompat.checkSelfPermission(context,
                 Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
 
-            result=false;
+            result = false;
 
         }
 
-        return  result;
+        return result;
     }
 
 }

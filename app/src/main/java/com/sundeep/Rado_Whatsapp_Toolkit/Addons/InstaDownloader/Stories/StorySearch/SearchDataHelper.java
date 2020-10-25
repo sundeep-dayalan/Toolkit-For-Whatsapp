@@ -15,7 +15,7 @@ import java.util.List;
 
 public class SearchDataHelper {
 
-    public static List<StorySuggestions> userObjects =new ArrayList<>();
+    public static List<StorySuggestions> userObjects = new ArrayList<>();
 
 
     public static HashMap<String, String> profilePicUrls = new HashMap<>();
@@ -27,20 +27,20 @@ public class SearchDataHelper {
 
     Context context;
 
-    static ArrayList  <String> toCheckDup=new ArrayList<>();
+    static ArrayList<String> toCheckDup = new ArrayList<>();
 
-    public  void findSuggestions(Context context, String query, final int limit, final long simulatedDelay,
-                                       final OnFindSuggestionsListener listener) {
+    public void findSuggestions(Context context, String query, final int limit, final long simulatedDelay,
+                                final OnFindSuggestionsListener listener) {
 
-        this.context=context;
+        this.context = context;
         new Filter() {
 
             @Override
             protected FilterResults performFiltering(CharSequence constraint) {
 
                 //if (! ((Insta_Downloader)context).isSearchDataPopulatedInDataHelper) {
-                    populateStoriesList();
-               // }
+                populateStoriesList();
+                // }
 
                 try {
                     Thread.sleep(simulatedDelay);
@@ -55,7 +55,7 @@ public class SearchDataHelper {
 
                     for (StorySuggestions suggestion : userObjects) {
                         if (suggestion.getBody().toUpperCase()
-                                .contains(constraint.toString().toUpperCase()) && !( toCheckDup.contains(suggestion.getBody()))) {
+                                .contains(constraint.toString().toUpperCase()) && !(toCheckDup.contains(suggestion.getBody()))) {
 
 
                             toCheckDup.add(suggestion.getBody());
@@ -94,7 +94,7 @@ public class SearchDataHelper {
 
     }
 
-    private  void populateStoriesList() {
+    private void populateStoriesList() {
 
 
         userObjects.clear();
@@ -103,20 +103,19 @@ public class SearchDataHelper {
         userNames.clear();
 
 
-
-        for(int i=0;i< StoriesFragment.userObjectList.size();i++){
+        for (int i = 0; i < StoriesFragment.userObjectList.size(); i++) {
             UserObject object = (UserObject) StoriesFragment.userObjectList.get(i);
-            String realName=object.getRealName();
-            String userName=object.getUserName();
+            String realName = object.getRealName();
+            String userName = object.getUserName();
 
-            profilePicUrls.put(realName+"\n"+userName,object.getImage());
-            userId.put(realName+"\n"+userName,object.getUserId());
-            userNames.put(realName+"\n"+userName,object.getUserName());
+            profilePicUrls.put(realName + "\n" + userName, object.getImage());
+            userId.put(realName + "\n" + userName, object.getUserId());
+            userNames.put(realName + "\n" + userName, object.getUserName());
 
 
             System.out.println("Populating..........................");
 
-                userObjects.add( new StorySuggestions(realName+"\n"+userName));
+            userObjects.add(new StorySuggestions(realName + "\n" + userName));
 
 
         }

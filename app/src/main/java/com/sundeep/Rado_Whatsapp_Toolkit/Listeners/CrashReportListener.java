@@ -29,11 +29,11 @@ public class CrashReportListener implements Thread.UncaughtExceptionHandler {
 
         //USAGE --------***
 
-      //  System.out.println("Error Caught in "+context.getClass());
+        //  System.out.println("Error Caught in "+context.getClass());
         StringWriter sw = new StringWriter();
         throwable.printStackTrace(new PrintWriter(sw));
         String exceptionAsString = sw.toString();
-       // System.out.println("Reason "+exceptionAsString);
+        // System.out.println("Reason "+exceptionAsString);
 
         try {
 

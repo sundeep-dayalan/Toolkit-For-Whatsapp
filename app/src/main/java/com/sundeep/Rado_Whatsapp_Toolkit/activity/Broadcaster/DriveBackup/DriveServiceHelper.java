@@ -16,7 +16,7 @@ import com.google.api.client.http.FileContent;
 import com.google.api.services.drive.Drive;
 import com.google.api.services.drive.model.About;
 import com.google.api.services.drive.model.File;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
@@ -37,21 +37,21 @@ import java.util.concurrent.Executors;
 
 //import org.apache.http.HttpResponse;
 
-public class DriveServiceHelper{
-    private final Executor mExecutor= Executors.newSingleThreadExecutor();
+public class DriveServiceHelper {
+    private final Executor mExecutor = Executors.newSingleThreadExecutor();
     private Drive mDriveService;
     String broadcastRootFolderId;
     String currentBroadcastFolderId;
     String broadcastId;
-    JSONArray uploadFilePaths=new JSONArray();
-    JSONArray removeFilePaths=new JSONArray();
+    JSONArray uploadFilePaths = new JSONArray();
+    JSONArray removeFilePaths = new JSONArray();
     Context context;
     DriveData mDriveData;
     int totalFilesToUpload;
 
-    public DriveServiceHelper(Drive mDriveService, Context context){
-        this.mDriveService=mDriveService;
-        this.context=context;
+    public DriveServiceHelper(Drive mDriveService, Context context) {
+        this.mDriveService = mDriveService;
+        this.context = context;
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
     }
 
@@ -59,35 +59,35 @@ public class DriveServiceHelper{
 //
 //    }
 
-    public Task<String> uploadFile(String parentId, String filePath){
-        return Tasks.call(mExecutor,()->{
-            File myFile=null;
+    public Task<String> uploadFile(String parentId, String filePath) {
+        return Tasks.call(mExecutor, () -> {
+            File myFile = null;
             try {
-                System.out.println("Uploading:123:"+parentId);
-                File fileMetaData=new File();
-                fileMetaData.setName(filePath.substring(filePath.lastIndexOf("/")+1));
+                System.out.println("Uploading:123:" + parentId);
+                File fileMetaData = new File();
+                fileMetaData.setName(filePath.substring(filePath.lastIndexOf("/") + 1));
                 fileMetaData.setParents(Collections.singletonList(parentId));
 //            fileMetaData.setParents(Collections.singletonList(parentId));
-                java.io.File file=new java.io.File(filePath);
-                System.out.println("Uploading:5:"+filePath);
-                FileContent mediaContent=new FileContent("application/octet-stream",file);
+                java.io.File file = new java.io.File(filePath);
+                System.out.println("Uploading:5:" + filePath);
+                FileContent mediaContent = new FileContent("application/octet-stream", file);
                 System.out.println("Uploading:6");
 
 //            Drive.Builder
-                try{
+                try {
 
-                    About about=mDriveService.about().get().setFields("storageQuota").execute();
+                    About about = mDriveService.about().get().setFields("storageQuota").execute();
                     about.getStorageQuota().getLimit();
-                    System.out.println("Storage Limit:"+about.getStorageQuota().getLimit());
-                    System.out.println("Storage Usage:"+about.getStorageQuota().getUsage());
-    //                myFile=mDriveService.files().create(fileMetaData,mediaContent).setFields("id, parents").execute();
-                    myFile=mDriveService.files().create(fileMetaData,mediaContent).execute();
-                    System.out.println("id:"+myFile.getId());
-    //                myFile.execute();
-                }catch(GoogleJsonResponseException e){
+                    System.out.println("Storage Limit:" + about.getStorageQuota().getLimit());
+                    System.out.println("Storage Usage:" + about.getStorageQuota().getUsage());
+                    //                myFile=mDriveService.files().create(fileMetaData,mediaContent).setFields("id, parents").execute();
+                    myFile = mDriveService.files().create(fileMetaData, mediaContent).execute();
+                    System.out.println("id:" + myFile.getId());
+                    //                myFile.execute();
+                } catch (GoogleJsonResponseException e) {
                     e.printStackTrace();
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
-                    System.out.println("Message: "+e);
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
+                    System.out.println("Message: " + e);
 
                     //handle storage issues
 
@@ -103,26 +103,25 @@ public class DriveServiceHelper{
                         "message": "The user's Drive storage quota has been exceeded."
                     }*/
 
-                } catch ( Exception e){
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                     e.printStackTrace();
                 }
 
-                if(myFile==null){
+                if (myFile == null) {
                     throw new IOException("Not null when requesting file creation");
                 }
                 // System.out.println("Uploading:7");
 
 
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
             }
 
             return myFile.getId();
         });
     }
-
 
 
     public Task<String> uploadFolder(String parentId, String folderName) {
@@ -133,9 +132,9 @@ public class DriveServiceHelper{
 
             fileMetadata.setMimeType("application/vnd.google-apps.folder");
 
-            System.out.println("ID:"+parentId);
-            if(parentId!=null){
-                System.out.println("inID:"+parentId);
+            System.out.println("ID:" + parentId);
+            if (parentId != null) {
+                System.out.println("inID:" + parentId);
                 fileMetadata.setParents(Collections.singletonList(parentId));
             }
 
@@ -145,11 +144,11 @@ public class DriveServiceHelper{
                         .setFields("id")
                         .execute();
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
             }
 
-            System.out.println("FileId:"+file.getId());
+            System.out.println("FileId:" + file.getId());
 
             return file.getId();
         });
@@ -158,76 +157,73 @@ public class DriveServiceHelper{
     }
 
 
-
-
-    void backupFiles(String broadcastId){
-        this.broadcastId=broadcastId;
+    void backupFiles(String broadcastId) {
+        this.broadcastId = broadcastId;
         try {
-            broadcastRootFolderId= Broadcaster_JSON.getBroadCastRootInDrive();
+            broadcastRootFolderId = Broadcaster_JSON.getBroadCastRootInDrive();
 //            task.execute(broadcastRootFolderId);
             checkIfFolderExists(broadcastRootFolderId);
             System.out.println("outside root if");
-            if(broadcastRootFolderId.equals("null")){
+            if (broadcastRootFolderId.equals("null")) {
                 createRootFolderInDrive();
-            }else{
+            } else {
                 //Check broadcaster exists
 
                 driveFolderExistsTask(broadcastRootFolderId).addOnSuccessListener(new OnSuccessListener<Boolean>() {
                     @Override
                     public void onSuccess(Boolean folderIdExists) {
-                        if(folderIdExists){
+                        if (folderIdExists) {
                             checkBroadcasterFolderIdAndUpload();
-                        }else{
+                        } else {
                             createRootFolderInDrive();
                         }
-                        System.out.println("FolderIdExists:"+folderIdExists);
+                        System.out.println("FolderIdExists:" + folderIdExists);
                     }
                 }).addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                         e.printStackTrace();
 
-                        Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
+                        Toast.makeText(context, "Cannot connect to drive", Toast.LENGTH_LONG).show();
                     }
                 });
 
 
-
 //                checkBroadcasterFolderIdAndUpload();
-                System.out.println("bid:"+broadcastId);
+                System.out.println("bid:" + broadcastId);
             }
         } catch (JSONException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
     }
 
 
-    void createRootFolderInDrive(){
-        ProgressDialog progressDialog=new ProgressDialog(context);
+    void createRootFolderInDrive() {
+        ProgressDialog progressDialog = new ProgressDialog(context);
         progressDialog.setTitle("Uploading to google drive");
         progressDialog.setMessage("Please wait");
 //        progressDialog.show();
 
-        uploadFolder(null,Constants.BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE).addOnSuccessListener(new OnSuccessListener<String>() {
+        uploadFolder(null, Constants.BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE).addOnSuccessListener(new OnSuccessListener<String>() {
             @Override
             public void onSuccess(String folderId) {
 //                progressDialog.dismiss();
                 //Toast.makeText(context,"Uploaded successfully",Toast.LENGTH_LONG).show();
-                System.out.println("BroadcasterId123:"+folderId);
+                System.out.println("BroadcasterId123:" + folderId);
 //                filesArray.remove(0);
-                broadcastRootFolderId=folderId;
+                broadcastRootFolderId = folderId;
                 try {
                     Broadcaster_JSON.writeBroadcastRootFolderId(folderId);
                 } catch (JSONException | IOException e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                     e.printStackTrace();
                 }
                 try {
-                    createBroadcastFolderInDrive(folderId,broadcastId);
+                    createBroadcastFolderInDrive(folderId, broadcastId);
                 } catch (Exception e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                     e.printStackTrace();
                 }
 //                performFileUpload();
@@ -236,102 +232,99 @@ public class DriveServiceHelper{
             @Override
             public void onFailure(@NonNull Exception e) {
                 e.printStackTrace();
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
 //                progressDialog.dismiss();
-                Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
+                Toast.makeText(context, "Cannot connect to drive", Toast.LENGTH_LONG).show();
             }
         });
     }
 
 
-    void createBroadcastFolderInDrive(String parentFolderId,String broadcastId){
-        ProgressDialog progressDialog=new ProgressDialog(context);
+    void createBroadcastFolderInDrive(String parentFolderId, String broadcastId) {
+        ProgressDialog progressDialog = new ProgressDialog(context);
         progressDialog.setTitle("Uploading to google drive");
         progressDialog.setMessage("Please wait");
 //        progressDialog.show();
-        String broadcastName=Broadcaster_JSON.getBroadcastName(broadcastId);
-        uploadFolder(parentFolderId,broadcastName).addOnSuccessListener(new OnSuccessListener<String>() {
+        String broadcastName = Broadcaster_JSON.getBroadcastName(broadcastId);
+        uploadFolder(parentFolderId, broadcastName).addOnSuccessListener(new OnSuccessListener<String>() {
             @Override
             public void onSuccess(String folderId) {
 //                progressDialog.dismiss();
                 //Toast.makeText(context,"Uploaded successfully",Toast.LENGTH_LONG).show();
-                System.out.println("BroadcasterFolderId:"+folderId+"  "+broadcastId);
+                System.out.println("BroadcasterFolderId:" + folderId + "  " + broadcastId);
 //                filesArray.remove(0);
-                currentBroadcastFolderId=folderId;
+                currentBroadcastFolderId = folderId;
                 try {
-                    Broadcaster_JSON.writeBroadcasterFolderId(broadcastId,folderId);
+                    Broadcaster_JSON.writeBroadcasterFolderId(broadcastId, folderId);
                     prepareDataForFileUpload();
                 } catch (JSONException | IOException e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                     e.printStackTrace();
                 }
             }
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
 //                progressDialog.dismiss();
-                Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
+                Toast.makeText(context, "Cannot connect to drive", Toast.LENGTH_LONG).show();
             }
         });
     }
 
 
+    void performFileUpload() {
+        System.out.println("uploadFilePaths:" + uploadFilePaths);
 
-    void performFileUpload(){
-        System.out.println("uploadFilePaths:"+uploadFilePaths);
-
-        if(uploadFilePaths.length()!=0)
-        {
-            JSONObject fileObj=new JSONObject();
-            String filePath= null;
-            int index=-1;
+        if (uploadFilePaths.length() != 0) {
+            JSONObject fileObj = new JSONObject();
+            String filePath = null;
+            int index = -1;
             try {
-                fileObj=uploadFilePaths.getJSONObject(0);
+                fileObj = uploadFilePaths.getJSONObject(0);
                 filePath = fileObj.getString("path");
-                index=fileObj.getInt("index");
+                index = fileObj.getInt("index");
             } catch (JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
             }
-            uploadFile(filePath,index);
-        }
-        else{
-            ArrayList<Integer> removeFilePathIndex=new ArrayList<Integer>();
-            for(int i=0;i<removeFilePaths.length();i++){
+            uploadFile(filePath, index);
+        } else {
+            ArrayList<Integer> removeFilePathIndex = new ArrayList<Integer>();
+            for (int i = 0; i < removeFilePaths.length(); i++) {
                 try {
                     JSONObject removeObject = removeFilePaths.getJSONObject(i);
-                    int removeIndex=removeObject.getInt("index");
+                    int removeIndex = removeObject.getInt("index");
                     removeFilePathIndex.add(removeIndex);
                 } catch (JSONException e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                     e.printStackTrace();
                 }
             }
             Comparator c = Collections.reverseOrder();
-            Collections.sort(removeFilePathIndex,c);
+            Collections.sort(removeFilePathIndex, c);
 
-            Broadcaster_JSON.removeFilesFromBackup(broadcastId,removeFilePathIndex);
+            Broadcaster_JSON.removeFilesFromBackup(broadcastId, removeFilePathIndex);
 
             //chnage as uptodate status
             try {
                 Broadcaster_JSON.updateBackupStatus(broadcastId, Constants.BROADCASTER_UPTODATE_STATUS);
 
-                Constants.isCurrentlyUploading=false;
+                Constants.isCurrentlyUploading = false;
 
 
-                if(Broadcaster_ViewFiles.BROADCASTER_ID.equals(Constants.CURRENTLY_UPLOADING_BROADCASTERID)){
+                if (Broadcaster_ViewFiles.BROADCASTER_ID.equals(Constants.CURRENTLY_UPLOADING_BROADCASTERID)) {
 
-                    System.out.println("broadcastId: "+broadcastId);
-                    System.out.println("CURRENTLY_UPLOADING_BROADCASTERID: "+Constants.CURRENTLY_UPLOADING_BROADCASTERID);
+                    System.out.println("broadcastId: " + broadcastId);
+                    System.out.println("CURRENTLY_UPLOADING_BROADCASTERID: " + Constants.CURRENTLY_UPLOADING_BROADCASTERID);
 
                     DraggableGridExampleFragment.updateDriveStatus();
                     Broadcaster_Backup_BTM_FRGMNT.updateState();
                 }
 
             } catch (JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
             }
 
@@ -339,27 +332,27 @@ public class DriveServiceHelper{
     }
 
 
-    void uploadFile(String filePath, int fileIndexInJson){
+    void uploadFile(String filePath, int fileIndexInJson) {
 
-        System.out.println("Uploading to google drive:"+filePath);
+        System.out.println("Uploading to google drive:" + filePath);
 //        filePath= Environment.getExternalStorageDirectory()+"/Pictures/1591813045841.jpg";
-        System.out.println("currentBroadcastFolderId"+currentBroadcastFolderId);
-        uploadFile(currentBroadcastFolderId,filePath).addOnSuccessListener(new OnSuccessListener<String>() {
+        System.out.println("currentBroadcastFolderId" + currentBroadcastFolderId);
+        uploadFile(currentBroadcastFolderId, filePath).addOnSuccessListener(new OnSuccessListener<String>() {
             @Override
             public void onSuccess(String s) {
 //                progressDialog.dismiss();
                 //Toast.makeText(context,"Uploaded successfully",Toast.LENGTH_LONG).show();
                 try {
-                    System.out.println("SID:"+s);
-                    Broadcaster_JSON.updateUploadFileToTrue(broadcastId,fileIndexInJson);
+                    System.out.println("SID:" + s);
+                    Broadcaster_JSON.updateUploadFileToTrue(broadcastId, fileIndexInJson);
                     uploadFilePaths.remove(0);
-                    mDriveData.sendUploadedDetails(totalFilesToUpload-uploadFilePaths.length(),totalFilesToUpload);
+                    mDriveData.sendUploadedDetails(totalFilesToUpload - uploadFilePaths.length(), totalFilesToUpload);
 
-                    if( ! Constants.isUploadCancelled){
+                    if (!Constants.isUploadCancelled) {
                         performFileUpload();
                     }
                 } catch (Exception e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                     e.printStackTrace();
                 }
 
@@ -368,23 +361,22 @@ public class DriveServiceHelper{
             @Override
             public void onFailure(@NonNull Exception e) {
                 e.printStackTrace();
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
 //                progressDialog.dismiss();
-                Toast.makeText(context,"Something went wrong!",Toast.LENGTH_LONG).show();
+                Toast.makeText(context, "Something went wrong!", Toast.LENGTH_LONG).show();
             }
         });
     }
 
 
-
-    public interface DriveData{
+    public interface DriveData {
 //        void onGridClick(int position);
 
         void sendUploadedDetails(int uploadedFiles, int totalFiles);
     }
 
-    public void setDriveDataInterface(DriveData driveData){
-        this.mDriveData=driveData;
+    public void setDriveDataInterface(DriveData driveData) {
+        this.mDriveData = driveData;
     }
 
 
@@ -395,49 +387,48 @@ public class DriveServiceHelper{
 //            f.
             return !f.getTrashed();
         } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
             System.out.println("bad id: " + id);
         }
         return false;
     }
 
-    void prepareDataForFileUpload(){
-        JSONObject filePathsJSON= null;
+    void prepareDataForFileUpload() {
+        JSONObject filePathsJSON = null;
         try {
             filePathsJSON = Broadcaster_JSON.getBackupFiles(broadcastId);
-            uploadFilePaths=filePathsJSON.getJSONArray("backupPaths");
-            removeFilePaths=filePathsJSON.getJSONArray("removePaths");
+            uploadFilePaths = filePathsJSON.getJSONArray("backupPaths");
+            removeFilePaths = filePathsJSON.getJSONArray("removePaths");
 
         } catch (JSONException | IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
-        totalFilesToUpload=uploadFilePaths.length();
-        mDriveData.sendUploadedDetails(totalFilesToUpload-uploadFilePaths.length(),totalFilesToUpload);
+        totalFilesToUpload = uploadFilePaths.length();
+        mDriveData.sendUploadedDetails(totalFilesToUpload - uploadFilePaths.length(), totalFilesToUpload);
         performFileUpload();
     }
-
 
 
     AsyncTask<String, Integer, Void> task = new AsyncTask<String, Integer, Void>() {
         @Override
         protected Void doInBackground(String... params) {
             try {
-                String id=params[0];
+                String id = params[0];
                 File f = mDriveService.files().get(id)
                         .setFields("trashed")
                         .execute();
                 System.out.println(f.get("trashed"));
-                System.out.println("Trashed::"+ f);
+                System.out.println("Trashed::" + f);
             } catch (IOException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
                 System.out.println("bad id: ");
             }
 
 //            return false;
-            System.out.println("Trashed:"+ false);
+            System.out.println("Trashed:" + false);
             return null;
         }
 
@@ -449,69 +440,68 @@ public class DriveServiceHelper{
     };
 
 
-
     Task<Boolean> driveFolderExistsTask(String folderId) {
         return Tasks.call(mExecutor, () -> {
 
             Boolean trashed;
-            try{
+            try {
                 File f = mDriveService.files().get(folderId)
                         .setFields("trashed")
                         .execute();
                 System.out.println(f.get("trashed"));
-                trashed=(Boolean) f.get("trashed");
-            }catch(IOException e){
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                trashed = (Boolean) f.get("trashed");
+            } catch (IOException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 System.out.println(e);
-                trashed=true;
+                trashed = true;
             }
             return !trashed;
         });
     }
 
-    void checkIfFolderExists(String folderId){
+    void checkIfFolderExists(String folderId) {
         driveFolderExistsTask(folderId).addOnSuccessListener(new OnSuccessListener<Boolean>() {
             @Override
             public void onSuccess(Boolean folderIdExists) {
 //                progressDialog.dismiss();
 //                return folderIdExists;
-                System.out.println("FolderIdExists:"+folderIdExists);
+                System.out.println("FolderIdExists:" + folderIdExists);
             }
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 e.printStackTrace();
 
-                Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
+                Toast.makeText(context, "Cannot connect to drive", Toast.LENGTH_LONG).show();
             }
         });
     }
 
 
-    void checkBroadcasterFolderIdAndUpload(){
-        String broadCastDriveFolderId= null;
+    void checkBroadcasterFolderIdAndUpload() {
+        String broadCastDriveFolderId = null;
         try {
             broadCastDriveFolderId = Broadcaster_JSON.getBroadCastDriveFolderId(broadcastId);
         } catch (JSONException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
         System.out.println(broadCastDriveFolderId);
-        currentBroadcastFolderId=broadCastDriveFolderId;
-        if(broadCastDriveFolderId==null){
-            System.out.println("inside"+broadCastDriveFolderId);
-            createBroadcastFolderInDrive(broadcastRootFolderId,broadcastId);
-        }else{
+        currentBroadcastFolderId = broadCastDriveFolderId;
+        if (broadCastDriveFolderId == null) {
+            System.out.println("inside" + broadCastDriveFolderId);
+            createBroadcastFolderInDrive(broadcastRootFolderId, broadcastId);
+        } else {
 
             driveFolderExistsTask(currentBroadcastFolderId).addOnSuccessListener(new OnSuccessListener<Boolean>() {
                 @Override
                 public void onSuccess(Boolean folderIdExists) {
 
-                    if(folderIdExists){
+                    if (folderIdExists) {
                         prepareDataForFileUpload();
-                    }else{
-                        createBroadcastFolderInDrive(broadcastRootFolderId,broadcastId);
+                    } else {
+                        createBroadcastFolderInDrive(broadcastRootFolderId, broadcastId);
                     }
 
                 }
@@ -520,8 +510,8 @@ public class DriveServiceHelper{
                 public void onFailure(@NonNull Exception e) {
                     e.printStackTrace();
 
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,context);
-                    Toast.makeText(context,"Cannot connect to drive",Toast.LENGTH_LONG).show();
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
+                    Toast.makeText(context, "Cannot connect to drive", Toast.LENGTH_LONG).show();
                 }
             });
 

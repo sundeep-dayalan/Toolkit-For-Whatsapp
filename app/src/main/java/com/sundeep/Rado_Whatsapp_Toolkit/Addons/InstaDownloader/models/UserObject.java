@@ -14,9 +14,10 @@ public class UserObject implements Parcelable {
     private String realName;
     private String image;
     private Bitmap bitmap;
-    private Boolean isFaved=false;
+    private Boolean isFaved = false;
 
-    public UserObject(){}
+    public UserObject() {
+    }
 
     protected UserObject(Parcel in) {
         userName = in.readString();

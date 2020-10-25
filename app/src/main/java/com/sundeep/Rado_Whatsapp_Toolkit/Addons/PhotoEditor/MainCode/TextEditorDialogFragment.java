@@ -44,10 +44,10 @@ public class TextEditorDialogFragment extends DialogFragment {
     private InputMethodManager mInputMethodManager;
     private int mColorCode;
     private TextEditor mTextEditor;
-    public static Typeface gothic,custom_Font;
+    public static Typeface gothic, custom_Font;
     TextView allignment_TV;
-    int allignmentStyle=1;
-    TextView bebas,sans,chunk,great_vibes,kaushan,edo,gothic_tv,sea_side,exo,euphoria;
+    int allignmentStyle = 1;
+    TextView bebas, sans, chunk, great_vibes, kaushan, edo, gothic_tv, sea_side, exo, euphoria;
 
     public interface TextEditor {
         void onDone(String inputText, int colorCode);
@@ -100,17 +100,17 @@ public class TextEditorDialogFragment extends DialogFragment {
         mAddTextEditText = view.findViewById(R.id.add_text_edit_text);
         mInputMethodManager = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
         mAddTextDoneTextView = view.findViewById(R.id.add_text_done_tv);
-        allignment_TV=view.findViewById(R.id.allignment_TV);
-        bebas=view.findViewById(R.id.bebas);
-        sans=view.findViewById(R.id.sans);
-        chunk=view.findViewById(R.id.chunk);
-        great_vibes=view.findViewById(R.id.great_vibes);
-        kaushan=view.findViewById(R.id.kaushan);
-        edo=view.findViewById(R.id.edo);
-        gothic_tv=view.findViewById(R.id.gothic);
-        sea_side=view.findViewById(R.id.sea_side);
-        exo=view.findViewById(R.id.exo);
-        euphoria=view.findViewById(R.id.euphoria);
+        allignment_TV = view.findViewById(R.id.allignment_TV);
+        bebas = view.findViewById(R.id.bebas);
+        sans = view.findViewById(R.id.sans);
+        chunk = view.findViewById(R.id.chunk);
+        great_vibes = view.findViewById(R.id.great_vibes);
+        kaushan = view.findViewById(R.id.kaushan);
+        edo = view.findViewById(R.id.edo);
+        gothic_tv = view.findViewById(R.id.gothic);
+        sea_side = view.findViewById(R.id.sea_side);
+        exo = view.findViewById(R.id.exo);
+        euphoria = view.findViewById(R.id.euphoria);
 
 
         //Setup the color picker for text color
@@ -150,20 +150,18 @@ public class TextEditorDialogFragment extends DialogFragment {
         allignment_TV.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(allignmentStyle==1)
-                {
+                if (allignmentStyle == 1) {
                     allignmentStyle++;
                     mAddTextEditText.setGravity(Gravity.RIGHT | Gravity.CENTER);
                     PhotoEditor.setTextAllignment("right");
                     allignment_TV.setBackgroundResource(R.drawable.right_align);
-                }else if(allignmentStyle==2){
+                } else if (allignmentStyle == 2) {
                     allignmentStyle++;
                     mAddTextEditText.setGravity(Gravity.CENTER);
                     PhotoEditor.setTextAllignment("center");
                     allignment_TV.setBackgroundResource(R.drawable.center_align);
-                }
-                else if(allignmentStyle==3){
-                    allignmentStyle=1;
+                } else if (allignmentStyle == 3) {
+                    allignmentStyle = 1;
                     mAddTextEditText.setGravity(Gravity.LEFT | Gravity.CENTER);
                     PhotoEditor.setTextAllignment("left");
                     allignment_TV.setBackgroundResource(R.drawable.left_align);
@@ -176,7 +174,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/Bebas-Regular.ttf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/Bebas-Regular.ttf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/Bebas-Regular.ttf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });
@@ -186,7 +184,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/SourceSansPro-Regular.otf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/SourceSansPro-Regular.otf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/SourceSansPro-Regular.otf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });
@@ -195,7 +193,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/ChunkFive-Regular.otf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/ChunkFive-Regular.otf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/ChunkFive-Regular.otf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });
@@ -204,7 +202,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/GreatVibes_Regular.otf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/GreatVibes_Regular.otf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/GreatVibes_Regular.otf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });
@@ -213,7 +211,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/KaushanScript-Regular.otf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/KaushanScript-Regular.otf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/KaushanScript-Regular.otf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });
@@ -222,7 +220,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/edo.ttf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/edo.ttf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/edo.ttf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });
@@ -231,7 +229,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/LeagueGothic-Regular.otf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/LeagueGothic-Regular.otf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/LeagueGothic-Regular.otf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });
@@ -240,7 +238,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/SEASRN.ttf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/SEASRN.ttf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/SEASRN.ttf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });
@@ -249,7 +247,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/Exo2-Medium.ttf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/Exo2-Medium.ttf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/Exo2-Medium.ttf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });
@@ -258,7 +256,7 @@ public class TextEditorDialogFragment extends DialogFragment {
             @Override
             public void onClick(View view) {
                 PhotoEditor.setCustomText("fonts/EuphoriaScript-Regular.otf");
-                custom_Font =Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/EuphoriaScript-Regular.otf");
+                custom_Font = Typeface.createFromAsset(typeFaceContext.getAssets(), "fonts/EuphoriaScript-Regular.otf");
                 mAddTextEditText.setTypeface(custom_Font);
             }
         });

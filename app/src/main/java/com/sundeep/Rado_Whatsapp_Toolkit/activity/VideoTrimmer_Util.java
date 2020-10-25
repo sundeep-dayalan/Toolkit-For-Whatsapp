@@ -24,8 +24,8 @@ public class VideoTrimmer_Util {
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
     public static void cutVideo(String srcPath, String dstPath,
-                                          int startMs, int endMs, boolean useAudio, boolean
-                                                  useVideo)
+                                int startMs, int endMs, boolean useAudio, boolean
+                                        useVideo)
             throws IOException {
         try {
             // Set up MediaExtractor to read from the source.
@@ -88,14 +88,14 @@ public class VideoTrimmer_Util {
                     bufferInfo.offset = offset;
                     bufferInfo.size = extractor.readSampleData(dstBuf, offset);
                     if (bufferInfo.size < 0) {
-    //                    InstabugSDKLogger.d(TAG, "Saw input EOS.");
+                        //                    InstabugSDKLogger.d(TAG, "Saw input EOS.");
                         Log.d(TAG, "The current sample is over the trim end time.");
                         bufferInfo.size = 0;
                         break;
                     } else {
                         bufferInfo.presentationTimeUs = extractor.getSampleTime();
                         if (endMs > 0 && bufferInfo.presentationTimeUs > (endMs * 1000)) {
-    //                        InstabugSDKLogger.d(TAG, "The current sample is over the trim end time.");
+                            //                        InstabugSDKLogger.d(TAG, "The current sample is over the trim end time.");
                             Log.d(TAG, "The current sample is over the trim end time.");
                             break;
                         } else {
@@ -110,12 +110,12 @@ public class VideoTrimmer_Util {
                 muxer.stop();
 
                 //deleting the old file
-    //            File file = new File(srcPath);
-    //            file.delete();
+                //            File file = new File(srcPath);
+                //            file.delete();
             } catch (IllegalStateException e) {
                 CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                 // Swallow the exception due to malformed source.
-    //            InstabugSDKLogger.w(TAG, "The source video file is malformed");
+                //            InstabugSDKLogger.w(TAG, "The source video file is malformed");
                 e.printStackTrace();
             } finally {
                 muxer.release();

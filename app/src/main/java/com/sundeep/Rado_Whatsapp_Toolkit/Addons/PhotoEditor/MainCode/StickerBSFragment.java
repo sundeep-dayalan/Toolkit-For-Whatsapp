@@ -28,7 +28,7 @@ public class StickerBSFragment extends BottomSheetDialogFragment {
         // Required empty public constructor
     }
 
-    public  StickerListener mStickerListener;
+    public StickerListener mStickerListener;
 
     public void setStickerListener(StickerListener stickerListener) {
         mStickerListener = stickerListener;
@@ -84,7 +84,7 @@ public class StickerBSFragment extends BottomSheetDialogFragment {
 
     public class StickerAdapter extends RecyclerView.Adapter<StickerAdapter.ViewHolder> {
 
-        int[] stickerList = new int[]{R.drawable.aa, R.drawable.bb,R.drawable.coolers};
+        int[] stickerList = new int[]{R.drawable.aa, R.drawable.bb, R.drawable.coolers};
 
         @Override
         public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
@@ -130,7 +130,7 @@ public class StickerBSFragment extends BottomSheetDialogFragment {
             int convertEmojiToInt = Integer.parseInt(emoji.substring(2), 16);
             returnedEmoji = getEmojiByUnicode(convertEmojiToInt);
         } catch (NumberFormatException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
             returnedEmoji = "";
         }
         return returnedEmoji;

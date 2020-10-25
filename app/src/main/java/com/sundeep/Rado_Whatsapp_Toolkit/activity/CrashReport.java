@@ -14,7 +14,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 import java.io.File;
@@ -107,10 +107,10 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
         }
     }
 
-    public static  void convertAndWriteExceptionToCrashReport(Exception e, Context activity) {
+    public static void convertAndWriteExceptionToCrashReport(Exception e, Context activity) {
 
-        String exceptionAsString="No error received";
-        if (e!=null) {
+        String exceptionAsString = "No error received";
+        if (e != null) {
             StringWriter sw = new StringWriter();
             e.printStackTrace(new PrintWriter(sw));
             exceptionAsString = sw.toString();
@@ -120,9 +120,9 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
 
         String sStackTrace = exceptionAsString;
 
-        String Filename="Unknown Class";
-        if(activity!=null){
-             Filename=activity.getClass().getSimpleName();
+        String Filename = "Unknown Class";
+        if (activity != null) {
+            Filename = activity.getClass().getSimpleName();
         }
 
 
@@ -165,13 +165,13 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
             emailIntent.putExtra(Intent.EXTRA_STREAM, path);
             //emailIntent.putExtra(Intent.EXTRA_SUBJECT, Constants.ERROR_LOG_SHARE_SUBJECT);
             emailIntent.putExtra(Intent.EXTRA_TEXT, Constants.ERROR_LOG_SHARE_BODY);
-            emailIntent.putExtra(Intent.EXTRA_TEXT,  Html.fromHtml(Constants.ERROR_LOG_SHARE_HTML_BODY));
+            emailIntent.putExtra(Intent.EXTRA_TEXT, Html.fromHtml(Constants.ERROR_LOG_SHARE_HTML_BODY));
             emailIntent.setSelector(selectorIntent);
 
             startActivity(Intent.createChooser(emailIntent, "Sending Crash Report... "));
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             System.out.println("Could'nt send crash report" + e);
         }
 

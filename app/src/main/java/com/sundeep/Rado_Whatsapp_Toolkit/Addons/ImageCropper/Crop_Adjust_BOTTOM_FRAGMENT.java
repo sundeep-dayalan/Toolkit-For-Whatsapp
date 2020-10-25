@@ -25,12 +25,10 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
 
     ImageView previewImage;
     Bitmap bitmap;
-    TextView head,btn_continue_TV;
-    Button adjust,redo;
+    TextView head, btn_continue_TV;
+    Button adjust, redo;
     Typeface customFont;
     RelativeLayout btn_continue;
-
-
 
 
     public Crop_Adjust_BOTTOM_FRAGMENT() {
@@ -39,50 +37,47 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
 
     @Override
     public void onDismiss(DialogInterface dialog) {
-       // super.onDismiss(dialog);
+        // super.onDismiss(dialog);
 
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                            Bundle savedInstanceState) {
-
+                             Bundle savedInstanceState) {
 
 
         View v = inflater.inflate(R.layout.crp_activity_crop__adjust__bottom_fragment, container, false);
-        View layoutOutView=v;
+        View layoutOutView = v;
 
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(getContext()));
 
-        if(EditImageActivity.previewForPhotoEditor)
-        {
+        if (EditImageActivity.previewForPhotoEditor) {
 
-            bitmap=((EditImageActivity) Objects.requireNonNull(getContext())).stickerBitmap;
-        }else{
+            bitmap = ((EditImageActivity) Objects.requireNonNull(getContext())).stickerBitmap;
+        } else {
 
-            bitmap=((FreeHandCropActivity) getContext()).getCroppedImageBitmap();
+            bitmap = ((FreeHandCropActivity) getContext()).getCroppedImageBitmap();
         }
 
-        previewImage=v.findViewById(R.id.previewImage);
+        previewImage = v.findViewById(R.id.previewImage);
         previewImage.setImageBitmap(bitmap);
 
-        btn_continue_TV=v.findViewById(R.id.btn_continue_TV);
+        btn_continue_TV = v.findViewById(R.id.btn_continue_TV);
 
-        btn_continue=v.findViewById(R.id.btn_continue);
+        btn_continue = v.findViewById(R.id.btn_continue);
 
-        adjust=v.findViewById(R.id.adjust);
-        redo=v.findViewById(R.id.redo);
+        adjust = v.findViewById(R.id.adjust);
+        redo = v.findViewById(R.id.redo);
 
-        if(EditImageActivity.previewForPhotoEditor)
-        {
+        if (EditImageActivity.previewForPhotoEditor) {
             adjust.setVisibility(View.GONE);
             redo.setText("Cancel");
         }
-       // customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/GOTHICB.TTF");
-        customFont= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
+        // customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/GOTHICB.TTF");
+        customFont = Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
 
-        head=v.findViewById(R.id.head);
+        head = v.findViewById(R.id.head);
         head.setTypeface(customFont);
         btn_continue_TV.setTypeface(customFont);
 
@@ -92,8 +87,7 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
             public void onClick(View view) {
 
                 view.setClickable(false);
-                if(!EditImageActivity.previewForPhotoEditor)
-                {
+                if (!EditImageActivity.previewForPhotoEditor) {
                     ((FreeHandCropActivity) getContext()).resetView();
                 }
 
@@ -117,18 +111,16 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
 
                 view.setClickable(false);
 
-                if(EditImageActivity.previewForPhotoEditor)
-                {
+                if (EditImageActivity.previewForPhotoEditor) {
                     ((EditImageActivity) getContext()).makeIntent();
-                    EditImageActivity.previewForPhotoEditor=false;
-                }
-                else{
+                    EditImageActivity.previewForPhotoEditor = false;
+                } else {
                     ((FreeHandCropActivity) getContext()).makeIntentToEditor(bitmap);
                 }
             }
         });
 
-        return  v;
+        return v;
     }
 
 //    public void redo(View v)

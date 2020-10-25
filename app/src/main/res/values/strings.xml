@@ -29,7 +29,7 @@
     <string name="send_us_mail">Mail Us</string>
     <string name="need_help">Need Help?</string>
     <string name="help_note">Note: You can\'t download stories before watching them in Whatsapp</string>
-    <string name="if_not_permitted">External storage permission is needed</string>
+    <string name="if_not_permitted">Storage permission is mandatory</string>
     <string name="imageviewer_error">Oops, Some error occurred</string>
     <string name="never_ask_again">Never ask again</string>
     <string name="developer_info"><u>Designed and developed by Sundeep and Rathish</u></string>
@@ -746,10 +746,14 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="autoStartDesc">Allow/Whitelist Toolkit to send you broadcast reminders. Ignore if you already granted it.</string>
     <!--    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App considers this as mandatory permission-->
     <!--    to use supershare functionality while sharing your broadcasts.</string>-->
-    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. Compulsorily app requires this permission
-    to provide supershare functionality while sharing your broadcasts.</string>
+    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App requires this permission
+    to provide Supershare functionality while sharing broadcasts.</string>
     <string name="storagePermissionDesc">Permit Toolkit to read/write phone storage. By default app requires this permission
     to work.</string>
+    <string name="storagePermissionDescForGetPermissionActivity">Several features that Toolkit provides require this permission to work.\n
+        We assure,\n
+    •App generated data can be flushed anytime you need\n
+    •Safe and transparent data processing</string>
     <string name="authToDeleteMyFilesDesc">For security reasons, app authenticates while deleting any file in My-Files.</string>
     <string name="authToDeleteMemoryManagerDesc">For security reasons, app authenticates while deleting any WhatsApp media files in Memory Manager.</string>
     <string name="resetBroadcasterData">Incase of any problems (includes application crash, malfunctions), try resetting

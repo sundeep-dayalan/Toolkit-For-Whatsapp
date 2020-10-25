@@ -2,7 +2,7 @@ package com.sundeep.Rado_Whatsapp_Toolkit.data;
 
 import android.os.Environment;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -21,18 +21,13 @@ public class FilesData {
     private static String recentOrSaved;
 
 
-
-
-
-
-
     public static void scrapWhatsAppFiles() {
 
         whatsAppFilesImages.clear();
         whatsAppFilesVideos.clear();
 
         File[] files;
-        File parentDir = new File(Environment.getExternalStorageDirectory().toString()+WHATSAPP_STATUSES_LOCATION);
+        File parentDir = new File(Environment.getExternalStorageDirectory().toString() + WHATSAPP_STATUSES_LOCATION);
 
         if (!parentDir.exists())
             parentDir.mkdirs();
@@ -41,12 +36,12 @@ public class FilesData {
         files = parentDir.listFiles();
 
         //new
-        Arrays.sort( files, new Comparator(){
+        Arrays.sort(files, new Comparator() {
             public int compare(Object o1, Object o2) {
 
-                if (((File)o1).lastModified() > ((File)o2).lastModified()) {
+                if (((File) o1).lastModified() > ((File) o2).lastModified()) {
                     return -1;
-                } else if (((File)o1).lastModified() < ((File)o2).lastModified()) {
+                } else if (((File) o1).lastModified() < ((File) o2).lastModified()) {
                     return +1;
                 } else {
                     return 0;
@@ -61,8 +56,8 @@ public class FilesData {
                 if (file.getName().endsWith(".jpg")) {
                     if (!whatsAppFilesImages.contains(file))
                         whatsAppFilesImages.add(file);
-                }else if( file.getName().endsWith(".gif") ||
-                        file.getName().endsWith(".mp4")){
+                } else if (file.getName().endsWith(".gif") ||
+                        file.getName().endsWith(".mp4")) {
 
                     if (!whatsAppFilesVideos.contains(file))
                         whatsAppFilesVideos.add(file);
@@ -74,14 +69,10 @@ public class FilesData {
         }
 
 
-
     }
 
 
-
     public static void scrapSavedFiles() {
-
-
 
 
         savedFilesImages.clear();
@@ -94,7 +85,6 @@ public class FilesData {
             parentDir.mkdirs();
 
 
-
         files = parentDir.listFiles();
         if (files != null) {
             for (File file : files) {
@@ -102,8 +92,8 @@ public class FilesData {
                 if (file.getName().endsWith(".jpg")) {
                     if (!savedFilesImages.contains(file))
                         savedFilesImages.add(file);
-                }else if( file.getName().endsWith(".gif") ||
-                        file.getName().endsWith(".mp4")){
+                } else if (file.getName().endsWith(".gif") ||
+                        file.getName().endsWith(".mp4")) {
 
                     if (!savedFilesVideos.contains(file))
                         savedFilesVideos.add(file);
@@ -112,14 +102,10 @@ public class FilesData {
             }
 
 
-
-
         }
 
 
     }
-
-
 
 
     public static ArrayList<File> getSavedFilesImages() {
@@ -140,23 +126,22 @@ public class FilesData {
         return whatsAppFilesVideos;
     }
 
-    public static String getRecentOrSaved(){
+    public static String getRecentOrSaved() {
 
         return recentOrSaved;
     }
 
-    public static void setRecentOrSaved(String a){
+    public static void setRecentOrSaved(String a) {
 
         recentOrSaved = a;
     }
 
-    public static String getSavedFilesLocation(){
+    public static String getSavedFilesLocation() {
 
 
         return SAVED_FILES_LOCATION;
 
     }
-
 
 
 }

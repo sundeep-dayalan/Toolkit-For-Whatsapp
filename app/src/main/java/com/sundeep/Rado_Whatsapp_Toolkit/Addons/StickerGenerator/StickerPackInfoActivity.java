@@ -19,6 +19,7 @@ import android.os.Bundle;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.IdRes;
 import androidx.core.view.ViewCompat;
+
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -61,7 +62,7 @@ public class StickerPackInfoActivity extends BaseActivity {
                 }
             }
         } catch (FileNotFoundException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             Log.e(TAG, "could not find the uri for the tray image:" + trayIconUriString);
         }
 

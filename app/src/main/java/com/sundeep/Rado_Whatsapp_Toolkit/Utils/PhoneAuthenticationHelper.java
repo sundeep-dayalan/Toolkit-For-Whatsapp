@@ -11,8 +11,6 @@ import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentActivity;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
@@ -25,7 +23,7 @@ import java.util.concurrent.Executor;
 
 public class PhoneAuthenticationHelper {
 
-    String negativeButtonText="Use passcode/pattern instead";
+    String negativeButtonText = "Use passcode/pattern instead";
     private Executor executor;
     private androidx.biometric.BiometricPrompt biometricPrompt;
     private BiometricPrompt.PromptInfo promptInfo;
@@ -33,12 +31,12 @@ public class PhoneAuthenticationHelper {
     private static final int REQUEST_CODE_CONFIRM_DEVICE_CREDENTIALS = 1;
     String approachingClass;
 
-    int attempt_count=0;
+    int attempt_count = 0;
 
-    public PhoneAuthenticationHelper(Activity activity,String approachingClass){
+    public PhoneAuthenticationHelper(Activity activity, String approachingClass) {
 
-        this.activity=activity;
-        this.approachingClass=approachingClass;
+        this.activity = activity;
+        this.approachingClass = approachingClass;
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(activity.getApplicationContext()));
 
         executor = ContextCompat.getMainExecutor(activity);
@@ -53,8 +51,7 @@ public class PhoneAuthenticationHelper {
 //                        .show();
 
 
-
-                if(errString.equals(negativeButtonText)){
+                if (errString.equals(negativeButtonText)) {
                     authenticateUsingPassword();
                 }
 
@@ -66,22 +63,21 @@ public class PhoneAuthenticationHelper {
                     @NonNull BiometricPrompt.AuthenticationResult result) {
                 super.onAuthenticationSucceeded(result);
 
-                if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER)){
- 
-                    ((Memory_Manager)activity).deleteRequestedFiles();
-                }
-                else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)){
+                if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER)) {
+
+                    ((Memory_Manager) activity).deleteRequestedFiles();
+                } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)) {
                     try {
-                        ((Settings)activity).updateMyFilesAuthSettings();
+                        ((Settings) activity).updateMyFilesAuthSettings();
                     } catch (IOException | JSONException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,activity);
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
                         e.printStackTrace();
                     }
-                } else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)){
+                } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)) {
                     try {
-                        ((Settings)activity).updateMemoryManagerAuthSettings();
+                        ((Settings) activity).updateMemoryManagerAuthSettings();
                     } catch (IOException | JSONException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,activity);
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
                         e.printStackTrace();
                     }
                 }
@@ -99,16 +95,15 @@ public class PhoneAuthenticationHelper {
 
                 attempt_count++;
 
-                if(attempt_count>=3){
-                    System.out.println( "Authentication failed" );
+                if (attempt_count >= 3) {
+                    System.out.println("Authentication failed");
 
-                    if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER)){
-                        ((Memory_Manager)activity).notAgreed_AuthenticationFailed();
+                    if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER)) {
+                        ((Memory_Manager) activity).notAgreed_AuthenticationFailed();
                         biometricPrompt.cancelAuthentication();
-                    } else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)){
+                    } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)) {
 
-                    }
-                    else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)){
+                    } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)) {
 
                     }
 
@@ -126,9 +121,6 @@ public class PhoneAuthenticationHelper {
                 .build();
 
 
-
-
-
     }
 
     public void authenticateUsingPassword() {
@@ -136,28 +128,27 @@ public class PhoneAuthenticationHelper {
         if (!mKeyguardManager.isKeyguardSecure()) {
             // Show a message that the user hasn't set up a lock screen.
 
-            if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER)){
+            if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER)) {
 
-                ((Memory_Manager)activity).deleteRequestedFiles();
-            }
-            else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)){
+                ((Memory_Manager) activity).deleteRequestedFiles();
+            } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)) {
                 try {
-                    ((Settings)activity).updateMyFilesAuthSettings();
+                    ((Settings) activity).updateMyFilesAuthSettings();
                 } catch (IOException | JSONException e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,activity);
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
                     e.printStackTrace();
                 }
-            } else if(approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)){
+            } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)) {
                 try {
-                    ((Settings)activity).updateMemoryManagerAuthSettings();
+                    ((Settings) activity).updateMemoryManagerAuthSettings();
                 } catch (IOException | JSONException e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,activity);
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
                     e.printStackTrace();
                 }
             }
             //add text
-           // System.out.println("No lock screen");
-        }else{
+            // System.out.println("No lock screen");
+        } else {
             Intent intent = mKeyguardManager.createConfirmDeviceCredentialIntent(null, null);
             if (intent != null) {
                 activity.startActivityForResult(intent, REQUEST_CODE_CONFIRM_DEVICE_CREDENTIALS);
@@ -166,11 +157,8 @@ public class PhoneAuthenticationHelper {
 
     }
 
- 
 
-
-
-    public void authenticate( ){
+    public void authenticate() {
         BiometricManager biometricManager = BiometricManager.from(activity);
 
         switch (biometricManager.canAuthenticate()) {
@@ -183,7 +171,7 @@ public class PhoneAuthenticationHelper {
                 authenticateUsingPassword();
                 break;
             case BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE:
-                System.out.println("MY_APP_TAG "+" Biometric features are currently unavailable.");
+                System.out.println("MY_APP_TAG " + " Biometric features are currently unavailable.");
                 System.out.println("Biometric features are currently unavailable.");
                 authenticateUsingPassword();
                 break;

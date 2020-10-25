@@ -30,11 +30,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.facebook.drawee.backends.pipeline.Fresco;
 import com.facebook.drawee.view.SimpleDraweeView;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.FileUtils;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.ImageUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
@@ -42,7 +40,6 @@ import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import org.json.JSONException;
 
 import java.io.IOException;
-import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 
 public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackListItemViewHolder> {
@@ -52,8 +49,7 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
     private final OnAddButtonClickedListener onAddButtonClickedListener;
     private int maxNumberOfStickersInARow;
     private int minMarginBetweenImages;
-     Context context;
-
+    Context context;
 
 
     StickerPackListAdapter(@NonNull List<StickerPack> stickerPacks, @NonNull OnAddButtonClickedListener onAddButtonClickedListener) {
@@ -100,10 +96,10 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
             try {
 
                 final SimpleDraweeView rowImage = (SimpleDraweeView) LayoutInflater.from(context).inflate(R.layout.sg_sticker_packs_list_image_item, viewHolder.imageRowView, false);
-              //  Log.d("URI_PATH", "Setting URI from "+ StickerPackLoader.getStickerAssetUri(pack.identifier, pack.getStickers().get(i).imageFileName).getPath());
+                //  Log.d("URI_PATH", "Setting URI from "+ StickerPackLoader.getStickerAssetUri(pack.identifier, pack.getStickers().get(i).imageFileName).getPath());
 
                 rowImage.setImageURI(StickerPackLoader.getStickerAssetUri(pack.identifier, pack.getStickers().get(i).imageFileName));
-               // rowImage.setImageURI(StickerPackLoader.getStickerAssetUri(pack.identifier, "1abcd.webp"));
+                // rowImage.setImageURI(StickerPackLoader.getStickerAssetUri(pack.identifier, "1abcd.webp"));
                 //rowImage.setImageURI(ImageUtils.getStickerImageAsset(pack.identifier, pack.getStickers().get(i).imageFileName));
                 final LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) rowImage.getLayoutParams();
                 final int marginBetweenImages = minMarginBetweenImages - lp.leftMargin - lp.rightMargin;
@@ -115,21 +111,18 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
 
 
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
 
                 e.printStackTrace();
             }
         }
-        setAddButtonAppearance(viewHolder.addButton, pack ,viewHolder.add_to_whatsapp_button_bg,viewHolder.add_to_whatsapp_button_TV);
+        setAddButtonAppearance(viewHolder.addButton, pack, viewHolder.add_to_whatsapp_button_bg, viewHolder.add_to_whatsapp_button_TV);
 
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
 
         viewHolder.container.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View view) {
-
-
-
 
 
                 builder.setTitle("Delete sticker pack");
@@ -139,12 +132,12 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
                     public void onClick(DialogInterface dialog, int which) {
                         // Do nothing but close the dialog
 
-                        Toast.makeText(context,"Sticker pack deleted ",Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Sticker pack deleted ", Toast.LENGTH_SHORT).show();
                         try {
                             JSON_Engine.deleteStickerPack(pack.identifier);
-                            ((StickerPackListActivity)context).updateStickerList();
+                            ((StickerPackListActivity) context).updateStickerList();
                         } catch (JSONException | IOException e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                             e.printStackTrace();
                         }
 

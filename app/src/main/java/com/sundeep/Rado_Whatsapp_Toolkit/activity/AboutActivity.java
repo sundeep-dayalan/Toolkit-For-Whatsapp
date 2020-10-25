@@ -28,11 +28,10 @@ public class AboutActivity extends AppCompatActivity {
 
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        Toolbar toolbar =  findViewById(R.id.toolbarabout);
+        Toolbar toolbar = findViewById(R.id.toolbarabout);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowHomeEnabled(true);
-
 
 
         mPlusOneButton = (PlusOneButton) findViewById(R.id.plus_one_button);
@@ -43,8 +42,8 @@ public class AboutActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                Intent i = new Intent(AboutActivity.this,LicenseActivity.class);
-                i.putExtra("lib","glide");
+                Intent i = new Intent(AboutActivity.this, LicenseActivity.class);
+                i.putExtra("lib", "glide");
                 startActivity(i);
 
             }
@@ -56,13 +55,12 @@ public class AboutActivity extends AppCompatActivity {
             public void onClick(View v) {
 
 
-                Intent i = new Intent(AboutActivity.this,LicenseActivity.class);
-                i.putExtra("lib","photoview");
+                Intent i = new Intent(AboutActivity.this, LicenseActivity.class);
+                i.putExtra("lib", "photoview");
                 startActivity(i);
 
             }
         });
-
 
 
     }
@@ -70,7 +68,7 @@ public class AboutActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        mPlusOneButton.initialize("https://play.google.com/store/apps/details?id="+getApplicationContext().getPackageName(), PLUS_ONE_REQUEST_CODE);
+        mPlusOneButton.initialize("https://play.google.com/store/apps/details?id=" + getApplicationContext().getPackageName(), PLUS_ONE_REQUEST_CODE);
 
 
     }

@@ -22,7 +22,8 @@ public class StoryModel implements Parcelable {
         this.id = id;
     }
 
-    public StoryModel(){}
+    public StoryModel() {
+    }
 
 
     protected StoryModel(Parcel in) {
@@ -54,7 +55,7 @@ public class StoryModel implements Parcelable {
         parcel.writeString(filePath);
         parcel.writeString(fileName);
         parcel.writeInt(type);
-        parcel.writeByte((byte)(isSaved ? 1 : 0));
+        parcel.writeByte((byte) (isSaved ? 1 : 0));
     }
 
 

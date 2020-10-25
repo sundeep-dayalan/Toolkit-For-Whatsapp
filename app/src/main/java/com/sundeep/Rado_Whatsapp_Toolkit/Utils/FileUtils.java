@@ -1,57 +1,53 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Utils;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.File;
 
-import okhttp3.internal.Internal;
-
 public class FileUtils {
 
 
-    public void initializeAppFolders(){
+    public void initializeAppFolders() {
 
-        createOrCheck_fileAvailability(Constants.COMPANY_ROOT_DIRECTORY,true);
-        createOrCheck_fileAvailability(Constants.ROOT_DIRECTORY,true);
-        createOrCheck_fileAvailability(Constants.COMPANY_TEMP_DIRECTORY,true);
+        createOrCheck_fileAvailability(Constants.COMPANY_ROOT_DIRECTORY, true);
+        createOrCheck_fileAvailability(Constants.ROOT_DIRECTORY, true);
+        createOrCheck_fileAvailability(Constants.COMPANY_TEMP_DIRECTORY, true);
         //createOrCheck_fileAvailability(Constants.ROOT_TEMP_DIRECTORY,true);
-        createOrCheck_fileAvailability(Constants.ERRORLOGS_ROOT,true);
-        createOrCheck_fileAvailability(Constants.ERRORLOGS_ROOT_DIRECTORY,true);
-        createOrCheck_fileAvailability(Constants.TEMP_DIRECTORY_PATH,true);
-        createOrCheck_fileAvailability(Constants.WHATSAPPSTATUS_DIRECTORY_PATH,true);
-        createOrCheck_fileAvailability(Constants.STICKERS_DIRECTORY_PATH,true);
-        createOrCheck_fileAvailability(Constants.STICKERS_DATABASE_FILE_LOCATION,true);
-      //  createOrCheck_fileAvailability(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME,false);
-        createOrCheck_fileAvailability(Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION,true);
+        createOrCheck_fileAvailability(Constants.ERRORLOGS_ROOT, true);
+        createOrCheck_fileAvailability(Constants.ERRORLOGS_ROOT_DIRECTORY, true);
+        createOrCheck_fileAvailability(Constants.TEMP_DIRECTORY_PATH, true);
+        createOrCheck_fileAvailability(Constants.WHATSAPPSTATUS_DIRECTORY_PATH, true);
+        createOrCheck_fileAvailability(Constants.STICKERS_DIRECTORY_PATH, true);
+        createOrCheck_fileAvailability(Constants.STICKERS_DATABASE_FILE_LOCATION, true);
+        //  createOrCheck_fileAvailability(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME,false);
+        createOrCheck_fileAvailability(Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION, true);
         //createOrCheck_fileAvailability(Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION + Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME,false);
-        createOrCheck_fileAvailability(Constants.INSTADOWNLOADER_FILES_PATH,true);
-        createOrCheck_fileAvailability(Constants.INSTADOWNLOADER_STORIES_FILES_PATH,true);
-        createOrCheck_fileAvailability(Constants.INSTADOWNLOADER_PROPIC_FILES_PATH,true);
-        createOrCheck_fileAvailability(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE,true);
-        createOrCheck_fileAvailability(Constants.PHOTOEDITOR_FILES_STORAGE_PATH,true);
-        createOrCheck_fileAvailability(Constants.DP_EDITOR_FILES_PATH,true);
-        createOrCheck_fileAvailability(Constants.FREEHANDCROP_OUTPUT_TEMP,true);
-        createOrCheck_fileAvailability(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION,true);
-        createOrCheck_fileAvailability(Constants.BROADCASTER_FILES_PATH,true);
+        createOrCheck_fileAvailability(Constants.INSTADOWNLOADER_FILES_PATH, true);
+        createOrCheck_fileAvailability(Constants.INSTADOWNLOADER_STORIES_FILES_PATH, true);
+        createOrCheck_fileAvailability(Constants.INSTADOWNLOADER_PROPIC_FILES_PATH, true);
+        createOrCheck_fileAvailability(Constants.PHOTOEDITOR_STICKERS_TEMP_STORAGE, true);
+        createOrCheck_fileAvailability(Constants.PHOTOEDITOR_FILES_STORAGE_PATH, true);
+        createOrCheck_fileAvailability(Constants.DP_EDITOR_FILES_PATH, true);
+        createOrCheck_fileAvailability(Constants.FREEHANDCROP_OUTPUT_TEMP, true);
+        createOrCheck_fileAvailability(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION, true);
+        createOrCheck_fileAvailability(Constants.BROADCASTER_FILES_PATH, true);
         //createOrCheck_fileAvailability(Constants.BROADCASTER_MESSAGE_ICON_FILE_PATH,true);
-        createOrCheck_fileAvailability(Constants.APP_SETTINGS_RECORDS_JSON_FILE_PATH,true);
-        createOrCheck_fileAvailability(Constants.VIDEOTRIMMER_FILES_DIRECTORY_PATH,true);
-        createOrCheck_fileAvailability(Constants.VIDEOTRIMMER_TEMP_FILES_DIRECTORY_PATH,true);
-
+        createOrCheck_fileAvailability(Constants.APP_SETTINGS_RECORDS_JSON_FILE_PATH, true);
+        createOrCheck_fileAvailability(Constants.VIDEOTRIMMER_FILES_DIRECTORY_PATH, true);
+        createOrCheck_fileAvailability(Constants.VIDEOTRIMMER_TEMP_FILES_DIRECTORY_PATH, true);
 
 
     }
 
-    public void createOrCheck_fileAvailability(String path,Boolean isDirectory) {
+    public void createOrCheck_fileAvailability(String path, Boolean isDirectory) {
 
         try {
-            File fileOrFolder=new File(path);
+            File fileOrFolder = new File(path);
 
-            if( ! fileOrFolder.exists()){
+            if (!fileOrFolder.exists()) {
 
-                if(isDirectory){
+                if (isDirectory) {
 
                     try {
                         fileOrFolder.mkdir();
@@ -59,8 +55,7 @@ public class FileUtils {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                         e.printStackTrace();
                     }
-                }
-                else{
+                } else {
                     try {
                         fileOrFolder.createNewFile();
                     } catch (Exception e) {

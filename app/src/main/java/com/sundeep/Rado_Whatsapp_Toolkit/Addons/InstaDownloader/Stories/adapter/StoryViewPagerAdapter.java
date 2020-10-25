@@ -20,18 +20,18 @@ public class StoryViewPagerAdapter extends FragmentStatePagerAdapter {
     private List<StoryModel> modelList;
     private List<String> list;
     private Boolean isFromNet;
-    private Boolean isDownloadPostImage,isAlreadyDownloaded,isFromDownloadScreen;
+    private Boolean isDownloadPostImage, isAlreadyDownloaded, isFromDownloadScreen;
 
     public StoryViewPagerAdapter(FragmentManager fm, List<StoryModel> models, Boolean isFromNet, List<String> list, Boolean isDownloadPostImage,
-                                 boolean isAlreadyDownloaded, boolean isFromDownloadScreen){
+                                 boolean isAlreadyDownloaded, boolean isFromDownloadScreen) {
         super(fm);
 
         this.modelList = models;
         this.isFromNet = isFromNet;
         this.list = list;
         this.isDownloadPostImage = isDownloadPostImage;
-        this.isAlreadyDownloaded=isAlreadyDownloaded;
-        this.isFromDownloadScreen =isFromDownloadScreen;
+        this.isAlreadyDownloaded = isAlreadyDownloaded;
+        this.isFromDownloadScreen = isFromDownloadScreen;
 
     }
 
@@ -39,7 +39,7 @@ public class StoryViewPagerAdapter extends FragmentStatePagerAdapter {
     public Fragment getItem(int position) {
         StoryFragment storyFragment;
 
-        if(isFromNet){
+        if (isFromNet) {
             storyFragment = StoryFragment.newInstance(true);
             String url = list.get(position);
             storyFragment.getStories(url);
@@ -59,10 +59,9 @@ public class StoryViewPagerAdapter extends FragmentStatePagerAdapter {
     }
 
 
-
     @Override
     public int getCount() {
-        if(!isFromNet)
+        if (!isFromNet)
             return modelList.size();
         else
             return list.size();
@@ -88,8 +87,6 @@ public class StoryViewPagerAdapter extends FragmentStatePagerAdapter {
     public void destroyItem(ViewGroup container, int position, Object object) {
         super.destroyItem(container, position, object);
     }
-
-
 
 
 }

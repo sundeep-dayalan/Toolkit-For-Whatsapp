@@ -42,19 +42,19 @@ public class CropGalleryActivity extends AppCompatActivity implements CropIwaRes
         setContentView(R.layout.crp_activity_crop_gallery);
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 //        ***** My Code ******
-        addNewImageButton=(Button) findViewById(R.id.AddNewImage);
+        addNewImageButton = (Button) findViewById(R.id.AddNewImage);
 
         addNewImageButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Log.d("ClickButton","Success");
+                Log.d("ClickButton", "Success");
                 startGalleryApp();
             }
         });
     }
 
 
-// ***** Clone Code Start *****//
+    // ***** Clone Code Start *****//
     @SuppressLint("NewApi")
     private void startGalleryApp() {
         if (Permissions.isGranted(CropGalleryActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
@@ -93,7 +93,7 @@ public class CropGalleryActivity extends AppCompatActivity implements CropIwaRes
     }
 
     private void startCropActivity(Uri uri) {
-        startActivity(CropActivity.callingIntent(getApplicationContext(),uri));
+        startActivity(CropActivity.callingIntent(getApplicationContext(), uri));
 
 //        dismiss();
     }
@@ -103,7 +103,7 @@ public class CropGalleryActivity extends AppCompatActivity implements CropIwaRes
     @Override
     public void onCropSuccess(Uri croppedUri) {
         cropGalleryAdapter.addImage(croppedUri);
-        Log.d("Received123","Rec");
+        Log.d("Received123", "Rec");
     }
 
 

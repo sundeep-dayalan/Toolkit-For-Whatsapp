@@ -244,7 +244,7 @@ class MultiTouchListener implements OnTouchListener {
 
         void onLongClick();
 
-        void  onDoubleTap();
+        void onDoubleTap();
     }
 
     void setOnGestureControl(OnGestureControl onGestureControl) {

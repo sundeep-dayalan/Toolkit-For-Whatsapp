@@ -60,8 +60,8 @@ public class BitmapTransform {
         return Bitmap.createBitmap(source, firstX, firstY, lastX - firstX, lastY - firstY);
     }
 
-    public static Bitmap addBorder(Bitmap source,int borderSize){
-        Bitmap borderBitmap=resizeBitmap(source,source.getWidth()+borderSize,source.getHeight()+borderSize);
+    public static Bitmap addBorder(Bitmap source, int borderSize) {
+        Bitmap borderBitmap = resizeBitmap(source, source.getWidth() + borderSize, source.getHeight() + borderSize);
         //Bitmap tempBitmap=resizeBitmap(source,source.getWidth(),source.getHeight());
         Paint paint = new Paint();
         Paint p = new Paint();
@@ -101,7 +101,7 @@ public class BitmapTransform {
         return bmpWithBorder;
     }
 
-    public static Bitmap addBackgroundNew(Bitmap originalBitmap,int strokeWidth){
+    public static Bitmap addBackgroundNew(Bitmap originalBitmap, int strokeWidth) {
         Bitmap newStrokedBitmap = Bitmap.createBitmap(originalBitmap.getWidth() + 2 * strokeWidth, originalBitmap.getHeight() + 2 * strokeWidth, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(newStrokedBitmap);
         float scaleX = (originalBitmap.getWidth() + 2.0f * strokeWidth) / originalBitmap.getWidth();
@@ -140,36 +140,36 @@ public class BitmapTransform {
 
         final Bitmap ret = Bitmap.createBitmap(dstWidth, dstHeight, Bitmap.Config.ARGB_8888);
         final Canvas retCanvas = new Canvas(ret);
-        retCanvas.drawBitmap(mask, 0,  0, paint);
+        retCanvas.drawBitmap(mask, 0, 0, paint);
         retCanvas.drawBitmap(bm, scaleToFit, null);
         mask.recycle();
         return ret;
     }
 
-    public static Bitmap addBorderCustom(Bitmap source,int borderSize,int StickerOutline_r,int StickerOutline_g,int StickerOutline_b){
-        int size=source.getWidth()>source.getHeight()?source.getWidth():source.getHeight();
-        borderSize=(int)(((float)size/350)*borderSize);
+    public static Bitmap addBorderCustom(Bitmap source, int borderSize, int StickerOutline_r, int StickerOutline_g, int StickerOutline_b) {
+        int size = source.getWidth() > source.getHeight() ? source.getWidth() : source.getHeight();
+        borderSize = (int) (((float) size / 350) * borderSize);
 
-        int color=Color.argb(255, StickerOutline_r, StickerOutline_g, StickerOutline_b);
+        int color = Color.argb(255, StickerOutline_r, StickerOutline_g, StickerOutline_b);
         //int color=Color.parseColor(hexColor);
-        Bitmap resultBitmap = Bitmap.createBitmap(source.getWidth()+(2*borderSize), source.getHeight()+(2*borderSize), Bitmap.Config.ARGB_8888);
+        Bitmap resultBitmap = Bitmap.createBitmap(source.getWidth() + (2 * borderSize), source.getHeight() + (2 * borderSize), Bitmap.Config.ARGB_8888);
 
-        System.out.println(" abcdef"+borderSize+" "+source.getWidth()+" "+source.getHeight()+" "+resultBitmap.getWidth()+" "+resultBitmap.getHeight());
-        Canvas canvas=new Canvas();
+        System.out.println(" abcdef" + borderSize + " " + source.getWidth() + " " + source.getHeight() + " " + resultBitmap.getWidth() + " " + resultBitmap.getHeight());
+        Canvas canvas = new Canvas();
         canvas.setBitmap(resultBitmap);
-        Paint paint=new Paint();
+        Paint paint = new Paint();
         paint.setAntiAlias(true);
         //canvas.drawBitmap(source,5,5,paint);
         Bitmap colorBitmap = Bitmap.createBitmap(source);
-        Canvas colorCanvas=new Canvas(colorBitmap);
+        Canvas colorCanvas = new Canvas(colorBitmap);
         colorCanvas.drawColor(color);
-        Paint colorPaint=new Paint();
+        Paint colorPaint = new Paint();
         colorPaint.setAntiAlias(true);
         colorPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        colorCanvas.drawBitmap(source,0,0,colorPaint);
+        colorCanvas.drawBitmap(source, 0, 0, colorPaint);
 
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_OVER));
-        for(int i=0;i<borderSize;i++){
+        for (int i = 0; i < borderSize; i++) {
 //            canvas.drawBitmap(colorBitmap,i,borderSize,paint);
 //            canvas.drawBitmap(colorBitmap,borderSize,i,paint);
 //            canvas.drawBitmap(colorBitmap,borderSize+i,borderSize,paint);
@@ -178,21 +178,21 @@ public class BitmapTransform {
 
 //            canvas.drawBitmap(colorBitmap,i,(2*borderSize-i),paint);
 //            canvas.drawBitmap(colorBitmap,(2*borderSize-i),i,paint);
-            canvas.drawBitmap(colorBitmap,0,i,paint);
-            canvas.drawBitmap(colorBitmap,i,0,paint);
-            canvas.drawBitmap(colorBitmap,0,borderSize+i,paint);
-            canvas.drawBitmap(colorBitmap,i,2*borderSize,paint);
-            canvas.drawBitmap(colorBitmap,borderSize+i,0,paint);
-            canvas.drawBitmap(colorBitmap,2*borderSize,i,paint);
+            canvas.drawBitmap(colorBitmap, 0, i, paint);
+            canvas.drawBitmap(colorBitmap, i, 0, paint);
+            canvas.drawBitmap(colorBitmap, 0, borderSize + i, paint);
+            canvas.drawBitmap(colorBitmap, i, 2 * borderSize, paint);
+            canvas.drawBitmap(colorBitmap, borderSize + i, 0, paint);
+            canvas.drawBitmap(colorBitmap, 2 * borderSize, i, paint);
 
-            canvas.drawBitmap(colorBitmap,2*borderSize,borderSize+i,paint);
-            canvas.drawBitmap(colorBitmap,borderSize+i,2*borderSize,paint);
+            canvas.drawBitmap(colorBitmap, 2 * borderSize, borderSize + i, paint);
+            canvas.drawBitmap(colorBitmap, borderSize + i, 2 * borderSize, paint);
 //            canvas.drawBitmap(colorBitmap,(2*borderSize-i),(2*borderSize-i),paint);
 
 //            canvas.drawBitmap(colorBitmap,i,(2*borderSize-i),paint);
 //            canvas.drawBitmap(colorBitmap,  i,i,paint);
         }
-        canvas.drawBitmap(source,borderSize,borderSize,paint);
+        canvas.drawBitmap(source, borderSize, borderSize, paint);
 
 //        for(int i=0;i<resultBitmap.getWidth();i++){
 //            for(int j=0;j<resultBitmap.getHeight();j++){

@@ -150,11 +150,11 @@ class StickerPackValidator {
 //                    throw new IllegalStateException("sticker should be a static image, no animated sticker support at the moment, sticker pack identifier:" + identifier + ", filename:" + fileName);
 //                }
             } catch (IllegalArgumentException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 throw new IllegalStateException("Error parsing webp image, sticker pack identifier:" + identifier + ", filename:" + fileName, e);
             }
         } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             throw new IllegalStateException("cannot open sticker file: sticker pack identifier:" + identifier + ", filename:" + fileName, e);
         }
     }
@@ -190,7 +190,7 @@ class StickerPackValidator {
                 return true;
             }
         } catch (MalformedURLException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             Log.e("StickerPackValidator", "url: " + urlString + " is malformed");
             throw new IllegalStateException("url: " + urlString + " is malformed");
         }

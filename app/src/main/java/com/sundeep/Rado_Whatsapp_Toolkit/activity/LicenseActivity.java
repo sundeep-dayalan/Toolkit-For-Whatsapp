@@ -14,12 +14,6 @@ import com.sundeep.Rado_Whatsapp_Toolkit.R;
 public class LicenseActivity extends AppCompatActivity {
 
 
-
-
-
-
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,7 +22,7 @@ public class LicenseActivity extends AppCompatActivity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
 
-         String glideLicense = "License for everything not in third_party and not otherwise marked:\n" +
+        String glideLicense = "License for everything not in third_party and not otherwise marked:\n" +
                 "\n" +
                 "Copyright 2014 Google, Inc. All rights reserved.\n" +
                 "\n" +
@@ -124,7 +118,7 @@ public class LicenseActivity extends AppCompatActivity {
                 "that this copyright notice remain intact.";
 
 
-         String photoviewlicense = "   Apache License\n" +
+        String photoviewlicense = "   Apache License\n" +
                 "                           Version 2.0, January 2004\n" +
                 "                        http://www.apache.org/licenses/\n" +
                 "\n" +
@@ -326,7 +320,7 @@ public class LicenseActivity extends AppCompatActivity {
                 "   See the License for the specific language governing permissions and\n" +
                 "   limitations under the License.";
 
-        Toolbar toolbar =  findViewById(R.id.toolbarlicense);
+        Toolbar toolbar = findViewById(R.id.toolbarlicense);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowHomeEnabled(true);
@@ -334,11 +328,11 @@ public class LicenseActivity extends AppCompatActivity {
         String whione = getIntent().getExtras().getString("lib");
         TextView textView = findViewById(R.id.license);
 
-        if(whione.equals("glide")){
+        if (whione.equals("glide")) {
 
             textView.setText(glideLicense);
 
-        }else{
+        } else {
 
             textView.setText(photoviewlicense);
 
@@ -346,7 +340,6 @@ public class LicenseActivity extends AppCompatActivity {
 
 
     }
-
 
 
     @Override

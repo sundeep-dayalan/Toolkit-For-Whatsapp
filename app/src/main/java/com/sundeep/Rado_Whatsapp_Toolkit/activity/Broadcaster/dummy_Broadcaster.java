@@ -21,7 +21,7 @@ import java.util.ArrayList;
 public class dummy_Broadcaster extends AppCompatActivity {
 
     public String BROADCASTER_ID;
-    boolean isAllFilesSaved=true;
+    boolean isAllFilesSaved = true;
     private ArrayList<Uri> FILES = new ArrayList<>();
     private static final int FILES_PICK_REQUEST = 53;
 
@@ -37,9 +37,8 @@ public class dummy_Broadcaster extends AppCompatActivity {
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 
-        image=findViewById(R.id.image);
-        count=findViewById(R.id.count);
-
+        image = findViewById(R.id.image);
+        count = findViewById(R.id.count);
 
 
 //        try {
@@ -52,10 +51,10 @@ public class dummy_Broadcaster extends AppCompatActivity {
 //            e.printStackTrace();
 //        }
 
-       // image.setImageURI(Uri.parse("content://com.android.providers.downloads.documents/document/2619"));
+        // image.setImageURI(Uri.parse("content://com.android.providers.downloads.documents/document/2619"));
 
-         Intent intent = getIntent();
-         BROADCASTER_ID = intent.getStringExtra("broadcaster_id");
+        Intent intent = getIntent();
+        BROADCASTER_ID = intent.getStringExtra("broadcaster_id");
 
 //        isAllFilesSaved = intent.getBooleanExtra("status",true);
 //
@@ -63,15 +62,14 @@ public class dummy_Broadcaster extends AppCompatActivity {
 //            Toast.makeText(getApplicationContext(),"Failed to save.\nLarge file size!",Toast.LENGTH_LONG).show();
 //        }
 
-         System.out.println("Received ID: "+BROADCASTER_ID);
+        System.out.println("Received ID: " + BROADCASTER_ID);
 
         JSONObject resultObject = null;
-        try{
-            resultObject=Broadcaster_JSON.getBroadcastDetailsObject(BROADCASTER_ID);
-            JSONArray arr=resultObject.getJSONArray("localFilePaths");
-            count.setText(arr.length()+"");
-        }
-        catch (Exception e) {
+        try {
+            resultObject = Broadcaster_JSON.getBroadcastDetailsObject(BROADCASTER_ID);
+            JSONArray arr = resultObject.getJSONArray("localFilePaths");
+            count.setText(arr.length() + "");
+        } catch (Exception e) {
             e.printStackTrace();
         }
 
@@ -80,14 +78,12 @@ public class dummy_Broadcaster extends AppCompatActivity {
     public void open(View view) {
 
 
-
         //*****************  REPLACE  ********************************************
         JSONObject resultObject = null;
 
-        try{
-            resultObject=Broadcaster_JSON.getBroadcastDetailsObject(BROADCASTER_ID);
-        }
-        catch (Exception e) {
+        try {
+            resultObject = Broadcaster_JSON.getBroadcastDetailsObject(BROADCASTER_ID);
+        } catch (Exception e) {
             e.printStackTrace();
         }
         //************************************************************************
@@ -104,7 +100,7 @@ public class dummy_Broadcaster extends AppCompatActivity {
 
     public void pick(View view) {
 
-        try{
+        try {
 
             Intent intent = new Intent();
             intent.setType("*/*");
@@ -112,9 +108,7 @@ public class dummy_Broadcaster extends AppCompatActivity {
             intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
             startActivityForResult(Intent.createChooser(intent, "Add Media"), FILES_PICK_REQUEST);
 
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
@@ -125,30 +119,27 @@ public class dummy_Broadcaster extends AppCompatActivity {
 
         if (resultCode == RESULT_OK) {
 
-            Log.d("FILE PICK SUCCESS", "result "+requestCode);
+            Log.d("FILE PICK SUCCESS", "result " + requestCode);
 
-            if(requestCode == FILES_PICK_REQUEST)
-            {
+            if (requestCode == FILES_PICK_REQUEST) {
 
                 Log.d("FILES RECEVED", "");
 
                 try {
-                    if(data.getClipData()!=null)
-                    {
-                        int count=data.getClipData().getItemCount();
+                    if (data.getClipData() != null) {
+                        int count = data.getClipData().getItemCount();
 
-                        Log.d("RECEIVED MULTIPLE FILES", ""+count+" files");
+                        Log.d("RECEIVED MULTIPLE FILES", "" + count + " files");
 
                         FILES.clear();
 
-                        for(int i=0;i<count;i++)
-                        {
+                        for (int i = 0; i < count; i++) {
 
                             FILES.add(data.getClipData().getItemAt(i).getUri());
-                           // Log.d("Added FIle Type (Main)", ""+getMimeType(getApplicationContext(),data.getClipData().getItemAt(i).getUri()));
+                            // Log.d("Added FIle Type (Main)", ""+getMimeType(getApplicationContext(),data.getClipData().getItemAt(i).getUri()));
                         }
 
-                        Log.d("Added MULTIPLE FILES", ""+FILES.size()+" files"+FILES);
+                        Log.d("Added MULTIPLE FILES", "" + FILES.size() + " files" + FILES);
 
 
                         Intent intent = new Intent(getApplicationContext(), Broadcast_Viewer.class);
@@ -160,8 +151,7 @@ public class dummy_Broadcaster extends AppCompatActivity {
                         startActivity(intent);
 
 
-                    }
-                    else {
+                    } else {
                         Log.d("RECEIVED SINGLE FILE", "");
                         FILES.clear();
                         FILES.add(data.getData());
@@ -183,10 +173,8 @@ public class dummy_Broadcaster extends AppCompatActivity {
             }
 
 
-
-        }
-        else {
-            Log.d("NOT PICKED", "result code "+requestCode);
+        } else {
+            Log.d("NOT PICKED", "result code " + requestCode);
         }
     }
 

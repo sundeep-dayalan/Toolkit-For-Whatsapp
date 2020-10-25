@@ -1,7 +1,6 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.Bottom_Fragment;
 
 
-
 import android.content.DialogInterface;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -22,9 +21,9 @@ import com.sundeep.Rado_Whatsapp_Toolkit.activity.ViewFiles_GridView;
 public class sort_viewfiles extends BottomSheetDialogFragment {
 
     ListView list;
-    TextView desc,head;
-    RelativeLayout newest,oldest;
-    Typeface customFont_B,customFont_L;
+    TextView desc, head;
+    RelativeLayout newest, oldest;
+    Typeface customFont_B, customFont_L;
 
     public sort_viewfiles() {
         // Required empty public constructor
@@ -39,19 +38,19 @@ public class sort_viewfiles extends BottomSheetDialogFragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                  Bundle savedInstanceState) {
+                             Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.activity_sort_viewfiles, container, false);
-        View layoutOutView=v;
+        View layoutOutView = v;
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(v.getContext()));
 
-        list=v.findViewById(R.id.list);
-        desc=v.findViewById(R.id.desc);
-        head=v.findViewById(R.id.head);
-        newest=v.findViewById(R.id.newest);
-        oldest=v.findViewById(R.id.oldest);
+        list = v.findViewById(R.id.list);
+        desc = v.findViewById(R.id.desc);
+        head = v.findViewById(R.id.head);
+        newest = v.findViewById(R.id.newest);
+        oldest = v.findViewById(R.id.oldest);
         customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/GOTHICB.TTF");
-        customFont_L= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_L = Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
         head.setTypeface(customFont_L);
         desc.setTypeface(customFont_L);
 
@@ -59,18 +58,16 @@ public class sort_viewfiles extends BottomSheetDialogFragment {
 //                "2020",
 //        };
 
-        String years[]=((ViewFiles_GridView)getContext()).availableYears.toArray(new String[((ViewFiles_GridView)getContext()).availableYears.size()]);
+        String years[] = ((ViewFiles_GridView) getContext()).availableYears.toArray(new String[((ViewFiles_GridView) getContext()).availableYears.size()]);
 
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(v.getContext(),
                 android.R.layout.simple_list_item_1, android.R.id.text1, years);
         list.setAdapter(adapter);
 
-        if(years.length==1)
-        {
+        if (years.length == 1) {
             list.setVisibility(View.GONE);
             desc.setVisibility(View.GONE);
         }
-
 
 
         list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -83,7 +80,7 @@ public class sort_viewfiles extends BottomSheetDialogFragment {
                 int itemPosition = position;
 
                 // ListView Clicked item value
-                String  itemValue    = (String) list.getItemAtPosition(position);
+                String itemValue = (String) list.getItemAtPosition(position);
 
                 // Show Alert
 //                Toast.makeText(v.getContext(),
@@ -91,10 +88,10 @@ public class sort_viewfiles extends BottomSheetDialogFragment {
 //                        .show();
 
 
-                ((ViewFiles_GridView)getContext()).yearSort=true;
-                ((ViewFiles_GridView)getContext()).searchYear=itemValue;
-                ((ViewFiles_GridView)getContext()).getDirFiles();
-                ((ViewFiles_GridView)getContext()).cancel();
+                ((ViewFiles_GridView) getContext()).yearSort = true;
+                ((ViewFiles_GridView) getContext()).searchYear = itemValue;
+                ((ViewFiles_GridView) getContext()).getDirFiles();
+                ((ViewFiles_GridView) getContext()).cancel();
 
             }
 
@@ -103,20 +100,20 @@ public class sort_viewfiles extends BottomSheetDialogFragment {
         newest.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                ((ViewFiles_GridView)getContext()).newestOnTop=true;
-                ((ViewFiles_GridView)getContext()).yearSort=false;
-                ((ViewFiles_GridView)getContext()).getDirFiles();
-                ((ViewFiles_GridView)getContext()).cancel();
+                ((ViewFiles_GridView) getContext()).newestOnTop = true;
+                ((ViewFiles_GridView) getContext()).yearSort = false;
+                ((ViewFiles_GridView) getContext()).getDirFiles();
+                ((ViewFiles_GridView) getContext()).cancel();
             }
         });
 
         oldest.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                ((ViewFiles_GridView)getContext()).newestOnTop=false;
-                ((ViewFiles_GridView)getContext()).yearSort=false;
-                ((ViewFiles_GridView)getContext()).getDirFiles();
-                ((ViewFiles_GridView)getContext()).cancel();
+                ((ViewFiles_GridView) getContext()).newestOnTop = false;
+                ((ViewFiles_GridView) getContext()).yearSort = false;
+                ((ViewFiles_GridView) getContext()).getDirFiles();
+                ((ViewFiles_GridView) getContext()).cancel();
 
 
             }

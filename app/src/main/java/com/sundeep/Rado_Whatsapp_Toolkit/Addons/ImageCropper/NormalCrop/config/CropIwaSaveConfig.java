@@ -9,7 +9,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.image.Cr
 
 /**
  * @author Yaroslav Polyakov https://github.com/polyak01
- *         25.02.2017.
+ * 25.02.2017.
  */
 public class CropIwaSaveConfig {
 

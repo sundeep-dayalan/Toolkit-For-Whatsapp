@@ -41,8 +41,8 @@ public class BrushDrawingView extends View {
     private float mBrushEraserSize = DEFAULT_ERASER_SIZE;
     private int mOpacity = DEFAULT_OPACITY;
 
-    public  final Stack<LinePath> mDrawnPaths = new Stack<>();
-    public  final Stack<LinePath> mRedoPaths = new Stack<>();
+    public final Stack<LinePath> mDrawnPaths = new Stack<>();
+    public final Stack<LinePath> mRedoPaths = new Stack<>();
     private final Paint mDrawPaint = new Paint();
 
     private Canvas mDrawCanvas;
@@ -210,7 +210,7 @@ public class BrushDrawingView extends View {
         }
     }
 
-    public  boolean undo() {
+    public boolean undo() {
         if (!mDrawnPaths.empty()) {
             mRedoPaths.push(mDrawnPaths.pop());
             invalidate();
@@ -233,7 +233,6 @@ public class BrushDrawingView extends View {
 
         return !mRedoPaths.empty();
     }
-
 
 
     private void touchStart(float x, float y) {

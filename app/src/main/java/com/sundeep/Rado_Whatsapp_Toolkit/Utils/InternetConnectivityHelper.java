@@ -11,12 +11,12 @@ public class InternetConnectivityHelper {
 
     Context context;
 
-    public InternetConnectivityHelper(Context context){
-        this.context=context;
+    public InternetConnectivityHelper(Context context) {
+        this.context = context;
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
     }
 
-    public  boolean isOnline() {
+    public boolean isOnline() {
         ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
 
         if (connectivityManager != null) {
@@ -28,7 +28,7 @@ public class InternetConnectivityHelper {
                 } else if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
                     Log.i("Internet", "NetworkCapabilities.TRANSPORT_WIFI");
                     return true;
-                }  else if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)){
+                } else if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
                     Log.i("Internet", "NetworkCapabilities.TRANSPORT_ETHERNET");
                     return true;
                 }

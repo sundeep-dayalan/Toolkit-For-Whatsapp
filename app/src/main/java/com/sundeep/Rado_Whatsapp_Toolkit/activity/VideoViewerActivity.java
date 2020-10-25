@@ -2,6 +2,7 @@ package com.sundeep.Rado_Whatsapp_Toolkit.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.MediaController;
@@ -34,46 +35,41 @@ public class VideoViewerActivity extends AppCompatActivity {
         getWindow().setStatusBarColor(ContextCompat.getColor(VideoViewerActivity.this, R.color.black));// set status background white
 
 
-        try
-        {
-            if(FilesData.getRecentOrSaved().equals("recent")){
+        try {
+            if (FilesData.getRecentOrSaved().equals("recent")) {
 
                 videos = FilesData.getWhatsAppFilesVideos();
 
-            }else{
+            } else {
 
-                videos =  FilesData.getSavedFilesVideos();
+                videos = FilesData.getSavedFilesVideos();
             }
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, this);
 
         }
 
 
-        try{
+        try {
             position = getIntent().getExtras().getInt("position");
-            path= getIntent().getExtras().getString("path");
-        }catch (NullPointerException e){
+            path = getIntent().getExtras().getString("path");
+        } catch (NullPointerException e) {
 
             CrashReport.convertAndWriteExceptionToCrashReport(e, this);
-            Toast.makeText(this,getString(R.string.imageviewer_error),Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.imageviewer_error), Toast.LENGTH_SHORT).show();
         }
 
 
-      final  VideoView vv = findViewById(R.id.videoView);
+        final VideoView vv = findViewById(R.id.videoView);
 
-        if(path.length()<3)
-        {
+        if (path.length() < 3) {
             vv.setVideoPath(videos.get(position).getPath());
-            path=videos.get(position).getPath();
-        }
-        else{
+            path = videos.get(position).getPath();
+        } else {
             vv.setVideoPath(path);
         }
 
-        MediaController mc = new MediaController(this,false);
+        MediaController mc = new MediaController(this, false);
         vv.setMediaController(mc);
         vv.setFitsSystemWindows(true);
         mc.show(0);
@@ -85,14 +81,14 @@ public class VideoViewerActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 // next button clicked
-                if((videos.size()-1) == position){
+                if ((videos.size() - 1) == position) {
                     position = 0;
                     vv.setVideoPath(videos.get(position).getPath());
                     vv.start();
 
-                }else{
-                vv.setVideoPath(videos.get(++position).getPath());
-                vv.start();
+                } else {
+                    vv.setVideoPath(videos.get(++position).getPath());
+                    vv.start();
                 }
 
             }
@@ -101,11 +97,11 @@ public class VideoViewerActivity extends AppCompatActivity {
             public void onClick(View v) {
 
 
-                if(position == 0){
-                    position = videos.size()-1;
+                if (position == 0) {
+                    position = videos.size() - 1;
                     vv.setVideoPath(videos.get(position).getPath());
                     vv.start();
-                }else{
+                } else {
 
                     vv.setVideoPath(videos.get(--position).getPath());
                     vv.start();
@@ -113,20 +109,22 @@ public class VideoViewerActivity extends AppCompatActivity {
                 }
 
             }
-        } );
-
+        });
 
 
         vv.setOnTouchListener(new OnSwipeTouchListener(VideoViewerActivity.this) {
             public void onSwipeTop() {
                 // Toast.makeText(ImageViewerActivity.this, "top", Toast.LENGTH_SHORT).show();
             }
+
             public void onSwipeRight() {
                 // Toast.makeText(ImageViewerActivity.this, "right", Toast.LENGTH_SHORT).show();
             }
+
             public void onSwipeLeft() {
                 // Toast.makeText(ImageViewerActivity.this, "left", Toast.LENGTH_SHORT).show();
             }
+
             public void onSwipeBottom() {
                 // Toast.makeText(ImageViewerActivity.this, "bottom", Toast.LENGTH_SHORT).show();
                 VideoViewerActivity.super.onBackPressed();
@@ -135,42 +133,33 @@ public class VideoViewerActivity extends AppCompatActivity {
         });
 
 
-
-
-
-
     }
 
     @Override
-    public void onBackPressed()
-    {
+    public void onBackPressed() {
         super.onBackPressed();
     }
 
 
     public void saveThisStory(View view) throws IOException {
         try {
-            File file=new File(path);
+            File file = new File(path);
             FileOperations.saveAndRefreshFiles(file);
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, this);
-            Toast.makeText(getApplicationContext(),"Something went wroung",Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "Something went wroung", Toast.LENGTH_SHORT).show();
         }
 
     }
 
     public void shareThisStory(View view) {
         try {
-            File file=new File(path);
-            FileOperations.shareFile(file,VideoViewerActivity.this,'k');
+            File file = new File(path);
+            FileOperations.shareFile(file, VideoViewerActivity.this, 'k');
 
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, this);
-            Toast.makeText(getApplicationContext(),"Something went wroung"+e,Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "Something went wroung" + e, Toast.LENGTH_SHORT).show();
         }
     }
 }

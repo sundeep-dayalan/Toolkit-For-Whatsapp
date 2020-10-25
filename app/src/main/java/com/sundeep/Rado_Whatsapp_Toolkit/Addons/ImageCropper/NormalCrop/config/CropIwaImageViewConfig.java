@@ -54,11 +54,10 @@ public class CropIwaImageViewConfig {
                     config.isImageScaleEnabled()));
             config.setImageInitialPosition(InitialPosition.values()[
                     ta.getInt(R.styleable.CropIwaView_ci_initial_position, 0)]);
-        }
-        catch (Exception e){
+        } catch (Exception e) {
 
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
-        }finally {
+        } finally {
             ta.recycle();
         }
         return config;

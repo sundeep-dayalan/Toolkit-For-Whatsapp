@@ -6,30 +6,269 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".activity.Get_Permission"
-    android:background="@drawable/permission_bg">
+    android:background="#FFFFFF">
+    <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="top"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <ImageView
-        android:id="@+id/logo"
-        android:transitionName="logo"
-        android:layout_width="130dp"
-        android:layout_height="70dp"
-        android:background="@drawable/rado_with_shadow"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="150dp"/>
+
+
+        <TextView
+            android:id="@+id/header_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="PERMISSIONS"
+            android:textColor="#000000"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:id="@+id/placeholder"
+                android:layout_marginTop="20dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:padding="10dp"
+                android:background="@drawable/nav_header_bg">
+
+                <TextView
+                    android:id="@id/logo"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/logo"
+                    android:layout_centerVertical="true"/>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/storage_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <TextView
+                    android:fontFamily="@font/googlesans_regular"
+                    android:id="@+id/mandatory_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="10dp"
+                    android:textColor="#FFFFFF"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:background="@drawable/red_rounded_btn"
+                    android:text="Mandatory Permission"/>
+
+                <RelativeLayout
+                    android:layout_below="@id/mandatory_tv"
+                    android:id="@+id/permissions_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/permisions_head"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/allowAutostart_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:text="Storage Read/Write"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <RelativeLayout
+                        android:id="@+id/allowAutostart_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/button_theme_bg"
+                        android:onClick="allow">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/allowAutostart_Btn_TV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text="@string/allow_str"
+                            android:textColor="#008EB5"
+                            android:textSize="16sp"
+                            app:minTextSize="10sp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/autoStart_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/permissions_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/storagePermissionDescForGetPermissionActivity" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                 android:id="@+id/display_over_apps_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <TextView
+                    android:fontFamily="@font/googlesans_regular"
+                    android:id="@+id/grantlater_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="10dp"
+                    android:textColor="#B2000000"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:background="@drawable/ash_rounded_button"
+                    android:text="Grant when required"/>
+
+                <RelativeLayout
+                    android:layout_below="@id/grantlater_tv"
+                    android:id="@+id/permissions_head_layout2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/permisions_head2"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/allowFloating_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:text="Display over other apps"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <RelativeLayout
+                        android:id="@+id/allowFloating_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/button_theme_bg"
+                        android:onClick="allowDisplayOverApps">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/allowFloating_Btn_TV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text="@string/allow_str"
+                            android:textColor="#008EB5"
+                            android:textSize="16sp"
+                            app:minTextSize="10sp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/floating_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/permissions_head_layout2"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/floatingOverAppsDesc" />
+
+            </RelativeLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
 
     <TextView
-        android:layout_width="140dp"
-        android:layout_height="50dp"
-        android:layout_alignParentBottom="true"
-        android:onClick="allow"
-        android:layout_marginBottom="85dp"
-        android:layout_centerHorizontal="true"/>
-
-    <TextView
+        android:id="@+id/deny"
         android:onClick="deny"
-        android:layout_width="250dp"
-        android:layout_height="30dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Deny and close Toolkit"
+        android:fontFamily="@font/googlesans_regular"
         android:layout_alignParentBottom="true"
+        android:padding="10dp"
+        android:textColor="@color/blueish_theme_dark"
+        android:background="@drawable/search_edit_text_bg"
         android:layout_marginBottom="30dp"
         android:layout_centerHorizontal="true"/>
+
+
+    <TextView
+        android:visibility="visible"
+        android:onClick="next"
+        android:id="@+id/next"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="50dp"
+        android:background="@drawable/blue_rounded_button"
+        android:gravity="center"
+        android:fontFamily="@font/googlesans_regular"
+
+        android:paddingStart="50dp"
+        android:paddingTop="15dp"
+        android:paddingEnd="50dp"
+        android:paddingBottom="15dp"
+        android:text="Start"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+
+        />
+
 </RelativeLayout>

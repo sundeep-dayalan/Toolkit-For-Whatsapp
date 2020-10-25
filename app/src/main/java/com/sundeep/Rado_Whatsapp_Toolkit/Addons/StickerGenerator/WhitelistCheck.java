@@ -42,7 +42,7 @@ class WhitelistCheck {
             boolean smbResult = isStickerPackWhitelistedInWhatsAppSmb(context, identifier);
             return consumerResult && smbResult;
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             return false;
         }
     }

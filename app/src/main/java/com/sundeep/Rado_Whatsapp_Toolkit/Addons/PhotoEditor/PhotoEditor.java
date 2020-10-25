@@ -18,6 +18,7 @@ import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import static android.view.View.GONE;
 
 import androidx.annotation.ColorInt;
@@ -58,13 +59,13 @@ public class PhotoEditor implements BrushViewChangeListener {
     private Typeface mDefaultEmojiTypeface;
     public static Typeface typeFaceStyle;
     public static OutlineTextView textView;
-//    public static ArrayList<String> availableTextStyles=new ArrayList<>();
+    //    public static ArrayList<String> availableTextStyles=new ArrayList<>();
     public static Context typeFaceContext;
     public static FrameLayout frame;
     public static String fontPath;
 
     private static final int imgSrcId = 1;
-    int brushColor=0;
+    int brushColor = 0;
 
 
     public PhotoEditor(Builder builder) {
@@ -79,12 +80,10 @@ public class PhotoEditor implements BrushViewChangeListener {
         this.mDefaultTextTypeface = builder.textTypeface;
         this.mDefaultEmojiTypeface = builder.emojiTypeface;
         mLayoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-       // brushDrawingView.setBrushViewChangeListener(this);
+        // brushDrawingView.setBrushViewChangeListener(this);
         addedViews = new ArrayList<>();
         redoViews = new ArrayList<>();
-        typeFaceContext= builder.context;
-
-
+        typeFaceContext = builder.context;
 
 
 //        availableTextStyles.add("fonts/Bebas-Regular.ttf");
@@ -100,7 +99,6 @@ public class PhotoEditor implements BrushViewChangeListener {
     }
 
 
-
     /**
      * This will add image on {@link PhotoEditorView} which you drag,rotate and scale using pinch
      * if {@link PhotoEditor.Builder#setPinchTextScalable(boolean)} enabled
@@ -108,7 +106,7 @@ public class PhotoEditor implements BrushViewChangeListener {
      * @param desiredImage bitmap image you want to add
      */
     public void addImage(Bitmap desiredImage) {
-        Log.d("PhotoEditor123","12345");
+        Log.d("PhotoEditor123", "12345");
         disableDrawingMode();
         final View imageRootView = getLayout(ViewType.IMAGE);
         final ImageView imageView = imageRootView.findViewById(R.id.imgPhotoEditorImage);
@@ -146,27 +144,27 @@ public class PhotoEditor implements BrushViewChangeListener {
     }
 
     public void addBrushView() {
-        int size=addedViews.size();
-        if(size>0){
-            Object topView=addedViews.get(size-1);
-            if(topView instanceof BrushDrawingView){
-                ((BrushDrawingView)topView).setBrushDrawingMode(true);
-            }else{
-                final BrushDrawingView brushRootView =(BrushDrawingView) getLayout(ViewType.BRUSH);
-                System.out.println("set brush color:"+brushColor);
+        int size = addedViews.size();
+        if (size > 0) {
+            Object topView = addedViews.get(size - 1);
+            if (topView instanceof BrushDrawingView) {
+                ((BrushDrawingView) topView).setBrushDrawingMode(true);
+            } else {
+                final BrushDrawingView brushRootView = (BrushDrawingView) getLayout(ViewType.BRUSH);
+                System.out.println("set brush color:" + brushColor);
                 brushRootView.setBrushColor(brushColor);
                 brushRootView.setBrushDrawingMode(true);
                 brushRootView.setBrushViewChangeListener(this);
-                System.out.println("width123:"+brushRootView.getWidth()+" "+brushRootView.getHeight());
+                System.out.println("width123:" + brushRootView.getWidth() + " " + brushRootView.getHeight());
                 addViewToParent(brushRootView, ViewType.BRUSH);
             }
-        }else{
-            final BrushDrawingView brushRootView =(BrushDrawingView) getLayout(ViewType.BRUSH);
-            System.out.println("set brush color:"+brushColor);
+        } else {
+            final BrushDrawingView brushRootView = (BrushDrawingView) getLayout(ViewType.BRUSH);
+            System.out.println("set brush color:" + brushColor);
             brushRootView.setBrushColor(brushColor);
             brushRootView.setBrushDrawingMode(true);
             brushRootView.setBrushViewChangeListener(this);
-            System.out.println("width123:"+brushRootView.getWidth()+" "+brushRootView.getHeight());
+            System.out.println("width123:" + brushRootView.getWidth() + " " + brushRootView.getHeight());
             addViewToParent(brushRootView, ViewType.BRUSH);
         }
 
@@ -211,20 +209,19 @@ public class PhotoEditor implements BrushViewChangeListener {
         disableDrawingMode();
         final View textRootView = getLayout(ViewType.TEXT);
         final OutlineTextView textInputTv = textRootView.findViewById(R.id.tvPhotoEditorText);
-        textView=textInputTv;
-        if(fontPath!=null)
-        {
-            typeFaceStyle =Typeface.createFromAsset(typeFaceContext.getAssets(), fontPath);
+        textView = textInputTv;
+        if (fontPath != null) {
+            typeFaceStyle = Typeface.createFromAsset(typeFaceContext.getAssets(), fontPath);
             textView.setTypeface(typeFaceStyle);
 
         }
 
 
-       // setCustomText();
+        // setCustomText();
 
         final ImageView imgClose = textRootView.findViewById(R.id.imgPhotoEditorClose);
         final FrameLayout frmBorder = textRootView.findViewById(R.id.frmBorder);
-        frame=frmBorder;
+        frame = frmBorder;
 
         textInputTv.setText(text);
         if (styleBuilder != null)
@@ -235,7 +232,7 @@ public class PhotoEditor implements BrushViewChangeListener {
             @Override
             public void onClick() {
                 EditImageActivity.unHideTextStyle();
-                Toast.makeText(context,"Double tap to edit",Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, "Double tap to edit", Toast.LENGTH_SHORT).show();
                 boolean isBackgroundVisible = frmBorder.getTag() != null && (boolean) frmBorder.getTag();
                 frmBorder.setBackgroundResource(isBackgroundVisible ? 0 : R.drawable.rounded_border_tv);
                 imgClose.setVisibility(isBackgroundVisible ? View.GONE : View.VISIBLE);
@@ -253,8 +250,7 @@ public class PhotoEditor implements BrushViewChangeListener {
             }
 
             @Override
-              public void onDoubleTap()
-            {
+            public void onDoubleTap() {
                 EditImageActivity.unHideTextStyle();
                 String textInput = textInputTv.getText().toString();
                 int currentTextColor = textInputTv.getCurrentTextColor();
@@ -266,15 +262,11 @@ public class PhotoEditor implements BrushViewChangeListener {
         });
 
 
-
-
         textRootView.setOnTouchListener(multiTouchListener);
         addViewToParent(textRootView, ViewType.TEXT);
 
 
-
     }
-
 
 
     /**
@@ -344,7 +336,7 @@ public class PhotoEditor implements BrushViewChangeListener {
      * @param emojiName     unicode in form of string to display emoji
      */
     public void addEmoji(Typeface emojiTypeface, String emojiName) {
-       // brushDrawingView.setBrushDrawingMode(false);
+        // brushDrawingView.setBrushDrawingMode(false);
         disableDrawingMode();
 
         final View emojiRootView = getLayout(ViewType.EMOJI);
@@ -394,14 +386,14 @@ public class PhotoEditor implements BrushViewChangeListener {
 
         RelativeLayout.LayoutParams params;
 
-        if(rootView instanceof BrushDrawingView){
+        if (rootView instanceof BrushDrawingView) {
             System.out.println("Brush::params");
             params = new RelativeLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             params.addRule(RelativeLayout.CENTER_IN_PARENT, RelativeLayout.TRUE);
             params.addRule(RelativeLayout.ALIGN_TOP, imgSrcId);
             params.addRule(RelativeLayout.ALIGN_BOTTOM, imgSrcId);
-        }else{
+        } else {
             params = new RelativeLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             params.addRule(RelativeLayout.CENTER_IN_PARENT, RelativeLayout.TRUE);
@@ -449,7 +441,7 @@ public class PhotoEditor implements BrushViewChangeListener {
 
                     if (mDefaultEmojiTypeface != null) {
                         txtText.setTypeface(mDefaultTextTypeface);
-                       // txtText.setTypeface(gothic);
+                        // txtText.setTypeface(gothic);
                     }
                 }
                 break;
@@ -468,7 +460,7 @@ public class PhotoEditor implements BrushViewChangeListener {
                 }
                 break;
             case BRUSH:
-                rootView=new BrushDrawingView(context);
+                rootView = new BrushDrawingView(context);
                 rootView.setVisibility(GONE);
 
 //                mBrushDrawingView = new BrushDrawingView(getContext());
@@ -542,9 +534,9 @@ public class PhotoEditor implements BrushViewChangeListener {
        /* if (brushDrawingView != null)
             brushDrawingView.setBrushColor(color);*/
 
-        brushColor=color;
+        brushColor = color;
 
-        ((BrushDrawingView)addedViews.get(addedViews.size()-1)).setBrushColor(color);
+        ((BrushDrawingView) addedViews.get(addedViews.size() - 1)).setBrushColor(color);
     }
 
     /**
@@ -618,7 +610,7 @@ public class PhotoEditor implements BrushViewChangeListener {
             }
         }*/
 
-        for(int i=addedViews.size()-1;i>=0;i--) {
+        for (int i = addedViews.size() - 1; i >= 0; i--) {
 
             Object currentView = addedViews.get(i);
             if (currentView instanceof BrushDrawingView) {
@@ -660,9 +652,9 @@ public class PhotoEditor implements BrushViewChangeListener {
     public boolean undo() {
 
         System.out.println("Undo:BrushView");
-        for(int i=0;i<addedViews.size();i++){
-            if(addedViews.get(i) instanceof BrushDrawingView){
-                System.out.println("BrushView "+i+" : "+((BrushDrawingView)(addedViews.get(i))).mDrawnPaths.size());
+        for (int i = 0; i < addedViews.size(); i++) {
+            if (addedViews.get(i) instanceof BrushDrawingView) {
+                System.out.println("BrushView " + i + " : " + ((BrushDrawingView) (addedViews.get(i))).mDrawnPaths.size());
             }
         }
 
@@ -671,39 +663,39 @@ public class PhotoEditor implements BrushViewChangeListener {
             if (removeView instanceof BrushDrawingView) {
                 /*return brushDrawingView != null && brushDrawingView.undo();*/
 
-                if(((BrushDrawingView)removeView).mDrawnPaths.size()>1){
-                    System.out.println("inside if:"+addedViews);
+                if (((BrushDrawingView) removeView).mDrawnPaths.size() > 1) {
+                    System.out.println("inside if:" + addedViews);
 //                try{
 //                    ((BrushDrawingView)removeView).undo();
 //                }catch(Exception e){
 //                    e.printStackTrace();
 //                }
-                    if(redoViews.size()>0){
+                    if (redoViews.size() > 0) {
                         System.out.println("not null::");
-                        if(redoViews.get(redoViews.size()-1)!=removeView){
+                        if (redoViews.get(redoViews.size() - 1) != removeView) {
                             System.out.println("View added to redo");
                             redoViews.add(removeView);
                         }
-                    }else{
+                    } else {
                         System.out.println("null::");
                         redoViews.add(removeView);
                     }
 
 
-                    return ((BrushDrawingView)removeView).undo();
-                }else{
+                    return ((BrushDrawingView) removeView).undo();
+                } else {
                     addedViews.remove(addedViews.size() - 1);
                     parentView.removeView(removeView);
 //                    redoViews.add(removeView);
 
 
-                    if(redoViews.size()>0){
+                    if (redoViews.size() > 0) {
                         System.out.println("not null::");
-                        if(redoViews.get(redoViews.size()-1)!=removeView){
+                        if (redoViews.get(redoViews.size() - 1) != removeView) {
                             System.out.println("View added to redo");
                             redoViews.add(removeView);
                         }
-                    }else{
+                    } else {
                         System.out.println("null::");
                         redoViews.add(removeView);
                     }
@@ -736,20 +728,18 @@ public class PhotoEditor implements BrushViewChangeListener {
         if (redoViews.size() > 0) {
             View redoView = redoViews.get(redoViews.size() - 1);
             if (redoView instanceof BrushDrawingView) {
-               /* return brushDrawingView != null && brushDrawingView.redo();*/
+                /* return brushDrawingView != null && brushDrawingView.redo();*/
 
-                System.out.println("Size of redo paths:"+((BrushDrawingView)redoView).mRedoPaths.size());
-
-
+                System.out.println("Size of redo paths:" + ((BrushDrawingView) redoView).mRedoPaths.size());
 
 
-                if(addedViews.size()==0 || (addedViews.get(addedViews.size()-1)!=redoView)){
+                if (addedViews.size() == 0 || (addedViews.get(addedViews.size() - 1) != redoView)) {
                     parentView.addView(redoView);
                     addedViews.add(redoView);
                     return true;
                 }
 
-                if(((BrushDrawingView) redoView).mRedoPaths.size()<=1){
+                if (((BrushDrawingView) redoView).mRedoPaths.size() <= 1) {
                     redoViews.remove(redoViews.size() - 1);
 //                    if(redoViews.size()>0){
 //                        //redoView=redoViews.get(redoViews.size() - 1);
@@ -758,7 +748,7 @@ public class PhotoEditor implements BrushViewChangeListener {
 //                    parentView.addView(redoView);
 //                    addedViews.add(redoView);
                 }
-                return ((BrushDrawingView)redoView).redo();
+                return ((BrushDrawingView) redoView).redo();
 
 
             } else {
@@ -917,7 +907,7 @@ public class PhotoEditor implements BrushViewChangeListener {
                             Log.d(TAG, "Filed Saved Successfully");
                             return null;
                         } catch (Exception e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                             e.printStackTrace();
                             file.delete();
                             Log.d(TAG, "Failed to save File");
@@ -948,13 +938,12 @@ public class PhotoEditor implements BrushViewChangeListener {
     }
 
 
-
     @SuppressLint("StaticFieldLeak")
     @RequiresPermission(allOf = {Manifest.permission.WRITE_EXTERNAL_STORAGE})
     public void saveAsFile_Sticker(@NonNull final String imagePath,
-                           @NonNull final SaveSettings saveSettings,
-                           @NonNull final OnSaveListener onSaveListener,Boolean addStickerOutline
-    ,int StickerOutline_r,int StickerOutline_g,int StickerOutline_b) {
+                                   @NonNull final SaveSettings saveSettings,
+                                   @NonNull final OnSaveListener onSaveListener, Boolean addStickerOutline
+            , int StickerOutline_r, int StickerOutline_g, int StickerOutline_b) {
         Log.d(TAG, "Image Path: " + imagePath);
         parentView.saveFilter(new OnSaveBitmap() {
             @Override
@@ -982,15 +971,14 @@ public class PhotoEditor implements BrushViewChangeListener {
                                         : parentView.getDrawingCache();
 
                                 Bitmap stickerBitmap;
-                               // Bitmap temp= MediaStore.Images.Media.getBitmap(getContentResolver(), stickerUri);
-                                if(addStickerOutline)
-                                {
+                                // Bitmap temp= MediaStore.Images.Media.getBitmap(getContentResolver(), stickerUri);
+                                if (addStickerOutline) {
                                     Log.d("Adding_Outline", "onSuccess: ");
 
                                     Bitmap workingBitmap = Bitmap.createBitmap(drawingCache);
                                     Bitmap mutableBitmap = workingBitmap.copy(Bitmap.Config.ARGB_8888, true);
 
-                                    stickerBitmap= BitmapTransform.addBorderCustom(mutableBitmap,10,StickerOutline_r,StickerOutline_g,StickerOutline_b);
+                                    stickerBitmap = BitmapTransform.addBorderCustom(mutableBitmap, 10, StickerOutline_r, StickerOutline_g, StickerOutline_b);
 
 //                                    Bitmap temp= BitmapTransform.addBorderCustom(mutableBitmap,10,StickerOutline_r,StickerOutline_g,StickerOutline_b);
 //                                  Bitmap temp1=BitmapTransform.addShadow(temp,temp.getHeight(),temp.getWidth(),Color.BLACK, 1, 1, 1);
@@ -1000,9 +988,8 @@ public class PhotoEditor implements BrushViewChangeListener {
                                     mutableBitmap.recycle();
 //                                    Bitmap temp1=BitmapTransform.addShadow(temp,croppedBitmap.getHeight(),croppedBitmap.getWidth(),Color.BLACK, 1, 1, 1);
 //                                    BitmapTransform.addShadow(temp1,croppedBitmap.getHeight(),croppedBitmap.getWidth(),Color.BLACK, 1, -1, -1);
-                                }
-                                else{
-                                    stickerBitmap=drawingCache;
+                                } else {
+                                    stickerBitmap = drawingCache;
                                 }
 
 
@@ -1013,7 +1000,7 @@ public class PhotoEditor implements BrushViewChangeListener {
                             Log.d(TAG, "Filed Saved Successfully");
                             return null;
                         } catch (Exception e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                             e.printStackTrace();
                             Log.d(TAG, "Failed to save File");
                             return e;
@@ -1109,10 +1096,9 @@ public class PhotoEditor implements BrushViewChangeListener {
     }
 
     private static String convertEmoji(String emoji) {
-        String returnedEmoji="";
+        String returnedEmoji = "";
         try {
-            if(emoji.length()!=0)
-            {
+            if (emoji.length() != 0) {
                 int convertEmojiToInt = Integer.parseInt(emoji.substring(2), 16);
                 returnedEmoji = new String(Character.toChars(convertEmojiToInt));
             }
@@ -1274,105 +1260,87 @@ public class PhotoEditor implements BrushViewChangeListener {
     }
 
 
-    public static void setCustomText(String path){
+    public static void setCustomText(String path) {
 
-        fontPath=path;
+        fontPath = path;
 
         try {
-            typeFaceStyle =Typeface.createFromAsset(typeFaceContext.getAssets(), path);
+            typeFaceStyle = Typeface.createFromAsset(typeFaceContext.getAssets(), path);
 
             textView.setTypeface(typeFaceStyle);
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
 
     }
 
-    public static void setTextAllignment(String allignment){
+    public static void setTextAllignment(String allignment) {
 
         try {
 
-            if(allignment.equals("left"))
-            {
+            if (allignment.equals("left")) {
                 //  textView.setTextAlignment(View.TEXT_ALIGNMENT_TEXT_START);
                 textView.setGravity(Gravity.LEFT);
-               // textView.setShadowLayer(5.6f,0f,0f,Color.BLACK);
+                // textView.setShadowLayer(5.6f,0f,0f,Color.BLACK);
                 //  frame.setBackgroundResource(R.color.semi_black_transparent);
-            }else  if(allignment.equals("right"))
-            {
+            } else if (allignment.equals("right")) {
                 //textView.setTextAlignment(View.TEXT_ALIGNMENT_TEXT_END);
                 textView.setGravity(Gravity.RIGHT);
                 // frame.setBackgroundResource(R.color.white);
-            }else  if(allignment.equals("center"))
-            {
+            } else if (allignment.equals("center")) {
                 //textView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
                 textView.setGravity(Gravity.CENTER);
                 // frame.setBackgroundColor(Color.TRANSPARENT);
             }
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
 
-
-
     }
 
-    public static void outLineSize(float size)
-    {
+    public static void outLineSize(float size) {
 
         try {
             textView.setStrokeWidth(size);
 
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
 
-
     }
 
-    public static void outLineColor(int r,int g,int b)
-    {
+    public static void outLineColor(int r, int g, int b) {
         try {
             textView.setStrokeColor(Color.argb(255, r, g, b));
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
 
     }
 
-    public static void update()
-    {
+    public static void update() {
         try {
 
             textView.setTextSize(19);   //just to update stoke effects
             textView.setTextSize(18);
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
 
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
     }
 
-    public int getAddedViews()
-    {
-       return addedViews.size();
+    public int getAddedViews() {
+        return addedViews.size();
     }
 
-    public void deleteAllViewsExceptSticker()
-    {
-        if(addedViews.size()>=2)
-        {
-            for(int i=2 ;i<addedViews.size();i++)
-            {
+    public void deleteAllViewsExceptSticker() {
+        if (addedViews.size() >= 2) {
+            for (int i = 2; i < addedViews.size(); i++) {
                 parentView.removeView(addedViews.get(i));
             }
 
@@ -1384,8 +1352,8 @@ public class PhotoEditor implements BrushViewChangeListener {
 
     }
 
-    public  void disableDrawingMode(){
-        int size=addedViews.size();
+    public void disableDrawingMode() {
+        int size = addedViews.size();
        /* if(size>0){
             Object topView=addedViews.get(size-1);
             if(topView instanceof BrushDrawingView){
@@ -1393,10 +1361,10 @@ public class PhotoEditor implements BrushViewChangeListener {
             }
         }*/
 
-        for(int i=size-1;i>=0;i--) {
+        for (int i = size - 1; i >= 0; i--) {
             Object topView = addedViews.get(i);
             if (topView instanceof BrushDrawingView) {
-                ((BrushDrawingView)topView).setBrushDrawingMode(false);
+                ((BrushDrawingView) topView).setBrushDrawingMode(false);
             }
         }
 
@@ -1404,12 +1372,12 @@ public class PhotoEditor implements BrushViewChangeListener {
     }
 
 
-    void enableDrawingMode(){
-        int size=addedViews.size();
-        if(size>0){
-            Object topView=addedViews.get(size-1);
-            if(topView instanceof BrushDrawingView){
-                ((BrushDrawingView)topView).setBrushDrawingMode(true);
+    void enableDrawingMode() {
+        int size = addedViews.size();
+        if (size > 0) {
+            Object topView = addedViews.get(size - 1);
+            if (topView instanceof BrushDrawingView) {
+                ((BrushDrawingView) topView).setBrushDrawingMode(true);
             }
         }
     }

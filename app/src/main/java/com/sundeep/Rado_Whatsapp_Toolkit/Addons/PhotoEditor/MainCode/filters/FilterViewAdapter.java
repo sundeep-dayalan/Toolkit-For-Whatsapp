@@ -59,7 +59,7 @@ public class FilterViewAdapter extends RecyclerView.Adapter<FilterViewAdapter.Vi
                 .load(getBitmapFromAsset(holder.itemView.getContext(), filterPair.first))
                 .apply(new RequestOptions()
                         .fitCenter())
-                        .into(holder.mImageFilterView);
+                .into(holder.mImageFilterView);
 
         //holder.mImageFilterView.setImageBitmap(fromAsset);
         holder.mTxtFilterName.setText(filterPair.second.name().replace("_", " "));
@@ -83,11 +83,11 @@ public class FilterViewAdapter extends RecyclerView.Adapter<FilterViewAdapter.Vi
                 public void onClick(View v) {
 //                    if(EditImageActivity.isEditingForSticker)
 //                    {
-                        //Toast.makeText(EditImageActivity,"",Toast.LENGTH_SHORT).show();
+                    //Toast.makeText(EditImageActivity,"",Toast.LENGTH_SHORT).show();
 //                    }else{
-                        mFilterListener.onFilterSelected(mPairList.get(getLayoutPosition()).second);
+                    mFilterListener.onFilterSelected(mPairList.get(getLayoutPosition()).second);
                     //}
-                 //   mFilterListener.onFilterSelected(mPairList.get(getLayoutPosition()).second);
+                    //   mFilterListener.onFilterSelected(mPairList.get(getLayoutPosition()).second);
                 }
             });
         }
@@ -100,7 +100,7 @@ public class FilterViewAdapter extends RecyclerView.Adapter<FilterViewAdapter.Vi
             istr = assetManager.open(strName);
             return BitmapFactory.decodeStream(istr);
         } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
             return null;
         }
@@ -136,9 +136,6 @@ public class FilterViewAdapter extends RecyclerView.Adapter<FilterViewAdapter.Vi
 //        mPairList.add(new Pair<>("filters/rotate.jpg", PhotoFilter.ROTATE));
 
 
-
-
-
         mPairList.add(new Pair<>("new_filters/none.jpg", PhotoFilter.NONE));
         mPairList.add(new Pair<>("new_filters/brightness.jpg", PhotoFilter.BRIGHTNESS));
         mPairList.add(new Pair<>("new_filters/contrast.jpg", PhotoFilter.CONTRAST));
@@ -163,9 +160,6 @@ public class FilterViewAdapter extends RecyclerView.Adapter<FilterViewAdapter.Vi
         mPairList.add(new Pair<>("new_filters/flip_horizental.jpg", PhotoFilter.FLIP_HORIZONTAL));
         mPairList.add(new Pair<>("new_filters/flip_vertical.jpg", PhotoFilter.FLIP_VERTICAL));
         mPairList.add(new Pair<>("new_filters/rotate.jpg", PhotoFilter.ROTATE));
-
-
-
 
 
     }

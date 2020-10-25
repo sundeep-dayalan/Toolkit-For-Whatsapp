@@ -36,28 +36,27 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
 
 
-        if ( EditImageActivity.isCropingForPhotoEditor ) {
+        if (EditImageActivity.isCropingForPhotoEditor) {
 
             Intent intent = new Intent(ACTION_CROP_COMPLETED);
-            System.out.println("Intent:"+intent);
+            System.out.println("Intent:" + intent);
             intent.putExtra(EXTRA_URI, croppedImageUri);
             context.sendBroadcast(intent);
 
         } else {
 
-           // String identifier_data= ((CropActivity)context).identifier_data;
+            // String identifier_data= ((CropActivity)context).identifier_data;
 
-            if(CropActivity.identifier_data==null){
+            if (CropActivity.identifier_data == null) {
 
-                Intent in=new Intent(context, EditImageActivity.class);
+                Intent in = new Intent(context, EditImageActivity.class);
                 in.setData(croppedImageUri);
                 in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(in);
-            }
-            else{
-                Intent in=new Intent(context,EditImageActivity.class);
+            } else {
+                Intent in = new Intent(context, EditImageActivity.class);
                 in.setData(croppedImageUri);
-                in.putExtra("IDENTIFIER",CropActivity.identifier_data);
+                in.putExtra("IDENTIFIER", CropActivity.identifier_data);
                 in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(in);
             }
@@ -83,7 +82,7 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
 
-          boolean isCropingForPhotoEditor=EditImageActivity.isCropingForPhotoEditor;
+        boolean isCropingForPhotoEditor = EditImageActivity.isCropingForPhotoEditor;
 
         if (listener != null) {
 
@@ -98,14 +97,14 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
                 listener.onCropFailed((Throwable) extras.getSerializable(EXTRA_ERROR));
             } else if (extras.containsKey(EXTRA_URI)) {
 
-                if( (context instanceof EditImageActivity)  ){
+                if ((context instanceof EditImageActivity)) {
                     System.out.println("Instance of : EditImageActivity");
                     listener.onCropSuccess((Uri) extras.getParcelable(EXTRA_URI));
-                    EditImageActivity.isCropingForPhotoEditor=false;
+                    EditImageActivity.isCropingForPhotoEditor = false;
                     //listener=null;
-                }else if( !(context instanceof EditImageActivity) && ! isCropingForPhotoEditor){
-                    listener=null;
-                    System.out.println("Other ELSE:"+context.toString());
+                } else if (!(context instanceof EditImageActivity) && !isCropingForPhotoEditor) {
+                    listener = null;
+                    System.out.println("Other ELSE:" + context.toString());
 
 //                    String identifier_data= ((CropActivity)context).identifier_data;
 //                    if(identifier_data==null){
@@ -129,13 +128,10 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
 //                    }
 
 
-
-
                 }
 
 
             }
-
 
 
         }

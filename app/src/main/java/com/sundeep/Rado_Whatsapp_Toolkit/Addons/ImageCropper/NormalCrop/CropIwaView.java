@@ -43,11 +43,11 @@ public class CropIwaView extends FrameLayout {
 
     private CropIwaResultReceiver cropIwaResultReceiver;
 
-    private int rotateAngle=0;
+    private int rotateAngle = 0;
 
-    private boolean flipHorizontal=false;
+    private boolean flipHorizontal = false;
 
-    private boolean flipVertical=false;
+    private boolean flipVertical = false;
 
     public CropIwaView(Context context) {
         super(context);
@@ -93,8 +93,9 @@ public class CropIwaView extends FrameLayout {
         gestureDetector = imageView.getImageTransformGestureDetector();
         addView(imageView);
     }
+
     public void RotateBitmap(float angle) {
-        rotateAngle+=90;
+        rotateAngle += 90;
         Matrix matrix = new Matrix();
         matrix.postRotate(angle);
         BitmapDrawable drawable = (BitmapDrawable) imageView.getDrawable();
@@ -103,7 +104,7 @@ public class CropIwaView extends FrameLayout {
     }
 
     public void flipHorizontalBitmap() {
-        flipHorizontal=!flipHorizontal;
+        flipHorizontal = !flipHorizontal;
         Matrix matrix = new Matrix();
         matrix.preScale(-1.0f, 1.0f);
         BitmapDrawable drawable = (BitmapDrawable) imageView.getDrawable();
@@ -112,15 +113,13 @@ public class CropIwaView extends FrameLayout {
     }
 
     public void flipVerticalBitmap() {
-        flipVertical=!flipVertical;
+        flipVertical = !flipVertical;
         Matrix matrix = new Matrix();
         matrix.preScale(1.0f, -1.0f);
         BitmapDrawable drawable = (BitmapDrawable) imageView.getDrawable();
         Bitmap source = drawable.getBitmap();
         imageView.setImageBitmap(Bitmap.createBitmap(source, 0, 0, source.getWidth(), source.getHeight(), matrix, true));
     }
-
-
 
 
     private void initOverlayView() {
@@ -149,14 +148,14 @@ public class CropIwaView extends FrameLayout {
     public boolean onInterceptTouchEvent(MotionEvent ev) {
         //I think this "redundant" if statements improve code readability
         try {
-        if (ev.getAction() == MotionEvent.ACTION_DOWN) {
-            gestureDetector.onDown(ev);
-            return false;
-        }
-        if (overlayView.isResizing() || overlayView.isDraggingCropArea()) {
-            return false;
-        }
-        return true;
+            if (ev.getAction() == MotionEvent.ACTION_DOWN) {
+                gestureDetector.onDown(ev);
+                return false;
+            }
+            if (overlayView.isResizing() || overlayView.isDraggingCropArea()) {
+                return false;
+            }
+            return true;
         } catch (IllegalArgumentException e) {
             //e.printStackTrace();
             return false;
@@ -221,7 +220,7 @@ public class CropIwaView extends FrameLayout {
         CropIwaShapeMask mask = overlayConfig.getCropShape().getMask();
         CropIwaBitmapManager.get().crop(
                 getContext(), cropArea, mask,
-                imageUri, saveConfig,rotateAngle,flipHorizontal,flipVertical);
+                imageUri, saveConfig, rotateAngle, flipHorizontal, flipVertical);
     }
 
     @Override
@@ -307,7 +306,6 @@ public class CropIwaView extends FrameLayout {
     public interface ErrorListener {
         void onError(Throwable e);
     }
-
 
 
 }

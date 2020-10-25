@@ -58,7 +58,7 @@ public class StoriesOverview extends DialogFragment {
         //getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//  set status text dark
 
         //getActivity().getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);//  set status text dark
-      //  getActivity().getWindow().setStatusBarColor(ContextCompat.getColor(getContext(),R.color.black));// set status background white
+        //  getActivity().getWindow().setStatusBarColor(ContextCompat.getColor(getContext(),R.color.black));// set status background white
     }
 
 
@@ -79,16 +79,16 @@ public class StoriesOverview extends DialogFragment {
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(view.getContext()));
 
         username = view.findViewById(R.id.stories_overview_username);
-        Typeface customFont_B = Typeface.createFromAsset( getContext().getResources().getAssets(), "fonts/googlesans_bold.ttf");
-        Typeface customFont_L= Typeface.createFromAsset(getContext().getResources().getAssets(), "fonts/googlesans_medium.ttf");
-        Typeface customFont_M= Typeface.createFromAsset(getContext().getResources().getAssets(), "fonts/googlesans_regular.ttf");
+        Typeface customFont_B = Typeface.createFromAsset(getContext().getResources().getAssets(), "fonts/googlesans_bold.ttf");
+        Typeface customFont_L = Typeface.createFromAsset(getContext().getResources().getAssets(), "fonts/googlesans_medium.ttf");
+        Typeface customFont_M = Typeface.createFromAsset(getContext().getResources().getAssets(), "fonts/googlesans_regular.ttf");
         username.setTypeface(customFont_L);
         recyclerView = view.findViewById(R.id.stories_overview_rv);
         noNet = view.findViewById(R.id.no_net_overview_stories);
 
         noStories = view.findViewById(R.id.no_stories_found);
         back = view.findViewById(R.id.back);
-        progressBarLayout=view.findViewById(R.id.progressBarLayout);
+        progressBarLayout = view.findViewById(R.id.progressBarLayout);
 
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
@@ -109,7 +109,7 @@ public class StoriesOverview extends DialogFragment {
         back.setOnClickListener(v -> {
             dismiss();
 
-            ((Insta_Downloader)getContext()).setTheme();
+            ((Insta_Downloader) getContext()).setTheme();
         });
 
         return view;
@@ -117,7 +117,7 @@ public class StoriesOverview extends DialogFragment {
 
     private void setStories() {
 
-        InternetConnectivityHelper internetConnectivityHelper=new InternetConnectivityHelper(getContext());
+        InternetConnectivityHelper internetConnectivityHelper = new InternetConnectivityHelper(getContext());
 
         if (internetConnectivityHelper.isOnline()) {
             new GetStoriesFeed().execute(new String[0]);

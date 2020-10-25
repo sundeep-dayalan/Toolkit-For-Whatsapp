@@ -11,5 +11,4 @@ public class RecyclerInstances {
     public static RecyclerView recentImageRecyclerview, recentVideoRecyclerview, savedImageRecyclerview, savedVideoRecyclerview;
 
 
-
 }

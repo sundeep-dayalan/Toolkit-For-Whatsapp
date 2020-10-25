@@ -14,7 +14,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 
 public class CropResultReceiver extends AppCompatActivity {
-    String intentUriGetter="CroppedUri";
+    String intentUriGetter = "CroppedUri";
 
     Uri imageUri;
 
@@ -27,8 +27,8 @@ public class CropResultReceiver extends AppCompatActivity {
             Intent intent = getIntent();
             imageUri = intent.getParcelableExtra(intentUriGetter);
 
-            ImageView image=(ImageView)findViewById(R.id.imageView);
-            Log.d("URI_TYPE", "onCreate: "+imageUri.getPath());
+            ImageView image = (ImageView) findViewById(R.id.imageView);
+            Log.d("URI_TYPE", "onCreate: " + imageUri.getPath());
             image.setImageURI(imageUri);
         } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
@@ -36,8 +36,6 @@ public class CropResultReceiver extends AppCompatActivity {
         }
 
     }
-
-
 
 
 }

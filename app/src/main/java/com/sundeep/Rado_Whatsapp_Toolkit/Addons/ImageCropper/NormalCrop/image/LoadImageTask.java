@@ -40,7 +40,7 @@ class LoadImageTask extends AsyncTask<Void, Void, Throwable> {
                 return new NullPointerException("Failed to load bitmap");
             }
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             return e;
         }
         return null;

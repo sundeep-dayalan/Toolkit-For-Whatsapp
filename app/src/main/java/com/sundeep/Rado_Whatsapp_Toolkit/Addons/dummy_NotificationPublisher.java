@@ -27,14 +27,15 @@ import static androidx.core.app.ActivityCompat.startActivityForResult;
 
 public class dummy_NotificationPublisher extends BroadcastReceiver {
 
-    public static String NOTIFICATION_ID = "notification-id" ;
-    public static String NOTIFICATION = "notification" ;
-    public static final String NOTIFICATION_CHANNEL_ID = "10001" ;
+    public static String NOTIFICATION_ID = "notification-id";
+    public static String NOTIFICATION = "notification";
+    public static final String NOTIFICATION_CHANNEL_ID = "10001";
     private static final int IGNORE_BATTERY_OPTIMIZATION_REQUEST = 1002;
     Context context;
+
     @RequiresApi(api = Build.VERSION_CODES.M)
-    public void onReceive (Context context , Intent intent) {
-        context=context;
+    public void onReceive(Context context, Intent intent) {
+        context = context;
 //        NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context. NOTIFICATION_SERVICE ) ;
 //        Notification notification = intent.getParcelableExtra( NOTIFICATION ) ;
 //        if (android.os.Build.VERSION. SDK_INT >= android.os.Build.VERSION_CODES. O ) {
@@ -94,12 +95,6 @@ public class dummy_NotificationPublisher extends BroadcastReceiver {
         //notification.flags = Notification.FLAG_INSISTENT;
 
 
-
-
-
-
-
-
 //        String NOTIFICATION_CHANNEL_ID = "10001";
 //        String default_notification_channel_id = "default";
 //
@@ -119,21 +114,13 @@ public class dummy_NotificationPublisher extends BroadcastReceiver {
         dummy_script.enqueueWork(context, mIntent);
 
 
-
-
-
-
-
-
-
-
     }
 
     private void displayNotification(String content) {
 
-         NotificationManager notificationManager;
-         PendingIntent pendingIntent=null;
-          int NOTIFICATION_ID = 1;
+        NotificationManager notificationManager;
+        PendingIntent pendingIntent = null;
+        int NOTIFICATION_ID = 1;
         Notification notification;
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context);
         Uri soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
@@ -151,7 +138,7 @@ public class dummy_NotificationPublisher extends BroadcastReceiver {
         notification.ledARGB = 0xFFFFA500;
         notification.ledOnMS = 800;
         notification.ledOffMS = 1000;
-        notificationManager = (NotificationManager)context.getSystemService(Context.NOTIFICATION_SERVICE);
+        notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.notify(NOTIFICATION_ID, notification);
     }
 

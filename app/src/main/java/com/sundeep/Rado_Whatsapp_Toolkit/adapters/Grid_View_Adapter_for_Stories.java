@@ -22,7 +22,7 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
 
     private Context context;
     Typeface customFont;
-    private  String[] FilesARR=null;
+    private String[] FilesARR = null;
 
     public Grid_View_Adapter_for_Stories(Context context, String[] files) {
         this.context = context;
@@ -39,7 +39,7 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
 
         if (convertView == null) {
 
-          //  gridView = new View(context);
+            //  gridView = new View(context);
 
             gridView = inflater.inflate(R.layout.grid_item_for_stories, null);
 
@@ -54,23 +54,22 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
                     .findViewById(R.id.gridImage);
 
 
-            TextView playSymbol=gridView.findViewById(R.id.playSymbol);
+            TextView playSymbol = gridView.findViewById(R.id.playSymbol);
 
-            TextView path_TV=gridView.findViewById(R.id.path);
+            TextView path_TV = gridView.findViewById(R.id.path);
 
             String filepath = FilesARR[position];
 
             path_TV.setText(filepath);
 
-            if(filepath.contains("mp4") | filepath.contains("mp4") )
-            {
+            if (filepath.contains("mp4") | filepath.contains("mp4")) {
                 playSymbol.setVisibility(View.VISIBLE);
 //                Bitmap thumb = ThumbnailUtils.createVideoThumbnail(filepath,
 //                        MediaStore.Images.Thumbnails.MINI_KIND);
                 //Bitmap bmImg = BitmapFactory.decodeFile(filepath);
-               // imageView.setImageBitmap(thumb);
+                // imageView.setImageBitmap(thumb);
 
-           //     System.out.println("PATH "+filepath);
+                //     System.out.println("PATH "+filepath);
 
 //                Picasso.get()
 //                        .load(new File(filepath)) // Add this
@@ -82,15 +81,13 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
                         .load(new File(filepath))
                         .into(imageView);
 
-            }
-            else
-            {
+            } else {
                 playSymbol.setVisibility(View.GONE);
                 //Bitmap bmImg = BitmapFactory.decodeFile(filepath);
 //                imageView.setImageBitmap(bmImg);
 
 
-               // System.out.println("PATH "+filepath);
+                // System.out.println("PATH "+filepath);
                 Picasso.get()
                         .load(new File(filepath)) // Add this
                         .config(Bitmap.Config.RGB_565)
@@ -99,10 +96,6 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
 
             }
 //
-
-
-
-
 
 
 //            if (mobile.equals("Windows")) {
@@ -136,8 +129,6 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
     public long getItemId(int position) {
         return position;
     }
-
-
 
 
     @Override

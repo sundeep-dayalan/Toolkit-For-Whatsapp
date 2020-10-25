@@ -33,7 +33,7 @@ import static com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.u
 
 /**
  * @author Yaroslav Polyakov https://github.com/polyak01
- *         on 25.02.2017.
+ * on 25.02.2017.
  */
 public class CropIwaBitmapManager {
 
@@ -76,10 +76,10 @@ public class CropIwaBitmapManager {
 
     public void crop(
             Context context, CropArea cropArea, CropIwaShapeMask mask,
-            Uri uri, CropIwaSaveConfig saveConfig, int rotateAngle,boolean flipHorizontal,boolean flipVertical) {
+            Uri uri, CropIwaSaveConfig saveConfig, int rotateAngle, boolean flipHorizontal, boolean flipVertical) {
         CropImageTask cropTask = new CropImageTask(
                 context.getApplicationContext(),
-                cropArea, mask, uri, saveConfig, rotateAngle,flipHorizontal,flipVertical);
+                cropArea, mask, uri, saveConfig, rotateAngle, flipHorizontal, flipVertical);
         cropTask.execute();
     }
 
@@ -180,10 +180,10 @@ public class CropIwaBitmapManager {
                 bos.write(buffer, 0, read);
             }
             bos.flush();
-        }catch (Exception e){
+        } catch (Exception e) {
 
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
-        }finally {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
+        } finally {
             closeSilently(bis);
             closeSilently(bos);
         }

@@ -9,7 +9,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.A
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.ContentFileParser;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.Sticker;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPack;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.identities.StickerPacksContainer;
 import com.google.gson.Gson;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
@@ -45,7 +45,7 @@ public class StickerPacksManager {
     }
 
     private static void saveStickerFilesLocally(Sticker sticker, Uri stickerUri, String stickerPath, Context context) {
-        createStickerImageFile(stickerUri, Uri.parse(stickerPath + "/" + sticker.imageFileName), context, Bitmap.CompressFormat.WEBP,null);
+        createStickerImageFile(stickerUri, Uri.parse(stickerPath + "/" + sticker.imageFileName), context, Bitmap.CompressFormat.WEBP, null);
     }
 
     public static List<StickerPack> getStickerPacks(Context context) throws IOException {
@@ -72,16 +72,16 @@ public class StickerPacksManager {
 //            }
 
 
-           // File contentFile = new File(context.getAssets()+"/contents.json");
+            // File contentFile = new File(context.getAssets()+"/contents.json");
 //            new FileInputStream(contentFile)
-            File contentFile = new File(Constants.STICKERS_DATABASE_FILE_LOCATION +"contents.json");
+            File contentFile = new File(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME);
             try (InputStream contentsInputStream = new FileInputStream(contentFile)) {
                 stickerPackList = ContentFileParser.parseStickerPacks(contentsInputStream);
             } catch (IOException | IllegalStateException e) {
 
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 //throw new RuntimeException("contents.json" + " file has some issues: " + e.getMessage(), e);
-                Log.i("Content provider: ", "contents.json" + " file has some issues: " + e.getMessage());
+                Log.i("Content provider: ", Constants.STICKERS_DATABASE_JSON_FILE_NAME + " file has some issues: " + e.getMessage());
             }
         }
         return stickerPackList;
@@ -90,7 +90,7 @@ public class StickerPacksManager {
     public static void saveStickerPacksToJson(StickerPacksContainer container) {
         String json = new Gson().toJson(container);
         try {
-            File file = new File(Constants.STICKERS_DIRECTORY_PATH + "/contents.json");
+            File file = new File(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME);
             Writer output = new BufferedWriter(new FileWriter(file));
             output.write(json);
             output.close();
@@ -100,16 +100,14 @@ public class StickerPacksManager {
         }
     }
 
-    public static void createStickerImageFile(Uri sourceUri, Uri uri, Context context, Bitmap.CompressFormat format,String path) {
+    public static void createStickerImageFile(Uri sourceUri, Uri uri, Context context, Bitmap.CompressFormat format, String path) {
 
         String destinationFilename;
-       if(path==null)
-       {
+        if (path == null) {
             destinationFilename = uri.getPath();
-       }
-       else {
-           destinationFilename = path;
-       }
+        } else {
+            destinationFilename = path;
+        }
 
         try {
             File file = new File(destinationFilename);
@@ -134,7 +132,7 @@ public class StickerPacksManager {
             fos.flush();
             fos.close();
         } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
     }

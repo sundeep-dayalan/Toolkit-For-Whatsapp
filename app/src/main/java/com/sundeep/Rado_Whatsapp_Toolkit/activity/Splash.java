@@ -10,18 +10,19 @@ import android.os.Build;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.FileUtils;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 public class Splash extends AppCompatActivity {
-    TextView logo,desc;
+    TextView logo, desc;
     Typeface customFont;
     Thread background;
 
@@ -34,40 +35,38 @@ public class Splash extends AppCompatActivity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
 
-        logo=findViewById(R.id.logo);
-        desc=findViewById(R.id.desc);
+        logo = findViewById(R.id.logo);
+        desc = findViewById(R.id.desc);
 
-        customFont = Typeface.createFromAsset(getAssets(),  "fonts/arial.ttf");
+        customFont = Typeface.createFromAsset(getAssets(), "fonts/arial.ttf");
         desc.setTypeface(customFont);
 
-        ObjectAnimator animation = ObjectAnimator.ofFloat(logo, "translationY",   -50f);
+        ObjectAnimator animation = ObjectAnimator.ofFloat(logo, "translationY", -50f);
         animation.setDuration(500);
         animation.start();
 
 
-
         /****** Create Thread that will sleep for 5 seconds****/
-         background = new Thread() {
+        background = new Thread() {
             public void run() {
                 try {
                     // Thread will sleep for 5 seconds
-                    sleep(1*500);
+                    sleep(1 * 500);
 
 
                     if (Build.VERSION.SDK_INT >= 23) {
-                        final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE,Manifest.permission.WRITE_EXTERNAL_STORAGE};
+                        final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
                         if (ContextCompat.checkSelfPermission(Splash.this,
                                 Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
 
-                            Intent i=new Intent(getBaseContext(), Get_Permission.class);
+                            Intent i = new Intent(getBaseContext(), Get_Permission.class);
                             startActivity(i);
 
-                        }else{
+                        } else {
 
 
-
-                            Intent i=new Intent(getBaseContext(), HomeActivity.class);
+                            Intent i = new Intent(getBaseContext(), HomeActivity.class);
                             startActivity(i);
 
 //                            ActivityOptionsCompat aCompat;
@@ -77,16 +76,15 @@ public class Splash extends AppCompatActivity {
 
 
                         }
-                    }
-                    else{
-                        Intent i=new Intent(getBaseContext(), HomeActivity.class);
+                    } else {
+                        Intent i = new Intent(getBaseContext(), HomeActivity.class);
                         startActivity(i);
                     }
 
                     //Remove activity
                     finish();
                 } catch (Exception e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 }
             }
         };
@@ -97,14 +95,13 @@ public class Splash extends AppCompatActivity {
 
             BackgroundTasks backgroundTasks = new BackgroundTasks();
             backgroundTasks.execute();
-        }else {
+        } else {
             runOnUiThread(new Runnable() {
                 public void run() {
                     background.start();
                 }
             });
         }
-
 
 
     }
@@ -121,16 +118,14 @@ public class Splash extends AppCompatActivity {
         @Override
         protected Long doInBackground(String... paths) {
 
-            Constants.isCurrentlyUploading=false;  // for backup reset
+            Constants.isCurrentlyUploading = false;  // for backup reset
 
             try {
-                if(Broadcaster_JSON.getJsonFile_Availability())
-                {
+                if (Broadcaster_JSON.getJsonFile_Availability()) {
                     Broadcaster_JSON.resetInProgressBackupStateToIncomplete_Broadcaster();
                 }
-            }
-            catch (Exception e){
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 System.out.println("Error in reseting backup status");
                 e.printStackTrace();
             }
@@ -138,7 +133,7 @@ public class Splash extends AppCompatActivity {
             try {
                 new FileUtils().initializeAppFolders();
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -159,7 +154,6 @@ public class Splash extends AppCompatActivity {
 
         }
     }
-
 
 
 }

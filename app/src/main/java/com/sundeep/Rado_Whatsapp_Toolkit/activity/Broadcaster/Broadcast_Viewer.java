@@ -26,7 +26,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.VideoView;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
@@ -48,33 +48,34 @@ import me.grantland.widget.AutofitTextView;
 public class Broadcast_Viewer extends AppCompatActivity {
     ViewPager mPager;
     public int currentPage = 0;
-     int NUM_PAGES = 0;
+    int NUM_PAGES = 0;
     private ArrayList<Uri> FILES = new ArrayList<>();
     public ArrayList<Integer> textMessagePositions = new ArrayList<>();
-    public String broadcasterID="1593885043163";
-    public JSONArray temp_localFilePaths=new JSONArray();;
+    public String broadcasterID = "1593885043163";
+    public JSONArray temp_localFilePaths = new JSONArray();
+    ;
 
     EditText whatsApp_ET;
 
-    Typeface customFont_B,customFont_M,customFont_L,customFont_EXO,gothic;
-    TextView add_shareFiles,view_pager_count;
+    Typeface customFont_B, customFont_M, customFont_L, customFont_EXO, gothic;
+    TextView add_shareFiles, view_pager_count;
     ImageView removeFile;
     public AutofitTextView add_caption;
     RelativeLayout rootLayout;
 
-    Bottom_Fragment_Caption bottom_fragment_caption=new Bottom_Fragment_Caption();
+    Bottom_Fragment_Caption bottom_fragment_caption = new Bottom_Fragment_Caption();
 
-    public static String MODE_INTENT_PICKER="INTENT_PICKER";
+    public static String MODE_INTENT_PICKER = "INTENT_PICKER";
 
-    public static String MODE_BROADCAST_VIEWER="BROADCAST_VIEWER";
+    public static String MODE_BROADCAST_VIEWER = "BROADCAST_VIEWER";
 
-    public static String MODE_ADD_TEXT_MESSAGE="ADD_TEXT_MESSAGE";
+    public static String MODE_ADD_TEXT_MESSAGE = "ADD_TEXT_MESSAGE";
 
-    public static String MODE=MODE_INTENT_PICKER;
+    public static String MODE = MODE_INTENT_PICKER;
 
     public String BROADCASTER_ID;
 
-    File rootDir,dir;
+    File rootDir, dir;
 
     TextView progress_text;
 
@@ -84,7 +85,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
     int broadcasterViewerDefaultPosition;
 
-    JSONObject receivedBroadcasterObject=new JSONObject();
+    JSONObject receivedBroadcasterObject = new JSONObject();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,43 +100,41 @@ public class Broadcast_Viewer extends AppCompatActivity {
 //        Thread t = Thread.currentThread();
 //        t.setDefaultUncaughtExceptionHandler(new CrashReportListener(getApplicationContext()));
 
-         intent = getIntent();
+        intent = getIntent();
         MODE = intent.getStringExtra("mode");
         BROADCASTER_ID = intent.getStringExtra("broadcaster_id");
 
-        if(isIntentPickerMode()){
+        if (isIntentPickerMode()) {
 
             try {
 
-                InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE initalizeAndPopulateViewPager=new InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE();
+                InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE initalizeAndPopulateViewPager = new InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE();
                 initalizeAndPopulateViewPager.execute();
 
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, this);
                 e.printStackTrace();
             }
 
-        }else if(isBroadcastViewerMode()){
-
+        } else if (isBroadcastViewerMode()) {
 
 
             try {
-                InitalizeAndPopulateViewPager_BROADCASTERVIEWER_MODE initalizeAndPopulateViewPager=new InitalizeAndPopulateViewPager_BROADCASTERVIEWER_MODE();
+                InitalizeAndPopulateViewPager_BROADCASTERVIEWER_MODE initalizeAndPopulateViewPager = new InitalizeAndPopulateViewPager_BROADCASTERVIEWER_MODE();
                 initalizeAndPopulateViewPager.execute();
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, this);
                 e.printStackTrace();
             }
 
-        }else if(isTextMessageAdderMode()){
-
+        } else if (isTextMessageAdderMode()) {
 
 
             try {
-                InitalizeAndPopulateViewPager_TEXTMESSAGE_ADDER initalizeAndPopulateViewPager=new InitalizeAndPopulateViewPager_TEXTMESSAGE_ADDER();
+                InitalizeAndPopulateViewPager_TEXTMESSAGE_ADDER initalizeAndPopulateViewPager = new InitalizeAndPopulateViewPager_TEXTMESSAGE_ADDER();
                 initalizeAndPopulateViewPager.execute();
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, this);
                 e.printStackTrace();
             }
 
@@ -181,28 +180,28 @@ public class Broadcast_Viewer extends AppCompatActivity {
         @Override
         protected Long doInBackground(String... paths) {
 
-            try{
+            try {
 
-                    JSONObject details_obj=new JSONObject();
-                    details_obj.put("path","");
-                    details_obj.put("caption","");
-                    temp_localFilePaths.put(details_obj);
+                JSONObject details_obj = new JSONObject();
+                details_obj.put("path", "");
+                details_obj.put("caption", "");
+                temp_localFilePaths.put(details_obj);
 
 
 //                AssetManager am = getApplicationContext().getAssets();
 //                InputStream is = am.open(foldername+"/"+filename)
 //                Bitmap myNewImage = BitmapFactory.decodeStream(is);
 
-               // Bitmap myLogo = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
+                // Bitmap myLogo = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
 //                Uri uri = Uri.parse("android.resource://" + getPackageName() + "/" + R.drawable.addfiles);
 
                 FILES.clear();
-               // FILES.add(getImageUri(myLogo, Bitmap.CompressFormat.PNG,100));
+                // FILES.add(getImageUri(myLogo, Bitmap.CompressFormat.PNG,100));
 
                 FILES.add(Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE_PATH)));
-                System.out.println("temp_localFilePaths CREATED: \n"+temp_localFilePaths.toString());
-            }catch (Exception e){
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                System.out.println("temp_localFilePaths CREATED: \n" + temp_localFilePaths.toString());
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
             return null;
@@ -214,14 +213,14 @@ public class Broadcast_Viewer extends AppCompatActivity {
             super.onPostExecute(aLong);
 
             System.out.println("TEXT MESSAGE ADDER MODE INITIALIZED");
-            System.out.println("BROADCASTER ID: "+BROADCASTER_ID);
-            System.out.println("FILES COUNT: "+FILES.size());
-            System.out.println("CREATED JSONArray: "+temp_localFilePaths);
+            System.out.println("BROADCASTER ID: " + BROADCASTER_ID);
+            System.out.println("FILES COUNT: " + FILES.size());
+            System.out.println("CREATED JSONArray: " + temp_localFilePaths);
 
             try {
                 populateSliderAdapter(FILES);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -229,10 +228,9 @@ public class Broadcast_Viewer extends AppCompatActivity {
                 bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
                 bottom_fragment_caption.setCancelable(false);
             } catch (IllegalStateException ignored) {
-                CrashReport.convertAndWriteExceptionToCrashReport(ignored,getApplicationContext());
-               ignored.printStackTrace();
+                CrashReport.convertAndWriteExceptionToCrashReport(ignored, getApplicationContext());
+                ignored.printStackTrace();
             }
-
 
 
         }
@@ -246,9 +244,9 @@ public class Broadcast_Viewer extends AppCompatActivity {
             removeFile.setVisibility(View.GONE);
             add_shareFiles.setText("Share ➜");
 
-            broadcasterViewerDefaultPosition=intent.getIntExtra("position",0);
+            broadcasterViewerDefaultPosition = intent.getIntExtra("position", 0);
 
-           // String jsonObject= intent.getStringExtra("broadcaster_object");
+            // String jsonObject= intent.getStringExtra("broadcaster_object");
 
           /*  try{
                 receivedBroadcasterObject=new JSONObject(jsonObject);
@@ -261,11 +259,11 @@ public class Broadcast_Viewer extends AppCompatActivity {
         @Override
         protected Long doInBackground(String... paths) {
 
-            try{
+            try {
                 textMessagePositions.clear();
                 getFileUrisFromJsonObject();
-            }catch (Exception e){
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
             return null;
@@ -277,11 +275,11 @@ public class Broadcast_Viewer extends AppCompatActivity {
             super.onPostExecute(aLong);
 
             System.out.println("BROADCASTER VIEWER MODE INITIALIZED");
-            System.out.println("BROADCASTER ID: "+BROADCASTER_ID);
-            System.out.println("SELECTED POSITION: "+broadcasterViewerDefaultPosition);
-            System.out.println("FILES COUNT: "+FILES.size());
-            System.out.println("RECEIVED JSON OBJECT: "+receivedBroadcasterObject);
-            System.out.println("FETCHED JSONArray(LocaFilePaths): "+temp_localFilePaths);
+            System.out.println("BROADCASTER ID: " + BROADCASTER_ID);
+            System.out.println("SELECTED POSITION: " + broadcasterViewerDefaultPosition);
+            System.out.println("FILES COUNT: " + FILES.size());
+            System.out.println("RECEIVED JSON OBJECT: " + receivedBroadcasterObject);
+            System.out.println("FETCHED JSONArray(LocaFilePaths): " + temp_localFilePaths);
 
             populateSliderAdapter(FILES);
 
@@ -293,7 +291,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
         protected void onPreExecute() {
             super.onPreExecute();
 
-            FILES=intent.getExtras().getParcelableArrayList("files");
+            FILES = intent.getExtras().getParcelableArrayList("files");
 
             removeFile.setVisibility(View.VISIBLE);
             add_shareFiles.setText("Add All");
@@ -304,12 +302,11 @@ public class Broadcast_Viewer extends AppCompatActivity {
         protected Long doInBackground(String... paths) {
 
 
-
             try {
                 create_Temp_localFilePaths_JsonArray(FILES.size());
                 populateSliderAdapter(FILES);
             } catch (JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -322,8 +319,8 @@ public class Broadcast_Viewer extends AppCompatActivity {
             super.onPostExecute(aLong);
 
             System.out.println("BROADCASTER PICKER MODE INITIALIZED");
-            System.out.println("BROADCASTER ID: "+BROADCASTER_ID);
-            System.out.println("FILES COUNT: "+FILES.size());
+            System.out.println("BROADCASTER ID: " + BROADCASTER_ID);
+            System.out.println("FILES COUNT: " + FILES.size());
 
         }
     }
@@ -338,29 +335,29 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
     private void getFileUrisFromJsonObject() {
 
-        try{
+        try {
             FILES.clear();
 
-            temp_localFilePaths=Broadcaster_JSON.getLocalFilesDetailsObject(BROADCASTER_ID);
+            temp_localFilePaths = Broadcaster_JSON.getLocalFilesDetailsObject(BROADCASTER_ID);
 
-            JSONObject singleObject=new JSONObject();
+            JSONObject singleObject = new JSONObject();
 
-            for(int i=0;i<temp_localFilePaths.length();i++){
-                singleObject=temp_localFilePaths.getJSONObject(i);
-                String filePath=singleObject.getString("path");
+            for (int i = 0; i < temp_localFilePaths.length(); i++) {
+                singleObject = temp_localFilePaths.getJSONObject(i);
+                String filePath = singleObject.getString("path");
 
-                if(TextUtils.isEmpty(filePath.trim())){
+                if (TextUtils.isEmpty(filePath.trim())) {
 
-                   // Uri  uri= Uri.parse("android.resource://" + App.getAppContext().getPackageName() + "/" + R.drawable.message_icon);
+                    // Uri  uri= Uri.parse("android.resource://" + App.getAppContext().getPackageName() + "/" + R.drawable.message_icon);
 
-                   // FILES.add(uri);
+                    // FILES.add(uri);
 
-                  //  Bitmap messageIcon = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
+                    //  Bitmap messageIcon = BitmapFactory.decodeResource(getApplicationContext().getResources(), R.drawable.message_icon);
 
                     FILES.add(Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE_PATH)));
                     textMessagePositions.add(i);
 
-                }else{
+                } else {
                     FILES.add(Uri.fromFile(new File(filePath)));
                 }
 
@@ -372,99 +369,98 @@ public class Broadcast_Viewer extends AppCompatActivity {
             }
 
 
-        }catch ( Exception e){
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
     }
 
 
-    public boolean isIntentPickerMode(){
+    public boolean isIntentPickerMode() {
 
-        boolean result=false;
+        boolean result = false;
 
-        if(MODE.equals(MODE_INTENT_PICKER)){
+        if (MODE.equals(MODE_INTENT_PICKER)) {
 
-            result=true;
+            result = true;
 
         }
-        return  result;
+        return result;
     }
 
-    public boolean isTextMessageAdderMode(){
+    public boolean isTextMessageAdderMode() {
 
-        boolean result=false;
+        boolean result = false;
 
-        if(MODE.equals(MODE_ADD_TEXT_MESSAGE)){
+        if (MODE.equals(MODE_ADD_TEXT_MESSAGE)) {
 
-            result=true;
+            result = true;
 
         }
-        return  result;
+        return result;
     }
 
-    public boolean isBroadcastViewerMode(){
+    public boolean isBroadcastViewerMode() {
 
-        boolean result=false;
+        boolean result = false;
 
-        if(MODE.equals(MODE_BROADCAST_VIEWER)){
+        if (MODE.equals(MODE_BROADCAST_VIEWER)) {
 
-            result=true;
+            result = true;
 
         }
-        return  result;
+        return result;
     }
 
     private void initViews() {
 
         customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
-        customFont_L= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
-        customFont_EXO= Typeface.createFromAsset(getAssets(), "fonts/Exo2-Medium.ttf");
-        gothic= Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+        customFont_L = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        customFont_EXO = Typeface.createFromAsset(getAssets(), "fonts/Exo2-Medium.ttf");
+        gothic = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
 
-        add_shareFiles=findViewById(R.id.add_shareFiles);
+        add_shareFiles = findViewById(R.id.add_shareFiles);
         add_shareFiles.setTypeface(customFont_L);
-        view_pager_count=findViewById(R.id.view_pager_count);
+        view_pager_count = findViewById(R.id.view_pager_count);
         view_pager_count.setTypeface(customFont_M);
-        add_caption=findViewById(R.id.add_caption);
+        add_caption = findViewById(R.id.add_caption);
         add_caption.setTypeface(customFont_M);
-        rootLayout=findViewById(R.id.rootLayout);
+        rootLayout = findViewById(R.id.rootLayout);
 
-        removeFile=findViewById(R.id.removeFile);
+        removeFile = findViewById(R.id.removeFile);
 
-        progress_text=findViewById(R.id.progress_text);
+        progress_text = findViewById(R.id.progress_text);
         progress_text.setTypeface(customFont_L);
-        progressBarLayout=findViewById(R.id.progressBarLayout);
+        progressBarLayout = findViewById(R.id.progressBarLayout);
     }
 
     private void populateSliderAdapter(ArrayList<Uri> Files) {
 
-        mPager =findViewById(R.id.pager);
-        mPager.setAdapter(new Broadcaster_Slider_Adapter(Broadcast_Viewer.this,Files));
+        mPager = findViewById(R.id.pager);
+        mPager.setAdapter(new Broadcaster_Slider_Adapter(Broadcast_Viewer.this, Files));
 
         CirclePageIndicator indicator = findViewById(R.id.indicator);
         indicator.setViewPager(mPager);
         final float density = getResources().getDisplayMetrics().density;
         indicator.setRadius(5 * density);
-        NUM_PAGES =Files.size();
-        currentPage=0;
+        NUM_PAGES = Files.size();
+        currentPage = 0;
 
 
-        if(isBroadcastViewerMode()){
+        if (isBroadcastViewerMode()) {
             mPager.setCurrentItem(broadcasterViewerDefaultPosition);
             setFileName(broadcasterViewerDefaultPosition);
-            view_pager_count.setText((broadcasterViewerDefaultPosition+1)+"/"+NUM_PAGES);
-            currentPage=broadcasterViewerDefaultPosition;
-        }
-        else {
+            view_pager_count.setText((broadcasterViewerDefaultPosition + 1) + "/" + NUM_PAGES);
+            currentPage = broadcasterViewerDefaultPosition;
+        } else {
             mPager.setCurrentItem(0);
             setFileName(currentPage);
-            view_pager_count.setText(1+"/"+NUM_PAGES);
+            view_pager_count.setText(1 + "/" + NUM_PAGES);
         }
 
-        if(isTextMessageAdderMode()){
+        if (isTextMessageAdderMode()) {
             view_pager_count.setText("New Message");
         }
 
@@ -476,50 +472,50 @@ public class Broadcast_Viewer extends AppCompatActivity {
             public void onPageSelected(int position) {
                 try {
                     currentPage = position;
-                    view_pager_count.setText((position+1)+"/"+NUM_PAGES);
+                    view_pager_count.setText((position + 1) + "/" + NUM_PAGES);
 
-                    System.out.println("CURRENT PAGE: "+position);
+                    System.out.println("CURRENT PAGE: " + position);
 
 
                     setFileName(currentPage);
 
 
-                    if(isBroadcastViewerMode()){
-                        broadcasterViewerDefaultPosition=position;
+                    if (isBroadcastViewerMode()) {
+                        broadcasterViewerDefaultPosition = position;
                     }
 
                     // for Video Support @Authro Rathish
-                    for(int i=0;i<mPager.getChildCount();i++){
-                        View pagerView=mPager.getChildAt(i);
-                        if(pagerView!=null){
-                            VideoView vv=(VideoView)pagerView.findViewById(R.id.audioPlayerContainer);
-                            if(vv!=null){
+                    for (int i = 0; i < mPager.getChildCount(); i++) {
+                        View pagerView = mPager.getChildAt(i);
+                        if (pagerView != null) {
+                            VideoView vv = (VideoView) pagerView.findViewById(R.id.audioPlayerContainer);
+                            if (vv != null) {
                                 vv.seekTo(0);
-    //                            vv.get
+                                //                            vv.get
                                 vv.pause();
-                                TextView play_button=pagerView.findViewById(R.id.play_button);
-                                if(play_button!=null && (vv.getVisibility() == View.VISIBLE) ){
+                                TextView play_button = pagerView.findViewById(R.id.play_button);
+                                if (play_button != null && (vv.getVisibility() == View.VISIBLE)) {
 
                                     play_button.setVisibility(View.VISIBLE);
                                 }
-    //                            final ImageView imageView = (ImageView) pagerView
-    //                                    .findViewById(R.id.image);
-    //                            if(imageView!=null){
-    //                                imageView.setVisibility(View.VISIBLE);
-    //                                Glide.with(Broadcast_Viewer.this)
-    //                                        .load(FILES.get(position))
-    //                                        .fitCenter()
-    //                                        .placeholder(R.drawable.image_placeholder)
-    //                                        .into(imageView);
-    ////                                play_button.setVisibility(View.VISIBLE);
-    //
-    //                            }
+                                //                            final ImageView imageView = (ImageView) pagerView
+                                //                                    .findViewById(R.id.image);
+                                //                            if(imageView!=null){
+                                //                                imageView.setVisibility(View.VISIBLE);
+                                //                                Glide.with(Broadcast_Viewer.this)
+                                //                                        .load(FILES.get(position))
+                                //                                        .fitCenter()
+                                //                                        .placeholder(R.drawable.image_placeholder)
+                                //                                        .into(imageView);
+                                ////                                play_button.setVisibility(View.VISIBLE);
+                                //
+                                //                            }
 
                             }
                         }
                     }
                 } catch (Exception e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -551,89 +547,86 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
     private void setFileName(int index) {
 
-        if(isImageVideoExtension(index)){
+        if (isImageVideoExtension(index)) {
 
 
-
-            String caption="";
+            String caption = "";
 
 
             try {
-                JSONObject currentObject=new JSONObject();
-                currentObject=temp_localFilePaths.getJSONObject(index);
-                caption=currentObject.getString("caption");
+                JSONObject currentObject = new JSONObject();
+                currentObject = temp_localFilePaths.getJSONObject(index);
+                caption = currentObject.getString("caption");
             } catch (JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
-            if(caption.trim().equals("") || caption==null){
+            if (caption.trim().equals("") || caption == null) {
 
                 add_caption.setText("Add caption...");
 
-            }else{
+            } else {
 
                 add_caption.setText("View caption");
             }
 
-            if(isTextMessageAdderMode()){
+            if (isTextMessageAdderMode()) {
 
-                if(caption.trim().equals("") || caption==null){
+                if (caption.trim().equals("") || caption == null) {
 
                     add_caption.setText("Add message...");
 
-                }else{
+                } else {
 
                     add_caption.setText("View message");
                 }
             }
 
-            if(isBroadcastViewerMode()){
-                if(textMessagePositions.contains(index)){
+            if (isBroadcastViewerMode()) {
+                if (textMessagePositions.contains(index)) {
 
-                    if(caption.trim().equals("") || caption==null){
+                    if (caption.trim().equals("") || caption == null) {
 
                         add_caption.setText("Add message...");
 
-                    }else{
+                    } else {
 
                         add_caption.setText("View message");
                     }
                 }
             }
 
-        }
-        else{
+        } else {
 
-            if(isBroadcastViewerMode()){
+            if (isBroadcastViewerMode()) {
 
-                String fileName="Unsupported File Format";
-                try{
-                    String UriString=FILES.get(index).toString();
-                    String arr[]=UriString.split("/");
-                     fileName=arr[arr.length-1];
-                }catch (Exception e){
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                String fileName = "Unsupported File Format";
+                try {
+                    String UriString = FILES.get(index).toString();
+                    String arr[] = UriString.split("/");
+                    fileName = arr[arr.length - 1];
+                } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
-                    fileName="Unsupported File Format";
+                    fileName = "Unsupported File Format";
                 }
 
                 try {
-                    fileName= URLDecoder.decode(fileName, "UTF-8");
+                    fileName = URLDecoder.decode(fileName, "UTF-8");
                 } catch (UnsupportedEncodingException e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
                 }
 
                 add_caption.setText(fileName);
 
 
-            }else{
+            } else {
                 try {
-                    add_caption.setText(getFileName(getContentResolver(),FILES.get(index)));
-                }
-                catch (Exception e){
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    add_caption.setText(getFileName(getContentResolver(), FILES.get(index)));
+                } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
                     add_caption.setText("Unsupported File Format");
 
@@ -646,24 +639,24 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
     }
 
-    public boolean isImageVideoExtension(int position){
-        boolean result=false;
+    public boolean isImageVideoExtension(int position) {
+        boolean result = false;
 
-        Context context=getApplicationContext();
-        Uri DATA=FILES.get(position);
-        String extension=getMimeType(context,DATA);
+        Context context = getApplicationContext();
+        Uri DATA = FILES.get(position);
+        String extension = getMimeType(context, DATA);
 
-        if(extension.equals("jpg") ||
+        if (extension.equals("jpg") ||
                 extension.equals("jpeg") ||
                 extension.equals("gif") ||
                 extension.equals("png") ||
-                extension.equals("webp")||
+                extension.equals("webp") ||
                 extension.equals("mp4") ||
                 extension.equals("3gp") ||
-                extension.equals("3gpp")||
-                extension.equals("wmv")){
+                extension.equals("3gpp") ||
+                extension.equals("wmv")) {
 
-            result=true;
+            result = true;
 
         }
 
@@ -689,20 +682,20 @@ public class Broadcast_Viewer extends AppCompatActivity {
     }
 
 
-    public boolean isVideoExtension(int position){
-        boolean result=false;
+    public boolean isVideoExtension(int position) {
+        boolean result = false;
 
-        Context context=getApplicationContext();
-        Uri DATA=FILES.get(position);
-        String extension=getMimeType(context,DATA);
+        Context context = getApplicationContext();
+        Uri DATA = FILES.get(position);
+        String extension = getMimeType(context, DATA);
 
-        if(
+        if (
                 extension.equals("mp4") ||
-                extension.equals("3gp") ||
-                extension.equals("3gpp")||
-                extension.equals("wmv")){
+                        extension.equals("3gp") ||
+                        extension.equals("3gpp") ||
+                        extension.equals("wmv")) {
 
-            result=true;
+            result = true;
 
         }
 
@@ -743,8 +736,8 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
         }
 
-        if(extension==null){
-            extension="unknown";
+        if (extension == null) {
+            extension = "unknown";
         }
 
         return extension;
@@ -756,26 +749,26 @@ public class Broadcast_Viewer extends AppCompatActivity {
         Cursor returnCursor =
                 resolver.query(uri, null, null, null, null);
 
-        if(returnCursor==null){
-            name="Unsupported File Format";
-        }else{
+        if (returnCursor == null) {
+            name = "Unsupported File Format";
+        } else {
             assert returnCursor != null;
             int nameIndex = returnCursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
             returnCursor.moveToFirst();
-            Log.d("FILE NAME/PATH", "getFileName: "+returnCursor.toString());
+            Log.d("FILE NAME/PATH", "getFileName: " + returnCursor.toString());
             name = returnCursor.getString(nameIndex);
             returnCursor.close();
         }
 
 
-        if(name==null){
-            name="Unsupported File Format";
+        if (name == null) {
+            name = "Unsupported File Format";
         }
 
         try {
             name = URLDecoder.decode(name, "UTF-8");
         } catch (UnsupportedEncodingException e) {
-             CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
@@ -783,52 +776,49 @@ public class Broadcast_Viewer extends AppCompatActivity {
     }
 
 
-
-
-
     private void create_Temp_localFilePaths_JsonArray(int size) throws JSONException {
 
-        for(int i=0;i<size;i++){
-            JSONObject details_obj=new JSONObject();
-            details_obj.put("path","");
-            details_obj.put("caption","");
+        for (int i = 0; i < size; i++) {
+            JSONObject details_obj = new JSONObject();
+            details_obj.put("path", "");
+            details_obj.put("caption", "");
             temp_localFilePaths.put(details_obj);
         }
 
-        System.out.println("temp_localFilePaths CREATED: \n"+temp_localFilePaths.toString());
+        System.out.println("temp_localFilePaths CREATED: \n" + temp_localFilePaths.toString());
     }
 
-    public void update_caption_in_Temp_localFilePaths_JsonArray(int position,String Updatedcaption) throws JSONException {
+    public void update_caption_in_Temp_localFilePaths_JsonArray(int position, String Updatedcaption) throws JSONException {
 
 
         try {
-            JSONObject respectiveObject=new JSONObject();
-            respectiveObject=temp_localFilePaths.getJSONObject(position);
+            JSONObject respectiveObject = new JSONObject();
+            respectiveObject = temp_localFilePaths.getJSONObject(position);
 
-            System.out.println("respectiveObject BEFORE_UPDATE: \n"+respectiveObject.toString());
+            System.out.println("respectiveObject BEFORE_UPDATE: \n" + respectiveObject.toString());
 
-            respectiveObject.put("caption",Updatedcaption.trim());
+            respectiveObject.put("caption", Updatedcaption.trim());
 
-            System.out.println("respectiveObject AFTER_UPDATE: \n"+respectiveObject.toString());
+            System.out.println("respectiveObject AFTER_UPDATE: \n" + respectiveObject.toString());
 
-            System.out.println("temp_localFilePaths UPDATED: \n"+temp_localFilePaths.toString());
+            System.out.println("temp_localFilePaths UPDATED: \n" + temp_localFilePaths.toString());
         } catch (JSONException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
     }
 
-    public void update_filePath_in_Temp_localFilePaths_JsonArray(int position,String path) throws JSONException {
+    public void update_filePath_in_Temp_localFilePaths_JsonArray(int position, String path) throws JSONException {
 
 
         try {
-            JSONObject respectiveObject=new JSONObject();
-            respectiveObject=temp_localFilePaths.getJSONObject(position);
+            JSONObject respectiveObject = new JSONObject();
+            respectiveObject = temp_localFilePaths.getJSONObject(position);
 
 
-            respectiveObject.put("path",path);
+            respectiveObject.put("path", path);
         } catch (JSONException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
@@ -837,12 +827,12 @@ public class Broadcast_Viewer extends AppCompatActivity {
     public String get_caption_in_Temp_localFilePaths_JsonArray(int position) throws JSONException {
 
 
-        String caption="";
-        JSONObject respectiveObject=new JSONObject();
-        respectiveObject=temp_localFilePaths.getJSONObject(position);
+        String caption = "";
+        JSONObject respectiveObject = new JSONObject();
+        respectiveObject = temp_localFilePaths.getJSONObject(position);
 
 
-        caption=respectiveObject.getString("caption");
+        caption = respectiveObject.getString("caption");
 
         return caption;
 
@@ -855,44 +845,41 @@ public class Broadcast_Viewer extends AppCompatActivity {
         try {
             temp_localFilePaths.remove(position);
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
 
-        System.out.println("temp_localFilePaths UPDATED: \n"+temp_localFilePaths.toString());
+        System.out.println("temp_localFilePaths UPDATED: \n" + temp_localFilePaths.toString());
     }
 
 
     public void goBack(View view) {
-       super.onBackPressed();
+        super.onBackPressed();
     }
 
     public void removeFileFromTray(View view) {
 
-        if(FILES.size()==1){
+        if (FILES.size() == 1) {
             super.onBackPressed();
-        }
-        else{
-            Toast.makeText(getApplicationContext(),"REMOVE "+currentPage,Toast.LENGTH_SHORT).show();
-            int temp=currentPage;
+        } else {
+            Toast.makeText(getApplicationContext(), "REMOVE " + currentPage, Toast.LENGTH_SHORT).show();
+            int temp = currentPage;
             FILES.remove(currentPage);
 
             populateSliderAdapter(FILES);
 
-            if(FILES.size()!=1 && FILES.size()!=0){
+            if (FILES.size() != 1 && FILES.size() != 0) {
                 mPager.setCurrentItem(temp);
             }
 
             try {
                 delete_object_in_Temp_localFilePaths_JsonArray(currentPage);
             } catch (JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
         }
-
-
 
 
     }
@@ -900,21 +887,20 @@ public class Broadcast_Viewer extends AppCompatActivity {
     public void add_shareFiles(View view) {
         //Toast.makeText(getApplicationContext(),"ADD/SHARE",Toast.LENGTH_SHORT).show();
 
-        if(isIntentPickerMode() || isTextMessageAdderMode()){
+        if (isIntentPickerMode() || isTextMessageAdderMode()) {
             saveFiles();
-        }
-        else{
+        } else {
             try {
                 JSONArray shareArray_JsonArr = new JSONArray();
                 shareArray_JsonArr.put(temp_localFilePaths.get(currentPage));
 
                 Intent settingsIntent = new Intent(getApplicationContext(), BroadcasterSettings.class);
                 Bundle args = new Bundle();
-                args.putSerializable("UrlArray",shareArray_JsonArr.toString());
-                settingsIntent.putExtra("BUNDLE",args);
+                args.putSerializable("UrlArray", shareArray_JsonArr.toString());
+                settingsIntent.putExtra("BUNDLE", args);
                 startActivity(settingsIntent);
             } catch (JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -924,28 +910,27 @@ public class Broadcast_Viewer extends AppCompatActivity {
     private void saveFiles() {
 
 
-        try{
+        try {
 
-            rootDir=new File(Constants.BROADCASTER_FILES_PATH );
+            rootDir = new File(Constants.BROADCASTER_FILES_PATH);
 
-            if(!rootDir.exists()){
+            if (!rootDir.exists()) {
                 rootDir.mkdir();
             }
 
-            dir=new File(Constants.BROADCASTER_FILES_PATH  +  BROADCASTER_ID+"/");
+            dir = new File(Constants.BROADCASTER_FILES_PATH + BROADCASTER_ID + "/");
 
-            if(!dir.exists()){
+            if (!dir.exists()) {
                 dir.mkdir();
             }
 
-            SaveFiles writeFiles=new SaveFiles();
+            SaveFiles writeFiles = new SaveFiles();
             writeFiles.execute();
 
-        }catch (Exception e){
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
-
 
 
     }
@@ -964,37 +949,35 @@ public class Broadcast_Viewer extends AppCompatActivity {
         @Override
         protected Long doInBackground(String... paths) {
 
-            try{
+            try {
 
-                for(int i=0; i<FILES.size();i++){
+                for (int i = 0; i < FILES.size(); i++) {
 
                     //https://gist.github.com/walkingError/915c73ae48882072dc0e8467a813046f   LocalSaveFiles
 
-                    String FileSavedPath="unknown";
+                    String FileSavedPath = "unknown";
 
 
+                    Log.d("File saved", i + "  " + FileSavedPath);
 
-                    Log.d("File saved", i+"  "+FileSavedPath);
+                    if (isTextMessageAdderMode()) {
+                        FileSavedPath = "";
+                    } else {
+                        try {
+                            FileSavedPath = PathUtil.saveFileIntoExternalStorageByUri(dir, getApplicationContext(), FILES.get(i)).getAbsolutePath();
 
-                    if( isTextMessageAdderMode()){
-                        FileSavedPath="";
-                    }else{
-                        try{
-                            FileSavedPath=PathUtil.saveFileIntoExternalStorageByUri(dir,getApplicationContext(),FILES.get(i)).getAbsolutePath();
-
-                        }catch (Exception e){
-                           e.printStackTrace();
+                        } catch (Exception e) {
+                            e.printStackTrace();
                         }
                     }
 
-                    update_filePath_in_Temp_localFilePaths_JsonArray(i,FileSavedPath);
-
+                    update_filePath_in_Temp_localFilePaths_JsonArray(i, FileSavedPath);
 
 
                 }
 
-            }catch (Exception e){
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -1007,18 +990,18 @@ public class Broadcast_Viewer extends AppCompatActivity {
             super.onPostExecute(aLong);
 
 
-            System.out.println("SAVED SUCCESSFULLY!\n"+temp_localFilePaths.toString());
+            System.out.println("SAVED SUCCESSFULLY!\n" + temp_localFilePaths.toString());
 
             progressBarLayout.setVisibility(View.GONE);
 
             try {
-                Broadcaster_JSON.addLocalFiles(BROADCASTER_ID,temp_localFilePaths);
+                Broadcaster_JSON.addLocalFiles(BROADCASTER_ID, temp_localFilePaths);
 
-                if( ! (isTextMessageAdderMode() )){
-                    Broadcaster_JSON.addDriveFiles(BROADCASTER_ID,temp_localFilePaths);
+                if (!(isTextMessageAdderMode())) {
+                    Broadcaster_JSON.addDriveFiles(BROADCASTER_ID, temp_localFilePaths);
                 }
-            }catch (Exception e){
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
                 System.out.println("Error Saving JSON!\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
             }
@@ -1027,59 +1010,51 @@ public class Broadcast_Viewer extends AppCompatActivity {
             goBackOnSuccess();
 
 
-
-
         }
 
         @Override
         protected void onProgressUpdate(String... values) {
             super.onProgressUpdate(values);
 
-            Log.d("WRITING", "onProgressUpdate: "+values);
+            Log.d("WRITING", "onProgressUpdate: " + values);
 
-            progress_text.setText("Saving files... "+values[0]+"%");
+            progress_text.setText("Saving files... " + values[0] + "%");
 
 
         }
     }
 
-    private void goBackOnSuccess(){
-        Toast.makeText(getApplicationContext(),"Added successfully!",Toast.LENGTH_SHORT).show();
+    private void goBackOnSuccess() {
+        Toast.makeText(getApplicationContext(), "Added successfully!", Toast.LENGTH_SHORT).show();
 //        super.onBackPressed();
-        Intent intent=new Intent(this, Broadcaster_ViewFiles.class);
-        intent.putExtra("broadcaster_id",BROADCASTER_ID);
+        Intent intent = new Intent(this, Broadcaster_ViewFiles.class);
+        intent.putExtra("broadcaster_id", BROADCASTER_ID);
         startActivity(intent);
     }
 
-    public  void errorWhileSavingFiles(){
+    public void errorWhileSavingFiles() {
 
-        Intent in =new Intent(this,dummy_Broadcaster.class);
+        Intent in = new Intent(this, dummy_Broadcaster.class);
         in.putExtra("status", false);
         startActivity(in);
 
     }
 
 
-
-
-
-
-
     public void updateCaption(View view) throws JSONException {
 
         try {
-            if(isBroadcastViewerMode()){
+            if (isBroadcastViewerMode()) {
 
-                if(isImageVideoExtension(broadcasterViewerDefaultPosition)){
+                if (isImageVideoExtension(broadcasterViewerDefaultPosition)) {
 
                     bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
                     bottom_fragment_caption.setCancelable(false);
 
                 }
 
-            }
-            else {
-                if(isImageVideoExtension(currentPage)){
+            } else {
+                if (isImageVideoExtension(currentPage)) {
 
                     bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
                     bottom_fragment_caption.setCancelable(false);
@@ -1087,14 +1062,12 @@ public class Broadcast_Viewer extends AppCompatActivity {
                 }
             }
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
 
     }
-
-
 
 
 }

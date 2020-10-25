@@ -5,14 +5,9 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.provider.MediaStore;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.PrintWriter;
 import java.util.Objects;
 import java.util.Random;
 
@@ -27,7 +22,6 @@ public class FileUtils {
         }
         return generatedIdentifier.toString();
     }
-
 
 
     static void deleteFolder(String path) {
@@ -105,8 +99,6 @@ public class FileUtils {
         }
         return size;
     }
-
-
 
 
 }

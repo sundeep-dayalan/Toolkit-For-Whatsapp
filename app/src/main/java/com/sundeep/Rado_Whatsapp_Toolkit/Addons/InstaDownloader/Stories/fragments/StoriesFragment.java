@@ -220,7 +220,7 @@ public class StoriesFragment extends Fragment {
 
 
     private void loadStories() {
-        InternetConnectivityHelper internetConnectivityHelper=new InternetConnectivityHelper(getContext());
+        InternetConnectivityHelper internetConnectivityHelper = new InternetConnectivityHelper(getContext());
 
         if (internetConnectivityHelper.isOnline()) {
             new GetStoriesFeed().execute(new Boolean[]{Boolean.FALSE});

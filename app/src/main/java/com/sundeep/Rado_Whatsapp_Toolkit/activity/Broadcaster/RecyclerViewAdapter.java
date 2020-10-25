@@ -32,46 +32,43 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
     public static JSONObject JSON_Obj;
     private int dataLength;
-    public static  boolean dataPresent=false;
+    public static boolean dataPresent = false;
 
-    boolean isLongPressed=false;
-
+    boolean isLongPressed = false;
 
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
 
-        private TextView mTitle,time,time_desc;
-        private TextView head,desc;
+        private TextView mTitle, time, time_desc;
+        private TextView head, desc;
         private AutofitTextView days;
-        private  TextView no_reminder_icon;
-        ImageView share_icon,broadcast_Type;
+        private TextView no_reminder_icon;
+        ImageView share_icon, broadcast_Type;
         RelativeLayout shareLayout;
-        Typeface customFont_B,customFont_L,customFont_M,gothic;
+        Typeface customFont_B, customFont_L, customFont_M, gothic;
 
         CardView detailsLayout;
-
-
 
 
         public MyViewHolder(View itemView) {
             super(itemView);
 
-          //  mTitle = itemView.findViewById(R.id.txtTitle);
-            time= itemView.findViewById(R.id.time);
-            time_desc= itemView.findViewById(R.id.time_desc);
-            head=itemView.findViewById(R.id.head);
-            desc= itemView.findViewById(R.id.desc);
-            days= itemView.findViewById(R.id.days);
+            //  mTitle = itemView.findViewById(R.id.txtTitle);
+            time = itemView.findViewById(R.id.time);
+            time_desc = itemView.findViewById(R.id.time_desc);
+            head = itemView.findViewById(R.id.head);
+            desc = itemView.findViewById(R.id.desc);
+            days = itemView.findViewById(R.id.days);
 //            backup_TV= itemView.findViewById(R.id.backup_TV);
 //            share_TV= itemView.findViewById(R.id.share_TV);
-            share_icon= itemView.findViewById(R.id.share_icon);
-            no_reminder_icon=itemView.findViewById(R.id.no_reminder_icon);
-            broadcast_Type=itemView.findViewById(R.id.broadcast_Type);
+            share_icon = itemView.findViewById(R.id.share_icon);
+            no_reminder_icon = itemView.findViewById(R.id.no_reminder_icon);
+            broadcast_Type = itemView.findViewById(R.id.broadcast_Type);
 
             customFont_B = Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_bold.ttf");
-            customFont_L= Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_medium.ttf");
-            customFont_M= Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_regular.ttf");
-            gothic= Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/GOTHICB.TTF");
+            customFont_L = Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_medium.ttf");
+            customFont_M = Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_regular.ttf");
+            gothic = Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/GOTHICB.TTF");
 
             time.setTypeface(gothic);
             time_desc.setTypeface(customFont_L);
@@ -81,9 +78,9 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 //            backup_TV.setTypeface(customFont_M);
 //            share_TV.setTypeface(customFont_M);
 
-            shareLayout=itemView.findViewById(R.id.shareLayout);
+            shareLayout = itemView.findViewById(R.id.shareLayout);
 
-            detailsLayout=itemView.findViewById(R.id.detailsLayout);
+            detailsLayout = itemView.findViewById(R.id.detailsLayout);
 
 
         }
@@ -93,25 +90,21 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
         this.JSON_Obj = data;
         try {
-            this.dataLength=getSize(JSON_Obj);
-            System.out.println("DATA LENGTH: "+this.dataLength);
+            this.dataLength = getSize(JSON_Obj);
+            System.out.println("DATA LENGTH: " + this.dataLength);
 
-            if(this.dataLength==0)
-            {
-                if(!Broadcaster.isSearching)
-                {
+            if (this.dataLength == 0) {
+                if (!Broadcaster.isSearching) {
                     Broadcaster.showAddBroadcasterInfo(true);
-                    this.dataPresent=false;
+                    this.dataPresent = false;
                 }
 
 
-            }
-            else{
+            } else {
 
-                if(!Broadcaster.isSearching)
-                {
+                if (!Broadcaster.isSearching) {
                     Broadcaster.showAddBroadcasterInfo(false);
-                    this.dataPresent=true;
+                    this.dataPresent = true;
                 }
 
             }
@@ -143,17 +136,16 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
 //        if ( ! ((Broadcaster) holder.itemView.getContext()).isSearching) {
 
-            try {
-                if (position == getSize(JSON_Obj) - 1) {
-                    setMargins(holder.itemView, 0, 0, 0, 400);
-                }
-            } catch (JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
-                e.printStackTrace();
+        try {
+            if (position == getSize(JSON_Obj) - 1) {
+                setMargins(holder.itemView, 0, 0, 0, 400);
             }
+        } catch (JSONException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+            e.printStackTrace();
+        }
 
 //        }
-
 
 
         try {
@@ -188,23 +180,21 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
             if (DATA_remindMe) {
 
-                try{
-                            String arr[] = DATA_Time.split(":");
-                            holder.time.setText(arr[0] + ":" + arr[1]);
-                            holder.time_desc.setText(arr[2]);
-                            holder.no_reminder_icon.setVisibility(View.GONE);
+                try {
+                    String arr[] = DATA_Time.split(":");
+                    holder.time.setText(arr[0] + ":" + arr[1]);
+                    holder.time_desc.setText(arr[2]);
+                    holder.no_reminder_icon.setVisibility(View.GONE);
 
-                            if (DATA_reminderMode.equals("Once")) {
-                                //02-07-2020
-                                String date_arr[] = DATA_Date.split("-");
-                                holder.days.setText("Once, " + date_arr[0] + "-" + getMonthName(Integer.parseInt(date_arr[1])-1) + "-" + date_arr[2]);
-                            } else {
-                                holder.days.setText(DATA_Days);
-                            }
+                    if (DATA_reminderMode.equals("Once")) {
+                        //02-07-2020
+                        String date_arr[] = DATA_Date.split("-");
+                        holder.days.setText("Once, " + date_arr[0] + "-" + getMonthName(Integer.parseInt(date_arr[1]) - 1) + "-" + date_arr[2]);
+                    } else {
+                        holder.days.setText(DATA_Days);
+                    }
 
-                }
-                catch (Exception e)
-                {
+                } catch (Exception e) {
                     CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                     e.printStackTrace();
                 }
@@ -249,17 +239,17 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                 @Override
                 public void onClick(View view) {
 
-                    if(!isLongPressed){
+                    if (!isLongPressed) {
 
                         Intent intent = new Intent(holder.itemView.getContext(), Broadcaster_ViewFiles.class);
                         intent.putExtra("broadcaster_id", DATA_Id);
                         holder.itemView.getContext().startActivity(intent);
 
-                        Broadcaster.isSearching=false;
+                        Broadcaster.isSearching = false;
 
-                        System.out.println("Sending ID: "+DATA_Id);
-                    }else{
-                        isLongPressed=false;
+                        System.out.println("Sending ID: " + DATA_Id);
+                    } else {
+                        isLongPressed = false;
                     }
 
                 }
@@ -269,9 +259,9 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
                 @Override
                 public boolean onLongClick(View view) {
 
-                    isLongPressed=true;
+                    isLongPressed = true;
 
-                    Toast.makeText(holder.itemView.getContext(),"Swipe left/right for more options",Toast.LENGTH_LONG).show();
+                    Toast.makeText(holder.itemView.getContext(), "Swipe left/right for more options", Toast.LENGTH_LONG).show();
 
                     return false;
                 }
@@ -304,22 +294,21 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
     }
 
     private void share(String broadcasterID) {
-         //Toast.makeText(App.getAppContext(),"Share",Toast.LENGTH_LONG).show();
+        //Toast.makeText(App.getAppContext(),"Share",Toast.LENGTH_LONG).show();
         try {
 
-            JSONArray arr=new JSONArray();
-            arr=Broadcaster_JSON.getLocalFilesDetailsJSONArray(broadcasterID);
+            JSONArray arr = new JSONArray();
+            arr = Broadcaster_JSON.getLocalFilesDetailsJSONArray(broadcasterID);
 
-            if(arr.length()==0){
-                Toast.makeText(App.getAppContext(),"Empty broadcast!",Toast.LENGTH_SHORT).show();
-            }
-            else{
+            if (arr.length() == 0) {
+                Toast.makeText(App.getAppContext(), "Empty broadcast!", Toast.LENGTH_SHORT).show();
+            } else {
 
                 Intent settingsIntent = new Intent(App.getAppContext(), BroadcasterSettings.class);
                 settingsIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 Bundle args = new Bundle();
-                args.putSerializable("UrlArray",arr.toString());
-                settingsIntent.putExtra("BUNDLE",args);
+                args.putSerializable("UrlArray", arr.toString());
+                settingsIntent.putExtra("BUNDLE", args);
                 App.getAppContext().startActivity(settingsIntent);
             }
 
@@ -340,23 +329,21 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
     public void removeItem(int position) throws JSONException {
 
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
         broadcasts.remove(position);
 
         notifyItemRemoved(position);
         //notifyItemRangeChanged(position, getSize(JSON_Obj));
-       // notifyItemRangeChanged(position, getSize(JSON_Obj));
+        // notifyItemRangeChanged(position, getSize(JSON_Obj));
         //notifyDataSetChanged();
 
-        try{
-            if(getSize(JSON_Obj)==0){
+        try {
+            if (getSize(JSON_Obj) == 0) {
                 Broadcaster.showAddBroadcasterInfo(true);
-            }
-            else {
+            } else {
                 Broadcaster.showAddBroadcasterInfo(false);
             }
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
 
         }
@@ -372,103 +359,99 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 //    }
 
     public int getSize(JSONObject object) throws JSONException {
-        JSONArray broadcasts= object.getJSONArray("broadcasts");
+        JSONArray broadcasts = object.getJSONArray("broadcasts");
 
         return broadcasts.length();
     }
 
     public String getName(int position) throws JSONException {
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
         return singleBroadcastRecord.getString("name");
     }
 
     public String getDesc(int position) throws JSONException {
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
         return singleBroadcastRecord.getString("description");
     }
 
     public String getCategory(int position) throws JSONException {
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
         return singleBroadcastRecord.getString("category");
     }
 
     public boolean isStatusBroadcaster(int position) throws JSONException {
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
         return singleBroadcastRecord.getBoolean("isStatusBroadcaster");
     }
 
     public String getReminderMode(int position) throws JSONException {
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
-        JSONObject reminderObject=singleBroadcastRecord.getJSONObject("reminderDetails");
+        JSONObject reminderObject = singleBroadcastRecord.getJSONObject("reminderDetails");
 
         return reminderObject.getString("reminderMode");
     }
 
     public boolean remindMe(int position) throws JSONException {
 
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
         return singleBroadcastRecord.getBoolean("remindMe");
     }
 
     public String getTime(int position) throws JSONException {
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
-        JSONObject reminderObject=singleBroadcastRecord.getJSONObject("reminderDetails");
+        JSONObject reminderObject = singleBroadcastRecord.getJSONObject("reminderDetails");
 
         return reminderObject.getString("reminderTime");
     }
 
     public String getDate(int position) throws JSONException {
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
-        JSONObject reminderObject=singleBroadcastRecord.getJSONObject("reminderDetails");
+        JSONObject reminderObject = singleBroadcastRecord.getJSONObject("reminderDetails");
 
         return reminderObject.getString("reminderDate");
     }
 
     public String getdays(int position) throws JSONException {
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
-        JSONObject reminderObject=singleBroadcastRecord.getJSONObject("reminderDetails");
+        JSONObject reminderObject = singleBroadcastRecord.getJSONObject("reminderDetails");
 
-        JSONArray days_Json_arr=reminderObject.getJSONArray("reminderDays");
+        JSONArray days_Json_arr = reminderObject.getJSONArray("reminderDays");
 
-        String days=null;
+        String days = null;
 
-        for(int i=0;i<days_Json_arr.length();i++)
-        {
+        for (int i = 0; i < days_Json_arr.length(); i++) {
             //System.out.println(position+" "+"ITERATION :"+i+" "+days_Json_arr.get(i));
 
-            if(i==0)
-            {
-                days=days_Json_arr.getString(i);
+            if (i == 0) {
+                days = days_Json_arr.getString(i);
                 //System.out.println("IF: "+days);
-            }
-            else{
+            } else {
                 //days.concat(", "+days_Json_arr.getString(i));
-                days=days+", "+days_Json_arr.getString(i);
+                days = days + ", " + days_Json_arr.getString(i);
                 //System.out.println("ELSE: "+days);
             }
         }
 
-        if(days==null)
-        {
-            days="No reminder set";
+        if (days == null) {
+            days = "No reminder set";
         }
 
         return days;
@@ -476,32 +459,32 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
 
     public static String getId(int position) throws JSONException {
 
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
         return singleBroadcastRecord.getString("id");
     }
 
     public boolean isAutoBackupRequired(int position) throws JSONException {
 
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
         return singleBroadcastRecord.getBoolean("isAutoBackupRequired");
     }
 
     public boolean isBackupUpToDate(int position) throws JSONException {
 
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
         return singleBroadcastRecord.getBoolean("isBackupUpToDate");
     }
 
     public int getDriveFolderID(int position) throws JSONException {
 
-        JSONArray broadcasts= JSON_Obj.getJSONArray("broadcasts");
-        JSONObject singleBroadcastRecord=broadcasts.getJSONObject(position);
+        JSONArray broadcasts = JSON_Obj.getJSONArray("broadcasts");
+        JSONObject singleBroadcastRecord = broadcasts.getJSONObject(position);
 
         return singleBroadcastRecord.getInt("driveFolderID");
     }
@@ -510,14 +493,13 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
         return new DateFormatSymbols().getMonths()[monthIndex].toString();
     }
 
-    private void setMargins (View view, int left, int top, int right, int bottom) {
+    private void setMargins(View view, int left, int top, int right, int bottom) {
         if (view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams p = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
             p.setMargins(left, top, right, bottom);
             view.requestLayout();
         }
     }
-
 
 
 }

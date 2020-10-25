@@ -23,7 +23,7 @@ public class dummy_script extends JobIntentService {
 
         //startForeground(200, getNotification("Broadcaster helper"));
 
-                final Handler handler = new Handler(Looper.getMainLooper());
+        final Handler handler = new Handler(Looper.getMainLooper());
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -33,13 +33,13 @@ public class dummy_script extends JobIntentService {
     }
 
     private static final int JOB_ID = 1;
+
     public static void enqueueWork(Context context, Intent intent) {
         enqueueWork(context, dummy_script.class, JOB_ID, intent);
     }
 
 
-
-    public    void displayNotification(String content) {
+    public void displayNotification(String content) {
         String NOTIFICATION_CHANNEL_ID = "10001";
         String default_notification_channel_id = "default";
 
@@ -64,6 +64,6 @@ public class dummy_script extends JobIntentService {
         builder.setAutoCancel(true);
         builder.setChannelId(NOTIFICATION_CHANNEL_ID);
 
-        return  builder.build();
+        return builder.build();
     }
 }

@@ -19,9 +19,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.adapters.RecyclerAdapter;
 public class VideoFragment extends Fragment {
 
 
-
-    public VideoFragment(){
-
+    public VideoFragment() {
 
 
     }
@@ -31,13 +29,12 @@ public class VideoFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
-        View v = inflater.inflate(R.layout.st_video_image_fragment,container,false);
+        View v = inflater.inflate(R.layout.st_video_image_fragment, container, false);
 
 
+        if (FilesData.getRecentOrSaved().equals("recent")) {
 
-        if(FilesData.getRecentOrSaved().equals("recent")){
-
-            RecyclerInstances.recentVideoRecyclerview =  v.findViewById(R.id.videoImageRecyclerView);
+            RecyclerInstances.recentVideoRecyclerview = v.findViewById(R.id.videoImageRecyclerView);
 
             // use this setting to improve performance if you know that changes
             // in content do not change the layout size of the RecyclerView
@@ -48,19 +45,18 @@ public class VideoFragment extends Fragment {
             RecyclerInstances.recentVideoRecyclerview.setLayoutManager(mLayoutManager);
 
 
-            if(FilesData.getWhatsAppFilesVideos().isEmpty()){
-                    FilesData.scrapWhatsAppFiles();
+            if (FilesData.getWhatsAppFilesVideos().isEmpty()) {
+                FilesData.scrapWhatsAppFiles();
 
             }
 
 
-            RecyclerInstances.recentVideoAdapter = new RecyclerAdapter(FilesData.getWhatsAppFilesVideos(),getContext(),'v');
+            RecyclerInstances.recentVideoAdapter = new RecyclerAdapter(FilesData.getWhatsAppFilesVideos(), getContext(), 'v');
             RecyclerInstances.recentVideoRecyclerview.setAdapter(RecyclerInstances.recentVideoAdapter);
 
-        }
-        else{
+        } else {
 
-            RecyclerInstances.savedVideoRecyclerview =  v.findViewById(R.id.videoImageRecyclerView);
+            RecyclerInstances.savedVideoRecyclerview = v.findViewById(R.id.videoImageRecyclerView);
 
             // use this setting to improve performance if you know that changes
             // in content do not change the layout size of the RecyclerView
@@ -71,25 +67,20 @@ public class VideoFragment extends Fragment {
             RecyclerInstances.savedVideoRecyclerview.setLayoutManager(mLayoutManager);
 
 
-            if(FilesData.getSavedFilesVideos().isEmpty()){
-                    FilesData.scrapSavedFiles();
+            if (FilesData.getSavedFilesVideos().isEmpty()) {
+                FilesData.scrapSavedFiles();
 
             }
 
 
-            RecyclerInstances.savedVideoAdapter = new RecyclerAdapter(FilesData.getSavedFilesVideos(),getContext(),'v');
+            RecyclerInstances.savedVideoAdapter = new RecyclerAdapter(FilesData.getSavedFilesVideos(), getContext(), 'v');
             RecyclerInstances.savedVideoRecyclerview.setAdapter(RecyclerInstances.savedVideoAdapter);
 
         }
 
 
-
-
         return v;
     }
-
-
-
 
 
 }

@@ -3,7 +3,7 @@ package com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader;
 import android.util.Log;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
@@ -24,17 +24,16 @@ import static com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JS
 
 public class DownloadRecords {
 
-    public static String FILE_LOCATION= Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION;
-    public static String FILE_NAME= Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME;
+    public static String FILE_LOCATION = Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION;
+    public static String FILE_NAME = Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME;
 
     public static boolean getJsonFile_Availability() throws IOException, JSONException {
-        boolean result=true;
+        boolean result = true;
 
         File file;
-        file=new File(FILE_LOCATION+FILE_NAME);
-        if(!file.exists())
-        {
-            result=false;
+        file = new File(FILE_LOCATION + FILE_NAME);
+        if (!file.exists()) {
+            result = false;
         }
 
 //        if(!result)
@@ -51,7 +50,7 @@ public class DownloadRecords {
 
     public static String loadJSONFromAsset() {
         String json = null;
-        File file=new File(FILE_LOCATION+FILE_NAME);
+        File file = new File(FILE_LOCATION + FILE_NAME);
         try {
             InputStream contentsInputStream = new FileInputStream(file);
             InputStream is = contentsInputStream;
@@ -68,23 +67,20 @@ public class DownloadRecords {
         return json;
     }
 
-    public static void createJsonFile(String url,String path,String profileURL,String uName,String desc) throws IOException, JSONException {
+    public static void createJsonFile(String url, String path, String profileURL, String uName, String desc) throws IOException, JSONException {
 
         FileWriter fileWriter;
-        File dir=new File(FILE_LOCATION);
-        if(!dir.exists())
-        {
+        File dir = new File(FILE_LOCATION);
+        if (!dir.exists()) {
             dir.mkdir();
         }
 
 
         File file;
-        file=new File(FILE_LOCATION+FILE_NAME);
-        if(!file.exists())
-        {
+        file = new File(FILE_LOCATION + FILE_NAME);
+        if (!file.exists()) {
             file.createNewFile();
         }
-
 
 
         JSONObject obj = new JSONObject();
@@ -94,13 +90,13 @@ public class DownloadRecords {
         obj.put("lastlogin", "null");
 
         JSONArray records = new JSONArray();
-        JSONObject temp_obj=new JSONObject();
+        JSONObject temp_obj = new JSONObject();
 
-        temp_obj.put("url",url);
-        temp_obj.put("path",path);
-        temp_obj.put("profile_url",profileURL);
-        temp_obj.put("username",uName);
-        temp_obj.put("description",desc);
+        temp_obj.put("url", url);
+        temp_obj.put("path", path);
+        temp_obj.put("profile_url", profileURL);
+        temp_obj.put("username", uName);
+        temp_obj.put("description", desc);
 
 
         records.put(temp_obj);
@@ -115,32 +111,31 @@ public class DownloadRecords {
         fileWriter.close();
 
 
-
     }
 
 
-    public static void addRecords(String url,String path,String profileURL,String uName,String desc) throws IOException, JSONException {
+    public static void addRecords(String url, String path, String profileURL, String uName, String desc) throws IOException, JSONException {
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-        JSONArray records= Whole_obj.getJSONArray("records");
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        JSONArray records = Whole_obj.getJSONArray("records");
 
-        JSONObject temp_obj=new JSONObject();
+        JSONObject temp_obj = new JSONObject();
 
-        temp_obj.put("url",url);
-        temp_obj.put("path",path);
-        temp_obj.put("profile_url",profileURL);
-        temp_obj.put("username",uName);
-        temp_obj.put("description",desc);
+        temp_obj.put("url", url);
+        temp_obj.put("path", path);
+        temp_obj.put("profile_url", profileURL);
+        temp_obj.put("username", uName);
+        temp_obj.put("description", desc);
 
         records.put(temp_obj);
         Whole_obj.put("records", records);
 
         File file;
 
-        file=new File(FILE_LOCATION+FILE_NAME);
+        file = new File(FILE_LOCATION + FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
-        Log.d("JSON_DATA", "addStickerPack: "+Whole_obj.toString());
+        Log.d("JSON_DATA", "addStickerPack: " + Whole_obj.toString());
         fileWriter.write(Whole_obj.toString());
 
         fileWriter.flush();
@@ -151,39 +146,36 @@ public class DownloadRecords {
 
     public static void updateRecords() throws JSONException, IOException {
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-        int available_records=Whole_obj.getJSONArray("records").length();
-        JSONArray records_arr= Whole_obj.getJSONArray("records");
-        JSONObject arr=null;
-        int position=0;
-        boolean found=false;
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        int available_records = Whole_obj.getJSONArray("records").length();
+        JSONArray records_arr = Whole_obj.getJSONArray("records");
+        JSONObject arr = null;
+        int position = 0;
+        boolean found = false;
 
         //ArrayList <Integer> foundPositions=new ArrayList<>();
 
-        for(int i=0;i<available_records;i++)
-        {
+        for (int i = 0; i < available_records; i++) {
             arr = records_arr.getJSONObject(i);
 
-            File file=new File(arr.getString("path"));
+            File file = new File(arr.getString("path"));
 
-            if(!file.exists())
-            {
+            if (!file.exists()) {
                 //foundPositions.add(i);
-                System.out.println("No Record: "+arr.getString("path")+" Position: "+i);
-                found=true;
-                arr.put("path","null");
-                arr.put("profile_url","null");
-                arr.put("username","null");
-                arr.put("description","null");
+                System.out.println("No Record: " + arr.getString("path") + " Position: " + i);
+                found = true;
+                arr.put("path", "null");
+                arr.put("profile_url", "null");
+                arr.put("username", "null");
+                arr.put("description", "null");
 
-                position=i;
+                position = i;
                 //records_arr.remove(i);
             }
 
         }
 
-        if(found)
-        {
+        if (found) {
             records_arr.remove(position);
         }
 
@@ -203,7 +195,7 @@ public class DownloadRecords {
 
 
         File file;
-        file=new File(FILE_LOCATION+FILE_NAME);
+        file = new File(FILE_LOCATION + FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -214,26 +206,21 @@ public class DownloadRecords {
     }
 
 
-
-
-
     public static ArrayList getUrlDetails(String url) throws JSONException, IOException {
 
 
-        ArrayList<String> details=new ArrayList<>();
+        ArrayList<String> details = new ArrayList<>();
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-        int available_records=Whole_obj.getJSONArray("records").length();
-        JSONArray records_arr= Whole_obj.getJSONArray("records");
-        JSONObject arr=null;
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        int available_records = Whole_obj.getJSONArray("records").length();
+        JSONArray records_arr = Whole_obj.getJSONArray("records");
+        JSONObject arr = null;
 
-        for(int i=0;i<available_records;i++)
-        {
+        for (int i = 0; i < available_records; i++) {
             arr = records_arr.getJSONObject(i);
 
-            if(arr.getString("url").contains(url))
-            {
-                System.out.println("FOUND "+i);
+            if (arr.getString("url").contains(url)) {
+                System.out.println("FOUND " + i);
 
                 details.add(arr.getString("url"));
                 //details.add(arr.getString("path"));
@@ -245,22 +232,21 @@ public class DownloadRecords {
             }
 
 
-
         }
 
         return details;
 
     }
 
-    public static void addUserDetails(String username,String url) throws IOException, JSONException {
+    public static void addUserDetails(String username, String url) throws IOException, JSONException {
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
         Whole_obj.put("username", username);
         Whole_obj.put("profilepic_url", url);
 
         File file;
 
-        file=new File(FILE_LOCATION+FILE_NAME);
+        file = new File(FILE_LOCATION + FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -277,12 +263,12 @@ public class DownloadRecords {
         Date date = new Date();
         System.out.println(formatter.format(date));
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
         Whole_obj.put("lastlogin", formatter.format(date));
 
         File file;
 
-        file=new File(FILE_LOCATION+FILE_NAME);
+        file = new File(FILE_LOCATION + FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -294,9 +280,9 @@ public class DownloadRecords {
 
     public static String getLastLogin() throws JSONException {
 
-        String date= null;
+        String date = null;
         try {
-            JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+            JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
             date = Whole_obj.getString("lastlogin");
         } catch (JSONException e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
@@ -310,9 +296,9 @@ public class DownloadRecords {
 
     public static ArrayList getUserDetails() throws JSONException {
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
 
-        ArrayList<String> user_details=new ArrayList<>();
+        ArrayList<String> user_details = new ArrayList<>();
 
         user_details.add(Whole_obj.getString("username"));
         user_details.add(Whole_obj.getString("profilepic_url"));
@@ -323,22 +309,19 @@ public class DownloadRecords {
     }
 
 
-    public static void new_createJsonFile(String url,ArrayList<String> paths,String profileURL,String uName,String desc) throws IOException, JSONException {
+    public static void new_createJsonFile(String url, ArrayList<String> paths, String profileURL, String uName, String desc) throws IOException, JSONException {
 
-        File dir=new File(FILE_LOCATION);
-        if(!dir.exists())
-        {
+        File dir = new File(FILE_LOCATION);
+        if (!dir.exists()) {
             dir.mkdir();
         }
 
 
         File file;
-        file=new File(FILE_LOCATION+FILE_NAME);
-        if(!file.exists())
-        {
+        file = new File(FILE_LOCATION + FILE_NAME);
+        if (!file.exists()) {
             file.createNewFile();
         }
-
 
 
         JSONObject obj = new JSONObject();
@@ -348,26 +331,25 @@ public class DownloadRecords {
         obj.put("lastlogin", "null");
 
         JSONArray records = new JSONArray();
-        JSONObject temp_obj=new JSONObject();
+        JSONObject temp_obj = new JSONObject();
 
-        temp_obj.put("url",url);
-        temp_obj.put("profile_url",profileURL);
-        temp_obj.put("username",uName);
-        temp_obj.put("description",desc);
-        temp_obj.put("isValid",false);
+        temp_obj.put("url", url);
+        temp_obj.put("profile_url", profileURL);
+        temp_obj.put("username", uName);
+        temp_obj.put("description", desc);
+        temp_obj.put("isValid", false);
 
         JSONArray localPaths = new JSONArray();
         //JSONObject forPaths=new JSONObject();
 
-        for(int i=0;i<paths.size();i++)
-        {
-            System.out.println("Adding: "+paths.get(i));
+        for (int i = 0; i < paths.size(); i++) {
+            System.out.println("Adding: " + paths.get(i));
             localPaths.put(paths.get(i));
         }
 
         //localPaths.put(forPaths);
 
-        temp_obj.put("paths",localPaths);
+        temp_obj.put("paths", localPaths);
 
 
         records.put(temp_obj);
@@ -382,37 +364,32 @@ public class DownloadRecords {
         fileWriter.close();
 
 
-
     }
 
 
     public static ArrayList new_getLocalFileDetails(String url) throws JSONException, IOException {
 
 
-        ArrayList<String> localFilePaths=new ArrayList<>();
+        ArrayList<String> localFilePaths = new ArrayList<>();
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-        int available_records=Whole_obj.getJSONArray("records").length();
-        JSONArray records_arr= Whole_obj.getJSONArray("records");
-        JSONObject arr=null;
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        int available_records = Whole_obj.getJSONArray("records").length();
+        JSONArray records_arr = Whole_obj.getJSONArray("records");
+        JSONObject arr = null;
 
-        for(int i=0;i<available_records;i++)
-        {
+        for (int i = 0; i < available_records; i++) {
             arr = records_arr.getJSONObject(i);
 
-            if(arr.getString("url").contains(url))
-            {
-                System.out.println("FOUND "+i);
-                JSONArray filePaths=arr.getJSONArray("paths");
+            if (arr.getString("url").contains(url)) {
+                System.out.println("FOUND " + i);
+                JSONArray filePaths = arr.getJSONArray("paths");
 
-                for(int j=0;j<filePaths.length();j++)
-                {
+                for (int j = 0; j < filePaths.length(); j++) {
                     localFilePaths.add(filePaths.get(j).toString());
                 }
 
 
             }
-
 
 
         }
@@ -489,35 +466,34 @@ public class DownloadRecords {
 //
 //    }
 
-    public static void new_addRecords(String url,ArrayList<String> paths,String profileURL,String uName,String desc) throws IOException, JSONException {
+    public static void new_addRecords(String url, ArrayList<String> paths, String profileURL, String uName, String desc) throws IOException, JSONException {
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-        JSONArray records= Whole_obj.getJSONArray("records");
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        JSONArray records = Whole_obj.getJSONArray("records");
 
-        JSONObject temp_obj=new JSONObject();
+        JSONObject temp_obj = new JSONObject();
 
-        temp_obj.put("url",url);
+        temp_obj.put("url", url);
         //temp_obj.put("path",path);
-        temp_obj.put("profile_url",profileURL);
-        temp_obj.put("username",uName);
-        temp_obj.put("description",desc);
-        temp_obj.put("isValid",true);
+        temp_obj.put("profile_url", profileURL);
+        temp_obj.put("username", uName);
+        temp_obj.put("description", desc);
+        temp_obj.put("isValid", true);
 
-        JSONArray paths_arr=new JSONArray();
+        JSONArray paths_arr = new JSONArray();
 
-        for(int i=0;i<paths.size();i++)
-        {
+        for (int i = 0; i < paths.size(); i++) {
             paths_arr.put(paths.get(i));
         }
 
-        temp_obj.put("paths",paths_arr);
+        temp_obj.put("paths", paths_arr);
 
         records.put(temp_obj);
         Whole_obj.put("records", records);
 
         File file;
 
-        file=new File(FILE_LOCATION+FILE_NAME);
+        file = new File(FILE_LOCATION + FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -587,41 +563,37 @@ public class DownloadRecords {
 
     public static void new_updateRecords() throws JSONException, IOException {
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-        int available_records=Whole_obj.getJSONArray("records").length();
-        JSONArray records_arr= Whole_obj.getJSONArray("records");
-        JSONObject arr=null;
-        int position=0;
-        boolean found=false;
-        boolean remove=false;
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        int available_records = Whole_obj.getJSONArray("records").length();
+        JSONArray records_arr = Whole_obj.getJSONArray("records");
+        JSONObject arr = null;
+        int position = 0;
+        boolean found = false;
+        boolean remove = false;
 
 
-        for (int i=available_records-1 ; i >=0 ; i--)
-        {
+        for (int i = available_records - 1; i >= 0; i--) {
             arr = records_arr.getJSONObject(i);
 
-            JSONArray paths=arr.getJSONArray("paths");
+            JSONArray paths = arr.getJSONArray("paths");
 
-            if(paths.length()!=0)
-            {
-                for(int j=0;j<paths.length();j++)
-                {
-                    File file=new File(paths.get(j).toString());
+            if (paths.length() != 0) {
+                for (int j = 0; j < paths.length(); j++) {
+                    File file = new File(paths.get(j).toString());
 
-                    if(!file.exists()){
-                        found=true;
-                        remove=true;
-                        position=i;
+                    if (!file.exists()) {
+                        found = true;
+                        remove = true;
+                        position = i;
                     }
                 }
             }
 
 
-            if(found)
-            {
+            if (found) {
                 //arr.put("isValid",false);
                 records_arr.remove(position);
-                found=false;
+                found = false;
             }
 
         }
@@ -632,7 +604,7 @@ public class DownloadRecords {
 //        }
 
         File file;
-        file=new File(FILE_LOCATION+FILE_NAME);
+        file = new File(FILE_LOCATION + FILE_NAME);
 
         fileWriter = new FileWriter(file.getAbsolutePath());
         fileWriter.write(Whole_obj.toString());
@@ -644,51 +616,44 @@ public class DownloadRecords {
 
     public static Boolean isAlreadyDownloaded(String url) throws JSONException, IOException {
 
-        boolean  result=false;
-        boolean  isUrlAlreadyDownloaded=false;
-        boolean  hasLocalFiles=true;
+        boolean result = false;
+        boolean isUrlAlreadyDownloaded = false;
+        boolean hasLocalFiles = true;
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-        int available_records=Whole_obj.getJSONArray("records").length();
-        JSONArray records_arr= Whole_obj.getJSONArray("records");
-        JSONObject arr=null;
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        int available_records = Whole_obj.getJSONArray("records").length();
+        JSONArray records_arr = Whole_obj.getJSONArray("records");
+        JSONObject arr = null;
 
-        for(int i=0;i<available_records;i++)
-        {
+        for (int i = 0; i < available_records; i++) {
             arr = records_arr.getJSONObject(i);
 
-            if(arr.getString("url").contains(url) && (boolean)arr.get("isValid"))
-            {
-                isUrlAlreadyDownloaded=true;
+            if (arr.getString("url").contains(url) && (boolean) arr.get("isValid")) {
+                isUrlAlreadyDownloaded = true;
 
-                JSONArray paths=arr.getJSONArray("paths");
+                JSONArray paths = arr.getJSONArray("paths");
 
-                if(paths.length()!=0)
-                {
-                    for(int j=0;j<paths.length();j++)
-                    {
-                        File file=new File(paths.get(j).toString());
+                if (paths.length() != 0) {
+                    for (int j = 0; j < paths.length(); j++) {
+                        File file = new File(paths.get(j).toString());
 
-                        if(!file.exists()){
-                            System.out.println("File not found: "+file.getAbsolutePath());
-                            hasLocalFiles=false;
+                        if (!file.exists()) {
+                            System.out.println("File not found: " + file.getAbsolutePath());
+                            hasLocalFiles = false;
                         }
                     }
                 }
             }
 
 
-
-
         }
 
-        if(isUrlAlreadyDownloaded && hasLocalFiles){
-            result=true;
+        if (isUrlAlreadyDownloaded && hasLocalFiles) {
+            result = true;
             System.out.println("Already downloaded link");
-        }
-        else{
-            result=false;
-            System.out.println("Already downloaded link isUrlAlreadyDownloaded: "+isUrlAlreadyDownloaded+" hasLocalFiles: "+hasLocalFiles);
+        } else {
+            result = false;
+            System.out.println("Already downloaded link isUrlAlreadyDownloaded: " + isUrlAlreadyDownloaded + " hasLocalFiles: " + hasLocalFiles);
         }
 
         return result;
@@ -696,28 +661,24 @@ public class DownloadRecords {
     }
 
 
-
-
     //old method for isAlreadyDownloaded
 
     public static boolean new_getLocalFileAvailability(String url) throws JSONException {
 
-        boolean result=false;
+        boolean result = false;
 
 
-        JSONObject Whole_obj=new JSONObject(loadJSONFromAsset());
-        int available_records=Whole_obj.getJSONArray("records").length();
-        JSONArray records_arr= Whole_obj.getJSONArray("records");
-        JSONObject arr=null;
+        JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
+        int available_records = Whole_obj.getJSONArray("records").length();
+        JSONArray records_arr = Whole_obj.getJSONArray("records");
+        JSONObject arr = null;
 
-        for(int i=0;i<available_records;i++)
-        {
+        for (int i = 0; i < available_records; i++) {
             arr = records_arr.getJSONObject(i);
 
-            if(arr.getString("url").contains(url))
-            {
-                System.out.println("FOUND "+i);
-                result=(boolean)arr.get("isValid");
+            if (arr.getString("url").contains(url)) {
+                System.out.println("FOUND " + i);
+                result = (boolean) arr.get("isValid");
 
             }
 
@@ -726,11 +687,6 @@ public class DownloadRecords {
         return result;
 
     }
-
-
-
-
-
 
 
 }

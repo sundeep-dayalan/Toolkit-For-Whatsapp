@@ -26,7 +26,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.otaliastudios.zoom.ZoomLayout;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.RecentGalleryRefresher;
@@ -43,37 +43,37 @@ import me.grantland.widget.AutofitTextView;
 
 public class Dp_Editor extends AppCompatActivity {
     private static final String TEMP_PHOTO_FILE = "rado.jpg";
-    private static final int REQ_CODE_PICK_IMAGE=2;
+    private static final int REQ_CODE_PICK_IMAGE = 2;
     private final int RESULT_CROP = 400;
-    ImageView imageView,bg_image;
-    SeekBar seekBarFont,seekbar_margin_size,seekbar_margin_color,seekbar_background_color;
+    ImageView imageView, bg_image;
+    SeekBar seekBarFont, seekbar_margin_size, seekbar_margin_color, seekbar_background_color;
     AVLoadingIndicatorView avi;
-    TextView uploadVideo,circle_indication;
+    TextView uploadVideo, circle_indication;
     RelativeLayout editArea;
     RelativeLayout.LayoutParams lp;
     RelativeLayout margin_layout;
     String[] styles;
-    int number_Of_Styles=0;
-    int applied_style=0;
+    int number_Of_Styles = 0;
+    int applied_style = 0;
     BlurLayout blurLayout;
-    Uri Image_uri=null;
-    String Image_path=null;
+    Uri Image_uri = null;
+    String Image_path = null;
     ZoomLayout zoomLayout;
     ImageView overLay_Frame;
-    TextView background_color_TV,margin_color_TV,margin_TV;
-    Typeface customFont,customFont_B,customFont_M,customFont_R;
-    Boolean isUploaded=false;
+    TextView background_color_TV, margin_color_TV, margin_TV;
+    Typeface customFont, customFont_B, customFont_M, customFont_R;
+    Boolean isUploaded = false;
     RelativeLayout editor;
-    TextView header_text,info_bg,save_TV;
+    TextView header_text, info_bg, save_TV;
     RelativeLayout btn_save;
-    TextView dp_editor_info_tv,styles_TV;
+    TextView dp_editor_info_tv, styles_TV;
     AutofitTextView info_head;
 
-    TextView style_blur,style_solid_bg,style_love, style_scrub,style_birthday,style_fame,style_holy,style_black,style_dark,style_tint;
-    float initialZoom,initialX,initialY;
+    TextView style_blur, style_solid_bg, style_love, style_scrub, style_birthday, style_fame, style_holy, style_black, style_dark, style_tint;
+    float initialZoom, initialX, initialY;
 
-    boolean isStyleApplied=false;
-    String currentlyAppliedStyle="";
+    boolean isStyleApplied = false;
+    String currentlyAppliedStyle = "";
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -89,81 +89,80 @@ public class Dp_Editor extends AppCompatActivity {
 //        lp= (RelativeLayout.LayoutParams) imageView
 //                .getLayoutParams();
 
-        avi=findViewById(R.id.avi);
+        avi = findViewById(R.id.avi);
         avi.show();
-        uploadVideo =findViewById(R.id.uploadVideo);
-        editArea=findViewById(R.id.editArea);
-        circle_indication=findViewById(R.id.circle_indication);
-        seekbar_margin_size=findViewById(R.id.seekbar_margin_size);
-        seekbar_margin_color=findViewById(R.id.seekbar_margin_color);
-        seekbar_background_color=findViewById(R.id.seekbar_background_color);
-        margin_layout=findViewById(R.id.margin_layout);
-        blurLayout=findViewById(R.id.blurLayout);
-        bg_image=findViewById(R.id.bg_image);
-        zoomLayout=findViewById(R.id.ZoomLayout);
-        overLay_Frame=findViewById(R.id.overLay_Frame);
-        background_color_TV=findViewById(R.id.background_color_TV);
-        margin_color_TV=findViewById(R.id.margin_color_TV);
-        margin_TV=findViewById(R.id.margin_TV);
-        editor=findViewById(R.id.editor);
-       // editor.setVisibility(View.GONE);
-        header_text=findViewById(R.id.header_text);
-        info_bg=findViewById(R.id.info_bg);
+        uploadVideo = findViewById(R.id.uploadVideo);
+        editArea = findViewById(R.id.editArea);
+        circle_indication = findViewById(R.id.circle_indication);
+        seekbar_margin_size = findViewById(R.id.seekbar_margin_size);
+        seekbar_margin_color = findViewById(R.id.seekbar_margin_color);
+        seekbar_background_color = findViewById(R.id.seekbar_background_color);
+        margin_layout = findViewById(R.id.margin_layout);
+        blurLayout = findViewById(R.id.blurLayout);
+        bg_image = findViewById(R.id.bg_image);
+        zoomLayout = findViewById(R.id.ZoomLayout);
+        overLay_Frame = findViewById(R.id.overLay_Frame);
+        background_color_TV = findViewById(R.id.background_color_TV);
+        margin_color_TV = findViewById(R.id.margin_color_TV);
+        margin_TV = findViewById(R.id.margin_TV);
+        editor = findViewById(R.id.editor);
+        // editor.setVisibility(View.GONE);
+        header_text = findViewById(R.id.header_text);
+        info_bg = findViewById(R.id.info_bg);
 
 
-
-        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
+        customFont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
         customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
-        customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_R= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
         uploadVideo.setTypeface(customFont_M);
         background_color_TV.setTypeface(customFont_R);
         margin_TV.setTypeface(customFont_R);
         margin_color_TV.setTypeface(customFont_R);
         header_text.setTypeface(customFont);
 
-        save_TV=findViewById(R.id.save_TV);
+        save_TV = findViewById(R.id.save_TV);
         save_TV.setTypeface(customFont_R);
-        btn_save=findViewById(R.id.btn_save);
+        btn_save = findViewById(R.id.btn_save);
         btn_save.setVisibility(View.GONE);
 
-        dp_editor_info_tv=findViewById(R.id.dp_editor_info_tv);
+        dp_editor_info_tv = findViewById(R.id.dp_editor_info_tv);
         dp_editor_info_tv.setTypeface(customFont_R);
-        styles_TV=findViewById(R.id.styles_TV);
+        styles_TV = findViewById(R.id.styles_TV);
         styles_TV.setTypeface(customFont_R);
 
-        style_blur=findViewById(R.id.style_blur);
+        style_blur = findViewById(R.id.style_blur);
         style_blur.setTypeface(customFont_B);
-        style_solid_bg=findViewById(R.id.style_solid_bg);
+        style_solid_bg = findViewById(R.id.style_solid_bg);
         style_solid_bg.setTypeface(customFont_B);
-        info_head=findViewById(R.id.info_head);
+        info_head = findViewById(R.id.info_head);
         info_head.setTypeface(customFont_B);
 
-        style_love=findViewById(R.id.style_love);
+        style_love = findViewById(R.id.style_love);
         style_love.setTypeface(customFont_B);
 
-        style_scrub =findViewById(R.id.scrub_love);
+        style_scrub = findViewById(R.id.scrub_love);
         style_scrub.setTypeface(customFont_B);
 
-        style_birthday=findViewById(R.id.style_birthday);
+        style_birthday = findViewById(R.id.style_birthday);
         style_birthday.setTypeface(customFont_B);
 
-        style_birthday=findViewById(R.id.style_birthday);
+        style_birthday = findViewById(R.id.style_birthday);
         style_birthday.setTypeface(customFont_B);
 
-        style_fame=findViewById(R.id.style_fame);
+        style_fame = findViewById(R.id.style_fame);
         style_fame.setTypeface(customFont_B);
 
-        style_holy=findViewById(R.id.style_holy);
+        style_holy = findViewById(R.id.style_holy);
         style_holy.setTypeface(customFont_B);
 
-        style_black=findViewById(R.id.style_black);
+        style_black = findViewById(R.id.style_black);
         style_black.setTypeface(customFont_B);
 
-        style_dark=findViewById(R.id.style_dark);
+        style_dark = findViewById(R.id.style_dark);
         style_dark.setTypeface(customFont_B);
 
-        style_tint=findViewById(R.id.style_tint);
+        style_tint = findViewById(R.id.style_tint);
         style_tint.setTypeface(customFont_B);
 
 
@@ -176,10 +175,8 @@ public class Dp_Editor extends AppCompatActivity {
         uploadVideo.setAnimation(anim2);
 
 
-
-        styles= new String[]{"BLUR","SOLID_BG","RADO","OVAL","RUGGED","MY_LIFE","ETHINIC","HEART","AAPNA","FLOWER"};
-        number_Of_Styles=styles.length;
-
+        styles = new String[]{"BLUR", "SOLID_BG", "RADO", "OVAL", "RUGGED", "MY_LIFE", "ETHINIC", "HEART", "AAPNA", "FLOWER"};
+        number_Of_Styles = styles.length;
 
 
         seekbar_margin_size.setMin(0);
@@ -189,7 +186,7 @@ public class Dp_Editor extends AppCompatActivity {
             @Override
             public void onProgressChanged(SeekBar seekBar, int i, boolean b) {
 
-                RelativeLayout.LayoutParams relativeParams = (RelativeLayout.LayoutParams)margin_layout.getLayoutParams();
+                RelativeLayout.LayoutParams relativeParams = (RelativeLayout.LayoutParams) margin_layout.getLayoutParams();
                 relativeParams.setMargins(i, i, i, i);  // left, top, right, bottom
                 margin_layout.setLayoutParams(relativeParams);
             }
@@ -205,39 +202,39 @@ public class Dp_Editor extends AppCompatActivity {
             }
         });
 
-        seekbar_margin_color.setMax(256*7-1);
+        seekbar_margin_color.setMax(256 * 7 - 1);
         seekbar_margin_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if(fromUser){
+                if (fromUser) {
                     int r = 0;
                     int g = 0;
                     int b = 0;
 
-                    if(progress < 256){
+                    if (progress < 256) {
                         b = progress;
-                    } else if(progress < 256*2) {
-                        g = progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*3) {
+                    } else if (progress < 256 * 2) {
+                        g = progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 3) {
                         g = 255;
-                        b = progress%256;
-                    } else if(progress < 256*4) {
-                        r = progress%256;
-                        g = 256 - progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*5) {
+                        b = progress % 256;
+                    } else if (progress < 256 * 4) {
+                        r = progress % 256;
+                        g = 256 - progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 5) {
                         r = 255;
                         g = 0;
-                        b = progress%256;
-                    } else if(progress < 256*6) {
+                        b = progress % 256;
+                    } else if (progress < 256 * 6) {
                         r = 255;
-                        g = progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*7) {
+                        g = progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 7) {
                         r = 255;
                         g = 255;
-                        b = progress%256;
+                        b = progress % 256;
                     }
 
                     editArea.setBackgroundColor(Color.argb(255, r, g, b));
@@ -255,42 +252,42 @@ public class Dp_Editor extends AppCompatActivity {
             }
         });
 
-        seekbar_background_color.setMax(256*7-1);
+        seekbar_background_color.setMax(256 * 7 - 1);
         seekbar_background_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if(fromUser){
+                if (fromUser) {
 
-                    System.out.println("Progess: "+progress);
+                    System.out.println("Progess: " + progress);
 
                     int r = 0;
                     int g = 0;
                     int b = 0;
 
-                    if(progress < 256){
+                    if (progress < 256) {
                         b = progress;
-                    } else if(progress < 256*2) {
-                        g = progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*3) {
+                    } else if (progress < 256 * 2) {
+                        g = progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 3) {
                         g = 255;
-                        b = progress%256;
-                    } else if(progress < 256*4) {
-                        r = progress%256;
-                        g = 256 - progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*5) {
+                        b = progress % 256;
+                    } else if (progress < 256 * 4) {
+                        r = progress % 256;
+                        g = 256 - progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 5) {
                         r = 255;
                         g = 0;
-                        b = progress%256;
-                    } else if(progress < 256*6) {
+                        b = progress % 256;
+                    } else if (progress < 256 * 6) {
                         r = 255;
-                        g = progress%256;
-                        b = 256 - progress%256;
-                    } else if(progress < 256*7) {
+                        g = progress % 256;
+                        b = 256 - progress % 256;
+                    } else if (progress < 256 * 7) {
                         r = 255;
                         g = 255;
-                        b = progress%256;
+                        b = progress % 256;
                     }
 
                     margin_layout.setBackgroundColor(Color.argb(255, r, g, b));
@@ -309,14 +306,12 @@ public class Dp_Editor extends AppCompatActivity {
         });
 
 
-
     }
 
 
     public void pick(View view) throws IOException {
 
-        if(isUploaded)
-        {
+        if (isUploaded) {
             saveDP();
             //info_bg.setBackgroundResource(R.drawable.success_bg);
             //info_bg.setVisibility(View.VISIBLE);
@@ -324,13 +319,12 @@ public class Dp_Editor extends AppCompatActivity {
             editor.setVisibility(View.GONE);
             avi.hide();
 
-        }
-        else{
+        } else {
             uploadVideo.setVisibility(View.INVISIBLE);
 
             Intent i = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
             i.setType("image/*");
-             // i.putExtra("crop", "true");
+            // i.putExtra("crop", "true");
             startActivityForResult(i, REQ_CODE_PICK_IMAGE);
         }
 
@@ -367,28 +361,28 @@ public class Dp_Editor extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode,
                                     Intent imageReturnedIntent) {
         super.onActivityResult(requestCode, resultCode, imageReturnedIntent);
-        Log.d("CALLED", "result code "+resultCode);
+        Log.d("CALLED", "result code " + resultCode);
 
         switch (requestCode) {
             case REQ_CODE_PICK_IMAGE:
-                if (resultCode == RESULT_OK  && imageReturnedIntent.getData()!=null) {
+                if (resultCode == RESULT_OK && imageReturnedIntent.getData() != null) {
                     if (imageReturnedIntent != null) {
 
-                        Image_uri=imageReturnedIntent.getData();
-                        System.out.println("DATA"+Image_uri.getPath().toString() );
+                        Image_uri = imageReturnedIntent.getData();
+                        System.out.println("DATA" + Image_uri.getPath().toString());
 
                         Bitmap bitmap = null;
                         try {
-                             bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), Image_uri);
+                            bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), Image_uri);
                         } catch (IOException e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                             e.printStackTrace();
                         }
 
                         try {
-                            Image_path=getFullPath(this,Image_uri);
+                            Image_path = getFullPath(this, Image_uri);
                         } catch (URISyntaxException e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                             e.printStackTrace();
                         }
 
@@ -396,28 +390,25 @@ public class Dp_Editor extends AppCompatActivity {
                         uploadVideo.setVisibility(View.GONE);
                         avi.setVisibility(View.GONE);
 
-                            imageView.setImageBitmap(bitmap);
+                        imageView.setImageBitmap(bitmap);
                         editor.setVisibility(View.VISIBLE);
-                            //uploadVideo.setBackgroundResource(R.drawable.dp_save_button);
+                        //uploadVideo.setBackgroundResource(R.drawable.dp_save_button);
                         btn_save.setVisibility(View.VISIBLE);
-                            isUploaded=true;
+                        isUploaded = true;
                         info_bg.setVisibility(View.GONE);
 
                         info_head.setVisibility(View.GONE);
 
 
-                    }
-                    else {
-                        System.out.println("Empty Data " );
+                    } else {
+                        System.out.println("Empty Data ");
 
                     }
-                }
-                else {
+                } else {
                     uploadVideo.setVisibility(View.VISIBLE);
                 }
         }
     }
-
 
 
     public static String getFullPath(Context context, Uri uri) throws URISyntaxException {
@@ -446,11 +437,11 @@ public class Dp_Editor extends AppCompatActivity {
                     uri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
                 }
                 selection = "_id=?";
-                selectionArgs = new String[]{ split[1] };
+                selectionArgs = new String[]{split[1]};
             }
         }
         if ("content".equalsIgnoreCase(uri.getScheme())) {
-            String[] projection = { MediaStore.Images.Media.DATA };
+            String[] projection = {MediaStore.Images.Media.DATA};
             Cursor cursor = null;
             try {
                 cursor = context.getContentResolver().query(uri, projection, selection, selectionArgs, null);
@@ -494,68 +485,67 @@ public class Dp_Editor extends AppCompatActivity {
 
     public void alignLeft(View view) {
 
-        lp.removeRule(RelativeLayout.CENTER_HORIZONTAL );
+        lp.removeRule(RelativeLayout.CENTER_HORIZONTAL);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_TOP);
 
-        lp.addRule(RelativeLayout.CENTER_VERTICAL );
-        lp.addRule(RelativeLayout.ALIGN_PARENT_LEFT );
+        lp.addRule(RelativeLayout.CENTER_VERTICAL);
+        lp.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
 
         imageView.setLayoutParams(lp);
     }
 
     public void alignRight(View view) {
 
-        lp.removeRule(RelativeLayout.CENTER_HORIZONTAL );
+        lp.removeRule(RelativeLayout.CENTER_HORIZONTAL);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_TOP);
 
-        lp.addRule(RelativeLayout.CENTER_VERTICAL );
-        lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT );
+        lp.addRule(RelativeLayout.CENTER_VERTICAL);
+        lp.addRule(RelativeLayout.ALIGN_PARENT_RIGHT);
 
         imageView.setLayoutParams(lp);
     }
 
     public void alignDown(View view) {
 
-        lp.removeRule(RelativeLayout.CENTER_VERTICAL );
+        lp.removeRule(RelativeLayout.CENTER_VERTICAL);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_TOP);
 
-        lp.addRule(RelativeLayout.CENTER_HORIZONTAL );
-        lp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM  );
+        lp.addRule(RelativeLayout.CENTER_HORIZONTAL);
+        lp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
 
         imageView.setLayoutParams(lp);
     }
 
     public void alignUp(View view) {
 
-        lp.removeRule(RelativeLayout.CENTER_VERTICAL );
+        lp.removeRule(RelativeLayout.CENTER_VERTICAL);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_LEFT);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_RIGHT);
         lp.removeRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
 
-        lp.addRule(RelativeLayout.CENTER_HORIZONTAL );
+        lp.addRule(RelativeLayout.CENTER_HORIZONTAL);
 
-        lp.addRule(RelativeLayout.ALIGN_PARENT_TOP );
+        lp.addRule(RelativeLayout.ALIGN_PARENT_TOP);
 
         imageView.setLayoutParams(lp);
     }
 
     public void saveDP() throws IOException {
 
-        try
-        {
+        try {
             circle_indication.setVisibility(View.GONE);
-            Bitmap bitmap=null;
+            Bitmap bitmap = null;
             editArea.setDrawingCacheEnabled(true);
 
             editArea.buildDrawingCache();
 
-             bitmap = editArea.getDrawingCache();
+            bitmap = editArea.getDrawingCache();
 
 
             // Bitmap bitmap = Bitmap.createBitmap(root_layout.getWidth(), root_layout.getHeight(), Bitmap.Config.ARGB_8888);
@@ -563,17 +553,15 @@ public class Dp_Editor extends AppCompatActivity {
 //        Canvas canvas = new Canvas(bitmap);
 //        root_layout.draw(canvas);
 
-            File tempDir= Environment.getExternalStorageDirectory();
-            tempDir=new File(Constants.DP_EDITOR_FILES_PATH);
-            if(tempDir.exists())
-            {
+            File tempDir = Environment.getExternalStorageDirectory();
+            tempDir = new File(Constants.DP_EDITOR_FILES_PATH);
+            if (tempDir.exists()) {
 
-            }
-            else{
+            } else {
                 tempDir.mkdir();
             }
 
-            File tempFile = new File(tempDir, Constants.DP_EDITOR_FILES_FILENAME_PREFIX +System.currentTimeMillis()+Constants.DP_EDITOR_FILES_FILEEXTENSION);
+            File tempFile = new File(tempDir, Constants.DP_EDITOR_FILES_FILENAME_PREFIX + System.currentTimeMillis() + Constants.DP_EDITOR_FILES_FILEEXTENSION);
 
             System.out.println("Saving DP");
 
@@ -588,22 +576,22 @@ public class Dp_Editor extends AppCompatActivity {
             fos.flush();
             fos.close();
 
-            System.out.println("DP save successfull\n"+tempFile.getAbsolutePath());
+            System.out.println("DP save successfull\n" + tempFile.getAbsolutePath());
 
             ///storage/emulated/0/Rado/DP Editor/MyAwesomeDP_1598882568211.jpg
             ///storage/emulated/0/Rado/DP Editor/MyAwesomeDP_1598882568211.jpg
             try {
-                new RecentGalleryRefresher().addToRecents(this,tempFile);
+                new RecentGalleryRefresher().addToRecents(this, tempFile);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
 
-            Intent in=new Intent(Dp_Editor.this,ViewFiles_GridView.class);
-            in.putExtra("title","DP Editor");
-            in.putExtra("go_back",true);
-            in.putExtra("path",Constants.DP_EDITOR_FILES_PATH);
+            Intent in = new Intent(Dp_Editor.this, ViewFiles_GridView.class);
+            in.putExtra("title", "DP Editor");
+            in.putExtra("go_back", true);
+            in.putExtra("path", Constants.DP_EDITOR_FILES_PATH);
             startActivity(in);
 /*
             Uri uri = Uri.fromFile(tempFile);
@@ -612,48 +600,42 @@ public class Dp_Editor extends AppCompatActivity {
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Star App");
             shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
             startActivity(Intent.createChooser(shareIntent, "hello hello"));*/
-        }catch (Exception e){
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
-            Log.d("SCREEN", "ScreenShot: "+e);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            Log.d("SCREEN", "ScreenShot: " + e);
 
         }
 
     }
 
     public void beforeStyle(View view) {
-        if(applied_style==1)
-        {
-            applied_style=styles.length;
-           // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
+        if (applied_style == 1) {
+            applied_style = styles.length;
+            // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
             applyStyle(applied_style);
-        }
-        else{
+        } else {
             applied_style--;
-           // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
-           // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
+            // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
+            // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
             applyStyle(applied_style);
         }
 
     }
 
     private void applyStyle(int style_position) {
-       //{"BLUR","SOLID_BG","RADO","OVAL","RUGGED","MY_LIFE","ETHINIC","HEART","AAPNA","FLOWER"};
-        if(styles[style_position-1].equals("BLUR"))
-        {
+        //{"BLUR","SOLID_BG","RADO","OVAL","RUGGED","MY_LIFE","ETHINIC","HEART","AAPNA","FLOWER"};
+        if (styles[style_position - 1].equals("BLUR")) {
             overLay_Frame.setVisibility(View.GONE);
             bg_image.setVisibility(View.VISIBLE);
             bg_image.setImageURI(Image_uri);
             blurLayout.setVisibility(View.VISIBLE);
 
-        }else if(styles[style_position-1].equals("SOLID_BG"))
-        {
+        } else if (styles[style_position - 1].equals("SOLID_BG")) {
             overLay_Frame.setVisibility(View.GONE);
             bg_image.setVisibility(View.GONE);
             blurLayout.setVisibility(View.GONE);
 
-        }
-        else if(styles[style_position-1].equals("RADO"))
-        {
+        } else if (styles[style_position - 1].equals("RADO")) {
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.rado_frame);
             bg_image.setVisibility(View.GONE);
@@ -668,48 +650,37 @@ public class Dp_Editor extends AppCompatActivity {
 //            blurLayout.setVisibility(View.GONE);
 //
 //        }
-        else if(styles[style_position-1].equals("OVAL"))
-        {
+        else if (styles[style_position - 1].equals("OVAL")) {
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.oval_frame);
             bg_image.setVisibility(View.GONE);
             blurLayout.setVisibility(View.GONE);
 
-        }
-        else if(styles[style_position-1].equals("RUGGED"))
-        {
+        } else if (styles[style_position - 1].equals("RUGGED")) {
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.rugges_frame);
             bg_image.setVisibility(View.GONE);
             blurLayout.setVisibility(View.GONE);
 
-        }
-                else if(styles[style_position-1].equals("MY_LIFE"))
-        {
+        } else if (styles[style_position - 1].equals("MY_LIFE")) {
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.my_life_frame);
             bg_image.setVisibility(View.GONE);
             blurLayout.setVisibility(View.GONE);
 
-        }
-        else if(styles[style_position-1].equals("ETHINIC"))
-        {
+        } else if (styles[style_position - 1].equals("ETHINIC")) {
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.ethinic_frame);
             bg_image.setVisibility(View.GONE);
             blurLayout.setVisibility(View.GONE);
 
-        }
-        else if(styles[style_position-1].equals("HEART"))
-        {
+        } else if (styles[style_position - 1].equals("HEART")) {
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.heart__frame);
             bg_image.setVisibility(View.GONE);
             blurLayout.setVisibility(View.GONE);
 
-        }
-        else if(styles[style_position-1].equals("AAPNA"))
-        {
+        } else if (styles[style_position - 1].equals("AAPNA")) {
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.hindi_frame);
             bg_image.setVisibility(View.GONE);
@@ -724,8 +695,7 @@ public class Dp_Editor extends AppCompatActivity {
 //            blurLayout.setVisibility(View.GONE);
 //
 //        }
-        else if(styles[style_position-1].equals("FLOWER"))
-        {
+        else if (styles[style_position - 1].equals("FLOWER")) {
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.flower_frame);
             bg_image.setVisibility(View.GONE);
@@ -736,15 +706,13 @@ public class Dp_Editor extends AppCompatActivity {
     }
 
     public void nextStyle(View view) {
-        if(applied_style==styles.length)
-        {
-            applied_style=1;
+        if (applied_style == styles.length) {
+            applied_style = 1;
             //Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
             applyStyle(applied_style);
-        }
-        else{
+        } else {
             applied_style++;
-           // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
+            // Toast.makeText(getApplicationContext(),"STYLE "+applied_style+" is applied",Toast.LENGTH_SHORT).show();
             applyStyle(applied_style);
         }
     }
@@ -763,34 +731,32 @@ public class Dp_Editor extends AppCompatActivity {
             editor.setVisibility(View.GONE);
             avi.hide();
         } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
     }
 
 
-    public void apply_blur_style(){
+    public void apply_blur_style() {
 
 
-
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_blur.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_blur.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
 
-        }else {
+        } else {
 
-            isStyleApplied=true;
+            isStyleApplied = true;
 
             try {
-                String zoom="0.8";
-                zoomLayout.zoomTo(Float.parseFloat(zoom),true);
+                String zoom = "0.8";
+                zoomLayout.zoomTo(Float.parseFloat(zoom), true);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
-            currentlyAppliedStyle=style_blur.getText().toString();
+            currentlyAppliedStyle = style_blur.getText().toString();
 
             overLay_Frame.setVisibility(View.GONE);
             bg_image.setVisibility(View.VISIBLE);
@@ -799,27 +765,25 @@ public class Dp_Editor extends AppCompatActivity {
         }
 
 
-
     }
 
-    public void apply_solid_bg_style(){
+    public void apply_solid_bg_style() {
 
 
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_solid_bg.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_solid_bg.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
-        }else {
-            isStyleApplied=true;
+        } else {
+            isStyleApplied = true;
             try {
-                String zoom="0.8";
-                zoomLayout.zoomTo(Float.parseFloat(zoom),true);
+                String zoom = "0.8";
+                zoomLayout.zoomTo(Float.parseFloat(zoom), true);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
-            currentlyAppliedStyle=style_solid_bg.getText().toString();
+            currentlyAppliedStyle = style_solid_bg.getText().toString();
 
 
             overLay_Frame.setVisibility(View.GONE);
@@ -833,10 +797,10 @@ public class Dp_Editor extends AppCompatActivity {
     private void resetStyles() {
 
         try {
-            String zoom="0.8";
-            zoomLayout.zoomTo(Float.parseFloat(zoom),true);
+            String zoom = "0.8";
+            zoomLayout.zoomTo(Float.parseFloat(zoom), true);
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
@@ -870,16 +834,14 @@ public class Dp_Editor extends AppCompatActivity {
     private void apply_fame_style() {
 
 
-
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_fame.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_fame.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
-        }else {
+        } else {
 
-            currentlyAppliedStyle=style_fame.getText().toString();
+            currentlyAppliedStyle = style_fame.getText().toString();
 
-            isStyleApplied=true;
+            isStyleApplied = true;
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.style_fame_overlay); //~70 KB
             bg_image.setVisibility(View.GONE);
@@ -896,16 +858,14 @@ public class Dp_Editor extends AppCompatActivity {
     private void apply_birthday_style() {
 
 
-
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_birthday.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_birthday.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
-        }else {
+        } else {
 
-            currentlyAppliedStyle=style_birthday.getText().toString();
+            currentlyAppliedStyle = style_birthday.getText().toString();
 
-            isStyleApplied=true;
+            isStyleApplied = true;
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.style_birthday_overlay);  //190 KB
             bg_image.setVisibility(View.GONE);
@@ -922,16 +882,14 @@ public class Dp_Editor extends AppCompatActivity {
     private void apply_love_style() {
 
 
-
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_love.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_love.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
-        }else {
+        } else {
 
-            currentlyAppliedStyle=style_love.getText().toString();
+            currentlyAppliedStyle = style_love.getText().toString();
 
-            isStyleApplied=true;
+            isStyleApplied = true;
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.style_love_overlay);  //290 KB
             bg_image.setVisibility(View.GONE);
@@ -948,16 +906,14 @@ public class Dp_Editor extends AppCompatActivity {
     private void apply_scrub_style() {
 
 
-
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_scrub.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_scrub.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
-        }else {
+        } else {
 
-            currentlyAppliedStyle=style_scrub.getText().toString();
+            currentlyAppliedStyle = style_scrub.getText().toString();
 
-            isStyleApplied=true;
+            isStyleApplied = true;
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.style_scrub_overlay);  //~90 KB
             bg_image.setVisibility(View.GONE);
@@ -971,15 +927,14 @@ public class Dp_Editor extends AppCompatActivity {
     }
 
     private void apply_holy_style() {
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_holy.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_holy.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
-        }else {
+        } else {
 
-            currentlyAppliedStyle=style_holy.getText().toString();
+            currentlyAppliedStyle = style_holy.getText().toString();
 
-            isStyleApplied=true;
+            isStyleApplied = true;
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.style_holy_overlay);  //~101 KB
             bg_image.setVisibility(View.GONE);
@@ -992,15 +947,14 @@ public class Dp_Editor extends AppCompatActivity {
     }
 
     private void apply_black_style() {
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_black.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_black.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
-        }else {
+        } else {
 
-            currentlyAppliedStyle=style_black.getText().toString();
+            currentlyAppliedStyle = style_black.getText().toString();
 
-            isStyleApplied=true;
+            isStyleApplied = true;
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.style_blacky_overlay);  //~78 KB
             bg_image.setVisibility(View.GONE);
@@ -1013,15 +967,14 @@ public class Dp_Editor extends AppCompatActivity {
     }
 
     private void apply_dark_style() {
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_dark.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_dark.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
-        }else {
+        } else {
 
-            currentlyAppliedStyle=style_dark.getText().toString();
+            currentlyAppliedStyle = style_dark.getText().toString();
 
-            isStyleApplied=true;
+            isStyleApplied = true;
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.style_dark_overlay);  //~176 KB
             bg_image.setVisibility(View.GONE);
@@ -1035,16 +988,15 @@ public class Dp_Editor extends AppCompatActivity {
 
     private void apply_tint_style() {
 
-        if(isStyleApplied && currentlyAppliedStyle.equals(style_tint.getText().toString()))
-        {
-            isStyleApplied=false;
+        if (isStyleApplied && currentlyAppliedStyle.equals(style_tint.getText().toString())) {
+            isStyleApplied = false;
             resetStyles();
 
-        }else {
+        } else {
 
-            currentlyAppliedStyle=style_tint.getText().toString();
+            currentlyAppliedStyle = style_tint.getText().toString();
 
-            isStyleApplied=true;
+            isStyleApplied = true;
             overLay_Frame.setVisibility(View.VISIBLE);
             overLay_Frame.setImageResource(R.drawable.style_tint_overlay);  //~176 KB
             bg_image.setVisibility(View.GONE);

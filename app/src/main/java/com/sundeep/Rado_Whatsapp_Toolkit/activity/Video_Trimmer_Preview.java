@@ -21,7 +21,7 @@ import java.util.ArrayList;
 public class Video_Trimmer_Preview extends AppCompatActivity {
     GridView gridView;
     private static final String FILEPATH = "filepath";
-    TextView textView,close_button;
+    TextView textView, close_button;
     CardView video_card;
     VideoView videoView;
 
@@ -36,12 +36,12 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        video_card=findViewById(R.id.video_card);
-        close_button=findViewById(R.id.close_button);
-        videoView=findViewById(R.id.videoView);
+        video_card = findViewById(R.id.video_card);
+        close_button = findViewById(R.id.close_button);
+        videoView = findViewById(R.id.videoView);
 
         Bundle args = getIntent().getBundleExtra(FILEPATH);
-         cutFileNames = (ArrayList<String>) args.getSerializable("ARRAYLIST");
+        cutFileNames = (ArrayList<String>) args.getSerializable("ARRAYLIST");
         filesArr = new String[cutFileNames.size()];
         filesArr = cutFileNames.toArray(filesArr);
 
@@ -54,16 +54,16 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
             public void onItemClick(AdapterView<?> parent, View v,
                                     int position, long id) {
 
-            String filePath = filesArr[position];
-            final Uri uri = Uri.parse(filePath);
-            videoView.setVideoURI(uri);
-            videoView.start();
+                String filePath = filesArr[position];
+                final Uri uri = Uri.parse(filePath);
+                videoView.setVideoURI(uri);
+                videoView.start();
 
                 video_card.setVisibility(View.VISIBLE);
                 close_button.setVisibility(View.VISIBLE);
                 gridView.setVisibility(View.GONE);
 
-                TextView share=v.findViewById(R.id.share);
+                TextView share = v.findViewById(R.id.share);
                 share.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
@@ -83,7 +83,7 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
         trimmedVideos.setType("*/*");
         trimmedVideos.setPackage("com.whatsapp");
         trimmedVideos.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        trimmedVideos.putExtra(Intent.EXTRA_STREAM,uri);
+        trimmedVideos.putExtra(Intent.EXTRA_STREAM, uri);
 
         startActivity(trimmedVideos);
 
@@ -101,8 +101,7 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
 
         ArrayList<Uri> uris = new ArrayList<>();
 
-        for(int i=0;i<cutFileNames.size();i++)
-        {
+        for (int i = 0; i < cutFileNames.size(); i++) {
             uris.add(Uri.parse(cutFileNames.get(i)));
         }
 
@@ -111,7 +110,7 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
         trimmedVideos.setType("*/*");
         trimmedVideos.setPackage("com.whatsapp");
         trimmedVideos.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        trimmedVideos.putExtra(Intent.EXTRA_STREAM,uris);
+        trimmedVideos.putExtra(Intent.EXTRA_STREAM, uris);
 
         startActivity(trimmedVideos);
 
@@ -120,7 +119,7 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        Intent in=new Intent(Video_Trimmer_Preview.this, HomeActivity.class);
+        Intent in = new Intent(Video_Trimmer_Preview.this, HomeActivity.class);
         startActivity(in);
     }
 
@@ -133,11 +132,10 @@ public class Video_Trimmer_Preview extends AppCompatActivity {
 //            file.delete();
 //        }
 
-        Intent in=new Intent(Video_Trimmer_Preview.this, HomeActivity.class);
+        Intent in = new Intent(Video_Trimmer_Preview.this, HomeActivity.class);
         startActivity(in);
 
-       // super.onBackPressed();
-
+        // super.onBackPressed();
 
 
     }

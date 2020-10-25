@@ -19,7 +19,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
@@ -111,7 +111,7 @@ public class Memory_Manager extends AppCompatActivity {
     RelativeLayout root_layout, progressBarLayout;
     TextView header_text, progress_text;
     int timer_count = 0;
-    boolean isCardsAnimated=false;
+    boolean isCardsAnimated = false;
 
 
     @Override
@@ -139,7 +139,7 @@ public class Memory_Manager extends AppCompatActivity {
                 getWhatsappMediaFoldersMemory();  //Async Method - Fetches individual media storage space- Big logic
             } catch (Exception e) {
 
-                CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, this);
                 e.printStackTrace();
             }
         } else {
@@ -148,7 +148,7 @@ public class Memory_Manager extends AppCompatActivity {
                 Intent i = new Intent(getBaseContext(), Get_Permission.class);
                 startActivity(i);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, this);
                 e.printStackTrace();
             }
         }
@@ -286,7 +286,7 @@ public class Memory_Manager extends AppCompatActivity {
 
             progressBarLayout.setVisibility(View.VISIBLE);
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             e.printStackTrace();
         }
 
@@ -306,7 +306,7 @@ public class Memory_Manager extends AppCompatActivity {
 
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             System.out.println("Failed to fetch Audio Count\n" + e);
         }
     }
@@ -322,7 +322,7 @@ public class Memory_Manager extends AppCompatActivity {
             // }
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             System.out.println("Failed to fetch Documents Count\n" + e);
         }
     }
@@ -337,7 +337,7 @@ public class Memory_Manager extends AppCompatActivity {
             //}
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             System.out.println("Failed to fetch GIF Count\n" + e);
         }
     }
@@ -362,7 +362,7 @@ public class Memory_Manager extends AppCompatActivity {
             // }
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             System.out.println("Failed to fetch Videos Count\n" + e);
         }
 
@@ -378,7 +378,7 @@ public class Memory_Manager extends AppCompatActivity {
             // }
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             System.out.println("Failed to fetch Photos Count\n" + e);
         }
 
@@ -399,7 +399,7 @@ public class Memory_Manager extends AppCompatActivity {
             }
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             System.out.println("Failed to update size of all media folder\n" + e);
         }
 
@@ -571,7 +571,7 @@ public class Memory_Manager extends AppCompatActivity {
                 File file = new File(paths[0]);
                 result = getFolderSize(file);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 System.out.println("ERROR IN AsyncTask_WhatsappMediaFoldersMemory Process");
 
             }
@@ -786,7 +786,7 @@ public class Memory_Manager extends AppCompatActivity {
                     }
                 }
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -811,7 +811,7 @@ public class Memory_Manager extends AppCompatActivity {
                 voice_sticker_LL.setVisibility(View.VISIBLE);
             } else {
 
-                isCardsAnimated=true;
+                isCardsAnimated = true;
 
                 photo_card_RL.setVisibility(View.VISIBLE);
 
@@ -1027,7 +1027,7 @@ public class Memory_Manager extends AppCompatActivity {
             try {
                 size = getFolderCount(file);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
             return size;
@@ -1097,7 +1097,7 @@ public class Memory_Manager extends AppCompatActivity {
             try {
                 count = getFolderCount(file);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
             return count;
@@ -1190,7 +1190,7 @@ public class Memory_Manager extends AppCompatActivity {
             try {
                 count = getFolderCount(file);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
             return count;
@@ -1437,7 +1437,7 @@ public class Memory_Manager extends AppCompatActivity {
                     System.out.println("Started to update whatsapp media");
 
                 } catch (Exception e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     System.out.println("\n\nERROR IN POST FILE DELETION PROCESS\n\n");
                 }
 
@@ -1496,7 +1496,7 @@ public class Memory_Manager extends AppCompatActivity {
 
                 Log.d("TOTAL_MEDIA_SIZE", "Size: " + aLong);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -1548,7 +1548,7 @@ public class Memory_Manager extends AppCompatActivity {
 
                 Log.d("TOTAL_STORAGE_SIZE", "Size: " + size);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -1711,7 +1711,7 @@ public class Memory_Manager extends AppCompatActivity {
 
                 }
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -1733,7 +1733,7 @@ public class Memory_Manager extends AppCompatActivity {
                 File file = new File(paths[0]);
                 result = getFolderSize(file);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 System.out.println("ERROR IN AsyncTask_WhatsappMediaFoldersMemory Process");
 
             }
@@ -1948,7 +1948,7 @@ public class Memory_Manager extends AppCompatActivity {
                     }
                 }
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -1966,7 +1966,7 @@ public class Memory_Manager extends AppCompatActivity {
             }
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             System.out.println("Failed to fetch internal storage size\n" + e);
         }
 
@@ -1986,7 +1986,7 @@ public class Memory_Manager extends AppCompatActivity {
 
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             System.out.println("Failed to fetch Whatsapp media storage size\n" + e);
         }
 
@@ -2068,7 +2068,7 @@ public class Memory_Manager extends AppCompatActivity {
 
                                 }
                             };
-                            timer.scheduleAtFixedRate(t, 20 , 50);
+                            timer.scheduleAtFixedRate(t, 20, 50);
 
 
                         } catch (Exception e) {
@@ -2081,7 +2081,7 @@ public class Memory_Manager extends AppCompatActivity {
                         // }
                     }
                 } catch (Exception e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -2107,7 +2107,7 @@ public class Memory_Manager extends AppCompatActivity {
             try {
                 folderSize = getFolderSize(file);
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -2169,7 +2169,7 @@ public class Memory_Manager extends AppCompatActivity {
                             };
                             timer.scheduleAtFixedRate(t, 20, 50);
                         } catch (Exception e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                             e.printStackTrace();
                             total_Media_Size_TV.setText(percent);
                         }
@@ -2177,7 +2177,7 @@ public class Memory_Manager extends AppCompatActivity {
                         // }
                     }
                 } catch (Exception e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
                 }
 
@@ -2245,7 +2245,7 @@ public class Memory_Manager extends AppCompatActivity {
                 result = false;
             }
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 

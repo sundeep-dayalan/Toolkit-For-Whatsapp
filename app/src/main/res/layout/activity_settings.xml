@@ -235,7 +235,7 @@
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
-                        android:text="Read/Write storage"
+                        android:text="Storage Read/Write"
                         android:textColor="#000"
                         android:textSize="18sp"
                         app:minTextSize="12sp"/>

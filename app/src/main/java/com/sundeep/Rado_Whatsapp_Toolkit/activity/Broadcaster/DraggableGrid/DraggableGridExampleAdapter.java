@@ -58,14 +58,13 @@ class DraggableGridExampleAdapter
 
     private OnGridClickListener mOnGridClickListener;
 
-    private boolean select=false;
+    private boolean select = false;
 
     ArrayList<Integer> mSelectedArray;
 
     Context mContext;
 
 //    private static ArrayList<Boolean> selectedItemsArray=new ArrayList<Boolean>();
-
 
 
     public static class MyViewHolder extends AbstractDraggableItemViewHolder {
@@ -79,23 +78,21 @@ class DraggableGridExampleAdapter
         RelativeLayout fileName_layout;
 
 
-
         OnGridClickListener onGridClickListener;
-        public ArrayList<Integer> selectedArray=new ArrayList<>();
+        public ArrayList<Integer> selectedArray = new ArrayList<>();
 
 
-
-        public MyViewHolder(View v,OnGridClickListener onGridClickListener) {
+        public MyViewHolder(View v, OnGridClickListener onGridClickListener) {
             super(v);
             mContainer = v.findViewById(R.id.container);
             mDragHandle = v.findViewById(R.id.drag_handle);
             mCaption = v.findViewById(R.id.caption);
-            selectCheckBox=v.findViewById(R.id.select_check_box);
-            mImageView=v.findViewById(R.id.grid_image);
-            mClickListener=v.findViewById(R.id.clickListener);
-            this.onGridClickListener=onGridClickListener;
-            mPlayButton=v.findViewById(R.id.play_btn);
-            fileName_layout=v.findViewById(R.id.fileName_layout);
+            selectCheckBox = v.findViewById(R.id.select_check_box);
+            mImageView = v.findViewById(R.id.grid_image);
+            mClickListener = v.findViewById(R.id.clickListener);
+            this.onGridClickListener = onGridClickListener;
+            mPlayButton = v.findViewById(R.id.play_btn);
+            fileName_layout = v.findViewById(R.id.fileName_layout);
 //            System.out.println("Inside myViewHolder");
 //            this.selectedArray=selectedArray;
 
@@ -146,14 +143,14 @@ class DraggableGridExampleAdapter
 
     public DraggableGridExampleAdapter(AbstractDataProvider dataProvider, OnGridClickListener onGridClickListener, Context context) {
         mProvider = dataProvider;
-        this.mOnGridClickListener=onGridClickListener;
-        this.mContext=context;
+        this.mOnGridClickListener = onGridClickListener;
+        this.mContext = context;
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(mContext));
         // DraggableItemAdapter requires stable ID, and also
         // have to implement the getItemId() method appropriately.
         setHasStableIds(true);
-        mSelectedArray=new ArrayList<>();
+        mSelectedArray = new ArrayList<>();
     }
 
     public void setItemMoveMode(int itemMoveMode) {
@@ -175,7 +172,7 @@ class DraggableGridExampleAdapter
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         final LayoutInflater inflater = LayoutInflater.from(parent.getContext());
         final View v = inflater.inflate(R.layout.dg_list_grid_item, parent, false);
-        return new MyViewHolder(v,mOnGridClickListener);
+        return new MyViewHolder(v, mOnGridClickListener);
     }
 
     @Override
@@ -185,9 +182,9 @@ class DraggableGridExampleAdapter
         try {
             final AbstractDataProvider.Data item = mProvider.getItem(position);
 
-            String mimeType="";
+            String mimeType = "";
 
-            if(item!=null){
+            if (item != null) {
                 Glide.with(holder.mImageView.getContext())
                         .load(item.getImageUri())
                         //.override(900, 900)
@@ -195,31 +192,30 @@ class DraggableGridExampleAdapter
                         .centerCrop()
                         .into(holder.mImageView);
 
-                try{
-                    mimeType= Broadcaster_Slider_Adapter.getMimeType(App.getAppContext(),item.getImageUri());
-                }catch (Exception e){
+                try {
+                    mimeType = Broadcaster_Slider_Adapter.getMimeType(App.getAppContext(), item.getImageUri());
+                } catch (Exception e) {
                     e.printStackTrace();
                 }
 
             }
 
 
-            if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp")  || mimeType.equals("wmv")){
-    //            System.out.println("Inside mp4");
-    //            caption+=filePath.substring(filePath.lastIndexOf("/")+1);
+            if (mimeType.equals("mp4") || mimeType.equals("3gp") || mimeType.equals("3gpp") || mimeType.equals("wmv")) {
+                //            System.out.println("Inside mp4");
+                //            caption+=filePath.substring(filePath.lastIndexOf("/")+1);
                 holder.mPlayButton.setVisibility(View.VISIBLE);
-            }else{
+            } else {
                 holder.mPlayButton.setVisibility(View.GONE);
             }
 
-            if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp")
+            if (mimeType.equals("mp4") || mimeType.equals("3gp") || mimeType.equals("3gpp")
                     || mimeType.equals("wmv") ||
-            mimeType.equals("jpg") || mimeType.equals("jpeg") || mimeType.equals("gif") ||
-                    mimeType.equals("png") || mimeType.equals("webp"))
-            {
-                    // do nothing for image and videoFiles  Text message also comes under this(png)
+                    mimeType.equals("jpg") || mimeType.equals("jpeg") || mimeType.equals("gif") ||
+                    mimeType.equals("png") || mimeType.equals("webp")) {
+                // do nothing for image and videoFiles  Text message also comes under this(png)
                 holder.fileName_layout.setVisibility(View.GONE);
-            }else{
+            } else {
 
                 holder.fileName_layout.setVisibility(View.VISIBLE);
                 holder.mCaption.setText(item.getText());
@@ -230,7 +226,7 @@ class DraggableGridExampleAdapter
             // set background resource (target view ID: container)
             final DraggableItemState dragState = holder.getDragState();
 
-            System.out.println("Hello123"+position);
+            System.out.println("Hello123" + position);
 
 //        if(mSelectedArray.contains(position)){
 //
@@ -238,16 +234,16 @@ class DraggableGridExampleAdapter
 
 //        holder.selectCheckBox.setButtonDrawable(R.drawable.audio);
 
-            if(select){
+            if (select) {
                 holder.selectCheckBox.setVisibility(View.VISIBLE);
 
-                if(mSelectedArray.contains(position)){
+                if (mSelectedArray.contains(position)) {
                     holder.selectCheckBox.setChecked(true);
-                }else{
+                } else {
                     holder.selectCheckBox.setChecked(false);
                 }
 
-            }else{
+            } else {
                 holder.selectCheckBox.setVisibility(View.GONE);
 
             }
@@ -256,29 +252,29 @@ class DraggableGridExampleAdapter
             holder.mClickListener.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    if(select){
-                        if(holder.selectCheckBox.isChecked()){
+                    if (select) {
+                        if (holder.selectCheckBox.isChecked()) {
                             //remove from list
-    //
+                            //
                             mSelectedArray.remove(new Integer(position));
                             holder.selectCheckBox.setChecked(false);
                             holder.onGridClickListener.sendSelectedArray(mSelectedArray);
-                        }else{
+                        } else {
                             //Add to list
                             mSelectedArray.add(position);
                             holder.selectCheckBox.setChecked(true);
                             holder.onGridClickListener.sendSelectedArray(mSelectedArray);
                         }
-    //                    holder.onGridClickListener.onGridClick(position);
-    //                    System.out.println("Hello12345678");
-                    }else {
-                        System.out.println("Clicked : "+position);
+                        //                    holder.onGridClickListener.onGridClick(position);
+                        //                    System.out.println("Hello12345678");
+                    } else {
+                        System.out.println("Clicked : " + position);
                         Intent intent = new Intent(holder.itemView.getContext(), Broadcast_Viewer.class);
                         intent.putExtra("broadcaster_id", Broadcaster_ViewFiles.BROADCASTER_ID);
                         intent.putExtra("mode", Broadcast_Viewer.MODE_BROADCAST_VIEWER);
-    //                    Bundle b = new Bundle();
-    //                    b.putString("broadcaster_object", resultObject.toString());
-    //                    intent.putExtras(b);
+                        //                    Bundle b = new Bundle();
+                        //                    b.putString("broadcaster_object", resultObject.toString());
+                        //                    intent.putExtras(b);
                         intent.putExtra("position", position);
                         holder.itemView.getContext().startActivity(intent);
                     }
@@ -288,7 +284,7 @@ class DraggableGridExampleAdapter
 
         } catch (Exception e) {
 
-            CrashReport.convertAndWriteExceptionToCrashReport(e,mContext);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, mContext);
             e.printStackTrace();
 
         }
@@ -335,10 +331,10 @@ class DraggableGridExampleAdapter
     public void onItemDragFinished(int fromPosition, int toPosition, boolean result) {
         notifyDataSetChanged();
 
-        try{
+        try {
             getDataProvider().deleteButtonClicked();
-        }catch (Exception e){
-            CrashReport.convertAndWriteExceptionToCrashReport(e,mContext);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, mContext);
             e.printStackTrace();
         }
     }
@@ -353,22 +349,21 @@ class DraggableGridExampleAdapter
 //    }
 
 
-    public interface OnGridClickListener{
+    public interface OnGridClickListener {
 //        void onGridClick(int position);
 
         void sendSelectedArray(ArrayList<Integer> selectedArray);
     }
 
-    public void setSelect(boolean value){
-        select=value;
+    public void setSelect(boolean value) {
+        select = value;
     }
 
 //    public void setSelectedItemsArray(ArrayList<Boolean>)
 
-    public void setSelectedArray(ArrayList<Integer> selectedArray){
-        this.mSelectedArray=selectedArray;
+    public void setSelectedArray(ArrayList<Integer> selectedArray) {
+        this.mSelectedArray = selectedArray;
     }
-
 
 
 }

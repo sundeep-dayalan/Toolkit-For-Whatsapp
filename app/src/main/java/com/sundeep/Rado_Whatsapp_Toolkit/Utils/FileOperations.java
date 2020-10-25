@@ -17,8 +17,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.channels.FileChannel;
 
-public  class FileOperations {
-
+public class FileOperations {
 
 
     public static void deleteAndRefreshFiles(File file) {
@@ -29,12 +28,11 @@ public  class FileOperations {
     }
 
 
-
     public static void saveAndRefreshFiles(File sourceFile) throws IOException {
 
-        File destFile = new File(Environment.getExternalStorageDirectory().toString()+ FilesData.getSavedFilesLocation(),sourceFile.getName());
+        File destFile = new File(Environment.getExternalStorageDirectory().toString() + FilesData.getSavedFilesLocation(), sourceFile.getName());
 
-       // File destFile = new File(String.valueOf(sourceFile));
+        // File destFile = new File(String.valueOf(sourceFile));
 
         if (!destFile.getParentFile().exists())
             destFile.getParentFile().mkdirs();
@@ -50,11 +48,10 @@ public  class FileOperations {
             source = new FileInputStream(sourceFile).getChannel();
             destination = new FileOutputStream(destFile).getChannel();
             destination.transferFrom(source, 0, source.size());
-        }
-        catch (Exception e){
+        } catch (Exception e) {
 
-            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
-        }finally {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+        } finally {
             if (source != null) {
                 source.close();
             }
@@ -65,43 +62,39 @@ public  class FileOperations {
 
 
         try {
-            new RecentGalleryRefresher().addToRecents(App.getAppContext(),destFile);
+            new RecentGalleryRefresher().addToRecents(App.getAppContext(), destFile);
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
 
         FilesData.scrapSavedFiles();
 
 
-
     }
 
 
-
-    public static  void shareFile(File file, Context c,char type){
+    public static void shareFile(File file, Context c, char type) {
 
 
         Intent shareIntent = new Intent();
         shareIntent.setAction(Intent.ACTION_SEND);
         Uri uri = Uri.parse(file.getPath());
 
-        if(type == 'i') {
+        if (type == 'i') {
 
             shareIntent.setType("image/*");
             shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
             c.startActivity(Intent.createChooser(shareIntent, c.getString(R.string.share_using)));
 
-        }else{
+        } else {
 
             shareIntent.setType("video/*");
             shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
-            c.startActivity(Intent.createChooser(shareIntent,  c.getString(R.string.share_using)));
+            c.startActivity(Intent.createChooser(shareIntent, c.getString(R.string.share_using)));
         }
 
     }
-
-
 
 
 }

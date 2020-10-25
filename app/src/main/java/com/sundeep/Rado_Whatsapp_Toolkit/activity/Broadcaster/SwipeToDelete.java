@@ -19,7 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
-public class SwipeToDelete extends ItemTouchHelper.Callback  {
+public class SwipeToDelete extends ItemTouchHelper.Callback {
 
     Context mContext;
     private Paint mClearPaint;
@@ -31,7 +31,7 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
 
     float xAxis;
 
-    int itemWidth,itemHeight;
+    int itemWidth, itemHeight;
 
 
     SwipeToDelete(Context context) {
@@ -67,12 +67,12 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
     public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
         super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
 
-        System.out.println("dX: "+dX);
-        System.out.println("dY: "+dY);
-        xAxis=dX;
+        System.out.println("dX: " + dX);
+        System.out.println("dY: " + dY);
+        xAxis = dX;
         View itemView = viewHolder.itemView;
         itemWidth = itemView.getWidth();
-         itemHeight = itemView.getHeight();
+        itemHeight = itemView.getHeight();
 
         boolean isCancelled = dX == 0 && !isCurrentlyActive;
 
@@ -104,18 +104,18 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
         View itemView = viewHolder.itemView;
         Paint p = new Paint();
 
-        int topMargin=30;
-        int bottompMargin=30;
-        int leftMargin=40;
-        int rightMargin=40;
+        int topMargin = 30;
+        int bottompMargin = 30;
+        int leftMargin = 40;
+        int rightMargin = 40;
 
-        if(xAxis>0){
-            RectF leftButton = new RectF(itemView.getLeft()+leftMargin, itemView.getTop()+topMargin, itemView.getLeft() + buttonWidthWithoutPadding, itemView.getBottom()-bottompMargin);
+        if (xAxis > 0) {
+            RectF leftButton = new RectF(itemView.getLeft() + leftMargin, itemView.getTop() + topMargin, itemView.getLeft() + buttonWidthWithoutPadding, itemView.getBottom() - bottompMargin);
             p.setColor(Color.BLUE);
             c.drawRoundRect(leftButton, corners, corners, p);
             drawText("EDIT", c, leftButton, p);
-        }else{
-            RectF rightButton = new RectF(itemView.getRight() - buttonWidthWithoutPadding, itemView.getTop()+topMargin, itemView.getRight()-rightMargin, itemView.getBottom()-bottompMargin);
+        } else {
+            RectF rightButton = new RectF(itemView.getRight() - buttonWidthWithoutPadding, itemView.getTop() + topMargin, itemView.getRight() - rightMargin, itemView.getBottom() - bottompMargin);
             p.setColor(Color.RED);
             c.drawRoundRect(rightButton, corners, corners, p);
             drawText("DELETE", c, rightButton, p);
@@ -134,10 +134,10 @@ public class SwipeToDelete extends ItemTouchHelper.Callback  {
         //c.drawText(text, button.centerX()-(textWidth/2), button.centerY()+(textSize/2), p);
 
 
-        if(xAxis>0){
-            c.drawText(text, button.left+50, button.centerY()+(textSize/2), p);
-        }else {
-            c.drawText(text, button.right-(textWidth+50), button.centerY()+(textSize/2), p);
+        if (xAxis > 0) {
+            c.drawText(text, button.left + 50, button.centerY() + (textSize / 2), p);
+        } else {
+            c.drawText(text, button.right - (textWidth + 50), button.centerY() + (textSize / 2), p);
         }
 
     }

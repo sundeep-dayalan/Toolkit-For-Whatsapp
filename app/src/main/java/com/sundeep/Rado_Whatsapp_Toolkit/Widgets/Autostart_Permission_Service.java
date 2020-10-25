@@ -39,11 +39,9 @@ public class Autostart_Permission_Service extends Service {
     }
 
 
-
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         super.onCreate();
-
 
 
         mFloatingView = LayoutInflater.from(this).inflate(R.layout.permission_autostart_service, null);
@@ -80,16 +78,16 @@ public class Autostart_Permission_Service extends Service {
         Bundle bundle = intent.getExtras();
         String permission_type = bundle.getString("type");
 
-        TextView desc=mFloatingView.findViewById(R.id.desc);
+        TextView desc = mFloatingView.findViewById(R.id.desc);
 
-        if(permission_type.equals("autostart")){
+        if (permission_type.equals("autostart")) {
             desc.setText(R.string.autostart_permission_service_desc);
-        }else if(permission_type.equals("widget")){
+        } else if (permission_type.equals("widget")) {
             desc.setText(R.string.widget_permission_desc);
         }
 
 
-        ImageView logo=mFloatingView.findViewById(R.id.logo);
+        ImageView logo = mFloatingView.findViewById(R.id.logo);
 
 //        Glide.with(getApplicationContext())
 //                .load(R.drawable.logo)
@@ -97,8 +95,7 @@ public class Autostart_Permission_Service extends Service {
 //                .into(logo);
 
 
-
-        SwitchButton switch_button=mFloatingView.findViewById(R.id.switch_button);
+        SwitchButton switch_button = mFloatingView.findViewById(R.id.switch_button);
         Timer timer = new Timer();
         TimerTask t = new TimerTask() {
             @Override
@@ -113,12 +110,12 @@ public class Autostart_Permission_Service extends Service {
                 });
             }
         };
-        timer.scheduleAtFixedRate(t,1000,1000);
+        timer.scheduleAtFixedRate(t, 1000, 1000);
 
 
-        Button ok=mFloatingView.findViewById(R.id.ok);
+        Button ok = mFloatingView.findViewById(R.id.ok);
 
-        Typeface customFont_M= Typeface.createFromAsset(getApplicationContext().getAssets(), "fonts/googlesans_medium.ttf");
+        Typeface customFont_M = Typeface.createFromAsset(getApplicationContext().getAssets(), "fonts/googlesans_medium.ttf");
 
         ok.setTypeface(customFont_M);
 
@@ -129,11 +126,6 @@ public class Autostart_Permission_Service extends Service {
                 stopSelf();
             }
         });
-
-
-
-
-
 
 
         //adding an touchlistener to make drag movement of the floating widget
@@ -171,7 +163,6 @@ public class Autostart_Permission_Service extends Service {
                 return false;
             }
         });
-
 
 
         return START_NOT_STICKY;

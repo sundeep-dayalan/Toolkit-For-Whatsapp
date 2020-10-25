@@ -26,9 +26,10 @@ import androidx.fragment.app.Fragment;
 public class ExampleDataProviderFragment extends Fragment {
     private AbstractDataProvider mDataProvider;
     String broadcastId;
-    ExampleDataProviderFragment(String broadcastId){
+
+    ExampleDataProviderFragment(String broadcastId) {
 //        System.out.println("Printing:"+a);
-        this.broadcastId=broadcastId;
+        this.broadcastId = broadcastId;
     }
 
 

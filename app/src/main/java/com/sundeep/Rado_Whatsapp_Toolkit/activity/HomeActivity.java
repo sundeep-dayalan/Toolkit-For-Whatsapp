@@ -23,9 +23,11 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.content.ContextCompat;
+
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
+
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -48,7 +50,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.StickerPackListActivity;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.FileUtils;
@@ -70,41 +72,41 @@ public class HomeActivity extends AppCompatActivity
 
     private int pressedButtonId = 0;
     private static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
-    private static final String SAVED_FILES_LOCATION =  "/Rado/Saved Stories";
-     ArrayList<Integer> whatsAppFilesCount = new ArrayList<>();
+    private static final String SAVED_FILES_LOCATION = "/Rado/Saved Stories";
+    ArrayList<Integer> whatsAppFilesCount = new ArrayList<>();
 
     //pressedButtonId = 1 for recent stories
     //pressedButtonId = 2 for saved stories
 
     static DrawerLayout drawer;
-     static TextView recentStoriesCount,savedStoriesCount,filr_manager_TV,memory_manager_TV,total_Media_Size_TV;
-    static TextView photos_count_TV,videos_count_TV,stickers_count_TV,voice_count_TV,gif_count_TV,documents_count_TV,audio_count_TV,total_Media_Size_Range_TV;
+    static TextView recentStoriesCount, savedStoriesCount, filr_manager_TV, memory_manager_TV, total_Media_Size_TV;
+    static TextView photos_count_TV, videos_count_TV, stickers_count_TV, voice_count_TV, gif_count_TV, documents_count_TV, audio_count_TV, total_Media_Size_Range_TV;
     static Typeface customFont;
 
-    public static String ROOT_FOLDER="WhatsApp";
+    public static String ROOT_FOLDER = "WhatsApp";
 
 
-    public static String WHATSAPP_MEDIA="/"+ROOT_FOLDER+"/Media";
-    public static String WHATSAPP_MEDIA_PHOTOS="/"+ROOT_FOLDER+"/Media/WhatsApp Images";
-    public static String WHATSAPP_MEDIA_VIDEOS="/"+ROOT_FOLDER+"/Media/WhatsApp Video";
-    public static String WHATSAPP_MEDIA_STICKERS="/"+ROOT_FOLDER+"/Media/WhatsApp Stickers";
-    public static String WHATSAPP_MEDIA_VOICE_NOTES="/"+ROOT_FOLDER+"/Media/WhatsApp Voice Notes";
-    public static String WHATSAPP_MEDIA_GIF="/"+ROOT_FOLDER+"/Media/WhatsApp Animated Gifs";
-    public static String WHATSAPP_MEDIA_DOCUMENTS="/"+ROOT_FOLDER+"/Media/WhatsApp Documents";
-    public static String WHATSAPP_MEDIA_AUDIO="/"+ROOT_FOLDER+"/Media/WhatsApp Audio";
+    public static String WHATSAPP_MEDIA = "/" + ROOT_FOLDER + "/Media";
+    public static String WHATSAPP_MEDIA_PHOTOS = "/" + ROOT_FOLDER + "/Media/WhatsApp Images";
+    public static String WHATSAPP_MEDIA_VIDEOS = "/" + ROOT_FOLDER + "/Media/WhatsApp Video";
+    public static String WHATSAPP_MEDIA_STICKERS = "/" + ROOT_FOLDER + "/Media/WhatsApp Stickers";
+    public static String WHATSAPP_MEDIA_VOICE_NOTES = "/" + ROOT_FOLDER + "/Media/WhatsApp Voice Notes";
+    public static String WHATSAPP_MEDIA_GIF = "/" + ROOT_FOLDER + "/Media/WhatsApp Animated Gifs";
+    public static String WHATSAPP_MEDIA_DOCUMENTS = "/" + ROOT_FOLDER + "/Media/WhatsApp Documents";
+    public static String WHATSAPP_MEDIA_AUDIO = "/" + ROOT_FOLDER + "/Media/WhatsApp Audio";
 
-    static String TOTAL_MEDIA_SIZE="",TOTAL_STORAGE_SIZE="";
-    static Boolean Sent_Photos_Calculated=false,Sent_Videos_Calculated=false,Sent_GIF_Calculated=false,Sent_Audio_Calculated=false,Sent_Documents_Calculated=false;
+    static String TOTAL_MEDIA_SIZE = "", TOTAL_STORAGE_SIZE = "";
+    static Boolean Sent_Photos_Calculated = false, Sent_Videos_Calculated = false, Sent_GIF_Calculated = false, Sent_Audio_Calculated = false, Sent_Documents_Calculated = false;
 
     static CustomGauge memory_guage;
-    static Boolean isBackPressed=false;
+    static Boolean isBackPressed = false;
 
-    static TextView saved_stories_head,recent_stories_head,video_trimmer_head,saved_TV,whatsapp_tools_TV;
-    TextView photo_editor_head_TV,sticker_maker_head_TV,dp_fitter_head_TV,my_files_head,broadcaster_head,whatsapp_essentials_TV;
+    static TextView saved_stories_head, recent_stories_head, video_trimmer_head, saved_TV, whatsapp_tools_TV;
+    TextView photo_editor_head_TV, sticker_maker_head_TV, dp_fitter_head_TV, my_files_head, broadcaster_head, whatsapp_essentials_TV;
 
 
-    TextView insta_download_head,instagram_tools_TV;
-    Typeface customFont_B,customFont_L,customFont_M;
+    TextView insta_download_head, instagram_tools_TV;
+    Typeface customFont_B, customFont_L, customFont_M;
 
 
     @Override
@@ -119,36 +121,36 @@ public class HomeActivity extends AppCompatActivity
         try {
             new FileUtils().initializeAppFolders();
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
         updateLayoutReferences();
-        whatsapp_tools_TV=findViewById(R.id.whatsapp_tools_TV);
+        whatsapp_tools_TV = findViewById(R.id.whatsapp_tools_TV);
         whatsapp_tools_TV.setTypeface(customFont);
-        photo_editor_head_TV=findViewById(R.id.photo_editor_head_TV);
+        photo_editor_head_TV = findViewById(R.id.photo_editor_head_TV);
         photo_editor_head_TV.setTypeface(customFont);
-        sticker_maker_head_TV=findViewById(R.id.sticker_maker_head_TV);
+        sticker_maker_head_TV = findViewById(R.id.sticker_maker_head_TV);
         sticker_maker_head_TV.setTypeface(customFont);
-        dp_fitter_head_TV=findViewById(R.id.dp_fitter_head_TV);
+        dp_fitter_head_TV = findViewById(R.id.dp_fitter_head_TV);
         dp_fitter_head_TV.setTypeface(customFont);
-        my_files_head=findViewById(R.id.my_files_head);
+        my_files_head = findViewById(R.id.my_files_head);
         my_files_head.setTypeface(customFont);
-        broadcaster_head=findViewById(R.id.broadcaster_head);
+        broadcaster_head = findViewById(R.id.broadcaster_head);
         broadcaster_head.setTypeface(customFont);
-        whatsapp_essentials_TV=findViewById(R.id.whatsapp_essentials_TV);
+        whatsapp_essentials_TV = findViewById(R.id.whatsapp_essentials_TV);
         whatsapp_essentials_TV.setTypeface(customFont);
 
         customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
-        customFont_L= Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_M= Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+        customFont_L = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
 
-        insta_download_head=findViewById(R.id.insta_download_head);
+        insta_download_head = findViewById(R.id.insta_download_head);
         insta_download_head.setTypeface(customFont_B);
-        instagram_tools_TV=findViewById(R.id.instagram_tools_TV);
+        instagram_tools_TV = findViewById(R.id.instagram_tools_TV);
         instagram_tools_TV.setTypeface(customFont);
 
-        if(shouldItShowRateUs()){
+        if (shouldItShowRateUs()) {
             showRateUsDialog();
 
         }
@@ -172,21 +174,20 @@ public class HomeActivity extends AppCompatActivity
             }
         });
 
-        try
-        {
+        try {
             updatedStoriesSection();
             updateFileManager();
             updateMemoryManager();
 
-        }catch (Exception e){
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
 
         }
 
         try {
             createNecessaryFolders();
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
@@ -194,33 +195,32 @@ public class HomeActivity extends AppCompatActivity
     }//ON CREATE
 
     private void createNecessaryFolders() {
-        File tempDir=new File(Constants.TEMP_DIRECTORY_PATH);
-        if(!tempDir.exists())
-        {
+        File tempDir = new File(Constants.TEMP_DIRECTORY_PATH);
+        if (!tempDir.exists()) {
             tempDir.mkdir();
         }
     }
 
-    public  void updateLayoutReferences() {
-        recentStoriesCount=findViewById(R.id.recent_stories_count);
-        savedStoriesCount=findViewById(R.id.saved_stories_count);
+    public void updateLayoutReferences() {
+        recentStoriesCount = findViewById(R.id.recent_stories_count);
+        savedStoriesCount = findViewById(R.id.saved_stories_count);
 
         //customFont = Typeface.createFromAsset(getAssets(),  "fonts/googlesans_bold.ttf");
-        customFont = Typeface.createFromAsset(getAssets(),  "fonts/GOTHICB.TTF");
+        customFont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
         recentStoriesCount.setTypeface(customFont);
         savedStoriesCount.setTypeface(customFont);
-        filr_manager_TV=findViewById(R.id.filr_manager_TV);
+        filr_manager_TV = findViewById(R.id.filr_manager_TV);
         filr_manager_TV.setTypeface(customFont);
-        memory_manager_TV=findViewById(R.id.memory_manager_TV);
+        memory_manager_TV = findViewById(R.id.memory_manager_TV);
         memory_manager_TV.setTypeface(customFont);
 
-        photos_count_TV=findViewById(R.id.photos_count_TV);
-        videos_count_TV=findViewById(R.id.videos_count_TV);
-        stickers_count_TV=findViewById(R.id.stickers_count_TV);
-        voice_count_TV=findViewById(R.id.voice_notes_count_TV);
-        gif_count_TV=findViewById(R.id.gif_count_TV);
-        documents_count_TV=findViewById(R.id.documents_count_TV);
-        audio_count_TV=findViewById(R.id.audio_count_TV);
+        photos_count_TV = findViewById(R.id.photos_count_TV);
+        videos_count_TV = findViewById(R.id.videos_count_TV);
+        stickers_count_TV = findViewById(R.id.stickers_count_TV);
+        voice_count_TV = findViewById(R.id.voice_notes_count_TV);
+        gif_count_TV = findViewById(R.id.gif_count_TV);
+        documents_count_TV = findViewById(R.id.documents_count_TV);
+        audio_count_TV = findViewById(R.id.audio_count_TV);
 
         photos_count_TV.setTypeface(customFont);
         videos_count_TV.setTypeface(customFont);
@@ -230,39 +230,33 @@ public class HomeActivity extends AppCompatActivity
         documents_count_TV.setTypeface(customFont);
         audio_count_TV.setTypeface(customFont);
 
-        memory_guage=findViewById(R.id.gauge);
+        memory_guage = findViewById(R.id.gauge);
 
-        total_Media_Size_TV=findViewById(R.id.total_Media_Size_TV);
+        total_Media_Size_TV = findViewById(R.id.total_Media_Size_TV);
         total_Media_Size_TV.setTypeface(customFont);
 
-        total_Media_Size_Range_TV=findViewById(R.id.total_Media_Size_Range_TV);
+        total_Media_Size_Range_TV = findViewById(R.id.total_Media_Size_Range_TV);
         total_Media_Size_Range_TV.setTypeface(customFont);
 
-        saved_stories_head=findViewById(R.id.saved_stories_head);
+        saved_stories_head = findViewById(R.id.saved_stories_head);
         saved_stories_head.setTypeface(customFont);
-        recent_stories_head=findViewById(R.id.recent_stories_head);
+        recent_stories_head = findViewById(R.id.recent_stories_head);
         recent_stories_head.setTypeface(customFont);
-        video_trimmer_head=findViewById(R.id.video_trimmer_head);
+        video_trimmer_head = findViewById(R.id.video_trimmer_head);
         video_trimmer_head.setTypeface(customFont);
 
-        saved_TV=findViewById(R.id.saved_TV);
-
-
+        saved_TV = findViewById(R.id.saved_TV);
 
 
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
 
 
-
-
-
-        Toolbar toolbar =  findViewById(R.id.toolbar);
+        Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
 
-
-        drawer =  findViewById(R.id.drawer_layout);
+        drawer = findViewById(R.id.drawer_layout);
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         drawer.addDrawerListener(toggle);
@@ -270,10 +264,10 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-    public static  void updatedStoriesSection() {
-        AsyncTask_RecentStoriesCount getRecentStoriesCount=new AsyncTask_RecentStoriesCount();
+    public static void updatedStoriesSection() {
+        AsyncTask_RecentStoriesCount getRecentStoriesCount = new AsyncTask_RecentStoriesCount();
         getRecentStoriesCount.execute();
-        AsyncTask_SavedStoriesCount  getSavedStoriesCount=new AsyncTask_SavedStoriesCount();
+        AsyncTask_SavedStoriesCount getSavedStoriesCount = new AsyncTask_SavedStoriesCount();
         getSavedStoriesCount.execute();
     }
 
@@ -284,12 +278,12 @@ public class HomeActivity extends AppCompatActivity
     }
 
     private static void getWhatsappMediaMemory() {
-        AsyncTask_WhatsappMediaStorage asyncTask=new AsyncTask_WhatsappMediaStorage();
-        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA);
+        AsyncTask_WhatsappMediaStorage asyncTask = new AsyncTask_WhatsappMediaStorage();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA);
     }
 
     private static void getTotalPhoneMemory() {
-        AsyncTask_InternalStorage asyncTask=new AsyncTask_InternalStorage();
+        AsyncTask_InternalStorage asyncTask = new AsyncTask_InternalStorage();
         asyncTask.execute(Environment.getExternalStorageDirectory().toString());
     }
 
@@ -304,45 +298,45 @@ public class HomeActivity extends AppCompatActivity
             getDocumentsCount();
             getAudioCount();
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
     }
 
     private static void getAudioCount() {
-        AsyncTaskAudio asyncTask=new AsyncTaskAudio();
-        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO);
+        AsyncTaskAudio asyncTask = new AsyncTaskAudio();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_AUDIO);
     }
 
     private static void getDocumentsCount() {
-        AsyncTaskDocuments asyncTask=new AsyncTaskDocuments();
-        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS);
+        AsyncTaskDocuments asyncTask = new AsyncTaskDocuments();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_DOCUMENTS);
     }
 
     private static void getGIFCount() {
-        AsyncTaskGIF asyncTask=new AsyncTaskGIF();
-        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF);
+        AsyncTaskGIF asyncTask = new AsyncTaskGIF();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_GIF);
     }
 
     private static void getVoiceCount() {
-        AsyncTaskVoice asyncTask=new AsyncTaskVoice();
-        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VOICE_NOTES);
+        AsyncTaskVoice asyncTask = new AsyncTaskVoice();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_VOICE_NOTES);
     }
 
     private static void getStickersCount() {
-        AsyncTaskStickers asyncTask=new AsyncTaskStickers();
-        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_STICKERS);
+        AsyncTaskStickers asyncTask = new AsyncTaskStickers();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_STICKERS);
     }
 
     private static void getVideosCount() {
-        AsyncTaskVideos asyncTask=new AsyncTaskVideos();
-        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS);
+        AsyncTaskVideos asyncTask = new AsyncTaskVideos();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_VIDEOS);
     }
 
     private static void getPhotosCount() {
 
-        AsyncTaskPhotos asyncTask=new AsyncTaskPhotos();
-        asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS);
+        AsyncTaskPhotos asyncTask = new AsyncTaskPhotos();
+        asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_PHOTOS);
     }
 
     public void open_Photos(View view) {
@@ -351,33 +345,33 @@ public class HomeActivity extends AppCompatActivity
 //        intent.setDataAndType(uri,"*/*");
 //        startActivity(Intent.createChooser(intent, "Open Whatsapp Photos"));
 
-        Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
-        in.putExtra("title","PHOTOS");
-        in.putExtra("path",Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS);
+        Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
+        in.putExtra("title", "PHOTOS");
+        in.putExtra("path", Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_PHOTOS);
         startActivity(in);
     }
 
     public void open_Videos(View view) {
 
-        Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
-        in.putExtra("title","VIDEOS");
-        in.putExtra("path",Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS);
+        Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
+        in.putExtra("title", "VIDEOS");
+        in.putExtra("path", Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_VIDEOS);
         startActivity(in);
     }
 
     public void open_Stickers(View view) {
 
-        Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
-        in.putExtra("title","STICKERS");
-        in.putExtra("path",Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_STICKERS);
+        Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
+        in.putExtra("title", "STICKERS");
+        in.putExtra("path", Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_STICKERS);
         startActivity(in);
     }
 
     public void open_VoiceNotes(View view) {
 //
-        Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
-        in.putExtra("title","VOICE NOTES");
-        in.putExtra("path",Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VOICE_NOTES);
+        Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
+        in.putExtra("title", "VOICE NOTES");
+        in.putExtra("path", Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_VOICE_NOTES);
         startActivity(in);
 
 //                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
@@ -388,67 +382,67 @@ public class HomeActivity extends AppCompatActivity
 
     public void open_GIF(View view) {
 
-        Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
-        in.putExtra("title","GIF");
-        in.putExtra("path",Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF);
+        Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
+        in.putExtra("title", "GIF");
+        in.putExtra("path", Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_GIF);
         startActivity(in);
     }
 
     public void open_Audio(View view) {
 
-        Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
-        in.putExtra("title","AUDIO");
-        in.putExtra("path",Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO);
+        Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
+        in.putExtra("title", "AUDIO");
+        in.putExtra("path", Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_AUDIO);
         startActivity(in);
     }
 
     public void open_Documents(View view) {
 
-        Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
-        in.putExtra("title","DOCUMENTS");
-        in.putExtra("path",Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS);
+        Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
+        in.putExtra("title", "DOCUMENTS");
+        in.putExtra("path", Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_DOCUMENTS);
         startActivity(in);
     }
 
     public void openFileManager_Videos(View view) {
         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS); // a directory
-        intent.setDataAndType(uri,"*/*");
+        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_VIDEOS); // a directory
+        intent.setDataAndType(uri, "*/*");
         startActivity(Intent.createChooser(intent, "Open Whatsapp Videos"));
     }
 
     public void openFileManager_Stickers(View view) {
         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_STICKERS); // a directory
-        intent.setDataAndType(uri,"*/*");
+        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_STICKERS); // a directory
+        intent.setDataAndType(uri, "*/*");
         startActivity(Intent.createChooser(intent, "Open Whatsapp Stickers"));
     }
 
     public void openFileManager_Voice(View view) {
         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VOICE_NOTES); // a directory
-        intent.setDataAndType(uri,"*/*");
+        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_VOICE_NOTES); // a directory
+        intent.setDataAndType(uri, "*/*");
         startActivity(Intent.createChooser(intent, "Open Whatsapp Voice Notes"));
     }
 
     public void openFileManager_GIF(View view) {
         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF); // a directory
-        intent.setDataAndType(uri,"*/*");
+        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_GIF); // a directory
+        intent.setDataAndType(uri, "*/*");
         startActivity(Intent.createChooser(intent, "Open Whatsapp GIF"));
     }
 
     public void openFileManager_Audio(View view) {
         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO); // a directory
-        intent.setDataAndType(uri,"*/*");
+        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_AUDIO); // a directory
+        intent.setDataAndType(uri, "*/*");
         startActivity(Intent.createChooser(intent, "Open Whatsapp Audio"));
     }
 
     public void openFileManager_Documents(View view) {
         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS); // a directory
-        intent.setDataAndType(uri,"*/*");
+        Uri uri = Uri.parse(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_DOCUMENTS); // a directory
+        intent.setDataAndType(uri, "*/*");
         startActivity(Intent.createChooser(intent, "Open Whatsapp Documents"));
     }
 
@@ -490,8 +484,7 @@ public class HomeActivity extends AppCompatActivity
             ActivityOptionsCompat options = ActivityOptionsCompat.
                     makeSceneTransitionAnimation(this, memory_guage, "insta_transition");
             startActivity(intent, options.toBundle());
-        }
-        else {
+        } else {
             startActivity(intent);
         }
 
@@ -518,7 +511,7 @@ public class HomeActivity extends AppCompatActivity
 
         @Override
         protected Long doInBackground(String... paths) {
-            File file=new File(paths[0]);
+            File file = new File(paths[0]);
             return getFolderCount(file);
         }
 
@@ -527,24 +520,23 @@ public class HomeActivity extends AppCompatActivity
             super.onPostExecute(aLong);
 
 
-                if(!Sent_Photos_Calculated){
-                    AsyncTaskPhotos asyncTask=new AsyncTaskPhotos();
-                    asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_PHOTOS+"/Sent");
-                    Sent_Photos_Calculated=true;
+            if (!Sent_Photos_Calculated) {
+                AsyncTaskPhotos asyncTask = new AsyncTaskPhotos();
+                asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_PHOTOS + "/Sent");
+                Sent_Photos_Calculated = true;
 
-                    photos_count_TV.setTextSize(14);
-                    photos_count_TV.setText(String.valueOf(aLong));
+                photos_count_TV.setTextSize(14);
+                photos_count_TV.setText(String.valueOf(aLong));
+            } else {
+                try {
+                    Long total = Long.valueOf(photos_count_TV.getText().toString()) + aLong;
+                    photos_count_TV.setText(String.valueOf(total - 2));
+                    Sent_Photos_Calculated = false;
+                } catch (NumberFormatException e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+                    e.printStackTrace();
                 }
-                else{
-                    try {
-                        Long total=Long.valueOf(photos_count_TV.getText().toString())+aLong;
-                        photos_count_TV.setText(String.valueOf(total-2));
-                        Sent_Photos_Calculated=false;
-                    } catch (NumberFormatException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
-                        e.printStackTrace();
-                    }
-                }
+            }
         }
     }
 
@@ -559,25 +551,24 @@ public class HomeActivity extends AppCompatActivity
 
         @Override
         protected Long doInBackground(String... paths) {
-            File file=new File(paths[0]);
+            File file = new File(paths[0]);
             return getFolderCount(file);
         }
 
         @Override
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
-            if(!Sent_Videos_Calculated){
-                AsyncTaskVideos asyncTask=new AsyncTaskVideos();
-                asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_VIDEOS+"/Sent");
-                Sent_Videos_Calculated=true;
+            if (!Sent_Videos_Calculated) {
+                AsyncTaskVideos asyncTask = new AsyncTaskVideos();
+                asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_VIDEOS + "/Sent");
+                Sent_Videos_Calculated = true;
 
                 videos_count_TV.setTextSize(14);
                 videos_count_TV.setText(String.valueOf(aLong));
-            }
-            else{
-                Long total=Long.valueOf(videos_count_TV.getText().toString())+aLong;
-                videos_count_TV.setText(String.valueOf(total-2));
-                Sent_Videos_Calculated=false;
+            } else {
+                Long total = Long.valueOf(videos_count_TV.getText().toString()) + aLong;
+                videos_count_TV.setText(String.valueOf(total - 2));
+                Sent_Videos_Calculated = false;
             }
         }
     }
@@ -593,7 +584,7 @@ public class HomeActivity extends AppCompatActivity
 
         @Override
         protected Long doInBackground(String... paths) {
-            File file=new File(paths[0]);
+            File file = new File(paths[0]);
             return getFolderCount(file);
         }
 
@@ -616,25 +607,24 @@ public class HomeActivity extends AppCompatActivity
 
         @Override
         protected Long doInBackground(String... paths) {
-            File file=new File(paths[0]);
+            File file = new File(paths[0]);
             return getFolderCount(file);
         }
 
         @Override
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
-            if(!Sent_GIF_Calculated){
-                AsyncTaskGIF asyncTask=new AsyncTaskGIF();
-                asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_GIF+"/Sent");
-                Sent_GIF_Calculated=true;
+            if (!Sent_GIF_Calculated) {
+                AsyncTaskGIF asyncTask = new AsyncTaskGIF();
+                asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_GIF + "/Sent");
+                Sent_GIF_Calculated = true;
 
                 gif_count_TV.setTextSize(14);
                 gif_count_TV.setText(String.valueOf(aLong));
-            }
-            else{
-                Long total=Long.valueOf(gif_count_TV.getText().toString())+aLong;
-                gif_count_TV.setText(String.valueOf(total-2));
-                Sent_GIF_Calculated=false;
+            } else {
+                Long total = Long.valueOf(gif_count_TV.getText().toString()) + aLong;
+                gif_count_TV.setText(String.valueOf(total - 2));
+                Sent_GIF_Calculated = false;
             }
         }
     }
@@ -650,7 +640,7 @@ public class HomeActivity extends AppCompatActivity
 
         @Override
         protected Long doInBackground(String... paths) {
-            File file=new File(paths[0]);
+            File file = new File(paths[0]);
             return getFolderCount(file);
         }
 
@@ -672,25 +662,24 @@ public class HomeActivity extends AppCompatActivity
 
         @Override
         protected Long doInBackground(String... paths) {
-            File file=new File(paths[0]);
+            File file = new File(paths[0]);
             return getFolderCount(file);
         }
 
         @Override
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
-            if(!Sent_Documents_Calculated){
-                AsyncTaskDocuments asyncTask=new AsyncTaskDocuments();
-                asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_DOCUMENTS+"/Sent");
-                Sent_Documents_Calculated=true;
+            if (!Sent_Documents_Calculated) {
+                AsyncTaskDocuments asyncTask = new AsyncTaskDocuments();
+                asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_DOCUMENTS + "/Sent");
+                Sent_Documents_Calculated = true;
 
                 documents_count_TV.setTextSize(14);
                 documents_count_TV.setText(String.valueOf(aLong));
-            }
-            else{
-                Long total=Long.valueOf(documents_count_TV.getText().toString())+aLong;
-                documents_count_TV.setText(String.valueOf(total-2));
-                Sent_Documents_Calculated=false;
+            } else {
+                Long total = Long.valueOf(documents_count_TV.getText().toString()) + aLong;
+                documents_count_TV.setText(String.valueOf(total - 2));
+                Sent_Documents_Calculated = false;
             }
         }
     }
@@ -705,25 +694,24 @@ public class HomeActivity extends AppCompatActivity
 
         @Override
         protected Long doInBackground(String... paths) {
-            File file=new File(paths[0]);
+            File file = new File(paths[0]);
             return getFolderCount(file);
         }
 
         @Override
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
-            if(!Sent_Audio_Calculated){
-                AsyncTaskAudio asyncTask=new AsyncTaskAudio();
-                asyncTask.execute(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA_AUDIO+"/Sent");
-                Sent_Audio_Calculated=true;
+            if (!Sent_Audio_Calculated) {
+                AsyncTaskAudio asyncTask = new AsyncTaskAudio();
+                asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_AUDIO + "/Sent");
+                Sent_Audio_Calculated = true;
 
                 audio_count_TV.setTextSize(14);
                 audio_count_TV.setText(String.valueOf(aLong));
-            }
-            else{
-                Long total=Long.valueOf(audio_count_TV.getText().toString())+aLong;
-                audio_count_TV.setText(String.valueOf(total-2));
-                Sent_Audio_Calculated=false;
+            } else {
+                Long total = Long.valueOf(audio_count_TV.getText().toString()) + aLong;
+                audio_count_TV.setText(String.valueOf(total - 2));
+                Sent_Audio_Calculated = false;
             }
         }
     }
@@ -738,7 +726,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
 
-                        File file=new File(paths[0]);
+            File file = new File(paths[0]);
             return getFolderSize(file);
 
 //                File path = file;
@@ -756,12 +744,12 @@ public class HomeActivity extends AppCompatActivity
 //            memory_guage.setStartValue(0);
 //          memory_guage.setValue(aLong.intValue());
 
-            int size= (int)KBToMB(aLong);
+            int size = (int) KBToMB(aLong);
             memory_guage.setValue(size);
             total_Media_Size_TV.setText(convertToStringRepresentation(aLong));
-            TOTAL_MEDIA_SIZE=convertToStringRepresentation(aLong);
-            total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE+"/"+TOTAL_STORAGE_SIZE);
-            Log.d("TOTAL_MEDIA_SIZE", "Size: "+size);
+            TOTAL_MEDIA_SIZE = convertToStringRepresentation(aLong);
+            total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + "/" + TOTAL_STORAGE_SIZE);
+            Log.d("TOTAL_MEDIA_SIZE", "Size: " + size);
         }
     }
 
@@ -787,24 +775,22 @@ public class HomeActivity extends AppCompatActivity
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
             memory_guage.setStartValue(0);
-          //memory_guage.setEndValue(aLong.intValue());
+            //memory_guage.setEndValue(aLong.intValue());
 
-            int size= (int)KBToMB(aLong);
+            int size = (int) KBToMB(aLong);
             memory_guage.setEndValue(size);
 
-            TOTAL_STORAGE_SIZE=convertToStringRepresentation(aLong);
-            total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE+"/"+TOTAL_STORAGE_SIZE);
+            TOTAL_STORAGE_SIZE = convertToStringRepresentation(aLong);
+            total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + "/" + TOTAL_STORAGE_SIZE);
 
-            Log.d("TOTAL_STORAGE_SIZE", "Size: "+size);
+            Log.d("TOTAL_STORAGE_SIZE", "Size: " + size);
         }
     }
 
 
+    private static final long MB = 1024L * 1024L;
 
-    private static final long  MB = 1024L * 1024L;
-
-    public static long KBToMB(long KB)
-    {
+    public static long KBToMB(long KB) {
         return KB / MB;
     }
 
@@ -833,27 +819,27 @@ public class HomeActivity extends AppCompatActivity
     }
 
     public static String getReadableSize(long size) {
-        if(size <= 0) return "0";
-        final String[] units = new String[] { "B", "KB", "MB", "GB", "TB" };
-        int digitGroups = (int) (Math.log10(size)/Math.log10(1024));
-        return new DecimalFormat("#,##0.#").format(size/Math.pow(1024, digitGroups))
+        if (size <= 0) return "0";
+        final String[] units = new String[]{"B", "KB", "MB", "GB", "TB"};
+        int digitGroups = (int) (Math.log10(size) / Math.log10(1024));
+        return new DecimalFormat("#,##0.#").format(size / Math.pow(1024, digitGroups))
                 + " " + units[digitGroups];
     }
 
-    public static String convertToStringRepresentation(final long value){
+    public static String convertToStringRepresentation(final long value) {
 
-         long K = 1024;
-         final long M = K * K;
+        long K = 1024;
+        final long M = K * K;
         final long G = M * K;
-         final long T = G * K;
-        final long[] dividers = new long[] { T, G, M, K, 1 };
-        final String[] units = new String[] { "TB", "GB", "MB", "KB", "B" };
-        if(value < 1)
+        final long T = G * K;
+        final long[] dividers = new long[]{T, G, M, K, 1};
+        final String[] units = new String[]{"TB", "GB", "MB", "KB", "B"};
+        if (value < 1)
             return "Empty";
         String result = null;
-        for(int i = 0; i < dividers.length; i++){
+        for (int i = 0; i < dividers.length; i++) {
             final long divider = dividers[i];
-            if(value >= divider){
+            if (value >= divider) {
                 result = format(value, divider, units[i]);
                 break;
             }
@@ -863,7 +849,7 @@ public class HomeActivity extends AppCompatActivity
 
     private static String format(final long value,
                                  final long divider,
-                                 final String unit){
+                                 final String unit) {
         final double result =
                 divider > 1 ? (double) value / (double) divider : (double) value;
         return new DecimalFormat("#,##0.#").format(result) + " " + unit;
@@ -874,13 +860,11 @@ public class HomeActivity extends AppCompatActivity
         File[] files;
 
 
-        if (!dir.exists())
-        {
+        if (!dir.exists()) {
             count = 0;
-        }
-        else{
+        } else {
             files = dir.listFiles();
-            count=0;
+            count = 0;
             if (files != null) {
                 for (File file : files) {
 
@@ -895,19 +879,16 @@ public class HomeActivity extends AppCompatActivity
         long size = 0;
 
 
-        if(dir.exists())
-        {
+        if (dir.exists()) {
             for (File file : dir.listFiles()) {
                 if (file.isFile()) {
-                   // System.out.println(file.getName() + " " + file.length());
+                    // System.out.println(file.getName() + " " + file.length());
                     size += file.length();
-                }
-                else
+                } else
                     size += getFolderSize(file);
             }
-        }
-        else{
-            size=0;
+        } else {
+            size = 0;
 
         }
 
@@ -916,16 +897,15 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-
     private static void getSavedStoriesCount() {
         File[] files;
-        File parentDir = new File(Environment.getExternalStorageDirectory().toString()+SAVED_FILES_LOCATION);
+        File parentDir = new File(Environment.getExternalStorageDirectory().toString() + SAVED_FILES_LOCATION);
 
         if (!parentDir.exists())
             parentDir.mkdirs();
         files = parentDir.listFiles();
 
-        int count=0;
+        int count = 0;
         if (files != null) {
             for (File file : files) {
 
@@ -936,18 +916,16 @@ public class HomeActivity extends AppCompatActivity
         }
 
 
-        if(count==0)
-        {
+        if (count == 0) {
             savedStoriesCount.setTextSize(12);
             savedStoriesCount.setText("No status found");
-        }else
-        {
+        } else {
             savedStoriesCount.setTextSize(25);
-            savedStoriesCount.setText(count+"");
+            savedStoriesCount.setText(count + "");
         }
     }
 
-    public static void setMargins (View view, int left, int top, int right, int bottom) {
+    public static void setMargins(View view, int left, int top, int right, int bottom) {
         if (view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams p = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
             p.setMargins(left, top, right, bottom);
@@ -965,8 +943,8 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
 
-          getRecentStoriesCount();
-          return null;
+            getRecentStoriesCount();
+            return null;
 
         }
 
@@ -977,6 +955,7 @@ public class HomeActivity extends AppCompatActivity
 
         }
     }
+
     private static class AsyncTask_SavedStoriesCount extends AsyncTask<String, String, Long> {
         @Override
         protected void onPreExecute() {
@@ -1003,8 +982,8 @@ public class HomeActivity extends AppCompatActivity
 
     private static void getRecentStoriesCount() {
 
-        File[] files=null;
-        File parentDir = new File(Environment.getExternalStorageDirectory().toString()+WHATSAPP_STATUSES_LOCATION);
+        File[] files = null;
+        File parentDir = new File(Environment.getExternalStorageDirectory().toString() + WHATSAPP_STATUSES_LOCATION);
 
         if (!parentDir.exists())
             parentDir.mkdirs();
@@ -1012,7 +991,7 @@ public class HomeActivity extends AppCompatActivity
 
         files = parentDir.listFiles();
 
-        int count=0;
+        int count = 0;
         if (files != null) {
             for (File file : files) {
 
@@ -1022,21 +1001,18 @@ public class HomeActivity extends AppCompatActivity
 
         }
 
-        if(count>30)
-        {
+        if (count > 30) {
 
 
             try {
                 recentStoriesCount.setTextSize(25);
-                recentStoriesCount.setText(count-5+"+");
+                recentStoriesCount.setText(count - 5 + "+");
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        }
-        else if(count!=0)
-        {
+        } else if (count != 0) {
             recentStoriesCount.setTextSize(25);
-            recentStoriesCount.setText(count+"+");
+            recentStoriesCount.setText(count + "+");
 
             //fix this error
 
@@ -1050,9 +1026,7 @@ public class HomeActivity extends AppCompatActivity
 //            at android.view.View.requestLayout(View.java:23380)
 //            at android.view.View.requestLayout(View.java:23380)
 
-        }
-        else if(count==0)
-        {
+        } else if (count == 0) {
             recentStoriesCount.setTextSize(12);
             recentStoriesCount.setText("No recent Stories");
         }
@@ -1064,16 +1038,13 @@ public class HomeActivity extends AppCompatActivity
 
     @Override
     public void onBackPressed() {
-        DrawerLayout drawer =  findViewById(R.id.drawer_layout);
+        DrawerLayout drawer = findViewById(R.id.drawer_layout);
         if (drawer.isDrawerOpen(GravityCompat.START)) {
             drawer.closeDrawer(GravityCompat.START);
         } else {
-            if(!isBackPressed)
-            {
-                isBackPressed=true;
-            }
-            else
-            {
+            if (!isBackPressed) {
+                isBackPressed = true;
+            } else {
                 System.exit(0);
             }
         }
@@ -1082,8 +1053,8 @@ public class HomeActivity extends AppCompatActivity
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-         getMenuInflater().inflate(R.menu.menu_action_bar,menu);
-         return true;
+        getMenuInflater().inflate(R.menu.menu_action_bar, menu);
+        return true;
     }
 
 
@@ -1091,12 +1062,12 @@ public class HomeActivity extends AppCompatActivity
     public boolean onOptionsItemSelected(MenuItem item) {
 
         int id = item.getItemId();
-        switch(id){
+        switch (id) {
 
             case R.id.share_actionbar:
                 shareApp();
                 break;
-                }
+        }
         return super.onOptionsItemSelected(item);
     }
 
@@ -1113,22 +1084,19 @@ public class HomeActivity extends AppCompatActivity
             new FinestWebView.Builder(this).show(Constants.CRADO_PRIVACY_POLICY_URL);
 
 
-        }
-        else
-            if (id == R.id.nav_myfiles) {
+        } else if (id == R.id.nav_myfiles) {
 
-                try {
-                    Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
-                    in.putExtra("title","MY FILES");
-                    in.putExtra("path",Constants.ROOT_DIRECTORY);
-                    startActivity(in);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-        else if(id == R.id.nav_settings){
-                Intent in=new Intent(HomeActivity.this,Settings.class);
+            try {
+                Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
+                in.putExtra("title", "MY FILES");
+                in.putExtra("path", Constants.ROOT_DIRECTORY);
                 startActivity(in);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else if (id == R.id.nav_settings) {
+            Intent in = new Intent(HomeActivity.this, Settings.class);
+            startActivity(in);
         }
 //
 //        else if(id == R.id.nav_send_mail){
@@ -1136,15 +1104,14 @@ public class HomeActivity extends AppCompatActivity
 //
 //        }
 
-        DrawerLayout drawer =  findViewById(R.id.drawer_layout);
+        DrawerLayout drawer = findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);
         return true;
     }
 
 
-
-    public void onRecentStories(View v){
-        pressedButtonId =1;
+    public void onRecentStories(View v) {
+        pressedButtonId = 1;
         requestStoragePermission();
 
 //        Intent i = new Intent(this, Dp_Editor.class);
@@ -1153,28 +1120,24 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-    public void onSavedStories(View v){
-        pressedButtonId =2;
+    public void onSavedStories(View v) {
+        pressedButtonId = 2;
         requestStoragePermission();
 
 
     }
 
 
-
-
-    public void onHowItWorks(View v){
+    public void onHowItWorks(View v) {
         goToHelp();
     }
 
 
+    private void goToRecentStoriesTab() {
 
-    private void goToRecentStoriesTab(){
 
-
-            FilesData.scrapWhatsAppFiles();
-            FilesData.setRecentOrSaved("recent");
-
+        FilesData.scrapWhatsAppFiles();
+        FilesData.setRecentOrSaved("recent");
 
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -1182,51 +1145,42 @@ public class HomeActivity extends AppCompatActivity
             ActivityOptionsCompat options = ActivityOptionsCompat.
                     makeSceneTransitionAnimation(this, recent_stories_head, "header");
             startActivity(intent, options.toBundle());
-        }else{
+        } else {
             Intent i = new Intent(HomeActivity.this, WhatsappStories.class);
             startActivity(i);
         }
 
 
-
     }
 
 
+    private void goToSavedStoriesTab() {
 
-    private void goToSavedStoriesTab(){
 
+        FilesData.scrapSavedFiles();
+        FilesData.setRecentOrSaved("saved");
 
-            FilesData.scrapSavedFiles();
-            FilesData.setRecentOrSaved("saved");
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-
-                Intent intent = new Intent(this, WhatsappStories.class);
-                ActivityOptionsCompat options = ActivityOptionsCompat.
-                        makeSceneTransitionAnimation(this, saved_stories_head, "header");
-                startActivity(intent, options.toBundle());
-            }else
-            {
-                            Intent i = new Intent(HomeActivity.this, WhatsappStories.class);
+            Intent intent = new Intent(this, WhatsappStories.class);
+            ActivityOptionsCompat options = ActivityOptionsCompat.
+                    makeSceneTransitionAnimation(this, saved_stories_head, "header");
+            startActivity(intent, options.toBundle());
+        } else {
+            Intent i = new Intent(HomeActivity.this, WhatsappStories.class);
             startActivity(i);
-            }
-
-
-
-
-
-
+        }
 
 
     }
 
 
-    private void goToHelp(){
+    private void goToHelp() {
 
-        Intent i = new Intent(this,HelpActivity.class);
+        Intent i = new Intent(this, HelpActivity.class);
         startActivity(i);
 
-  }
+    }
 
 
     private void shareApp() {
@@ -1234,48 +1188,45 @@ public class HomeActivity extends AppCompatActivity
         Intent sendIntent = new Intent();
         sendIntent.setAction(Intent.ACTION_SEND);
         sendIntent.putExtra(Intent.EXTRA_TEXT,
-                "https://play.google.com/store/apps/details?id="+getApplicationContext().getPackageName());
+                "https://play.google.com/store/apps/details?id=" + getApplicationContext().getPackageName());
 //        sendIntent.putExtra(Intent.EXTRA_TEXT,
 //                "Not yet published");
         sendIntent.setType("text/plain");
-        startActivity(Intent.createChooser(sendIntent,getString(R.string.share_using)));
-
-
+        startActivity(Intent.createChooser(sendIntent, getString(R.string.share_using)));
 
 
     }
-
 
 
     private void requestStoragePermission() {
 
 
         if (Build.VERSION.SDK_INT >= 23) {
-        final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE,Manifest.permission.WRITE_EXTERNAL_STORAGE};
+            final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
-        if (ContextCompat.checkSelfPermission(this,
-                Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, permissions, 123);
-        }else{
+            if (ContextCompat.checkSelfPermission(this,
+                    Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, permissions, 123);
+            } else {
 
-            if(pressedButtonId ==1){
+                if (pressedButtonId == 1) {
 
-                goToRecentStoriesTab();
+                    goToRecentStoriesTab();
 
-            }else if(pressedButtonId ==2){
+                } else if (pressedButtonId == 2) {
 
-                goToSavedStoriesTab();
+                    goToSavedStoriesTab();
+
+                }
 
             }
+        } else {
 
-        }
-        }else{
-
-            if(pressedButtonId ==1){
+            if (pressedButtonId == 1) {
 
                 goToRecentStoriesTab();
 
-            }else if(pressedButtonId ==2){
+            } else if (pressedButtonId == 2) {
 
                 goToSavedStoriesTab();
 
@@ -1285,9 +1236,6 @@ public class HomeActivity extends AppCompatActivity
         }
 
     }
-
-
-
 
 
     @Override
@@ -1295,31 +1243,30 @@ public class HomeActivity extends AppCompatActivity
 
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        if(requestCode == 123){
+        if (requestCode == 123) {
 
 
             if (grantResults.length != 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
 
-                if(pressedButtonId ==1){
+                if (pressedButtonId == 1) {
 
                     goToRecentStoriesTab();
 
-                }else if(pressedButtonId ==2){
+                } else if (pressedButtonId == 2) {
 
                     goToSavedStoriesTab();
                 }
 
-            }else{
+            } else {
 
-                Toast.makeText(this,getString(R.string.if_not_permitted),Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.if_not_permitted), Toast.LENGTH_SHORT).show();
 
             }
         }
     }
 
 
-
-    public void askForRating(){
+    public void askForRating() {
 
         Uri uri = Uri.parse("market://details?id=" + getPackageName());
         Intent goToMarket = new Intent(Intent.ACTION_VIEW, uri);
@@ -1331,41 +1278,39 @@ public class HomeActivity extends AppCompatActivity
             startActivity(goToMarket);
         } catch (ActivityNotFoundException e) {
             startActivity(new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://play.google.com/store/apps/details?id="+getApplicationContext().getPackageName())));
+                    Uri.parse("https://play.google.com/store/apps/details?id=" + getApplicationContext().getPackageName())));
         }
-
 
 
     }
 
 
+    public void showAbout() {
 
-    public void showAbout(){
 
-
-        Intent i = new Intent(this,AboutActivity.class);
+        Intent i = new Intent(this, AboutActivity.class);
         startActivity(i);
 
 
     }
 
 
-    public boolean shouldItShowRateUs(){
+    public boolean shouldItShowRateUs() {
 
-       SharedPreferences sharedPref = getApplicationContext().getSharedPreferences("itissaved", Context.MODE_PRIVATE);
-        int openedTimes = sharedPref.getInt("opennumber",5);
-        boolean rated = sharedPref.getBoolean("israted",false);
+        SharedPreferences sharedPref = getApplicationContext().getSharedPreferences("itissaved", Context.MODE_PRIVATE);
+        int openedTimes = sharedPref.getInt("opennumber", 5);
+        boolean rated = sharedPref.getBoolean("israted", false);
         openedTimes++;
         SharedPreferences.Editor editor = sharedPref.edit();
-        editor.putInt("opennumber",openedTimes);
+        editor.putInt("opennumber", openedTimes);
         editor.apply();
 
 
-        return ((!rated && (openedTimes%5) == 0));
+        return ((!rated && (openedTimes % 5) == 0));
 
     }
 
-    public void showRateUsDialog(){
+    public void showRateUsDialog() {
 
         final Dialog rateUsDialog = new Dialog(this);
         LayoutInflater inflater = this.getLayoutInflater();
@@ -1373,7 +1318,7 @@ public class HomeActivity extends AppCompatActivity
         rateUsDialog.setContentView(view);
         rateUsDialog.setCanceledOnTouchOutside(false);
         Window w = rateUsDialog.getWindow();
-        if(w != null)
+        if (w != null)
             w.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
 
 
@@ -1384,7 +1329,7 @@ public class HomeActivity extends AppCompatActivity
             @Override
             public void onClick(View v) {
                 rateUsDialog.dismiss();
-                if(cc.isChecked()){
+                if (cc.isChecked()) {
                     neverAskForRatingAgain();
 
                 }
@@ -1413,34 +1358,30 @@ public class HomeActivity extends AppCompatActivity
         rateUsDialog.show();
 
 
+    }
+
+
+    private void sendUsMail() {
+
+
+        Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts(
+                "mailto", "sundeep0412@gmail.com", null));
+        emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Rado-Whatsapp Toolkit {your subject}");
+        startActivity(Intent.createChooser(emailIntent, null));
+
 
     }
 
 
-     private void sendUsMail(){
+    private void neverAskForRatingAgain() {
+
+        SharedPreferences sharedPref = getApplicationContext().getSharedPreferences("itissaved", Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putBoolean("israted", true);
+        editor.apply();
 
 
-         Intent emailIntent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts(
-                 "mailto", "sundeep0412@gmail.com", null));
-         emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Rado-Whatsapp Toolkit {your subject}");
-         startActivity(Intent.createChooser(emailIntent, null));
-
-
-
-     }
-
-
-
-
-     private void neverAskForRatingAgain(){
-
-         SharedPreferences sharedPref = getApplicationContext().getSharedPreferences("itissaved", Context.MODE_PRIVATE);
-         SharedPreferences.Editor editor = sharedPref.edit();
-         editor.putBoolean("israted",true);
-         editor.apply();
-
-
-     }
+    }
 
 
     public void openDrawer(View view) {
@@ -1459,15 +1400,15 @@ public class HomeActivity extends AppCompatActivity
 //            startActivity(intent, options.toBundle());
 //        }else
 //        {
-            Intent i = new Intent(this, Video_Trimmer.class);
-            startActivity(i);
+        Intent i = new Intent(this, Video_Trimmer.class);
+        startActivity(i);
 //        }
     }
 
     public void openMyFiles(View view) {
-        Intent in=new Intent(HomeActivity.this,ViewFiles_GridView.class);
-        in.putExtra("title","MY FILES");
-        in.putExtra("path",Constants.ROOT_DIRECTORY);
+        Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
+        in.putExtra("title", "MY FILES");
+        in.putExtra("path", Constants.ROOT_DIRECTORY);
         startActivity(in);
     }
 }

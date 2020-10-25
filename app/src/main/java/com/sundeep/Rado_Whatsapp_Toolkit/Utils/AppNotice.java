@@ -6,9 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.view.Gravity;
 import android.view.View;
@@ -20,7 +18,6 @@ import android.widget.TextView;
 
 import com.ebanx.swipebtn.OnStateChangeListener;
 import com.ebanx.swipebtn.SwipeButton;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.MemoryManager.Memory_Manager;
@@ -29,27 +26,25 @@ import java.util.List;
 
 public class AppNotice {
 
-    Typeface customFont,customFont_B,customFont_M,customFont_R;
-    TextView image_card,head,message,ok_btn,cancel_btn;
+    Typeface customFont, customFont_B, customFont_M, customFont_R;
+    TextView image_card, head, message, ok_btn, cancel_btn;
     RelativeLayout rootLayout;
     Dialog dialog;
-    boolean isCancelable=true;
+    boolean isCancelable = true;
     SwipeButton swipe_to_delete;
     Context context;
 
     String approachingClass;
     Activity approachingActivity;
 
-     boolean result=false;
+    boolean result = false;
 
 
+    public AppNotice(Context context) {
 
+        this.context = context;
 
-    public  AppNotice(Context context){
-
-        this.context=context;
-
-        dialog= new Dialog(context);
+        dialog = new Dialog(context);
         dialog.setContentView(R.layout.app_notice);
         //dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
 
@@ -57,26 +52,26 @@ public class AppNotice {
 //        WindowManager.LayoutParams lp = dialog.getWindow().getAttributes();
 //        lp.dimAmount = 7f;
 
-       // dialog.getWindow().setDimAmount(52345452);
+        // dialog.getWindow().setDimAmount(52345452);
 
 
-        rootLayout=dialog.findViewById(R.id.rootLayout);
-        image_card=dialog.findViewById(R.id.image_card);
+        rootLayout = dialog.findViewById(R.id.rootLayout);
+        image_card = dialog.findViewById(R.id.image_card);
         image_card.setVisibility(View.GONE);
-        head=dialog.findViewById(R.id.head);
+        head = dialog.findViewById(R.id.head);
         head.setVisibility(View.GONE);
-        message=dialog.findViewById(R.id.message);
+        message = dialog.findViewById(R.id.message);
         message.setVisibility(View.GONE);
-        ok_btn=dialog.findViewById(R.id.ok_btn);
+        ok_btn = dialog.findViewById(R.id.ok_btn);
         ok_btn.setVisibility(View.GONE);
-        swipe_to_delete=dialog.findViewById(R.id.swipe_to_delete);
+        swipe_to_delete = dialog.findViewById(R.id.swipe_to_delete);
         swipe_to_delete.setVisibility(View.GONE);
-        cancel_btn=dialog.findViewById(R.id.cancel_btn);
+        cancel_btn = dialog.findViewById(R.id.cancel_btn);
 
-        customFont = Typeface.createFromAsset(context.getAssets(),  "fonts/GOTHICB.TTF");
+        customFont = Typeface.createFromAsset(context.getAssets(), "fonts/GOTHICB.TTF");
         customFont_B = Typeface.createFromAsset(context.getAssets(), "fonts/googlesans_bold.ttf");
-        customFont_M= Typeface.createFromAsset(context.getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_R= Typeface.createFromAsset(context.getAssets(), "fonts/googlesans_regular.ttf");
+        customFont_M = Typeface.createFromAsset(context.getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_R = Typeface.createFromAsset(context.getAssets(), "fonts/googlesans_regular.ttf");
 
 
         head.setTypeface(customFont_M);
@@ -124,12 +119,12 @@ public class AppNotice {
         try {
             dialog.show();
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             e.printStackTrace();
         }
     }
 
-    public void setGravityBottomHorizontal(){
+    public void setGravityBottomHorizontal() {
         Window window = dialog.getWindow();
         WindowManager.LayoutParams param = window.getAttributes();
         param.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
@@ -137,7 +132,7 @@ public class AppNotice {
         window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
     }
 
-    public void setGravityCenter(){
+    public void setGravityCenter() {
         Window window = dialog.getWindow();
         WindowManager.LayoutParams param = window.getAttributes();
         param.gravity = Gravity.CENTER_VERTICAL | Gravity.CENTER_HORIZONTAL;
@@ -145,7 +140,7 @@ public class AppNotice {
         window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
     }
 
-    public void showSuccessPopup(String title,String message){
+    public void showSuccessPopup(String title, String message) {
 
         image_card.setVisibility(View.VISIBLE);
         image_card.setBackgroundResource(R.drawable.app_notice_success);
@@ -169,17 +164,17 @@ public class AppNotice {
 
     }
 
-    public void setCancelable(boolean isCancelable){
-        this.isCancelable=isCancelable;
+    public void setCancelable(boolean isCancelable) {
+        this.isCancelable = isCancelable;
 
-            dialog.setCancelable(isCancelable);
+        dialog.setCancelable(isCancelable);
 
     }
 
-    public boolean showToast(){
+    public boolean showToast() {
 
 
-         result=false;
+        result = false;
 
         image_card.setVisibility(View.GONE);
         head.setText("Alert");
@@ -189,13 +184,12 @@ public class AppNotice {
         //setMargins(rootLayout,0,0,0,0);
 
 
-
-       ok_btn.setOnClickListener(new View.OnClickListener() {
+        ok_btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 dialog.dismiss();
 
-                result=true;
+                result = true;
             }
         });
 
@@ -205,11 +199,10 @@ public class AppNotice {
     }
 
 
-    public void askForConfirmationToDelete(Activity activity, String approachingClass)
-    {
+    public void askForConfirmationToDelete(Activity activity, String approachingClass) {
 
-        this.approachingClass=approachingClass;
-        this.approachingActivity=activity;
+        this.approachingClass = approachingClass;
+        this.approachingActivity = activity;
 
         image_card.setVisibility(View.VISIBLE);
         image_card.setBackgroundResource(R.drawable.swipte_to_delete_warning_icon);
@@ -222,19 +215,18 @@ public class AppNotice {
         swipe_to_delete.setOnStateChangeListener(new OnStateChangeListener() {
             @Override
             public void onStateChange(boolean active) {
-                if(active){
+                if (active) {
                     System.out.println("DLETE");
 
-                    if(Constants.isAuthenticationRequiredToDeleteFiles){
-                        PhoneAuthenticationHelper phoneAuthenticationHelper=new PhoneAuthenticationHelper(activity,approachingClass);
+                    if (Constants.isAuthenticationRequiredToDeleteFiles) {
+                        PhoneAuthenticationHelper phoneAuthenticationHelper = new PhoneAuthenticationHelper(activity, approachingClass);
                         phoneAuthenticationHelper.authenticate();
-                    }else{
-                        ((Memory_Manager)activity).deleteRequestedFiles();
+                    } else {
+                        ((Memory_Manager) activity).deleteRequestedFiles();
                     }
 
                     dialog.dismiss();
-                }
-                else {
+                } else {
                     System.out.println("NO DLETE");
                     dialog.dismiss();
                 }
@@ -244,11 +236,10 @@ public class AppNotice {
         dialog.show();
     }
 
-    public void askForConfirmationToChangeSettings(Activity activity, String approachingClass)
-    {
+    public void askForConfirmationToChangeSettings(Activity activity, String approachingClass) {
 
-        this.approachingClass=approachingClass;
-        this.approachingActivity=activity;
+        this.approachingClass = approachingClass;
+        this.approachingActivity = activity;
 
         cancel_btn.setVisibility(View.GONE);
 
@@ -264,19 +255,18 @@ public class AppNotice {
         swipe_to_delete.setOnStateChangeListener(new OnStateChangeListener() {
             @Override
             public void onStateChange(boolean active) {
-                if(active){
+                if (active) {
                     System.out.println("DLETE");
 
-                    if(Constants.isAuthenticationRequiredToDeleteFiles){
-                        PhoneAuthenticationHelper phoneAuthenticationHelper=new PhoneAuthenticationHelper(activity,approachingClass);
+                    if (Constants.isAuthenticationRequiredToDeleteFiles) {
+                        PhoneAuthenticationHelper phoneAuthenticationHelper = new PhoneAuthenticationHelper(activity, approachingClass);
                         phoneAuthenticationHelper.authenticate();
-                    }else{
-                        ((Memory_Manager)activity).deleteRequestedFiles();
+                    } else {
+                        ((Memory_Manager) activity).deleteRequestedFiles();
                     }
 
                     dialog.dismiss();
-                }
-                else {
+                } else {
                     System.out.println("NO DLETE");
                     dialog.dismiss();
                 }
@@ -286,7 +276,7 @@ public class AppNotice {
         dialog.show();
     }
 
-    public void showUnfollowedNotice(Activity activity,String username,String realName){
+    public void showUnfollowedNotice(Activity activity, String username, String realName) {
 
 
         image_card.setVisibility(View.VISIBLE);
@@ -294,13 +284,12 @@ public class AppNotice {
         head.setVisibility(View.VISIBLE);
         head.setText("This Account is Private");
         message.setVisibility(View.VISIBLE);
-         message.setText("Follow "+realName+" ("+username+") "+"account to see their photos and videos.");
+        message.setText("Follow " + realName + " (" + username + ") " + "account to see their photos and videos.");
         ok_btn.setVisibility(View.VISIBLE);
         ok_btn.setText("Follow");
         cancel_btn.setVisibility(View.GONE);
 
         //setMargins(rootLayout,0,0,0,0);
-
 
 
         ok_btn.setOnClickListener(new View.OnClickListener() {

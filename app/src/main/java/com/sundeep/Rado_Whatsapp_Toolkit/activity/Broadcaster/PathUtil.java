@@ -1,42 +1,29 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
-import android.annotation.SuppressLint;
-import android.annotation.TargetApi;
-import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.Context;
-import android.content.Intent;
 import android.database.Cursor;
-import android.database.DatabaseUtils;
-import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
-import android.util.Log;
-import android.webkit.MimeTypeMap;
 import android.widget.Toast;
 
-import androidx.loader.content.CursorLoader;
-
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.File;
-import java.io.FileFilter;
 import java.io.FileOutputStream;
 import java.io.InputStream;
-import java.net.URISyntaxException;
-import java.text.DecimalFormat;
 
 public class PathUtil {
 
-    private PathUtil() {} //private constructor to enforce Singleton pattern
+    private PathUtil() {
+    } //private constructor to enforce Singleton pattern
 
 
     public static File getFileFromUri(final Context context, final Uri uri) throws Exception {
@@ -104,7 +91,7 @@ public class PathUtil {
                      * @details google drive document data. - acc , docId.
                      * */
 
-                   // return saveFileIntoExternalStorageByUri(context, uri);
+                    // return saveFileIntoExternalStorageByUri(context, uri);
 
 
                 } // MediaStore (and general)
@@ -194,7 +181,7 @@ public class PathUtil {
     }
 
 
-    public static File makeEmptyFileIntoExternalStorageWithTitle(File rootDir,String title) {
+    public static File makeEmptyFileIntoExternalStorageWithTitle(File rootDir, String title) {
         String root = rootDir.getAbsolutePath();
         return new File(root, title);
     }
@@ -231,20 +218,20 @@ public class PathUtil {
 //    }
 
 
-    public static File saveFileIntoExternalStorageByUri(File directory,Context context, Uri uri) throws Exception {
+    public static File saveFileIntoExternalStorageByUri(File directory, Context context, Uri uri) throws Exception {
         InputStream inputStream = context.getContentResolver().openInputStream(uri);
         int originalSize = inputStream.available();
 
         BufferedInputStream bis = null;
         BufferedOutputStream bos = null;
         String fileName = getFileName(context, uri);
-        File file = makeEmptyFileIntoExternalStorageWithTitle(directory,fileName);
+        File file = makeEmptyFileIntoExternalStorageWithTitle(directory, fileName);
         bis = new BufferedInputStream(inputStream);
         bos = new BufferedOutputStream(new FileOutputStream(
                 file, false));
 
         byte[] buf;
-        try{
+        try {
 
             buf = new byte[originalSize];
             bis.read(buf);
@@ -255,15 +242,13 @@ public class PathUtil {
             bos.flush();
             bos.close();
             bis.close();
-        }
-        catch (Exception e){
+        } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
-            Toast.makeText(context,"Failed to save.\nLarge file size!",Toast.LENGTH_LONG).show();
+            Toast.makeText(context, "Failed to save.\nLarge file size!", Toast.LENGTH_LONG).show();
             e.printStackTrace();
 
             System.out.println("FILE NOT SAVED");
         }
-
 
 
         return file;

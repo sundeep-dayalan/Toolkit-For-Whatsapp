@@ -23,34 +23,32 @@ public class FreeHandCropAdjustView extends View {
     //drawing path
     private Path drawPath;
     //drawing and canvas paint
-    private Paint drawPaint, canvasPaint,alphaPaint,mergePaint;
+    private Paint drawPaint, canvasPaint, alphaPaint, mergePaint;
     //initial color
     private int paintColor = 0xFF660000;
     //canvas
-    private Canvas drawCanvas,colorCanvas,viewCanvas,finalCanvas;
+    private Canvas drawCanvas, colorCanvas, viewCanvas, finalCanvas;
     //canvas bitmap
-    private Bitmap canvasBitmap,viewBitmap,finalBitmap;
+    private Bitmap canvasBitmap, viewBitmap, finalBitmap;
 
     public static Bitmap backgroundBitmap;
     //brush sizes
     private float brushSize, lastBrushSize;
     //erase flag
-    private boolean erase=false;
+    private boolean erase = false;
 
     private boolean isFirstTime = false;
 
     public static Bitmap backgroundOverlay;
 
-//    private int sizeOfMagnifier = 150;
+    //    private int sizeOfMagnifier = 150;
     private Paint paint1;
     private BitmapShader shader;
     private PointF zoomPos;
     private Matrix matrix;
 
 
-
-
-    public FreeHandCropAdjustView(Context context){
+    public FreeHandCropAdjustView(Context context) {
         super(context);
         //setBackgroundColor(Color.CYAN);
 //        customFunction();
@@ -59,8 +57,8 @@ public class FreeHandCropAdjustView extends View {
         init();
     }
 
-    public FreeHandCropAdjustView(Context context, AttributeSet attributeSet){
-        super(context,attributeSet);
+    public FreeHandCropAdjustView(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
         //setBackgroundColor(Color.CYAN);
 //        customFunction();
         setupDrawing();
@@ -69,7 +67,7 @@ public class FreeHandCropAdjustView extends View {
 
 
     //setup drawing
-    private void setupDrawing(){
+    private void setupDrawing() {
 
         //prepare for drawing and setup paint stroke properties
         brushSize = 50;
@@ -86,22 +84,22 @@ public class FreeHandCropAdjustView extends View {
         //canvasPaint.setColor(Color.GREEN);
     }
 
-    private void init(){
-        backgroundBitmap=Bitmap.createBitmap(FreeHandCropActivity.publicBitmap.getWidth(),FreeHandCropActivity.publicBitmap.getHeight(), Bitmap.Config.ARGB_8888);
+    private void init() {
+        backgroundBitmap = Bitmap.createBitmap(FreeHandCropActivity.publicBitmap.getWidth(), FreeHandCropActivity.publicBitmap.getHeight(), Bitmap.Config.ARGB_8888);
         colorCanvas = new Canvas(backgroundBitmap);
         colorCanvas.drawColor(Color.GREEN);
-         alphaPaint=new Paint();
+        alphaPaint = new Paint();
         alphaPaint.setAlpha(100);
         alphaPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        canvasBitmap=(FreeHandCropActivity.publicBitmap);
-        colorCanvas.drawBitmap(canvasBitmap,0,0,alphaPaint);
-        mergePaint=new Paint();
+        canvasBitmap = (FreeHandCropActivity.publicBitmap);
+        colorCanvas.drawBitmap(canvasBitmap, 0, 0, alphaPaint);
+        mergePaint = new Paint();
         mergePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_OVER));
-        viewBitmap=Bitmap.createBitmap(FreeHandCropActivity.fullBitmap.getWidth(),FreeHandCropActivity.fullBitmap.getHeight(), Bitmap.Config.ARGB_8888);
-        finalBitmap=Bitmap.createBitmap(FreeHandCropActivity.fullBitmap.getWidth(),FreeHandCropActivity.fullBitmap.getHeight(), Bitmap.Config.ARGB_8888);
-        finalCanvas=new Canvas(finalBitmap);
-        viewCanvas=new Canvas(viewBitmap);
-        viewCanvas.drawBitmap(FreeHandCropActivity.fullBitmap,0,0,new Paint());
+        viewBitmap = Bitmap.createBitmap(FreeHandCropActivity.fullBitmap.getWidth(), FreeHandCropActivity.fullBitmap.getHeight(), Bitmap.Config.ARGB_8888);
+        finalBitmap = Bitmap.createBitmap(FreeHandCropActivity.fullBitmap.getWidth(), FreeHandCropActivity.fullBitmap.getHeight(), Bitmap.Config.ARGB_8888);
+        finalCanvas = new Canvas(finalBitmap);
+        viewCanvas = new Canvas(viewBitmap);
+        viewCanvas.drawBitmap(FreeHandCropActivity.fullBitmap, 0, 0, new Paint());
 //        viewCanvas.drawBitmap(canvasBitmap,0,0,mergePaint);
 
         zoomPos = new PointF(0, 0);
@@ -114,7 +112,7 @@ public class FreeHandCropAdjustView extends View {
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
 //        canvasBitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        canvasBitmap=(FreeHandCropActivity.publicBitmap);
+        canvasBitmap = (FreeHandCropActivity.publicBitmap);
 //        Bitmap canvasBackGroundBitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
 //        canvasBackGroundBitmap = getResizedBitmap(BitmapFactory.decodeResource(getResources(), R.drawable.aa),h,w);
         //      drawCanvas = new Canvas(canvasBackGroundBitmap);
@@ -122,7 +120,7 @@ public class FreeHandCropAdjustView extends View {
 //        setBackgroundDrawable(new BitmapDrawable(canvasBackGroundBitmap));
 
 //        drawCanvas = new Canvas(canvasBitmap);
-        drawCanvas=new Canvas(canvasBitmap);
+        drawCanvas = new Canvas(canvasBitmap);
     }
 
     public static Bitmap getResizedBitmap(Bitmap bm, int newHeight, int newWidth) {
@@ -144,24 +142,21 @@ public class FreeHandCropAdjustView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
 
-        if(((FreeHandCropAdjust)getContext()).isAdd){
+        if (((FreeHandCropAdjust) getContext()).isAdd) {
             setErase(false);
-        }else{
+        } else {
             setErase(true);
         }
 
         colorCanvas.drawColor(Color.BLUE);
 //        canvasBitmap=(FreeHandCropActivity.publicBitmap);
-        colorCanvas.drawBitmap(canvasBitmap,0,0,alphaPaint);
+        colorCanvas.drawBitmap(canvasBitmap, 0, 0, alphaPaint);
 //        Canvas alphaCanvas=new Canvas();
 //        alphaCanvas.drawBitmap(backgroundBitmap, 0, 0, canvasPaint);
-        finalCanvas.drawBitmap(viewBitmap,FreeHandCropActivity.bitmapLeftAdjustTemp,FreeHandCropActivity.bitmapTopAdjustTemp,canvasPaint);
-        finalCanvas.drawBitmap(backgroundBitmap,0,0,canvasPaint);
-        canvas.drawBitmap(viewBitmap, FreeHandCropActivity.bitmapLeftAdjustTemp,FreeHandCropActivity.bitmapTopAdjustTemp, canvasPaint);
+        finalCanvas.drawBitmap(viewBitmap, FreeHandCropActivity.bitmapLeftAdjustTemp, FreeHandCropActivity.bitmapTopAdjustTemp, canvasPaint);
+        finalCanvas.drawBitmap(backgroundBitmap, 0, 0, canvasPaint);
+        canvas.drawBitmap(viewBitmap, FreeHandCropActivity.bitmapLeftAdjustTemp, FreeHandCropActivity.bitmapTopAdjustTemp, canvasPaint);
         canvas.drawBitmap(backgroundBitmap, 0, 0, canvasPaint);
-
-
-
 
 
         canvas.drawPath(drawPath, drawPaint);
@@ -173,7 +168,7 @@ public class FreeHandCropAdjustView extends View {
         float touchX = event.getX();
         float touchY = event.getY();
         //respond to down, move and up events
-        if(!((FreeHandCropAdjust)getContext()).isZoom){
+        if (!((FreeHandCropAdjust) getContext()).isZoom) {
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:
                     drawPath.moveTo(touchX, touchY);
@@ -200,44 +195,42 @@ public class FreeHandCropAdjustView extends View {
     }
 
 
-
-
-
     //update color
-    public void setColor(String newColor){
+    public void setColor(String newColor) {
         invalidate();
         paintColor = Color.parseColor(newColor);
         drawPaint.setColor(paintColor);
     }
 
     //set brush size
-    public void setBrushSize(float newSize){
+    public void setBrushSize(float newSize) {
         float pixelAmount = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
                 newSize, getResources().getDisplayMetrics());
-        brushSize=pixelAmount;
+        brushSize = pixelAmount;
         drawPaint.setStrokeWidth(brushSize);
     }
 
     //get and set last brush size
-    public void setLastBrushSize(float lastSize){
-        lastBrushSize=lastSize;
+    public void setLastBrushSize(float lastSize) {
+        lastBrushSize = lastSize;
     }
-    public float getLastBrushSize(){
+
+    public float getLastBrushSize() {
         return lastBrushSize;
     }
 
     //set erase true or false
-    public void setErase(boolean isErase){
-        erase=isErase;
-        if(erase) {
+    public void setErase(boolean isErase) {
+        erase = isErase;
+        if (erase) {
             drawPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        }else {
+        } else {
             drawPaint.setXfermode(null);
         }
     }
 
     //start new drawing
-    public void startNew(){
+    public void startNew() {
         drawCanvas.drawColor(0, PorterDuff.Mode.CLEAR);
         invalidate();
     }

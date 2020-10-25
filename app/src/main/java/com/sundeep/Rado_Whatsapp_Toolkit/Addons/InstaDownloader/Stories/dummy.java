@@ -39,7 +39,7 @@ import com.google.android.material.navigation.NavigationView;
 import com.google.gson.Gson;
 import com.snatik.storage.Storage;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.localpojo.DrawerMenuPojo;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.dummy_NotificationPublisher;
 import com.sundeep.Rado_Whatsapp_Toolkit.Encryption.RadoFileEncryption;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
@@ -370,21 +370,9 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
     public void setIntentAlarm(View view) {
 
-//        Intent i = new Intent(AlarmClock.ACTION_SET_ALARM);
-//        i.putExtra(AlarmClock.EXTRA_SKIP_UI, true);
-//        i.putExtra(AlarmClock.EXTRA_HOUR, 20);
-//        i.putExtra(AlarmClock.EXTRA_MINUTES, 25);
-//        i.putExtra(AlarmClock.EXTRA_MESSAGE, "Good Morning");
-//        startActivity(i);
-
-
         ArrayList<Integer> days = new ArrayList<>();
-        //days.add("Sun");
         days.add(Calendar.WEDNESDAY);
-       // days.add(Calendar.THURSDAY);
-       // days.add(3);
-
-
+        // days.add(Calendar.THURSDAY);
         Intent i = new Intent(AlarmClock.ACTION_SET_ALARM);
         i.putExtra(AlarmClock.EXTRA_DAYS, days);
         //i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -392,11 +380,20 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         i.putExtra(AlarmClock.EXTRA_HOUR, 18);
         i.putExtra(AlarmClock.EXTRA_MINUTES, 25);
         //i.putExtra(AlarmClock.EXTRA_RINGTONE, true);
-       // i.putExtra(AlarmClock.EXTRA_IS_PM, false);
+        // i.putExtra(AlarmClock.EXTRA_IS_PM, false);
         //i.putExtra(AlarmClock.EXTRA_DAYS, days);
 
         i.putExtra(AlarmClock.EXTRA_MESSAGE, "Crado - Good Morning");
-        startActivity(i);
+
+
+        if(i.resolveActivity(getPackageManager()) !=null){
+            Toast.makeText(getApplicationContext(),"Starting Activity",Toast.LENGTH_SHORT).show();
+            startActivity(i);
+
+        }
+        else{
+            Toast.makeText(getApplicationContext(),"No relevent apps found",Toast.LENGTH_SHORT).show();
+        }
     }
 
     public void errorHandlerCheck(View view) {
@@ -404,7 +401,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
             ArrayList<String> dummy = null;
             dummy.get(5);
         } catch (Exception e) {
-             CrashReport.convertAndWriteExceptionToCrashReport(e,this);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             e.printStackTrace();
         }
 

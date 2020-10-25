@@ -70,6 +70,7 @@ public class MatrixAnimator {
             lastEnd = end;
         }
     }
+
     private static class SafeListener implements ValueAnimator.AnimatorUpdateListener {
 
         private WeakReference<ValueAnimator.AnimatorUpdateListener> wrapped;

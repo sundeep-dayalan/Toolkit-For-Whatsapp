@@ -10,17 +10,17 @@ import com.sundeep.Rado_Whatsapp_Toolkit.activity.HomeActivity;
 
 public class ActivityTransitionStyle {
 
-    public void animateAndMakeTransition(Context fromActivity,Class toActivity){
+    public void animateAndMakeTransition(Context fromActivity, Class toActivity) {
 
 
         try {
             fromActivity.startActivity(new Intent(fromActivity, toActivity));
             Animatoo.animateSlideRight(fromActivity);
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,fromActivity);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, fromActivity);
             e.printStackTrace();
-          Intent in=new Intent(fromActivity,toActivity);
-          fromActivity.startActivity(in);
+            Intent in = new Intent(fromActivity, toActivity);
+            fromActivity.startActivity(in);
         }
 
 

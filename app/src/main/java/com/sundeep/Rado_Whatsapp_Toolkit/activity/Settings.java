@@ -26,7 +26,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.AppNotice;
@@ -142,7 +142,7 @@ public class Settings extends AppCompatActivity {
 
 
             } catch (IOException | JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -161,7 +161,7 @@ public class Settings extends AppCompatActivity {
                 });
 
             } catch (IOException | JSONException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -217,7 +217,7 @@ public class Settings extends AppCompatActivity {
                     try {
                         updateMemoryManagerAuthSettings();
                     } catch (IOException | JSONException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
                 }
@@ -248,7 +248,7 @@ public class Settings extends AppCompatActivity {
                     try {
                         updateMyFilesAuthSettings();
                     } catch (IOException | JSONException e) {
-                        CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                     }
                 }
@@ -345,14 +345,14 @@ public class Settings extends AppCompatActivity {
                         try {
                             updateMyFilesAuthSettings();
                         } catch (IOException | JSONException e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                             e.printStackTrace();
                         }
                     } else if (currentAskForConfirmationKey.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)) {
                         try {
                             updateMemoryManagerAuthSettings();
                         } catch (IOException | JSONException e) {
-                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                             e.printStackTrace();
                         }
                     }
@@ -469,7 +469,7 @@ public class Settings extends AppCompatActivity {
 
             Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
         }
@@ -488,7 +488,7 @@ public class Settings extends AppCompatActivity {
             deleteRecursive(new File(Constants.STICKERS_DIRECTORY_PATH));
             Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
         }
@@ -512,7 +512,7 @@ public class Settings extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
         }
@@ -532,7 +532,7 @@ public class Settings extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
         }
@@ -574,7 +574,7 @@ public class Settings extends AppCompatActivity {
                 });
 
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
 
@@ -590,7 +590,7 @@ public class Settings extends AppCompatActivity {
             try {
                 restart();
             } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
             }
         }
@@ -611,8 +611,7 @@ public class Settings extends AppCompatActivity {
         System.exit(0);
     }
 
-    private AlertDialog AskOption()
-    {
+    private AlertDialog AskOption() {
         AlertDialog myQuittingDialogBox = new AlertDialog.Builder(this)
                 // set message, title, and icon
                 .setTitle("Reset Toolkit")

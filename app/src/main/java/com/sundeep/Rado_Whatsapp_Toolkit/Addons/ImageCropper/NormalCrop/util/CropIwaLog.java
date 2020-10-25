@@ -12,7 +12,7 @@ public class CropIwaLog {
 
     private static boolean LOG_ON = true;
 
-    public static void d(String formatStr, Object ...args) {
+    public static void d(String formatStr, Object... args) {
         if (LOG_ON) {
             Log.d(LOG_TAG, String.format(formatStr, args));
         }

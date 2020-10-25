@@ -10,8 +10,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.net.Uri;
-import android.os.Handler;
 import android.os.IBinder;
 import android.widget.Toast;
 
@@ -19,12 +17,8 @@ import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Insta_Downloader;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.dummy;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
-import java.io.File;
 import java.util.Calendar;
 import java.util.List;
 
@@ -33,11 +27,9 @@ public class dummy_service_notification extends IntentService {
     public static final String NOTIFICATION_CHANNEL_ID = "10001";
 
 
-
     PendingIntent pendingIntent;
     AlarmManager alarmManager;
     Intent alarmIntent;
-
 
 
     public dummy_service_notification() {
@@ -54,14 +46,14 @@ public class dummy_service_notification extends IntentService {
         return Service.START_STICKY;
     }
 
-    private void YourTask(){
+    private void YourTask() {
 
         System.out.println("Service Called");
 
 
         startForeground(200, getNotification("Broadcaster helper"));
         AutoUpdateDataInBackground();
-       // displayNotification("Success");
+        // displayNotification("Success");
 //        final Handler handler = new Handler();
 //        handler.postDelayed(new Runnable() {
 //            @Override
@@ -93,12 +85,11 @@ public class dummy_service_notification extends IntentService {
         //AutoUpdateDataInBackground();
 
 
-
-        Context ctx=this;
+        Context ctx = this;
         // call api in background
 
         // send push notification
-     //  System.out.println("Showing Notification");
+        //  System.out.println("Showing Notification");
 //        try {
 //            getNotification("Background Notification");
 //        }catch (Exception e)
@@ -108,7 +99,7 @@ public class dummy_service_notification extends IntentService {
 //
 //
 //        try {
-          //  Context ctx=this; // or you can replace **'this'** with your **ActivityName.this**
+        //  Context ctx=this; // or you can replace **'this'** with your **ActivityName.this**
 //            try {
 ////                Intent i = ctx.getPackageManager().getLaunchIntentForPackage("com.sundeep.Rado_Whatsapp_Toolkit");
 ////                ctx.startActivity(i);
@@ -125,11 +116,11 @@ public class dummy_service_notification extends IntentService {
 
 
         final ClipboardManager clipboard = (ClipboardManager) this.getSystemService(Context.CLIPBOARD_SERVICE);
-        clipboard.addPrimaryClipChangedListener( new ClipboardManager.OnPrimaryClipChangedListener() {
+        clipboard.addPrimaryClipChangedListener(new ClipboardManager.OnPrimaryClipChangedListener() {
             public void onPrimaryClipChanged() {
                 String a = clipboard.getText().toString();
                 System.out.println("Opening InstaDownloader");
-                Toast.makeText(getBaseContext(),"Opening InstaDownloader",Toast.LENGTH_LONG).show();
+                Toast.makeText(getBaseContext(), "Opening InstaDownloader", Toast.LENGTH_LONG).show();
 //                Context ctx=getBaseContext();
 //                Intent i = ctx.getPackageManager().getLaunchIntentForPackage("com.instagram.android");
 //                ctx.startActivity(i);
@@ -163,8 +154,7 @@ public class dummy_service_notification extends IntentService {
         });
 
 
-
-       // System.out.println("Showing Notification");
+        // System.out.println("Showing Notification");
 
         //etc...
     }
@@ -176,11 +166,11 @@ public class dummy_service_notification extends IntentService {
         pendingIntent = PendingIntent.getBroadcast(dummy_service_notification.this, 0, alarmIntent, 0);
         alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
 
-        long interval =  5 * 1000;
+        long interval = 5 * 1000;
 
         // Repeating on every 15 minutes interval
 
-                Calendar calendar = Calendar.getInstance();
+        Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(System.currentTimeMillis());
         calendar.set(Calendar.HOUR_OF_DAY, 0);
         calendar.set(Calendar.MINUTE, 13);
@@ -190,16 +180,15 @@ public class dummy_service_notification extends IntentService {
 
     }
 
-    public void setAlarm(){
+    public void setAlarm() {
 
         final Calendar time = Calendar.getInstance();
         time.set(Calendar.MINUTE, 19);
-        time.set(Calendar.HOUR_OF_DAY,12);
-        System.out.println("Alarm set for: "+time.getTimeInMillis());
+        time.set(Calendar.HOUR_OF_DAY, 12);
+        System.out.println("Alarm set for: " + time.getTimeInMillis());
         alarmManager.setTime(time.getTimeInMillis());
 
     }
-
 
 
     private boolean isIntentAvailable(Context ctx, Intent intent) {
@@ -220,8 +209,8 @@ public class dummy_service_notification extends IntentService {
         YourTask();
     }
 
-    public    void displayNotification(String content) {
-       String NOTIFICATION_CHANNEL_ID = "10001";
+    public void displayNotification(String content) {
+        String NOTIFICATION_CHANNEL_ID = "10001";
         String default_notification_channel_id = "default";
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, default_notification_channel_id);
@@ -245,6 +234,6 @@ public class dummy_service_notification extends IntentService {
         builder.setAutoCancel(true);
         builder.setChannelId(NOTIFICATION_CHANNEL_ID);
 
-        return  builder.build();
+        return builder.build();
     }
 }

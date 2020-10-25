@@ -23,7 +23,7 @@ import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.utils.JSON_Engine;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.CrashReport;
@@ -46,16 +46,16 @@ import static android.app.Activity.RESULT_OK;
 
 public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment {
 
-    public static String PACK_NAME="";
-    public static String CREATOR_NAME="";
+    public static String PACK_NAME = "";
+    public static String CREATOR_NAME = "";
     LinearLayout root_LL;
-    TextView error_CreatorName,error_PackName,head_TV;
-    EditText packName,creatorName;
-    Typeface customFont_B,customFont_L;
+    TextView error_CreatorName, error_PackName, head_TV;
+    EditText packName, creatorName;
+    Typeface customFont_B, customFont_L;
     private static final int PICK_REQUEST = 53;
-    public  static  ArrayList <String> availableStickerPacks=new ArrayList<>();
-//    public static String FILE_LOCATION=Environment.getExternalStorageDirectory()+"/Rado/.temp/StickerData/";
-    public static String FILE_LOCATION= Constants.STICKERS_DATABASE_FILE_LOCATION;
+    public static ArrayList<String> availableStickerPacks = new ArrayList<>();
+    //    public static String FILE_LOCATION=Environment.getExternalStorageDirectory()+"/Rado/.temp/StickerData/";
+    public static String FILE_LOCATION = Constants.STICKERS_DATABASE_FILE_LOCATION;
     Context context;
     Button btnCreate;
 
@@ -67,9 +67,9 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
     @Override
     public void onDismiss(DialogInterface dialog) {
         super.onDismiss(dialog);
-       // Toast.makeText(getContext(),"Closed",Toast.LENGTH_SHORT).show();
-       // StickerPackListActivity.create_pack_btn.setVisibility(View.VISIBLE);
-        ((StickerPackListActivity)context).create_pack_btn.setVisibility(View.VISIBLE);
+        // Toast.makeText(getContext(),"Closed",Toast.LENGTH_SHORT).show();
+        // StickerPackListActivity.create_pack_btn.setVisibility(View.VISIBLE);
+        ((StickerPackListActivity) context).create_pack_btn.setVisibility(View.VISIBLE);
         packName.setText("");
         creatorName.setText("");
     }
@@ -79,18 +79,18 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
                              Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.sg_createnew_bottom_sheet, container, false);
 
-         View layoutOutView=v;
-        context=getContext();
-        root_LL=v.findViewById(R.id.root_LL);
+        View layoutOutView = v;
+        context = getContext();
+        root_LL = v.findViewById(R.id.root_LL);
         //v.setAlpha(0);
 
         customFont_B = Typeface.createFromAsset(getContext().getAssets(), "fonts/GOTHICB.TTF");
-        customFont_L= Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
-        head_TV=v.findViewById(R.id.head_TV);
+        customFont_L = Typeface.createFromAsset(getContext().getAssets(), "fonts/googlesans_medium.ttf");
+        head_TV = v.findViewById(R.id.head_TV);
         head_TV.setTypeface(customFont_B);
-        packName=v.findViewById(R.id.pack_Name_ET);
-        creatorName=v.findViewById(R.id.creator_Name_ET);
-        String defaultAuthor="by "+Constants.COMPANY_NAME;
+        packName = v.findViewById(R.id.pack_Name_ET);
+        creatorName = v.findViewById(R.id.creator_Name_ET);
+        String defaultAuthor = "by " + Constants.COMPANY_NAME;
         creatorName.setText(defaultAuthor);
         packName.setTypeface(customFont_L);
         creatorName.setTypeface(customFont_L);
@@ -99,16 +99,14 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
 //        asyncTask.execute();
 
 
-
-        btnCreate =  v.findViewById(R.id.btn_create);
+        btnCreate = v.findViewById(R.id.btn_create);
         btnCreate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-              //  startActivity(new Intent(getActivity(),YourActivity.class));
-                if(valid_PackName(layoutOutView) && valid_CreatorName(layoutOutView))
-                {
-                    PACK_NAME=packName.getText().toString().trim();
-                    CREATOR_NAME=creatorName.getText().toString().trim();
+                //  startActivity(new Intent(getActivity(),YourActivity.class));
+                if (valid_PackName(layoutOutView) && valid_CreatorName(layoutOutView)) {
+                    PACK_NAME = packName.getText().toString().trim();
+                    CREATOR_NAME = creatorName.getText().toString().trim();
                     btnCreate.setVisibility(View.GONE);
                     //Toast.makeText(getContext(),"Done",Toast.LENGTH_SHORT).show();
 //                    Intent intent = new Intent();
@@ -127,8 +125,8 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
     }
 
     private boolean valid_PackName(View v) {
-        boolean result=false;
-        error_PackName=v.findViewById(R.id.error_PackName);
+        boolean result = false;
+        error_PackName = v.findViewById(R.id.error_PackName);
 
         Pattern pattern = Pattern.compile("[a-zA-Z0-9 ]*");
 
@@ -137,27 +135,24 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
         Matcher packNameMatcher = pattern.matcher(packName_str);
         Matcher creatorNameMatcher = pattern.matcher(creatorName_str);
 
-        if(TextUtils.isEmpty(packName_str))
-        {
+        if (TextUtils.isEmpty(packName_str)) {
             error_PackName.setVisibility(View.VISIBLE);
             error_PackName.setText("Pack Name could not be empty");
-            result=false;
-        }else if(!packNameMatcher.matches())
-        {
+            result = false;
+        } else if (!packNameMatcher.matches()) {
             error_PackName.setVisibility(View.VISIBLE);
             error_PackName.setText("Invalid Pack Name");
-            result=false;
-        }
-        else{
+            result = false;
+        } else {
             error_PackName.setVisibility(View.INVISIBLE);
-            result=true;
+            result = true;
         }
         return result;
     }
 
     private boolean valid_CreatorName(View v) {
-        boolean result=false;
-        error_CreatorName=v.findViewById(R.id.error_CreatorName);
+        boolean result = false;
+        error_CreatorName = v.findViewById(R.id.error_CreatorName);
 
         Pattern pattern = Pattern.compile("[a-zA-Z0-9 ]*");
 
@@ -166,20 +161,17 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
         Matcher packNameMatcher = pattern.matcher(packName_str);
         Matcher creatorNameMatcher = pattern.matcher(creatorName_str);
 
-        if(TextUtils.isEmpty(creatorName_str))
-        {
+        if (TextUtils.isEmpty(creatorName_str)) {
             error_CreatorName.setVisibility(View.VISIBLE);
             error_CreatorName.setText("Creator Name could not be empty");
-            result=false;
-        }else if( !creatorNameMatcher.matches())
-        {
+            result = false;
+        } else if (!creatorNameMatcher.matches()) {
             error_CreatorName.setVisibility(View.VISIBLE);
             error_CreatorName.setText("Invalid Creator Name");
-            result=false;
-        }
-        else{
+            result = false;
+        } else {
             error_CreatorName.setVisibility(View.INVISIBLE);
-            result=true;
+            result = true;
         }
         return result;
     }
@@ -188,7 +180,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        Log.d("CALLED", "result code "+requestCode);
+        Log.d("CALLED", "result code " + requestCode);
         if (resultCode == RESULT_OK) {
 
             Log.d("IMAGE_PICK_SUCCESS", "result");
@@ -203,75 +195,74 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
 //                    }
 
                     Uri uri = data.getData();
-                    Intent in=new Intent(getContext(),EditMode.class);   //took from photo editor
+                    Intent in = new Intent(getContext(), EditMode.class);   //took from photo editor
                     //in.putExtra("URI", getImageUri(getContext(),photo).toString());
-                 //   in.setData(getImageUri(getContext(),photo));
+                    //   in.setData(getImageUri(getContext(),photo));
                     in.setData(uri);
                     startActivity(in);
                     Log.d("IMAGE_SET_SUCCESS", "success");
                     break;
             }
-        }else {
+        } else {
             Log.d("IMAGE_PICK_FAILURE", "result");
             btnCreate.setVisibility(View.VISIBLE);
         }
     }
 
     public static class AsyncTask_getPackNames extends AsyncTask<String, String, JSONObject> {
-    @Override
-    protected void onPreExecute() {
-        super.onPreExecute();
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
 
-    }
+        }
 
-    @Override
-    protected JSONObject doInBackground(String... paths) {
+        @Override
+        protected JSONObject doInBackground(String... paths) {
 
-        JSONObject obj=null ;
-        try {
-            System.out.println("EXECUTING :"+JSON_Engine.getJsonFile_Availability());
+            JSONObject obj = null;
+            try {
+                System.out.println("EXECUTING :" + JSON_Engine.getJsonFile_Availability());
 //
-       //     JSON_Engine.createJsonFile("pack1","PACK1","SUNNY","1","file.png");
-         //   JSON_Engine.updateImageVersion("pack1");
-           // obj=new JSONObject(loadJSONFromAsset());
-      //      JSON_Engine.addStickerPack("pack2","PACK2","RAT","1","smile.png");
+                //     JSON_Engine.createJsonFile("pack1","PACK1","SUNNY","1","file.png");
+                //   JSON_Engine.updateImageVersion("pack1");
+                // obj=new JSONObject(loadJSONFromAsset());
+                //      JSON_Engine.addStickerPack("pack2","PACK2","RAT","1","smile.png");
 
-         //   JSON_Engine.deleteStickerPack("pack2");
-           // System.out.println("DELETE STATUS :"+JSON_Engine.deleteSticker("pack1","file8.png"));
-           // System.out.println("ADD STATUS :"+JSON_Engine.addSticker("pack1","file80.png"));
+                //   JSON_Engine.deleteStickerPack("pack2");
+                // System.out.println("DELETE STATUS :"+JSON_Engine.deleteSticker("pack1","file8.png"));
+                // System.out.println("ADD STATUS :"+JSON_Engine.addSticker("pack1","file80.png"));
 
-        } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
-            e.printStackTrace();
-            System.out.println("ERROR :"+"error in fetching file data");
-        }
-        return obj;
-    }
-
-    @Override
-    protected void onPostExecute(JSONObject resultObj) {
-        super.onPostExecute(resultObj);
-
-        try {
-          //  availableStickerPacks=getAvailableStickerPacks(resultObj);
-          //  System.out.println("DATA :"+availableStickerPacks);
-          //  System.out.println("DONE :");
-        } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
-            e.printStackTrace();
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+                e.printStackTrace();
+                System.out.println("ERROR :" + "error in fetching file data");
+            }
+            return obj;
         }
 
+        @Override
+        protected void onPostExecute(JSONObject resultObj) {
+            super.onPostExecute(resultObj);
+
+            try {
+                //  availableStickerPacks=getAvailableStickerPacks(resultObj);
+                //  System.out.println("DATA :"+availableStickerPacks);
+                //  System.out.println("DONE :");
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+                e.printStackTrace();
+            }
+
+        }
     }
-}
 
     public static ArrayList<String> getAvailableStickerPacks(JSONObject resultObj) throws JSONException {
-        ArrayList <String> availableStickerPacks=new ArrayList<>();
+        ArrayList<String> availableStickerPacks = new ArrayList<>();
 
-        int available_Packs_Count=resultObj.getJSONArray("sticker_packs").length();
-        JSONArray Packs_arr_obj= resultObj.getJSONArray("sticker_packs");
-        System.out.println("OBJ :"+resultObj.toString());
-        for(int i=0;i<available_Packs_Count;i++)
-        {
+        int available_Packs_Count = resultObj.getJSONArray("sticker_packs").length();
+        JSONArray Packs_arr_obj = resultObj.getJSONArray("sticker_packs");
+        System.out.println("OBJ :" + resultObj.toString());
+        for (int i = 0; i < available_Packs_Count; i++) {
             JSONObject arr = Packs_arr_obj.getJSONObject(i);
             availableStickerPacks.add(arr.getString("image_data_version"));
 
@@ -279,7 +270,6 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
 
         return availableStickerPacks;
     }
-
 
 
     public Uri getImageUri(Context inContext, Bitmap inImage) {
@@ -291,7 +281,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
 
     public static String loadJSONFromAsset() {
         String json = null;
-        File  file=new File(FILE_LOCATION+"contents.json");
+        File file = new File(FILE_LOCATION + "contents.json");
         try {
             InputStream contentsInputStream = new FileInputStream(file);
             InputStream is = contentsInputStream;
@@ -307,7 +297,6 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
         }
         return json;
     }
-
 
 
 }

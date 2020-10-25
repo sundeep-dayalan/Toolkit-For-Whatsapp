@@ -36,6 +36,7 @@ public abstract class AbstractDataProvider {
         public abstract void setPinned(boolean pinned);
 
         public abstract boolean isPinned();
+
         public abstract Uri getImageUri();
     }
 

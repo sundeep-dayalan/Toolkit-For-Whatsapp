@@ -31,7 +31,7 @@ import androidx.annotation.AnyRes;
 import androidx.annotation.NonNull;
 
 import com.sundeep.Rado_Whatsapp_Toolkit.Addons.ImageCropper.NormalCrop.sample.App;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_Slider_Adapter;
@@ -52,42 +52,41 @@ public class ExampleDataProvider extends AbstractDataProvider {
     private List<ConcreteData> mData;
     private ConcreteData mLastRemovedData;
     private int mLastRemovedPosition = -1;
-    public ArrayList<JSONObject> sourceJsonArray=new ArrayList<>();
+    public ArrayList<JSONObject> sourceJsonArray = new ArrayList<>();
     String mBroadcastId;
-    public static int itemsCount=0;
+    public static int itemsCount = 0;
 
-    public static JSONObject wholeBroadcasterData=new JSONObject();
+    public static JSONObject wholeBroadcasterData = new JSONObject();
 
     public ExampleDataProvider(String broadcastId) {
 
         mData = new LinkedList<>();
-        System.out.println("Broadcast Id:"+broadcastId);
-        mBroadcastId=broadcastId;
+        System.out.println("Broadcast Id:" + broadcastId);
+        mBroadcastId = broadcastId;
 
 
 //        GetDataFromJson getDataFromJson=new GetDataFromJson();
 //        getDataFromJson.execute();
 
         try {
-            wholeBroadcasterData=Broadcaster_JSON.getBroadcastDetailsObject(mBroadcastId);  //also used in backupBTM Fragment
+            wholeBroadcasterData = Broadcaster_JSON.getBroadcastDetailsObject(mBroadcastId);  //also used in backupBTM Fragment
 
-            JSONArray arr=new JSONArray();
-            arr=wholeBroadcasterData.getJSONArray("localFilePaths");
+            JSONArray arr = new JSONArray();
+            arr = wholeBroadcasterData.getJSONArray("localFilePaths");
 
-            if(arr!=null){
-                int jsonArrayLength=arr.length();
-                for(int i=0;i<jsonArrayLength;i++){
+            if (arr != null) {
+                int jsonArrayLength = arr.length();
+                for (int i = 0; i < jsonArrayLength; i++) {
                     sourceJsonArray.add((JSONObject) arr.get(i));
                 }
             }
 
-            itemsCount=sourceJsonArray.size();
+            itemsCount = sourceJsonArray.size();
             // sourceJsonArray = Broadcaster_JSON.getLocalFilesDetailsArrayList(mBroadcastId);
         } catch (JSONException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }
-
 
 
         setSourceJsonArrayToList();
@@ -106,14 +105,14 @@ public class ExampleDataProvider extends AbstractDataProvider {
         protected Long doInBackground(String... paths) {
 
             try {
-                wholeBroadcasterData=Broadcaster_JSON.getBroadcastDetailsObject(mBroadcastId);
+                wholeBroadcasterData = Broadcaster_JSON.getBroadcastDetailsObject(mBroadcastId);
 
-                JSONArray arr=new JSONArray();
-                arr=wholeBroadcasterData.getJSONArray("localFilePaths");
+                JSONArray arr = new JSONArray();
+                arr = wholeBroadcasterData.getJSONArray("localFilePaths");
 
-                if(arr!=null){
-                    int jsonArrayLength=arr.length();
-                    for(int i=0;i<jsonArrayLength;i++){
+                if (arr != null) {
+                    int jsonArrayLength = arr.length();
+                    for (int i = 0; i < jsonArrayLength; i++) {
                         sourceJsonArray.add((JSONObject) arr.get(i));
                     }
                 }
@@ -170,13 +169,15 @@ public class ExampleDataProvider extends AbstractDataProvider {
             return -1;
         }
     }
-@Override
+
+    @Override
     public ArrayList<JSONObject> getSourceJsonArray() {
         return this.sourceJsonArray;
     }
-@Override
-    public void setSourceJsonArray(ArrayList<JSONObject> sourceJsonArray){
-        this.sourceJsonArray=sourceJsonArray;
+
+    @Override
+    public void setSourceJsonArray(ArrayList<JSONObject> sourceJsonArray) {
+        this.sourceJsonArray = sourceJsonArray;
 //        setSourceJsonArrayToList();
     }
 
@@ -191,8 +192,8 @@ public class ExampleDataProvider extends AbstractDataProvider {
         mData.add(toPosition, item);
         mLastRemovedPosition = -1;
 
-            JSONObject object=sourceJsonArray.remove(fromPosition);
-            sourceJsonArray.add(toPosition,object);
+        JSONObject object = sourceJsonArray.remove(fromPosition);
+        sourceJsonArray.add(toPosition, object);
 //            sourceJsonArray.put(toPosition,object);
     }
 
@@ -232,10 +233,10 @@ public class ExampleDataProvider extends AbstractDataProvider {
         private boolean mPinned;
         private final int mId;
 
-        ConcreteData(Uri uri,String caption,int id) {
+        ConcreteData(Uri uri, String caption, int id) {
             mUri = uri;
             mCaption = caption;
-            mId=id;
+            mId = id;
         }
 
         private static String makeText(long id, String text) {
@@ -279,32 +280,32 @@ public class ExampleDataProvider extends AbstractDataProvider {
         }
 
         @Override
-        public Uri getImageUri(){
+        public Uri getImageUri() {
             return mUri;
         }
     }
 
-    void initJsonArray(){
-        JSONArray array=new JSONArray();
+    void initJsonArray() {
+        JSONArray array = new JSONArray();
         File sdCard = Environment.getExternalStorageDirectory();
-        String rootFolder=Environment.getExternalStorageDirectory().getAbsolutePath()+"/Pictures";
+        String rootFolder = Environment.getExternalStorageDirectory().getAbsolutePath() + "/Pictures";
 //        File sdCard = new File(rootFolder);
         File parDir = new File(sdCard, "Pictures");
 //        File dir=new File(parDir,"Screenshots");
-        int i=0;
+        int i = 0;
         for (File f : parDir.listFiles()) {
             if (f.isFile()) {
 //                Uri uri;
-                String caption="Index"+i;
+                String caption = "Index" + i;
                 String name = f.getName();
-                String filePath =rootFolder+"/"+name;
+                String filePath = rootFolder + "/" + name;
 //                System.out.println("Corrupt:"+filePath);
 //                uri=Uri.fromFile(new File(filePath));
 //                mData.add(new ConcreteData(uri,caption,i));
-                JSONObject object=new JSONObject();
+                JSONObject object = new JSONObject();
                 try {
-                    object.put("path",filePath);
-                    object.put("caption",caption);
+                    object.put("path", filePath);
+                    object.put("caption", caption);
                     array.put(object);
                 } catch (JSONException e) {
                     e.printStackTrace();
@@ -324,46 +325,46 @@ public class ExampleDataProvider extends AbstractDataProvider {
         return Uri.parse(path);
     }
 
-    void setSourceJsonArrayToList(){
+    void setSourceJsonArrayToList() {
 
         mData.clear();
-        if(sourceJsonArray!=null){
-            for(int i=0;i<sourceJsonArray.size();i++){
+        if (sourceJsonArray != null) {
+            for (int i = 0; i < sourceJsonArray.size(); i++) {
 //            String filePath= null;
 
                 System.out.println("Inside For loop123");
-                String mimeType=new String();
-                Uri uri=null;
-                String caption=new String();
-                String filePath=new String();
-                boolean isTextMessage=false;
+                String mimeType = new String();
+                Uri uri = null;
+                String caption = new String();
+                String filePath = new String();
+                boolean isTextMessage = false;
 
                 try {
                     //System.out.println("Inside try 1");
-                    JSONObject object=sourceJsonArray.get(i);
-                    filePath = (String)object.get("path");
-                    caption=(String)object.get("caption");
+                    JSONObject object = sourceJsonArray.get(i);
+                    filePath = (String) object.get("path");
+                    caption = (String) object.get("caption");
                     //System.out.println("Inside try 2");
 
                     //new code snippet TEXT MESSAGE INTEGRATION
 
 
-                    if(TextUtils.isEmpty(filePath.trim())){
+                    if (TextUtils.isEmpty(filePath.trim())) {
 
                         //uri= Uri.parse("android.resource://" + App.getAppContext().getPackageName() + "/" + R.drawable.message_icon);
-                        uri=Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE_PATH));
-                        isTextMessage=true;
+                        uri = Uri.fromFile(new File(Constants.BROADCASTER_MESSAGE_ICON_FILE_PATH));
+                        isTextMessage = true;
 
 
-                    }else{
-                        uri=Uri.fromFile(new File(filePath));
+                    } else {
+                        uri = Uri.fromFile(new File(filePath));
                     }
 
                     //new code snippet TEXT MESSAGE INTEGRATION
 
 
-                   // System.out.println("Inside try 3:"+uri);
-                    mimeType= Broadcaster_Slider_Adapter.getMimeType(App.getAppContext(),uri);
+                    // System.out.println("Inside try 3:"+uri);
+                    mimeType = Broadcaster_Slider_Adapter.getMimeType(App.getAppContext(), uri);
 
 //                    if(isTextMessage){
 //                        mimeType="jpg";
@@ -371,101 +372,98 @@ public class ExampleDataProvider extends AbstractDataProvider {
                     //System.out.println("Inside try 4"+mimeType);
                 } catch (JSONException e) {
                     e.printStackTrace();
-                }catch(Exception e){
+                } catch (Exception e) {
                     e.printStackTrace();
                 }
 
 
-
-                    if(mimeType.equals("jpg") || mimeType.equals("jpeg") || mimeType.equals("gif") ||
-                            mimeType.equals("png") || mimeType.equals("webp")){
-                       // System.out.println("Inside jpg");
-                        //do nothing
+                if (mimeType.equals("jpg") || mimeType.equals("jpeg") || mimeType.equals("gif") ||
+                        mimeType.equals("png") || mimeType.equals("webp")) {
+                    // System.out.println("Inside jpg");
+                    //do nothing
 //                        caption+=filePath.substring(filePath.lastIndexOf("/")+1);
-                    }else if(mimeType.equals("mp4") ||  mimeType.equals("3gp") || mimeType.equals("3gpp") ||mimeType.equals("wmv")){
-                       // System.out.println("Inside mp4");
+                } else if (mimeType.equals("mp4") || mimeType.equals("3gp") || mimeType.equals("3gpp") || mimeType.equals("wmv")) {
+                    // System.out.println("Inside mp4");
 //                        caption+=filePath.substring(filePath.lastIndexOf("/")+1);
 
-                    }
+                }
 
 //                    else if(mimeType.equals("wmv")){
 //                        System.out.println("Inside wmv");
 ////                        caption+=filePath.substring(filePath.lastIndexOf("/")+1);
 //                    }
 
-                    else if(mimeType.equals("zip")){
-                      //  System.out.println("Inside zip");
+                else if (mimeType.equals("zip")) {
+                    //  System.out.println("Inside zip");
 //                        uri=Uri.parse("res:///" + R.drawable.zip);
-                        uri=getUriToDrawable(App.getAppContext(),R.drawable.zip);
-                        caption=getFileName(filePath);
+                    uri = getUriToDrawable(App.getAppContext(), R.drawable.zip);
+                    caption = getFileName(filePath);
 
-                    }else if(mimeType.equals("txt")){
-                       // System.out.println("Inside zip");
+                } else if (mimeType.equals("txt")) {
+                    // System.out.println("Inside zip");
 //                        uri=Uri.parse("res:///" + R.drawable.txt);
-                        uri=getUriToDrawable(App.getAppContext(),R.drawable.txt);
-                        caption=getFileName(filePath);
+                    uri = getUriToDrawable(App.getAppContext(), R.drawable.txt);
+                    caption = getFileName(filePath);
 
-                    }else if(mimeType.equals("pdf")) {
-                        uri=getUriToDrawable(App.getAppContext(),R.drawable.pdf);
-                        caption=getFileName(filePath);
+                } else if (mimeType.equals("pdf")) {
+                    uri = getUriToDrawable(App.getAppContext(), R.drawable.pdf);
+                    caption = getFileName(filePath);
 
-                    }else if(mimeType.equals("apk")){
-                       // System.out.println("Inside apk");
+                } else if (mimeType.equals("apk")) {
+                    // System.out.println("Inside apk");
 //                        uri=Uri.parse("res:///" + R.drawable.apk);
-                        uri=getUriToDrawable(App.getAppContext(),R.drawable.apk);
-                        caption=getFileName(filePath);
+                    uri = getUriToDrawable(App.getAppContext(), R.drawable.apk);
+                    caption = getFileName(filePath);
 
-                    }else if(mimeType.equals("ppt") || mimeType.equals("pptx")) {
-                        //System.out.println("Inside ppt");
+                } else if (mimeType.equals("ppt") || mimeType.equals("pptx")) {
+                    //System.out.println("Inside ppt");
 //                        uri=Uri.parse("res:///" + R.drawable.ppt);
-                        uri=getUriToDrawable(App.getAppContext(),R.drawable.ppt);
-                        caption=getFileName(filePath);
+                    uri = getUriToDrawable(App.getAppContext(), R.drawable.ppt);
+                    caption = getFileName(filePath);
 
-                    }else if(mimeType.equals("docx") || mimeType.equals("doc")) {
-                      //  System.out.println("Inside doc");
+                } else if (mimeType.equals("docx") || mimeType.equals("doc")) {
+                    //  System.out.println("Inside doc");
 //                        uri=Uri.parse("res:///" + R.drawable.doc);
-                        uri=getUriToDrawable(App.getAppContext(),R.drawable.doc);
-                        caption=getFileName(filePath);
+                    uri = getUriToDrawable(App.getAppContext(), R.drawable.doc);
+                    caption = getFileName(filePath);
 
-                    }else if(mimeType.equals("xls") || mimeType.equals("xlsx")  ||  mimeType.equals("xlw") || mimeType.equals("csv")){
-                       // System.out.println("Inside xls");
+                } else if (mimeType.equals("xls") || mimeType.equals("xlsx") || mimeType.equals("xlw") || mimeType.equals("csv")) {
+                    // System.out.println("Inside xls");
 //                        uri=Uri.parse("res:///" + R.drawable.xls);
-                        uri=getUriToDrawable(App.getAppContext(),R.drawable.xls);
-                        caption=getFileName(filePath);
+                    uri = getUriToDrawable(App.getAppContext(), R.drawable.xls);
+                    caption = getFileName(filePath);
 
-                    }else if(mimeType.equals("mp3") || mimeType.equals("m4a")  || mimeType.equals("aac") || mimeType.equals("amr")){
-                       // System.out.println("Inside mp3");
+                } else if (mimeType.equals("mp3") || mimeType.equals("m4a") || mimeType.equals("aac") || mimeType.equals("amr")) {
+                    // System.out.println("Inside mp3");
 //                        uri=Uri.parse("res:///" + R.drawable.audio);
-                        uri=getUriToDrawable(App.getAppContext(),R.drawable.audio);
-                        caption=getFileName(filePath);
+                    uri = getUriToDrawable(App.getAppContext(), R.drawable.audio);
+                    caption = getFileName(filePath);
 
-                    }else{
-                       // System.out.println("Inside unknown");
+                } else {
+                    // System.out.println("Inside unknown");
 //                        uri=Uri.parse("res:///" + R.drawable.unknown_big);
-                        caption=getFileName(filePath);
-                        uri=getUriToDrawable(App.getAppContext(),R.drawable.unknown_big);
+                    caption = getFileName(filePath);
+                    uri = getUriToDrawable(App.getAppContext(), R.drawable.unknown_big);
 
-                    }
+                }
 
 
-
-                       // System.out.println("Uri:"+uri);
-                        mData.add(new ConcreteData(uri,caption,i));
+                // System.out.println("Uri:"+uri);
+                mData.add(new ConcreteData(uri, caption, i));
 
             }
         }
 
     }
 
-    String getFileName(String path){
+    String getFileName(String path) {
 
-        String name="";
+        String name = "";
 
         try {
-            String arr[]=path.split("/");
-            name=arr[arr.length-1];
-        }
-        catch (Exception e){
+            String arr[] = path.split("/");
+            name = arr[arr.length - 1];
+        } catch (Exception e) {
             e.printStackTrace();
         }
 
@@ -474,9 +472,9 @@ public class ExampleDataProvider extends AbstractDataProvider {
     }
 
     @Override
-    public void deleteButtonClicked(){
+    public void deleteButtonClicked() {
 //        System.out.println("deleteSize:"+sourceJsonArray.size());
-        Broadcaster_JSON.deleteBroadcasterFiles(mBroadcastId,sourceJsonArray);
+        Broadcaster_JSON.deleteBroadcasterFiles(mBroadcastId, sourceJsonArray);
     }
 
 
@@ -485,7 +483,7 @@ public class ExampleDataProvider extends AbstractDataProvider {
         Uri imageUri = Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE +
                 "://" + context.getResources().getResourcePackageName(drawableId)
                 + '/' + context.getResources().getResourceTypeName(drawableId)
-                + '/' + context.getResources().getResourceEntryName(drawableId) );
+                + '/' + context.getResources().getResourceEntryName(drawableId));
         return imageUri;
     }
 

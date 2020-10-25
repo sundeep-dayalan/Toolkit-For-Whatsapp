@@ -176,7 +176,8 @@ public class IntagramProfileResponse {
         @Expose
         private EdgeMediaCollections edgeMediaCollections;
 
-        public User(){}
+        public User() {
+        }
 
         protected User(Parcel in) {
             biography = in.readString();
@@ -1201,7 +1202,8 @@ public class IntagramProfileResponse {
     }
 
     public class Edge implements Parcelable {
-        public Edge(){}
+        public Edge() {
+        }
 
         @SerializedName("node")
         @Expose
@@ -1210,7 +1212,7 @@ public class IntagramProfileResponse {
         protected Edge(Parcel in) {
         }
 
-        public  final Creator<Edge> CREATOR = new Creator<Edge>() {
+        public final Creator<Edge> CREATOR = new Creator<Edge>() {
             @Override
             public Edge createFromParcel(Parcel in) {
                 return new Edge(in);

@@ -75,7 +75,7 @@ class StickerPackLoader {
                 }
                 sticker.setSize(bytes.length);
             } catch (IOException | IllegalArgumentException e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e,context);
+                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
                 throw new IllegalStateException("Asset file doesn't exist. pack: " + stickerPack.name + ", sticker: " + sticker.imageFileName, e);
             }
         }
@@ -135,7 +135,7 @@ class StickerPackLoader {
 
     static byte[] fetchStickerAsset(@NonNull final String identifier, @NonNull final String name, ContentResolver contentResolver) throws IOException {
         //try (final InputStream inputStream = contentResolver.openInputStream(ImageUtils.getStickerImageAsset(identifier, name));
-              try (final InputStream inputStream = contentResolver.openInputStream(getStickerAssetUri(identifier, name));
+        try (final InputStream inputStream = contentResolver.openInputStream(getStickerAssetUri(identifier, name));
              final ByteArrayOutputStream buffer = new ByteArrayOutputStream()) {
             if (inputStream == null) {
                 throw new IOException("cannot read sticker asset:" + identifier + "/" + name);
@@ -155,7 +155,7 @@ class StickerPackLoader {
     }
 
     static Uri getStickerAssetUri(String identifier, String stickerName) {
-        System.out.println("BUILDER_PATH "+new Uri.Builder().scheme(ContentResolver.SCHEME_CONTENT).authority(BuildConfig.CONTENT_PROVIDER_AUTHORITY).appendPath(StickerContentProvider.STICKERS_ASSET).appendPath(identifier).appendPath(stickerName).build().toString());
+        System.out.println("BUILDER_PATH " + new Uri.Builder().scheme(ContentResolver.SCHEME_CONTENT).authority(BuildConfig.CONTENT_PROVIDER_AUTHORITY).appendPath(StickerContentProvider.STICKERS_ASSET).appendPath(identifier).appendPath(stickerName).build().toString());
 
         return new Uri.Builder().scheme(ContentResolver.SCHEME_CONTENT).authority(BuildConfig.CONTENT_PROVIDER_AUTHORITY).appendPath(StickerContentProvider.STICKERS_ASSET).appendPath(identifier).appendPath(stickerName).build();
     }

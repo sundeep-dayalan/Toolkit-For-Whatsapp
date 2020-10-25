@@ -47,19 +47,19 @@ public class SomeView extends View implements View.OnTouchListener {
 
     Point mlastpoint = null;
 
-    Bitmap bitmap,bitmapCopy;
+    Bitmap bitmap, bitmapCopy;
 
     Context mContext;
     //   Custom code
     private PointF zoomPos;
     private boolean zooming = false;
     private Matrix matrix;
-    private Paint paint1,dragBackgroundPaint;
+    private Paint paint1, dragBackgroundPaint;
     private BitmapShader shader;
     private int sizeOfMagnifier = 150;
     private Canvas bitmapCanvas;
     public Bitmap croppedImageBitmap;
-    float bitmapLeftAdjust,bitmapTopAdjust;
+    float bitmapLeftAdjust, bitmapTopAdjust;
 //Custom code end
 
 
@@ -73,7 +73,7 @@ public class SomeView extends View implements View.OnTouchListener {
         Log.d("TEST_TEST_1", "SomeView: ");
 
         //this.bitmap = getResizedBitmap(bitmap,getScreenWidth(),getScreenWidth());
-        this.bitmap=bitmap;
+        this.bitmap = bitmap;
         setFocusable(true);
         setFocusableInTouchMode(true);
 
@@ -110,7 +110,6 @@ public class SomeView extends View implements View.OnTouchListener {
 //        this.bitmap=((FreeHandCropActivity)getContext()).mBitmap;
 
 
-
         setFocusable(true);
         setFocusableInTouchMode(true);
 
@@ -135,23 +134,19 @@ public class SomeView extends View implements View.OnTouchListener {
 //        Custom code end
 
 
-
-
-
-
     }
 
     private void init() {
 
 
-        bitmapLeftAdjust=((FreeHandCropActivity)getContext()).bitmapLeftAdjust;
-        bitmapTopAdjust=((FreeHandCropActivity)getContext()).bitmapTopAdjust;
+        bitmapLeftAdjust = ((FreeHandCropActivity) getContext()).bitmapLeftAdjust;
+        bitmapTopAdjust = ((FreeHandCropActivity) getContext()).bitmapTopAdjust;
 
         zoomPos = new PointF(0, 0);
         matrix = new Matrix();
         paint1 = new Paint(Paint.ANTI_ALIAS_FLAG);
-        bitmapCanvas=new Canvas();
-        bitmapCopy=Bitmap.createBitmap(bitmap.getWidth()+ (int)(2*bitmapLeftAdjust),bitmap.getHeight()+(int)(2*bitmapTopAdjust), Bitmap.Config.ARGB_8888);
+        bitmapCanvas = new Canvas();
+        bitmapCopy = Bitmap.createBitmap(bitmap.getWidth() + (int) (2 * bitmapLeftAdjust), bitmap.getHeight() + (int) (2 * bitmapTopAdjust), Bitmap.Config.ARGB_8888);
 
         bitmapCanvas.setBitmap(bitmapCopy);
         // bitmapCanvas.drawColor(Color.GREEN);
@@ -162,10 +157,10 @@ public class SomeView extends View implements View.OnTouchListener {
 //        bitmap.recycle();
 //        bitmapCopy.recycle();
 
-        bitmapCanvas.drawBitmap(bitmap,bitmapLeftAdjust,bitmapTopAdjust,paint);
+        bitmapCanvas.drawBitmap(bitmap, bitmapLeftAdjust, bitmapTopAdjust, paint);
         // bitmapCanvas.drawBitmap(bitmap, null, new RectF(50, 0, 50, 0), paint);
 
-        dragBackgroundPaint=new Paint();
+        dragBackgroundPaint = new Paint();
         dragBackgroundPaint.setStyle(Paint.Style.STROKE);
 //        dragBackgroundPaint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 3));
         dragBackgroundPaint.setStrokeWidth(15);
@@ -203,20 +198,19 @@ public class SomeView extends View implements View.OnTouchListener {
 //    }
 
 
-
     public void onDraw(Canvas canvas) {
 
             /*Rect dest = new Rect(0, 0, getWidth(), getHeight());
 
      paint.setFilterBitmap(true); canvas.drawBitmap(bitmap, null, dest, paint);*/
-        if(bitmap!=null){
+        if (bitmap != null) {
             bitmapCanvas.drawBitmap(bitmap, bitmapLeftAdjust, bitmapTopAdjust, paint);
 //            canvas.drawBitmap(bitmap, bitmapLeftAdjust, bitmapTopAdjust, paint);
 //        setLayerType(View.LAYER_TYPE_SOFTWARE, null);
             Path path = new Path();
             boolean first = true;
 
-            for (int i = 0; i < points.size(); i ++) {
+            for (int i = 0; i < points.size(); i++) {
                 Point point = points.get(i);
                 if (first) {
                     first = false;
@@ -230,12 +224,12 @@ public class SomeView extends View implements View.OnTouchListener {
                 }
             }
 //            Comment start
-            bitmapCanvas.drawPath(path,dragBackgroundPaint);
-            bitmapCanvas.drawPath(path,paint);
+            bitmapCanvas.drawPath(path, dragBackgroundPaint);
+            bitmapCanvas.drawPath(path, paint);
 //            Comment end
 //            canvas.drawPath(path,dragBackgroundPaint);
 //            canvas.drawPath(path, paint);
-            canvas.drawBitmap(bitmapCopy,0,0,new Paint());
+            canvas.drawBitmap(bitmapCopy, 0, 0, new Paint());
 
 //Comment start
             if (zooming) {
@@ -244,29 +238,29 @@ public class SomeView extends View implements View.OnTouchListener {
 //            paint1 = new Paint();
                 paint1.setShader(shader);
                 matrix.reset();
-                if(zoomPos.x<(Resources.getSystem().getDisplayMetrics().widthPixels/2)){
+                if (zoomPos.x < (Resources.getSystem().getDisplayMetrics().widthPixels / 2)) {
                     int width = Resources.getSystem().getDisplayMetrics().widthPixels;
-                    matrix.postScale(2f, 2f, zoomPos.x*2-width+280, zoomPos.y*2-160);
+                    matrix.postScale(2f, 2f, zoomPos.x * 2 - width + 280, zoomPos.y * 2 - 160);
                     paint1.getShader().setLocalMatrix(matrix);
 //                Log.d("PosLog123",zoomPos.x+" "+zoomPos.y);
 //            canvas.drawPath(path,paint1);
-                    Paint magnifierBorderPaint=new Paint();
+                    Paint magnifierBorderPaint = new Paint();
                     magnifierBorderPaint.setStyle(Paint.Style.STROKE);
                     magnifierBorderPaint.setStrokeWidth(4);
                     magnifierBorderPaint.setAntiAlias(true);
-                    canvas.drawCircle(width-280,160,sizeOfMagnifier+2,magnifierBorderPaint);  //-150 ,150
+                    canvas.drawCircle(width - 280, 160, sizeOfMagnifier + 2, magnifierBorderPaint);  //-150 ,150
 
-                    canvas.drawCircle(width-280, 160, sizeOfMagnifier, paint1);
-                }else{
-                    matrix.postScale(2f, 2f, zoomPos.x*2-160, zoomPos.y*2-160);
+                    canvas.drawCircle(width - 280, 160, sizeOfMagnifier, paint1);
+                } else {
+                    matrix.postScale(2f, 2f, zoomPos.x * 2 - 160, zoomPos.y * 2 - 160);
                     paint1.getShader().setLocalMatrix(matrix);
-                    Log.d("PosLog123",zoomPos.x+" "+zoomPos.y);
+                    Log.d("PosLog123", zoomPos.x + " " + zoomPos.y);
 //            canvas.drawPath(path,paint1);
-                    Paint magnifierBorderPaint=new Paint();
+                    Paint magnifierBorderPaint = new Paint();
                     magnifierBorderPaint.setStyle(Paint.Style.STROKE);
                     magnifierBorderPaint.setStrokeWidth(4);
                     magnifierBorderPaint.setAntiAlias(true);
-                    canvas.drawCircle(160,160,sizeOfMagnifier+2,magnifierBorderPaint);  //150,150
+                    canvas.drawCircle(160, 160, sizeOfMagnifier + 2, magnifierBorderPaint);  //150,150
                     canvas.drawCircle(160, 160, sizeOfMagnifier, paint1);
                 }
 
@@ -285,8 +279,6 @@ public class SomeView extends View implements View.OnTouchListener {
         Point point = new Point();
         point.x = (int) event.getX();
         point.y = (int) event.getY();
-
-
 
 
         if (flgPathDraw) {
@@ -413,11 +405,10 @@ public class SomeView extends View implements View.OnTouchListener {
         invalidate();
     }
 
-    public void showAdjustPopUp()
-    {
+    public void showAdjustPopUp() {
 
-        FragmentManager fm = ((FragmentActivity)mContext).getSupportFragmentManager();
-        Crop_Adjust_BOTTOM_FRAGMENT bottom_fragment=new Crop_Adjust_BOTTOM_FRAGMENT();
+        FragmentManager fm = ((FragmentActivity) mContext).getSupportFragmentManager();
+        Crop_Adjust_BOTTOM_FRAGMENT bottom_fragment = new Crop_Adjust_BOTTOM_FRAGMENT();
         bottom_fragment.show(fm, bottom_fragment.getTag());
         bottom_fragment.setCancelable(false);
 
@@ -427,19 +418,19 @@ public class SomeView extends View implements View.OnTouchListener {
     private void showcropdialog() {
 
 
-        croppedImageBitmap=((FreeHandCropActivity) mContext).getCroppedImageBitmap();
+        croppedImageBitmap = ((FreeHandCropActivity) mContext).getCroppedImageBitmap();
 
 //
-        freeHandCropDialog=new Dialog(getContext());
+        freeHandCropDialog = new Dialog(getContext());
         freeHandCropDialog.setContentView(R.layout.crp_dialog_free_hand_crop);
 
 //
-        DisplayMetrics metrics=getResources().getDisplayMetrics();
-        freeHandCropDialog.getWindow().setLayout(metrics.widthPixels*5/6,metrics.heightPixels/2);
-        Button redo=(Button)freeHandCropDialog.findViewById(R.id.redo);
-        Button adjust=(Button)freeHandCropDialog.findViewById(R.id.adjust);
-        Button buttonContinue=(Button)freeHandCropDialog.findViewById(R.id.btn_continue);
-        ImageView croppedImageView=(ImageView)freeHandCropDialog.findViewById(R.id.croppedImage);
+        DisplayMetrics metrics = getResources().getDisplayMetrics();
+        freeHandCropDialog.getWindow().setLayout(metrics.widthPixels * 5 / 6, metrics.heightPixels / 2);
+        Button redo = (Button) freeHandCropDialog.findViewById(R.id.redo);
+        Button adjust = (Button) freeHandCropDialog.findViewById(R.id.adjust);
+        Button buttonContinue = (Button) freeHandCropDialog.findViewById(R.id.btn_continue);
+        ImageView croppedImageView = (ImageView) freeHandCropDialog.findViewById(R.id.croppedImage);
         croppedImageView.setImageBitmap(croppedImageBitmap);
         redo.setOnClickListener(new OnClickListener() {
             @Override
@@ -508,9 +499,8 @@ public class SomeView extends View implements View.OnTouchListener {
         return points;
     }
 
-    public void addResizedBitmap(Bitmap resizedBitmap)
-    {
-        this.bitmap=resizedBitmap;
+    public void addResizedBitmap(Bitmap resizedBitmap) {
+        this.bitmap = resizedBitmap;
         init();
 
     }

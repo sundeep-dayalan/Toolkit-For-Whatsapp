@@ -22,7 +22,7 @@ import com.karumi.dexter.listener.PermissionGrantedResponse;
 import com.karumi.dexter.listener.PermissionRequest;
 import com.karumi.dexter.listener.single.DialogOnDeniedPermissionListener;
 import com.karumi.dexter.listener.single.PermissionListener;
-import com.sundeep.Rado_Whatsapp_Toolkit.Addons.StickerGenerator.constants.Constants;
+import com.sundeep.Rado_Whatsapp_Toolkit.Utils.Constants;
 import com.sundeep.Rado_Whatsapp_Toolkit.Listeners.CrashReportListener;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
@@ -35,14 +35,13 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 
 public class ViewProfileActivity extends BaseActivity {
-    private String TAG= ViewProfileActivity.class.getName();
+    private String TAG = ViewProfileActivity.class.getName();
     private PhotoView imageView;
-    private TextView save, share,downloads;
+    private TextView save, share, downloads;
     private Bitmap bitmap;
     private LinearLayout buttons;
     private TextView back;
     private String username = "", userId = "";
-
 
 
     @Override
@@ -61,7 +60,6 @@ public class ViewProfileActivity extends BaseActivity {
         back = findViewById(R.id.back);
 
         save.setVisibility(View.VISIBLE);
-
 
 
         try {
@@ -84,10 +82,10 @@ public class ViewProfileActivity extends BaseActivity {
 
         });
 
-        downloads.setOnClickListener(v->{
-            Intent in=new Intent(ViewProfileActivity.this, ViewFiles_GridView.class);
-            in.putExtra("title","PROFILE PICTURES");
-            in.putExtra("path",Constants.INSTADOWNLOADER_PROPIC_FILES_PATH);
+        downloads.setOnClickListener(v -> {
+            Intent in = new Intent(ViewProfileActivity.this, ViewFiles_GridView.class);
+            in.putExtra("title", "PROFILE PICTURES");
+            in.putExtra("path", Constants.INSTADOWNLOADER_PROPIC_FILES_PATH);
             startActivity(in);
         });
 
@@ -144,7 +142,7 @@ public class ViewProfileActivity extends BaseActivity {
                     intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
                     startActivity(Intent.createChooser(intent, "Share via..."));
                 } else {
-                    Toast.makeText(ViewProfileActivity.this, "Something went wrong!",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ViewProfileActivity.this, "Something went wrong!", Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -157,7 +155,7 @@ public class ViewProfileActivity extends BaseActivity {
         if (!file.exists())
             file.mkdirs();
 
-        String fileName = username+"-"+ System.currentTimeMillis() + ".jpg";
+        String fileName = username + "-" + System.currentTimeMillis() + ".jpg";
 
         File newImage = new File(file, fileName);
         if (newImage.exists()) file.delete();
@@ -168,7 +166,6 @@ public class ViewProfileActivity extends BaseActivity {
             out.close();
 
 
-
             Toast.makeText(this, "Download Complete", Toast.LENGTH_SHORT).show();
 
         } catch (Exception e) {
@@ -177,16 +174,13 @@ public class ViewProfileActivity extends BaseActivity {
         }
 
         try {
-            new RecentGalleryRefresher().addToRecents(this,newImage);
+            new RecentGalleryRefresher().addToRecents(this, newImage);
         } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
 
     }
-
-
-
 
 
 }

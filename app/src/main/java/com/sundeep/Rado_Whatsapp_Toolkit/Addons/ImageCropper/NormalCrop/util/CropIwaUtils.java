@@ -47,7 +47,8 @@ public abstract class CropIwaUtils {
                 c.close();
             }
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext()); /* NOP */ }
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext()); /* NOP */
+        }
     }
 
     public static RectF enlargeRectBy(float value, @NonNull RectF outRect) {

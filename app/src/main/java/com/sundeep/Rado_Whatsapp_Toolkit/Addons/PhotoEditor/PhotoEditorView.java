@@ -20,7 +20,6 @@ import androidx.annotation.RequiresApi;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 
 
-
 /**
  * <p>
  * This ViewGroup will have the {@link BrushDrawingView} to draw paint on it with {@link ImageView}
@@ -37,7 +36,7 @@ public class PhotoEditorView extends RelativeLayout {
     private static final String TAG = "PhotoEditorView";
 
     private FilterImageView mImgSource;
-   // private BrushDrawingView mBrushDrawingView;
+    // private BrushDrawingView mBrushDrawingView;
     private ImageFilterView mImageFilterView;
     private static final int imgSrcId = 1, brushSrcId = 2, glFilterId = 3;
 
@@ -121,7 +120,7 @@ public class PhotoEditorView extends RelativeLayout {
         addView(mImageFilterView, imgFilterParam);
 
         //Add brush view
-       // addView(mBrushDrawingView, brushParam);
+        // addView(mBrushDrawingView, brushParam);
 
     }
 

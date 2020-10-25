@@ -25,10 +25,10 @@ class StickerPackListItemViewHolder extends RecyclerView.ViewHolder {
     final View container;
     final TextView titleView;
     final TextView publisherView;
-    final TextView filesizeView,add_to_whatsapp_button_TV;
+    final TextView filesizeView, add_to_whatsapp_button_TV;
     final ImageView addButton;
     final LinearLayout imageRowView;
-    Typeface customFont_B,customFont_L,customFont_google_regular;
+    Typeface customFont_B, customFont_L, customFont_google_regular;
     RelativeLayout add_to_whatsapp_button_bg;
 
     StickerPackListItemViewHolder(final View itemView) {
@@ -40,11 +40,11 @@ class StickerPackListItemViewHolder extends RecyclerView.ViewHolder {
         addButton = itemView.findViewById(R.id.add_button_on_list);
         imageRowView = itemView.findViewById(R.id.sticker_packs_list_item_image_list);
         add_to_whatsapp_button_bg = itemView.findViewById(R.id.add_to_whatsapp_button_bg);
-        add_to_whatsapp_button_TV= itemView.findViewById(R.id.add_to_whatsapp_button_TV);
+        add_to_whatsapp_button_TV = itemView.findViewById(R.id.add_to_whatsapp_button_TV);
 
         customFont_B = Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_bold.ttf");
-        customFont_L= Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_medium.ttf");
-        customFont_google_regular= Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_regular.ttf");
+        customFont_L = Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_medium.ttf");
+        customFont_google_regular = Typeface.createFromAsset(itemView.getContext().getAssets(), "fonts/googlesans_regular.ttf");
         titleView.setTypeface(customFont_B);
         publisherView.setTypeface(customFont_L);
         filesizeView.setTypeface(customFont_L);

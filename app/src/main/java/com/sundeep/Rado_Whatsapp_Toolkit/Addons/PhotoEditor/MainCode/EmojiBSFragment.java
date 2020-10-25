@@ -86,7 +86,7 @@ public class EmojiBSFragment extends BottomSheetDialogFragment {
 
         @Override
         public void onBindViewHolder(ViewHolder holder, int position) {
-            System.out.println("SETTING EMOJI "+emojisList.get(position));
+            System.out.println("SETTING EMOJI " + emojisList.get(position));
             holder.txtEmoji.setText(emojisList.get(position));
         }
 

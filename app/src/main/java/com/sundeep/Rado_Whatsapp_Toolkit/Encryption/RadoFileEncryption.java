@@ -15,13 +15,13 @@ public class RadoFileEncryption {
     static String SECRET_KEY = "ratsun04121997$$"; // 16 lenght - secret
     static byte[] SALT = "0000111100001111".getBytes(); // random 16 bytes array
 
-    static  EncryptConfiguration configuration ;
+    static EncryptConfiguration configuration;
 
-    public static void encrypt (String content , String filePath){
+    public static void encrypt(String content, String filePath) {
 
         try {
 
-            storage=  new Storage(App.getAppContext());
+            storage = new Storage(App.getAppContext());
             configuration = new EncryptConfiguration.Builder()
                     .setEncryptContent(IVX, SECRET_KEY, SALT)
                     .build();
@@ -30,47 +30,44 @@ public class RadoFileEncryption {
 
             storage.createFile(filePath, content);
 
-        }catch (Exception e){
+        } catch (Exception e) {
 
-            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
-            System.out.println("filePath: \n"+filePath);
-            System.out.println("content: \n"+content);
-            System.out.println("Error in encryption: \n"+e);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+            System.out.println("filePath: \n" + filePath);
+            System.out.println("content: \n" + content);
+            System.out.println("Error in encryption: \n" + e);
         }
-
 
 
     }
 
-    public static String decrypt ( String filePath){
+    public static String decrypt(String filePath) {
 
         configuration = new EncryptConfiguration.Builder()
                 .setEncryptContent(IVX, SECRET_KEY, SALT)
                 .build();
 
 
-        String content="";
+        String content = "";
 
-        try{
+        try {
 
-            storage=  new Storage(App.getAppContext());
+            storage = new Storage(App.getAppContext());
             storage.setEncryptConfiguration(configuration);
             content = storage.readTextFile(filePath);
 
-        }catch (Exception e){
+        } catch (Exception e) {
 
-            CrashReport.convertAndWriteExceptionToCrashReport(e,App.getAppContext());
-            System.out.println("filePath: \n"+filePath);
-            System.out.println("content: \n"+content);
+            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+            System.out.println("filePath: \n" + filePath);
+            System.out.println("content: \n" + content);
 
-            System.out.println("Error in decryption: \n"+e);
+            System.out.println("Error in decryption: \n" + e);
 
         }
 
 
-
-
-        return  content;
+        return content;
 
     }
 }
