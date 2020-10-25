@@ -2,6 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Oct 16-Rado-Official.iml" filepath="$PROJECT_DIR$/.idea/modules/Oct 16-Rado-Official.iml" group="Rado-Official" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Oct 16-Rado-Official-app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Oct 16-Rado-Official-app.iml" group="Rado-Official/app" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/Post-Rado-Official.iml" filepath="$PROJECT_DIR$/.idea/modules/Post-Rado-Official.iml" group="Rado-Official" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Post-Rado-Official-app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Post-Rado-Official-app.iml" group="Rado-Official/app" />
       <module fileurl="file://$PROJECT_DIR$/Rado-Official.iml" filepath="$PROJECT_DIR$/Rado-Official.iml" group="Rado-Official" />

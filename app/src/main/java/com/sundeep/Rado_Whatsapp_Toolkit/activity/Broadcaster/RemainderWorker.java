@@ -1,6 +1,7 @@
 package com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster;
 
 import android.annotation.SuppressLint;
+import android.app.AlarmManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -19,6 +20,8 @@ import androidx.core.app.NotificationCompat;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
+import com.sundeep.Rado_Whatsapp_Toolkit.BroadcastReceivers.MyBroadCastReceiver;
+import com.sundeep.Rado_Whatsapp_Toolkit.BroadcastReceivers.MyService;
 import com.sundeep.Rado_Whatsapp_Toolkit.R;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 
@@ -52,7 +55,6 @@ public class RemainderWorker extends Worker {
     String NOTIFICATION_WORK = "appName_notification_work";
     String NOTIFICATION_NAME = "appName";
     String NOTIFICATION_CHANNEL = "appName_channel_01";
-    String filename= Environment.getExternalStorageDirectory() + "/Rado/timestamp.txt";
 
     Context mContext;
 
@@ -78,7 +80,9 @@ public class RemainderWorker extends Worker {
             e.printStackTrace();
         }
 
-        sendNotification("","CRADO_TEST","");
+
+
+        sendNotification(mContext,"","CRADO_TEST","");
 
         try {
             PowerManager pm = (PowerManager) mContext.getSystemService(Context.POWER_SERVICE);
@@ -133,7 +137,9 @@ public class RemainderWorker extends Worker {
     }
 
     @RequiresApi(api = O)
-    void writeBroadcasterTimestamp(){
+    public static void writeBroadcasterTimestamp(){
+        String filename= Environment.getExternalStorageDirectory() + "/Rado/timestamp.txt";
+
         try {
             File myObj = new File(filename);
             if (!myObj.exists()) {
@@ -152,20 +158,45 @@ public class RemainderWorker extends Worker {
     }
 
 
-    void sendNotification(String broadcastId,String broadcastName,String localFilePaths){
+    @RequiresApi(api = O)
+    public static void writeBroadcasterTimestamp(String message){
+        String filename= Environment.getExternalStorageDirectory() + "/Rado/timestamp.txt";
+
+        try {
+            File myObj = new File(filename);
+            if (!myObj.exists()) {
+                myObj.createNewFile();
+            }
+            FileWriter myWriter = new FileWriter(filename,true);
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss");
+            LocalDateTime now = LocalDateTime.now();
+            myWriter.write(message);
+            myWriter.close();
+            System.out.println("Successfully wrote to the file.");
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+    }
+
+
+    public static void sendNotification(Context mContext,String broadcastId,String broadcastName,String localFilePaths){
+        String NOTIFICATION_NAME = "appName";
+        String NOTIFICATION_CHANNEL = "appName_channel_01";
+
 //        System.out.println("aaaa"+broadcastId);
         Random rand = new Random();
         int notificationId = rand.nextInt(1000000) + 1;
 
-        Intent intent = new Intent(getApplicationContext(), Broadcaster_ViewFiles.class);
+        Intent intent = new Intent(mContext, Broadcaster_ViewFiles.class);
         //intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |Intent.FLAG_ACTIVITY_CLEAR_TASK);
         intent.putExtra("broadcaster_id", broadcastId);
         intent.putExtra("notification_id", notificationId);
 //        intent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pendingIntent = PendingIntent.getActivity(getApplicationContext(), 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pendingIntent = PendingIntent.getActivity(mContext, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 
 
-        NotificationManager notificationManager =(NotificationManager) getApplicationContext().getSystemService(NOTIFICATION_SERVICE);
+        NotificationManager notificationManager =(NotificationManager) mContext.getSystemService(NOTIFICATION_SERVICE);
 //        NotificationManager.flags |= Notification.FLAG_AUTO_CANCEL;
 
 //        Bitmap bitmap = getApplicationContext().vectorToBitmap(R.drawable.ic_schedule_black_24dp)
@@ -173,7 +204,7 @@ public class RemainderWorker extends Worker {
 //        val subtitleNotification = applicationContext.getString(R.string.notification_subtitle)
 //        Intent openBroadcastIntent = new Intent(getApplicationContext(), Broadcaster_ViewFiles.class);
 
-        Intent openBroadcastIntent = new Intent(getApplicationContext(), Broadcaster_ViewFiles.class);
+        Intent openBroadcastIntent = new Intent(mContext, Broadcaster_ViewFiles.class);
 //        openBroadcastIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |Intent.FLAG_ACTIVITY_CLEAR_TASK);
         openBroadcastIntent.putExtra("broadcaster_id", broadcastId);
         openBroadcastIntent.putExtra("notification_id", notificationId);
@@ -183,20 +214,20 @@ public class RemainderWorker extends Worker {
        // openBroadcastIntent.putExtra(NOTIFICATION_ID, id);
 
 
-        PendingIntent pOpenBroadcast = PendingIntent.getActivity(getApplicationContext(), 0,
+        PendingIntent pOpenBroadcast = PendingIntent.getActivity(mContext, 0,
                 openBroadcastIntent,PendingIntent.FLAG_UPDATE_CURRENT);
 
-        Intent shareBroadcastIntent = new Intent(getApplicationContext(), SettingsActivity.class);
+        Intent shareBroadcastIntent = new Intent(mContext, SettingsActivity.class);
 //        shareBroadcastIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |Intent.FLAG_ACTIVITY_CLEAR_TASK);
         shareBroadcastIntent.putExtra("filePaths", localFilePaths);
         shareBroadcastIntent.putExtra("notification_id", notificationId);
         shareBroadcastIntent.setAction(Long.toString(System.currentTimeMillis()));
 
-        PendingIntent pShareBroadcast = PendingIntent.getActivity(getApplicationContext(), 0,
+        PendingIntent pShareBroadcast = PendingIntent.getActivity(mContext, 0,
                 shareBroadcastIntent,PendingIntent.FLAG_UPDATE_CURRENT);
 
         NotificationCompat.Action openAction = new NotificationCompat.Action.Builder(R.drawable.ic_done_white, "Open", pOpenBroadcast).build();
-        NotificationCompat.Builder notification = new NotificationCompat.Builder(getApplicationContext(), NOTIFICATION_CHANNEL)
+        NotificationCompat.Builder notification = new NotificationCompat.Builder(mContext, NOTIFICATION_CHANNEL)
                 .setSmallIcon(R.drawable.ic_launcher_background)
                 .setContentTitle("Broadcast !").setContentText("You have broadcast pending to be sent:"+broadcastName)
                 .setPriority(PRIORITY_MAX)
@@ -260,4 +291,18 @@ public class RemainderWorker extends Worker {
         }
         return false;
     }
+
+
+    public static void setAlarm(Context mContext,long delaySeconds){
+        System.out.println("Inside setAlarm.java::");
+        long startTime=System.currentTimeMillis()+(delaySeconds*1000);
+
+        Intent serviceIntent = new Intent(mContext, MyService.class);
+        serviceIntent.putExtra("delaySeconds",startTime);
+        mContext.startService(serviceIntent);
+
+
+    }
+
+
 }

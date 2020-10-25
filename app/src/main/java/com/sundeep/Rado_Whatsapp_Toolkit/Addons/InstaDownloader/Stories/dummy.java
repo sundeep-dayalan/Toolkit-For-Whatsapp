@@ -26,6 +26,7 @@ import android.view.View;
 import android.view.animation.TranslateAnimation;
 import android.widget.Button;
 import android.widget.DatePicker;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -54,6 +55,7 @@ import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PhoneAuthenticationHelper;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.PowerSaverHelper_Doze;
 import com.sundeep.Rado_Whatsapp_Toolkit.Utils.SharedPrefs;
 import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON;
+import com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.RemainderWorker;
 
 import org.json.JSONException;
 
@@ -111,6 +113,19 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         setContentView(R.layout.activity_dummy);
         btnDate = findViewById(R.id.button);
         myCalender=findViewById(R.id.datePicker);
+
+
+        EditText et_alarm_delay_seconds=(EditText)findViewById(R.id.et_alarmSeconds) ;
+        Button setAlarm=(Button)findViewById(R.id.setAlarm);
+
+        setAlarm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                long delaySeconds=Long.parseLong(et_alarm_delay_seconds.getText().toString());
+                System.out.println("Inside dummy.java");
+                RemainderWorker.setAlarm(context,delaySeconds);
+            }
+        });
 
         System.out.println("DOZE MODE STATUS: "+ PowerSaverHelper_Doze.getDozeState(getApplicationContext()));
         System.out.println("WHITELIST STATUS: "+ PowerSaverHelper_Doze.getIfAppIsWhiteListedFromBatteryOptimizations(
