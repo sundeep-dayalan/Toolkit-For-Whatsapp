@@ -213,6 +213,7 @@ public class PhotoEditor implements BrushViewChangeListener {
         if (fontPath != null) {
             typeFaceStyle = Typeface.createFromAsset(typeFaceContext.getAssets(), fontPath);
             textView.setTypeface(typeFaceStyle);
+            textView.setStrokeColor(Color.parseColor("#FFFFFF"));
 
         }
 
@@ -1306,16 +1307,28 @@ public class PhotoEditor implements BrushViewChangeListener {
             textView.setStrokeWidth(size);
 
         } catch (Exception e) {
+            e.printStackTrace();
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 
 
     }
 
-    public static void outLineColor(int r, int g, int b) {
+    public static void outLineColor(int selectedTextOutlineColorFromColorPalette) {
         try {
-            textView.setStrokeColor(Color.argb(255, r, g, b));
+
+            int TextOutline_r = 0;
+            int TextOutline_g = 0;
+            int TextOutline_b = 0;
+            int TextOutline_a=0;
+            TextOutline_r= (selectedTextOutlineColorFromColorPalette >> 16) & 0xFF;
+            TextOutline_g = (selectedTextOutlineColorFromColorPalette >> 8) & 0xFF;
+            TextOutline_b = (selectedTextOutlineColorFromColorPalette) & 0xFF;
+            TextOutline_a = (selectedTextOutlineColorFromColorPalette >> 24) & 0xFF;
+
+            textView.setStrokeColor(Color.argb(TextOutline_a, TextOutline_r, TextOutline_g, TextOutline_b));
         } catch (Exception e) {
+            e.printStackTrace();
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }
 

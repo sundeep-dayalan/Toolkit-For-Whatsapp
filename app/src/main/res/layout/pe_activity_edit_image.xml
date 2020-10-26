@@ -249,7 +249,8 @@
             android:id="@+id/back"
             android:layout_width="20dp"
             android:layout_height="20dp"
-            android:layout_marginLeft="10dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
             android:background="@drawable/back_light"/>
         <TextView
             android:layout_centerHorizontal="true"
@@ -311,9 +312,9 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:text="Sticker\nOutline"
-            android:textSize="10sp"
+            android:textSize="12sp"
             android:textColor="#fff"
-            android:layout_marginLeft="10dp"
+            android:layout_marginStart="10dp"
             android:gravity="center_vertical"
             />
 
@@ -323,9 +324,9 @@
             android:shadowColor="#FFFFFF"
             android:textColor="#FFF"
             android:layout_gravity="center_vertical"
-            android:layout_marginStart="40dp"
+            android:layout_marginStart="20dp"
             android:theme="@style/stickerOutlineSwitch"
-            android:layout_marginEnd="35dp"
+            android:layout_marginEnd="69dp"
             android:layout_height="wrap_content"/>
 
 
@@ -340,8 +341,9 @@
             android:id="@+id/sticker_outline_Color_TV"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:text="Color\npalette"
-            android:textSize="10sp"
+            android:text="Sticker Outline\nColor"
+            android:textSize="12sp"
+            android:maxLines="2"
             android:textColor="#fff"
             android:layout_marginStart="10dp"
             android:gravity="center_vertical"
@@ -353,11 +355,12 @@
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_marginStart="10dp"
+            android:background="@color/white"
             android:layout_gravity="center_vertical"
             >
 
             <TextView
-                android:background="#000"
+                android:background="@color/white"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:id="@+id/stickerColor_palette"/>
@@ -395,7 +398,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:text="Text Outline\nWidth"
-            android:textSize="10sp"
+            android:textSize="12sp"
             android:textColor="#fff"
             android:layout_marginLeft="10dp"
             android:gravity="center_vertical"
@@ -416,37 +419,37 @@
             android:textColor="#fff"
             android:id="@+id/outline_width_size_TV"/>
 
-
         <TextView
-            android:id="@+id/outline_Color_TV"
+            android:onClick="openTextOutlineColorPalette"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/color_palatte"
+            android:layout_gravity="center_vertical"/>
+        <TextView
+            android:onClick="openTextOutlineColorPalette"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:text="Text Outline\nColor"
-            android:textSize="10sp"
+            android:textSize="12sp"
+            android:maxLines="2"
             android:textColor="#fff"
-            android:layout_marginLeft="10dp"
+            android:layout_marginStart="10dp"
             android:gravity="center_vertical"
-            />
-        <SeekBar
-            android:id="@+id/sneek_outlineColor"
-            android:layout_width="80dp"
-            android:outlineAmbientShadowColor="#9C9393"
-            android:outlineSpotShadowColor="#9C9393"
-            android:layout_height="match_parent"
-            android:backgroundTint="#1E1D1D"
-            android:layout_gravity="center_vertical"
-            android:theme="@style/stickerOutlineSwitch"
             />
 
 
         <RelativeLayout
+            android:onClick="openTextOutlineColorPalette"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:layout_margin="5dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="23dp"
+            android:background="#FFFFFF"
             >
 
             <TextView
-                android:background="#000"
+                android:background="@color/white"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:id="@+id/color_palette"/>
