@@ -11,6 +11,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
@@ -28,6 +29,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -64,6 +66,7 @@ import java.util.concurrent.Executor;
 
 
 import de.hdodenhof.circleimageview.CircleImageView;
+import top.defaults.colorpicker.ColorPickerPopup;
 
 //import com.facebook.ads.Ad;
 //import com.facebook.ads.AdError;
@@ -72,6 +75,7 @@ import de.hdodenhof.circleimageview.CircleImageView;
 
 public class dummy extends BaseActivity implements LifecycleObserver {
 
+    ConstraintLayout root;
     String username = "";
     String profileImage = "";
     private String user_id = "", database_id = "";
@@ -104,7 +108,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         setContentView(R.layout.activity_dummy);
         btnDate = findViewById(R.id.button);
         myCalender = findViewById(R.id.datePicker);
-
+        root=findViewById(R.id.root);
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 
         System.out.println("DOZE MODE STATUS: " + PowerSaverHelper_Doze.getDozeState(getApplicationContext()));
@@ -365,6 +369,22 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
     public void timePicker(View view) {
 
+        new ColorPickerPopup.Builder(this)
+                .initialColor(Color.RED) // Set initial color
+                .enableBrightness(true) // Enable brightness slider or not
+                .enableAlpha(true) // Enable alpha slider or not
+                .okTitle("SELECT")
+                .cancelTitle("CANCEL")
+                .showIndicator(true)
+                .showValue(false)
+                .build()
+                .show(root, new ColorPickerPopup.ColorPickerObserver() {
+                    @Override
+                    public void onColorPicked(int color) {
+                      Toast.makeText(getApplicationContext(),"Color: "+ String.format("#%06X", (0xFFFFFF & color)),Toast.LENGTH_SHORT).show();
+                    }
+
+                });
 
     }
 
