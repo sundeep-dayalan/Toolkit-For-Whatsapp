@@ -18,7 +18,7 @@
             android:background="@color/colorPrimary"
             android:overScrollMode="never" />
 
-        <com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.view.RegularTextView
+        <com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Stories.view.RegularTextView
             android:id="@+id/no_downloads"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

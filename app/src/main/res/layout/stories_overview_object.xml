@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.SquareLayout
+<com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Stories.utils.SquareLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/select_stories_overview_item"
@@ -37,4 +37,4 @@
         android:background="@color/insta_background"
         android:src="@drawable/ic_check_black" />
 
-</com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.SquareLayout>
+</com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Stories.utils.SquareLayout>

@@ -8,51 +8,82 @@
     android:layout_height="match_parent"
     tools:context=".activity.Splash">
 
-<!--    <ImageView-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="match_parent"-->
-<!--        android:background="@drawable/splash_rado_compressed"/>-->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="@drawable/spalsh_bg"
+        android:layout_alignParentBottom="true">
 
+    </RelativeLayout>
 
-<!--    <TextView-->
-<!--        android:layout_width="300dp"-->
-<!--        android:layout_height="500dp"-->
-<!--        android:background="@drawable/splash_fragment_one"/>-->
-    <LinearLayout
+    <io.supercharge.shimmerlayout.ShimmerLayout
+        android:id="@+id/shimmer"
+        android:layout_width="wrap_content"
+        android:layout_marginBottom="30dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        app:shimmer_color="#75FFFFFF"
+        app:shimmer_auto_start="true"
+        android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="30dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"/>
+    </io.supercharge.shimmerlayout.ShimmerLayout>
+
+    <TextView
+        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:text="Made in India"
+        android:textSize="10sp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="50dp"
+        android:textColor="#454545"
+        android:fontFamily="@font/googlesans_regular"
+        android:layout_centerHorizontal="true"/>
+
+
+    <TextView
+        android:id="@+id/whatsapp_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="100dp"
+        android:fontFamily="@font/googlesans_regular"
+        android:text="WhatsApp"
+        android:textSize="16sp"
+        android:layout_centerHorizontal="true"/>
+
+    <me.grantland.widget.AutofitTextView
+        android:id="@+id/toolkit_text"
+        android:layout_width="match_parent"
+        android:gravity="center_horizontal"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/whatsapp_text"
+        android:layout_marginTop="3dp"
+        android:letterSpacing="0.1"
+        android:layout_marginStart="50dp"
+        android:layout_marginEnd="50dp"
+        android:text="TOOLKIT"
+        app:minTextSize="12sp"
+        android:textColor="@color/blueish_theme_dark"
+        android:textSize="26sp"
+        android:layout_centerHorizontal="true"/>
+
+    <ImageView
+
+
+        android:layout_marginBottom="200dp"
+        android:id="@+id/logo_bg"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
         android:layout_centerVertical="true"
-        android:layout_centerHorizontal="true"
-
-        android:orientation="vertical">
-
-        <TextView
-            android:layout_marginTop="50dp"
-            android:id="@+id/logo"
-            android:transitionName="logo"
-            android:layout_width="130dp"
-            android:layout_height="70dp"
-            android:layout_gravity="center_horizontal"
-            android:background="@drawable/rado_with_shadow"/>
-        <TextView
-            android:id="@+id/desc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="WhatsApp Toolkit"
-            android:textSize="18sp"
-            android:textColor="#434343"
-            android:layout_gravity="center_horizontal"
-            />
-
-    </LinearLayout>
-
-
-<!--    <TextView-->
-<!--        android:layout_width="200dp"-->
-<!--        android:layout_height="200dp"-->
-<!--        android:layout_alignParentBottom="true"-->
-<!--        android:layout_alignParentRight="true"-->
-<!--        android:background="@drawable/splash_fragment_two"/>-->
+        android:layout_marginEnd="-1000dp"
+        android:alpha="0.03"/>
 
 
 </RelativeLayout>

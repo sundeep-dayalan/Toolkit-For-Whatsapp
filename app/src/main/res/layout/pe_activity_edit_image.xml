@@ -45,7 +45,7 @@
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toBottomOf="@id/dummy"
         android:layout_height="0dp">
-        <com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.PhotoEditorView
+        <com.cradoapps.whatsapp_toolkit.Addons.PhotoEditor.PhotoEditorView
             android:id="@+id/photoEditorView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

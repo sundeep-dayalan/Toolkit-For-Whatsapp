@@ -1,0 +1,191 @@
+package com.cradoapps.whatsapp_toolkit.activity;
+
+import android.Manifest;
+import android.animation.ObjectAnimator;
+import android.annotation.SuppressLint;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.os.AsyncTask;
+import android.os.Build;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
+
+import com.bumptech.glide.Glide;
+import com.cradoapps.whatsapp_toolkit.Utils.Constants;
+import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
+import com.cradoapps.whatsapp_toolkit.R;
+import com.cradoapps.whatsapp_toolkit.Utils.FileUtils;
+import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster_JSON;
+
+import io.supercharge.shimmerlayout.ShimmerLayout;
+import me.grantland.widget.AutofitTextView;
+
+public class Splash extends AppCompatActivity {
+    ImageView logo,logo_bg;
+    AutofitTextView toolkit_text;
+    Typeface bebasCustomFont;
+    Thread background;
+    ShimmerLayout shimmer;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_splash);
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
+
+        logo = findViewById(R.id.logo);
+        logo_bg=findViewById(R.id.logo_bg);
+        Glide.with(getApplicationContext())
+                .load(R.drawable.crado_matblack_logo)
+                .into(logo);
+        Glide.with(getApplicationContext())
+                .load(R.drawable.logo_as_icon)
+                .into(logo_bg);
+        toolkit_text = findViewById(R.id.toolkit_text);
+        shimmer=findViewById(R.id.shimmer);
+
+        bebasCustomFont = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
+        toolkit_text.setTypeface(bebasCustomFont);
+
+        ObjectAnimator animation = ObjectAnimator.ofFloat(shimmer, "translationY", -50f);
+        animation.setDuration(500);
+        animation.start();
+
+
+        /****** Create Thread that will sleep for 5 seconds****/
+        background = new Thread() {
+            public void run() {
+                try {
+                    // Thread will sleep for 5 seconds
+                    sleep(1 * 1300);
+
+
+                    if (Build.VERSION.SDK_INT >= 23) {
+                        final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+
+                        if (ContextCompat.checkSelfPermission(Splash.this,
+                                Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                            Intent i = new Intent(getApplicationContext(), Get_Permission.class);
+                            startActivity(i);
+
+                        } else {
+
+
+                            Intent i = new Intent(getApplicationContext(), HomeActivity.class);
+                            startActivity(i);
+
+//                            ActivityOptionsCompat aCompat;
+//                            aCompat= ActivityOptionsCompat.makeSceneTransitionAnimation(Splash.this,logo,"logo");
+//                            Intent in = new Intent(Splash.this,HomeActivity.class);
+//                            startActivity(in,aCompat.toBundle());
+
+
+                        }
+                    } else {
+                        Intent i = new Intent(getBaseContext(), HomeActivity.class);
+                        startActivity(i);
+                    }
+
+                    //Remove activity
+                    finish();
+                } catch (Exception e) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                }
+            }
+        };
+        // start thread
+
+        if (ContextCompat.checkSelfPermission(Splash.this,
+                Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+
+            BackgroundTasks backgroundTasks = new BackgroundTasks();
+            backgroundTasks.execute();
+        } else {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    background.start();
+                }
+            });
+        }
+
+
+    }
+
+
+    @SuppressLint("StaticFieldLeak")
+    private class BackgroundTasks extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            System.out.println("Background tasks Started!^^^^^^^^^^^^^^^^^^^");
+
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    background.start();
+                }
+            });
+
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+//            runOnUiThread(new Runnable() {
+//                public void run() {
+//                    try {
+//                        Thread.sleep(10000);
+//                    } catch (InterruptedException e) {
+//                        e.printStackTrace();
+//                    }
+//                }
+//            });
+
+
+
+            Constants.isCurrentlyUploading = false;  // for backup reset
+
+            try {
+                if (Broadcaster_JSON.getJsonFile_Availability()) {
+                    Broadcaster_JSON.resetInProgressBackupStateToIncomplete_Broadcaster();
+                }
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                System.out.println("Error in reseting backup status");
+                e.printStackTrace();
+            }
+
+            try {
+                new FileUtils().initializeAppFolders();
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                e.printStackTrace();
+            }
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            System.out.println("Background tasks ended!^^^^^^^^^^^^^^^^^^^");
+         this.cancel(true);
+
+        }
+    }
+
+
+}
