@@ -943,7 +943,7 @@ public class PhotoEditor implements BrushViewChangeListener {
     public void saveAsFile_Sticker(@NonNull final String imagePath,
                                    @NonNull final SaveSettings saveSettings,
                                    @NonNull final OnSaveListener onSaveListener, Boolean addStickerOutline
-            , int StickerOutline_r, int StickerOutline_g, int StickerOutline_b) {
+            , int selectedStickerOutlineColorFromColorPalette) {
         Log.d(TAG, "Image Path: " + imagePath);
         parentView.saveFilter(new OnSaveBitmap() {
             @Override
@@ -978,7 +978,7 @@ public class PhotoEditor implements BrushViewChangeListener {
                                     Bitmap workingBitmap = Bitmap.createBitmap(drawingCache);
                                     Bitmap mutableBitmap = workingBitmap.copy(Bitmap.Config.ARGB_8888, true);
 
-                                    stickerBitmap = BitmapTransform.addBorderCustom(mutableBitmap, 10, StickerOutline_r, StickerOutline_g, StickerOutline_b);
+                                    stickerBitmap = BitmapTransform.addBorderCustom(mutableBitmap, 10, selectedStickerOutlineColorFromColorPalette);
 
 //                                    Bitmap temp= BitmapTransform.addBorderCustom(mutableBitmap,10,StickerOutline_r,StickerOutline_g,StickerOutline_b);
 //                                  Bitmap temp1=BitmapTransform.addShadow(temp,temp.getHeight(),temp.getWidth(),Color.BLACK, 1, 1, 1);

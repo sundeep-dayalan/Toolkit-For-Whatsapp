@@ -146,11 +146,21 @@ public class BitmapTransform {
         return ret;
     }
 
-    public static Bitmap addBorderCustom(Bitmap source, int borderSize, int StickerOutline_r, int StickerOutline_g, int StickerOutline_b) {
+    public static Bitmap addBorderCustom(Bitmap source, int borderSize, int selectedStickerOutlineColorFromColorPalette) {
         int size = source.getWidth() > source.getHeight() ? source.getWidth() : source.getHeight();
         borderSize = (int) (((float) size / 350) * borderSize);
 
-        int color = Color.argb(255, StickerOutline_r, StickerOutline_g, StickerOutline_b);
+//        int color = Color.argb(255, StickerOutline_r, StickerOutline_g, StickerOutline_b);
+        int StickerOutline_r = 0;
+        int StickerOutline_g = 0;
+        int StickerOutline_b = 0;
+        int StickerOutline_a=0;
+        StickerOutline_r= (selectedStickerOutlineColorFromColorPalette >> 16) & 0xFF;
+        StickerOutline_g = (selectedStickerOutlineColorFromColorPalette >> 8) & 0xFF;
+        StickerOutline_b = (selectedStickerOutlineColorFromColorPalette) & 0xFF;
+        StickerOutline_a = (selectedStickerOutlineColorFromColorPalette >> 24) & 0xFF;
+        //int color=selectedStickerOutlineColorFromColorPalette;
+        int color= Color.argb(StickerOutline_a, StickerOutline_r, StickerOutline_g, StickerOutline_b);
         //int color=Color.parseColor(hexColor);
         Bitmap resultBitmap = Bitmap.createBitmap(source.getWidth() + (2 * borderSize), source.getHeight() + (2 * borderSize), Bitmap.Config.ARGB_8888);
 

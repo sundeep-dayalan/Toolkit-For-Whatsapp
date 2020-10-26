@@ -370,6 +370,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     public void timePicker(View view) {
 
         new ColorPickerPopup.Builder(this)
+
                 .initialColor(Color.RED) // Set initial color
                 .enableBrightness(true) // Enable brightness slider or not
                 .enableAlpha(true) // Enable alpha slider or not
@@ -381,7 +382,8 @@ public class dummy extends BaseActivity implements LifecycleObserver {
                 .show(root, new ColorPickerPopup.ColorPickerObserver() {
                     @Override
                     public void onColorPicked(int color) {
-                      Toast.makeText(getApplicationContext(),"Color: "+ String.format("#%06X", (0xFFFFFF & color)),Toast.LENGTH_SHORT).show();
+                        System.out.println("Hex Color: "+ String.format("#%06X", (0xFFFFFFFF & color))+"\n Color: "+color);
+                      //Toast.makeText(getApplicationContext(),"Hex Color: "+ String.format("#%06X", (0xFFFFFF & color))+"\n Color: "+color,Toast.LENGTH_LONG).show();
                     }
 
                 });

@@ -323,38 +323,37 @@
             android:shadowColor="#FFFFFF"
             android:textColor="#FFF"
             android:layout_gravity="center_vertical"
-            android:layout_marginLeft="40dp"
+            android:layout_marginStart="40dp"
             android:theme="@style/stickerOutlineSwitch"
-            android:layout_marginRight="35dp"
+            android:layout_marginEnd="35dp"
             android:layout_height="wrap_content"/>
 
 
         <TextView
+            android:onClick="openStickerOutlineColorPalette"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/color_palatte"
+            android:layout_gravity="center_vertical"/>
+        <TextView
+            android:onClick="openStickerOutlineColorPalette"
             android:id="@+id/sticker_outline_Color_TV"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:text="Sticker Outline\nColor"
+            android:text="Color\npalette"
             android:textSize="10sp"
             android:textColor="#fff"
-            android:layout_marginLeft="0dp"
+            android:layout_marginStart="10dp"
             android:gravity="center_vertical"
-            />
-        <SeekBar
-            android:id="@+id/sneek_stickerOutlineColor"
-            android:layout_width="80dp"
-            android:outlineAmbientShadowColor="#9C9393"
-            android:outlineSpotShadowColor="#9C9393"
-            android:layout_height="match_parent"
-            android:backgroundTint="#1E1D1D"
-            android:layout_gravity="center_vertical"
-            android:theme="@style/stickerOutlineSwitch"
             />
 
 
         <RelativeLayout
+            android:onClick="openStickerOutlineColorPalette"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:layout_margin="5dp"
+            android:layout_marginStart="10dp"
+            android:layout_gravity="center_vertical"
             >
 
             <TextView

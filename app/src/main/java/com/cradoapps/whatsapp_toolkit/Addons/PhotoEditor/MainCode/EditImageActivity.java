@@ -83,6 +83,8 @@ import java.io.File;
 import java.io.IOException;
 import java.text.DecimalFormat;
 
+import top.defaults.colorpicker.ColorPickerPopup;
+
 public class EditImageActivity extends BaseActivity implements OnPhotoEditorListener,
         View.OnClickListener,
         PropertiesBSFragment.Properties,
@@ -110,7 +112,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     TextView header_text, header_text2;
     int allignmentStyle = 1;
     TextView allignment_TV, outline_width_size_TV, color_palette, makeSkip, stickerColor_palette;
-    SeekBar sneek_outlineSize, sneek_outlineColor, sneek_stickerOutlineColor;
+    SeekBar sneek_outlineSize, sneek_outlineColor;
     public static LinearLayout textCustomizer, outlineCustomizer;
     ImageView pngBackground;
     Uri intent_uri;
@@ -137,6 +139,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     int StickerOutline_r = 0;
     int StickerOutline_g = 0;
     int StickerOutline_b = 0;
+    int StickerOutline_a=0;
+    int selectedStickerOutlineColorFromColorPalette=0;
 
     AVLoadingIndicatorView camera_avi, gallery_avi;
 
@@ -243,7 +247,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         textCustomizer = findViewById(R.id.textCustomizer);
         sneek_outlineSize = findViewById(R.id.sneek_outlineSize);
         sneek_outlineColor = findViewById(R.id.sneek_outlineColor);
-        sneek_stickerOutlineColor = findViewById(R.id.sneek_stickerOutlineColor);
+       // sneek_stickerOutlineColor = findViewById(R.id.sneek_stickerOutlineColor);
         outlineCustomizer = findViewById(R.id.outlineCustomizer);
         outline_width_size_TV = findViewById(R.id.outline_width_size_TV);
         color_palette = findViewById(R.id.color_palette);
@@ -462,60 +466,60 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         });
 
 
-        sneek_stickerOutlineColor.setMax(256 * 7 - 1);
-        sneek_stickerOutlineColor.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (fromUser) {
-                    int r = 0;
-                    int g = 0;
-                    int b = 0;
-
-                    if (progress < 256) {
-                        b = progress;
-                    } else if (progress < 256 * 2) {
-                        g = progress % 256;
-                        b = 256 - progress % 256;
-                    } else if (progress < 256 * 3) {
-                        g = 255;
-                        b = progress % 256;
-                    } else if (progress < 256 * 4) {
-                        r = progress % 256;
-                        g = 256 - progress % 256;
-                        b = 256 - progress % 256;
-                    } else if (progress < 256 * 5) {
-                        r = 255;
-                        g = 0;
-                        b = progress % 256;
-                    } else if (progress < 256 * 6) {
-                        r = 255;
-                        g = progress % 256;
-                        b = 256 - progress % 256;
-                    } else if (progress < 256 * 7) {
-                        r = 255;
-                        g = 255;
-                        b = progress % 256;
-                    }
-
-//                    editArea.setBackgroundColor(Color.argb(255, r, g, b));
-//                    PhotoEditor.outLineColor(r,g,b);
-                    stickerColor_palette.setBackgroundColor(Color.argb(255, r, g, b));
-                    StickerOutline_r = r;
-                    StickerOutline_g = g;
-                    StickerOutline_b = b;
-                }
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                PhotoEditor.update();
-            }
-        });
+//        sneek_stickerOutlineColor.setMax(256 * 7 - 1);
+//        sneek_stickerOutlineColor.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+//            @Override
+//            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+//                if (fromUser) {
+//                    int r = 0;
+//                    int g = 0;
+//                    int b = 0;
+//
+//                    if (progress < 256) {
+//                        b = progress;
+//                    } else if (progress < 256 * 2) {
+//                        g = progress % 256;
+//                        b = 256 - progress % 256;
+//                    } else if (progress < 256 * 3) {
+//                        g = 255;
+//                        b = progress % 256;
+//                    } else if (progress < 256 * 4) {
+//                        r = progress % 256;
+//                        g = 256 - progress % 256;
+//                        b = 256 - progress % 256;
+//                    } else if (progress < 256 * 5) {
+//                        r = 255;
+//                        g = 0;
+//                        b = progress % 256;
+//                    } else if (progress < 256 * 6) {
+//                        r = 255;
+//                        g = progress % 256;
+//                        b = 256 - progress % 256;
+//                    } else if (progress < 256 * 7) {
+//                        r = 255;
+//                        g = 255;
+//                        b = progress % 256;
+//                    }
+//
+////                    editArea.setBackgroundColor(Color.argb(255, r, g, b));
+////                    PhotoEditor.outLineColor(r,g,b);
+//                    stickerColor_palette.setBackgroundColor(Color.argb(255, r, g, b));
+//                    StickerOutline_r = r;
+//                    StickerOutline_g = g;
+//                    StickerOutline_b = b;
+//                }
+//            }
+//
+//            @Override
+//            public void onStartTrackingTouch(SeekBar seekBar) {
+//
+//            }
+//
+//            @Override
+//            public void onStopTrackingTouch(SeekBar seekBar) {
+//                PhotoEditor.update();
+//            }
+//        });
 
 
     }
@@ -900,7 +904,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                             //showSnackbar("Failed to save Image");
                             saveImage();
                         }
-                    }, addStickerOutline, StickerOutline_r, StickerOutline_g, StickerOutline_b);
+                    }, addStickerOutline, selectedStickerOutlineColorFromColorPalette);
 
 
                 } else {
@@ -1157,6 +1161,41 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         if (isGranted) {
             saveImage();
         }
+    }
+
+    public void openStickerOutlineColorPalette(View view) {
+        new ColorPickerPopup.Builder(this)
+
+                .initialColor(Color.RED) // Set initial color
+                .enableBrightness(true) // Enable brightness slider or not
+                .enableAlpha(true) // Enable alpha slider or not
+                .okTitle("SELECT")
+                .cancelTitle("CANCEL")
+                .showIndicator(true)
+                .showValue(false)
+                .build()
+                .show(mRootView, new ColorPickerPopup.ColorPickerObserver() {
+                    @Override
+                    public void onColorPicked(int selectedColor) {
+
+                        try {
+                            stickerColor_palette.setBackgroundColor(Color.parseColor( String.format("#%06X", (0xFFFFFF & selectedColor))));
+                        } catch (Exception e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                            stickerColor_palette.setBackgroundColor(Color.parseColor("#636161"));
+                            e.printStackTrace();
+                        }
+
+                        selectedStickerOutlineColorFromColorPalette=selectedColor;
+//                        StickerOutline_r= (selectedColor >> 16) & 0xFF;
+//                        StickerOutline_g = (selectedColor >> 8) & 0xFF;
+//                        StickerOutline_b = (selectedColor) & 0xFF;
+//                        StickerOutline_a = (selectedColor >> 24) & 0xFF;
+
+                        //Toast.makeText(getApplicationContext(),"Color: "+ String.format("#%06X", (0xFFFFFF & selectedColor)),Toast.LENGTH_SHORT).show();
+                    }
+
+                });
     }
 
 
