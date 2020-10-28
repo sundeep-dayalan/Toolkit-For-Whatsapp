@@ -15,4 +15,10 @@
     <dimen name="sticker_pack_list_item_preview_image_size">50dp</dimen>
     <dimen name="sticker_pack_list_item_preview_image_padding">4dp</dimen>
     <dimen name="sticker_pack_list_item_row_dot_horizontal_padding">4dp</dimen>
+
+    <dimen name="rippleCornerRadius">10dp</dimen>
+    <dimen name="rippleNoCornerRadius">0dp</dimen>
+    <dimen name="rippleDimension">10dp</dimen>
+
+
 </resources>

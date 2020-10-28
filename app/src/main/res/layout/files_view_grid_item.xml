@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="#FFF"
     android:layout_height="100dp">
+
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -79,11 +81,12 @@
         android:id="@+id/folderSize"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="22MB"
+        android:text=""
         android:textSize="10sp"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="50dp"
-        android:textColor="#FFFFFF"/>
+        android:textColor="#FFFFFF"
+        tools:ignore="SmallSp" />
 
 
 

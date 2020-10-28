@@ -30,6 +30,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.balysv.materialripple.MaterialRippleLayout;
 import com.bumptech.glide.Glide;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;

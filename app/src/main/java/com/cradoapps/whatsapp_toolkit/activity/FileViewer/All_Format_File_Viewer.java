@@ -178,6 +178,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
         openFile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                openFile.setClickable(false);
                 openFile.setText(Html.fromHtml("Opening shortly..."));
                 openFile();
             }
@@ -291,6 +292,7 @@ public class All_Format_File_Viewer extends AppCompatActivity {
 //
 //            if (resultCode == RESULT_OK) {
 
+        openFile.setClickable(true);
         openFile.setText(Html.fromHtml("<u>" + getString(R.string.open_file) + "</u>"));
 //            }else{
 //

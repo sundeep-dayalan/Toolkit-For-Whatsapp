@@ -31,6 +31,7 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
+import com.cradoapps.whatsapp_toolkit.Utils.DoubleClickPreventer;
 import com.cradoapps.whatsapp_toolkit.activity.FileViewer.All_Format_File_Viewer;
 import com.cradoapps.whatsapp_toolkit.adapters.GridView_Adapter_for_View_files;
 import com.cradoapps.whatsapp_toolkit.Bottom_Fragment.sort_viewfiles;
@@ -331,7 +332,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 //        Animation aniSlide = AnimationUtils.loadAnimation(context,R.anim.slide_down);
 //        bottom_menu.startAnimation(aniSlide);
         TranslateAnimation anim = new TranslateAnimation(0, 0, 0, 200);
-        anim.setDuration(500);
+        anim.setDuration(350);
         bottom_menu.setAnimation(anim);
         bottom_menu.setVisibility(View.GONE);
 
@@ -366,8 +367,8 @@ public class ViewFiles_GridView extends AppCompatActivity {
                 menu_selectall.setText("Deselect all");
                 isAllItemsSelected = true;
                 gridView_adapter_for_view_files.select();
-                Toast.makeText(getApplicationContext(), "SELECTED " + GridView_Adapter_for_View_files.selectedItems.size(), Toast.LENGTH_SHORT).show();
-                Toast.makeText(getApplicationContext(), "BOTH " + both.size(), Toast.LENGTH_SHORT).show();
+                //Toast.makeText(getApplicationContext(), "SELECTED " + GridView_Adapter_for_View_files.selectedItems.size(), Toast.LENGTH_SHORT).show();
+                //Toast.makeText(getApplicationContext(), "BOTH " + both.size(), Toast.LENGTH_SHORT).show();
 
             }
         }
@@ -387,38 +388,45 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
     public void delete(View view) {
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(ViewFiles_GridView.this);
+        DoubleClickPreventer.preventTwoClick(view);
 
-        builder.setTitle("Confirm");
-        builder.setMessage("Are you sure?");
+        if (GridView_Adapter_for_View_files.selectedItems.size() == 0) {
+            Toast.makeText(getApplicationContext(), "No selection", Toast.LENGTH_SHORT).show();
+        } else {
+            AlertDialog.Builder builder = new AlertDialog.Builder(ViewFiles_GridView.this);
 
-        builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+            builder.setTitle("Confirm");
+            builder.setMessage("Are you sure?");
 
-            public void onClick(DialogInterface dialog, int which) {
+            builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
 
-                dialog.dismiss();
+                public void onClick(DialogInterface dialog, int which) {
 
-                if (GridView_Adapter_for_View_files.selectedItems.size() == 0) {
-                    Toast.makeText(getApplicationContext(), "No selection", Toast.LENGTH_SHORT).show();
-                } else {
-                    deleteFiles(GridView_Adapter_for_View_files.selectedItems);
+                    dialog.dismiss();
+
+                    if (GridView_Adapter_for_View_files.selectedItems.size() == 0) {
+                        Toast.makeText(getApplicationContext(), "No selection", Toast.LENGTH_SHORT).show();
+                    } else {
+                        deleteFiles(GridView_Adapter_for_View_files.selectedItems);
+                    }
                 }
-            }
-        });
+            });
 
-        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
 
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
 
-                // Do nothing
-                cancel();
-                dialog.dismiss();
-            }
-        });
+                    // Do nothing
+                    cancel();
+                    dialog.dismiss();
+                }
+            });
 
-        builder.show();
+            builder.show();
 
+
+        }
 
     }
 
@@ -986,10 +994,10 @@ public class ViewFiles_GridView extends AppCompatActivity {
         System.out.println("Files selected to delete: " + list);
 
         if (list.size() == 1) {
-            Toast.makeText(getApplicationContext(), "Deleted " + list.size() + " item", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(),   "Deleted successfully", Toast.LENGTH_SHORT).show();
 
         } else {
-            Toast.makeText(getApplicationContext(), "Deleted " + list.size() + " items", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), list.size() + " items deleted", Toast.LENGTH_SHORT).show();
         }
 
         //Toast.makeText(getApplicationContext(),"Deleted "+list.size()+" items",Toast.LENGTH_SHORT).show();
@@ -1107,7 +1115,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 //        Animation aniSlide = AnimationUtils.loadAnimation(context,R.anim.slide_down);
 //        bottom_menu.startAnimation(aniSlide);
         TranslateAnimation anim = new TranslateAnimation(0, 0, 0, 200);
-        anim.setDuration(500);
+        anim.setDuration(350);
         bottom_menu.setAnimation(anim);
         bottom_menu.setVisibility(View.GONE);
 
@@ -1363,7 +1371,14 @@ public class ViewFiles_GridView extends AppCompatActivity {
     }
 
     public void openSortMenu(View v) {
-        bottom_bar.show(getSupportFragmentManager(), bottom_bar.getTag());
+        DoubleClickPreventer.preventTwoClick(v);
+
+        if(! bottom_bar.isAdded()){
+            bottom_bar.show(getSupportFragmentManager(), bottom_bar.getTag());
+        }else{
+            bottom_bar.dismiss();
+        }
+
     }
 
 

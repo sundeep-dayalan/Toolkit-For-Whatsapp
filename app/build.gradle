@@ -246,4 +246,6 @@ dependencies {
 
     implementation 'com.github.duanhong169:colorpicker:1.1.6'
 
+    implementation 'com.balysv:material-ripple:1.0.2'
+
 }

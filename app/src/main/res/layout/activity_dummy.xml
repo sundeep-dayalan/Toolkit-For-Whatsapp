@@ -162,4 +162,50 @@
         app:layout_constraintTop_toBottomOf="@+id/button5"
         app:layout_constraintVertical_bias="0.0" />
 
+    <com.balysv.materialripple.MaterialRippleLayout
+        android:id="@+id/ripple"
+        app:mrl_rippleOverlay="@bool/rippleOverlay"
+        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+        app:mrl_rippleHover="@bool/rippleHover"
+        app:mrl_rippleDimension="@dimen/rippleDimension"
+        app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+        app:mrl_rippleDuration="@integer/rippleDuration"
+        android:layout_width="100dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="436dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.831"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button6"
+        app:layout_constraintVertical_bias="0.0">
+
+    <Button
+        android:gravity="center"
+        android:id="@+id/textView11"
+        android:background="@drawable/logo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" >
+
+    </Button>
+
+    </com.balysv.materialripple.MaterialRippleLayout>
+
+
+<!--
+
+ <com.balysv.materialripple.MaterialRippleLayout
+        app:mrl_rippleOverlay="@bool/rippleOverlay"
+        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+        app:mrl_rippleHover="@bool/rippleHover"
+        app:mrl_rippleDimension="@dimen/rippleDimension"
+        app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+        app:mrl_rippleDuration="@integer/rippleDuration"
+        android:layout_width="100dp"
+        android:layout_height="50dp">
+
+    </com.balysv.materialripple.MaterialRippleLayout>
+
+    -->
+
 </androidx.constraintlayout.widget.ConstraintLayout>
