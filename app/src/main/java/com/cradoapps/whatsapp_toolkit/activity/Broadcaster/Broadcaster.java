@@ -1141,13 +1141,31 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                             //final String item = mAdapter.getData().get(position);
 
                             //new code for reminder
-                            String reminderWorkId = Broadcaster_JSON.getCurrentRemainderWorkIdUsingPosition(position);
-                            System.out.println("WorkId:" + reminderWorkId.equals("null"));
 
-                            if (!(reminderWorkId.trim().equals("null"))) {
-                                WorkManager workManager = WorkManager.getInstance(App.getAppContext());
-                                workManager.cancelWorkById(UUID.fromString(reminderWorkId));
+                            JSONArray reminderWorkIdArray = Broadcaster_JSON.getCurrentRemainderWorkIdUsingPosition(position);
+//                            System.out.println("WorkId:" + reminderWorkId.equals("null"));
+
+
+                            if(reminderWorkIdArray!=null){
+                                for(int i=0;i<reminderWorkIdArray.length();i++){
+                                    String reminderWorkId= null;
+                                    try {
+                                        reminderWorkId = reminderWorkIdArray.getString(i);
+                                    } catch (JSONException e) {
+                                        e.printStackTrace();
+                                    }
+                                    if (reminderWorkId!=null && (!reminderWorkId.trim().equals(""))) {
+                                        WorkManager workManager = WorkManager.getInstance(App.getAppContext());
+                                        workManager.cancelWorkById(UUID.fromString(reminderWorkId.trim()));
+                                    }
+                                }
                             }
+
+
+
+
+
+
                             //new code for reminder
 
                             try {
@@ -1625,12 +1643,11 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                                 }
 
                                 //new code for reminder
-                                String reminderWorkId = Broadcaster_JSON.getCurrentRemainderWorkId(selectedItemID);
-                                System.out.println("WorkId:" + reminderWorkId.equals("null"));
-                                if (!(reminderWorkId.trim().equals("null"))) {
-                                    WorkManager workManager = WorkManager.getInstance(App.getAppContext());
-                                    workManager.cancelWorkById(UUID.fromString(reminderWorkId));
-                                }
+
+                                cancelReminderWorkByBroadcastId(selectedItemID);
+
+
+
                                 //new code for reminder
 
                                 Broadcaster_JSON.updateBroadcastDetails(selectedItemID, DATA_Name,
@@ -1642,7 +1659,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                                 //new code for reminder
                                 if (DATA_remindMe) {
                                     System.out.println("Remind if");
-                                    new Remainder(this, selectedItemID, DATA_Date, DATA_Time, DATA_reminderMode);
+                                    new Remainder(this, selectedItemID, DATA_Date, DATA_Time,DATA_Days, DATA_reminderMode);
                                 }
                                 //new code for reminder
 
@@ -1679,7 +1696,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                             //new code for reminder
                             if (DATA_remindMe) {
                                 System.out.println("Remind if");
-                                new Remainder(this, broadcastId, DATA_Date, DATA_Time, DATA_reminderMode);
+                                new Remainder(this, broadcastId, DATA_Date, DATA_Time,DATA_Days, DATA_reminderMode);
                             }
                             //new code for reminder
 
@@ -1704,7 +1721,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                             //new code for reminder
                             if (DATA_remindMe) {
                                 System.out.println("Remind if");
-                                new Remainder(this, broadcastId, DATA_Date, DATA_Time, DATA_reminderMode);
+                                new Remainder(this, broadcastId, DATA_Date, DATA_Time,DATA_Days, DATA_reminderMode);
                             }
                             //new code for reminder
 
@@ -2356,6 +2373,26 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
             }
         }
         return false;
+    }
+
+    public static void cancelReminderWorkByBroadcastId(String broadcastId){
+        JSONArray reminderWorkIdArray = Broadcaster_JSON.getCurrentRemainderWorkId(broadcastId);
+        try {
+            if(reminderWorkIdArray!=null){
+                for(int i=0;i<reminderWorkIdArray.length();i++){
+                    String reminderWorkId = reminderWorkIdArray.getString(i);
+//                    System.out.println("WorkId:" + reminderWorkId.equals("null"));
+                    if (reminderWorkId!=null) {
+                        WorkManager workManager = WorkManager.getInstance(App.getAppContext());
+                        workManager.cancelWorkById(UUID.fromString(reminderWorkId.trim()));
+                    }
+                }
+                Broadcaster_JSON.setReminderWorkIdArrayToNull(broadcastId);
+            }
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
     }
 
 

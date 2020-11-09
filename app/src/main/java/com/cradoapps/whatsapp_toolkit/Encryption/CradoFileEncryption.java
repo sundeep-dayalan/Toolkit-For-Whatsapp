@@ -5,6 +5,8 @@ import com.snatik.storage.Storage;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
 
+import org.json.JSONObject;
+
 public class CradoFileEncryption {
 
     //https://github.com/sromku/android-storage#security-configuration   REFER THIS
@@ -49,6 +51,8 @@ public class CradoFileEncryption {
 
 
         String content = "";
+        StringBuilder contentBuilder=new StringBuilder();
+
 
         try {
 

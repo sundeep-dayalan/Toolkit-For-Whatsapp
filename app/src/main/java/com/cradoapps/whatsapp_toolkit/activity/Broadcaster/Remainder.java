@@ -1,17 +1,26 @@
 package com.cradoapps.whatsapp_toolkit.activity.Broadcaster;
 
 import android.content.Context;
+import android.os.Build;
 
+import com.cradoapps.whatsapp_toolkit.Utils.App;
+import com.cradoapps.whatsapp_toolkit.Utils.Constants;
+import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
+
+import androidx.annotation.RequiresApi;
+import androidx.work.Constraints;
 import androidx.work.Data;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.OneTimeWorkRequest;
 import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
 
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.concurrent.TimeUnit;
 
 import static androidx.work.ExistingWorkPolicy.REPLACE;
+import static com.cradoapps.whatsapp_toolkit.activity.Broadcaster.RemainderWorker.writeBroadcasterTimestamp;
 import static java.util.Calendar.AM_PM;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -22,7 +31,8 @@ public class Remainder {
     Context context;
 
     //    date:04-08-2020   time:5:04:PM    days:[Mon,Tue,Wed,Thu,Fri]
-    Remainder(Context _context, String BroadcastId, String dateString, String timeString, String reminderMode) {
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    Remainder(Context _context, String BroadcastId, String dateString, String timeString, ArrayList<String> daysArray, String reminderMode) {
         context = _context;
 
         if (reminderMode.trim().equalsIgnoreCase("once")) {
@@ -38,68 +48,113 @@ public class Remainder {
             int mins = Integer.valueOf(timeSplit[1]);
             boolean isAM = timeSplit[2].equals("AM");
 
-            singleReminder(year, month, date, hours, mins, isAM, BroadcastId);
+            try {
+                String broadcastName=Broadcaster_JSON.getBroadcastDetailsObject(BroadcastId).getString("name");
+                String AMPM_temp=isAM?" AM":"PM";
+                String contentToWrite=BroadcastId+ ": Once Reminder for "+year+"/"+month+"/"+date+" "+hours+":"+mins+":"+"00"+AMPM_temp;
+                writeBroadcasterTimestamp(broadcastName+".txt",contentToWrite);
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+                e.printStackTrace();
+            }
+            onceReminder(year, month, date, hours, mins, isAM, BroadcastId);
         } else {
 //            Toast.makeText(context,"Multi",Toast.LENGTH_SHORT).show();
+
             System.out.println("Remind multiple");
             String[] timeSplit = timeString.split(":");
             int hours = Integer.valueOf(timeSplit[0]);
             int mins = Integer.valueOf(timeSplit[1]);
             boolean isAM = timeSplit[2].equals("AM");
 //            String daysString=getWorkDaysString(daysArray);
-            repeatReminder(hours, mins, isAM, BroadcastId);
+            try {
+                String broadcastName=Broadcaster_JSON.getBroadcastDetailsObject(BroadcastId).getString("name");
+                String AMPM_temp=isAM?" AM":"PM";
+                String contentToWrite=BroadcastId+ ": Repeat Reminder for "+daysArray+"  "+hours+":"+mins+":"+"00"+AMPM_temp;
+                writeBroadcasterTimestamp(broadcastName+".txt",contentToWrite);
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+                e.printStackTrace();
+            }
+            TriggerPeriodicWorkRequestForRepeatMode(hours, mins, isAM, BroadcastId,daysArray);
         }
     }
 
-    void singleReminder(int year, int month, int date, int hours, int mins, boolean isAM, String broadcastId) {
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    void onceReminder(int year, int month, int date, int hours, int mins, boolean isAM, String broadcastId) {
         time = String.valueOf(Calendar.getInstance().getTimeInMillis());
         NOTIFICATION_ID = time;
         NOTIFICATION_WORK = time;
         Calendar notifyTime = createCalenderObject(year, month, date, hours, mins, isAM);
         long delay = notifyTime.getTimeInMillis() - Calendar.getInstance().getTimeInMillis();
 
+
+        System.out.println(delay);
+        if(delay< Constants.RemainderBufferTime){
+
+            try {
+                String broadcastName=Broadcaster_JSON.getBroadcastDetailsObject(broadcastId).getString("name");
+                String contentToWrite="broadcastId:"+broadcastId+ "      : TriggerOneTimeWorkRequest";
+                writeBroadcasterTimestamp(broadcastName+".txt",contentToWrite);
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+                e.printStackTrace();
+            }
+
+            TriggerOneTimeWorkRequest(broadcastId,delay);
+
+        }else{
+            try {
+                String broadcastName=Broadcaster_JSON.getBroadcastDetailsObject(broadcastId).getString("name");
+                String contentToWrite="broadcastId:"+broadcastId+ "         : TriggerPeriodicWorkRequestForOnceMode";
+                writeBroadcasterTimestamp(broadcastName+".txt",contentToWrite);
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+                e.printStackTrace();
+            }
+            TriggerPeriodicWorkRequestForOnceMode(broadcastId);
+        }
+    }
+
+    void TriggerOneTimeWorkRequest(String broadcastId,long delay){
+
+        System.out.println("Reminder TriggerOneTimeWorkRequest");
         Data data = new Data.Builder()
                 .putInt(NOTIFICATION_ID, 100)
                 .build();
 
-//        scheduleNotification(delay,data,days);
-        OneTimeWorkRequest notificationWork = new OneTimeWorkRequest.Builder(RemainderWorker.class).setInitialDelay(delay, MILLISECONDS).setInputData(data).build();
-        String workId = notificationWork.getId().toString();
-//        System.out.println("inside1:"+workId);
-//        System.out.println("delay:"+delay);
-//        SharedPreferences sharedpreferences = App.getAppContext().getSharedPreferences(workId, Context.MODE_PRIVATE);
-//        SharedPreferences.Editor editor = sharedpreferences.edit();
-//        editor.putString("id", notificationWork.getId().toString());
-//        editor.commit();
 
-//        write workId to DB
+
+//        scheduleNotification(delay,data,days);
+        OneTimeWorkRequest notificationWork = new OneTimeWorkRequest.Builder(OneTimeWorkManager.class).setInitialDelay(delay, MILLISECONDS).setInputData(data).build();
+        String workId = notificationWork.getId().toString();
         Broadcaster_JSON.addReminderWorkId(broadcastId, workId);
 
         WorkManager instanceWorkManager = WorkManager.getInstance(context);
         instanceWorkManager.beginUniqueWork(NOTIFICATION_WORK, REPLACE, notificationWork).enqueue();
-        System.out.println("inside:" + 1);
     }
 
 
-    void repeatReminder(int hours, int mins, boolean isAM, String broadcastId) {
+    void TriggerPeriodicWorkRequestForOnceMode(String broadcastId) {
 
-        System.out.println("inside Repeat method:" + 1);
+//        System.out.println("inside Repeat method:" + 1);
 
+        System.out.println("Reminder TriggerPeriodicWorkRequestForOnceMode");
         time = String.valueOf(Calendar.getInstance().getTimeInMillis());
 
         NOTIFICATION_ID = time;
         NOTIFICATION_WORK = time;
 
 
-        int[] dateDetailsForRepeat = populateStartMonthAndDateForRepeat(hours, mins, isAM);
-        int date = dateDetailsForRepeat[0];
-        int month = dateDetailsForRepeat[1];
-        int year = dateDetailsForRepeat[2];
-
-
-        Calendar notifyTime = createCalenderObject(year, month, date, hours, mins, isAM);
-        long delay = notifyTime.getTimeInMillis() - Calendar.getInstance().getTimeInMillis();
-        System.out.println("Delay:" + delay);
+//        int[] dateDetailsForRepeat = populateStartMonthAndDateForRepeat(hours, mins, isAM);
+//        int date = dateDetailsForRepeat[0];
+//        int month = dateDetailsForRepeat[1];
+//        int year = dateDetailsForRepeat[2];
+//
+//
+//        Calendar notifyTime = createCalenderObject(year, month, date, hours, mins, isAM);
+//        long delay = notifyTime.getTimeInMillis() - Calendar.getInstance().getTimeInMillis();
+//        System.out.println("Delay:" + delay);
         Data data = new Data.Builder()
                 .putInt(NOTIFICATION_ID, 100)
                 .build();
@@ -110,25 +165,67 @@ public class Remainder {
         PeriodicWorkRequest notificationWork =
                 new PeriodicWorkRequest.Builder(
                         RemainderWorker.class,
-                        15,                        //1day=1440 minutes
+                        Constants.RepeatWorkManagerTime,                        //1day=1440 minutes
                         TimeUnit.MINUTES
-                ).setInitialDelay(delay, MILLISECONDS).setInputData(data)
+                ).setInputData(data)
                         .build();
         String workId = notificationWork.getId().toString();
-//        System.out.println("inside:"+2);
-////        String workDaysString=getWorkDaysString(days);
-//        System.out.println("inside:"+workId);
-//        SharedPreferences sharedpreferences = App.getAppContext().getSharedPreferences(workId, Context.MODE_PRIVATE);
-//        SharedPreferences.Editor editor = sharedpreferences.edit();
-//        editor.putString("id", notificationWork.getId().toString());
-//        editor.putString("days",workDaysString);
-//        editor.commit();
-//        Broadcaster_JSON.
         Broadcaster_JSON.addReminderWorkId(broadcastId, workId);
         WorkManager instanceWorkManager = WorkManager.getInstance(context);
         instanceWorkManager.enqueueUniquePeriodicWork(NOTIFICATION_WORK, ExistingPeriodicWorkPolicy.REPLACE, notificationWork);
     }
 
+    void TriggerPeriodicWorkRequestForRepeatMode(int hours, int mins, boolean isAM, String broadcastId,ArrayList<String> daysArray) {
+
+//        System.out.println("inside Repeat method:" + 1);
+        System.out.println("Reminder TriggerPeriodicWorkRequestForRepeatMode");
+        time = String.valueOf(Calendar.getInstance().getTimeInMillis());
+
+        NOTIFICATION_ID = time;
+        NOTIFICATION_WORK = time;
+
+        long nextRepeatNotiTimeInMillis= generateNextRepeatNotificationTime(hours,mins,isAM,broadcastId,daysArray,System.currentTimeMillis());
+//        nextRepeatNotiTimeInMillis=nextRepeatNotiTimeInMillis;//1 second reduce delay
+        Broadcaster_JSON.setNextRepeatNotiTimeInDB(broadcastId,nextRepeatNotiTimeInMillis);
+
+//        System.out.println("Delay:" + delay);
+        Data data = new Data.Builder()
+                .putInt(NOTIFICATION_ID, 100)
+                .build();
+
+//
+//                days=null;
+//        scheduleNotification(delay,data,days);
+        PeriodicWorkRequest notificationWork =
+                new PeriodicWorkRequest.Builder(
+                        RemainderWorker.class,
+                        Constants.RepeatWorkManagerTime,                        //1day=1440 minutes
+                        TimeUnit.MINUTES
+                ).setInputData(data)
+                        .build();
+        String workId = notificationWork.getId().toString();
+        System.out.println("broadcastId:"+broadcastId+"\nReminder workId:"+workId);
+        Broadcaster_JSON.addReminderWorkId(broadcastId, workId);
+        WorkManager instanceWorkManager = WorkManager.getInstance(context);
+        instanceWorkManager.enqueueUniquePeriodicWork(NOTIFICATION_WORK, ExistingPeriodicWorkPolicy.REPLACE, notificationWork);
+    }
+
+
+//    public static void generateNextRepeatNotificationTime(int hours, int mins, boolean isAM, String broadcastId,ArrayList<String> daysArray){
+//        String[] days={"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
+//        Calendar currentTime = Calendar.getInstance();
+//
+//        Calendar nextRepeatNotificationTime=Calendar.getInstance();
+//        if(currentTime.get(AM_PM) == Calendar.AM){
+//           if(isAM){
+//               int currentDayInt=currentTime.get(Calendar.DAY_OF_WEEK);
+//               currentDayInt=(currentDayInt+1)>7?1:currentDayInt;
+//           }else{
+//
+//           }
+//        }
+//
+//    }
 
     int[] populateStartMonthAndDateForRepeat(int hour, int mins, boolean isAM) {
         Calendar currentTime = Calendar.getInstance();
@@ -205,6 +302,53 @@ public class Remainder {
 //        }
 //        return daysString;
 //    }
+
+    public static long generateNextRepeatNotificationTime(int hours, int mins, boolean isAM, String broadcastId,ArrayList<String> daysArray,long fromTimeInMillis){
+        String[] days={"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
+        Calendar currentTime = Calendar.getInstance();
+        currentTime.setTimeInMillis(fromTimeInMillis);
+
+        int currentDayInt=currentTime.get(Calendar.DAY_OF_WEEK);
+        String currentDayString=days[currentDayInt-1];
+
+
+        System.out.println(currentDayString);
+        Calendar nextRepeatNotificationTime=Calendar.getInstance();
+
+        nextRepeatNotificationTime.set(Calendar.HOUR, hours);
+        nextRepeatNotificationTime.set(Calendar.MINUTE,mins);
+        nextRepeatNotificationTime.set(Calendar.SECOND,0);
+
+        if(isAM){
+            nextRepeatNotificationTime.set(AM_PM, Calendar.AM);
+        }else{
+            nextRepeatNotificationTime.set(AM_PM, Calendar.PM);
+        }
+
+        System.out.println();
+
+        if(daysArray.contains(currentDayString)){
+            if(currentTime.getTimeInMillis()>=nextRepeatNotificationTime.getTimeInMillis())
+
+                nextRepeatNotificationTime.add(Calendar.DATE, 1);
+        }
+
+        for(int i=0;i<7;i++){
+            int tempDayInt=nextRepeatNotificationTime.get(Calendar.DAY_OF_WEEK);
+            String tempDayString=days[tempDayInt-1];
+            System.out.println(tempDayInt+" "+tempDayString +" "+nextRepeatNotificationTime.getTimeInMillis());
+            if(daysArray.contains(tempDayString)){
+                break;
+            }else{
+                nextRepeatNotificationTime.add(Calendar.DATE, 1);
+            }
+        }
+
+        System.out.println(nextRepeatNotificationTime.get(Calendar.DATE)+" "+nextRepeatNotificationTime.get(Calendar.HOUR)+" "+nextRepeatNotificationTime.get(Calendar.MINUTE)+" "+nextRepeatNotificationTime.get(Calendar.SECOND));
+        Long nextRepeatNotiTimeInMillis=nextRepeatNotificationTime.getTimeInMillis();
+        return nextRepeatNotiTimeInMillis;
+    }
+
 }
 
 

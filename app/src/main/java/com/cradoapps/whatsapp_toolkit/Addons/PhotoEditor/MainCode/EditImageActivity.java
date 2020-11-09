@@ -1249,6 +1249,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
 
                             sneek_outlineSize.setProgress(sneek_outlineSize.getProgress()+1);
+                            PhotoEditor.update();
 
                         } catch (Exception e) {
                             CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());

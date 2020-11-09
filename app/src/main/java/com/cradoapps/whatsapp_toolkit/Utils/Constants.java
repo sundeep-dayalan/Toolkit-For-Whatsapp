@@ -66,7 +66,7 @@ public class Constants {
 // delete this folder in sticker list and details method name = deleteTempDataOfFreeHandCrop
 
     public final static String BROADCASTER_DATABASE_DIRECTORY_NAME = "config-broadcaster/";
-    public final static String BROADCASTER_DATABASE_JSON_FILE_LOCATION = TEMP_DIRECTORY_PATH + BROADCASTER_DATABASE_DIRECTORY_NAME;
+    public final static String BROADCASTER_DATABASE_JSON_FILE_LOCATION = ROOT_DIRECTORY + BROADCASTER_DATABASE_DIRECTORY_NAME;
     public final static String BROADCASTER_DIRECTORY_NAME = "Broadcasts/";
     public final static String BROADCASTER_FILES_PATH = ROOT_DIRECTORY + BROADCASTER_DIRECTORY_NAME;
     public final static String BROADCASTER_DATABASE_JSON_FILE_NAME = "do-not-alter.json";
@@ -126,5 +126,14 @@ public class Constants {
 
     public static String ERROR_LOG_SHARE_HTML_BODY =
             "<p style=\"font-size:2px\">This is a paragraph.</p>";
+
+
+    //    Rathish
+    //    RemainderBufferTime : Time to trigger single workmanager
+    public static long RemainderBufferTime=900000;  //15 mins in milliseconds
+
+    public static int RepeatWorkManagerTime = 15; //in minutes
+
+
 
 }

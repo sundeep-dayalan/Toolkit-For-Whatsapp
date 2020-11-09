@@ -162,6 +162,24 @@
         app:layout_constraintTop_toBottomOf="@+id/button5"
         app:layout_constraintVertical_bias="0.0" />
 
+    <EditText
+        android:id="@+id/et_workId"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <Button
+        android:id="@+id/checkWorkIdExists"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="check work"
+        android:onClick="checkJSONNullAndWriteArray"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/et_workId"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <com.balysv.materialripple.MaterialRippleLayout
         android:id="@+id/ripple"
         app:mrl_rippleOverlay="@bool/rippleOverlay"

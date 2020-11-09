@@ -23,10 +23,12 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -35,9 +37,13 @@ import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleObserver;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.OnLifecycleEvent;
 
+import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster_JSON;
 import com.google.android.material.navigation.NavigationView;
+import com.google.common.util.concurrent.ListenableFuture;
 import com.google.gson.Gson;
 import com.snatik.storage.Storage;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.localpojo.DrawerMenuPojo;
@@ -62,9 +68,12 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import java.util.concurrent.Executor;
 
 
+import androidx.work.WorkInfo;
+import androidx.work.WorkManager;
 import de.hdodenhof.circleimageview.CircleImageView;
 import top.defaults.colorpicker.ColorPickerPopup;
 
@@ -190,6 +199,32 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
     }//oncreate
 
+
+
+    public void checkJSONNullAndWriteArray(View view){
+        EditText workEt=(EditText) findViewById(R.id.et_workId);
+        String workId=workEt.getText().toString().trim();
+
+        LiveData<WorkInfo> statuses=WorkManager.getInstance().getWorkInfoByIdLiveData(UUID.fromString(workId));
+
+//        WorkManager.getInstance().getWorkInfoByIdLiveData(UUID.fromString(workId))
+//                .observe(lifecycleOwner, new Observer<WorkInfo>() {
+//                    @Override
+//                    public void onChanged(@Nullable WorkInfo workInfo) {
+//                        if (workInfo != null && workInfo.state == WorkInfo.State.SUCCEEDED) {
+//                            displayMessage("Work finished!")
+//                        }
+//                    }
+//                });
+
+        WorkManager.getInstance().getWorkInfoByIdLiveData(UUID.fromString(workId))
+                .observe(this, new Observer<WorkInfo>() {
+                    @Override
+                    public void onChanged(@Nullable WorkInfo workInfo) {
+                        Toast.makeText(getApplicationContext(),workInfo.getState().toString(),Toast.LENGTH_LONG).show();
+                    }
+                });//Toast.makeText(getApplicationContext(),statuses.toString(),Toast.LENGTH_LONG).show();
+    }
 
     public void setDate(View view) throws JSONException {
 //        new DatePickerDialog(
