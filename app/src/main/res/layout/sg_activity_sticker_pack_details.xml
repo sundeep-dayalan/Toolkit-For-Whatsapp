@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+
+    <RelativeLayout
+
+        android:id="@+id/constraintLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:background="#FFFFFF">
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/backRipple"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius">
+
+            <TextView
+                android:id="@+id/back"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:background="@drawable/goback_logo"
+                android:onClick="goBack" />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+        <ImageView
+            android:id="@+id/tray_image"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_toEndOf="@id/backRipple"
+            android:contentDescription="@string/tray_image_content_description"
+            android:src="@color/colorAccent"
+            android:visibility="visible"
+            tools:src="@color/colorAccent" />
+
+        <me.grantland.widget.AutofitTextView
+            android:id="@+id/pack_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_from_tray_to_name"
+            android:layout_marginTop="8dp"
+            android:layout_toEndOf="@id/tray_image"
+            android:gravity="start"
+            android:maxLines="1"
+            android:textColor="#000"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:minTextSize="12sp"
+            tools:text="Name" />
+
+        <TextView
+            android:id="@+id/author"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/pack_name"
+            android:layout_marginStart="@dimen/margin_from_tray_to_name"
+            android:layout_marginTop="10dp"
+            android:layout_toEndOf="@id/tray_image"
+            android:maxLines="1"
+            app:layout_constraintStart_toEndOf="@+id/tray_image"
+            app:layout_constraintTop_toBottomOf="@+id/pack_name"
+            tools:text="Author" />
+
+        <TextView
+            android:id="@+id/dot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/pack_name"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="6dp"
+            android:layout_toEndOf="@id/author"
+            android:text="@string/dot"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pack_size"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/pack_name"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_toRightOf="@id/dot"
+            tools:text="Size" />
+
+        <!--        <TextView-->
+        <!--            android:id="@+id/addNew"-->
+        <!--            android:onClick="addNewSticker"-->
+        <!--            android:layout_width="140dp"-->
+        <!--            android:layout_height="50dp"-->
+        <!--            android:background="@drawable/add_sticker_button"-->
+        <!--            android:layout_alignParentRight="true"-->
+        <!--            android:layout_centerVertical="true"/>-->
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/add_to_whatsapp_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/constraintLayout"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp">
+
+        <TextView
+            android:id="@+id/warningNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:maxLines="2"
+            android:text="@string/sticker_add_to_pack_warning_msg"
+            android:textAlignment="center"
+            android:textSize="12sp" />
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius">
+
+            <RelativeLayout
+
+                android:id="@+id/add_to_whatsapp_button_bg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+
+                android:background="@drawable/whatsapp_color_rounded_button">
+
+
+                <TextView
+                    android:id="@+id/add_to_whatsapp_button_TV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="10dp"
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp"
+                    android:text="Add to WhatsApp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp" />
+
+
+            </RelativeLayout>
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+    </RelativeLayout>
+
+    <FrameLayout
+        android:id="@+id/frame_sticekrs"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/add_to_whatsapp_layout"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginBottom="20dp">
+
+        <com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator.BottomFadingRecyclerView
+            android:id="@+id/sticker_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="100dp"
+            android:scrollbars="none" />
+
+
+    </FrameLayout>
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/createStickerBtnLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="90dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:onClick="addNewSticker"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="40dp"
+        app:cardUseCompatPadding="true"
+        card_view:cardElevation="5dp">
+
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.wang.avi.AVLoadingIndicatorView
+                android:id="@+id/loading_avi"
+                style="@style/AVLoadingIndicatorView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:visibility="visible"
+                app:indicatorColor="@color/blueish_theme_dark"
+                app:indicatorName="LineScaleIndicator" />
+
+
+            <TextView
+                android:id="@+id/create_sticker_btn_logo"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:layout_toEndOf="@id/loading_avi"
+                android:background="@drawable/create_sticker_logo"
+                android:visibility="visible" />
+
+            <TextView
+                android:id="@+id/create_sticker_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="20dp"
+                android:layout_toRightOf="@id/create_sticker_btn_logo"
+                android:clickable="true"
+                android:gravity="center_horizontal|center_vertical"
+                android:onClick="addNewSticker"
+                android:text="Create sticker"
+                android:textColor="@color/blueish_theme_dark"
+                android:textSize="16sp"
+                android:visibility="visible"
+
+                />
+
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+
+</RelativeLayout>

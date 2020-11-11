@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout  xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+
+    android:padding="20dp"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:id="@+id/rootLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/image_card"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_centerHorizontal="true"
+            android:background="@drawable/app_notice_success"
+            android:layout_marginTop="10dp"/>
+
+        <TextView
+            android:id="@+id/head"
+            android:layout_below="@id/image_card"
+            android:layout_centerHorizontal="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Login successful"
+            android:textSize="20sp"
+            android:textColor="#000"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:id="@+id/message"
+            android:layout_below="@id/head"
+            android:layout_centerHorizontal="true"
+            android:textAlignment="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/confirm_to_delete_desc"
+            android:textSize="15sp"
+            android:layout_marginTop="20dp"/>
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/ok_btn_ripple"
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="20dp"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="120dp"
+            android:layout_height="40dp"
+            android:layout_below="@id/message"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="20dp" >
+
+            <TextView
+                android:id="@+id/ok_btn"
+                android:layout_width="120dp"
+                android:layout_height="40dp"
+                android:background="@drawable/blue_rounded_button"
+                android:text="OK"
+                android:gravity="center_horizontal|center_vertical"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+
+        <com.ebanx.swipebtn.SwipeButton
+            android:id="@+id/swipe_to_delete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/ok_btn_ripple"
+            app:inner_text="Swipe to delete"
+            app:inner_text_color="#000"
+            app:inner_text_size="16sp"
+            app:inner_text_top_padding="18dp"
+            app:inner_text_bottom_padding="18dp"
+            app:inner_text_background="@drawable/swipe_to_delete_bg"
+            app:button_image_height="57dp"
+            app:button_image_width="60dp"
+            app:button_image_disabled="@drawable/swipe_to_delete_icon"
+            app:button_image_enabled="@drawable/fingerprint_logo_white"
+            app:button_left_padding="-1dp"
+            app:button_right_padding="0dp"
+            app:button_top_padding="0dp"
+            app:button_bottom_padding="0dp"
+            app:button_background="@drawable/swipe_to_delete_bg"
+            app:initial_state="disabled"
+            app:has_activate_state="true"
+            android:layout_marginBottom="10dp"
+
+            />
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/swipe_to_delete"
+            android:paddingTop="20dp"
+            android:padding="10dp">
+
+            <TextView
+                android:visibility="visible"
+                android:id="@+id/cancel_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:text="@string/cancel"
+                android:textSize="16sp"
+                android:textColor="@color/blueish_theme"
+                />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+    </RelativeLayout>
+
+
+
+</RelativeLayout>

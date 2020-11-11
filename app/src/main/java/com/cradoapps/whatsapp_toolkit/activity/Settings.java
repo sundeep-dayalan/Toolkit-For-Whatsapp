@@ -1,0 +1,691 @@
+package com.cradoapps.whatsapp_toolkit.activity;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+
+import android.Manifest;
+import android.app.AlarmManager;
+import android.app.AlertDialog;
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.animation.TranslateAnimation;
+import android.widget.LinearLayout;
+import android.widget.Switch;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.cradoapps.whatsapp_toolkit.Utils.Constants;
+import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
+import com.cradoapps.whatsapp_toolkit.R;
+import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
+import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
+import com.cradoapps.whatsapp_toolkit.Widgets.Autostart_Permission_Service;
+import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster_JSON;
+
+import org.json.JSONException;
+
+import java.io.File;
+import java.io.IOException;
+
+import me.grantland.widget.AutofitTextView;
+
+public class Settings extends AppCompatActivity {
+
+    private static final int SYSTEM_ALERT_WINDOW_PERMISSION = 2084;
+    private static final int CONFIRM_TO_DELETE = 1;
+    private static final int STORAGE_PERMISSION = 0412;
+    AutofitTextView allowfloatingWindow_Btn_TV, storage_Btn_TV;
+    TextView header_text;
+    Typeface gothic_B;
+    Switch myfiles_auth_delete_switch, MemoryManager_auth_delete_switch;
+    static String currentAskForConfirmationKey;
+    boolean myFilesIsAuthToDelete = true;
+    boolean memoryManagerIsAuthToDelete = true;
+
+    LinearLayout settings;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings);
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
+        initViews();
+
+        //animate();
+
+        CheckDefaultPermissions checkDefaultPermissions = new CheckDefaultPermissions();
+        checkDefaultPermissions.execute();
+
+    }
+
+    private void animate() {
+
+        TranslateAnimation anim1 = new TranslateAnimation(0, 0, 200, 0);
+        anim1.setDuration(200);
+        settings.setAnimation(anim1);
+    }
+
+
+    private class CheckDefaultPermissions extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+
+            if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(Settings.this)))) {
+
+                runOnUiThread(() -> {
+                    allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
+                });
+
+            } else {
+
+
+                runOnUiThread(() -> {
+                    allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.deny_str));
+                });
+
+            }
+
+
+            if (Build.VERSION.SDK_INT >= 23) {
+                final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+
+                if (ContextCompat.checkSelfPermission(Settings.this,
+                        Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                    runOnUiThread(() -> {
+                        storage_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
+                    });
+
+
+                } else {
+
+                    runOnUiThread(() -> {
+                        storage_Btn_TV.setText(getApplicationContext().getString(R.string.granted_str));
+                    });
+
+
+                }
+            }
+
+            try {
+
+                if (!AppSettingsDatabase.getJsonFile_Availability()) {
+                    AppSettingsDatabase.createJsonFile();
+                }
+
+                myFilesIsAuthToDelete = AppSettingsDatabase.getIsAuthRequiredToDeleteMyFiles();
+
+                runOnUiThread(() -> {
+                    myfiles_auth_delete_switch.setChecked(myFilesIsAuthToDelete);
+                });
+
+
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                e.printStackTrace();
+            }
+
+
+            try {
+
+                if (!AppSettingsDatabase.getJsonFile_Availability()) {
+                    AppSettingsDatabase.createJsonFile();
+                }
+
+                memoryManagerIsAuthToDelete = AppSettingsDatabase.getIsAuthRequiredToDeleteFilesInMemoryManager();
+
+                runOnUiThread(() -> {
+                    MemoryManager_auth_delete_switch.setChecked(memoryManagerIsAuthToDelete);
+
+                });
+
+            } catch (IOException | JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                e.printStackTrace();
+            }
+
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+        }
+    }//checkDefaultPermissions
+
+
+    private void initViews() {
+
+        gothic_B = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
+
+        allowfloatingWindow_Btn_TV = findViewById(R.id.allowfloatingWindow_Btn_TV);
+        storage_Btn_TV = findViewById(R.id.storage_Btn_TV);
+        header_text = findViewById(R.id.header_text);
+        header_text.setTypeface(gothic_B);
+        myfiles_auth_delete_switch = findViewById(R.id.myfiles_auth_delete_switch);
+        MemoryManager_auth_delete_switch = findViewById(R.id.MemoryManager_auth_delete_switch);
+
+        setMyfiles_auth_delete_switch_Listener();
+        setMemoryManager_auth_delete_switch_Listener();
+
+        settings = findViewById(R.id.settings);
+    }
+
+    private void setMemoryManager_auth_delete_switch_Listener() {
+
+        MemoryManager_auth_delete_switch.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                System.out.println("myFilesIsAuthToDelete: " + memoryManagerIsAuthToDelete);
+                if (memoryManagerIsAuthToDelete) {
+
+                    MemoryManager_auth_delete_switch.setChecked(true);
+                    currentAskForConfirmationKey = Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity;
+                    askForConfirmationToDelete(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity);
+                    memoryManagerIsAuthToDelete = false;
+
+                } else {
+
+                    MemoryManager_auth_delete_switch.setChecked(true);
+                    memoryManagerIsAuthToDelete = true;
+                    try {
+                        updateMemoryManagerAuthSettings();
+                    } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                        e.printStackTrace();
+                    }
+                }
+
+            }
+        });
+    }
+
+    private void setMyfiles_auth_delete_switch_Listener() {
+
+
+        myfiles_auth_delete_switch.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                System.out.println("myFilesIsAuthToDelete: " + myFilesIsAuthToDelete);
+                if (myFilesIsAuthToDelete) {
+
+                    myfiles_auth_delete_switch.setChecked(true);
+                    currentAskForConfirmationKey = Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity;
+                    askForConfirmationToDelete(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity);
+                    myFilesIsAuthToDelete = false;
+
+                } else {
+
+                    myfiles_auth_delete_switch.setChecked(true);
+                    myFilesIsAuthToDelete = true;
+                    try {
+                        updateMyFilesAuthSettings();
+                    } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
+
+    }
+
+    public void updateMyFilesAuthSettings() throws IOException, JSONException {
+
+
+        System.out.println("updateMyFilesAuthSettings: \n" + "\nmyFilesIsAuthToDelete: " + myFilesIsAuthToDelete);
+
+        myfiles_auth_delete_switch.setChecked(myFilesIsAuthToDelete);
+
+        if (AppSettingsDatabase.getJsonFile_Availability()) {
+            AppSettingsDatabase.updateIsAuthRequiredToDeleteMyFiles(myFilesIsAuthToDelete);
+        } else {
+            AppSettingsDatabase.createJsonFile();
+            AppSettingsDatabase.updateIsAuthRequiredToDeleteMyFiles(myFilesIsAuthToDelete);
+        }
+    }
+
+    public void updateMemoryManagerAuthSettings() throws IOException, JSONException {
+
+
+        System.out.println("updateMemoryManagerAuthSettings: \n" + "\nmemoryManagerIsAuthToDelete: " + memoryManagerIsAuthToDelete);
+
+        MemoryManager_auth_delete_switch.setChecked(memoryManagerIsAuthToDelete);
+
+        if (AppSettingsDatabase.getJsonFile_Availability()) {
+            AppSettingsDatabase.updateIsAuthRequiredToDeleteFilesInMemoryManager(memoryManagerIsAuthToDelete);
+        } else {
+            AppSettingsDatabase.createJsonFile();
+            AppSettingsDatabase.updateIsAuthRequiredToDeleteFilesInMemoryManager(memoryManagerIsAuthToDelete);
+        }
+    }
+
+    public void goBack(View view) {
+        super.onBackPressed();
+    }
+
+    public void openAutostartPermission(View view) {
+
+        getAutostartPermission();
+
+        Intent serviceIntent = new Intent(Settings.this, Autostart_Permission_Service.class);
+        serviceIntent.putExtra("type", "autostart");
+        startService(serviceIntent);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        System.out.println("requestCode: " + requestCode);
+
+        switch (requestCode) {
+
+            case SYSTEM_ALERT_WINDOW_PERMISSION: {
+
+                if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(Settings.this)))) {
+
+                    allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
+                } else {
+
+
+                    allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.deny_str));
+                }
+            }
+            case STORAGE_PERMISSION: {
+
+                if (Build.VERSION.SDK_INT >= 23) {
+                    final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+
+                    if (ContextCompat.checkSelfPermission(Settings.this,
+                            Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                        storage_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
+
+                    } else {
+
+                        storage_Btn_TV.setText(getApplicationContext().getString(R.string.granted_str));
+
+                    }
+                }
+
+            }
+
+            case CONFIRM_TO_DELETE: {
+
+                if (resultCode == RESULT_OK) {
+                    if (currentAskForConfirmationKey.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)) {
+                        try {
+                            updateMyFilesAuthSettings();
+                        } catch (IOException | JSONException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                            e.printStackTrace();
+                        }
+                    } else if (currentAskForConfirmationKey.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)) {
+                        try {
+                            updateMemoryManagerAuthSettings();
+                        } catch (IOException | JSONException e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                            e.printStackTrace();
+                        }
+                    }
+                }
+
+            }
+
+        }
+    }
+
+    public void openFloatingWindowPermission(View view) {
+
+        Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:" + getPackageName()));
+        startActivityForResult(intent, SYSTEM_ALERT_WINDOW_PERMISSION);
+    }
+
+    private void getAutostartPermission() {
+
+        try {
+
+            Intent intent = new Intent();
+            String manufacturer = android.os.Build.MANUFACTURER;
+            if ("xiaomi".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"));
+            } else if ("oppo".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"));
+            } else if ("vivo".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"));
+            } else if ("Letv".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity"));
+            } else if ("Honor".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"));
+            } else if ("oneplus".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.oneplus.security", "com.oneplus.security.chainlaunch.view.ChainLaunchAppListAct‌​ivity"));
+            } else if ("asus".equalsIgnoreCase(manufacturer)) {
+                intent.setComponent(new ComponentName("com.asus.mobilemanager", "com.asus.mobilemanager.entry.FunctionActivity")).setData(android.net.Uri.parse("mobilemanager://function/entry/AutoStart"));
+            }
+
+            startActivity(intent);
+
+        } catch (Exception e) {
+            Toast.makeText(getApplicationContext(), R.string.AutostartNotSupported, Toast.LENGTH_LONG).show();
+        }
+
+
+    }
+
+    public void openStoragePermission(View view) {
+
+        if (Build.VERSION.SDK_INT >= 23) {
+
+
+            final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+
+
+            ActivityCompat.requestPermissions(this, permissions, STORAGE_PERMISSION);
+
+
+        }
+
+    }
+
+    public void resetBroadcasterFunctionality(View view) {
+
+        String option_1 = "1. PARTIAL RESET \n(Only broadcaster details will be deleted and Media " +
+                "files won't be deleted. After reset, you can access " +
+                "media files in Interal storage>" + Constants.COMPANY_NAME + ")  " + "(Recommended)";
+
+        String option_2 = "2. FULL RESET\n(Media files & broadcaster details will be deleted)";
+
+        final String[] Options = {"RESET OPTIONS", " ",
+                option_1, " ",
+                option_2, " "};
+        android.app.AlertDialog.Builder window;
+
+        window = new AlertDialog.Builder(this);
+        // window.setTitle("Pick a color");
+        window.setItems(Options, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int position) {
+                if (position == 2) {
+
+                    executePartialResetForBroadcasterFunctionality();
+
+                } else if (position == 4) {
+
+                    executeFullResetForBroadcasterFunctionality();
+
+                }
+            }
+        });
+
+        window.show();
+    }
+
+    private void executeFullResetForBroadcasterFunctionality() {
+
+
+        try {
+
+            if (Broadcaster_JSON.getJsonFile_Availability()) {
+                Broadcaster_JSON.ClearAllRemindersWorkId();
+            }
+
+
+            File fileToBeDeleted = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION + Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
+            if (fileToBeDeleted.exists()) {
+                fileToBeDeleted.delete();
+            }
+
+            deleteRecursive(new File(Constants.BROADCASTER_FILES_PATH));
+
+
+            Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void executeFullResetForStickerGeneratorFunctionality() {
+
+
+        try {
+
+            File fileToBeDeleted = new File(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME);
+            if (fileToBeDeleted.exists()) {
+                fileToBeDeleted.delete();
+            }
+
+            deleteRecursive(new File(Constants.STICKERS_DIRECTORY_PATH));
+            Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void executePartialResetForBroadcasterFunctionality() {
+
+
+        try {
+
+            if (Broadcaster_JSON.getJsonFile_Availability()) {
+                Broadcaster_JSON.ClearAllRemindersWorkId();
+            }
+
+
+            File fileToBeDeleted = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION + Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
+            if (fileToBeDeleted.exists()) {
+                fileToBeDeleted.delete();
+            }
+
+            Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
+
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
+        }
+
+
+    }
+
+    private void executePartialResetForStickerGeneratorFunctionality() {
+
+
+        try {
+            File fileToBeDeleted = new File(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME);
+            if (fileToBeDeleted.exists()) {
+                fileToBeDeleted.delete();
+            }
+
+            Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
+
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
+        }
+
+
+    }
+
+    public void resetToolkit(View view) {
+
+
+        AlertDialog diaBox = AskOption();
+        diaBox.show();
+
+    }
+
+    private class ForceReset extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+//            runOnUiThread(() -> {
+//
+//
+//            });
+//
+//            runOnUiThread(() -> {
+//
+//            });
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            try {
+                deleteRecursive(new File(Constants.ROOT_DIRECTORY));
+                runOnUiThread(() -> {
+                    Toast.makeText(getApplicationContext(), "Completed!", Toast.LENGTH_SHORT).show();
+                });
+
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                e.printStackTrace();
+            }
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+            try {
+                restart();
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                e.printStackTrace();
+            }
+        }
+    }
+
+
+    private void restart() {
+        Intent mStartActivity = new Intent(getApplicationContext(), Splash.class);
+        int mPendingIntentId = 41297;
+
+        PendingIntent mPendingIntent = PendingIntent.getActivity(getApplicationContext(),
+                mPendingIntentId,
+                mStartActivity,
+                PendingIntent.FLAG_CANCEL_CURRENT);
+
+        AlarmManager mgr = (AlarmManager) getApplicationContext().getSystemService(Context.ALARM_SERVICE);
+        mgr.set(AlarmManager.RTC, System.currentTimeMillis() + 100, mPendingIntent);
+        System.exit(0);
+    }
+
+    private AlertDialog AskOption() {
+        AlertDialog myQuittingDialogBox = new AlertDialog.Builder(this)
+                // set message, title, and icon
+                .setTitle("Reset Toolkit")
+                .setMessage("Do you want to delete all app generated data & app settings? ")
+                .setIcon(R.drawable.delete_icon)
+
+                .setPositiveButton("Force reset", new DialogInterface.OnClickListener() {
+
+                    public void onClick(DialogInterface dialog, int whichButton) {
+                        ForceReset reset = new ForceReset();
+                        reset.execute();
+                        dialog.dismiss();
+                    }
+
+                })
+                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        dialog.dismiss();
+
+                    }
+                })
+                .create();
+
+        return myQuittingDialogBox;
+    }
+
+    private void askForConfirmationToDelete(String key) {
+        AppNotice notice = new AppNotice(Settings.this);
+        notice.setCancelable(true);
+        notice.setGravityCenter();
+        notice.askForConfirmationToChangeSettings(this, key);
+
+    }
+
+
+    void deleteRecursive(File fileOrDirectory) {
+        if (fileOrDirectory.isDirectory())
+            for (File child : fileOrDirectory.listFiles())
+                deleteRecursive(child);
+
+        fileOrDirectory.delete();
+    }
+
+    public void resetStickerGeneratorFunctionality(View view) {
+
+        String option_1 = "1. PARTIAL RESET \n(Only sticker pack details will be deleted and Stickers " +
+                "files won't be deleted. After reset, you can access " +
+                "created stickers in Interal storage>" + Constants.COMPANY_NAME + ")  " + "(Recommended)";
+
+        String option_2 = "2. FULL RESET\n(Sticker files & sticker pack details will be deleted)";
+
+        final String[] Options = {"RESET OPTIONS", " ",
+                option_1, " ",
+                option_2, " "};
+        android.app.AlertDialog.Builder window;
+
+        window = new AlertDialog.Builder(this);
+        // window.setTitle("Pick a color");
+        window.setItems(Options, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int position) {
+                if (position == 2) {
+
+                    executePartialResetForStickerGeneratorFunctionality();
+
+                } else if (position == 4) {
+
+                    executeFullResetForStickerGeneratorFunctionality();
+
+                }
+            }
+        });
+
+        window.show();
+    }
+}

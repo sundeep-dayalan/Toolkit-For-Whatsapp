@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#FFF"
+    android:layout_height="100dp">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="1dp"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true">
+        <TextView
+            android:visibility="gone"
+            android:id = "@+id/name"
+            android:layout_width = "100dp"
+            android:gravity = "center"
+            android:textSize = "15sp"
+            android:background="#B5AAAA"
+            android:layout_height = "100dp" />
+
+
+
+        <ImageView
+            android:src="@drawable/unknown"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:adjustViewBounds="false"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:id="@+id/imageView"/>
+
+        <RelativeLayout
+            android:visibility="gone"
+            android:id="@+id/fileName_layout"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_alignParentBottom="true"
+            android:background="#7C1C1B1B">
+
+            <me.grantland.widget.AutofitTextView
+                android:id="@+id/fileName_TV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:paddingRight="5dp"
+                android:paddingLeft="5dp"
+                android:textColor="#FFF"
+                android:textSize="12sp"
+                app:minTextSize="8dp"
+                android:layout_centerVertical="true"
+                android:text="Unknown file format"
+                android:maxLines="1"/>
+
+        </RelativeLayout>
+
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/play"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:layout_centerVertical="true"
+            android:layout_centerHorizontal="true"
+            android:background="@drawable/play_white"/>
+
+        <CheckBox
+            android:visibility="gone"
+            android:id="@+id/select"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_alignParentTop="true"
+            android:layout_margin="5dp"/>
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/folderSize"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="10sp"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="50dp"
+        android:textColor="#FFFFFF"
+        tools:ignore="SmallSp" />
+
+
+
+</RelativeLayout>

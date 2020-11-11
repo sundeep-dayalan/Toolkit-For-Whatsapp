@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="#FFFFFF"
+    android:layout_height="match_parent"
+    tools:context=".activity.FileViewer.All_Format_File_Viewer">
+
+    <RelativeLayout
+        android:background="#FFF"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" >
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_centerVertical="true"
+            android:layout_centerHorizontal="true"
+            android:layout_height="match_parent"
+            app:cardElevation="0dp"
+            app:cardCornerRadius="20dp">
+
+            <androidx.viewpager.widget.ViewPager
+                android:visibility="visible"
+                android:id="@+id/pager"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentTop="true" />
+
+        </androidx.cardview.widget.CardView>
+
+        <com.viewpagerindicator.CirclePageIndicator
+            android:visibility="gone"
+            android:id="@+id/indicator"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:gravity="bottom"
+            android:padding="10dip"
+            app:centered="true"
+            app:fillColor="#ff0099"
+            app:pageColor="#FF0000"
+            app:snap="false" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+
+        android:visibility="visible"
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="15dp"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:visibility="gone"
+            android:onClick="goBack"
+            android:layout_marginTop="3dp"
+            android:id="@+id/back"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/goback_logo"/>
+   <!--     <TextView
+            android:visibility="gone"
+            android:layout_centerHorizontal="true"
+            android:id="@+id/view_pager_count"
+            android:layout_centerVertical="true"
+            android:gravity="center_vertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textColor="#000"
+            android:textSize="20sp"
+            android:text=""/>-->
+
+        <TextView
+            android:id="@+id/view_pager_count"
+            android:layout_width="wrap_content"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:layout_alignParentTop="true"
+            android:layout_centerHorizontal="true"
+            android:textColor="#000"
+            android:textSize="16sp"
+            android:gravity="center_horizontal|center_vertical"
+            android:text="4/230"
+            android:background="@drawable/semi_transparent_background_for_pagecount"
+            />
+
+ <!--       <ImageView
+            android:onClick="removeFileFromTray"
+            android:id="@+id/removeFile"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/ic_delete"
+            android:layout_marginEnd="20dp"
+            android:layout_alignParentRight="true"/>-->
+
+
+    </RelativeLayout>
+
+
+
+
+
+    <RelativeLayout
+        android:id="@+id/footer"
+        android:layout_width="match_parent"
+        android:layout_marginBottom="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_alignParentBottom="true"
+        android:layout_height="40dp">
+
+        <me.grantland.widget.AutofitTextView
+            android:id="@+id/add_caption"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentStart="true"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:maxLines="2"
+            android:textSize="18sp"
+            app:minTextSize="8sp"
+            android:layout_marginEnd="20dp"
+            android:layout_toStartOf="@id/shareLayout"
+            android:text=""/>
+
+        <!--        Add a caption...-->
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/shareLayout"
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/all_file_format_button"
+            android:layout_alignParentEnd="true">
+
+            <RelativeLayout
+                android:onClick="shareFile"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp"
+                android:background="@drawable/all_file_format_button"
+             >
+
+                <com.wang.avi.AVLoadingIndicatorView
+                    android:id="@+id/shareAviLoader"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    style="@style/AVLoadingIndicatorView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:visibility="gone"
+                    app:indicatorName="LineScaleIndicator"
+                    app:indicatorColor="#FFFFFF"
+                    />
+
+                <TextView
+                    android:visibility="visible"
+                    android:onClick="shareFile"
+                    android:id="@+id/add_shareFiles"
+                    android:layout_width="match_parent"
+                    android:layout_centerVertical="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_height="match_parent"
+                    android:text="Share"
+                    android:textSize="0sp"
+                    android:background="@drawable/ic_share"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"/>
+            </RelativeLayout>
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+
+
+    </RelativeLayout>
+
+
+
+
+
+    <RelativeLayout
+        android:visibility="gone"
+        android:id="@+id/progressBarLayout"
+        android:layout_width="220dp"
+        android:layout_height="80dp"
+        android:background="@drawable/custom_progress_bg"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true">
+
+        <com.wang.avi.AVLoadingIndicatorView
+            android:id="@+id/avi"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="23dp"
+            android:layout_marginEnd="20dp"
+            style="@style/AVLoadingIndicatorView"
+            android:layout_alignParentLeft="true"
+            android:visibility="visible"
+            app:indicatorName="BallTrianglePathIndicator"
+            app:indicatorColor="#FFFFFF"
+            android:layout_marginStart="25dp"
+            />
+
+        <TextView
+            android:layout_toRightOf="@id/avi"
+            android:id="@+id/progress_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Saving files..."
+            android:textColor="#CFC9C9"
+            android:textSize="16sp"
+            android:layout_marginTop="30dp"/>
+    </RelativeLayout>
+
+    <com.balysv.materialripple.MaterialRippleLayout
+        app:mrl_rippleOverlay="@bool/rippleOverlay"
+        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+        app:mrl_rippleHover="@bool/rippleHover"
+        app:mrl_rippleDimension="@dimen/rippleDimension"
+        app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+        app:mrl_rippleDuration="@integer/rippleDuration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="20dp"
+        android:layout_above="@id/footer">
+
+        <TextView
+            android:id="@+id/openFile"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/open_file"
+            android:textSize="16sp"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp"
+            android:paddingStart="30dp"
+            android:paddingEnd="30dp"
+            android:textColor="@color/blueish_theme"
+            android:gravity="center_vertical|center_horizontal"
+      />
+
+    </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+</RelativeLayout>

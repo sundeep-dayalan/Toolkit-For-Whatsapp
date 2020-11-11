@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="rippleDuration">350</integer>
+    <bool name="rippleHover">true</bool>
+    <bool name="rippleOverlay">true</bool>
+    <fraction name="homeActivityCardLogoAlpha">0.5</fraction>
+</resources>

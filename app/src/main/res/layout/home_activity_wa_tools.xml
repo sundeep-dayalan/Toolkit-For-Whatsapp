@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/whatsapp_essentials_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginTop="30dp">
+
+    <me.grantland.widget.AutofitTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="WhatsApp tools"
+        android:textColor="#737373"
+        android:textSize="16sp"
+        android:maxLines="1"
+        android:layout_marginStart="10dp"
+        android:fontFamily="@font/googlesans_regular"
+        />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        >
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content">
+
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardStickerMaker"
+                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                android:layout_gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                card_view:cardCornerRadius="@dimen/homeActivityCardCornerRadius"
+                card_view:cardElevation="@dimen/homeActivityCardElevation"
+                card_view:cardUseCompatPadding="true"
+                android:backgroundTint="@color/homeactivityCardColor"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="1:0.6"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:focusableInTouchMode="true" >
+
+                <com.balysv.materialripple.MaterialRippleLayout
+                    app:mrl_rippleOverlay="@bool/rippleOverlay"
+                    app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                    app:mrl_rippleHover="@bool/rippleHover"
+                    app:mrl_rippleDimension="@dimen/rippleDimension"
+                    app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+                    app:mrl_rippleDuration="@integer/rippleDuration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:onClick="openStickerMaker"
+                    android:layout_margin="10dp">
+
+                    <RelativeLayout
+                        android:id="@+id/StickerMakerCard_row1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/StickerMakerCard_head"
+                            android:layout_centerVertical="true"
+                            android:textColor="#000"
+                            android:maxLines="1"
+                            android:textSize="16sp"
+                            app:minTextSize="8sp"
+                            android:fontFamily="@font/googlesans_regular"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Sticker Maker"/>
+
+
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/StickerMakerCard_row2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="10dp">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/StickerMakerCard_row2_logo_layout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginBottom="5dp">
+                            <ImageView
+                                android:id="@+id/StickerMakerCard_row2_logo"
+                                android:layout_width="0dp"
+                                android:layout_centerVertical="true"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/sticker_logo_black"
+                                android:scaleType="centerInside"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintDimensionRatio="1:1"
+                                app:layout_constraintLeft_toLeftOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                android:alpha="@fraction/homeActivityCardLogoAlpha"/>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+                        <me.grantland.widget.AutofitTextView
+                            android:visibility="gone"
+                            android:id="@+id/StickerMakerCard_row2_desc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="2"
+                            android:textSize="10sp"
+                            app:minTextSize="8sp"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_toEndOf="@id/StickerMakerCard_row2_logo_layout"
+                            android:text="Download WhatsApp status"
+                            tools:ignore="SmallSp" />
+
+
+                    </RelativeLayout>
+
+
+
+
+
+                </LinearLayout>
+
+                </com.balysv.materialripple.MaterialRippleLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content">
+
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardVideoTrimmer"
+                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                android:layout_gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                card_view:cardCornerRadius="@dimen/homeActivityCardCornerRadius"
+                card_view:cardElevation="@dimen/homeActivityCardElevation"
+                card_view:cardUseCompatPadding="true"
+                android:backgroundTint="@color/homeactivityCardColor"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="1:0.6"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:focusableInTouchMode="true" >
+
+                <com.balysv.materialripple.MaterialRippleLayout
+                    app:mrl_rippleOverlay="@bool/rippleOverlay"
+                    app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                    app:mrl_rippleHover="@bool/rippleHover"
+                    app:mrl_rippleDimension="@dimen/rippleDimension"
+                    app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+                    app:mrl_rippleDuration="@integer/rippleDuration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:onClick="openVideoTrimmer"
+                    android:layout_margin="10dp">
+
+                    <RelativeLayout
+                        android:id="@+id/videoTrimmerCard_row1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/videoTrimmerCard_head"
+                            android:layout_centerVertical="true"
+                            android:textColor="#000"
+                            android:maxLines="1"
+                            android:textSize="16sp"
+                            app:minTextSize="8sp"
+                            android:fontFamily="@font/googlesans_regular"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Video Trimmer"/>
+
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/videoTrimmerCard_row2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="10dp">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/videoTrimmerCard_row2_logo_layout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginStart="5dp" >
+                            <ImageView
+                                android:id="@+id/videoTrimmerCard_row2_logo"
+                                android:layout_width="0dp"
+                                android:layout_centerVertical="true"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/videotrimmer_logo_black"
+                                android:scaleType="centerInside"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintDimensionRatio="1:1"
+                                app:layout_constraintLeft_toLeftOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                android:alpha="@fraction/homeActivityCardLogoAlpha"/>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+                        <me.grantland.widget.AutofitTextView
+                            android:visibility="gone"
+                            android:id="@+id/videoTrimmerCard_row2_desc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="2"
+                            android:textSize="10sp"
+                            app:minTextSize="8sp"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_toEndOf="@id/videoTrimmerCard_row2_logo_layout"
+                            android:text="Download WhatsApp status"
+                            tools:ignore="SmallSp" />
+
+
+                    </RelativeLayout>
+
+
+
+
+
+                </LinearLayout>
+
+                </com.balysv.materialripple.MaterialRippleLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        >
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content">
+
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardPhotoEditor"
+                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                android:layout_gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                card_view:cardCornerRadius="@dimen/homeActivityCardCornerRadius"
+                card_view:cardElevation="@dimen/homeActivityCardElevation"
+                card_view:cardUseCompatPadding="true"
+                android:backgroundTint="@color/homeactivityCardColor"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="1:0.6"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:focusableInTouchMode="true" >
+
+                <com.balysv.materialripple.MaterialRippleLayout
+                    app:mrl_rippleOverlay="@bool/rippleOverlay"
+                    app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                    app:mrl_rippleHover="@bool/rippleHover"
+                    app:mrl_rippleDimension="@dimen/rippleDimension"
+                    app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+                    app:mrl_rippleDuration="@integer/rippleDuration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:onClick="openPhotoEditor"
+                    android:layout_margin="10dp">
+
+                    <RelativeLayout
+                        android:id="@+id/PhotoEditorCard_row1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/PhotoEditorCard_head"
+                            android:layout_centerVertical="true"
+                            android:textColor="#000"
+                            android:maxLines="1"
+                            android:textSize="16sp"
+                            app:minTextSize="8sp"
+                            android:fontFamily="@font/googlesans_regular"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Photo Editor"/>
+
+
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/PhotoEditorCard_row2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="10dp">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/PhotoEditorCard_row2_logo_layout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginBottom="5dp">
+                            <ImageView
+                                android:id="@+id/PhotoEditorCard_row2_logo"
+                                android:layout_width="0dp"
+                                android:layout_centerVertical="true"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/photoeditor_logo_black"
+                                android:scaleType="centerInside"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintDimensionRatio="1:1"
+                                app:layout_constraintLeft_toLeftOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                android:alpha="@fraction/homeActivityCardLogoAlpha"/>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+                    </RelativeLayout>
+
+
+
+
+
+                </LinearLayout>
+
+                </com.balysv.materialripple.MaterialRippleLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content">
+
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardVideoTrimmer"
+                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+                android:layout_gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                card_view:cardCornerRadius="@dimen/homeActivityCardCornerRadius"
+                card_view:cardElevation="@dimen/homeActivityCardElevation"
+                card_view:cardUseCompatPadding="true"
+                android:backgroundTint="@color/homeactivityCardColor"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="1:0.6"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:focusableInTouchMode="true" >
+
+
+                <com.balysv.materialripple.MaterialRippleLayout
+                    app:mrl_rippleOverlay="@bool/rippleOverlay"
+                    app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                    app:mrl_rippleHover="@bool/rippleHover"
+                    app:mrl_rippleDimension="@dimen/rippleDimension"
+                    app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+                    app:mrl_rippleDuration="@integer/rippleDuration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:onClick="openDP_Editor"
+                    android:layout_margin="10dp">
+
+                    <RelativeLayout
+                        android:id="@+id/DpEditor_row1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/dpEditorCard_head"
+                            android:layout_centerVertical="true"
+                            android:textColor="#000"
+                            android:maxLines="1"
+                            android:textSize="16sp"
+                            app:minTextSize="8sp"
+                            android:fontFamily="@font/googlesans_regular"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="DP Editor"/>
+
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/dpEditorCard_row2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="10dp">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/dpEditorCard_row2_logo_layout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginStart="5dp" >
+                            <ImageView
+                                android:id="@+id/dpEditorCard_row2_logo"
+                                android:layout_width="0dp"
+                                android:layout_centerVertical="true"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/dpeditor_logo_black"
+                                android:scaleType="centerInside"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintDimensionRatio="1:1"
+                                app:layout_constraintLeft_toLeftOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                android:alpha="@fraction/homeActivityCardLogoAlpha"/>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+                    </RelativeLayout>
+
+
+
+
+
+                </LinearLayout>
+
+                </com.balysv.materialripple.MaterialRippleLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+
+
+
+
+
+</LinearLayout>

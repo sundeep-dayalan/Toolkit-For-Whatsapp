@@ -1,0 +1,309 @@
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    android:id="@+id/layout"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:background="#FFF"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    xmlns:custom="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android" >
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+
+    <RelativeLayout
+        android:gravity="top"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:onClick="goBack"
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_marginTop="10dp"
+        android:layout_height="wrap_content">
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp">
+
+            <TextView
+                android:layout_gravity="center"
+                android:id="@+id/back"
+                android:onClick="goBack"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:background="@drawable/goback_logo"/>
+        </com.balysv.materialripple.MaterialRippleLayout>
+        <TextView
+            android:layout_centerHorizontal="true"
+            android:id="@+id/header_text"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textColor="#000"
+            android:textSize="20sp"
+            android:text="FREE HAND CROP"/>
+
+
+    </RelativeLayout>
+
+    <com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.FreeHandCrop.SomeView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/png"
+        android:foregroundGravity="center_horizontal"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:id="@+id/someViewLayout"
+        android:layout_marginTop="20dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_below="@id/header"
+        android:layout_marginBottom="10dp"
+        android:layout_above="@id/brush_control"
+        />
+
+
+
+        <RelativeLayout
+            android:layout_below="@id/someViewLayout"
+            android:layout_centerHorizontal="true"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="50dp"
+            android:layout_height="wrap_content">
+
+
+            <pl.droidsonroids.gif.GifImageView
+                android:id="@+id/info_gif"
+                android:layout_alignParentStart="true"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/free_hand_crop_info_gif"
+                />
+
+            <TextView
+                android:id="@+id/infoTv"
+                android:layout_marginEnd="30dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"
+                android:textSize="16sp"
+                android:maxLines="2"
+                android:textColor="#000"
+                android:layout_toEndOf="@id/info_gif"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Draw outline over image"/>
+
+
+        </RelativeLayout>
+
+
+
+
+        <!--            Dont alter this-->
+
+        <LinearLayout
+            android:visibility="invisible"
+            android:id="@+id/brush_control"
+            android:layout_centerHorizontal="true"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:layout_above="@id/controls">
+
+            <TextView
+                android:layout_marginTop="10dp"
+                android:id="@+id/Brush_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Brush Size"
+                android:textColor="#000"
+                android:textSize="13sp"
+                android:layout_marginRight="10dp"/>
+
+
+            <SeekBar
+                android:layout_marginTop="10dp"
+                android:id="@+id/seekBar"
+                android:layout_width="150dp"
+                android:layout_height="wrap_content"
+                />
+
+            <TextView
+                android:id="@+id/brush_size"
+                android:layout_width="25dp"
+                android:layout_marginLeft="10dp"
+                android:layout_height="25dp"
+                android:background="@drawable/brush_size"/>
+
+
+<!--            Dont alter this-->
+
+        </LinearLayout>
+        <LinearLayout
+            android:visibility="invisible"
+            android:id="@+id/controls"
+            android:layout_marginBottom="20dp"
+            android:layout_centerHorizontal="true"
+            android:layout_above="@id/upNextSection"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            >
+            <TextView
+                android:id="@+id/add"
+                android:onClick="add"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/adjust_add"/>
+
+            <TextView
+                android:id="@+id/remove"
+                android:onClick="remove"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/adjust_remove_false"/>
+
+            <belka.us.androidtoggleswitch.widgets.ToggleSwitch
+                android:id="@+id/toggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                custom:textToggleLeft="ADJUST"
+                custom:activeBgColor=" #2196F3"
+                android:textSize="13sp"
+                android:layout_marginStart="20dp"
+                android:layout_gravity="center_vertical"
+                custom:toggleWidth="80dp"
+                custom:textToggleRight="ZOOM"/>
+
+        </LinearLayout>
+        <RelativeLayout
+            android:visibility="invisible"
+            android:id="@+id/upNextSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_alignParentBottom="true">
+
+            <me.grantland.widget.AutofitTextView
+                android:id="@+id/upNextDesc"
+                android:layout_centerVertical="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="2"
+                android:gravity="center_vertical"
+                android:textSize="14sp"
+                android:textColor="#000"
+                app:minTextSize="8sp"
+                android:layout_marginEnd="20dp"
+                android:text="Upnext: Sticker editor"
+                android:layout_toStartOf="@id/continue_section"/>
+
+
+            <RelativeLayout
+                android:onClick="continueMethod"
+                android:id="@+id/continue_section"
+                android:layout_alignParentEnd="true"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:background="@drawable/blue_rounded_button"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
+
+                <TextView
+
+                    android:id="@+id/btn_continue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:text="Continue"
+                    android:gravity="center"
+                    android:textSize="18sp"
+                    android:textColor="#FFFFFF"
+                    android:maxLines="1"
+                    />
+
+                <TextView
+                    android:layout_toEndOf="@id/btn_continue"
+                    android:id="@+id/go"
+                    android:layout_centerVertical="true"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/go_button_dark"/>
+
+
+            </RelativeLayout>
+
+
+
+        </RelativeLayout>
+
+        <!--            Dont alter this-->
+
+
+<!--        edges-->
+
+        <TextView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/right_edge_down"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="20dp"
+            android:layout_above="@id/brush_control"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/left_edge_down"
+            android:layout_alignParentLeft="true"
+            android:layout_marginLeft="20dp"
+            android:layout_above="@id/brush_control"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/left_edge"
+            android:layout_alignParentLeft="true"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_below="@id/header"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/right_edge"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_below="@id/header"
+            android:layout_marginBottom="10dp"/>
+
+        <!--        edges-->
+
+
+    </RelativeLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

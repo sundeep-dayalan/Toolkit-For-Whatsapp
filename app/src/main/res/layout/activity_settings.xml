@@ -1,0 +1,818 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activity.Settings">
+
+    <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="top"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp">
+
+            <TextView
+                android:layout_gravity="center"
+                android:id="@+id/back"
+                android:onClick="goBack"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:background="@drawable/goback_logo"/>
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+        <TextView
+            android:id="@+id/header_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="SETTINGS"
+            android:textColor="#000000"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+
+    </RelativeLayout>
+
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/header"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:layout_marginTop="10dp">
+
+
+        <LinearLayout
+            android:id="@+id/settings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingBottom="10dp"
+            >
+
+
+            <RelativeLayout
+                android:id="@+id/head_permissions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="App Permissions"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/reminder_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/permissions_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/permisions_head"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/allowAutostart_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:text="Reminder permissions"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+
+                        <RelativeLayout
+                            android:id="@+id/allowAutostart_Btn_RL"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/button_theme_bg"
+                            android:onClick="openAutostartPermission">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/allowAutostart_Btn_TV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:text="@string/allow_str"
+                                android:textColor="#008EB5"
+                                android:textSize="16sp"
+                                app:minTextSize="10sp"
+                                android:textStyle="bold" />
+
+                        </RelativeLayout>
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/autoStart_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/permissions_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/autoStartDesc" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/floating_window_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/floating_window_permissions_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/floating_window_permisions_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/allowfloatingWindow_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Display over other apps"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+
+                        <RelativeLayout
+                            android:id="@+id/allowfloatingWindow_Btn_RL"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/button_theme_bg"
+                            android:onClick="openFloatingWindowPermission">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/allowfloatingWindow_Btn_TV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:text="@string/allow_str"
+                                android:textColor="#008EB5"
+                                android:textSize="16sp"
+                                app:minTextSize="10sp"
+                                android:textStyle="bold" />
+
+                        </RelativeLayout>
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/floatingWindow_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/floating_window_permissions_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/floatingOverAppsDesc" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/storage_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/storage_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/storage_permisions_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/storage_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Storage Read/Write"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+
+                    <RelativeLayout
+                        android:id="@+id/storage_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/button_theme_bg"
+                        android:onClick="openStoragePermission">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/storage_Btn_TV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text="@string/allow_str"
+                            android:textColor="#008EB5"
+                            android:textSize="16sp"
+                            app:minTextSize="10sp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/storage_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/storage_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/storagePermissionDesc" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/head_myfiles_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="My Files"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/myfiles_auth_delete_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/myfiles_auth_delete_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/myfiles_auth_delete_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/myfiles_auth_delete_Btn_RL"
+                        android:maxLines="1"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:gravity="center_vertical"
+                        android:text="Authenticate to delete files"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <RelativeLayout
+                        android:id="@+id/myfiles_auth_delete_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/button_theme_bg">
+
+                      <Switch
+                          android:layout_centerVertical="true"
+                          android:id="@+id/myfiles_auth_delete_switch"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"/>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/myfiles_auth_delete_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/myfiles_auth_delete_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/authToDeleteMyFilesDesc" />
+
+            </RelativeLayout>
+
+
+
+
+            <RelativeLayout
+                android:id="@+id/head_broadcaster_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="Broadcaster"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/broadcaster_reset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/broadcaster_resets_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/broadcaster_reset_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/broadcaster_reset_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Reset Broadcaster data"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+
+                    <RelativeLayout
+                        android:id="@+id/broadcaster_reset_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/red_rounded_btn"
+                        android:onClick="resetBroadcasterFunctionality">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/broadcaster_reset_Btn_TV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:paddingStart="5dp"
+                            android:paddingEnd="5dp"
+                            android:text="@string/reset_str"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            app:minTextSize="10sp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/broadcaster_reset_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/broadcaster_resets_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/resetBroadcasterData" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/head_MemoryManager_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="Memory Manager"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/MemoryManager_auth_delete_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/MemoryManager_auth_delete_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/MemoryManager_auth_delete_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/MemoryManager_auth_delete_Btn_RL"
+                        android:maxLines="1"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:gravity="center_vertical"
+                        android:text="Authenticate to delete"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <RelativeLayout
+                        android:id="@+id/MemoryManager_auth_delete_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/button_theme_bg">
+
+                        <Switch
+                            android:layout_centerVertical="true"
+                            android:id="@+id/MemoryManager_auth_delete_switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/MemoryManager_auth_delete_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/MemoryManager_auth_delete_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/authToDeleteMemoryManagerDesc" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/head_sticker_generator_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="Sticker Generator"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/sticker_generator_reset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/sticker_generator_resets_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/sticker_generator_reset_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/sticker_generator_reset_Btn_RL"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Reset Sticker generator data"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+                    <RelativeLayout
+                        android:id="@+id/sticker_generator_reset_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/red_rounded_btn"
+                        android:onClick="resetStickerGeneratorFunctionality">
+
+                        <me.grantland.widget.AutofitTextView
+                            android:id="@+id/sticker_generator_reset_Btn_TV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:paddingStart="5dp"
+                            android:paddingEnd="5dp"
+                            android:text="@string/reset_str"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            app:minTextSize="10sp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+                    </com.balysv.materialripple.MaterialRippleLayout>
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/sticker_generator_reset_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/sticker_generator_resets_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/resetStickerGeneratorData" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/head_factory_reset_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="WhatsApp Toolkit"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/factory_reset_reset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/factory_reset_resets_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/factory_reset_reset_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Reset Toolkit"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/factory_reset_reset_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/factory_reset_resets_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:gravity="start"
+                    android:text="@string/resetToolkit" />
+
+            </RelativeLayout>
+
+
+            <com.balysv.materialripple.MaterialRippleLayout
+                app:mrl_rippleOverlay="@bool/rippleOverlay"
+                app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+                app:mrl_rippleHover="@bool/rippleHover"
+                app:mrl_rippleDimension="@dimen/rippleDimension"
+                app:mrl_rippleRoundedCorners="20dp"
+                app:mrl_rippleDuration="@integer/rippleDuration"
+                android:layout_width="wrap_content"
+                android:layout_height="35dp"
+                android:layout_gravity="center_horizontal">
+
+                <RelativeLayout
+                    android:id="@+id/factory_reset_reset_Btn_RL"
+                    android:layout_width="wrap_content"
+                    android:layout_height="35dp"
+                    android:background="@drawable/red_rounded_btn"
+                    android:onClick="resetToolkit">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/factory_reset_reset_Btn_TV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:paddingStart="5dp"
+                        android:paddingEnd="5dp"
+                        android:text="@string/eraseAllData_str"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        app:minTextSize="10sp"
+                        android:textStyle="bold" />
+
+                </RelativeLayout>
+
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+            <me.grantland.widget.AutofitTextView
+                android:layout_marginTop="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/cradoSettingsInformation"
+                android:gravity="center_horizontal"
+                app:minTextSize="8sp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

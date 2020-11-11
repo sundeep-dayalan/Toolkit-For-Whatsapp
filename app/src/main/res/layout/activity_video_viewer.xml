@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <VideoView
+        android:id="@+id/videoView"
+      android:onClick="playOrPause"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:orientation="horizontal"
+        android:layout_marginRight="10dp"
+        android:layout_marginBottom="15dp"
+
+        >
+
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/saveLayout"
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="20dp" >
+            <RelativeLayout
+                android:onClick="saveThisStory"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/all_file_format_button">
+
+                <TextView
+                    android:onClick="saveThisStory"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/download_new_logo"/>
+
+            </RelativeLayout>
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/shareLayout"
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/all_file_format_button" >
+
+            <RelativeLayout
+                android:onClick="shareThisStory"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp"
+                android:background="@drawable/all_file_format_button"
+                >
+
+                <com.wang.avi.AVLoadingIndicatorView
+                    android:id="@+id/shareAviLoader"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    style="@style/AVLoadingIndicatorView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:visibility="gone"
+                    app:indicatorName="LineScaleIndicator"
+                    app:indicatorColor="#FFFFFF"
+                    />
+
+                <TextView
+                    android:visibility="visible"
+                    android:onClick="shareThisStory"
+                    android:id="@+id/shareFiles"
+                    android:layout_width="match_parent"
+                    android:layout_centerVertical="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_height="match_parent"
+                    android:layout_margin="3dp"
+                    android:text="Share"
+                    android:textSize="0sp"
+                    android:background="@drawable/ic_share"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"/>
+            </RelativeLayout>
+        </com.balysv.materialripple.MaterialRippleLayout>
+    </LinearLayout>
+</RelativeLayout>

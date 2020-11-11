@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:fab="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:gravity="top"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_height="wrap_content">
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp">
+
+            <TextView
+                android:layout_gravity="center"
+                android:id="@+id/back"
+                android:onClick="goBack"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:background="@drawable/goback_logo"/>
+        </com.balysv.materialripple.MaterialRippleLayout>
+        <TextView
+            android:layout_centerHorizontal="true"
+            android:id="@+id/header_text"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:textSize="20sp"
+            android:text="FILES"/>
+
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/toolbar"
+        android:layout_below="@id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="12dp" >
+
+            <Button
+                android:id="@+id/select_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/googlesans_regular"
+                android:textSize="18sp"
+                android:text="Select"
+                android:textAllCaps="false"
+                android:textColor="@color/blue_color_picker"
+                android:background="@android:color/transparent"
+
+                />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="12dp">
+
+            <Button
+                android:id="@+id/select_all_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:fontFamily="@font/googlesans_regular"
+                android:text="Select All"
+                android:textAllCaps="false"
+                android:textColor="@color/blue_color_picker"
+                android:visibility="gone"
+                android:background="@android:color/transparent"/>
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="12dp">
+
+            <Button
+                android:id="@+id/deselect_all_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:fontFamily="@font/googlesans_regular"
+                android:text="Deselect All"
+                android:textAllCaps="false"
+                android:textColor="@color/blue_color_picker"
+                android:visibility="gone"
+                android:background="@android:color/transparent"/>
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+        <TextView
+            android:id="@+id/selected_count_text"
+            android:layout_centerVertical="true"
+            android:visibility="gone"
+            android:fontFamily="@font/googlesans_regular"
+            android:layout_centerHorizontal="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:textSize="18sp"
+            android:text="0 Selected"/>
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginRight="12dp">
+
+            <Button
+                android:id="@+id/cancel_btn"
+                android:visibility="gone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:fontFamily="@font/googlesans_regular"
+                android:text="Cancel"
+                android:textAllCaps="false"
+                android:textColor="@color/blue_color_picker"
+                android:background="@android:color/transparent"
+
+                />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="12dp">
+
+            <Button
+                android:id="@+id/share_all_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:fontFamily="@font/googlesans_regular"
+                android:text="Share All"
+                android:textAllCaps="false"
+                android:textColor="@color/blue_color_picker"
+                android:background="@android:color/transparent"
+
+                />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+
+    </RelativeLayout>
+
+
+
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:scrollbars="none"
+        android:id="@+id/recycler_view"
+        android:layout_width="match_parent"
+        android:background="#FFF"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="-20dp"
+        android:layout_marginRight="-20dp"
+        android:layout_below="@+id/toolbar"
+        style="@style/myRecyclerViewStyle"
+        android:paddingBottom="150dp"/>
+
+    <TextView
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:background="@drawable/right_edge"
+        android:layout_below="@id/toolbar"
+        android:layout_alignParentEnd="true"/>
+
+    <TextView
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:background="@drawable/left_edge"
+        android:layout_below="@id/toolbar"
+        android:layout_alignParentStart="true"/>
+
+
+    <androidx.cardview.widget.CardView
+        android:visibility="gone"
+        android:id="@+id/deleteShare_toolbox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentBottom="true"
+        android:background="#FFF"
+        card_view:cardElevation="16dp"
+        card_view:cardMaxElevation="20dp"
+        android:backgroundTint="@color/blueish_theme_dark"
+        card_view:cardCornerRadius="10dp"
+        android:layout_marginBottom="20dp">
+
+        <RelativeLayout
+            android:layout_gravity="center_horizontal|center_vertical"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="7dp"
+            android:layout_height="wrap_content">
+            <TextView
+                android:onClick="delete"
+                android:id="@+id/menu_delete"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:background="@drawable/delete_icon_white"
+                android:layout_centerVertical="true"
+                />
+            <TextView
+                android:onClick="delete"
+                android:padding="10dp"
+                android:fontFamily="@font/googlesans_regular"
+                android:id="@+id/menu_delete_TV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Delete"
+                android:layout_marginLeft="10dp"
+                android:layout_centerVertical="true"
+                android:textColor="#FFFFFF"
+                android:layout_toRightOf="@id/menu_delete"/>
+
+            <TextView
+                android:onClick="share"
+                android:layout_toRightOf="@id/menu_delete_TV"
+                android:id="@+id/menu_share"
+                android:layout_centerVertical="true"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_marginLeft="20dp"
+                android:background="@drawable/ic_share"
+                />
+            <TextView
+
+                android:onClick="share"
+                android:padding="10dp"
+                android:fontFamily="@font/googlesans_regular"
+                android:id="@+id/menu_share_TV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Share"
+                android:layout_marginLeft="10dp"
+                android:layout_centerVertical="true"
+                android:textColor="#FFFFFF"
+                android:layout_toRightOf="@id/menu_share"/>
+
+
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <com.balysv.materialripple.MaterialRippleLayout
+                app:mrl_rippleOverlay="@bool/rippleOverlay"
+                app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+                app:mrl_rippleHover="@bool/rippleHover"
+                app:mrl_rippleDimension="@dimen/rippleDimension"
+                app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+                app:mrl_rippleDuration="@integer/rippleDuration"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="match_parent">
+
+                <Button
+                    android:id="@+id/delete_btn"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#00000000"/>
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+
+            <com.balysv.materialripple.MaterialRippleLayout
+                app:mrl_rippleOverlay="@bool/rippleOverlay"
+                app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+                app:mrl_rippleHover="@bool/rippleHover"
+                app:mrl_rippleDimension="@dimen/rippleDimension"
+                app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+                app:mrl_rippleDuration="@integer/rippleDuration"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="match_parent">
+
+
+                <Button
+                    android:id="@+id/share_btn"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#00000000"/>
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+<!--    <com.wang.avi.AVLoadingIndicatorView-->
+<!--        android:id="@+id/filepicker_avi"-->
+<!--        android:layout_width="50dp"-->
+<!--        android:layout_height="50dp"-->
+<!--        style="@style/AVLoadingIndicatorView"-->
+<!--        android:visibility="visible"-->
+<!--        app:indicatorName="SemiCircleSpinIndicator"-->
+<!--        app:indicatorColor="#02C854"-->
+<!--        android:layout_alignParentBottom="true"-->
+<!--        android:layout_alignParentEnd="true"-->
+<!--        android:layout_margin="20dp"-->
+<!--        />-->
+
+<!--        <TextView-->
+<!--            android:id="@+id/addFiles"-->
+<!--            android:layout_width="50dp"-->
+<!--            android:layout_height="50dp"-->
+<!--            android:layout_margin="20dp"-->
+<!--            android:background="@drawable/addfiles"-->
+<!--            android:layout_alignParentBottom="true"-->
+<!--            android:layout_alignParentEnd="true"/>-->
+
+    <jahirfiquitiva.libs.fabsmenu.FABsMenuLayout
+        android:id="@+id/FAB_BTN"
+        android:visibility="visible"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        fab:fabs_menu_overlayColor="#4d000000"
+        fab:fabs_menu_clickableOverlay="true">
+
+        <jahirfiquitiva.libs.fabsmenu.FABsMenu
+            android:id="@+id/fabs_menu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:clipChildren="false"
+            fab:fab_menuMargins="16dp"
+            fab:fab_moreButtonPlusIcon="@drawable/add_white"
+            fab:fab_moreButtonBackgroundColor="#02C854"
+            fab:fab_moreButtonRippleColor="#C4D0D3"
+            fab:fab_moreButtonSize="normal"
+            fab:fab_labelsPosition="left"
+            fab:fab_expandDirection="up">
+
+            <!-- This is the item that appears at the top of the menu -->
+            <jahirfiquitiva.libs.fabsmenu.TitleFAB
+                android:visibility="visible"
+                android:id="@+id/addMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                fab:srcCompat="@drawable/message_logo_white"
+                fab:fabSize="normal"
+                fab:backgroundTint="#02C854"
+                fab:rippleColor="@color/colorAccent"
+                fab:fab_title="Text message"
+                fab:fab_enableTitleClick="true"
+                fab:fab_title_backgroundColor="#02C854"
+                fab:fab_title_textColor="#FFF"/>
+
+            <jahirfiquitiva.libs.fabsmenu.TitleFAB
+                android:id="@+id/addFiles"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                fab:srcCompat="@drawable/media_logo_white"
+                fab:fabSize="mini"
+                fab:backgroundTint="#02C854"
+                fab:rippleColor="@color/colorAccent"
+                fab:fab_enableTitleClick="true"
+                fab:fab_title="Media files"
+                fab:fab_title_backgroundColor="#02C854"
+                fab:fab_title_textColor="@android:color/white"/>
+
+
+
+
+
+        </jahirfiquitiva.libs.fabsmenu.FABsMenu>
+    </jahirfiquitiva.libs.fabsmenu.FABsMenuLayout>
+
+
+<!--    //googledrive layout-->
+
+    <com.balysv.materialripple.MaterialRippleLayout
+        app:mrl_rippleOverlay="@bool/rippleOverlay"
+        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+        app:mrl_rippleHover="@bool/rippleHover"
+        app:mrl_rippleDimension="@dimen/rippleDimension"
+        app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+        app:mrl_rippleDuration="@integer/rippleDuration"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="10dp">
+
+        <TextView
+
+            android:id="@+id/backupFiles"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/yettobackup_drive" />
+
+    </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+<!--    <TextView-->
+<!--        android:onClick="openBackupActivity"-->
+<!--        android:id="@+id/backup"-->
+<!--        android:layout_width="90dp"-->
+<!--        android:layout_height="35dp"-->
+<!--        android:layout_alignParentEnd="true"-->
+<!--        android:layout_marginEnd="12dp"-->
+<!--        android:gravity="center_horizontal |center_vertical"-->
+<!--        android:text="Backup"-->
+<!--        android:textSize="18sp"-->
+<!--        android:background="@drawable/cancel_save_bg_item"-->
+<!--        android:textStyle="bold"-->
+<!--        android:textColor="#008EB5"/>-->
+
+    <!--    //googledrive layout-->
+
+
+    <TextView
+        android:visibility="visible"
+        android:id="@+id/no_files_found_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No files found"
+        android:textSize="18sp"
+        android:textColor="#9A8F8F"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        />
+
+
+</RelativeLayout>

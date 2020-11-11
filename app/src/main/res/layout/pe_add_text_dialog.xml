@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#B3989898"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/add_text_done_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:layout_margin="20dp"
+        android:background="@drawable/rounded_border_text_view"
+        android:paddingRight="20dp"
+        android:paddingLeft="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:text="  Add  "
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="15sp" />
+
+    <EditText
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:textColorHint="#979494"
+        android:id="@+id/add_text_edit_text"
+        style="@style/EditText"
+        android:hint="Add text"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/textCustomizer"
+        android:layout_below="@+id/add_text_done_tv"
+        android:background="@null"
+        android:focusedByDefault="true"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:gravity="center"
+        android:inputType="textMultiLine"
+        android:textSize="40sp" />
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:background="#433636"
+        android:layout_alignParentBottom="true"/>
+
+    <LinearLayout
+        android:layout_marginBottom="10dp"
+        android:visibility="visible"
+        android:id="@+id/textCustomizer"
+        android:layout_width="match_parent"
+        android:background="#433636"
+        android:layout_height="wrap_content"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_above="@id/add_text_color_picker_relative_layout"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/allignment_TV"
+            android:onClick="apply_TV_Allignment"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:background="@drawable/left_align"
+            android:layout_marginLeft="10dp"/>
+
+        <TextView
+            android:id="@+id/dumm1"
+            android:layout_width="1dp"
+            android:layout_height="30dp"
+            android:background="#9F9393"
+            android:layout_marginLeft="10dp"/>
+
+        <HorizontalScrollView
+            android:background="#433636"
+            android:id="@+id/dumm2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/dumm3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+
+                <TextView
+                    android:id="@+id/bebas"
+                    android:onClick="applyCustomText_bebas"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bebas"
+                    android:layout_marginLeft="10dp"/>
+                <TextView
+                    android:id="@+id/sans"
+                    android:onClick="applyCustomText_sans_pro"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/sans_pro"
+                    android:layout_marginLeft="10dp"/>
+                <TextView
+                    android:id="@+id/chunk"
+                    android:onClick="applyCustomText_ChunkFive"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/chunk_five"
+                    android:layout_marginLeft="10dp"/>
+                <TextView
+                    android:id="@+id/great_vibes"
+                    android:onClick="applyCustomText_great_vibes"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/great_vibes"
+                    android:layout_marginLeft="10dp"/>
+                <TextView
+                    android:id="@+id/kaushan"
+                    android:onClick="applyCustomText_kaushan"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/kaushan"
+                    android:layout_marginLeft="10dp"/>
+                <TextView
+                    android:id="@+id/edo"
+                    android:onClick="applyCustomText_edo"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/edo"
+                    android:layout_marginLeft="10dp"/>
+                <TextView
+                    android:id="@+id/gothic"
+                    android:onClick="applyCustomText_gothic"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/gothic"
+                    android:layout_marginLeft="10dp"/>
+                <TextView
+                    android:id="@+id/sea_side"
+                    android:onClick="applyCustomText_sea_side"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/sea_side"
+                    android:layout_marginLeft="10dp"/>
+                <TextView
+                    android:id="@+id/exo"
+                    android:onClick="applyCustomText_exo"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/exo"
+                    android:layout_marginLeft="10dp"/>
+                <TextView
+                    android:id="@+id/euphoria"
+                    android:onClick="applyCustomText_euphoria"
+                    android:layout_width="100dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/euphoria"
+                    android:layout_marginLeft="10dp"/>
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+    </LinearLayout>
+
+
+
+    <RelativeLayout
+        android:id="@+id/add_text_color_picker_relative_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="10dp"
+        android:paddingBottom="10dp"
+        android:layout_alignParentBottom="true">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/add_text_color_picker_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:background="@android:color/black"
+            tools:listitem="@layout/pe_color_picker_item_list" />
+
+    </RelativeLayout>
+
+
+
+</RelativeLayout>

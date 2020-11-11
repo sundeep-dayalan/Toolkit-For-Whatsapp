@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/blueish_theme"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    tools:context=".Bottom_Fragment.Instadownloader_download_result">
+
+    <RelativeLayout
+        android:visibility="visible"
+        android:id="@+id/bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="30dp"
+       >
+
+        <RelativeLayout
+            android:id="@+id/download_complete_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/download_complete_TV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Download complete"
+                android:layout_marginLeft="60dp"
+                android:layout_marginTop="20dp"
+                android:textSize="18sp"
+                android:textColor="#FFF"
+                android:layout_centerHorizontal="true"/>
+
+            <com.balysv.materialripple.MaterialRippleLayout
+                app:mrl_rippleOverlay="@bool/rippleOverlay"
+                app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+                app:mrl_rippleHover="@bool/rippleHover"
+                app:mrl_rippleDimension="@dimen/rippleDimension"
+                app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+                app:mrl_rippleDuration="@integer/rippleDuration"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginTop="17dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="20dp">
+
+                <TextView
+                    android:id="@+id/close"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/ic_close"/>
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+
+
+            <androidx.cardview.widget.CardView
+                android:layout_below="@+id/download_complete_TV"
+                android:id="@+id/downloaded_card"
+                android:layout_width="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:background="#FFF"
+                android:layout_marginTop="20dp"
+                android:layout_height="100dp"
+                card_view:cardElevation="0dp"
+                card_view:cardMaxElevation="0dp"
+                card_view:cardCornerRadius="10dp">
+
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:background="#FFF"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <RelativeLayout
+                        android:id="@+id/openDownload_area1"
+                        android:layout_width="110dp"
+                        android:layout_gravity="center_vertical"
+                        android:layout_height="match_parent">
+
+
+
+                        <ImageView
+                            android:scaleType="centerCrop"
+                            android:id="@+id/image_thumbnail"
+                            android:layout_width="200dp"
+                            android:layout_height="match_parent"/>
+
+
+
+                        <TextView
+                            android:id="@+id/play_button"
+                            android:layout_width="15dp"
+                            android:layout_height="15dp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"
+                            android:background="@drawable/play_white"/>
+
+                        <RelativeLayout
+                            android:id="@+id/multipost_logo"
+                            android:layout_width="15dp"
+                            android:layout_height="15dp"
+                            android:visibility="gone"
+                            android:layout_alignParentRight="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginTop="7dp"
+                            android:layout_marginRight="16dp">
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/mutipost_logo_white"
+                                />
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/duration_tv"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="#8B000000"
+                            android:textSize="8sp"
+                            android:textAlignment="center"
+                            android:padding="3dp"
+                            android:textColor="#FFF"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginEnd="10dp"
+                            tools:ignore="SmallSp" />
+
+                    </RelativeLayout>
+
+
+                    <RelativeLayout
+                        android:id="@+id/openDownload_area2"
+                        android:background="#FFFFFF"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginLeft="-10dp"
+                        android:layout_width="180dp"
+                        android:layout_height="match_parent">
+
+                        <ImageView
+                            android:id="@+id/downloaded_profilepic"
+                            android:layout_width="30dp"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_height="30dp"/>
+
+                        <TextView
+                            android:layout_toRightOf="@id/downloaded_profilepic"
+                            android:layout_marginStart="10dp"
+                            android:id="@+id/downloaded_head"
+                            android:layout_width="150dp"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textColor="#000"
+                            android:maxLines="1"
+                            android:layout_marginTop="15dp"
+                            android:textSize="14sp"/>
+                        <TextView
+                            android:layout_below="@id/downloaded_head"
+                            android:id="@+id/downloaded_desc"
+                            android:layout_width="180dp"
+                            android:layout_height="wrap_content"
+                            android:maxLines="3"
+                            android:layout_marginStart="10dp"
+                            android:text=""
+                            android:textColor="#000"
+                            android:layout_marginTop="14dp"
+                            android:textSize="12sp"/>
+
+                    </RelativeLayout>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        >
+
+                        <TextView
+                            android:id="@+id/share_btn"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/share_orginal_logo"
+                            android:layout_gravity="center_vertical"/>
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/share_with_whatsapp_main_head"
+                android:layout_below="@id/downloaded_card"
+                android:layout_width="170dp"
+                android:layout_height="wrap_content"
+                android:text="@string/share_with_whatsapp_head"
+                android:layout_marginTop="30dp"
+                android:textAlignment="center"
+                android:textColor="#E9FFFFFF"
+                android:textSize="14sp"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"/>
+
+            <RelativeLayout
+                android:visibility="gone"
+                android:id="@+id/share_with_whatsapp"
+                android:layout_width="200dp"
+                android:layout_height="50dp"
+                android:background="@drawable/share_with_whatsapp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="25dp"
+                android:layout_below="@+id/share_with_whatsapp_main_head">
+
+
+                <TextView
+                    android:id="@+id/logo"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/whatsapp_logo_white"
+                    android:layout_centerVertical="true"
+                    android:layout_marginLeft="20dp"/>
+
+                <TextView
+                    android:layout_toRightOf="@id/logo"
+                    android:id="@+id/share_with_whatsapp_head"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Trim and share"
+                    android:textColor="#FFF"
+                    android:textSize="16sp"
+                    android:layout_marginLeft="20dp"
+                    android:layout_centerVertical="true"/>
+            </RelativeLayout>
+
+            <TextView
+                android:visibility="gone"
+                android:id="@+id/share_with_whatsapp_desc"
+                android:layout_below="@id/share_with_whatsapp"
+                android:layout_width="170dp"
+                android:layout_height="wrap_content"
+                android:text="@string/share_with_whatsapp_desc"
+                android:layout_marginTop="10dp"
+                android:textAlignment="center"
+                android:textColor="#E9FFFFFF"
+                android:textSize="8sp"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"/>
+
+            <!--            <TextView-->
+            <!--                android:onClick="add_shareFiles"-->
+            <!--                android:id="@+id/add_shareFiles"-->
+            <!--                android:layout_width="100dp"-->
+            <!--                android:layout_height="40dp"-->
+            <!--                android:layout_alignParentEnd="true"-->
+            <!--                android:layout_marginEnd="20dp"-->
+            <!--                android:gravity="center_horizontal |center_vertical"-->
+            <!--                android:text="Add All"-->
+            <!--                android:textSize="18sp"-->
+            <!--                android:background="@drawable/cancel_save_bg_item"-->
+            <!--                android:textStyle="bold"-->
+            <!--                android:textColor="#008EB5"/>-->
+
+            <!-- android:textColor="#00194A"-->
+
+            <TextView
+                android:id="@+id/myDownloads"
+                android:padding="10dp"
+                android:layout_width="150dp"
+                android:layout_height="40dp"
+                android:textSize="16sp"
+                android:gravity="center_horizontal|center_vertical"
+                android:layout_below="@id/share_with_whatsapp_desc"
+                android:text="@string/my_downloads"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="30dp"
+                android:background="@drawable/ash_rounded_button"
+                android:textColor="#000"
+                />
+
+
+
+
+        </RelativeLayout>
+
+
+
+    </RelativeLayout>
+
+</RelativeLayout>
