@@ -22,7 +22,7 @@
         android:theme="@style/AppTheme">
         <activity
             android:name=".activity.CrashReport"
-            android:process=":report_process"></activity>
+            android:process=":report_process" />
         <activity android:name=".activity.Settings" />
         <activity
             android:name=".Bottom_Fragment.Instadownloader_signin"

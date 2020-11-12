@@ -132,4 +132,15 @@ public class Constants {
     public static String ERROR_LOG_SHARE_HTML_BODY =
             "<p style=\"font-size:2px\">This is a paragraph.</p>";
 
+    //Quick access
+    public final static String RECENT_WHATSAPP_STATUS_Activity="RecentWhatsappStatus";
+    public final static String RECENT_MY_FILES_Activity="RecentMyFiles";
+    public final static String RECENT_BROADCASTER_Activity="RecentBroadcaster";
+    public final static String RECENT_INSTA_DOWNLOADER_Activity="RecentInstaDownloader";
+    public final static String RECENT_DP_EDITOR_Activity="RecentDpEditor";
+    public final static String RECENT_VIDEO_TRIMMER_Activity="RecentVideoTrimmer";
+    public final static String RECENT_PHOTO_EDITOR_Activity="RecentPhotoEditor";
+    public final static String RECENT_STICKER_MAKER_Activity="RecentStickerMaker";
+    public final static String RECENT_MEMORY_MANAGER_Activity="RecentMemoryManager";
+
 }
