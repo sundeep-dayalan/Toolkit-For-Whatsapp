@@ -1,6 +1,5 @@
 package com.cradoapps.whatsapp_toolkit.activity.Broadcaster;
 
-import android.content.Context;
 import android.text.TextUtils;
 
 import androidx.work.WorkManager;
@@ -15,16 +14,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.nio.channels.FileChannel;
-import java.nio.channels.FileLock;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.UUID;
@@ -34,14 +25,6 @@ public class Broadcaster_JSON {
     public static String FILE_LOCATION = Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION;
     public static String FILE_NAME = Constants.BROADCASTER_DATABASE_JSON_FILE_NAME;
     static FileWriter fileWriter;
-
-    private static Context parent;
-    private static FileInputStream fileIn;
-    private static FileOutputStream fileOut;
-    private static ObjectInputStream objectIn;
-    private static ObjectOutputStream objectOut;
-    private static Object outputObject;
-    private static String filePath;
 
 
     public static boolean getJsonFile_Availability() {
@@ -57,91 +40,45 @@ public class Broadcaster_JSON {
         return result;
     }
 
-    public static String loadJSONFromAsset() {
-        String json = null;
-        File file=new File(FILE_LOCATION+FILE_NAME);
-        try {
-            InputStream contentsInputStream = new FileInputStream(file);
-            InputStream is = contentsInputStream;
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-            json = new String(buffer, "UTF-8");
-        } catch (IOException ex) {
-            ex.printStackTrace();
-            return null;
-        }
-        return json;
-    }
-
-    public static Object readObject(){
-        try {
-            filePath = FILE_LOCATION+"new.json";
-            fileIn = new FileInputStream(filePath);
-            objectIn = new ObjectInputStream(fileIn);
-            outputObject = objectIn.readObject();
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        } finally {
-            if (objectIn != null) {
-                try {
-                    objectIn.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-        return outputObject;
-    }
-
-    public static void writeObject(Object inputObject){
-        try {
-            filePath = FILE_LOCATION+"new.json";
-            fileOut = new FileOutputStream(filePath);
-            objectOut = new ObjectOutputStream(fileOut);
-            objectOut.writeObject(inputObject);
-            fileOut.getFD().sync();
-        } catch (IOException e) {
-
-            e.printStackTrace();
-        } finally {
-            if (objectOut != null) {
-                try {
-                    objectOut.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-    }
-
-    
 //    public static String loadJSONFromAsset() {
-//
 //        String json = null;
-//
+//        File file=new File(FILE_LOCATION+FILE_NAME);
 //        try {
-//            json = CradoFileEncryption.decrypt(FILE_LOCATION + FILE_NAME);
-//
-//            //Log.d("RESPONSE: ", ""+json);
-//
-//            System.out.println("RESPONSE:  \n" + json);
-//        } catch (Exception ex) {
-//            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
-//
-//            System.out.println("Error in retrieving encrypted content:  \n" + json);
+//            InputStream contentsInputStream = new FileInputStream(file);
+//            InputStream is = contentsInputStream;
+//            int size = is.available();
+//            byte[] buffer = new byte[size];
+//            is.read(buffer);
+//            is.close();
+//            json = new String(buffer, "UTF-8");
+//        } catch (IOException ex) {
 //            ex.printStackTrace();
-//
+//            return null;
 //        }
-//
-//
 //        return json;
 //    }
+
+    public static String loadJSONFromAsset() {
+
+        String json = null;
+
+        try {
+            json = CradoFileEncryption.decrypt(FILE_LOCATION + FILE_NAME);
+
+            //Log.d("RESPONSE: ", ""+json);
+
+            System.out.println("RESPONSE:  \n" + json);
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
+            System.out.println("Error in retrieving encrypted content:  \n" + json);
+            ex.printStackTrace();
+
+        }
+
+
+        return json;
+    }
 
     public static void createJsonFile() throws IOException, JSONException {
 
@@ -182,8 +119,6 @@ public class Broadcaster_JSON {
 //        fileWriter.flush();
 //        fileWriter.close();
 
-
-        writeObject(obj);
 
         try {
             encryptAndSave(obj.toString());
@@ -497,11 +432,8 @@ public class Broadcaster_JSON {
 //        fileWriter.close();
 
         try {
-
             encryptAndSave(Whole_obj.toString());
-
         } catch (Exception ex) {
-
             CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
             System.out.println("Error in encryption \n");
@@ -1866,35 +1798,15 @@ public class Broadcaster_JSON {
 
     public static void encryptAndSave(String content) {
 
-
         try {
+            CradoFileEncryption.encrypt(content, FILE_LOCATION + FILE_NAME);
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-            FileInputStream in = new FileInputStream(FILE_LOCATION+FILE_NAME);
-            FileChannel channel = in.getChannel();
-            FileLock lock = channel.lock();
+            System.out.println("Error in encrypting content: \n");
+            ex.printStackTrace();
 
-            File file;
-
-            file=new File(FILE_LOCATION+FILE_NAME);
-            fileWriter = new FileWriter(file.getAbsolutePath());
-            fileWriter.write(content);
-
-            fileWriter.flush();
-            fileWriter.close();
-            lock.release();
-        } catch (IOException e) {
-            e.printStackTrace();
         }
-
-//        try {
-//            CradoFileEncryption.encrypt(content, FILE_LOCATION + FILE_NAME);
-//        } catch (Exception ex) {
-//            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
-//
-//            System.out.println("Error in encrypting content: \n");
-//            ex.printStackTrace();
-//
-//        }
 
 
     }
