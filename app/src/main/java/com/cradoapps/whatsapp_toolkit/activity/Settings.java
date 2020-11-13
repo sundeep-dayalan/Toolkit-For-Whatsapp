@@ -4,6 +4,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 
 import android.Manifest;
 import android.app.AlarmManager;
@@ -19,6 +20,7 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.Html;
 import android.view.View;
 import android.view.animation.TranslateAnimation;
 import android.widget.LinearLayout;
@@ -39,6 +41,7 @@ import org.json.JSONException;
 
 import java.io.File;
 import java.io.IOException;
+import java.text.DecimalFormat;
 
 import me.grantland.widget.AutofitTextView;
 
@@ -47,7 +50,7 @@ public class Settings extends AppCompatActivity {
     private static final int SYSTEM_ALERT_WINDOW_PERMISSION = 2084;
     private static final int CONFIRM_TO_DELETE = 1;
     private static final int STORAGE_PERMISSION = 0412;
-    AutofitTextView allowfloatingWindow_Btn_TV, storage_Btn_TV;
+    AutofitTextView allowfloatingWindow_Btn_TV, storage_Btn_TV, factory_reset_reset_Btn_TV;
     TextView header_text;
     Typeface gothic_B;
     Switch myfiles_auth_delete_switch, MemoryManager_auth_delete_switch;
@@ -70,6 +73,9 @@ public class Settings extends AppCompatActivity {
 
         CheckDefaultPermissions checkDefaultPermissions = new CheckDefaultPermissions();
         checkDefaultPermissions.execute();
+
+        GetToolkitUtilizedMemory getToolkitUtilizedMemory=new GetToolkitUtilizedMemory();
+        getToolkitUtilizedMemory.execute(Constants.ROOT_DIRECTORY);
 
     }
 
@@ -195,6 +201,8 @@ public class Settings extends AppCompatActivity {
         setMemoryManager_auth_delete_switch_Listener();
 
         settings = findViewById(R.id.settings);
+
+        factory_reset_reset_Btn_TV = findViewById(R.id.factory_reset_reset_Btn_TV);
     }
 
     private void setMemoryManager_auth_delete_switch_Listener() {
@@ -691,4 +699,132 @@ public class Settings extends AppCompatActivity {
 
         window.show();
     }
+
+    public void sendCrashReport(View view) {
+        mailExceptionFile();
+    }
+
+
+    public void mailExceptionFile() {
+
+        File filelocation = new File(Constants.ERRORLOGS_FILE_PATH);
+        Uri path = FileProvider.getUriForFile(
+                getApplicationContext(),
+                getApplicationContext()
+                        .getPackageName() + ".provider", filelocation);
+
+        try {
+            Intent selectorIntent = new Intent(Intent.ACTION_SENDTO);
+            selectorIntent.setData(Uri.parse("mailto:"));
+
+            final Intent emailIntent = new Intent(Intent.ACTION_SEND);
+            emailIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{Constants.ERROR_LOG_SHARE_EMAIL_ADDRESS});
+            emailIntent.putExtra(Intent.EXTRA_STREAM, path);
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, Constants.ERROR_LOG_SHARE_SUBJECT);
+            emailIntent.putExtra(Intent.EXTRA_TEXT, Constants.ERROR_LOG_SHARE_BODY);
+            emailIntent.setSelector(selectorIntent);
+
+            startActivity(Intent.createChooser(emailIntent, "Sending Crash Report... "));
+
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            Toast.makeText(getApplicationContext(), "Try again later!", Toast.LENGTH_SHORT).show();
+            System.out.println("Could'nt send crash report" + e);
+        }
+
+    }
+
+    private class GetToolkitUtilizedMemory extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+            Long result = null;
+
+            try {
+                File file = new File(paths[0]);
+                result = getFolderSize(file);
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+
+            }
+
+            return result;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            String str=getApplicationContext().getString(R.string.eraseAllData_str)+" / "+convertToStringRepresentation(aLong);
+            runOnUiThread(() -> {
+                factory_reset_reset_Btn_TV.setText(str);
+            });
+        }
+    }
+
+    public long getFolderSize(File dir) {
+        long size = 0;
+
+
+        if (dir.exists()) {
+            for (File file : dir.listFiles()) {
+                if (file.isFile()) {
+                    //System.out.println(file.getName() + " " + file.length());
+                    size += file.length();
+                } else
+                    size += getFolderSize(file);
+            }
+        } else {
+            size = 0;
+
+        }
+
+
+        return size;
+    }
+
+    public String convertToStringRepresentation(final long value) {
+
+        long K = 1024;
+        final long M = K * K;
+        final long G = M * K;
+        final long T = G * K;
+        final long[] dividers = new long[]{T, G, M, K, 1};
+        final String[] units = new String[]{"TB", "GB", "MB", "KB", "Bytes"};
+        if (value < 1)
+            return "Empty";
+        String result = null;
+        for (int i = 0; i < dividers.length; i++) {
+            final long divider = dividers[i];
+            if (value >= divider) {
+                result = format(value, divider, units[i]);
+                break;
+            }
+        }
+
+        if (result == null) {
+            result = "Empty";
+            System.out.println("Error in convertToStringRepresentation");
+        }
+
+        return result;
+    }
+
+    private String format(final long value,
+                          final long divider,
+                          final String unit) {
+        final double result =
+                divider > 1 ? (double) value / (double) divider : (double) value;
+
+
+        return new DecimalFormat("#,##0.#").format(result) + " " + unit;
+    }
+
 }

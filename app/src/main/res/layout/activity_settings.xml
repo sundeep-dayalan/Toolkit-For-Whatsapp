@@ -53,7 +53,7 @@
     </RelativeLayout>
 
 
-    <ScrollView
+    <com.xw.repo.widget.BounceScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/header"
@@ -113,7 +113,7 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/allowAutostart_Btn_RL"
+                        android:layout_toStartOf="@id/allowAutostart_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:text="Reminder permissions"
@@ -122,6 +122,7 @@
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/allowAutostart_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForLightSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -192,7 +193,7 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/allowfloatingWindow_Btn_RL"
+                        android:layout_toStartOf="@id/allowfloatingWindow_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
@@ -202,6 +203,7 @@
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/allowfloatingWindow_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForLightSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -272,7 +274,7 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/storage_Btn_RL"
+                        android:layout_toStartOf="@id/storage_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
@@ -282,6 +284,7 @@
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/storage_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForLightSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -455,7 +458,7 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/broadcaster_reset_Btn_RL"
+                        android:layout_toStartOf="@id/broadcaster_reset_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
@@ -465,6 +468,7 @@
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/broadcaster_reset_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForDarkSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -636,7 +640,7 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/sticker_generator_reset_Btn_RL"
+                        android:layout_toStartOf="@id/sticker_generator_reset_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
@@ -646,6 +650,7 @@
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/sticker_generator_reset_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForDarkSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -712,6 +717,84 @@
                     android:text="WhatsApp Toolkit"
                     android:textColor="#000"
                     android:textSize="18sp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/crash_report"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/crash_report_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/crash_report_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/crash_report_Btn_RL_ripple"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Share Crash Report"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/crash_report_Btn_RL_ripple"
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+                        <RelativeLayout
+                            android:id="@+id/crash_report_Btn_RL"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/button_theme_bg"
+                            android:onClick="sendCrashReport">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/crash_report_Btn_TV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp"
+                                android:text="@string/share_str"
+                                android:textColor="#008EB5"
+                                android:textSize="16sp"
+                                app:minTextSize="10sp"
+                                android:textStyle="bold" />
+
+                        </RelativeLayout>
+                    </com.balysv.materialripple.MaterialRippleLayout>
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/crash_report_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/crash_report_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/share_error_desc_settings" />
 
             </RelativeLayout>
 
@@ -813,6 +896,6 @@
 
         </LinearLayout>
 
-    </ScrollView>
+    </com.xw.repo.widget.BounceScrollView>
 
 </RelativeLayout>

@@ -82,6 +82,7 @@
             android:layout_centerVertical="true">
 
             <TextView
+                android:id="@+id/sort_btn"
                 android:layout_gravity="center"
                 android:onClick="openSortMenu"
                 android:layout_width="20dp"

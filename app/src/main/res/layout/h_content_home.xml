@@ -186,10 +186,11 @@
         android:background="@drawable/home_activity_content_layout_bg">
 
 
-        <ScrollView
+        <com.xw.repo.widget.BounceScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:overScrollMode="never"
+            app:bounceDelay="500"
             android:layout_marginTop="2dp"
             android:scrollbars="none">
 
@@ -238,7 +239,7 @@
 
             </LinearLayout>
 
-        </ScrollView>
+        </com.xw.repo.widget.BounceScrollView>
 
 
     </RelativeLayout>

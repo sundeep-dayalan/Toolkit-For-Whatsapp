@@ -4,4 +4,6 @@
     <bool name="rippleHover">true</bool>
     <bool name="rippleOverlay">true</bool>
     <fraction name="homeActivityCardLogoAlpha">0.5</fraction>
+
+    <fraction name="memoryManagerDeleteLogoAlpha">0.7</fraction>
 </resources>

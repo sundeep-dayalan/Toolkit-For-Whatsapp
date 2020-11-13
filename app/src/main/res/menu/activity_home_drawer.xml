@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:showIn="navigation_view">
 
 
@@ -12,8 +13,9 @@
 
                 <item
                     android:id="@+id/nav_myfiles"
-                    android:icon="@drawable/nav_logo_my_files"
-                    android:title="My Files" />
+                    android:icon="@drawable/myfiles_logo_black"
+                    android:title="My Files"
+                    />
                 <item
                     android:id="@+id/nav_settings"
                     android:icon="@drawable/nav_settings"

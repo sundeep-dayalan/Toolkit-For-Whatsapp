@@ -1,11 +1,13 @@
 package com.cradoapps.whatsapp_toolkit.activity;
 
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -13,9 +15,11 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -63,6 +67,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
     public RecyclerView recyclerView;
     public GridView_Adapter_for_View_files gridView_adapter_for_view_files;
+    private static final int CONFIRM_TO_DELETE = 1;
     //public static List filesList = new ArrayList<>();
 
 
@@ -82,7 +87,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
     public String header = "My Files";
 
-    TextView headerText;
+    TextView headerText,sort_btn;
     Typeface customFont, sans;
 
     public RelativeLayout menu_layout;
@@ -147,6 +152,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
         progressBarLayout = findViewById(R.id.progressBarLayout);
         progressText = findViewById(R.id.progress_text);
         progressText.setTypeface(sans);
+        sort_btn=findViewById(R.id.sort_btn);
 
 
         Intent intent = getIntent();
@@ -349,6 +355,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         if (both.size() == 0) {
             menu_selectall.setText("No items found");
+            sort_btn.setVisibility(View.GONE);
         } else if (both.size() == 1) {
             menu_selectall.setText(both.size() + " item");
         } else {
@@ -513,6 +520,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
             if (both.size() == 0) {
                 menu_selectall.setText("No items found");
+                sort_btn.setVisibility(View.GONE);
 
 
             } else if (both.size() == 1) {
@@ -1044,6 +1052,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         if (both.size() == 0) {
             menu_selectall.setText("No items found");
+            sort_btn.setVisibility(View.GONE);
 
 
         } else if (both.size() == 1) {
@@ -1129,6 +1138,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         if (both.size() == 0) {
             menu_selectall.setText("No items found");
+            sort_btn.setVisibility(View.GONE);
 
 
         } else if (both.size() == 1) {
@@ -1560,5 +1570,28 @@ public class ViewFiles_GridView extends AppCompatActivity {
         progressText.setText(message);
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        System.out.println("requestCode: " + requestCode);
+
+        switch (requestCode) {
+
+
+            case CONFIRM_TO_DELETE: {
+
+                if (resultCode == RESULT_OK) {
+                    deleteFiles(GridView_Adapter_for_View_files.selectedItems);
+                }
+                else{
+                    cancel();
+                    Toast.makeText(getApplicationContext(),"Authentication failed! Try again later",Toast.LENGTH_SHORT).show();
+                }
+
+            }
+
+        }
+    }
 
 }

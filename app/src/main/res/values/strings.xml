@@ -779,6 +779,7 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="deny_str">Deny »</string>
     <string name="granted_str">Granted</string>
     <string name="reset_str">Reset</string>
+    <string name="share_str">Share</string>
 
     <string name="eraseAllData_str">Erase all data</string>
 
@@ -840,6 +841,11 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="share_error_desc">Help us to improve and stabilize the application by sharing the Crash Report.
         Trust us, we don\'t collect any of your personal/sensitive information including name, location, etc.
         Information we collect is safe and transparent and you can ensure that by clicking below.</string>
+
+    <string name="share_error_desc_settings">Help us to improve and stabilize the application by sharing the Crash Report.
+        Trust us, we don\'t collect any of your personal/sensitive information including name, location, etc.
+        Information we collect is safe and transparent and you can ensure that by clicking \"Share\".</string>
+
     <string name="broadcaster_usages"> Usage \n • Collection of photos for someones birthday\n
     • Social media marketing
     </string>

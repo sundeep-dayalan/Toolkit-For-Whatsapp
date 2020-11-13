@@ -133,7 +133,7 @@ public class Constants {
     public static String ERROR_LOG_SHARE_SUBJECT = "CrashReport-WhatsAppToolkit";
     public static String ERROR_LOG_SHARE_BODY =
             "Thanks for helping us to improve and stabilize the application.\n\n" +
-                    "Kindly do not expect reply because our bots are not yet trained for that.";
+                    "Kindly do not expect reply because our bots are not yet trained for that";
     public static String ERROR_LOG_SHARE_EMAIL_ADDRESS = "noreply.cradoapps@gmail.com";
 
 
