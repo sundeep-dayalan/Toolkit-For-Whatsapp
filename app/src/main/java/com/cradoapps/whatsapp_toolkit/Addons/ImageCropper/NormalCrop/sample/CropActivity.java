@@ -87,7 +87,7 @@ public class CropActivity extends AppCompatActivity {
         btn_continue = findViewById(R.id.btn_continue);
         btn_continue.setTypeface(sans_medium);
         upNextDesc = findViewById(R.id.upNextDesc);
-        String desc = "Upnext: " + Constants.STICKER_EDITOR_ACTIVITY_LABEL;
+        String desc = "Upnext: " + Constants.STICKER_MAKER_ACTIVITY_LABEL;
         upNextDesc.setText(desc);
 
         upNextDesc.setTypeface(sans_light);

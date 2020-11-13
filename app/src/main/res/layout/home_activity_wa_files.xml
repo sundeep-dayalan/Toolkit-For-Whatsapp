@@ -120,13 +120,12 @@
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/photos_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" "
                                 android:visibility="gone"
                                 android:maxLines="1"
                                 android:paddingStart="10dp"
@@ -134,8 +133,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -246,7 +244,7 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/videos_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
@@ -260,8 +258,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -381,7 +378,7 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/stickers_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
@@ -395,8 +392,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -507,7 +503,7 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/voice_notes_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
@@ -521,8 +517,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -643,13 +638,12 @@
 
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/gif_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" "
                                 android:visibility="gone"
                                 android:maxLines="1"
                                 android:paddingStart="10dp"
@@ -657,8 +651,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -768,13 +761,12 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/audio_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" "
                                 android:visibility="gone"
                                 android:maxLines="1"
                                 android:paddingStart="10dp"
@@ -782,8 +774,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -903,13 +894,12 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/documents_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" "
                                 android:visibility="gone"
                                 android:maxLines="1"
                                 android:paddingStart="10dp"
@@ -917,8 +907,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 

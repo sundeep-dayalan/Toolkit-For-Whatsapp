@@ -45,6 +45,11 @@ public class SharedPrefs {
         return allEntries;
     }
 
+    public  static void deleteAllSharedPref(Context c){
+        SharedPreferences settings = c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        settings.edit().clear().apply();
+    }
+
     public static boolean setStringPreference(Context c, String value, String key) {
         android.content.SharedPreferences.Editor editor = c.getSharedPreferences(PREFS_NAME, 0).edit();
         editor.putString(key, value);
@@ -77,16 +82,6 @@ public class SharedPrefs {
     }
 
 
-    public static void saveArrayList(Context context, List<String> favedUsers) {
-        android.content.SharedPreferences.Editor editor = context.getSharedPreferences(PREFS_NAME, 0).edit();
-
-        Gson gson = new Gson();
-        String jsonUsers = gson.toJson(favedUsers);
-
-        editor.putString("favedUsers", jsonUsers);
-
-        editor.apply();
-    }
 
     public static ArrayList<String> getUsers(Context context) {
         android.content.SharedPreferences settings = context.getSharedPreferences(PREFS_NAME, 0);

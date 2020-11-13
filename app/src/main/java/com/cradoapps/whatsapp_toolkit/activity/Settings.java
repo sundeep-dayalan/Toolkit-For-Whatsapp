@@ -31,6 +31,7 @@ import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
 import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
+import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
 import com.cradoapps.whatsapp_toolkit.Widgets.Autostart_Permission_Service;
 import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster_JSON;
 
@@ -568,6 +569,8 @@ public class Settings extends AppCompatActivity {
         protected Long doInBackground(String... paths) {
 
             try {
+
+                SharedPrefs.deleteAllSharedPref(getApplicationContext());
                 deleteRecursive(new File(Constants.ROOT_DIRECTORY));
                 runOnUiThread(() -> {
                     Toast.makeText(getApplicationContext(), "Completed!", Toast.LENGTH_SHORT).show();

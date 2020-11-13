@@ -13,8 +13,6 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.StatFs;
 
 import androidx.annotation.NonNull;
@@ -27,22 +25,18 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.content.ContextCompat;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
-import android.view.animation.Animation;
 import android.view.animation.TranslateAnimation;
-import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.GridView;
@@ -52,14 +46,16 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 
+import com.bumptech.glide.Glide;
+import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
-import com.cradoapps.whatsapp_toolkit.Utils.Recents;
-import com.cradoapps.whatsapp_toolkit.adapters.RecentActivitiesAdapter;
+import com.cradoapps.whatsapp_toolkit.Utils.QuickAccess;
+import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
+import com.cradoapps.whatsapp_toolkit.adapters.QuickAccessGridAdapter;
 import com.github.florent37.viewanimator.ViewAnimator;
 import com.google.android.material.navigation.NavigationView;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Insta_Downloader;
-import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.cradoapps.whatsapp_toolkit.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator.StickerPackListActivity;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
@@ -71,11 +67,12 @@ import com.cradoapps.whatsapp_toolkit.activity.MemoryManager.Memory_Manager;
 import com.cradoapps.whatsapp_toolkit.data.FilesData;
 import com.thefinestartist.finestwebview.FinestWebView;
 
-import java.io.File;
-import java.text.DecimalFormat;
-import java.util.ArrayList;
+import org.json.JSONException;
 
-import me.grantland.widget.AutofitTextView;
+import java.io.File;
+import java.io.IOException;
+import java.text.DecimalFormat;
+
 import pl.pawelkleczkowski.customgauge.CustomGauge;
 
 
@@ -91,10 +88,14 @@ public class HomeActivity extends AppCompatActivity
 
       DrawerLayout drawer;
       TextView recentStoriesCount, total_Media_Size_TV;
-    AutofitTextView photos_count_TV, videos_count_TV, stickers_count_TV, voice_count_TV, gif_count_TV, documents_count_TV,
+    TextView photos_count_TV, videos_count_TV, stickers_count_TV, voice_count_TV, gif_count_TV, documents_count_TV,
             audio_count_TV;
-      AutofitTextView total_Media_Size_Range_TV;
+    TextView total_Media_Size_Range_TV;
     public static String ROOT_FOLDER = "WhatsApp";
+
+    GridView recentActivitiesGridView;
+
+    TextView expandOrCollapseQuickAccess;
 
 
     public static String WHATSAPP_MEDIA = "/" + ROOT_FOLDER + "/Media";
@@ -117,7 +118,7 @@ public class HomeActivity extends AppCompatActivity
     CardView cardWhatsAppStatus,cardBroadcaster,cardStickerMaker,cardVideoTrimmer,cardPhotoEditor,cardDpEditor
             ,cardInstaDownloader,cardMyFiles,cardMemoryManager;
 
-    RelativeLayout contentLayout;
+    RelativeLayout contentLayout,quickAccessLayout;
 
 
     @Override
@@ -128,6 +129,16 @@ public class HomeActivity extends AppCompatActivity
 
         getWindow().setStatusBarColor(ContextCompat.getColor(HomeActivity.this, R.color.home_activity_dark_bg));
 
+
+        System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
+
+        try {
+            if( ! AppSettingsDatabase.getJsonFile_Availability()){
+                AppSettingsDatabase.createJsonFile();
+            }
+        } catch (IOException | JSONException e) {
+            e.printStackTrace();
+        }
 
         try {
             new FileUtils().initializeAppFolders();
@@ -165,76 +176,70 @@ public class HomeActivity extends AppCompatActivity
         }
 
         //QUICK ACCESS CODE
-        String[] recentActivitiesArray= Recents.calculateRecentsActivity();
+        String[] recentActivitiesArray= QuickAccess.calculateRecentsActivity();
 //
         System.out.println("GRID DATA:");
         if(recentActivitiesArray!=null){
             for(int i=0;i<recentActivitiesArray.length;i++){
-                System.out.println(recentActivitiesArray[i]+":"+ Recents.getIntegerPreference(recentActivitiesArray[i]));
+                System.out.println(recentActivitiesArray[i]+":"+ QuickAccess.getIntegerPreference(recentActivitiesArray[i]));
 
             }
 
         }
 
 
-        GridView recentActivitiesGridView = findViewById(R.id.recents_gridview);
+          recentActivitiesGridView = findViewById(R.id.recents_gridview);
         if(recentActivitiesArray!=null){
-            recentActivitiesGridView.setVisibility(View.VISIBLE);
-           // recentActivitiesGridView.setVisibility(View.GONE);
-            RecentActivitiesAdapter recentActivitiesAdapter=new RecentActivitiesAdapter(this, recentActivitiesArray);
+
+            if( ! SharedPrefs.getBooleanPreference(getApplicationContext(),Constants.QUICKACCESS_SHARED_PREF_BOOLEAN_KEY)){
+                recentActivitiesGridView.setVisibility(View.VISIBLE);
+            }
+
+            QuickAccessGridAdapter recentActivitiesAdapter=new QuickAccessGridAdapter(this, recentActivitiesArray);
             recentActivitiesGridView.setAdapter(recentActivitiesAdapter);
 
+
         }else{
+            quickAccessLayout.setVisibility(View.GONE);
             recentActivitiesGridView.setVisibility(View.GONE);
         }
 
-        recentActivitiesGridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-                // Get the selected item
-//                String selectedItem = adapterView.getItemAtPosition(i).toString();
-//                Toast.makeText(getApplicationContext(),String.valueOf(i),Toast.LENGTH_LONG).show();
-                openActivityFromRecents(recentActivitiesArray[i],view);
-
-            }
-        });
+//        recentActivitiesGridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+//            @Override
+//            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+//                // Get the selected item
+////                String selectedItem = adapterView.getItemAtPosition(i).toString();
+////                Toast.makeText(getApplicationContext(),String.valueOf(i),Toast.LENGTH_LONG).show();
+//                openActivityFromRecents(recentActivitiesArray[i],view);
+//
+//            }
+//        });
 
         //QUICK ACCESS CODE
 
 
     }//ON CREATE
 
-    void openActivityFromRecents(String ActivityName,View view){
+    public void openActivityFromRecents(String ActivityName,View view){
 
-        switch (ActivityName){
-            case Constants.RECENT_BROADCASTER_Activity:
-                openBroadcaster(view);
-                break;
-            case Constants.RECENT_DP_EDITOR_Activity:
-                openDP_Editor(view);
-                break;
-            case Constants.RECENT_INSTA_DOWNLOADER_Activity:
-                goToInstaDownloader(view);
-                break;
-            case Constants.RECENT_MEMORY_MANAGER_Activity:
-                goToMemoryManager(view);
-                break;
-            case Constants.RECENT_MY_FILES_Activity:
-                openMyFiles(view);
-                break;
-            case Constants.RECENT_PHOTO_EDITOR_Activity:
-                openPhotoEditor(view);
-                break;
-            case Constants.RECENT_STICKER_MAKER_Activity:
-                openStickerMaker(view);
-                break;
-            case Constants.RECENT_VIDEO_TRIMMER_Activity:
-                openVideoTrimmer(view);
-                break;
-            case Constants.RECENT_WHATSAPP_STATUS_Activity:
-                onRecentStories(view);
-                break;
-
+        if(Constants.BROADCASTER_ACTIVITY_LABEL.equals(ActivityName)){
+            openBroadcaster(view);
+        }else if(Constants.QUICKACCESS_DP_EDITOR_Activity.equals(ActivityName)){
+            openDP_Editor(view);
+        }else if(Constants.QUICKACCESS_INSTA_DOWNLOADER_Activity.equals(ActivityName)){
+            goToInstaDownloader(view);
+        }else if(Constants.QUICKACCESS_MEMORY_MANAGER_Activity.equals(ActivityName)){
+            goToMemoryManager(view);
+        }else if(Constants.QUICKACCESS_MY_FILES_Activity.equals(ActivityName)){
+            openMyFiles(view);
+        }else if(Constants.QUICKACCESS_PHOTO_EDITOR_Activity.equals(ActivityName)){
+            openPhotoEditor(view);
+        }else if(Constants.QUICKACCESS_STICKER_MAKER_Activity.equals(ActivityName)){
+            openStickerMaker(view);
+        }else if(Constants.QUICKACCESS_VIDEO_TRIMMER_Activity.equals(ActivityName)){
+            openVideoTrimmer(view);
+        }else if(Constants.QUICKACCESS_WHATSAPP_STATUS_Activity.equals(ActivityName)){
+            onRecentStories(view);
         }
     }
 
@@ -281,6 +286,9 @@ public class HomeActivity extends AppCompatActivity
 
         animateCards();
 
+        expandOrCollapseQuickAccess=findViewById(R.id.expandOrCollapseQuickAccess);
+        quickAccessLayout=findViewById(R.id.quickAccessLayout);
+
 
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
@@ -300,7 +308,7 @@ public class HomeActivity extends AppCompatActivity
 
     private void animateCards() {
 
-        int duration=100;
+        int duration=150;
         int yDelta=10;
 
        // cardWhatsAppStatus.setVisibility(View.GONE);
@@ -631,7 +639,7 @@ public class HomeActivity extends AppCompatActivity
 
         ClickEffectBouncer.animate(getApplicationContext(),view);
 
-        Recents.incrementRecentDataForActivity(Constants.RECENT_MEMORY_MANAGER_Activity);
+        QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_MEMORY_MANAGER_Activity);
 
         Intent intent = new Intent(HomeActivity.this, Memory_Manager.class);
         /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -648,21 +656,21 @@ public class HomeActivity extends AppCompatActivity
 
     public void openPhotoEditor(View view) {
         ClickEffectBouncer.animate(getApplicationContext(),view);
-        Recents.incrementRecentDataForActivity(Constants.RECENT_PHOTO_EDITOR_Activity);
+        QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_PHOTO_EDITOR_Activity);
         Intent intent = new Intent(HomeActivity.this, EditImageActivity.class);
         startActivity(intent);
     }
 
     public void openStickerMaker(View view) {
         ClickEffectBouncer.animate(getApplicationContext(),view);
-        Recents.incrementRecentDataForActivity(Constants.RECENT_STICKER_MAKER_Activity);
+        QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_STICKER_MAKER_Activity);
         Intent intent = new Intent(HomeActivity.this, StickerPackListActivity.class);
         startActivity(intent);
     }
 
     public void openDP_Editor(View view) {
         ClickEffectBouncer.animate(getApplicationContext(),view);
-        Recents.incrementRecentDataForActivity(Constants.RECENT_DP_EDITOR_Activity);
+        QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_DP_EDITOR_Activity);
         Intent intent = new Intent(HomeActivity.this, Dp_Editor.class);
         startActivity(intent);
     }
@@ -671,7 +679,7 @@ public class HomeActivity extends AppCompatActivity
 //        Intent intent = new Intent(HomeActivity.this, Insta_Downloader.class);
 //        startActivity(intent);
         ClickEffectBouncer.animate(getApplicationContext(),view);
-        Recents.incrementRecentDataForActivity(Constants.RECENT_INSTA_DOWNLOADER_Activity);
+        QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_INSTA_DOWNLOADER_Activity);
 
         Intent intent = new Intent(HomeActivity.this, Insta_Downloader.class);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -686,7 +694,7 @@ public class HomeActivity extends AppCompatActivity
 
     public void openBroadcaster(View view) {
         ClickEffectBouncer.animate(getApplicationContext(),view);
-        Recents.incrementRecentDataForActivity(Constants.RECENT_BROADCASTER_Activity);
+        QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_BROADCASTER_Activity);
         Intent intent = new Intent(HomeActivity.this, Broadcaster.class);
         startActivity(intent);
     }
@@ -702,6 +710,25 @@ public class HomeActivity extends AppCompatActivity
         ClickEffectBouncer.animate(getApplicationContext(),view);
         Intent intent = new Intent(HomeActivity.this, Settings.class);
         startActivity(intent);
+    }
+
+    public void expandOrCollapseQuickAccess(View view) {
+
+
+        if(  recentActivitiesGridView.getVisibility()==View.VISIBLE){
+            recentActivitiesGridView.setVisibility(View.GONE);
+            expandOrCollapseQuickAccess.setRotation(270);
+
+            SharedPrefs.setBooleanPreference(getApplicationContext(),Constants.QUICKACCESS_SHARED_PREF_BOOLEAN_KEY,true);
+
+        }
+        else {
+            recentActivitiesGridView.setVisibility(View.VISIBLE);
+            expandOrCollapseQuickAccess.setRotation(90);
+
+            SharedPrefs.setBooleanPreference(getApplicationContext(),Constants.QUICKACCESS_SHARED_PREF_BOOLEAN_KEY,false);
+        }
+
     }
 
 
@@ -962,7 +989,7 @@ public class HomeActivity extends AppCompatActivity
             total_Media_Size_TV.setText(convertToStringRepresentation(aLong));
             TOTAL_MEDIA_SIZE = convertToStringRepresentation(aLong);
             total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
-            Log.d("TOTAL_MEDIA_SIZE", "Size: " + size);
+            //Log.d("TOTAL_MEDIA_SIZE", "Size: " + size);
         }
     }
 
@@ -996,7 +1023,7 @@ public class HomeActivity extends AppCompatActivity
             TOTAL_STORAGE_SIZE = convertToStringRepresentation(aLong);
             total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
 
-            Log.d("TOTAL_STORAGE_SIZE", "Size: " + size);
+           // Log.d("TOTAL_STORAGE_SIZE", "Size: " + size);
         }
     }
 
@@ -1274,7 +1301,7 @@ public class HomeActivity extends AppCompatActivity
 
         ClickEffectBouncer.animate(getApplicationContext(),v);
 
-        Recents.incrementRecentDataForActivity(Constants.RECENT_WHATSAPP_STATUS_Activity);
+        QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_WHATSAPP_STATUS_Activity);
 
         pressedButtonId = 1;
         requestStoragePermission();
@@ -1489,7 +1516,7 @@ public class HomeActivity extends AppCompatActivity
 
         ClickEffectBouncer.animate(getApplicationContext(),view);
 
-        Recents.incrementRecentDataForActivity(Constants.RECENT_VIDEO_TRIMMER_Activity);
+        QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_VIDEO_TRIMMER_Activity);
 
         Intent i = new Intent(this, Video_Trimmer.class);
         startActivity(i);
@@ -1499,7 +1526,7 @@ public class HomeActivity extends AppCompatActivity
 
         ClickEffectBouncer.animate(getApplicationContext(),view);
 
-        Recents.incrementRecentDataForActivity(Constants.RECENT_MY_FILES_Activity);
+        QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_MY_FILES_Activity);
 
         Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
         in.putExtra("title", "MY FILES");

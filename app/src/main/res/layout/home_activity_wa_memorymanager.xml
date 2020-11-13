@@ -152,7 +152,7 @@
                                 android:id="@+id/total_Media_Size_TV"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=""
+                                android:text="-/-"
                                 android:maxLines="1"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/googlesans_regular"
@@ -163,13 +163,12 @@
                                 android:layout_centerHorizontal="true"
                                 tools:ignore="SmallSp" />
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/total_Media_Size_Range_TV"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=""
-                                android:textSize="18sp"
-                                app:minTextSize="8sp"
+                                android:textSize="12sp"
+                                android:text="Calculating..."
                                 android:maxLines="1"
                                 android:fontFamily="@font/googlesans_regular"
                                 android:textColor="#000"

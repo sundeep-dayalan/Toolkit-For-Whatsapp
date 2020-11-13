@@ -15,6 +15,8 @@ import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
 import com.cradoapps.whatsapp_toolkit.activity.MemoryManager.Memory_Manager;
 import com.cradoapps.whatsapp_toolkit.activity.Settings;
+import com.cradoapps.whatsapp_toolkit.activity.ViewFiles_GridView;
+import com.cradoapps.whatsapp_toolkit.adapters.GridView_Adapter_for_View_files;
 
 import org.json.JSONException;
 
@@ -65,7 +67,12 @@ public class PhoneAuthenticationHelper {
 
                 if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER)) {
 
-                    ((Memory_Manager) activity).deleteRequestedFiles();
+                    try {
+                        ((Memory_Manager) activity).deleteRequestedFiles();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+
                 } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)) {
                     try {
                         ((Settings) activity).updateMyFilesAuthSettings();
@@ -77,6 +84,13 @@ public class PhoneAuthenticationHelper {
                     try {
                         ((Settings) activity).updateMemoryManagerAuthSettings();
                     } catch (IOException | JSONException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
+                        e.printStackTrace();
+                    }
+                } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmToDelete_MY_FILES)) {
+                    try {
+                        ((ViewFiles_GridView) activity).deleteFiles(GridView_Adapter_for_View_files.selectedItems);
+                    } catch (Exception e) {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
                         e.printStackTrace();
                     }

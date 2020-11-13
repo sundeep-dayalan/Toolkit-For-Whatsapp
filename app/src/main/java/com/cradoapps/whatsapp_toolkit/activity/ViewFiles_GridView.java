@@ -31,12 +31,18 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
+import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
+import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
+import com.cradoapps.whatsapp_toolkit.Utils.Constants;
 import com.cradoapps.whatsapp_toolkit.Utils.DoubleClickPreventer;
 import com.cradoapps.whatsapp_toolkit.activity.FileViewer.All_Format_File_Viewer;
+import com.cradoapps.whatsapp_toolkit.activity.MemoryManager.Memory_Manager;
 import com.cradoapps.whatsapp_toolkit.adapters.GridView_Adapter_for_View_files;
 import com.cradoapps.whatsapp_toolkit.Bottom_Fragment.sort_viewfiles;
 import com.wang.avi.AVLoadingIndicatorView;
+
+import org.json.JSONException;
 
 import java.io.File;
 import java.io.FileFilter;
@@ -51,6 +57,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.stream.IntStream;
 
 public class ViewFiles_GridView extends AppCompatActivity {
 
@@ -83,7 +90,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
     public static boolean isAllItemsSelected = false, editMode = false;
     public CardView bottom_menu;
     public boolean go_back = false;
-    public  static File[] files_arr;
+    public static File[] files_arr;
     File[] directories_arr;
     sort_viewfiles bottom_bar;
     //public static String availableYears[];
@@ -394,37 +401,12 @@ public class ViewFiles_GridView extends AppCompatActivity {
         if (GridView_Adapter_for_View_files.selectedItems.size() == 0) {
             Toast.makeText(getApplicationContext(), "No selection", Toast.LENGTH_SHORT).show();
         } else {
-            AlertDialog.Builder builder = new AlertDialog.Builder(ViewFiles_GridView.this);
 
-            builder.setTitle("Confirm");
-            builder.setMessage("Are you sure?");
-
-            builder.setPositiveButton("Delete", new DialogInterface.OnClickListener() {
-
-                public void onClick(DialogInterface dialog, int which) {
-
-                    dialog.dismiss();
-
-                    if (GridView_Adapter_for_View_files.selectedItems.size() == 0) {
-                        Toast.makeText(getApplicationContext(), "No selection", Toast.LENGTH_SHORT).show();
-                    } else {
-                        deleteFiles(GridView_Adapter_for_View_files.selectedItems);
-                    }
-                }
-            });
-
-            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-
-                    // Do nothing
-                    cancel();
-                    dialog.dismiss();
-                }
-            });
-
-            builder.show();
+                AppNotice notice = new AppNotice(ViewFiles_GridView.this);
+                notice.setCancelable(true);
+                notice.setGravityCenter();
+                notice.askForConfirmationToMyFiles(ViewFiles_GridView.this,
+                        Constants.approachingClassForConfirmToDelete_MY_FILES);
 
 
         }
@@ -568,7 +550,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void getAvailableYears_for_sort() {
 
-        if(files_arr!=null){
+        if (files_arr != null) {
             for (int i = 0; i < files_arr.length; i++) {
                 Path path = Paths.get(files_arr[i].getAbsolutePath());
                 FileTime fileTime = null;
@@ -591,7 +573,6 @@ public class ViewFiles_GridView extends AppCompatActivity {
                 // System.out.println("LAST MODIFIED "+dateFormat.format(fileTime.toMillis()));
             }
         }
-
 
 
     }
@@ -981,7 +962,40 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
     }
 
+    // Function to remove the element
+    public static File[] removeTheElement(File[] arr,int indexToBeRemoved)
+    {
+        if (arr == null
+                || indexToBeRemoved < 0
+                || indexToBeRemoved >= arr.length) {
+
+            return arr;
+        }
+
+        File[] anotherArray = new File[arr.length - 1];
+
+        for (int i = 0, k = 0; i < arr.length; i++) {
+
+            if (i == indexToBeRemoved) {
+                continue;
+            }
+
+            anotherArray[k++] = arr[i];
+        }
+
+        return anotherArray;
+    }
+
     public void deleteFiles(ArrayList<String> list) {
+
+
+        //remove  files_arr that is used in All fomart viewer
+
+        // Function to remove the element
+        System.out.println("GridView_Adapter_for_View_files.selectedPositions: "+GridView_Adapter_for_View_files.selectedPositions);
+//        for (int i = 0; i < GridView_Adapter_for_View_files.selectedPositions.size(); i++) {
+//            files_arr=removeTheElement(files_arr,GridView_Adapter_for_View_files.selectedPositions.get(i));
+//        }
 
 
         for (int i = 0; i < list.size(); i++) {
@@ -1004,19 +1018,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), list.size() + " items deleted", Toast.LENGTH_SHORT).show();
         }
 
-        //Toast.makeText(getApplicationContext(),"Deleted "+list.size()+" items",Toast.LENGTH_SHORT).show();
-
         System.out.println("Both SIze  " + both.size());
-
-       /*   for (int i=0;i<both.size();i++)
-        {
-            if(list.contains(both.get(i).getAbsolutePath()))
-            {
-                //System.out.println("FOUND FFF"+i);
-                both.remove(i);
-            }
-
-        }*/
 
         //new logic
         for (int i = both.size() - 1; i >= 0; i--) {

@@ -104,13 +104,21 @@ public class Constants {
     public static String approachingClassForConfirmToDelete_MEMORY_MANAGER = "memory_manager";
     public static String approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity = "settings_myfiles_auth_settings";
     public static String approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity = "settings_memorymanager_auth_settings";
+
+    public static String approachingClassForConfirmToDelete_MY_FILES = "my_files";
     //For Confirm to delete
 
 
     // ACTIVITY LABELS
-    public static String STICKER_EDITOR_ACTIVITY_LABEL = "Sticker Editor";
+    public static String STICKER_MAKER_ACTIVITY_LABEL = "Sticker Maker";
     public static String MY_FILES_ACTIVITY_LABEL = "My Files";
+    public static String INSTA_DOWNLOADER_ACTIVITY_LABEL = "Insta Downloader";
+    public static String VIDEO_TRIMMER_ACTIVITY_LABEL = "Video Trimmer";
+    public static String PHOTO_EDITOR_ACTIVITY_LABEL = "Photo Editor";
+    public static String DP_EDITOR_ACTIVITY_LABEL = "DP Editor";
     public static String WHATSAPP_STATUS_ACTIVITY_LABEL = "WhastApp Status";
+    public static String BROADCASTER_ACTIVITY_LABEL = "Broadcaster";
+    public static String MEMORY_MANAGER_ACTIVITY_LABEL = "Memory Manager";
 
 
     //website links
@@ -133,14 +141,16 @@ public class Constants {
             "<p style=\"font-size:2px\">This is a paragraph.</p>";
 
     //Quick access
-    public final static String RECENT_WHATSAPP_STATUS_Activity="RecentWhatsappStatus";
-    public final static String RECENT_MY_FILES_Activity="RecentMyFiles";
-    public final static String RECENT_BROADCASTER_Activity="RecentBroadcaster";
-    public final static String RECENT_INSTA_DOWNLOADER_Activity="RecentInstaDownloader";
-    public final static String RECENT_DP_EDITOR_Activity="RecentDpEditor";
-    public final static String RECENT_VIDEO_TRIMMER_Activity="RecentVideoTrimmer";
-    public final static String RECENT_PHOTO_EDITOR_Activity="RecentPhotoEditor";
-    public final static String RECENT_STICKER_MAKER_Activity="RecentStickerMaker";
-    public final static String RECENT_MEMORY_MANAGER_Activity="RecentMemoryManager";
+    public static String QUICKACCESS_SHARED_PREF_BOOLEAN_KEY="isQuickAccessSectionCollapsed";
+
+    public  final static String QUICKACCESS_WHATSAPP_STATUS_Activity = WHATSAPP_STATUS_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_MY_FILES_Activity =MY_FILES_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_BROADCASTER_Activity = BROADCASTER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_INSTA_DOWNLOADER_Activity =INSTA_DOWNLOADER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_DP_EDITOR_Activity = DP_EDITOR_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_VIDEO_TRIMMER_Activity =VIDEO_TRIMMER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_PHOTO_EDITOR_Activity =PHOTO_EDITOR_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_STICKER_MAKER_Activity = STICKER_MAKER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_MEMORY_MANAGER_Activity =MEMORY_MANAGER_ACTIVITY_LABEL;
 
 }

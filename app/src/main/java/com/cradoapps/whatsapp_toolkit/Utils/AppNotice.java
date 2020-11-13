@@ -16,11 +16,15 @@ import android.view.WindowManager;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import com.cradoapps.whatsapp_toolkit.activity.ViewFiles_GridView;
+import com.cradoapps.whatsapp_toolkit.adapters.GridView_Adapter_for_View_files;
 import com.ebanx.swipebtn.OnStateChangeListener;
 import com.ebanx.swipebtn.SwipeButton;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
 import com.cradoapps.whatsapp_toolkit.activity.MemoryManager.Memory_Manager;
+
+import org.json.JSONException;
 
 import java.util.List;
 
@@ -218,11 +222,32 @@ public class AppNotice {
                 if (active) {
                     System.out.println("DLETE");
 
-                    if (Constants.isAuthenticationRequiredToDeleteFiles) {
-                        PhoneAuthenticationHelper phoneAuthenticationHelper = new PhoneAuthenticationHelper(activity, approachingClass);
-                        phoneAuthenticationHelper.authenticate();
-                    } else {
-                        ((Memory_Manager) activity).deleteRequestedFiles();
+//                    if (Constants.isAuthenticationRequiredToDeleteFiles) {
+//                        PhoneAuthenticationHelper phoneAuthenticationHelper = new PhoneAuthenticationHelper(activity, approachingClass);
+//                        phoneAuthenticationHelper.authenticate();
+//                    } else {
+//                        ((Memory_Manager) activity).deleteRequestedFiles();
+//                    }
+
+                    try {
+                        if(AppSettingsDatabase.getJsonFile_Availability()){
+                            if(AppSettingsDatabase.getIsAuthRequiredToDeleteFilesInMemoryManager()){
+
+                                PhoneAuthenticationHelper phoneAuthenticationHelper = new PhoneAuthenticationHelper(activity, approachingClass);
+                                phoneAuthenticationHelper.authenticate();
+                            }
+                            else{
+
+                                ((Memory_Manager) activity).deleteRequestedFiles();
+
+                            }
+                        }
+                        else
+                        {
+                            ((Memory_Manager) activity).deleteRequestedFiles();
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
                     }
 
                     dialog.dismiss();
@@ -258,18 +283,77 @@ public class AppNotice {
                 if (active) {
                     System.out.println("DLETE");
 
-                    if (Constants.isAuthenticationRequiredToDeleteFiles) {
                         PhoneAuthenticationHelper phoneAuthenticationHelper = new PhoneAuthenticationHelper(activity, approachingClass);
                         phoneAuthenticationHelper.authenticate();
-                    } else {
-                        ((Memory_Manager) activity).deleteRequestedFiles();
-                    }
+
 
                     dialog.dismiss();
                 } else {
                     System.out.println("NO DLETE");
                     dialog.dismiss();
                 }
+            }
+        });
+
+        dialog.show();
+    }
+
+    public void askForConfirmationToMyFiles(Activity activity, String approachingClass) {
+        this.approachingClass = approachingClass;
+        this.approachingActivity = activity;
+
+        ok_btn.setVisibility(View.GONE);
+        image_card.setVisibility(View.VISIBLE);
+        image_card.setBackgroundResource(R.drawable.swipte_to_delete_warning_icon);
+        head.setVisibility(View.VISIBLE);
+        head.setText("Confirm Deletion");
+        this.message.setVisibility(View.VISIBLE);
+        this.message.setText(context.getString(R.string.confirm_to_delete_desc));
+        swipe_to_delete.setVisibility(View.VISIBLE);
+
+        swipe_to_delete.setOnStateChangeListener(new OnStateChangeListener() {
+            @Override
+            public void onStateChange(boolean active) {
+                if (active) {
+                    System.out.println("DLETE");
+
+                    try {
+                        if(AppSettingsDatabase.getJsonFile_Availability()){
+                            if(AppSettingsDatabase.getIsAuthRequiredToDeleteMyFiles()){
+
+                                PhoneAuthenticationHelper phoneAuthenticationHelper = new PhoneAuthenticationHelper(activity, approachingClass);
+                                phoneAuthenticationHelper.authenticate();
+                            }
+                            else{
+
+                                ((ViewFiles_GridView) activity).deleteFiles(GridView_Adapter_for_View_files.selectedItems);
+
+                            }
+                        }
+                        else
+                        {
+                            ((ViewFiles_GridView) activity).deleteFiles(GridView_Adapter_for_View_files.selectedItems);
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+
+
+                    dialog.dismiss();
+                } else {
+                    System.out.println("NO DLETE");
+                    ((ViewFiles_GridView) activity).cancel();
+                    dialog.dismiss();
+                }
+            }
+        });
+
+
+        cancel_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+                ((ViewFiles_GridView) activity).cancel();
             }
         });
 

@@ -8,18 +8,18 @@ import java.util.Arrays;
 import static com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs.PREFS_NAME;
 
 
-public class Recents {
+public class QuickAccess {
 
     final static String[] activiesRecentsNameArray={
-            Constants.RECENT_WHATSAPP_STATUS_Activity,
-            Constants.RECENT_MY_FILES_Activity,
-            Constants.RECENT_BROADCASTER_Activity,
-            Constants.RECENT_INSTA_DOWNLOADER_Activity,
-            Constants.RECENT_PHOTO_EDITOR_Activity,
-            Constants.RECENT_STICKER_MAKER_Activity,
-            Constants.RECENT_DP_EDITOR_Activity,
-            Constants.RECENT_VIDEO_TRIMMER_Activity,
-            Constants.RECENT_MEMORY_MANAGER_Activity
+            Constants.QUICKACCESS_WHATSAPP_STATUS_Activity,
+            Constants.QUICKACCESS_MY_FILES_Activity,
+            Constants.QUICKACCESS_BROADCASTER_Activity,
+            Constants.QUICKACCESS_INSTA_DOWNLOADER_Activity,
+            Constants.QUICKACCESS_PHOTO_EDITOR_Activity,
+            Constants.QUICKACCESS_STICKER_MAKER_Activity,
+            Constants.QUICKACCESS_DP_EDITOR_Activity,
+            Constants.QUICKACCESS_VIDEO_TRIMMER_Activity,
+            Constants.QUICKACCESS_MEMORY_MANAGER_Activity
     };
 
     public static void incrementRecentDataForActivity(String activityKey){
@@ -61,9 +61,9 @@ public class Recents {
                 }
             }
         }
-        System.out.println("Recents::");
-        System.out.println("Recents::");
-        System.out.println("Recents::");
+        System.out.println("QuickAccess::");
+        System.out.println("QuickAccess::");
+        System.out.println("QuickAccess::");
         for(int i=0;i<activiesRecentsNameArray.length;i++){
             System.out.println(activiesRecentsNameArray[i]+" : "+activiesRecentsCountArray[i]);
         }
