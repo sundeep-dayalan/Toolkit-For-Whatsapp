@@ -116,7 +116,7 @@
                 android:layout_centerHorizontal="true"
                 android:layout_marginBottom="10dp"
                 android:maxLines="1"
-                android:text="12GB / 12GB"
+                android:text=""
                 android:textColor="#4E4747"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="parent"

@@ -421,6 +421,8 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentPhotos(View view) {
+
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_PHOTOS_SENT;
         //scroll_view.setVisibility(View.GONE);
 
@@ -430,6 +432,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedPhotos(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
         askForConfirmationToDelete();
@@ -437,6 +440,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedGif(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_GIF_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -444,6 +448,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentGif(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_GIF_SENT;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -451,6 +456,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedDocuments(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -458,6 +464,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentDocuments(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -465,6 +472,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentAudios(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
 
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_AUDIO_SENT;
         //scroll_view.setVisibility(View.GONE);
@@ -473,6 +481,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedAudios(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
 
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
@@ -481,6 +490,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteStickers(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_STICKERS;
         //scroll_view.setVisibility(View.GONE);
         // delete_popup.setVisibility(View.VISIBLE);
@@ -489,6 +499,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteVoiceNotes(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_VOICE_NOTES;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -496,6 +507,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentVideos(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_VIDEOS_SENT;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -503,6 +515,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedVideos(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -773,7 +786,15 @@ public class Memory_Manager extends AppCompatActivity {
                             received_audio_size_TV.setText(convertToStringRepresentation(temp_memory - aLong));
                             // audio_card_RL.setVisibility(View.VISIBLE);
 
-                            animateAndOpenAllCards();
+                            //animateAndOpenAllCards();
+                            progressBarLayout.setVisibility(View.GONE);
+
+                            photo_card_RL.setVisibility(View.VISIBLE);
+                            video_card_RL.setVisibility(View.VISIBLE);
+                            documents_card_RL.setVisibility(View.VISIBLE);
+                            gif_card_RL.setVisibility(View.VISIBLE);
+                            audio_card_RL.setVisibility(View.VISIBLE);
+                            voice_sticker_LL.setVisibility(View.VISIBLE);
 
                         });
 
@@ -829,143 +850,137 @@ public class Memory_Manager extends AppCompatActivity {
                 isCardsAnimated = true;
 
                 photo_card_RL.setVisibility(View.VISIBLE);
-                documents_card_RL.setVisibility(View.VISIBLE);
-                gif_card_RL.setVisibility(View.VISIBLE);
-                audio_card_RL.setVisibility(View.VISIBLE);
-                voice_sticker_LL.setVisibility(View.VISIBLE);
 
-//                photo_card_RL.setVisibility(View.VISIBLE);
-//
-//       /* documents_card_RL.setVisibility(View.VISIBLE);
-//        gif_card_RL.setVisibility(View.VISIBLE);
-//        audio_card_RL.setVisibility(View.VISIBLE);
-//        voice_sticker_LL.setVisibility(View.VISIBLE);*/
-//
-//                final TranslateAnimation photocard_anim, videocard_anim, documentcard_aim, gifcard_anim, audiocard_anim, voicenote_sticekrcard_anim;
-//
-//                int dx=-100;
-//                videocard_anim = new TranslateAnimation( dx, 0, 0, 0);
-//                documentcard_aim = new TranslateAnimation( dx, 0, 0, 0);
-//                gifcard_anim = new TranslateAnimation( dx, 0, 0, 0);
-//                audiocard_anim = new TranslateAnimation( dx, 0, 0, 0);
-//                voicenote_sticekrcard_anim = new TranslateAnimation( dx, 0, 0, 0);
-//
-//
-//                photocard_anim = new TranslateAnimation(dx, 0, 0, 0);
-//                photocard_anim.setDuration(duration);
-//                photo_card_RL.setAnimation(photocard_anim);
-//
-//                Thread thread = new Thread(new Runnable(){
-//                    @Override
-//                    public void run(){
-//
-//                    }
-//                });
-//                thread.start();
-//
-//                photocard_anim.setAnimationListener(new Animation.AnimationListener() {
-//                    @Override
-//                    public void onAnimationStart(Animation animation) {
-//
-//                    }
-//
-//                    @Override
-//                    public void onAnimationEnd(Animation animation) {
-//
-//                        video_card_RL.setVisibility(View.VISIBLE);
-//
-//                        videocard_anim.setDuration(duration);
-//                        video_card_RL.setAnimation(videocard_anim);
-//                    }
-//
-//                    @Override
-//                    public void onAnimationRepeat(Animation animation) {
-//
-//                    }
-//                });
-//
-//
-//                videocard_anim.setAnimationListener(new Animation.AnimationListener() {
-//                    @Override
-//                    public void onAnimationStart(Animation animation) {
-//
-//                    }
-//
-//                    @Override
-//                    public void onAnimationEnd(Animation animation) {
-//                        gif_card_RL.setVisibility(View.VISIBLE);
-//
-//                        gifcard_anim.setDuration(duration);
-//                        gif_card_RL.setAnimation(gifcard_anim);
-//                    }
-//
-//                    @Override
-//                    public void onAnimationRepeat(Animation animation) {
-//
-//                    }
-//                });
-//
-//
-//                gifcard_anim.setAnimationListener(new Animation.AnimationListener() {
-//                    @Override
-//                    public void onAnimationStart(Animation animation) {
-//
-//                    }
-//
-//                    @Override
-//                    public void onAnimationEnd(Animation animation) {
-//                        documents_card_RL.setVisibility(View.VISIBLE);
-//
-//                        documentcard_aim.setDuration(duration);
-//                        documents_card_RL.setAnimation(documentcard_aim);
-//                    }
-//
-//                    @Override
-//                    public void onAnimationRepeat(Animation animation) {
-//
-//                    }
-//                });
-//
-//
-//                documentcard_aim.setAnimationListener(new Animation.AnimationListener() {
-//                    @Override
-//                    public void onAnimationStart(Animation animation) {
-//
-//                    }
-//
-//                    @Override
-//                    public void onAnimationEnd(Animation animation) {
-//                        audio_card_RL.setVisibility(View.VISIBLE);
-//
-//                        audiocard_anim.setDuration(duration);
-//                        audio_card_RL.setAnimation(audiocard_anim);
-//                    }
-//
-//                    @Override
-//                    public void onAnimationRepeat(Animation animation) {
-//
-//                    }
-//                });
-//
-//                audiocard_anim.setAnimationListener(new Animation.AnimationListener() {
-//                    @Override
-//                    public void onAnimationStart(Animation animation) {
-//
-//                    }
-//
-//                    @Override
-//                    public void onAnimationEnd(Animation animation) {
-//                        voice_sticker_LL.setVisibility(View.VISIBLE);
-//
-//                        voicenote_sticekrcard_anim.setDuration(duration);
-//                        voice_sticker_LL.setAnimation(voicenote_sticekrcard_anim);
-//                    }
-//
-//                    @Override
-//                    public void onAnimationRepeat(Animation animation) {
-//
-//                    }
-//                });
+       /* documents_card_RL.setVisibility(View.VISIBLE);
+        gif_card_RL.setVisibility(View.VISIBLE);
+        audio_card_RL.setVisibility(View.VISIBLE);
+        voice_sticker_LL.setVisibility(View.VISIBLE);*/
+
+                final TranslateAnimation photocard_anim, videocard_anim, documentcard_aim, gifcard_anim, audiocard_anim, voicenote_sticekrcard_anim;
+
+                int dx=-100;
+                videocard_anim = new TranslateAnimation( dx, 0, 0, 0);
+                documentcard_aim = new TranslateAnimation( dx, 0, 0, 0);
+                gifcard_anim = new TranslateAnimation( dx, 0, 0, 0);
+                audiocard_anim = new TranslateAnimation( dx, 0, 0, 0);
+                voicenote_sticekrcard_anim = new TranslateAnimation( dx, 0, 0, 0);
+
+
+                photocard_anim = new TranslateAnimation(dx, 0, 0, 0);
+                photocard_anim.setDuration(duration);
+                photo_card_RL.setAnimation(photocard_anim);
+
+                Thread thread = new Thread(new Runnable(){
+                    @Override
+                    public void run(){
+
+                    }
+                });
+                thread.start();
+
+                photocard_anim.setAnimationListener(new Animation.AnimationListener() {
+                    @Override
+                    public void onAnimationStart(Animation animation) {
+
+                    }
+
+                    @Override
+                    public void onAnimationEnd(Animation animation) {
+
+                        video_card_RL.setVisibility(View.VISIBLE);
+
+                        videocard_anim.setDuration(duration);
+                        video_card_RL.setAnimation(videocard_anim);
+                    }
+
+                    @Override
+                    public void onAnimationRepeat(Animation animation) {
+
+                    }
+                });
+
+
+                videocard_anim.setAnimationListener(new Animation.AnimationListener() {
+                    @Override
+                    public void onAnimationStart(Animation animation) {
+
+                    }
+
+                    @Override
+                    public void onAnimationEnd(Animation animation) {
+                        gif_card_RL.setVisibility(View.VISIBLE);
+
+                        gifcard_anim.setDuration(duration);
+                        gif_card_RL.setAnimation(gifcard_anim);
+                    }
+
+                    @Override
+                    public void onAnimationRepeat(Animation animation) {
+
+                    }
+                });
+
+
+                gifcard_anim.setAnimationListener(new Animation.AnimationListener() {
+                    @Override
+                    public void onAnimationStart(Animation animation) {
+
+                    }
+
+                    @Override
+                    public void onAnimationEnd(Animation animation) {
+                        documents_card_RL.setVisibility(View.VISIBLE);
+
+                        documentcard_aim.setDuration(duration);
+                        documents_card_RL.setAnimation(documentcard_aim);
+                    }
+
+                    @Override
+                    public void onAnimationRepeat(Animation animation) {
+
+                    }
+                });
+
+
+                documentcard_aim.setAnimationListener(new Animation.AnimationListener() {
+                    @Override
+                    public void onAnimationStart(Animation animation) {
+
+                    }
+
+                    @Override
+                    public void onAnimationEnd(Animation animation) {
+                        audio_card_RL.setVisibility(View.VISIBLE);
+
+                        audiocard_anim.setDuration(duration);
+                        audio_card_RL.setAnimation(audiocard_anim);
+                    }
+
+                    @Override
+                    public void onAnimationRepeat(Animation animation) {
+
+                    }
+                });
+
+                audiocard_anim.setAnimationListener(new Animation.AnimationListener() {
+                    @Override
+                    public void onAnimationStart(Animation animation) {
+
+                    }
+
+                    @Override
+                    public void onAnimationEnd(Animation animation) {
+                        voice_sticker_LL.setVisibility(View.VISIBLE);
+
+                        voicenote_sticekrcard_anim.setDuration(duration);
+                        voice_sticker_LL.setAnimation(voicenote_sticekrcard_anim);
+                    }
+
+                    @Override
+                    public void onAnimationRepeat(Animation animation) {
+
+                    }
+                });
 
             }
 

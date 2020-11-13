@@ -614,7 +614,7 @@
                     android:paddingBottom="5dp"
                     android:gravity="center_vertical"
                     android:fontFamily="@font/googlesans_regular"
-                    android:text="Sticker Generator"
+                    android:text="Sticker Maker"
                     android:textColor="#000"
                     android:textSize="18sp" />
 
@@ -644,7 +644,7 @@
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
-                        android:text="Reset Sticker generator data"
+                        android:text="Reset Sticker maker data"
                         android:textColor="#000"
                         android:textSize="18sp"
                         app:minTextSize="12sp"/>
@@ -695,6 +695,108 @@
                     android:layout_marginTop="10dp"
                     android:textColor="#978B8B"
                     android:text="@string/resetStickerGeneratorData" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/head_instadownloader_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="Insta Downloader"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/instadownloader_reset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/instadownloader_resets_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/instadownloader_reset_head"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/instadownloader_reset_Btn_RL_ripple"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Reset Insta Downloader data"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/instadownloader_reset_Btn_RL_ripple"
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+
+                        <RelativeLayout
+                            android:id="@+id/instadownloader_reset_Btn_RL"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/red_rounded_btn"
+                            android:onClick="resetInstaDownloaderFunctionality">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/instadownloader_reset_Btn_TV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp"
+                                android:text="@string/reset_str"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp"
+                                app:minTextSize="10sp"
+                                android:textStyle="bold" />
+
+                        </RelativeLayout>
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/instadownloader_reset_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/instadownloader_resets_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/resetInstaDownloaderData" />
 
             </RelativeLayout>
 

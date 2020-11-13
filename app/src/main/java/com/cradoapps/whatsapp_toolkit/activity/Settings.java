@@ -33,6 +33,7 @@ import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
 import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
+import com.cradoapps.whatsapp_toolkit.Utils.FileUtils;
 import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
 import com.cradoapps.whatsapp_toolkit.Widgets.Autostart_Permission_Service;
 import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster_JSON;
@@ -84,6 +85,80 @@ public class Settings extends AppCompatActivity {
         TranslateAnimation anim1 = new TranslateAnimation(0, 0, 200, 0);
         anim1.setDuration(200);
         settings.setAnimation(anim1);
+    }
+
+    public void resetInstaDownloaderFunctionality(View view) {
+
+        String option_1 = "1. PARTIAL RESET \n(Only Insta downloader details will be deleted and Media " +
+                "files won't be deleted. After reset, you can access " +
+                "media files in Interal storage>" + Constants.COMPANY_NAME + ")  " + "(Recommended)";
+
+        String option_2 = "2. FULL RESET\n(Media files & Insta downloader details will be deleted)";
+
+        final String[] Options = {"RESET OPTIONS", " ",
+                option_1, " ",
+                option_2, " "};
+        android.app.AlertDialog.Builder window;
+
+        window = new AlertDialog.Builder(this);
+        // window.setTitle("Pick a color");
+        window.setItems(Options, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int position) {
+                if (position == 2) {
+
+                    executePartialResetForInstaDownloaderFunctionality();
+
+                } else if (position == 4) {
+
+                    executeFullResetForInstaDownloaderFunctionality();
+
+                }
+            }
+        });
+
+        window.show();
+
+    }
+
+    private void executeFullResetForInstaDownloaderFunctionality() {
+
+
+        try {
+
+
+            File fileToBeDeleted = new File(Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION + Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME);
+            if (fileToBeDeleted.exists()) {
+                fileToBeDeleted.delete();
+            }
+
+            deleteRecursive(new File(Constants.INSTADOWNLOADER_FILES_PATH));
+
+
+            Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void executePartialResetForInstaDownloaderFunctionality() {
+
+        try {
+            File fileToBeDeleted = new File(Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION + Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME);
+            if (fileToBeDeleted.exists()) {
+                fileToBeDeleted.delete();
+            }
+
+            Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
+
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
+        }
+
     }
 
 
@@ -296,7 +371,26 @@ public class Settings extends AppCompatActivity {
         }
     }
 
+    @Override
+    public void onBackPressed() {
+        try {
+            new FileUtils().initializeAppFolders();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+        }
+
+        super.onBackPressed();
+    }
+
     public void goBack(View view) {
+        try {
+            new FileUtils().initializeAppFolders();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+        }
+
         super.onBackPressed();
     }
 

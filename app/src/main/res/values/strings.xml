@@ -762,6 +762,9 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="resetStickerGeneratorData">Incase of any problems (includes application crash, malfunctions, error adding/creating stickers), try resetting
         your stickers data. All your sticker generator related files/data will be deleted.</string>
 
+    <string name="resetInstaDownloaderData">Incase of any problems (includes application crash, malfunctions), try resetting
+        your Insta Downloader data. All your Insta Downloader related files/data will be deleted.</string>
+
     <string name="resetToolkit">This will erase all data &amp; app settings related to <b>WhatsApp Toolkit</b>, including\n
                                 •App generated files/folders\n
                                 •Sensitive information and logs\n
