@@ -379,6 +379,7 @@ public class Settings extends AppCompatActivity {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
+        
 
         super.onBackPressed();
     }
