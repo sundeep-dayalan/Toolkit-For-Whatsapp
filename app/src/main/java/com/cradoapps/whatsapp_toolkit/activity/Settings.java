@@ -23,6 +23,7 @@ import android.os.Bundle;
 import android.text.Html;
 import android.view.View;
 import android.view.animation.TranslateAnimation;
+import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -51,10 +52,10 @@ public class Settings extends AppCompatActivity {
     private static final int SYSTEM_ALERT_WINDOW_PERMISSION = 2084;
     private static final int CONFIRM_TO_DELETE = 1;
     private static final int STORAGE_PERMISSION = 0412;
-    AutofitTextView allowfloatingWindow_Btn_TV, storage_Btn_TV, factory_reset_reset_Btn_TV;
+    AutofitTextView allowfloatingWindow_Btn_TV, storage_Btn_TV, factory_reset_reset_Btn_TV, quickaccess_head_TV;
     TextView header_text;
     Typeface gothic_B;
-    Switch myfiles_auth_delete_switch, MemoryManager_auth_delete_switch;
+    Switch myfiles_auth_delete_switch, MemoryManager_auth_delete_switch, quickaccess_switch;
     static String currentAskForConfirmationKey;
     boolean myFilesIsAuthToDelete = true;
     boolean memoryManagerIsAuthToDelete = true;
@@ -75,7 +76,7 @@ public class Settings extends AppCompatActivity {
         CheckDefaultPermissions checkDefaultPermissions = new CheckDefaultPermissions();
         checkDefaultPermissions.execute();
 
-        GetToolkitUtilizedMemory getToolkitUtilizedMemory=new GetToolkitUtilizedMemory();
+        GetToolkitUtilizedMemory getToolkitUtilizedMemory = new GetToolkitUtilizedMemory();
         getToolkitUtilizedMemory.execute(Constants.ROOT_DIRECTORY);
 
     }
@@ -278,6 +279,41 @@ public class Settings extends AppCompatActivity {
         settings = findViewById(R.id.settings);
 
         factory_reset_reset_Btn_TV = findViewById(R.id.factory_reset_reset_Btn_TV);
+
+        quickaccess_switch = findViewById(R.id.quickaccess_switch);
+        quickaccess_head_TV = findViewById(R.id.quickaccess_head_TV);
+
+        try {
+            if (AppSettingsDatabase.getIsQuickAccessEnabled()) {
+                quickaccess_head_TV.setText("Disable Quick access");
+                quickaccess_switch.setChecked(true);
+
+            } else {
+                quickaccess_head_TV.setText("Enable Quick access");
+                quickaccess_switch.setChecked(false);
+
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+
+        quickaccess_switch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                try {
+                    if (isChecked) {
+                        quickaccess_head_TV.setText("Disable Quick access");
+                        AppSettingsDatabase.updateIsQuickAccessEnabled(isChecked);
+                    } else {
+                        quickaccess_head_TV.setText("Enable Quick access");
+                        AppSettingsDatabase.updateIsQuickAccessEnabled(isChecked);
+                    }
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     private void setMemoryManager_auth_delete_switch_Listener() {
@@ -379,7 +415,7 @@ public class Settings extends AppCompatActivity {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
-        
+
 
         super.onBackPressed();
     }
@@ -857,7 +893,7 @@ public class Settings extends AppCompatActivity {
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
 
-            String str=getApplicationContext().getString(R.string.eraseAllData_str)+" / "+convertToStringRepresentation(aLong);
+            String str = getApplicationContext().getString(R.string.eraseAllData_str) + " / " + convertToStringRepresentation(aLong);
             runOnUiThread(() -> {
                 factory_reset_reset_Btn_TV.setText(str);
             });

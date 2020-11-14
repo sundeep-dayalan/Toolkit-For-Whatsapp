@@ -744,6 +744,8 @@ Go to navigation bar. Click on \"Download Post\".\n\n
 
     <string name="autoStarthead">Reminders help sharing timely broadcasts</string>
     <string name="autoStartDesc">Allow/Whitelist Toolkit to send you broadcast reminders. Ignore if you already granted it.</string>
+
+    <string name="quickAccessDesc">Helps you to quickly navigate to your recent tools</string>
     <!--    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App considers this as mandatory permission-->
     <!--    to use supershare functionality while sharing your broadcasts.</string>-->
     <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App requires this permission

@@ -261,7 +261,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                 //auto logout
                 try {
-                    if (DownloadRecords.getJsonFile_Availability()) {
+                    if (DownloadRecords.getJsonFile_Availability() && !( DownloadRecords.getLastLogin().equals("null"))) {
                         SimpleDateFormat myFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
                         String inputString1 = DownloadRecords.getLastLogin();
                         System.out.println("Last login: " + inputString1);
