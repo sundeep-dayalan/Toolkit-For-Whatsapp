@@ -40,7 +40,7 @@ public class CropViewConfigurator implements StorageModule, ConfigChangeListener
     public CropViewConfigurator(CropIwaView cropIwaView, MaterialPreferenceScreen screen) {
         this.cropIwaView = cropIwaView;
         this.saveConfig = new CropIwaSaveConfig.Builder(CropGallery.createNewEmptyFile());
-        this.seekBarPreference = (MaterialSeekBarPreference) screen.findViewById(R.id.scale_seek_bar);
+        //this.seekBarPreference = (MaterialSeekBarPreference) screen.findViewById(R.id.scale_seek_bar);
 
         AspectRatioPreviewAdapter ratioPreviewAdapter = new AspectRatioPreviewAdapter();
         ratioPreviewAdapter.setListener(this);

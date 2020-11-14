@@ -113,22 +113,6 @@
         <item name="android:textSize">12sp</item>
     </style>
 
-    <style name="TextStyle">
-        <item name="android:padding">16dp</item>
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:textSize">18sp</item>
-    </style>
-
-    <style name="StickerPreviewButtonText" parent="Widget.AppCompat.Button.Borderless">
-        <item name="android:textColor">@android:color/white</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:singleLine">true</item>
-        <item name="android:ellipsize">end</item>
-        <item name="android:textAllCaps">true</item>
-    </style>
-
 
     <style name="stickerOutlineSwitch" parent="Theme.AppCompat.Light">
         <!-- active thumb & track color (30% transparency) -->
@@ -163,29 +147,6 @@
         <item name="android:windowExitAnimation">@anim/slide_down</item>
     </style>
 
-    <style name="FullScreenDialogStyle_White" parent="Theme.AppCompat.Light.Dialog.Alert">
-        <item name="android:windowNoTitle">true</item>
-        <item name="colorPrimaryDark">#FFFFFF</item>
-        <item name="colorPrimary">#FFFFFF</item>
-
-        <!-- Set this to true if you want Full Screen without status bar -->
-        <item name="android:windowFullscreen">false</item>
-
-        <item name="android:windowIsFloating">false</item>
-
-        <!-- This is important! Don't forget to set window background -->
-        <item name="android:windowBackground">@color/white</item>
-
-        <!-- Additionally if you want animations when dialog opening -->
-        <item name="android:windowEnterAnimation">@anim/slide_up</item>
-        <item name="android:windowExitAnimation">@anim/slide_down</item>
-    </style>
-
-    <style name="animationdialog">
-        <item name="android:windowEnterAnimation">@anim/dialog_in</item>
-        <item name="android:windowExitAnimation">@anim/dialog_out</item>
-    </style>
-
 
     <style name="myRecyclerViewStyle">
         <!-- NOTE: clipChildren should be false on API level 11 or later -->
@@ -197,25 +158,6 @@
         <!--        <item name="android:paddingTop">@dimen/activity_vertical_margin</item>-->
         <item name="android:scrollbarStyle">outsideOverlay</item>
         <item name="android:scrollbars">vertical</item>
-    </style>
-
-    <style name="NumberPickerStyle">
-        <item name="android:textSize">22dp</item>
-        <item name="android:textColorPrimary">@color/colorAccent</item>
-        <item name="android:colorControlNormal" tools:targetApi="lollipop">@color/colorAccent</item>
-    </style>
-
-    <style name="AppNoticeBackground"  >
-<!--        <item name="android:windowNoTitle">true</item>-->
-        <item name="android:windowContentOverlay">@null</item>
-        <item name="android:backgroundDimEnabled">true</item>
-<!--        <item name="android:background">#00000000</item>-->
-    </style>
-
-    <style name="menu_text_style" parent="@android:style/TextAppearance.DeviceDefault.Widget.ActionBar.Menu">
-        <item name="android:textSize">10sp</item>
-        <item name="android:textColor">#000</item>
-        <item name="android:textAllCaps">false</item>
     </style>
 
 

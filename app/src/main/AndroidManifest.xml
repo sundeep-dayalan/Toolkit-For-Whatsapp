@@ -82,8 +82,8 @@
             android:label="@string/title_activity_saved_stories"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity android:name=".activity.ImageViewerActivity" />
-        <activity android:name=".activity.AboutActivity" />
-        <activity android:name=".activity.HelpActivity" />
+
+
         <activity android:name=".activity.LicenseActivity" />
         <activity android:name=".activity.VideoViewerActivity" /> <!-- android:screenOrientation="portrait" -->
         <activity android:name=".activity.Dp_Editor" /> <!-- android:screenOrientation="portrait" -->

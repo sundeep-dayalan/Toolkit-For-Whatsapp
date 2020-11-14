@@ -1339,12 +1339,6 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-    private void goToHelp() {
-
-        Intent i = new Intent(this, HelpActivity.class);
-        startActivity(i);
-
-    }
 
 
     private void shareApp() {

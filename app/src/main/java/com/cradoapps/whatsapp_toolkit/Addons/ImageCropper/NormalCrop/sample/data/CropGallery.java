@@ -32,30 +32,7 @@ public class CropGallery {
         }
     }
 
-    public static List<Uri> getCroppedImageUris() {
-        List<Uri> images = new ArrayList<>();
-        File saved = App.getInstance().getFilesDir();
-        File[] files = saved.listFiles();
-        if (files != null) {
-            Arrays.sort(files, new DateDescendingOrder());
-            for (File f : files) {
-                images.add(Uri.fromFile(f));
-            }
-        }
-        images.addAll(Arrays.asList(
-                resToUri(R.drawable.crop1),
-                resToUri(R.drawable.crop2),
-                resToUri(R.drawable.crop3),
-                resToUri(R.drawable.crop4)));
-        return images;
-    }
 
-    private static Uri resToUri(@DrawableRes int res) {
-        return Uri.parse(String.format(
-                Locale.US, "android.resource://%s/%d",
-                App.getInstance().getPackageName(),
-                res));
-    }
 
     public static Uri createNewEmptyFile() {
 //        Log.d("FilePathInApp",App.getInstance().getFilesDir()+"/"+System.currentTimeMillis() + ".png");
@@ -65,30 +42,6 @@ public class CropGallery {
 
     }
 
-    private static class DateDescendingOrder implements Comparator<File> {
 
-        @Override
-        public int compare(File o1, File o2) {
-            long timestamp1, timestamp2;
-            try {
-                timestamp1 = tryExtractTimeStamp(o1.getName());
-            } catch (Exception e) {
-
-                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
-                return -1;
-            }
-            try {
-                timestamp2 = tryExtractTimeStamp(o2.getName());
-            } catch (Exception e) {
-                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
-                return 1;
-            }
-            return timestamp1 > timestamp2 ? -1 : timestamp1 == timestamp2 ? 0 : 1;
-        }
-
-        private long tryExtractTimeStamp(String name) {
-            return Long.parseLong(name.substring(0, name.indexOf(".")));
-        }
-    }
 }
 

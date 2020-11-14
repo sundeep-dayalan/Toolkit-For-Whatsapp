@@ -274,7 +274,6 @@
                     android:visibility="gone"
                     android:id="@+id/overLay_Frame"
                     android:layout_width="match_parent"
-                    android:src="@drawable/hindi_frame"
                     android:layout_height="match_parent"/>
 
 
@@ -390,12 +389,12 @@
                 android:layout_width="30dp"
                 android:layout_height="match_parent"
                 android:layout_alignParentLeft="true"
-                android:onClick="beforeStyle"/>
+                />
             <TextView
                 android:layout_width="30dp"
                 android:layout_height="match_parent"
                 android:layout_alignParentRight="true"
-                android:onClick="nextStyle"/>
+                 />
 
         </RelativeLayout>
 
