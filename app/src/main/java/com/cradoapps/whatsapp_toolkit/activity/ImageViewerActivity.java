@@ -20,7 +20,6 @@ import com.balysv.materialripple.MaterialRippleLayout;
 import com.bumptech.glide.Glide;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
-import com.github.chrisbanes.photoview.PhotoView;
 import com.jsibbold.zoomage.ZoomageView;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.Listeners.OnSwipeTouchListener;

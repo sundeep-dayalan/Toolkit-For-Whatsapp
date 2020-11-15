@@ -199,7 +199,7 @@ public class RemainderWorker extends Worker {
         PendingIntent pShareBroadcast = PendingIntent.getActivity(getApplicationContext(), 0,
                 shareBroadcastIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
-        NotificationCompat.Action openAction = new NotificationCompat.Action.Builder(R.drawable.ic_done_white, "Open", pOpenBroadcast).build();
+        NotificationCompat.Action openAction = new NotificationCompat.Action.Builder(R.drawable.ok_crop, "Open", pOpenBroadcast).build();
         NotificationCompat.Builder notification = new NotificationCompat.Builder(getApplicationContext(), NOTIFICATION_CHANNEL)
                 .setSmallIcon(R.drawable.ic_launcher_background)
                 .setContentTitle("Broadcast !").setContentText("You have broadcast pending to be sent:" + broadcastName)
@@ -207,7 +207,7 @@ public class RemainderWorker extends Worker {
                 .addAction(openAction)
 //                .setCategory(NotificationCompat.CATEGORY_CALL)  //newly added
                 .setAutoCancel(true)
-                .addAction(R.drawable.ic_done_white, "Share", pShareBroadcast)
+                .addAction(R.drawable.ok_crop, "Share", pShareBroadcast)
                 .setDefaults(DEFAULT_ALL).setContentIntent(pendingIntent).setAutoCancel(true);
 
 

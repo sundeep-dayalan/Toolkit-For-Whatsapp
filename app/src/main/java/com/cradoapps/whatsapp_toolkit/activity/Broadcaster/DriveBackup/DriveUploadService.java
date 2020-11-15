@@ -190,7 +190,7 @@ public class DriveUploadService extends Service implements DriveServiceHelper.Dr
                     .setContentIntent(pendingIntent)
                     .setProgress(total, progress, false)
                     .setAutoCancel(false)
-                    .addAction(R.drawable.ic_done_white, "Cancel Upload", pStopSelf)
+                    .addAction(R.drawable.ok_crop, "Cancel Upload", pStopSelf)
                     .build();
 
 

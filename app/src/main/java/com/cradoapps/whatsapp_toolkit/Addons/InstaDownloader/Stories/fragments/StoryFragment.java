@@ -17,6 +17,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.PermissionRequest;
 import android.widget.FrameLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -34,13 +35,6 @@ import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.jsibbold.zoomage.ZoomageView;
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.PermissionToken;
-import com.karumi.dexter.listener.PermissionDeniedResponse;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
-import com.karumi.dexter.listener.PermissionRequest;
-import com.karumi.dexter.listener.single.DialogOnDeniedPermissionListener;
-import com.karumi.dexter.listener.single.PermissionListener;
 import com.potyvideo.library.AndExoPlayerView;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.utils.InstaUtils;
@@ -199,49 +193,28 @@ public class StoryFragment extends Fragment {
 
                 ClickEffectBouncer.animate(getContext(), view);
 
-                Dexter.withActivity(getActivity())
-                        .withPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                        .withListener(new PermissionListener() {
-                            @Override
-                            public void onPermissionGranted(PermissionGrantedResponse response) {
-
-                                if (isAlreadyDownloaded) {
-                                    Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
-                                } else {
-                                    if (url.endsWith(".jpg") && bitmap != null) {
-                                        saveImage(bitmap);
-                                    } else {
-                                        if (url.contains(".jpg") && isDownloadImagePost) {
-                                            saveImage(bitmap);
-                                            Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
-                                        } else {
-                                            if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
-                                                new saveVideo(vidUrl).execute(new String[0]);
-                                            } else {
-                                                Toast.makeText(App.getAppContext(), "No internet connection!", Toast.LENGTH_SHORT).show();
-                                            }
-
-                                        }
-
-                                    }
-                                }
+                if (isAlreadyDownloaded) {
+                    Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
+                } else {
+                    if (url.endsWith(".jpg") && bitmap != null) {
+                        saveImage(bitmap);
+                    } else {
+                        if (url.contains(".jpg") && isDownloadImagePost) {
+                            saveImage(bitmap);
+                            Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
+                        } else {
+                            if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
+                                new saveVideo(vidUrl).execute(new String[0]);
+                            } else {
+                                Toast.makeText(App.getAppContext(), "No internet connection!", Toast.LENGTH_SHORT).show();
                             }
 
-                            @Override
-                            public void onPermissionDenied(PermissionDeniedResponse response) {
-                                PermissionListener dialogPermissionListener = DialogOnDeniedPermissionListener.Builder
-                                        .withContext(getActivity())
-                                        .withTitle("Storage permission")
-                                        .withMessage("Storage permission is needed to save pictures")
-                                        .withButtonText(android.R.string.ok)
-                                        .build();
-                            }
+                        }
 
-                            @Override
-                            public void onPermissionRationaleShouldBeShown(PermissionRequest permission, PermissionToken token) {
-                                token.continuePermissionRequest();
-                            }
-                        }).check();
+                    }
+                }
+
+
             }
         });
 
