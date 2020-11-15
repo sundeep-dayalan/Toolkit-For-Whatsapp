@@ -24,6 +24,7 @@ import android.widget.TextView;
 
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
+import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
 import com.cradoapps.whatsapp_toolkit.activity.HomeActivity;
 
@@ -186,9 +187,18 @@ public class FloatingViewService extends Service {
                 } else {
 //
 //                        Intent stopSelf = new Intent(this, BroadcasterSettings.class);
-                    Intent dialogIntent = new Intent(FloatingViewService.this, HomeActivity.class);
-                    dialogIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(dialogIntent);
+
+
+                    if (Broadcaster_ViewFiles.BROADCASTER_ID == null && Broadcaster_ViewFiles.BROADCASTER_ID.isEmpty()) {
+
+                        Intent dialogIntent = new Intent(FloatingViewService.this, HomeActivity.class);
+                        dialogIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(dialogIntent);
+                    } else {
+                        openCreatedBroadcaster(Broadcaster_ViewFiles.BROADCASTER_ID);
+                    }
+
+
                     stopSelf();
                 }
             }
@@ -321,6 +331,14 @@ public class FloatingViewService extends Service {
         });*/
 
         return START_NOT_STICKY;
+    }
+
+    private void openCreatedBroadcaster(String broadcasterId) {
+        Intent intent = new Intent(FloatingViewService.this, Broadcaster_ViewFiles.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        intent.putExtra("broadcaster_id", broadcasterId);
+
+        startActivity(intent);
     }
 
     private void updateUIElements(View mFloatingView) {

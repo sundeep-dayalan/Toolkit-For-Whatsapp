@@ -84,11 +84,12 @@
                 android:layout_marginTop="10dp"
                 android:textColor="#FFFFFF"
                 android:background="@drawable/blue_rounded_button"
-                android:textSize="18sp"
-                android:paddingStart="10dp"
-                android:paddingTop="3dp"
-                android:paddingBottom="3dp"
-                android:paddingEnd="10dp"
+                android:textSize="16sp"
+                android:fontFamily="@font/googlesans_regular"
+                android:paddingStart="20dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:paddingEnd="20dp"
                 android:text="Next"/>
 
 

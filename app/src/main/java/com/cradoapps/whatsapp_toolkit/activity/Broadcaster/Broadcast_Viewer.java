@@ -225,8 +225,12 @@ public class Broadcast_Viewer extends AppCompatActivity {
             }
 
             try {
-                bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
-                bottom_fragment_caption.setCancelable(false);
+                if (!bottom_fragment_caption.isAdded()) {
+                    bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
+                    bottom_fragment_caption.setCancelable(false);
+                } else {
+                    bottom_fragment_caption.dismiss();
+                }
             } catch (IllegalStateException ignored) {
                 CrashReport.convertAndWriteExceptionToCrashReport(ignored, getApplicationContext());
                 ignored.printStackTrace();
@@ -1048,16 +1052,24 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
                 if (isImageVideoExtension(broadcasterViewerDefaultPosition)) {
 
-                    bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
-                    bottom_fragment_caption.setCancelable(false);
+                    if (!bottom_fragment_caption.isAdded()) {
+                        bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
+                        bottom_fragment_caption.setCancelable(false);
+                    } else {
+                        bottom_fragment_caption.dismiss();
+                    }
 
                 }
 
             } else {
                 if (isImageVideoExtension(currentPage)) {
 
-                    bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
-                    bottom_fragment_caption.setCancelable(false);
+                    if (!bottom_fragment_caption.isAdded()) {
+                        bottom_fragment_caption.show(getSupportFragmentManager(), bottom_fragment_caption.getTag());
+                        bottom_fragment_caption.setCancelable(false);
+                    } else {
+                        bottom_fragment_caption.dismiss();
+                    }
 
                 }
             }

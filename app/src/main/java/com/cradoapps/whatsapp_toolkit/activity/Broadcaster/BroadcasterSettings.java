@@ -14,6 +14,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.StrictMode;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.animation.Animation;
@@ -22,6 +23,7 @@ import android.widget.AdapterView;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ExpandableListView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -50,6 +52,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+
+import me.grantland.widget.AutofitTextView;
 
 //import static com.sundeep.Rado_Whatsapp_Toolkit.activity.Broadcaster.Broadcaster_JSON.getPinnedJsonFile_Availability;
 
@@ -577,16 +581,114 @@ public class BroadcasterSettings extends AppCompatActivity {
         shareButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (superShareSwitch.isChecked()) {
+                if(intentUrlArray.size()==1){
+                    sendIntentForSingleJsonObject(intentUrlArray.get(0));
+                }else if(getIfOnlyMessages()){
+                    if (superShareSwitch.isChecked()) {
 //                    shareWithDescription();
-                    shareFilesInLoop();
-                } else {
+                        shareFilesInLoop();
+                    }else{
+                        Toast.makeText(getApplicationContext(),"Please enable super share since the broadcast only contains messages",Toast.LENGTH_LONG).show();
+                    }
+
+                }
+                else{
+                    if (superShareSwitch.isChecked()) {
+//                    shareWithDescription();
+                        shareFilesInLoop();
+                    } else {
 //                    shareWithoutDescription();
-                    ArrayList<String> filesList = getFilesList();
-                    shareFiles(filesList);
+                        ArrayList<String> filesList = getFilesList();
+                        shareFiles(filesList);
+                    }
                 }
             }
         });
+    }
+
+    private boolean getIfOnlyMessages()  {
+        try {
+            for (int i = 0; i < intentUrlArray.size(); i++) {
+                JSONObject currentObject = intentUrlArray.get(i);
+                if (!currentObject.getString("path").trim().equals("")) {
+                    System.out.println("get only message:false");
+                    return false;
+                }
+            }
+        }catch(Exception e){
+            return false;
+        }
+        System.out.println("get only message:true");
+        return true;
+    }
+
+    void sendIntentForSingleJsonObject(JSONObject obj) {
+        try {
+            StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
+            StrictMode.setVmPolicy(builder.build());
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
+            System.out.println("Error in strcit mode");
+            e.printStackTrace();
+        }
+
+        System.out.println("Step1");
+//        String textBody="Hello";
+
+//        PackageManager pm = getPackageManager();
+        try {
+            Intent waIntent = new Intent(Intent.ACTION_SEND);
+            waIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            System.out.println("GroupTest1");
+            waIntent.setType("text/txt");
+
+
+//            PackageInfo info = pm.getPackageInfo("com.whatsapp", PackageManager.GET_META_DATA);
+            //waIntent.putExtra("jid", address);
+            //waIntent.setPackage("com.whatsapp");
+            String filePath = new String();
+            String textBody = new String();
+            //JSONObject obj = urlArray.get(currentFileCount - 1);
+//            System.out.println("Object:"+obj);
+            try {
+                filePath = obj.getString("path");
+//                System.out.println("Object:" + filePath);
+                textBody = obj.getString("caption");
+//                textBody="abc";
+            } catch (JSONException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, this);
+                e.printStackTrace();
+            }
+
+            Uri fileUri = null;
+            if (!filePath.trim().isEmpty()) {
+                fileUri = Uri.fromFile(new File(filePath));
+                System.out.println("insideIf:" + fileUri);
+            }
+
+//            System.out.println("URI:" + fileUri);
+
+            if (!TextUtils.isEmpty(textBody)) {
+                waIntent.putExtra(Intent.EXTRA_TEXT, textBody);
+            }
+            if (fileUri != null) {
+                waIntent.putExtra(Intent.EXTRA_STREAM, fileUri);
+                waIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                waIntent.setType("image/*");
+            }
+
+//            System.out.println("Step2");
+
+            Intent chooserIntent = Intent.createChooser(waIntent, "Share with");
+            chooserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+            startActivity(chooserIntent);
+
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
+
+            e.printStackTrace();
+        }
     }
 
 
@@ -614,27 +716,14 @@ public class BroadcasterSettings extends AppCompatActivity {
             }
 
 
-//            JSONObject file0 = new JSONObject();
-//            file0.put("path", Environment.getExternalStorageDirectory() + "/Rado/Testfiles/auto_fix.jpg");
-//            file0.put("caption", "image caption");
-//            intentUrlArray.add(file0);
-//            JSONObject file1 = new JSONObject();
-//            file1.put("path", Environment.getExternalStorageDirectory() + "/Rado/Testfiles/GtzaRSfP4JYn4pMv.mp4");
-//            file1.put("caption", "caption1");
-//            intentUrlArray.add(file1);
-//            JSONObject file2 = new JSONObject();
-//            file2.put("path", Environment.getExternalStorageDirectory() + "/Rado/Testfiles/iot.txt");
-//            file2.put("caption", "");
-//            intentUrlArray.add(file2);
-//
-//
-//            JSONObject file3 = new JSONObject();
-//            file3.put("path", "");
-//            file3.put("caption", "Hello1234");
-//            intentUrlArray.add(file3);
-
             System.out.println("intentUrlArray:  " + intentUrlArray.size() + "\n" + intentUrlArray);
 
+            if(intentUrlArray.size()==1){
+                LinearLayout superShareLayout= findViewById(R.id.superShare);
+                AutofitTextView superShareDesc=findViewById(R.id.superShareDesc);
+                superShareDesc.setVisibility(View.GONE);
+                superShareLayout.setVisibility(View.GONE);
+            }
 
             //intentUrlArray = null;
 

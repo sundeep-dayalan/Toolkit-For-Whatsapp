@@ -414,127 +414,138 @@
         android:layout_alignParentBottom="true"
         android:layout_marginBottom="20dp">
 
-        <com.wang.avi.AVLoadingIndicatorView
-            android:id="@+id/avi"
-            android:layout_above="@id/superShare"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            style="@style/AVLoadingIndicatorView"
-            android:visibility="visible"
-            app:indicatorName="LineScaleIndicator"
-            app:indicatorColor="@color/blueish_theme_dark"
-            android:layout_centerHorizontal="true"
-            />
-
-        <RelativeLayout
-
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_centerHorizontal="true"
-            android:layout_above="@id/superShare"
-            android:background="@drawable/blue_rounded_button">
-
-            <com.balysv.materialripple.MaterialRippleLayout
-                android:id="@+id/btn_share"
-                app:mrl_rippleOverlay="@bool/rippleOverlay"
-                app:mrl_rippleColor="@color/rippleColorForDarkSurface"
-                app:mrl_rippleHover="@bool/rippleHover"
-                app:mrl_rippleDimension="@dimen/rippleDimension"
-                app:mrl_rippleRoundedCorners="20dp"
-                app:mrl_rippleDuration="@integer/rippleDuration"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                android:padding="10dp">
-
-                <TextView
-                    android:id="@+id/share_TV"
-                    android:onClick="shareBroadcaster"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:maxLines="1"
-                    android:text="Share ➜"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-            </com.balysv.materialripple.MaterialRippleLayout>
-
-
-
-        </RelativeLayout>
-
 
 
         <LinearLayout
-            android:layout_marginTop="30dp"
-            android:id="@+id/superShare"
-            android:layout_above="@id/superShareDesc"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:orientation="horizontal">
+            android:layout_alignParentBottom="true"
+            android:orientation="vertical">
 
-            <Switch
-                android:id="@+id/cb_description"
-                android:layout_gravity="center_vertical"
+
+            <RelativeLayout
+
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="40dp"
+                android:layout_marginBottom="30dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/blue_rounded_button">
 
-            <io.supercharge.shimmerlayout.ShimmerLayout
-                android:layout_width="wrap_content"
-                app:shimmer_auto_start="true"
-                android:layout_gravity="center_vertical"
-                app:shimmer_color="#EDEDE9"
-                android:layout_height="wrap_content">
+                <com.wang.avi.AVLoadingIndicatorView
+                    android:id="@+id/avi"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    style="@style/AVLoadingIndicatorView"
+                    android:visibility="visible"
+                    app:indicatorName="LineScaleIndicator"
+                    app:indicatorColor="@color/blueish_theme_dark"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    />
 
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal">
+                <com.balysv.materialripple.MaterialRippleLayout
+                    android:id="@+id/btn_share"
+                    app:mrl_rippleOverlay="@bool/rippleOverlay"
+                    app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+                    app:mrl_rippleHover="@bool/rippleHover"
+                    app:mrl_rippleDimension="@dimen/rippleDimension"
+                    app:mrl_rippleRoundedCorners="20dp"
+                    app:mrl_rippleDuration="@integer/rippleDuration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:padding="10dp">
 
                     <TextView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        android:layout_gravity="center_vertical"
-                        android:background="@drawable/supershare_logo"/>
-
-                    <TextView
-                        android:id="@+id/superShare_head"
-                        android:layout_gravity="center_vertical"
-                        android:textSize="18sp"
-                        android:textColor="#534F4F"
+                        android:id="@+id/share_TV"
+                        android:onClick="shareBroadcaster"
                         android:layout_width="wrap_content"
-                        android:maxLines="1"
                         android:layout_height="wrap_content"
-                        android:text="Super share" />
+                        android:maxLines="1"
+                        android:text="Share ➜"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
-                </LinearLayout>
+                </com.balysv.materialripple.MaterialRippleLayout>
 
 
 
-            </io.supercharge.shimmerlayout.ShimmerLayout>
+            </RelativeLayout>
 
+
+
+            <LinearLayout
+                android:visibility="visible"
+                android:id="@+id/superShare"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:orientation="horizontal">
+
+                <Switch
+                    android:id="@+id/cb_description"
+                    android:layout_gravity="center_vertical"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <io.supercharge.shimmerlayout.ShimmerLayout
+                    android:layout_width="wrap_content"
+                    app:shimmer_auto_start="true"
+                    android:layout_gravity="center_vertical"
+                    app:shimmer_color="#EDEDE9"
+                    android:layout_height="wrap_content">
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/supershare_logo"/>
+
+                        <TextView
+                            android:id="@+id/superShare_head"
+                            android:layout_gravity="center_vertical"
+                            android:textSize="18sp"
+                            android:textColor="#534F4F"
+                            android:layout_width="wrap_content"
+                            android:maxLines="1"
+                            android:layout_height="wrap_content"
+                            android:text="Super share" />
+
+                    </LinearLayout>
+
+
+
+                </io.supercharge.shimmerlayout.ShimmerLayout>
+
+
+            </LinearLayout>
+
+            <me.grantland.widget.AutofitTextView
+                android:visibility="visible"
+                android:id="@+id/superShareDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="20dp"
+                android:textAlignment="center"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="10dp"
+                android:maxLines="4"
+                app:minTextSize="8sp"
+                android:textSize="14sp"
+                android:text="@string/supershare_description"/>
 
         </LinearLayout>
 
-        <me.grantland.widget.AutofitTextView
-            android:layout_alignParentBottom="true"
-            android:id="@+id/superShareDesc"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:layout_marginStart="20dp"
-            android:textAlignment="center"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="10dp"
-            android:maxLines="4"
-            app:minTextSize="8sp"
-            android:textSize="14sp"
-            android:text="@string/supershare_description"/>
 
     </RelativeLayout>
 

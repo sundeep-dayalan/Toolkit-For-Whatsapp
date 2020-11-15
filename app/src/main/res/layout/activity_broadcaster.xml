@@ -134,7 +134,7 @@
                     android:layout_height="wrap_content"
                     android:id="@+id/search_category_ET"
                     android:gravity="center_vertical"
-                    android:hint="Search broadcast"
+                    android:hint="Search for..."
                     android:backgroundTint="#00000000"
 
                     />
