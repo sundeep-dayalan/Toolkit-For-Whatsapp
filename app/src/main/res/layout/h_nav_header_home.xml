@@ -6,7 +6,6 @@
     android:layout_marginTop="30dp">
 
     <RelativeLayout
-        android:id="@+id/placeholder"
         android:layout_marginTop="30dp"
         android:layout_width="match_parent"
         android:layout_height="50dp"

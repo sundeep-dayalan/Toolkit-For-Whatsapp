@@ -1844,7 +1844,6 @@
 
 
                                 <TextView
-                                    android:id="@+id/voicenotes_seperator"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:background="@drawable/memory_manager_list_seperator" />
@@ -1976,7 +1975,6 @@
 
 
                                 <TextView
-                                    android:id="@+id/sticker_seperator"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:background="@drawable/memory_manager_list_seperator" />

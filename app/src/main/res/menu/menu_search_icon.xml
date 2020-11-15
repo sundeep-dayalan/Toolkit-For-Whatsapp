@@ -6,7 +6,6 @@
     tools:context="com.news.droiddebo.mytimes.view.SearchActivity">
 
     <item
-        android:id="@+id/action_search"
         android:title="Cancel"
         android:icon="@drawable/ic_search"
         app:showAsAction="ifRoom"/>

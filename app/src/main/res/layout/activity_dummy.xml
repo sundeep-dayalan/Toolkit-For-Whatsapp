@@ -83,7 +83,6 @@
 
     <Button
         android:onClick="getDozePermission"
-        android:id="@+id/button2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="get battery opt permission"
@@ -150,7 +149,6 @@
 
     <Button
         android:onClick="errorHandlerCheck"
-        android:id="@+id/button8"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="388dp"
@@ -163,7 +161,6 @@
         app:layout_constraintVertical_bias="0.0" />
 
     <com.balysv.materialripple.MaterialRippleLayout
-        android:id="@+id/ripple"
         app:mrl_rippleOverlay="@bool/rippleOverlay"
         app:mrl_rippleColor="@color/rippleColorForLightSurface"
         app:mrl_rippleHover="@bool/rippleHover"
@@ -183,7 +180,6 @@
     <Button
         android:onClick="doubleClickChecker"
         android:gravity="center"
-        android:id="@+id/textView11"
         android:background="@drawable/logo"
         android:layout_width="match_parent"
         android:layout_height="match_parent" >

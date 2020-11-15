@@ -118,7 +118,6 @@
 
         <RelativeLayout
             android:layout_weight="6"
-            android:id="@+id/paste_url"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:background="@drawable/instadownloader_editext_bg">
@@ -323,7 +322,6 @@
 
                 <TextView
                     android:visibility="gone"
-                    android:id="@+id/play_button_2"
                     android:layout_width="10dp"
                     android:layout_height="10dp"
                     android:layout_centerHorizontal="true"
@@ -332,7 +330,6 @@
 
                 <TextView
                     android:visibility="gone"
-                    android:id="@+id/duration_tv_2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="#8B000000"
@@ -439,7 +436,6 @@
         android:layout_marginTop="30dp">
 
         <RelativeLayout
-            android:id="@+id/search_button_layout"
             android:layout_width="40dp"
             android:layout_marginEnd="0dp"
             android:layout_toStartOf="@id/compress_button_layout"

@@ -407,9 +407,14 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
                 PhotoEditor.outLineSize((float) getConvertedValue(i));
                 selectedTextOutlineSize = (float) getConvertedValue(i);
+                outline_width_size_TV.setText(String.valueOf(getConvertedValue(i)));
 
                 if (!String.valueOf(getConvertedValue(i)).equals("0.0"))
-                    outline_width_size_TV.setText(String.valueOf(getConvertedValue(i)));
+                {
+                    PhotoEditor.textView.setStrokeColor(selectedTextOutlineColorFromColorPalette);
+                }else{
+                    PhotoEditor.textView.setStrokeColor(PhotoEditor.textView.getCurrentTextColor());
+                }
 
             }
 
@@ -1461,6 +1466,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 break;
             case TEXT:
                 mPhotoEditor.disableDrawingMode();
+                PhotoEditor.isAddNewText=true;
                 TextEditorDialogFragment textEditorDialogFragment = TextEditorDialogFragment.show(this);
                 textEditorDialogFragment.setOnTextEditorListener(new TextEditorDialogFragment.TextEditor() {
                     @Override

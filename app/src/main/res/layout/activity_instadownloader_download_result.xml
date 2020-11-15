@@ -11,14 +11,12 @@
 
     <RelativeLayout
         android:visibility="visible"
-        android:id="@+id/bottom_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="30dp"
        >
 
         <RelativeLayout
-            android:id="@+id/download_complete_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
             <TextView
@@ -237,7 +235,6 @@
 
                 <TextView
                     android:layout_toRightOf="@id/logo"
-                    android:id="@+id/share_with_whatsapp_head"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Trim and share"

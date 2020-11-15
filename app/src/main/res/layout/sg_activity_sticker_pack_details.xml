@@ -175,7 +175,6 @@
     </RelativeLayout>
 
     <FrameLayout
-        android:id="@+id/frame_sticekrs"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/add_to_whatsapp_layout"

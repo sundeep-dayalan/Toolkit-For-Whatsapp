@@ -5,7 +5,6 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/whatsapp_essentials_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -72,12 +71,10 @@
                     android:layout_margin="10dp">
 
                     <RelativeLayout
-                        android:id="@+id/StickerMakerCard_row1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
 
                         <me.grantland.widget.AutofitTextView
-                            android:id="@+id/StickerMakerCard_head"
                             android:layout_centerVertical="true"
                             android:textColor="#000"
                             android:maxLines="1"
@@ -93,7 +90,6 @@
                     </RelativeLayout>
 
                     <RelativeLayout
-                        android:id="@+id/StickerMakerCard_row2"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginTop="10dp">
@@ -106,7 +102,6 @@
                             android:layout_marginStart="5dp"
                             android:layout_marginBottom="5dp">
                             <ImageView
-                                android:id="@+id/StickerMakerCard_row2_logo"
                                 android:layout_width="0dp"
                                 android:layout_centerVertical="true"
                                 android:layout_height="match_parent"
@@ -124,7 +119,6 @@
 
                         <me.grantland.widget.AutofitTextView
                             android:visibility="gone"
-                            android:id="@+id/StickerMakerCard_row2_desc"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:maxLines="2"
@@ -194,12 +188,10 @@
                     android:layout_margin="10dp">
 
                     <RelativeLayout
-                        android:id="@+id/videoTrimmerCard_row1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
 
                         <me.grantland.widget.AutofitTextView
-                            android:id="@+id/videoTrimmerCard_head"
                             android:layout_centerVertical="true"
                             android:textColor="#000"
                             android:maxLines="1"
@@ -214,7 +206,6 @@
                     </RelativeLayout>
 
                     <RelativeLayout
-                        android:id="@+id/videoTrimmerCard_row2"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginTop="10dp">
@@ -226,7 +217,6 @@
                             android:layout_marginTop="8dp"
                             android:layout_marginStart="5dp" >
                             <ImageView
-                                android:id="@+id/videoTrimmerCard_row2_logo"
                                 android:layout_width="0dp"
                                 android:layout_centerVertical="true"
                                 android:layout_height="match_parent"
@@ -244,7 +234,6 @@
 
                         <me.grantland.widget.AutofitTextView
                             android:visibility="gone"
-                            android:id="@+id/videoTrimmerCard_row2_desc"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:maxLines="2"
@@ -322,12 +311,10 @@
                     android:layout_margin="10dp">
 
                     <RelativeLayout
-                        android:id="@+id/PhotoEditorCard_row1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
 
                         <me.grantland.widget.AutofitTextView
-                            android:id="@+id/PhotoEditorCard_head"
                             android:layout_centerVertical="true"
                             android:textColor="#000"
                             android:maxLines="1"
@@ -343,20 +330,17 @@
                     </RelativeLayout>
 
                     <RelativeLayout
-                        android:id="@+id/PhotoEditorCard_row2"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginTop="10dp">
 
                         <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/PhotoEditorCard_row2_logo_layout"
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
                             android:layout_marginTop="12dp"
                             android:layout_marginStart="5dp"
                             android:layout_marginBottom="5dp">
                             <ImageView
-                                android:id="@+id/PhotoEditorCard_row2_logo"
                                 android:layout_width="0dp"
                                 android:layout_centerVertical="true"
                                 android:layout_height="match_parent"
@@ -431,12 +415,10 @@
                     android:layout_margin="10dp">
 
                     <RelativeLayout
-                        android:id="@+id/DpEditor_row1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
 
                         <me.grantland.widget.AutofitTextView
-                            android:id="@+id/dpEditorCard_head"
                             android:layout_centerVertical="true"
                             android:textColor="#000"
                             android:maxLines="1"
@@ -451,19 +433,16 @@
                     </RelativeLayout>
 
                     <RelativeLayout
-                        android:id="@+id/dpEditorCard_row2"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginTop="10dp">
 
                         <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/dpEditorCard_row2_logo_layout"
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
                             android:layout_marginTop="8dp"
                             android:layout_marginStart="5dp" >
                             <ImageView
-                                android:id="@+id/dpEditorCard_row2_logo"
                                 android:layout_width="0dp"
                                 android:layout_centerVertical="true"
                                 android:layout_height="match_parent"

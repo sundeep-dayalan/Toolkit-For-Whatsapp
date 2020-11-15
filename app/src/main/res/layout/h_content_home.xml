@@ -31,7 +31,6 @@
             app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius">
 
             <ImageButton
-                android:id="@+id/navIcon"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_margin="10dp"
@@ -88,7 +87,6 @@
             app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius">
 
             <ImageButton
-                android:id="@+id/settingsIcon"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_margin="10dp"
@@ -124,13 +122,11 @@
             app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius">
 
             <RelativeLayout
-                android:id="@+id/quickaccess_head_RL"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:onClick="expandOrCollapseQuickAccess">
 
                 <me.grantland.widget.AutofitTextView
-                    android:id="@+id/quickaccess_head"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
@@ -202,35 +198,30 @@
                 android:paddingEnd="10dp">
 
                 <include
-                    android:id="@+id/home_activity_wa_essentials"
                     layout="@layout/home_activity_wa_essentials"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="25dp" />
 
                 <include
-                    android:id="@+id/home_activity_wa_tools"
                     layout="@layout/home_activity_wa_tools"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="25dp" />
 
                 <include
-                    android:id="@+id/home_activity_wa_addons"
                     layout="@layout/home_activity_wa_addons"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="25dp" />
 
                 <include
-                    android:id="@+id/home_activity_wa_files"
                     layout="@layout/home_activity_wa_memorymanager"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="25dp" />
 
                 <include
-                    android:id="@+id/home_activity_wa_files"
                     layout="@layout/home_activity_wa_files"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

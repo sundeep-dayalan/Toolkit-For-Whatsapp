@@ -145,7 +145,6 @@
 
             <RelativeLayout
 
-                android:id="@+id/quickAccess"
                 android:layout_below="@id/reminder_permission"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
@@ -283,7 +282,6 @@
                     <TextView
                         android:visibility="gone"
                         android:layout_toStartOf="@id/collapseAll"
-                        android:id="@+id/expandAll"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:background="@drawable/close_search_semidark"/>
@@ -336,7 +334,6 @@
                                 android:layout_toEndOf="@id/guideText1"/>
 
                             <TextView
-                                android:id="@+id/guideText2"
                                 android:maxLines="1"
                                 android:layout_toEndOf="@id/guideIcon"
                                 android:layout_width="match_parent"
