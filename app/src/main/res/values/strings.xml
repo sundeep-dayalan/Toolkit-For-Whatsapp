@@ -698,6 +698,7 @@
         Once deleted files can\'t be retrieved in the future.\nGo to Settings to disable authentication.</string>
     <string name="confirm_to_change_auth_settings_desc">Are you sure you want to allow other users to delete your files.</string>
     <string name="cancel"><u>Cancel</u></string>
+    <string name="cancelForRating">Sorry, I don\'t like Toolkit. Don\'t ask me ever again</string>
     <string name="sticker_add_to_pack_warning_msg">Requires minimum of 3 stickers to add in WhatsApp</string>
     <string name="sticker_added_msg">Sticker pack added to WhatsApp</string>
 

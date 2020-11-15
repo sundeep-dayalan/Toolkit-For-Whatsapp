@@ -3,10 +3,13 @@ package com.cradoapps.whatsapp_toolkit.activity;
 import android.Manifest;
 import android.app.Dialog;
 import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -47,6 +50,7 @@ import android.widget.Toast;
 
 
 import com.bumptech.glide.Glide;
+import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
 import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.cradoapps.whatsapp_toolkit.Utils.QuickAccess;
@@ -72,6 +76,7 @@ import org.json.JSONException;
 import java.io.File;
 import java.io.IOException;
 import java.text.DecimalFormat;
+import java.util.List;
 
 import pl.pawelkleczkowski.customgauge.CustomGauge;
 
@@ -159,9 +164,8 @@ public class HomeActivity extends AppCompatActivity
 
         updateLayoutReferences();
 
-        if (shouldItShowRateUs()) {
-            showRateUsDialog();
-
+       if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
+            new AppNotice(this).askRating();
         }
 
         try {
@@ -1413,100 +1417,16 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-    public void askForRating() {
-
-        Uri uri = Uri.parse("market://details?id=" + getPackageName());
-        Intent goToMarket = new Intent(Intent.ACTION_VIEW, uri);
-        // To count with Play market backstack, After pressing back button,
-        // to taken back to our application, we need to add following flags to intent.
-        goToMarket.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY |
-                Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-        try {
-            startActivity(goToMarket);
-        } catch (ActivityNotFoundException e) {
-            startActivity(new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://play.google.com/store/apps/details?id=" + getApplicationContext().getPackageName())));
-        }
 
 
-    }
 
 
-    public boolean shouldItShowRateUs() {
-
-        SharedPreferences sharedPref = getApplicationContext().getSharedPreferences("itissaved", Context.MODE_PRIVATE);
-        int openedTimes = sharedPref.getInt("opennumber", 5);
-        boolean rated = sharedPref.getBoolean("israted", false);
-        openedTimes++;
-        SharedPreferences.Editor editor = sharedPref.edit();
-        editor.putInt("opennumber", openedTimes);
-        editor.apply();
 
 
-        return ((!rated && (openedTimes % 5) == 0));
-
-    }
-
-    public void showRateUsDialog() {
-
-        final Dialog rateUsDialog = new Dialog(this);
-        LayoutInflater inflater = this.getLayoutInflater();
-        View view = inflater.inflate(R.layout.ask_for_rating, null);
-        rateUsDialog.setContentView(view);
-        rateUsDialog.setCanceledOnTouchOutside(false);
-        Window w = rateUsDialog.getWindow();
-        if (w != null)
-            w.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
 
 
-        Button buttonDismiss = rateUsDialog.findViewById(R.id.buttondismiss);
-        final CheckBox cc = rateUsDialog.findViewById(R.id.checkBoxneverask);
-
-        buttonDismiss.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                rateUsDialog.dismiss();
-                if (cc.isChecked()) {
-                    neverAskForRatingAgain();
-
-                }
-
-            }
-        });
-
-        Button buttonRateNow = rateUsDialog.findViewById(R.id.buttonratenow);
-        buttonRateNow.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                askForRating();
-                neverAskForRatingAgain();
-            }
-        });
-
-        RatingBar rb = rateUsDialog.findViewById(R.id.ratingBar);
-        rb.setRating(5);
-        rb.setOnRatingBarChangeListener(new RatingBar.OnRatingBarChangeListener() {
-            @Override
-            public void onRatingChanged(RatingBar ratingBar, float rating, boolean fromUser) {
-                //askForRating();
-            }
-        });
-
-        rateUsDialog.show();
 
 
-    }
-
-
-    private void neverAskForRatingAgain() {
-
-        SharedPreferences sharedPref = getApplicationContext().getSharedPreferences("itissaved", Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPref.edit();
-        editor.putBoolean("israted", true);
-        editor.apply();
-
-
-    }
 
 
     public void openDrawer(View view) {

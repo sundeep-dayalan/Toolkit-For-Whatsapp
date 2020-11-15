@@ -13,11 +13,11 @@
         android:layout_marginTop="60dp"
         android:textColor="@color/colorPrimary"
         android:textSize="24sp"
-
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:background="@drawable/rate_us"/>
+        android:background="@drawable/rate_us"
+        />
 
     <TextView
         android:visibility="gone"
