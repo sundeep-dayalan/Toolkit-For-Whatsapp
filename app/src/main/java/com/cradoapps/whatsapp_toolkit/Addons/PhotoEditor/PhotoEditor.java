@@ -256,6 +256,7 @@ public class PhotoEditor implements BrushViewChangeListener {
                 EditImageActivity.unHideTextStyle();
                 isAddNewText=false;
                 String textInput = textInputTv.getText().toString();
+                textInput=textInput.trim();
                 int currentTextColor = textInputTv.getCurrentTextColor();
                 if (mOnPhotoEditorListener != null) {
                     mOnPhotoEditorListener.onEditTextChangeListener(textRootView, textInput, currentTextColor);

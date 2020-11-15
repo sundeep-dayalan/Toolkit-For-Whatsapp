@@ -642,6 +642,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
     @Override
     public void onEditTextChangeListener(final View rootView, String text, int colorCode) {
+        text=text.trim();
         TextEditorDialogFragment textEditorDialogFragment =
                 TextEditorDialogFragment.show(this, text, colorCode);
         textEditorDialogFragment.setOnTextEditorListener(new TextEditorDialogFragment.TextEditor() {
@@ -649,6 +650,11 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             public void onDone(String inputText, int colorCode) {
                 final TextStyleBuilder styleBuilder = new TextStyleBuilder();
                 styleBuilder.withTextColor(colorCode);
+
+                //fix for cursive fonts
+
+                inputText="  "+inputText+"  ";
+                //fix for cursive fonts
 
                 mPhotoEditor.editText(rootView, inputText, styleBuilder);
                 // mTxtCurrentTool.setText(R.string.label_text);
@@ -1473,6 +1479,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                     public void onDone(String inputText, int colorCode) {
                         final TextStyleBuilder styleBuilder = new TextStyleBuilder();
                         styleBuilder.withTextColor(colorCode);
+
+                        inputText="  "+inputText+"  ";
 
                         mPhotoEditor.addText(inputText, styleBuilder);
                         //  mTxtCurrentTool.setText(R.string.label_text);
