@@ -458,7 +458,6 @@
 
                     <TextView
                         android:id="@+id/share_TV"
-                        android:onClick="shareBroadcaster"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:maxLines="1"

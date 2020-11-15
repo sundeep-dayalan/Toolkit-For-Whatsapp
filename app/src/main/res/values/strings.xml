@@ -719,6 +719,19 @@
     • Social media marketing
     </string>
 
-<string name="superShareWarning">Please enable super share since the broadcast only contains text messages</string>
+    <string name="superShareWarning">Please enable super share since the broadcast only contains text messages</string>
+
+
+
+<!--    App Introduction-->
+    <string name="stickerMakerAppIntroDescription">
+        Design amazing stickers for WhatsApp using Sticker Maker.
+        Creating your own stickers is easy here\n
+        1. Select an image\n
+        2. Remove Background\n
+        3. Add decorations or text\n
+        4. Save and add it to WhatsApp.
+    </string>
+<!--    App Introduction-->
 
 </resources>

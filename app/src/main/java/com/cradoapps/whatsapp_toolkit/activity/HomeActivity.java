@@ -50,6 +50,7 @@ import android.widget.Toast;
 
 
 import com.bumptech.glide.Glide;
+import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Stories.dummy;
 import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
 import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
@@ -721,9 +722,9 @@ public class HomeActivity extends AppCompatActivity
 
     public void dummy(View view) {
 
-        animateCards();
-//        Intent intent = new Intent(HomeActivity.this, dummy.class);
-//        startActivity(intent);
+        //animateCards();
+        Intent intent = new Intent(HomeActivity.this, AppIntroduction.class);
+        startActivity(intent);
     }
 
     public void openSettings(View view) {

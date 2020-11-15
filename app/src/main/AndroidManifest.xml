@@ -20,6 +20,8 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <activity android:name=".activity.AppIntroduction"
+            android:label="My Custom AppIntro"/>
         <activity
             android:name=".activity.CrashReport"
             android:process=":report_process" />
@@ -82,8 +84,6 @@
             android:label="@string/title_activity_saved_stories"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity android:name=".activity.ImageViewerActivity" />
-
-
         <activity android:name=".activity.LicenseActivity" />
         <activity android:name=".activity.VideoViewerActivity" /> <!-- android:screenOrientation="portrait" -->
         <activity android:name=".activity.Dp_Editor" /> <!-- android:screenOrientation="portrait" -->

@@ -210,16 +210,16 @@ public class BroadcasterSettings extends AppCompatActivity {
         showAddFolderPopup();
     }
 
-    public void shareBroadcaster(View view) {
-        if (superShareSwitch.isChecked()) {
-//                    shareWithDescription();
-            shareFilesInLoop();
-        } else {
-//                    shareWithoutDescription();
-            ArrayList<String> filesList = getFilesList();
-            shareFiles(filesList);
-        }
-    }
+//    public void shareBroadcaster(View view) {
+//        if (superShareSwitch.isChecked()) {
+////                    shareWithDescription();
+//            shareFilesInLoop();
+//        } else {
+////                    shareWithoutDescription();
+//            ArrayList<String> filesList = getFilesList();
+//            shareFiles(filesList);
+//        }
+//    }
 
     private class GetIntentData extends AsyncTask<String, String, Long> {
 
@@ -493,11 +493,28 @@ public class BroadcasterSettings extends AppCompatActivity {
                                 folderName).get(
                                 childPosition).get("groupAddress"));
 
-                        if (superShareSwitch.isChecked()) {
-                            sendDataToWhatsapp(groupAddress);
-                        } else {
-                            ArrayList<String> filesList = getFilesList();
-                            shareFilesToWhatsappWithoutDes(filesList, groupAddress);
+                        if(intentUrlArray.size()==1){
+                            sendIntentForSingleJsonObject(intentUrlArray.get(0),groupAddress);
+                        }else if(getIfOnlyMessages()){
+                            if (superShareSwitch.isChecked()) {
+//                    shareWithDescription();
+//                                shareFilesInLoop();
+                                sendDataToWhatsapp(groupAddress);
+                            }else{
+                                Toast.makeText(getApplicationContext(),"Please enable super share since the broadcast only contains messages",Toast.LENGTH_LONG).show();
+                            }
+
+                        }
+                        else{
+                            if (superShareSwitch.isChecked()) {
+//                    shareWithDescription();
+//                                shareFilesInLoop();
+                                sendDataToWhatsapp(groupAddress);
+                            } else {
+//                    shareWithoutDescription();
+                                ArrayList<String> filesList = getFilesList();
+                                shareFilesToWhatsappWithoutDes(filesList, groupAddress);
+                            }
                         }
 
                     } catch (JSONException e) {
@@ -582,7 +599,7 @@ public class BroadcasterSettings extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(intentUrlArray.size()==1){
-                    sendIntentForSingleJsonObject(intentUrlArray.get(0));
+                    sendIntentForSingleJsonObject(intentUrlArray.get(0),null);
                 }else if(getIfOnlyMessages()){
                     if (superShareSwitch.isChecked()) {
 //                    shareWithDescription();
@@ -622,7 +639,7 @@ public class BroadcasterSettings extends AppCompatActivity {
         return true;
     }
 
-    void sendIntentForSingleJsonObject(JSONObject obj) {
+    void sendIntentForSingleJsonObject(JSONObject obj,String jidAddress) {
         try {
             StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
             StrictMode.setVmPolicy(builder.build());
@@ -644,8 +661,10 @@ public class BroadcasterSettings extends AppCompatActivity {
 
 
 //            PackageInfo info = pm.getPackageInfo("com.whatsapp", PackageManager.GET_META_DATA);
-            //waIntent.putExtra("jid", address);
-            //waIntent.setPackage("com.whatsapp");
+            if (jidAddress !=null) {
+                waIntent.putExtra("jid", jidAddress);
+                waIntent.setPackage("com.whatsapp");
+            }
             String filePath = new String();
             String textBody = new String();
             //JSONObject obj = urlArray.get(currentFileCount - 1);
