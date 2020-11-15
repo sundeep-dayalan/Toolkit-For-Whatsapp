@@ -164,9 +164,9 @@ public class HomeActivity extends AppCompatActivity
 
         updateLayoutReferences();
 
-       if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
+       //if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
             new AppNotice(this).askRating();
-        }
+       // }
 
         try {
             updatedStoriesSection();
@@ -1455,5 +1455,46 @@ public class HomeActivity extends AppCompatActivity
         in.putExtra("title", "MY FILES");
         in.putExtra("path", Constants.ROOT_DIRECTORY);
         startActivity(in);
+    }
+
+    public void followUsOnInstagram(View v){
+        ClickEffectBouncer.animate(getApplicationContext(),v);
+        gotoCradoInstagramPage();
+    }
+
+    public void followUsOnTwitter(View v){
+        ClickEffectBouncer.animate(getApplicationContext(),v);
+        gotoCradoTwitterPage();
+    }
+
+    public void gotoCradoInstagramPage() {
+
+        Intent intentAiguilleur;
+        String scheme = "http://instagram.com/_u/"+Constants.COMPANY_INSTAGRAM_USERNAME;
+        String path = "https://instagram.com/"+Constants.COMPANY_INSTAGRAM_USERNAME;
+        String nomPackageInfo ="com.instagram.android";
+        try {
+            getApplicationContext().getPackageManager().getPackageInfo(nomPackageInfo, 0);
+            intentAiguilleur = new Intent(Intent.ACTION_VIEW, Uri.parse(scheme));
+        } catch (Exception e) {
+            intentAiguilleur = new Intent(Intent.ACTION_VIEW, Uri.parse(path));
+        }
+         startActivity(intentAiguilleur);
+
+    }
+
+    public void gotoCradoTwitterPage() {
+
+        Intent intent = null;
+        try {
+            // get the Twitter app if possible
+            this.getPackageManager().getPackageInfo("com.twitter.android", 0);
+            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("twitter://user?user_id="+Constants.COMPANY_TWITTER_USERNAME));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        } catch (Exception e) {
+            // no Twitter app, revert to browser
+            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://twitter.com/"+Constants.COMPANY_TWITTER_USERNAME));
+        }
+        this.startActivity(intent);
     }
 }

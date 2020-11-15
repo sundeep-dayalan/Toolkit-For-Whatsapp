@@ -7,6 +7,8 @@ public class Constants {
     public final static String SHARED_PREF_NAME = "crado";
 
     public final static String COMPANY_NAME = "Crado";
+    public final static String COMPANY_INSTAGRAM_USERNAME = "cradoapps";
+    public final static String COMPANY_TWITTER_USERNAME = "Cradoapps";
 
     public static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
 

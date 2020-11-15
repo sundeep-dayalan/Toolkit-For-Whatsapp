@@ -144,7 +144,7 @@ public class AppNotice {
         head.setVisibility(View.VISIBLE);
         head.setText("Rate WhatsApp Toolkit");
         message.setVisibility(View.VISIBLE);
-        message.setText(context.getString(R.string.insta_auto_logout_message));
+        message.setText(context.getString(R.string.rate_us_desc));
 
         ok_btn.setVisibility(View.VISIBLE);
         ok_btn.setText("RATE");

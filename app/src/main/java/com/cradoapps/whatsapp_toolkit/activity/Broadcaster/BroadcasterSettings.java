@@ -588,7 +588,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 //                    shareWithDescription();
                         shareFilesInLoop();
                     }else{
-                        Toast.makeText(getApplicationContext(),"Please enable super share since the broadcast only contains messages",Toast.LENGTH_LONG).show();
+                        Toast.makeText(getApplicationContext(),getApplicationContext().getResources().getString(R.string.superShareWarning),Toast.LENGTH_LONG).show();
                     }
 
                 }

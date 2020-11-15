@@ -689,6 +689,12 @@
     <string name="insta_auto_logout_message">
       As per a recent security update by Instagram, the app requires to re-authorize at least every 60 days.
     </string>
+
+    <string name="rate_us_desc">
+      Help us to bring much more innovative digital products. A team of 2 developed this for a passion.
+        If you would like to buy us a coffee, rate us 5 stars. That would refresh us a lot
+    </string>
+
     <string name="open_file"><u>Open file</u></string>
     <string name="confirm_to_delete_desc">Are you sure you want to permanently remove selected files?
         Once deleted files can\'t be retrieved in the future.\nGo to Settings to disable authentication.</string>
@@ -713,6 +719,6 @@
     • Social media marketing
     </string>
 
-
+<string name="superShareWarning">Please enable super share since the broadcast only contains text messages</string>
 
 </resources>
