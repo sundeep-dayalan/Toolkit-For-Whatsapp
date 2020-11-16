@@ -232,7 +232,8 @@ dependencies {
     //justified textview
 //    implementation 'com.codesgood:justifiedtextview:1.1.0'    rathish
 
-    implementation 'com.github.HamidrezaAmz:MagicalExoPlayer:1.0.15'                          //testing
+   // implementation 'com.github.HamidrezaAmz:MagicalExoPlayer:1.0.15'                          //testing
+    //impacted files StoryFragment.java and fragment_story.xml
 
     implementation 'com.github.arimorty:floatingsearchview:2.1.1'
 

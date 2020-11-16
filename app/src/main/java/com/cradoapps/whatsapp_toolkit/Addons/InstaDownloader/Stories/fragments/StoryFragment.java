@@ -19,9 +19,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.PermissionRequest;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.VideoView;
 
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -35,7 +37,6 @@ import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.jsibbold.zoomage.ZoomageView;
-import com.potyvideo.library.AndExoPlayerView;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.utils.InstaUtils;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
@@ -72,12 +73,14 @@ public class StoryFragment extends Fragment {
 
     private FrameLayout video;
 
-    private AndExoPlayerView videoView;
+    private VideoView videoView;
 
     private Context context;
     private static Boolean isFromNet;
     private String vidUrl;
     private File cachedFile;
+
+    ImageView playButton;
 
     private View view;
 
@@ -106,13 +109,14 @@ public class StoryFragment extends Fragment {
             {
                 if (videoView != null) {
 
-                    videoView.pausePlayer();
+                    videoView.pause();
 
                 }
             } else {
                 if (videoView != null) {
 
-                    videoView.setPlayWhenReady(true);
+                    //videoView.setPlayWhenReady(true);
+                    videoView.start();
 
                 }
             }
@@ -156,6 +160,25 @@ public class StoryFragment extends Fragment {
 
         progressBarLayout = view.findViewById(R.id.progressBarLayout);
         progress_text = view.findViewById(R.id.progress_text);
+        playButton=view.findViewById(R.id.playButton);
+        playButton.setVisibility(View.GONE);
+
+        videoView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                if(videoView.isPlaying()){
+                    videoView.pause();
+                    playButton.setVisibility(View.VISIBLE);
+                }
+                else{
+                    videoView.start();
+                    playButton.setVisibility(View.GONE);
+                }
+
+            }
+        });
+
 
         setStory();
 
@@ -303,8 +326,8 @@ public class StoryFragment extends Fragment {
                 if (storyItem.getType() == 1) {
                     video.setVisibility(View.VISIBLE);
                     imageView.setVisibility(View.GONE);
-                    videoView.setSource(storyItem.getFilePath());
-
+                    //videoView.setSource(storyItem.getFilePath());
+                    videoView.setVideoPath(storyItem.getFilePath());
                 }
 
 
@@ -326,7 +349,8 @@ public class StoryFragment extends Fragment {
                     if (vidUrl == null) vidUrl = url;
                     video.setVisibility(View.VISIBLE);
                     imageView.setVisibility(View.GONE);
-                    videoView.setSource(vidUrl);
+                    //videoView.setSource(vidUrl);
+                    videoView.setVideoPath(vidUrl);
                     Log.d("playing_vid", "" + vidUrl);
 
                 }
@@ -400,7 +424,9 @@ public class StoryFragment extends Fragment {
     public void onPause() {
         super.onPause();
        // if (videoView.getPlayer())  removed in size optimisation
-            videoView.stopPlayer();
+
+        if(videoView.isPlaying())
+            videoView.stopPlayback();
     }
 
     @Override
@@ -415,8 +441,11 @@ public class StoryFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
       //  if (videoView.getPlayer().isPlaying())     removed in size optimisation
-            videoView.stopPlayer();
+            //videoView.stopPlayer();
 
+
+        if(videoView.isPlaying())
+            videoView.stopPlayback();
 
 
     }
