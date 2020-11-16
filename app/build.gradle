@@ -149,7 +149,10 @@ dependencies {
     implementation 'com.github.ybq:Android-SpinKit:1.2.0'
 //    implementation "com.airbnb.android:lottie:2.8.0"      rathish007
   //  implementation 'com.karumi:dexter:4.2.0'    rathish007
-    implementation 'com.linsea:universalvideoview:1.1.0@aar'
+
+   // implementation 'com.linsea:universalvideoview:1.1.0@aar'                                   //testing
+   // impacted areas  fragment_story.xml removed this attr (app:uvv_fitXY="false" lno: 83)
+
 //    implementation 'com.github.skydoves:elasticviews:1.1.2'   rathish007
     implementation 'com.tbuonomo.andrui:viewpagerdotsindicator:2.1.0'
 //    implementation 'com.snatik:storage:2.1.0' //rathish007
@@ -182,7 +185,8 @@ dependencies {
 
     implementation 'com.github.cooltechworks:WhatsappFormatter:v1.0'
 
-    implementation 'com.jarvanmo:exoplayerview:2.1.5'
+    //implementation 'com.jarvanmo:exoplayerview:2.1.5'                                   //testing
+    //Impacted areas StoryFragment.java L.no:417,402 removed this if (videoView.getPlayer().isPlaying())
 
 //    implementation "com.hendraanggrian.appcompat:socialview:0.2"  rathish
 //    implementation "com.hendraanggrian.appcompat:socialview-commons:0.2"  rathish
@@ -228,7 +232,7 @@ dependencies {
     //justified textview
 //    implementation 'com.codesgood:justifiedtextview:1.1.0'    rathish
 
-    implementation 'com.github.HamidrezaAmz:MagicalExoPlayer:1.0.15'
+    implementation 'com.github.HamidrezaAmz:MagicalExoPlayer:1.0.15'                          //testing
 
     implementation 'com.github.arimorty:floatingsearchview:2.1.1'
 

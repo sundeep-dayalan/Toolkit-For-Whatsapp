@@ -399,7 +399,7 @@ public class StoryFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        if (videoView.getPlayer().isPlaying())
+       // if (videoView.getPlayer())  removed in size optimisation
             videoView.stopPlayer();
     }
 
@@ -414,8 +414,9 @@ public class StoryFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        if (videoView.getPlayer().isPlaying())
+      //  if (videoView.getPlayer().isPlaying())     removed in size optimisation
             videoView.stopPlayer();
+
 
 
     }
