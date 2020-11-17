@@ -4,8 +4,7 @@
     android:layout_height="match_parent"
     android:background="#FFF"
     xmlns:custom="http://schemas.android.com/apk/res-auto"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/activityMain">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <RelativeLayout
         android:gravity="top"
@@ -214,7 +213,6 @@
 
             <TextView
                 android:layout_toEndOf="@id/btn_continue"
-                android:id="@+id/go"
                 android:layout_centerVertical="true"
                 android:layout_width="20dp"
                 android:layout_height="20dp"

@@ -65,16 +65,6 @@
             </LinearLayout>
 
 
-<!--            <com.airbnb.lottie.LottieAnimationView-->
-<!--                android:id="@+id/favourite"-->
-<!--                android:layout_width="50dp"-->
-<!--                android:layout_height="50dp"-->
-<!--                android:scaleX="2"-->
-<!--                android:scaleY="2"-->
-<!--                android:layout_gravity="bottom|center"-->
-<!--                android:layout_marginBottom="10dp"-->
-<!--                app:lottie_fileName="lottie/favourite.json" />-->
-
         </LinearLayout>
     </LinearLayout>
 

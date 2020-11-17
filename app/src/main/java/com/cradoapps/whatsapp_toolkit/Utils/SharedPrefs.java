@@ -45,6 +45,11 @@ public class SharedPrefs {
         return allEntries;
     }
 
+    public  static void deleteAllSharedPref(Context c){
+        SharedPreferences settings = c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        settings.edit().clear().apply();
+    }
+
     public static boolean setStringPreference(Context c, String value, String key) {
         android.content.SharedPreferences.Editor editor = c.getSharedPreferences(PREFS_NAME, 0).edit();
         editor.putString(key, value);
@@ -77,16 +82,6 @@ public class SharedPrefs {
     }
 
 
-    public static void saveArrayList(Context context, List<String> favedUsers) {
-        android.content.SharedPreferences.Editor editor = context.getSharedPreferences(PREFS_NAME, 0).edit();
-
-        Gson gson = new Gson();
-        String jsonUsers = gson.toJson(favedUsers);
-
-        editor.putString("favedUsers", jsonUsers);
-
-        editor.apply();
-    }
 
     public static ArrayList<String> getUsers(Context context) {
         android.content.SharedPreferences settings = context.getSharedPreferences(PREFS_NAME, 0);
@@ -147,6 +142,32 @@ public class SharedPrefs {
     public static Boolean getSuperShareState(Context context) {
         return context.getSharedPreferences(PREFS_NAME, 0).getBoolean(SUPERSHARE_KEY, false);
     }
+
+    public static boolean shouldItShowRateUs(Context context) {
+
+        SharedPreferences sharedPref = context.getSharedPreferences(SharedPrefs.PREFS_NAME, Context.MODE_PRIVATE);
+        int openedTimes = sharedPref.getInt("opennumber", 5);
+        boolean rated = sharedPref.getBoolean("israted", false);
+        openedTimes++;
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putInt("opennumber", openedTimes);
+        editor.apply();
+
+
+        return ((!rated && (openedTimes % 5) == 0));
+
+    }
+
+    public static void neverAskForRatingAgain(Context context) {
+
+        SharedPreferences sharedPref =context.getSharedPreferences(SharedPrefs.PREFS_NAME, Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putBoolean("israted", true);
+        editor.apply();
+
+
+    }
+
 
     public static void savePref(String key, Object value) {
 

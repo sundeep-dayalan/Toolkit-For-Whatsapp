@@ -4,6 +4,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 
 import android.Manifest;
 import android.app.AlarmManager;
@@ -19,8 +20,10 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.Html;
 import android.view.View;
 import android.view.animation.TranslateAnimation;
+import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -31,6 +34,8 @@ import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
 import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
+import com.cradoapps.whatsapp_toolkit.Utils.FileUtils;
+import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
 import com.cradoapps.whatsapp_toolkit.Widgets.Autostart_Permission_Service;
 import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster_JSON;
 
@@ -38,6 +43,7 @@ import org.json.JSONException;
 
 import java.io.File;
 import java.io.IOException;
+import java.text.DecimalFormat;
 
 import me.grantland.widget.AutofitTextView;
 
@@ -46,10 +52,10 @@ public class Settings extends AppCompatActivity {
     private static final int SYSTEM_ALERT_WINDOW_PERMISSION = 2084;
     private static final int CONFIRM_TO_DELETE = 1;
     private static final int STORAGE_PERMISSION = 0412;
-    AutofitTextView allowfloatingWindow_Btn_TV, storage_Btn_TV;
+    AutofitTextView allowfloatingWindow_Btn_TV, storage_Btn_TV, factory_reset_reset_Btn_TV, quickaccess_head_TV;
     TextView header_text;
     Typeface gothic_B;
-    Switch myfiles_auth_delete_switch, MemoryManager_auth_delete_switch;
+    Switch myfiles_auth_delete_switch, MemoryManager_auth_delete_switch, quickaccess_switch;
     static String currentAskForConfirmationKey;
     boolean myFilesIsAuthToDelete = true;
     boolean memoryManagerIsAuthToDelete = true;
@@ -70,6 +76,9 @@ public class Settings extends AppCompatActivity {
         CheckDefaultPermissions checkDefaultPermissions = new CheckDefaultPermissions();
         checkDefaultPermissions.execute();
 
+        GetToolkitUtilizedMemory getToolkitUtilizedMemory = new GetToolkitUtilizedMemory();
+        getToolkitUtilizedMemory.execute(Constants.ROOT_DIRECTORY);
+
     }
 
     private void animate() {
@@ -77,6 +86,80 @@ public class Settings extends AppCompatActivity {
         TranslateAnimation anim1 = new TranslateAnimation(0, 0, 200, 0);
         anim1.setDuration(200);
         settings.setAnimation(anim1);
+    }
+
+    public void resetInstaDownloaderFunctionality(View view) {
+
+        String option_1 = "1. PARTIAL RESET \n(Only Insta downloader details will be deleted and Media " +
+                "files won't be deleted. After reset, you can access " +
+                "media files in Interal storage>" + Constants.COMPANY_NAME + ")  " + "(Recommended)";
+
+        String option_2 = "2. FULL RESET\n(Media files & Insta downloader details will be deleted)";
+
+        final String[] Options = {"RESET OPTIONS", " ",
+                option_1, " ",
+                option_2, " "};
+        android.app.AlertDialog.Builder window;
+
+        window = new AlertDialog.Builder(this);
+        // window.setTitle("Pick a color");
+        window.setItems(Options, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int position) {
+                if (position == 2) {
+
+                    executePartialResetForInstaDownloaderFunctionality();
+
+                } else if (position == 4) {
+
+                    executeFullResetForInstaDownloaderFunctionality();
+
+                }
+            }
+        });
+
+        window.show();
+
+    }
+
+    private void executeFullResetForInstaDownloaderFunctionality() {
+
+
+        try {
+
+
+            File fileToBeDeleted = new File(Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION + Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME);
+            if (fileToBeDeleted.exists()) {
+                fileToBeDeleted.delete();
+            }
+
+            deleteRecursive(new File(Constants.INSTADOWNLOADER_FILES_PATH));
+
+
+            Toast.makeText(getApplicationContext(), "Full Reset Completed!", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void executePartialResetForInstaDownloaderFunctionality() {
+
+        try {
+            File fileToBeDeleted = new File(Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION + Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME);
+            if (fileToBeDeleted.exists()) {
+                fileToBeDeleted.delete();
+            }
+
+            Toast.makeText(getApplicationContext(), "Partial Reset Completed!", Toast.LENGTH_SHORT).show();
+
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+            Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
+        }
+
     }
 
 
@@ -194,6 +277,43 @@ public class Settings extends AppCompatActivity {
         setMemoryManager_auth_delete_switch_Listener();
 
         settings = findViewById(R.id.settings);
+
+        factory_reset_reset_Btn_TV = findViewById(R.id.factory_reset_reset_Btn_TV);
+
+        quickaccess_switch = findViewById(R.id.quickaccess_switch);
+        quickaccess_head_TV = findViewById(R.id.quickaccess_head_TV);
+
+        try {
+            if (AppSettingsDatabase.getIsQuickAccessEnabled()) {
+                quickaccess_head_TV.setText("Disable Quick access");
+                quickaccess_switch.setChecked(true);
+
+            } else {
+                quickaccess_head_TV.setText("Enable Quick access");
+                quickaccess_switch.setChecked(false);
+
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+
+        quickaccess_switch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                try {
+                    if (isChecked) {
+                        quickaccess_head_TV.setText("Disable Quick access");
+                        AppSettingsDatabase.updateIsQuickAccessEnabled(isChecked);
+                    } else {
+                        quickaccess_head_TV.setText("Enable Quick access");
+                        AppSettingsDatabase.updateIsQuickAccessEnabled(isChecked);
+                    }
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     private void setMemoryManager_auth_delete_switch_Listener() {
@@ -287,7 +407,27 @@ public class Settings extends AppCompatActivity {
         }
     }
 
+    @Override
+    public void onBackPressed() {
+        try {
+            new FileUtils().initializeAppFolders();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+        }
+
+
+        super.onBackPressed();
+    }
+
     public void goBack(View view) {
+        try {
+            new FileUtils().initializeAppFolders();
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+        }
+
         super.onBackPressed();
     }
 
@@ -568,6 +708,8 @@ public class Settings extends AppCompatActivity {
         protected Long doInBackground(String... paths) {
 
             try {
+
+                SharedPrefs.deleteAllSharedPref(getApplicationContext());
                 deleteRecursive(new File(Constants.ROOT_DIRECTORY));
                 runOnUiThread(() -> {
                     Toast.makeText(getApplicationContext(), "Completed!", Toast.LENGTH_SHORT).show();
@@ -688,4 +830,132 @@ public class Settings extends AppCompatActivity {
 
         window.show();
     }
+
+    public void sendCrashReport(View view) {
+        mailExceptionFile();
+    }
+
+
+    public void mailExceptionFile() {
+
+        File filelocation = new File(Constants.ERRORLOGS_FILE_PATH);
+        Uri path = FileProvider.getUriForFile(
+                getApplicationContext(),
+                getApplicationContext()
+                        .getPackageName() + ".provider", filelocation);
+
+        try {
+            Intent selectorIntent = new Intent(Intent.ACTION_SENDTO);
+            selectorIntent.setData(Uri.parse("mailto:"));
+
+            final Intent emailIntent = new Intent(Intent.ACTION_SEND);
+            emailIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{Constants.ERROR_LOG_SHARE_EMAIL_ADDRESS});
+            emailIntent.putExtra(Intent.EXTRA_STREAM, path);
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, Constants.ERROR_LOG_SHARE_SUBJECT);
+            emailIntent.putExtra(Intent.EXTRA_TEXT, Constants.ERROR_LOG_SHARE_BODY);
+            emailIntent.setSelector(selectorIntent);
+
+            startActivity(Intent.createChooser(emailIntent, "Sending Crash Report... "));
+
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            Toast.makeText(getApplicationContext(), "Try again later!", Toast.LENGTH_SHORT).show();
+            System.out.println("Could'nt send crash report" + e);
+        }
+
+    }
+
+    private class GetToolkitUtilizedMemory extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+            Long result = null;
+
+            try {
+                File file = new File(paths[0]);
+                result = getFolderSize(file);
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+
+            }
+
+            return result;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+            String str = getApplicationContext().getString(R.string.eraseAllData_str) + " / " + convertToStringRepresentation(aLong);
+            runOnUiThread(() -> {
+                factory_reset_reset_Btn_TV.setText(str);
+            });
+        }
+    }
+
+    public long getFolderSize(File dir) {
+        long size = 0;
+
+
+        if (dir.exists()) {
+            for (File file : dir.listFiles()) {
+                if (file.isFile()) {
+                    //System.out.println(file.getName() + " " + file.length());
+                    size += file.length();
+                } else
+                    size += getFolderSize(file);
+            }
+        } else {
+            size = 0;
+
+        }
+
+
+        return size;
+    }
+
+    public String convertToStringRepresentation(final long value) {
+
+        long K = 1024;
+        final long M = K * K;
+        final long G = M * K;
+        final long T = G * K;
+        final long[] dividers = new long[]{T, G, M, K, 1};
+        final String[] units = new String[]{"TB", "GB", "MB", "KB", "Bytes"};
+        if (value < 1)
+            return "Empty";
+        String result = null;
+        for (int i = 0; i < dividers.length; i++) {
+            final long divider = dividers[i];
+            if (value >= divider) {
+                result = format(value, divider, units[i]);
+                break;
+            }
+        }
+
+        if (result == null) {
+            result = "Empty";
+            System.out.println("Error in convertToStringRepresentation");
+        }
+
+        return result;
+    }
+
+    private String format(final long value,
+                          final long divider,
+                          final String unit) {
+        final double result =
+                divider > 1 ? (double) value / (double) divider : (double) value;
+
+
+        return new DecimalFormat("#,##0.#").format(result) + " " + unit;
+    }
+
 }

@@ -4,12 +4,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:card_view="http://schemas.android.com/apk/res-auto"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/cardView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
     <androidx.cardview.widget.CardView
-        android:id="@+id/relativeLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         card_view:cardCornerRadius="10dp"
@@ -75,7 +73,7 @@
                             android:id="@+id/time"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="19:45"
+                            android:text=""
                             android:layout_marginTop="15dp"
                             android:textSize="20sp"
                             android:textColor="#FFF"/>
@@ -84,7 +82,7 @@
                             android:id="@+id/time_desc"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="PM"
+                            android:text=""
                             android:layout_marginTop="3dp"
                             android:layout_gravity="center_horizontal"
                             android:textColor="#C9FFFFFF"/>
@@ -123,7 +121,6 @@
 
 
                   <RelativeLayout
-                      android:id="@+id/Layout_2"
                       android:layout_width="0dp"
                       android:layout_weight="4"
                       android:layout_height="match_parent">
@@ -132,7 +129,7 @@
                           android:id="@+id/head"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
-                          android:text="abcdefghijjklmnopqrstuvwxyzabcdefghijjklmnopqrstuvwxyzabcdefghijjklmnopqrstuvwxyz"
+                          android:text=""
                           android:layout_alignParentTop="true"
                           android:maxLines="2"
                           android:layout_marginTop="15dp"
@@ -176,29 +173,27 @@
                           android:layout_height="wrap_content"
                           android:orientation="horizontal"
                           android:layout_above="@id/days"
-                          android:layout_marginLeft="10dp">
+                          android:layout_marginStart="10dp">
 
                           <TextView
-                              android:id="@+id/category_icon"
                               android:layout_width="15dp"
                               android:layout_height="15dp"
                               android:gravity="center_vertical"
                               android:layout_gravity="center_vertical"
                               android:background="@drawable/category_tag_icon"
-                              android:layout_below="@id/head"/>
+                               />
 
                           <me.grantland.widget.AutofitTextView
                               android:id="@+id/desc"
                               android:layout_width="wrap_content"
                               android:layout_height="20dp"
-                              android:text="Business"
+                              android:text=""
                               android:layout_gravity="center_vertical"
                               android:gravity="center_vertical"
                               android:maxLines="1"
                               android:paddingRight="5dp"
                               android:paddingLeft="5dp"
-                              android:autoSizeMaxTextSize="12sp"
-                              android:autoSizeMinTextSize="10sp"
+                              app:minTextSize="8dp"
                               android:paddingStart="5dp"
                               android:background="@drawable/category_bg"
                               android:layout_marginStart="5dp"
@@ -212,7 +207,7 @@
                           android:layout_marginBottom="20dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
-                          android:text="Mon, Tue, Wed, Thu, Fri, Sat,Mon, Tue, Wed, Thu, Fri, Sat"
+                          android:text=""
                           android:maxLines="1"
                           android:layout_marginTop="10dp"
                           android:layout_marginStart="10dp"
@@ -251,8 +246,9 @@
                                   android:id="@+id/share_icon"
                                   android:scaleType="fitCenter"
                                   android:layout_margin="15dp"
-                                  android:layout_width="match_parent"
-                                  android:layout_height="match_parent"
+                                  android:layout_width="20dp"
+                                  android:layout_gravity="center"
+                                  android:layout_height="20dp"
                                   android:src="@drawable/share_blue"/>
 
                           </com.balysv.materialripple.MaterialRippleLayout>

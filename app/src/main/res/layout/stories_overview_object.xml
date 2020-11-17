@@ -29,7 +29,6 @@
     <ImageButton
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:id="@+id/checked"
         android:layout_alignParentRight="true"
         android:layout_marginRight="10dp"
         android:visibility="gone"

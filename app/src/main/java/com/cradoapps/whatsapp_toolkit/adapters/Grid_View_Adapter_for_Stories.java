@@ -11,7 +11,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
-import com.squareup.picasso.Picasso;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 
@@ -88,12 +87,16 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
 
 
                 // System.out.println("PATH "+filepath);
-                Picasso.get()
-                        .load(new File(filepath)) // Add this
-                        .config(Bitmap.Config.RGB_565)
-                        .fit().centerCrop()
-                        .into(imageView);
+//                Picasso.get()
+//                        .load(new File(filepath)) // Add this
+//                        .config(Bitmap.Config.RGB_565)
+//                        .fit().centerCrop()
+//                        .into(imageView);
 
+                Glide.with(context)
+                        .load(new File(filepath)) // Add this
+                        .centerCrop()
+                        .into(imageView);
             }
 //
 

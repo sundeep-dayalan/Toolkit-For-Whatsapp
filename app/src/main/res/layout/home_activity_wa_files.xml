@@ -5,7 +5,6 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/whatsapp_essentials_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -37,9 +36,7 @@
 
 
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardWhataAppPhotos"
-                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
                 android:layout_gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -72,12 +69,10 @@
                         android:layout_margin="10dp">
 
                         <RelativeLayout
-                            android:id="@+id/WA_PhotosCard_row1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content">
 
                             <me.grantland.widget.AutofitTextView
-                                android:id="@+id/WA_PhotosCard_head"
                                 android:layout_centerVertical="true"
                                 android:textColor="#000"
                                 android:maxLines="1"
@@ -93,20 +88,17 @@
                         </RelativeLayout>
 
                         <RelativeLayout
-                            android:id="@+id/WA_PhotosCard_row2"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="10dp">
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/WA_PhotosCard_row2_logo_layout"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="10dp"
                                 android:layout_marginStart="5dp"
                                 android:layout_marginBottom="5dp">
                                 <ImageView
-                                    android:id="@+id/WA_PhotosCard_row2_logo"
                                     android:layout_width="0dp"
                                     android:layout_centerVertical="true"
                                     android:layout_height="match_parent"
@@ -120,13 +112,12 @@
 
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/photos_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" "
                                 android:visibility="gone"
                                 android:maxLines="1"
                                 android:paddingStart="10dp"
@@ -134,8 +125,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -164,9 +154,7 @@
 
 
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardWhataAppVideos"
-                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
                 android:layout_gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -199,12 +187,10 @@
                         android:layout_margin="10dp">
 
                         <RelativeLayout
-                            android:id="@+id/WA_VideosCard_row1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content">
 
                             <me.grantland.widget.AutofitTextView
-                                android:id="@+id/WA_VideosCard_head"
                                 android:layout_centerVertical="true"
                                 android:textColor="#000"
                                 android:maxLines="1"
@@ -219,19 +205,16 @@
                         </RelativeLayout>
 
                         <RelativeLayout
-                            android:id="@+id/WA_VideosCard_row2"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="10dp">
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/WA_VideosCard_row2_logo_layout"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="15dp"
                                 android:layout_marginStart="5dp" >
                                 <ImageView
-                                    android:id="@+id/WA_VideosCard_row2_logo"
                                     android:layout_width="0dp"
                                     android:layout_centerVertical="true"
                                     android:layout_height="match_parent"
@@ -246,7 +229,7 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/videos_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
@@ -260,8 +243,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -297,9 +279,7 @@
 
 
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardWhataAppStickers"
-                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
                 android:layout_gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -332,12 +312,10 @@
                         android:layout_margin="10dp">
 
                         <RelativeLayout
-                            android:id="@+id/WA_StickersCard_row1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content">
 
                             <me.grantland.widget.AutofitTextView
-                                android:id="@+id/WA_StickersCard_head"
                                 android:layout_centerVertical="true"
                                 android:textColor="#000"
                                 android:maxLines="1"
@@ -353,20 +331,17 @@
                         </RelativeLayout>
 
                         <RelativeLayout
-                            android:id="@+id/WA_StickersCard_row2"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="10dp">
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/WA_StickersCard_row2_logo_layout"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="10dp"
                                 android:layout_marginStart="5dp"
                                 android:layout_marginBottom="5dp">
                                 <ImageView
-                                    android:id="@+id/WA_StickersCard_row2_logo"
                                     android:layout_width="0dp"
                                     android:layout_centerVertical="true"
                                     android:layout_height="match_parent"
@@ -381,7 +356,7 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/stickers_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
@@ -395,8 +370,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -424,9 +398,7 @@
 
 
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardWhataAppVoiceNotes"
-                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
                 android:layout_gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -460,12 +432,10 @@
                         android:layout_margin="10dp">
 
                         <RelativeLayout
-                            android:id="@+id/WA_VoiceCard_row1_row1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content">
 
                             <me.grantland.widget.AutofitTextView
-                                android:id="@+id/WA_VoiceCard_head"
                                 android:layout_centerVertical="true"
                                 android:textColor="#000"
                                 android:maxLines="1"
@@ -480,19 +450,16 @@
                         </RelativeLayout>
 
                         <RelativeLayout
-                            android:id="@+id/WA_VoiceCard_row2"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="10dp">
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/WA_VoiceCard_row2_logo_layout"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="12dp"
                                 android:layout_marginStart="5dp" >
                                 <ImageView
-                                    android:id="@+id/WA_VoiceCard_row2_logo"
                                     android:layout_width="0dp"
                                     android:layout_centerVertical="true"
                                     android:layout_height="match_parent"
@@ -507,7 +474,7 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/voice_notes_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
@@ -521,8 +488,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -558,9 +524,7 @@
 
 
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardWhataAppGif"
-                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
                 android:layout_gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -593,12 +557,10 @@
                         android:layout_margin="10dp">
 
                         <RelativeLayout
-                            android:id="@+id/WA_GifCard_row1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content">
 
                             <me.grantland.widget.AutofitTextView
-                                android:id="@+id/WA_GifCard_head"
                                 android:layout_centerVertical="true"
                                 android:textColor="#000"
                                 android:maxLines="1"
@@ -614,20 +576,17 @@
                         </RelativeLayout>
 
                         <RelativeLayout
-                            android:id="@+id/WA_GifCard_row2"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="10dp">
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/WA_GifCard_row2_logo_layout"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="12dp"
                                 android:layout_marginStart="5dp"
                                 android:layout_marginBottom="5dp">
                                 <ImageView
-                                    android:id="@+id/WA_GifCard_row2_logo"
                                     android:layout_width="0dp"
                                     android:layout_centerVertical="true"
                                     android:layout_height="match_parent"
@@ -643,13 +602,12 @@
 
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/gif_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" "
                                 android:visibility="gone"
                                 android:maxLines="1"
                                 android:paddingStart="10dp"
@@ -657,8 +615,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -685,9 +642,7 @@
 
 
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardWhataAppAudio"
-                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
                 android:layout_gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -721,12 +676,10 @@
                         android:layout_margin="10dp">
 
                         <RelativeLayout
-                            android:id="@+id/WA_AudioCard_row1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content">
 
                             <me.grantland.widget.AutofitTextView
-                                android:id="@+id/WA_AudioCard_head"
                                 android:layout_centerVertical="true"
                                 android:textColor="#000"
                                 android:maxLines="1"
@@ -741,19 +694,16 @@
                         </RelativeLayout>
 
                         <RelativeLayout
-                            android:id="@+id/WA_AudioCard_row2"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="10dp">
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/WA_AudioCard_row2_logo_layout"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="12dp"
                                 android:layout_marginStart="5dp" >
                                 <ImageView
-                                    android:id="@+id/WA_AudioCard_row2_logo"
                                     android:layout_width="0dp"
                                     android:layout_centerVertical="true"
                                     android:layout_height="match_parent"
@@ -768,13 +718,12 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/audio_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" "
                                 android:visibility="gone"
                                 android:maxLines="1"
                                 android:paddingStart="10dp"
@@ -782,8 +731,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 
@@ -819,9 +767,7 @@
 
 
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardWhataAppDocuments"
-                xmlns:card_view="http://schemas.android.com/apk/res-auto"
+            <androidx.cardview.widget.CardView xmlns:card_view="http://schemas.android.com/apk/res-auto"
                 android:layout_gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -854,12 +800,10 @@
                         android:layout_margin="10dp">
 
                         <RelativeLayout
-                            android:id="@+id/WA_DocumentCard_row1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content">
 
                             <me.grantland.widget.AutofitTextView
-                                android:id="@+id/WA_DocumentCard_head"
                                 android:layout_centerVertical="true"
                                 android:textColor="#000"
                                 android:maxLines="1"
@@ -875,20 +819,17 @@
                         </RelativeLayout>
 
                         <RelativeLayout
-                            android:id="@+id/WA_DocumentCard_row2"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:layout_marginTop="10dp">
 
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/WA_DocumentCard_row2_logo_layout"
                                 android:layout_width="wrap_content"
                                 android:layout_height="match_parent"
                                 android:layout_marginTop="12dp"
                                 android:layout_marginStart="5dp"
                                 android:layout_marginBottom="5dp">
                                 <ImageView
-                                    android:id="@+id/WA_DocumentCard_row2_logo"
                                     android:layout_width="0dp"
                                     android:layout_centerVertical="true"
                                     android:layout_height="match_parent"
@@ -903,13 +844,12 @@
                             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/documents_count_TV"
                                 android:layout_marginStart="10dp"
                                 android:layout_alignParentEnd="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=" "
                                 android:visibility="gone"
                                 android:maxLines="1"
                                 android:paddingStart="10dp"
@@ -917,8 +857,7 @@
                                 android:paddingTop="5dp"
                                 android:paddingBottom="5dp"
                                 android:textColor="#000"
-                                android:textSize="12sp"
-                                app:minTextSize="8sp"
+                                android:textSize="10sp"
                                 android:layout_alignParentBottom="true"
                                 android:background="@drawable/search_edit_text_bg"/>
 

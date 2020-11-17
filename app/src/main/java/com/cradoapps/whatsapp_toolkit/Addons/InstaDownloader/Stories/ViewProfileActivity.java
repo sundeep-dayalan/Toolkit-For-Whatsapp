@@ -9,19 +9,13 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.PermissionRequest;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
-import com.github.chrisbanes.photoview.PhotoView;
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.PermissionToken;
-import com.karumi.dexter.listener.PermissionDeniedResponse;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
-import com.karumi.dexter.listener.PermissionRequest;
-import com.karumi.dexter.listener.single.DialogOnDeniedPermissionListener;
-import com.karumi.dexter.listener.single.PermissionListener;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
@@ -36,7 +30,7 @@ import java.io.FileOutputStream;
 
 public class ViewProfileActivity extends BaseActivity {
     private String TAG = ViewProfileActivity.class.getName();
-    private PhotoView imageView;
+    private ImageView imageView;
     private TextView save, share, downloads;
     private Bitmap bitmap;
     private LinearLayout buttons;
@@ -103,30 +97,10 @@ public class ViewProfileActivity extends BaseActivity {
         save.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Dexter.withActivity(ViewProfileActivity.this)
-                        .withPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                        .withListener(new PermissionListener() {
-                            @Override
-                            public void onPermissionGranted(PermissionGrantedResponse response) {
 
-                                saveImage(bitmap);
-                            }
+                saveImage(bitmap);
 
-                            @Override
-                            public void onPermissionDenied(PermissionDeniedResponse response) {
-                                PermissionListener dialogPermissionListener = DialogOnDeniedPermissionListener.Builder
-                                        .withContext(ViewProfileActivity.this)
-                                        .withTitle("Storage permission")
-                                        .withMessage("Storage permission is needed to save Profile Picture")
-                                        .withButtonText(android.R.string.ok)
-                                        .build();
-                            }
 
-                            @Override
-                            public void onPermissionRationaleShouldBeShown(PermissionRequest permission, PermissionToken token) {
-                                token.continuePermissionRequest();
-                            }
-                        }).check();
             }
         });
 

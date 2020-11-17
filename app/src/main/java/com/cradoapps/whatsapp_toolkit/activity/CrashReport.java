@@ -163,9 +163,8 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
             emailIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{Constants.ERROR_LOG_SHARE_EMAIL_ADDRESS});
             emailIntent.putExtra(Intent.EXTRA_STREAM, path);
-            //emailIntent.putExtra(Intent.EXTRA_SUBJECT, Constants.ERROR_LOG_SHARE_SUBJECT);
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, Constants.ERROR_LOG_SHARE_SUBJECT);
             emailIntent.putExtra(Intent.EXTRA_TEXT, Constants.ERROR_LOG_SHARE_BODY);
-            emailIntent.putExtra(Intent.EXTRA_TEXT, Html.fromHtml(Constants.ERROR_LOG_SHARE_HTML_BODY));
             emailIntent.setSelector(selectorIntent);
 
             startActivity(Intent.createChooser(emailIntent, "Sending Crash Report... "));

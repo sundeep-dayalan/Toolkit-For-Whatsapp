@@ -16,9 +16,13 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
+import androidx.core.widget.NestedScrollView;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
@@ -106,12 +110,14 @@ public class Memory_Manager extends AppCompatActivity {
     CustomGauge memory_guage;
     long temp_memory, temp_total_memory;
     LinearLayout voice_sticker_LL;
-    ScrollView scroll_view;
+    com.xw.repo.widget.BounceScrollView scroll_view;
 
     RelativeLayout root_layout, progressBarLayout;
     TextView header_text, progress_text;
     int timer_count = 0;
     boolean isCardsAnimated = false;
+
+
 
 
     @Override
@@ -174,13 +180,13 @@ public class Memory_Manager extends AppCompatActivity {
             total_Media_Size_Range_TV.setTypeface(customFont_M);
 
             total_memory_head_TV = findViewById(R.id.total_memory_head_TV);
-            total_memory_head_TV.setTypeface(customFont_M);
+            //total_memory_head_TV.setTypeface(customFont_M);
             total_memory_TV = findViewById(R.id.total_memory_TV);
             total_memory_TV.setTypeface(customFont_B);
             // total_memory_TV.setTextSize(12);
             // total_memory_TV.setText("Calculating");
             whatsapp_memory_head_TV = findViewById(R.id.whatsapp_memory_head_TV);
-            whatsapp_memory_head_TV.setTypeface(customFont_M);
+           // whatsapp_memory_head_TV.setTypeface(customFont_M);
             whatsapp_memory_TV = findViewById(R.id.whatsapp_memory_TV);
             whatsapp_memory_TV.setTypeface(customFont_B);
             // whatsapp_memory_TV.setTextSize(12);
@@ -285,6 +291,9 @@ public class Memory_Manager extends AppCompatActivity {
             progress_text.setTypeface(customFont_R);
 
             progressBarLayout.setVisibility(View.VISIBLE);
+
+            setScrollListener();
+
         } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             e.printStackTrace();
@@ -412,6 +421,8 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentPhotos(View view) {
+
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_PHOTOS_SENT;
         //scroll_view.setVisibility(View.GONE);
 
@@ -421,6 +432,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedPhotos(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
         askForConfirmationToDelete();
@@ -428,6 +440,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedGif(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_GIF_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -435,6 +448,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentGif(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_GIF_SENT;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -442,6 +456,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedDocuments(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -449,6 +464,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentDocuments(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -456,6 +472,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentAudios(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
 
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_AUDIO_SENT;
         //scroll_view.setVisibility(View.GONE);
@@ -464,6 +481,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedAudios(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
 
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
@@ -472,6 +490,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteStickers(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_STICKERS;
         //scroll_view.setVisibility(View.GONE);
         // delete_popup.setVisibility(View.VISIBLE);
@@ -480,6 +499,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteVoiceNotes(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_VOICE_NOTES;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -487,6 +507,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteSentVideos(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_VIDEOS_SENT;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -494,6 +515,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void deleteReceivedVideos(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         REQUESTED_FILES_TO_BE_DELETED = DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED;
         //scroll_view.setVisibility(View.GONE);
         //delete_popup.setVisibility(View.VISIBLE);
@@ -506,6 +528,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void openPhotos(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         Intent in = new Intent(Memory_Manager.this, ViewFiles_GridView.class);
         in.putExtra("title", "PHOTOS");
         in.putExtra("path", WHATSAPP_MEDIA_PHOTOS);
@@ -513,6 +536,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void openVideos(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         Intent in = new Intent(Memory_Manager.this, ViewFiles_GridView.class);
         in.putExtra("title", "VIDEOS");
         in.putExtra("path", WHATSAPP_MEDIA_VIDEOS);
@@ -520,6 +544,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void openDocuments(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         Intent in = new Intent(Memory_Manager.this, ViewFiles_GridView.class);
         in.putExtra("title", "DOCUMENTS");
         in.putExtra("path", WHATSAPP_MEDIA_DOCUMENTS);
@@ -527,6 +552,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void openGif(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         Intent in = new Intent(Memory_Manager.this, ViewFiles_GridView.class);
         in.putExtra("title", "GIF");
         in.putExtra("path", WHATSAPP_MEDIA_GIF);
@@ -534,6 +560,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void openAudio(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         Intent in = new Intent(Memory_Manager.this, ViewFiles_GridView.class);
         in.putExtra("title", "AUDIO");
         in.putExtra("path", WHATSAPP_MEDIA_AUDIO);
@@ -541,6 +568,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void openVoiceNotes(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         Intent in = new Intent(Memory_Manager.this, ViewFiles_GridView.class);
         in.putExtra("title", "VOICE NOTES");
         in.putExtra("path", WHATSAPP_MEDIA_VOICE_NOTES);
@@ -548,6 +576,7 @@ public class Memory_Manager extends AppCompatActivity {
     }
 
     public void openStickers(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
         Intent in = new Intent(Memory_Manager.this, ViewFiles_GridView.class);
         in.putExtra("title", "STICKERS");
         in.putExtra("path", WHATSAPP_MEDIA_STICKERS);
@@ -757,7 +786,15 @@ public class Memory_Manager extends AppCompatActivity {
                             received_audio_size_TV.setText(convertToStringRepresentation(temp_memory - aLong));
                             // audio_card_RL.setVisibility(View.VISIBLE);
 
-                            animateAndOpenAllCards();
+                            //animateAndOpenAllCards();
+                            progressBarLayout.setVisibility(View.GONE);
+
+                            photo_card_RL.setVisibility(View.VISIBLE);
+                            video_card_RL.setVisibility(View.VISIBLE);
+                            documents_card_RL.setVisibility(View.VISIBLE);
+                            gif_card_RL.setVisibility(View.VISIBLE);
+                            audio_card_RL.setVisibility(View.VISIBLE);
+                            voice_sticker_LL.setVisibility(View.VISIBLE);
 
                         });
 
@@ -798,9 +835,8 @@ public class Memory_Manager extends AppCompatActivity {
 
         progressBarLayout.setVisibility(View.GONE);
 
-        int duration = 150;
+        int duration = 100;
 
-        runOnUiThread(() -> {
 
             if (isCardsAnimated) {
 
@@ -822,16 +858,25 @@ public class Memory_Manager extends AppCompatActivity {
 
                 final TranslateAnimation photocard_anim, videocard_anim, documentcard_aim, gifcard_anim, audiocard_anim, voicenote_sticekrcard_anim;
 
-                videocard_anim = new TranslateAnimation(-500, 0, 0, 0);
-                documentcard_aim = new TranslateAnimation(-500, 0, 0, 0);
-                gifcard_anim = new TranslateAnimation(-500, 0, 0, 0);
-                audiocard_anim = new TranslateAnimation(-500, 0, 0, 0);
-                voicenote_sticekrcard_anim = new TranslateAnimation(-500, 0, 0, 0);
+                int dx=-100;
+                videocard_anim = new TranslateAnimation( dx, 0, 0, 0);
+                documentcard_aim = new TranslateAnimation( dx, 0, 0, 0);
+                gifcard_anim = new TranslateAnimation( dx, 0, 0, 0);
+                audiocard_anim = new TranslateAnimation( dx, 0, 0, 0);
+                voicenote_sticekrcard_anim = new TranslateAnimation( dx, 0, 0, 0);
 
 
-                photocard_anim = new TranslateAnimation(-500, 0, 0, 0);
+                photocard_anim = new TranslateAnimation(dx, 0, 0, 0);
                 photocard_anim.setDuration(duration);
                 photo_card_RL.setAnimation(photocard_anim);
+
+                Thread thread = new Thread(new Runnable(){
+                    @Override
+                    public void run(){
+
+                    }
+                });
+                thread.start();
 
                 photocard_anim.setAnimationListener(new Animation.AnimationListener() {
                     @Override
@@ -853,6 +898,7 @@ public class Memory_Manager extends AppCompatActivity {
 
                     }
                 });
+
 
                 videocard_anim.setAnimationListener(new Animation.AnimationListener() {
                     @Override
@@ -939,7 +985,7 @@ public class Memory_Manager extends AppCompatActivity {
             }
 
 
-        });
+
     }
 
     public String convertToStringRepresentation(final long value) {
@@ -1484,7 +1530,7 @@ public class Memory_Manager extends AppCompatActivity {
                 whatsapp_memory_TV.setText(TOTAL_MEDIA_SIZE);
 
                 if (TOTAL_MEDIA_SIZE != null && TOTAL_STORAGE_SIZE != null) {
-                    total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + "/" + TOTAL_STORAGE_SIZE);
+                    total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
 
                     //   if(Total_Storage_Size_in_MB!=null && Total_Swhatsapp_Size_in_MB!=null )
                     //   {
@@ -1537,7 +1583,7 @@ public class Memory_Manager extends AppCompatActivity {
                 total_memory_TV.setText(TOTAL_STORAGE_SIZE);
 
                 if (TOTAL_MEDIA_SIZE != null && TOTAL_STORAGE_SIZE != null) {
-                    total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + "/" + TOTAL_STORAGE_SIZE);
+                    total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
                     // if(Total_Storage_Size_in_MB!=0 && Total_Swhatsapp_Size_in_MB!=0 )
                     // {
                     total_Media_Size_TV.setText(String.valueOf(percent(Total_Swhatsapp_Size_in_MB, Total_Storage_Size_in_MB)) + "%");
@@ -2034,7 +2080,7 @@ public class Memory_Manager extends AppCompatActivity {
 
                     if (TOTAL_MEDIA_SIZE != null && TOTAL_STORAGE_SIZE != null) {
 
-                        String range = TOTAL_MEDIA_SIZE + "/" + TOTAL_STORAGE_SIZE;
+                        String range = TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE;
 
                         total_Media_Size_Range_TV.setText(range);
 
@@ -2134,7 +2180,7 @@ public class Memory_Manager extends AppCompatActivity {
 
                     if (TOTAL_MEDIA_SIZE != null && TOTAL_STORAGE_SIZE != null) {
 
-                        String range = TOTAL_MEDIA_SIZE + "/" + TOTAL_STORAGE_SIZE;
+                        String range = TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE;
 
                         total_Media_Size_Range_TV.setText(range);
 
@@ -2412,6 +2458,22 @@ public class Memory_Manager extends AppCompatActivity {
         notice.setCancelable(true);
         notice.setGravityCenter();
         notice.askForConfirmationToDelete(this, Constants.approachingClassForConfirmToDelete_MEMORY_MANAGER);
+
+    }
+
+    private void setScrollListener() {
+
+        scroll_view.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
+            @Override
+            public void onScrollChange(NestedScrollView v, int dx, int dy, int oldScrollX, int oldScrollY) {
+                if (dy > 0) {
+                    System.out.println("RecyclerView scrolled: scroll up!");
+                } else {
+                    System.out.println("RecyclerView scrolled: scroll down!");
+                }
+            }
+        });
+
 
     }
 

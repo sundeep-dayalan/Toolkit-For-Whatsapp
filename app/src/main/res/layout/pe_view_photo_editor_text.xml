@@ -28,12 +28,10 @@
             android:id="@+id/tvPhotoEditorText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Sundeep"
-            android:paddingStart="5dp"
-            android:paddingEnd="10dp"
+            android:text="Crado"
             android:textColor="#FF000000"
             tools:textColor="@android:color/black"
-            android:textSize="18sp"
+            android:textSize="25sp"
             app:outlineWidth="0"
 
 

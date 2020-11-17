@@ -9,9 +9,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="4dp"
-        android:fontFamily="@font/roboto_medium"
+        android:fontFamily="@font/googlesans_regular"
         android:padding="2dp"
         android:textColor="#FFFFFF"
         android:textSize="35sp"
-        tools:android="Burhanuddin" />
+        tools:android="Crado" />
 </LinearLayout>

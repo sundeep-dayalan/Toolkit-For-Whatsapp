@@ -82,6 +82,7 @@
             android:layout_centerVertical="true">
 
             <TextView
+                android:id="@+id/sort_btn"
                 android:layout_gravity="center"
                 android:onClick="openSortMenu"
                 android:layout_width="20dp"
@@ -137,7 +138,6 @@
 
 
         <com.balysv.materialripple.MaterialRippleLayout
-            android:id="@+id/rippleMenu_selectall"
             app:mrl_rippleOverlay="@bool/rippleOverlay"
             app:mrl_rippleColor="@color/rippleColorForLightSurface"
             app:mrl_rippleHover="@bool/rippleHover"

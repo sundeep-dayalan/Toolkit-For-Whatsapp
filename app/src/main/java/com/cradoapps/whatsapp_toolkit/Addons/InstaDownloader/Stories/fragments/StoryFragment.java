@@ -17,10 +17,13 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.PermissionRequest;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.VideoView;
 
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -34,14 +37,6 @@ import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.jsibbold.zoomage.ZoomageView;
-import com.karumi.dexter.Dexter;
-import com.karumi.dexter.PermissionToken;
-import com.karumi.dexter.listener.PermissionDeniedResponse;
-import com.karumi.dexter.listener.PermissionGrantedResponse;
-import com.karumi.dexter.listener.PermissionRequest;
-import com.karumi.dexter.listener.single.DialogOnDeniedPermissionListener;
-import com.karumi.dexter.listener.single.PermissionListener;
-import com.potyvideo.library.AndExoPlayerView;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.utils.InstaUtils;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
@@ -78,12 +73,14 @@ public class StoryFragment extends Fragment {
 
     private FrameLayout video;
 
-    private AndExoPlayerView videoView;
+    private VideoView videoView;
 
     private Context context;
     private static Boolean isFromNet;
     private String vidUrl;
     private File cachedFile;
+
+    ImageView playButton;
 
     private View view;
 
@@ -112,13 +109,14 @@ public class StoryFragment extends Fragment {
             {
                 if (videoView != null) {
 
-                    videoView.pausePlayer();
+                    videoView.pause();
 
                 }
             } else {
                 if (videoView != null) {
 
-                    videoView.setPlayWhenReady(true);
+                    //videoView.setPlayWhenReady(true);
+                    videoView.start();
 
                 }
             }
@@ -162,6 +160,25 @@ public class StoryFragment extends Fragment {
 
         progressBarLayout = view.findViewById(R.id.progressBarLayout);
         progress_text = view.findViewById(R.id.progress_text);
+        playButton=view.findViewById(R.id.playButton);
+        playButton.setVisibility(View.GONE);
+
+        videoView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                if(videoView.isPlaying()){
+                    videoView.pause();
+                    playButton.setVisibility(View.VISIBLE);
+                }
+                else{
+                    videoView.start();
+                    playButton.setVisibility(View.GONE);
+                }
+
+            }
+        });
+
 
         setStory();
 
@@ -199,49 +216,28 @@ public class StoryFragment extends Fragment {
 
                 ClickEffectBouncer.animate(getContext(), view);
 
-                Dexter.withActivity(getActivity())
-                        .withPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                        .withListener(new PermissionListener() {
-                            @Override
-                            public void onPermissionGranted(PermissionGrantedResponse response) {
-
-                                if (isAlreadyDownloaded) {
-                                    Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
-                                } else {
-                                    if (url.endsWith(".jpg") && bitmap != null) {
-                                        saveImage(bitmap);
-                                    } else {
-                                        if (url.contains(".jpg") && isDownloadImagePost) {
-                                            saveImage(bitmap);
-                                            Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
-                                        } else {
-                                            if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
-                                                new saveVideo(vidUrl).execute(new String[0]);
-                                            } else {
-                                                Toast.makeText(App.getAppContext(), "No internet connection!", Toast.LENGTH_SHORT).show();
-                                            }
-
-                                        }
-
-                                    }
-                                }
+                if (isAlreadyDownloaded) {
+                    Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
+                } else {
+                    if (url.endsWith(".jpg") && bitmap != null) {
+                        saveImage(bitmap);
+                    } else {
+                        if (url.contains(".jpg") && isDownloadImagePost) {
+                            saveImage(bitmap);
+                            Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
+                        } else {
+                            if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
+                                new saveVideo(vidUrl).execute(new String[0]);
+                            } else {
+                                Toast.makeText(App.getAppContext(), "No internet connection!", Toast.LENGTH_SHORT).show();
                             }
 
-                            @Override
-                            public void onPermissionDenied(PermissionDeniedResponse response) {
-                                PermissionListener dialogPermissionListener = DialogOnDeniedPermissionListener.Builder
-                                        .withContext(getActivity())
-                                        .withTitle("Storage permission")
-                                        .withMessage("Storage permission is needed to save pictures")
-                                        .withButtonText(android.R.string.ok)
-                                        .build();
-                            }
+                        }
 
-                            @Override
-                            public void onPermissionRationaleShouldBeShown(PermissionRequest permission, PermissionToken token) {
-                                token.continuePermissionRequest();
-                            }
-                        }).check();
+                    }
+                }
+
+
             }
         });
 
@@ -330,8 +326,8 @@ public class StoryFragment extends Fragment {
                 if (storyItem.getType() == 1) {
                     video.setVisibility(View.VISIBLE);
                     imageView.setVisibility(View.GONE);
-                    videoView.setSource(storyItem.getFilePath());
-
+                    //videoView.setSource(storyItem.getFilePath());
+                    videoView.setVideoPath(storyItem.getFilePath());
                 }
 
 
@@ -353,7 +349,8 @@ public class StoryFragment extends Fragment {
                     if (vidUrl == null) vidUrl = url;
                     video.setVisibility(View.VISIBLE);
                     imageView.setVisibility(View.GONE);
-                    videoView.setSource(vidUrl);
+                    //videoView.setSource(vidUrl);
+                    videoView.setVideoPath(vidUrl);
                     Log.d("playing_vid", "" + vidUrl);
 
                 }
@@ -426,8 +423,10 @@ public class StoryFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        if (videoView.getPlayer().isPlaying())
-            videoView.stopPlayer();
+       // if (videoView.getPlayer())  removed in size optimisation
+
+        if(videoView.isPlaying())
+            videoView.stopPlayback();
     }
 
     @Override
@@ -441,8 +440,12 @@ public class StoryFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        if (videoView.getPlayer().isPlaying())
-            videoView.stopPlayer();
+      //  if (videoView.getPlayer().isPlaying())     removed in size optimisation
+            //videoView.stopPlayer();
+
+
+        if(videoView.isPlaying())
+            videoView.stopPlayback();
 
 
     }

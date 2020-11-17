@@ -28,17 +28,20 @@ public class ClickEffectBouncer implements android.view.animation.Interpolator {
 
         //USAge
         // ClickEffectBouncer.animate(holder.itemView.getContext(),holder.itemView);
+        if(view!=null){
+            try {
 
-        try {
+                final Animation myAnim = AnimationUtils.loadAnimation(context, R.anim.click_bounce);
+                ClickEffectBouncer interpolator = new ClickEffectBouncer(0.1, 5);
+                myAnim.setInterpolator(interpolator);
+                view.startAnimation(myAnim);
 
-            final Animation myAnim = AnimationUtils.loadAnimation(context, R.anim.click_bounce);
-            ClickEffectBouncer interpolator = new ClickEffectBouncer(0.1, 5);
-            myAnim.setInterpolator(interpolator);
-            view.startAnimation(myAnim);
-
-        } catch (Resources.NotFoundException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
-            e.printStackTrace();
+            } catch (Resources.NotFoundException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
+                e.printStackTrace();
+            }
         }
+
+
     }
 }

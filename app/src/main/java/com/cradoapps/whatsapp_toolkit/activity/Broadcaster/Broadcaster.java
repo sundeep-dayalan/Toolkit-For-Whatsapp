@@ -39,7 +39,9 @@ import android.widget.TimePicker;
 import android.widget.Toast;
 
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
+import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.cradoapps.whatsapp_toolkit.Utils.DoubleClickPreventer;
+import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.dpro.widgets.OnWeekdaysChangeListener;
 import com.dpro.widgets.WeekdaysPicker;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
@@ -976,6 +978,10 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
 
         //fabs_menu.collapse();
 
+        save_broadcaster.setClickable(true);
+        save_broadcaster.setEnabled(true);
+        //save_broadcaster.setVisibility(VISIBLE);
+
 
         broadcaster_Listview.setVisibility(View.GONE);
 
@@ -1391,6 +1397,11 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
     }
 
     public void saveBroadcaster(View view) {
+
+
+        ClickEffectBouncer.animate(getApplicationContext(),save_broadcaster);
+        //save_broadcaster.setVisibility(View.GONE);
+
         try {
             //Toast.makeText(getApplicationContext(),"save",Toast.LENGTH_SHORT).show();
             closeKeyboard();
@@ -1591,6 +1602,10 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
 
             if (isValid) {
 
+
+                save_broadcaster.setEnabled(false);
+                save_broadcaster.setClickable(false);
+
                 System.out.println("Name: " + DATA_Name);
                 System.out.println("New Catgpry: " + DATA_New_Category);
                 System.out.println("reminderMode: " + DATA_reminderMode);
@@ -1654,6 +1669,11 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                                 populateRecyclerView();
                                 Toast.makeText(getApplicationContext(), "Update successful", Toast.LENGTH_LONG).show();
 
+                                TranslateAnimation anim2 = new TranslateAnimation(0, 0, 0, 2000);
+                                anim2.setDuration(300);
+                                createNew_Broadcaster_SV.setAnimation(anim2);
+                                createNew_Broadcaster_SV.setVisibility(View.GONE);
+
                             } catch (Exception e) {
                                 CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                                 e.printStackTrace();
@@ -1676,10 +1696,19 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                             } else {
                                 CategoryTemp = DATA_Category.trim();
                             }
-                            String broadcastId = Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
-                                    DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
-                                    DATA_Time, DATA_Date, DATA_Days,
-                                    DATA_isAutoBackupRequired);
+                            String broadcastId = Broadcaster_JSON.addBroadcaster(
+                                    DATA_Name,
+                                    "",
+                                    CategoryTemp,
+                                    DATA_isStatusBroadcaster,
+                                    DATA_WorkManagerID,
+                                    DATA_remindMe,
+                                    DATA_reminderMode,
+                                    DATA_Time,
+                                    DATA_Date,
+                                    DATA_Days,
+                                    DATA_isAutoBackupRequired
+                            );
 
                             //new code for reminder
                             if (DATA_remindMe) {
@@ -1689,7 +1718,8 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                             //new code for reminder
 
                             Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
-                            populateRecyclerView();
+                            //populateRecyclerView();
+                            openCreatedBroadcaster(broadcastId);
                             isNewCategory = false;
                         } else {
                             Broadcaster_JSON.createJsonFile();
@@ -1701,9 +1731,16 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                                 CategoryTemp = DATA_Category;
                             }
 
-                            String broadcastId = Broadcaster_JSON.addBroadcaster(DATA_Name, "", CategoryTemp, DATA_isStatusBroadcaster,
-                                    DATA_WorkManagerID, DATA_remindMe, DATA_reminderMode,
-                                    DATA_Time, DATA_Date, DATA_Days,
+                            String broadcastId = Broadcaster_JSON.addBroadcaster(DATA_Name,
+                                    "",
+                                    CategoryTemp,
+                                    DATA_isStatusBroadcaster,
+                                    DATA_WorkManagerID,
+                                    DATA_remindMe,
+                                    DATA_reminderMode,
+                                    DATA_Time,
+                                    DATA_Date,
+                                    DATA_Days,
                                     DATA_isAutoBackupRequired);
 
                             //new code for reminder
@@ -1714,7 +1751,8 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                             //new code for reminder
 
                             Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
-                            populateRecyclerView();
+                            //populateRecyclerView();
+                            openCreatedBroadcaster(broadcastId);
                             isNewCategory = false;
                         }
                     }
@@ -1740,11 +1778,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                 }
 
 
-                TranslateAnimation anim2 = new TranslateAnimation(0, 0, 0, 2000);
-                anim2.setDuration(300);
-                createNew_Broadcaster_SV.setAnimation(anim2);
 
-                createNew_Broadcaster_SV.setVisibility(View.GONE);
                 //FAB_BTN.setVisibility(VISIBLE);
 
                 addBroadcaster.setVisibility(VISIBLE);
@@ -1762,7 +1796,15 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
 
     }
 
+    private void openCreatedBroadcaster(String broadcasterId) {
+        Intent intent = new Intent(getApplicationContext(), Broadcaster_ViewFiles.class);
+        intent.putExtra("broadcaster_id", broadcasterId);
+        startActivity(intent);
+    }
+
     public void cancelBroadcaster(View view) {
+
+        ClickEffectBouncer.animate(getApplicationContext(),view);
 
         int broadcasts_size = 0;
 

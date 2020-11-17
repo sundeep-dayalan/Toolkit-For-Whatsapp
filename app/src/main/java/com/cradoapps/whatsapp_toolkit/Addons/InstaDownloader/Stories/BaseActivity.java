@@ -9,9 +9,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentActivity;
 
-import com.nabinbhandari.android.permissions.PermissionHandler;
-//import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.AppRater;
-//import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.utils.CommonUtils;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 
 import java.util.ArrayList;
@@ -52,21 +49,6 @@ public class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onResume() {
-        String[] permissions = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
-        String rationale = "Please provide permission so that you can …";
-        com.nabinbhandari.android.permissions.Permissions.Options options = new com.nabinbhandari.android.permissions.Permissions.Options()
-                .setRationaleDialogTitle("Info")
-                .setSettingsDialogTitle("Warning");
-        com.nabinbhandari.android.permissions.Permissions.check(BaseActivity.this/*context*/, permissions, rationale, options, new PermissionHandler() {
-            @Override
-            public void onGranted() {
-            }
-
-            @Override
-            public void onDenied(Context context, ArrayList<String> deniedPermissions) {
-                // permission denied, block the feature.
-            }
-        });
 
         super.onResume();
 

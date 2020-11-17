@@ -9,35 +9,10 @@
     <string name="tab_image"></string>
     <string name="tab_video"></string>
     <string name="share_using">Share using</string>
-    <string name="story_saved">Story Saved</string>
-    <string name="delete">Delete</string>
-    <string name="share">Share</string>
-    <string name="save">Save</string>
-    <string name="saving_failed">Saving Failed</string>
-    <string name="about">About</string>
-    <string name="dismiss">Dismiss</string>
-    <string name="rate_now">Rate now</string>
-    <string name="rate_request_statement">Enjoying Rado! Take a moment rate us on playstore.</string>
-    <string name="rate_us">Rate Us</string>
-    <string name="help">Help</string>
-    <string name="empty_statement">Sorry, No stories found</string>
     <string name="license">License</string>
-    <string name="license_info">License-info</string>
-    <string name="glide">Glide :</string>
-    <string name="photoview">PhotoView :</string>
-    <string name="libraries_used">Libraries Used</string>
-    <string name="send_us_mail">Mail Us</string>
-    <string name="need_help">Need Help?</string>
-    <string name="help_note">Note: You can\'t download stories before watching them in Whatsapp</string>
     <string name="if_not_permitted">Storage permission is mandatory</string>
     <string name="imageviewer_error">Oops, Some error occurred</string>
-    <string name="never_ask_again">Never ask again</string>
-    <string name="developer_info"><u>Designed and developed by Sundeep and Rathish</u></string>
-    <string name="developer_website">www.sundeepdayalan.in</string>
 
-
-    <string name="title_crop_gallery">Crop gallery</string>
-    <string name="title_crop">Crop</string>
 
     <string name="title_choose_image">Open</string>
 
@@ -551,15 +526,6 @@
     </string-array>
 
     <string name="label_brush">Brush</string>
-    <string name="label_emoji">Emoji</string>
-    <string name="label_sticker">Sticker</string>
-    <string name="label_eraser">Eraser</string>
-    <string name="label_eraser_mode">Eraser Mode</string>
-    <string name="label_text">Text</string>
-    <string name="label_filter">Filter</string>
-    <string name="label_adjust">Adjust</string>
-    <string name="msg_save_image">Are you want to exit without saving image ?</string>
-    <string name="app_intent_name">PhotoEditor</string>
     <string name="msg_save_image_to_share">Please save image to share</string>
     <string name="msg_share_image">Share Image</string>>
 
@@ -569,21 +535,15 @@
     <string name="more_info_button">More info about sticker pack</string>
     <string name="add_to_whatsapp">Add to WhatsApp</string>
     <string name="add_button_content_description">Add sticker pack to WhatsApp</string>
-    <string name="title_activity_sticker_packs_list">Sticker Packs</string>
     <string name="dot">•</string>
-    <string name="title_activity_sticker_pack_details_single_pack">Sticker Pack</string>
     <string name="title_activity_sticker_pack_details_multiple_pack">Sticker details</string>
     <string name="title_activity_sticker_pack_info">Info</string>
     <string name="view_webpage">View webpage</string>
     <string name="send_email">Send email</string>
     <string name="privacy_policy">Privacy policy</string>
-    <string name="error_adding_sticker_pack">Could not add this sticker pack. Please install the latest version of
-        WhatsApp before adding sticker pack
-    </string>
     <string name="error_message">Error: %s \nSee logcat for stack trace.</string>
     <string name="title_validation_error">Error with the pack</string>
     <string name="info_screen_tray_icon">Tray icon</string>
-    <string name="details_pack_already_added">Sticker pack added to WhatsApp</string>
     <string name="info_send_email_to_prompt">Send email with</string>
     <string name="add_pack_fail_prompt_update_whatsapp">Sticker pack not added. If you\'d like to add it, make sure you
         update to the latest version of WhatsApp.
@@ -592,33 +552,9 @@
     <string name="cannot_find_play_store">Google Play is not installed on the device.</string>
 
 
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="title_activity_new_sticker_pack">New sticker pack</string>
-
     <!-- Strings related to NewStickerPackActivity -->
-    <string name="prompt_name">Name</string>
-    <string name="prompt_author">Author</string>
-    <string name="create_sticker_pack">Select images</string>
-    <string name="create_sticker_button">Create sticker</string>
 
     <!--Background remover -->
-    <string name="intro_magic_title">Automatic background clearing</string>
-    <string name="intro_manual_title">Manual background clearing</string>
-    <string name="intro_zoom_title">Zooming and Moving the picture</string>
-    <string name="intro_magic_description">Use the Magic Wand tool and touch parts of the background you want to erase
-    </string>
-    <string name="intro_manual_description">Use the Pencil tool to erase the background dragging your finger around the
-        screen
-    </string>
-    <string name="intro_zoom_description">Use the Magnifier tool to Zoom in/out so you can make better cuts</string>
-    <string name="intro_label">Quick look</string>
-    <string name="image_chooser_message">Choose an image to cut</string>
-
-
-    <string name="action_settings">Settings</string>
-    <string name="share_pack">Share Pack</string>
-    <string name="delete_pack">Delete Pack</string>
-    <string name="share_button_content_description">Share sticker pack to other users</string>
 
 
     <!-- Title of the sticker pack list activity page in case the app contains multiple sticker packs, the singular string will be used when there is only one pack in the app -->
@@ -647,83 +583,9 @@
     <!--    Stories-->
 
 
-    <string name="base_url">https://api.instagram.com/</string>
-    <string name="get_user_info_url">https://api.instagram.com/v1/users/self/?access_token=</string>
-
-
-    <string name="username_cant_empty">Username field can\'t be empty.</string>
-    <string name="password_cant_empty">Password field can\'t be empty.</string>
-
-
-    <string name="nav_header_title">Android Studio</string>
-    <string name="nav_header_subtitle">android.studio@android.com</string>
-    <string name="nav_header_desc">Navigation header</string>
-
-    <string name="blank_iv">Search Instagtam username to display profile picture</string>
-    <string name="no_profs">No profile pics saved yet</string>
-    <string name="error_loading_instagram_log_in_page">Error loading Instagram Log in page</string>
-    <string name="no_ig_ers_favorited_yet">No Favorite stories yet</string>
-    <string name="user_icon">user_icon</string>
-    <string name="log_out">Log out</string>
-    <string name="logout">Log out</string>
-    <string name="sign_out_warning">Are you sure you want to Log out?</string>
-    <string name="no_saved_stories_found">No saved stories found</string>
-    <string name="tap_on_save_on_images_videos_to_save_them">Tap on save on Images/Videos to save them</string>
     <string name="error_loading_instagram_stories">Something went wrong</string>
     <string name="please_check_internet_connection_then_tap_refresh">No Internet Connectivity</string>
-    <string name="error_loading_favorite_instagram_stories">Error loading favorite Instagram stories</string>
-    <string name="tap_on_user_icon_in_stories_feed_to_set_favorites">Tap on user icon in stories feed to set favorites</string>
-    <string name="refresh">Please check internet connection then refresh</string>
-    <string name="no_fave_stories">No fave Instagram stories found</string>
-    <string name="search_users">search users</string>
-    <string name="no_search_history_found">No search history found</string>
-    <string name="clear_history">Clear history</string>
     <string name="no_stories">No stories found</string>
-    <string name="default_notification_channel_id">default_notif_channel</string>
-    <string name="tap_on_search_icon_to_search_users">Tap on search icon to search users</string>
-
-
-    <string name="msg_rationale">Please provide permission so that you can …</string>
-    <string name="txt_info">Info</string>
-    <string name="txt_warning">Warning</string>
-
-
-    <string name="download_profile_photo">1. Open the InstaSaver App.\n\n
-2. Go to Navigation bar. click on \"Download Profile Pic\"\n\n
-3. Enter username of the person you want to download profile photo of.\n\n
-4. Click on "Get" button.\n\n
-5. After that bottom right corner you will find 3 icons(Share, Download, Repost).\n\n
-6. Click on Download button to save the profile picture.\n\n
-7.Click on Repost button to repost on Instagram.\n\n
-8.Click on Share button to share on all the available platform.\n\n</string>
-
-
-    <string name="download_stories">1. Open InstaSaver App.\n\n
-2. Screen will open  conatining stories of people you follow or  you can also search any instagram user.\n\n
-3. After clicking on story. you will find all stories of that person.\n\n
-4. You can download, Repost and Share as well Bookmark your favorite stories.\n\n</string>
-
-
-    <string name="download_post">1. Open the Instagram app.\n\n
-2. Click three dots icon on the top right corner of the person\'s post. Once open click on \"Copy \" option.\n\n
-3. Now open InstaSaver App.\n\n
-Go to navigation bar. Click on \"Download Post\".\n\n
-4. Paste the copied URL in the past URL dialogue box.\n\n
-5. Click on \"Download\" button to save the post.\n\n</string>
-
-    <string name="download_igtv">1. Open the Instagram app.\n\n
-2. Go to IGTV Videos and open any video you want to download.\n\n
-3. Click on three dots icon in the bottom of Video. Once open click on "Copy link" option.\n\n
-4. Now open InstaSaver App.\n\n
-5. Go to navigation bar. Click on "Download IGTV Videos".\n\n
-6. Paste the copied URL in the past URL dialogue box..\n\n
-7. Click on "Download" button to save the post..\n\n
-    </string>
-    <string name="lbl_how_to_use">How to use</string>
-
-    <string name="lbl_download_profile_image">Download Profile Pic</string>
-    <string name="lbl_download_history">Download History</string>
-    <string name="how_to_download_igtv_videos_on_instasaver">How to Download IGTV Videos on InstaSaver ?</string>
 
 
     <!--    Stories-->
@@ -740,10 +602,10 @@ Go to navigation bar. Click on \"Download Post\".\n\n
         force stopped or removed from recent apps since battery optimizer will destroy our services.
         <a href="https://dontkillmyapp.com/">Get help to resolve this issue</a></string>
 
-    <string name="autoStartHelperWebsite">https://dontkillmyapp.com/</string>
-
     <string name="autoStarthead">Reminders help sharing timely broadcasts</string>
     <string name="autoStartDesc">Allow/Whitelist Toolkit to send you broadcast reminders. Ignore if you already granted it.</string>
+
+    <string name="quickAccessDesc">Helps you to quickly navigate to your recent tools</string>
     <!--    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App considers this as mandatory permission-->
     <!--    to use supershare functionality while sharing your broadcasts.</string>-->
     <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App requires this permission
@@ -762,6 +624,9 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="resetStickerGeneratorData">Incase of any problems (includes application crash, malfunctions, error adding/creating stickers), try resetting
         your stickers data. All your sticker generator related files/data will be deleted.</string>
 
+    <string name="resetInstaDownloaderData">Incase of any problems (includes application crash, malfunctions), try resetting
+        your Insta Downloader data. All your Insta Downloader related files/data will be deleted.</string>
+
     <string name="resetToolkit">This will erase all data &amp; app settings related to <b>WhatsApp Toolkit</b>, including\n
                                 •App generated files/folders\n
                                 •Sensitive information and logs\n
@@ -779,6 +644,7 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="deny_str">Deny »</string>
     <string name="granted_str">Granted</string>
     <string name="reset_str">Reset</string>
+    <string name="share_str">Share</string>
 
     <string name="eraseAllData_str">Erase all data</string>
 
@@ -797,8 +663,6 @@ Go to navigation bar. Click on \"Download Post\".\n\n
 
     <string name="backup_head">Backup your files \nto Google drive</string>
 
-    <string name="backup_note_positive">Files are safe</string>
-
     <string name="backup_note_inProgess">Backup in progress..</string>
 
     <string name="backup_note_negative">Action required!</string>
@@ -809,7 +673,6 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="noteForGoogleDrive_general">\u26A0 <u>Note:</u> During broadcaster backup, only media files will be backup-ed and stored in Google drive. Captions and text messages can\'t be backup-ed. Files are safe in cloud storage and rely on Google security.</string>
     <string name="quick_access_desc">Add your WhatsApp contacts and groups to share broadcast content in just a click. Organize them using folders.</string>
     <string name="new_folder"><b>+</b> New folder</string>
-    <string name="search_result_template">\"Search results for \"</string>
     <string name="autostart_permission_service_desc">Allow app to run in background</string>
 
     <string name="supershare_description"><u>(Recommended for WhatsApp)</u> \nWhy supershare? If your broadcast contents contain text messages and media files with the caption, supershare helps you in that case.</string>
@@ -826,10 +689,18 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="insta_auto_logout_message">
       As per a recent security update by Instagram, the app requires to re-authorize at least every 60 days.
     </string>
+
+    <string name="rate_us_desc">
+      Help us to bring much more innovative digital products. A team of 2 developed this for a passion.
+        If you would like to buy us a coffee, rate us 5 stars. That would refresh us a lot
+    </string>
+
     <string name="open_file"><u>Open file</u></string>
-    <string name="confirm_to_delete_desc">Are you sure you want to permanently remove selected files? Once deleted files can\'t be retrieved in the future.</string>
+    <string name="confirm_to_delete_desc">Are you sure you want to permanently remove selected files?
+        Once deleted files can\'t be retrieved in the future.\nGo to Settings to disable authentication.</string>
     <string name="confirm_to_change_auth_settings_desc">Are you sure you want to allow other users to delete your files.</string>
     <string name="cancel"><u>Cancel</u></string>
+    <string name="cancelForRating">Sorry, I don\'t like Toolkit. Don\'t ask me ever again</string>
     <string name="sticker_add_to_pack_warning_msg">Requires minimum of 3 stickers to add in WhatsApp</string>
     <string name="sticker_added_msg">Sticker pack added to WhatsApp</string>
 
@@ -839,8 +710,28 @@ Go to navigation bar. Click on \"Download Post\".\n\n
     <string name="share_error_desc">Help us to improve and stabilize the application by sharing the Crash Report.
         Trust us, we don\'t collect any of your personal/sensitive information including name, location, etc.
         Information we collect is safe and transparent and you can ensure that by clicking below.</string>
+
+    <string name="share_error_desc_settings">Help us to improve and stabilize the application by sharing the Crash Report.
+        Trust us, we don\'t collect any of your personal/sensitive information including name, location, etc.
+        Information we collect is safe and transparent and you can ensure that by clicking \"Share\".</string>
+
     <string name="broadcaster_usages"> Usage \n • Collection of photos for someones birthday\n
     • Social media marketing
     </string>
+
+    <string name="superShareWarning">Please enable super share since the broadcast only contains text messages</string>
+
+
+
+<!--    App Introduction-->
+    <string name="stickerMakerAppIntroDescription">
+        Design amazing stickers for WhatsApp using Sticker Maker.
+        Creating your own stickers is easy here\n
+        1. Select an image\n
+        2. Remove Background\n
+        3. Add decorations or text\n
+        4. Save and add it to WhatsApp.
+    </string>
+<!--    App Introduction-->
 
 </resources>

@@ -85,7 +85,6 @@
                 android:visibility="gone">
 
                 <ImageButton
-                    android:id="@+id/refresh_overview_stories_button"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
                     android:background="@android:color/transparent"
@@ -120,13 +119,11 @@
                 android:visibility="gone">
 
                 <ImageView
-                    android:id="@+id/sad_icon"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
                     android:src="@drawable/ic_sad" />
 
                 <TextView
-                    android:id="@+id/fave_text1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"

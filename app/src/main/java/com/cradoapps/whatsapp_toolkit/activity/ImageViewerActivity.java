@@ -17,11 +17,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.balysv.materialripple.MaterialRippleLayout;
+import com.bumptech.glide.Glide;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
-import com.github.chrisbanes.photoview.PhotoView;
 import com.jsibbold.zoomage.ZoomageView;
-import com.squareup.picasso.Picasso;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.Listeners.OnSwipeTouchListener;
 import com.cradoapps.whatsapp_toolkit.R;
@@ -85,9 +84,13 @@ public class ImageViewerActivity extends AppCompatActivity {
             }
 
         } else {
-            Picasso.get()
-                    .load(imageUri) // Add this
-                    .config(Bitmap.Config.RGB_565)
+//            Picasso.get()
+//                    .load(imageUri) // Add this
+//                    .config(Bitmap.Config.RGB_565)
+//                    .into(mPhotoView);
+
+            Glide.with(this)
+                    .load(imageUri)
                     .into(mPhotoView);
 
             saveLayout.setVisibility(View.GONE);

@@ -66,6 +66,7 @@ public class PhotoEditor implements BrushViewChangeListener {
 
     private static final int imgSrcId = 1;
     int brushColor = 0;
+    public static boolean isAddNewText=true;
 
 
     public PhotoEditor(Builder builder) {
@@ -253,16 +254,19 @@ public class PhotoEditor implements BrushViewChangeListener {
             @Override
             public void onDoubleTap() {
                 EditImageActivity.unHideTextStyle();
+                isAddNewText=false;
                 String textInput = textInputTv.getText().toString();
+                textInput=textInput.trim();
                 int currentTextColor = textInputTv.getCurrentTextColor();
                 if (mOnPhotoEditorListener != null) {
                     mOnPhotoEditorListener.onEditTextChangeListener(textRootView, textInput, currentTextColor);
                 }
+                textView=textInputTv;
             }
 
         });
 
-
+        textInputTv.setStrokeColor(textInputTv.getCurrentTextColor());
         textRootView.setOnTouchListener(multiTouchListener);
         addViewToParent(textRootView, ViewType.TEXT);
 
@@ -1278,7 +1282,10 @@ public class PhotoEditor implements BrushViewChangeListener {
         try {
             typeFaceStyle = Typeface.createFromAsset(typeFaceContext.getAssets(), path);
 
-            textView.setTypeface(typeFaceStyle);
+            //textView.setTypeface(typeFaceStyle);
+            if(!isAddNewText){
+                textView.setTypeface(typeFaceStyle);
+            }
         } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         }

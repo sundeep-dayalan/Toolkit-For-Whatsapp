@@ -149,7 +149,6 @@
             <TextView
 
                 android:onClick="clearAll"
-                android:id="@+id/imgClearAll"
                 android:layout_width="30dp"
                 android:layout_height="match_parent"
                 android:padding="8dp"
@@ -159,7 +158,6 @@
 
             <TextView
                 android:onClick="addImageLayer"
-                android:id="@+id/imgAddNew"
                 android:layout_width="30dp"
                 android:layout_height="match_parent"
                 android:padding="8dp"
@@ -370,7 +368,6 @@
             android:layout_gravity="center_vertical"/>
         <TextView
             android:onClick="openStickerOutlineColorPalette"
-            android:id="@+id/sticker_outline_Color_TV"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:text="Sticker Outline\nColor"
@@ -515,7 +512,6 @@
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:onClick="goBack"
-            android:id="@+id/header2"
             android:layout_width="match_parent"
             android:layout_marginTop="10dp"
             android:layout_height="wrap_content">
@@ -534,7 +530,6 @@
 
                 <TextView
                     android:layout_gravity="center"
-                    android:id="@+id/back2"
                     android:onClick="goBack"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
@@ -560,7 +555,6 @@
 
         <LinearLayout
             android:layout_above="@+id/fromCamera_BTN_ripple"
-            android:id="@+id/add_Photo_LL"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"

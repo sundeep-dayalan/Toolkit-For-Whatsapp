@@ -87,7 +87,7 @@ class DraggableGridExampleAdapter
         public MyViewHolder(View v, OnGridClickListener onGridClickListener) {
             super(v);
             mContainer = v.findViewById(R.id.container);
-            mDragHandle = v.findViewById(R.id.drag_handle);
+            //mDragHandle = v.findViewById(R.id.drag_handle);
             mCaption = v.findViewById(R.id.caption);
             selectCheckBox = v.findViewById(R.id.select_check_box);
             mImageView = v.findViewById(R.id.grid_image);

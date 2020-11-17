@@ -3,7 +3,6 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/whatsapp_essentials_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -66,7 +65,6 @@
                         android:layout_height="wrap_content">
 
                         <me.grantland.widget.AutofitTextView
-                            android:id="@+id/memorymanagerCard_head"
                             android:layout_centerVertical="true"
                             android:textColor="#000"
                             android:maxLines="1"
@@ -80,21 +78,18 @@
                     </RelativeLayout>
 
                     <RelativeLayout
-                        android:id="@+id/memorymanagerCard_row2"
                         android:layout_width="match_parent"
                         android:layout_below="@id/memorymanagerCard_row1"
                         android:layout_height="match_parent"
                         android:layout_marginTop="10dp">
 
                         <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/memorymanagerCard_row2_logo_layout"
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
                             android:layout_marginTop="40dp"
                             android:layout_marginBottom="5dp"
                             android:layout_marginStart="5dp" >
                             <ImageView
-                                android:id="@+id/memorymanagerCard_row2_logo"
                                 android:layout_width="0dp"
                                 android:layout_centerVertical="true"
                                 android:layout_height="match_parent"
@@ -152,7 +147,7 @@
                                 android:id="@+id/total_Media_Size_TV"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=""
+                                android:text="-/-"
                                 android:maxLines="1"
                                 android:textStyle="bold"
                                 android:fontFamily="@font/googlesans_regular"
@@ -163,13 +158,12 @@
                                 android:layout_centerHorizontal="true"
                                 tools:ignore="SmallSp" />
 
-                            <me.grantland.widget.AutofitTextView
+                            <TextView
                                 android:id="@+id/total_Media_Size_Range_TV"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text=""
-                                android:textSize="18sp"
-                                app:minTextSize="8sp"
+                                android:textSize="12sp"
+                                android:text="Calculating..."
                                 android:maxLines="1"
                                 android:fontFamily="@font/googlesans_regular"
                                 android:textColor="#000"

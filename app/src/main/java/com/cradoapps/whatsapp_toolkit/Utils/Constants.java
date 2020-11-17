@@ -7,6 +7,8 @@ public class Constants {
     public final static String SHARED_PREF_NAME = "crado";
 
     public final static String COMPANY_NAME = "Crado";
+    public final static String COMPANY_INSTAGRAM_USERNAME = "cradoapps";
+    public final static String COMPANY_TWITTER_USERNAME = "Cradoapps";
 
     public static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
 
@@ -51,7 +53,7 @@ public class Constants {
     public final static String INSTADOWNLOADER_PROFILE_PICTURE_FILES_DIRECTORY_NAME = "Profile Pictures/";
     public final static String INSTADOWNLOADER_STORIES_FILES_PATH = INSTADOWNLOADER_FILES_PATH + INSTADOWNLOADER_STORIES_FILES_DIRECTORY_NAME;
     public final static String INSTADOWNLOADER_PROPIC_FILES_PATH = INSTADOWNLOADER_FILES_PATH + INSTADOWNLOADER_PROFILE_PICTURE_FILES_DIRECTORY_NAME;
-    public static long INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT = 2;
+    public static long INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT = 59;
 
     public final static String PHOTOEDITOR_DIRECTORY_NAME = "Photo Editor/";
     public final static String PHOTOEDITOR_TEMP_DIRECTORY_NAME = "config-photo-editor/";
@@ -104,13 +106,21 @@ public class Constants {
     public static String approachingClassForConfirmToDelete_MEMORY_MANAGER = "memory_manager";
     public static String approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity = "settings_myfiles_auth_settings";
     public static String approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity = "settings_memorymanager_auth_settings";
+
+    public static String approachingClassForConfirmToDelete_MY_FILES = "my_files";
     //For Confirm to delete
 
 
     // ACTIVITY LABELS
-    public static String STICKER_EDITOR_ACTIVITY_LABEL = "Sticker Editor";
+    public static String STICKER_MAKER_ACTIVITY_LABEL = "Sticker Maker";
     public static String MY_FILES_ACTIVITY_LABEL = "My Files";
+    public static String INSTA_DOWNLOADER_ACTIVITY_LABEL = "Insta Downloader";
+    public static String VIDEO_TRIMMER_ACTIVITY_LABEL = "Video Trimmer";
+    public static String PHOTO_EDITOR_ACTIVITY_LABEL = "Photo Editor";
+    public static String DP_EDITOR_ACTIVITY_LABEL = "DP Editor";
     public static String WHATSAPP_STATUS_ACTIVITY_LABEL = "WhastApp Status";
+    public static String BROADCASTER_ACTIVITY_LABEL = "Broadcaster";
+    public static String MEMORY_MANAGER_ACTIVITY_LABEL = "Memory Manager";
 
 
     //website links
@@ -125,11 +135,24 @@ public class Constants {
     public static String ERROR_LOG_SHARE_SUBJECT = "CrashReport-WhatsAppToolkit";
     public static String ERROR_LOG_SHARE_BODY =
             "Thanks for helping us to improve and stabilize the application.\n\n" +
-                    "Kindly do not expect reply because our bots are not yet trained for that.";
+                    "Kindly do not expect reply because our bots are not yet trained for that";
     public static String ERROR_LOG_SHARE_EMAIL_ADDRESS = "noreply.cradoapps@gmail.com";
 
 
     public static String ERROR_LOG_SHARE_HTML_BODY =
             "<p style=\"font-size:2px\">This is a paragraph.</p>";
+
+    //Quick access
+    public static String QUICKACCESS_SHARED_PREF_BOOLEAN_KEY="isQuickAccessSectionCollapsed";
+
+    public  final static String QUICKACCESS_WHATSAPP_STATUS_Activity = WHATSAPP_STATUS_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_MY_FILES_Activity =MY_FILES_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_BROADCASTER_Activity = BROADCASTER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_INSTA_DOWNLOADER_Activity =INSTA_DOWNLOADER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_DP_EDITOR_Activity = DP_EDITOR_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_VIDEO_TRIMMER_Activity =VIDEO_TRIMMER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_PHOTO_EDITOR_Activity =PHOTO_EDITOR_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_STICKER_MAKER_Activity = STICKER_MAKER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_MEMORY_MANAGER_Activity =MEMORY_MANAGER_ACTIVITY_LABEL;
 
 }

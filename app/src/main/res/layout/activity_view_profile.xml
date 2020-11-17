@@ -35,7 +35,7 @@
 
 
 
-    <com.github.chrisbanes.photoview.PhotoView
+    <ImageView
         android:id="@+id/main_imageview"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
@@ -71,7 +71,6 @@
 
 
         <ImageButton
-            android:id="@+id/button_delete"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_marginLeft="10dp"

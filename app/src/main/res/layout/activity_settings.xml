@@ -53,7 +53,7 @@
     </RelativeLayout>
 
 
-    <ScrollView
+    <com.xw.repo.widget.BounceScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/header"
@@ -70,9 +70,84 @@
             android:paddingBottom="10dp"
             >
 
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="Quick Access"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
 
             <RelativeLayout
-                android:id="@+id/head_permissions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/quickaccess_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:id="@+id/quickaccess_head_TV"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/quickaccess_Btn_RL"
+                        android:maxLines="1"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:gravity="center_vertical"
+                        android:text="Enable Quick access"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <RelativeLayout
+                        android:id="@+id/quickaccess_Btn_RL"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/button_theme_bg">
+
+                        <Switch
+                            android:layout_centerVertical="true"
+                            android:id="@+id/quickaccess_switch"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/quickaccess_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/quickAccessDesc" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
@@ -113,7 +188,7 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/allowAutostart_Btn_RL"
+                        android:layout_toStartOf="@id/allowAutostart_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:text="Reminder permissions"
@@ -122,6 +197,7 @@
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/allowAutostart_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForLightSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -173,7 +249,6 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/floating_window_permission"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -187,12 +262,11 @@
                     android:layout_height="wrap_content">
 
                     <me.grantland.widget.AutofitTextView
-                        android:id="@+id/floating_window_permisions_head"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/allowfloatingWindow_Btn_RL"
+                        android:layout_toStartOf="@id/allowfloatingWindow_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
@@ -202,6 +276,7 @@
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/allowfloatingWindow_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForLightSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -214,7 +289,6 @@
                         android:layout_centerVertical="true">
 
                         <RelativeLayout
-                            android:id="@+id/allowfloatingWindow_Btn_RL"
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
                             android:background="@drawable/button_theme_bg"
@@ -242,7 +316,6 @@
                 </RelativeLayout>
 
                 <TextView
-                    android:id="@+id/floatingWindow_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/floating_window_permissions_head_layout"
@@ -267,12 +340,11 @@
                     android:layout_height="wrap_content">
 
                     <me.grantland.widget.AutofitTextView
-                        android:id="@+id/storage_permisions_head"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/storage_Btn_RL"
+                        android:layout_toStartOf="@id/storage_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
@@ -282,6 +354,7 @@
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/storage_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForLightSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -294,7 +367,6 @@
                         android:layout_centerVertical="true">
 
                     <RelativeLayout
-                        android:id="@+id/storage_Btn_RL"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:background="@drawable/button_theme_bg"
@@ -320,7 +392,6 @@
                 </RelativeLayout>
 
                 <TextView
-                    android:id="@+id/storage_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/storage_head_layout"
@@ -332,7 +403,6 @@
 
 
             <RelativeLayout
-                android:id="@+id/head_myfiles_permission"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
@@ -354,7 +424,6 @@
 
 
             <RelativeLayout
-                android:id="@+id/myfiles_auth_delete_permission"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -368,7 +437,6 @@
                     android:layout_height="wrap_content">
 
                     <me.grantland.widget.AutofitTextView
-                        android:id="@+id/myfiles_auth_delete_head"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
@@ -401,7 +469,6 @@
                 </RelativeLayout>
 
                 <TextView
-                    android:id="@+id/myfiles_auth_delete_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/myfiles_auth_delete_head_layout"
@@ -415,7 +482,6 @@
 
 
             <RelativeLayout
-                android:id="@+id/head_broadcaster_permission"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
@@ -436,7 +502,6 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/broadcaster_reset"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -450,12 +515,11 @@
                     android:layout_height="wrap_content">
 
                     <me.grantland.widget.AutofitTextView
-                        android:id="@+id/broadcaster_reset_head"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/broadcaster_reset_Btn_RL"
+                        android:layout_toStartOf="@id/broadcaster_reset_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
@@ -465,6 +529,7 @@
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/broadcaster_reset_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForDarkSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -477,14 +542,12 @@
                         android:layout_centerVertical="true">
 
                     <RelativeLayout
-                        android:id="@+id/broadcaster_reset_Btn_RL"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:background="@drawable/red_rounded_btn"
                         android:onClick="resetBroadcasterFunctionality">
 
                         <me.grantland.widget.AutofitTextView
-                            android:id="@+id/broadcaster_reset_Btn_TV"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerInParent="true"
@@ -504,7 +567,6 @@
                 </RelativeLayout>
 
                 <TextView
-                    android:id="@+id/broadcaster_reset_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/broadcaster_resets_head_layout"
@@ -516,7 +578,6 @@
 
 
             <RelativeLayout
-                android:id="@+id/head_MemoryManager_permission"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
@@ -538,7 +599,6 @@
 
 
             <RelativeLayout
-                android:id="@+id/MemoryManager_auth_delete_permission"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -552,7 +612,6 @@
                     android:layout_height="wrap_content">
 
                     <me.grantland.widget.AutofitTextView
-                        android:id="@+id/MemoryManager_auth_delete_head"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
@@ -585,7 +644,6 @@
                 </RelativeLayout>
 
                 <TextView
-                    android:id="@+id/MemoryManager_auth_delete_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/MemoryManager_auth_delete_head_layout"
@@ -596,7 +654,6 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/head_sticker_generator_permission"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
@@ -610,14 +667,13 @@
                     android:paddingBottom="5dp"
                     android:gravity="center_vertical"
                     android:fontFamily="@font/googlesans_regular"
-                    android:text="Sticker Generator"
+                    android:text="Sticker Maker"
                     android:textColor="#000"
                     android:textSize="18sp" />
 
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/sticker_generator_reset"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -631,21 +687,21 @@
                     android:layout_height="wrap_content">
 
                     <me.grantland.widget.AutofitTextView
-                        android:id="@+id/sticker_generator_reset_head"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:layout_toStartOf="@id/sticker_generator_reset_Btn_RL"
+                        android:layout_toStartOf="@id/sticker_generator_reset_Btn_RL_ripple"
                         android:maxLines="1"
                         android:gravity="center_vertical"
                         android:fontFamily="@font/googlesans_regular"
-                        android:text="Reset Sticker generator data"
+                        android:text="Reset Sticker maker data"
                         android:textColor="#000"
                         android:textSize="18sp"
                         app:minTextSize="12sp"/>
 
                     <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/sticker_generator_reset_Btn_RL_ripple"
                         app:mrl_rippleOverlay="@bool/rippleOverlay"
                         app:mrl_rippleColor="@color/rippleColorForDarkSurface"
                         app:mrl_rippleHover="@bool/rippleHover"
@@ -657,14 +713,12 @@
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true">
                     <RelativeLayout
-                        android:id="@+id/sticker_generator_reset_Btn_RL"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:background="@drawable/red_rounded_btn"
                         android:onClick="resetStickerGeneratorFunctionality">
 
                         <me.grantland.widget.AutofitTextView
-                            android:id="@+id/sticker_generator_reset_Btn_TV"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerInParent="true"
@@ -683,7 +737,6 @@
                 </RelativeLayout>
 
                 <TextView
-                    android:id="@+id/sticker_generator_reset_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/sticker_generator_resets_head_layout"
@@ -695,7 +748,102 @@
 
 
             <RelativeLayout
-                android:id="@+id/head_factory_reset_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:background="#EFE6E6">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:gravity="center_vertical"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="Insta Downloader"
+                    android:textColor="#000"
+                    android:textSize="18sp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/instadownloader_resets_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/instadownloader_reset_Btn_RL_ripple"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Reset Insta Downloader data"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/instadownloader_reset_Btn_RL_ripple"
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForDarkSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/red_rounded_btn"
+                            android:onClick="resetInstaDownloaderFunctionality">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp"
+                                android:text="@string/reset_str"
+                                android:textColor="#FFFFFF"
+                                android:textSize="16sp"
+                                app:minTextSize="10sp"
+                                android:textStyle="bold" />
+
+                        </RelativeLayout>
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/instadownloader_resets_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/resetInstaDownloaderData" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
@@ -716,7 +864,79 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/factory_reset_reset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/crash_report_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/crash_report_Btn_RL_ripple"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Share Crash Report"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/crash_report_Btn_RL_ripple"
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/button_theme_bg"
+                            android:onClick="sendCrashReport">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp"
+                                android:text="@string/share_str"
+                                android:textColor="#008EB5"
+                                android:textSize="16sp"
+                                app:minTextSize="10sp"
+                                android:textStyle="bold" />
+
+                        </RelativeLayout>
+                    </com.balysv.materialripple.MaterialRippleLayout>
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/crash_report_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/share_error_desc_settings" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -730,7 +950,6 @@
                     android:layout_height="wrap_content">
 
                     <me.grantland.widget.AutofitTextView
-                        android:id="@+id/factory_reset_reset_head"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
@@ -748,7 +967,6 @@
                 </RelativeLayout>
 
                 <TextView
-                    android:id="@+id/factory_reset_reset_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/factory_reset_resets_head_layout"
@@ -772,7 +990,6 @@
                 android:layout_gravity="center_horizontal">
 
                 <RelativeLayout
-                    android:id="@+id/factory_reset_reset_Btn_RL"
                     android:layout_width="wrap_content"
                     android:layout_height="35dp"
                     android:background="@drawable/red_rounded_btn"
@@ -813,6 +1030,6 @@
 
         </LinearLayout>
 
-    </ScrollView>
+    </com.xw.repo.widget.BounceScrollView>
 
 </RelativeLayout>

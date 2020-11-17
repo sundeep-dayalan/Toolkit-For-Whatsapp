@@ -407,9 +407,14 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
                 PhotoEditor.outLineSize((float) getConvertedValue(i));
                 selectedTextOutlineSize = (float) getConvertedValue(i);
+                outline_width_size_TV.setText(String.valueOf(getConvertedValue(i)));
 
                 if (!String.valueOf(getConvertedValue(i)).equals("0.0"))
-                    outline_width_size_TV.setText(String.valueOf(getConvertedValue(i)));
+                {
+                    PhotoEditor.textView.setStrokeColor(selectedTextOutlineColorFromColorPalette);
+                }else{
+                    PhotoEditor.textView.setStrokeColor(PhotoEditor.textView.getCurrentTextColor());
+                }
 
             }
 
@@ -637,6 +642,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
     @Override
     public void onEditTextChangeListener(final View rootView, String text, int colorCode) {
+        text=text.trim();
         TextEditorDialogFragment textEditorDialogFragment =
                 TextEditorDialogFragment.show(this, text, colorCode);
         textEditorDialogFragment.setOnTextEditorListener(new TextEditorDialogFragment.TextEditor() {
@@ -644,6 +650,11 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             public void onDone(String inputText, int colorCode) {
                 final TextStyleBuilder styleBuilder = new TextStyleBuilder();
                 styleBuilder.withTextColor(colorCode);
+
+                //fix for cursive fonts
+
+                inputText="  "+inputText+"  ";
+                //fix for cursive fonts
 
                 mPhotoEditor.editText(rootView, inputText, styleBuilder);
                 // mTxtCurrentTool.setText(R.string.label_text);
@@ -1461,12 +1472,15 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 break;
             case TEXT:
                 mPhotoEditor.disableDrawingMode();
+                PhotoEditor.isAddNewText=true;
                 TextEditorDialogFragment textEditorDialogFragment = TextEditorDialogFragment.show(this);
                 textEditorDialogFragment.setOnTextEditorListener(new TextEditorDialogFragment.TextEditor() {
                     @Override
                     public void onDone(String inputText, int colorCode) {
                         final TextStyleBuilder styleBuilder = new TextStyleBuilder();
                         styleBuilder.withTextColor(colorCode);
+
+                        inputText="  "+inputText+"  ";
 
                         mPhotoEditor.addText(inputText, styleBuilder);
                         //  mTxtCurrentTool.setText(R.string.label_text);
