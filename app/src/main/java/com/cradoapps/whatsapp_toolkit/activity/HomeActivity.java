@@ -165,9 +165,9 @@ public class HomeActivity extends AppCompatActivity
 
         updateLayoutReferences();
 
-       //if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
+       if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
             new AppNotice(this).askRating();
-       // }
+        }
 
         try {
             updatedStoriesSection();
