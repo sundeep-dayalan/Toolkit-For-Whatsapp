@@ -89,7 +89,7 @@
                 android:text="VIDEO TRIMMER"
                 android:textColor="#000000"
                 android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
             />
 
 
@@ -108,7 +108,7 @@
             android:paddingBottom="5dp"
             android:background="@drawable/gray_rounded_button"
             android:orientation="horizontal"
-            android:visibility="gone">
+            android:visibility="visible">
 
             <com.balysv.materialripple.MaterialRippleLayout
                 app:mrl_rippleOverlay="@bool/rippleOverlay"
@@ -235,7 +235,7 @@
             android:layout_marginBottom="50dp"
             android:background="@drawable/blue_rounded_button"
             android:gravity="center"
-          >
+            >
             <TextView
                 android:id="@+id/uploadVideo"
                 android:layout_width="wrap_content"
@@ -343,16 +343,25 @@
                     android:background="@drawable/trim_pause"
                     android:onClick="playOrPause" />
 
+                <com.jaygoo.widget.RangeSeekBar
+                    android:id="@+id/newRange"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+
+                    android:layout_marginEnd="20dp"
+                    android:layout_below="@id/play_pause"/>
+
                 <org.florescu.android.rangeseekbar.RangeSeekBar
                     android:id="@+id/rangeSeekBar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/play_pause"
+                    android:layout_below="@+id/newRange"
                     android:layout_gravity="end"
                     android:layout_marginLeft="10dp"
                     android:layout_marginTop="-20dp"
                     android:layout_marginRight="10dp"
-                    android:visibility="visible"
+                    android:visibility="gone"
                     app:internalPadding="10dp"
                     app:showLabels="true"
                     rsb:activeColor="#0022FB"
