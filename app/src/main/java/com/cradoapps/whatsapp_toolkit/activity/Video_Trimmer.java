@@ -49,14 +49,11 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.VideoView;
-
-import org.florescu.android.rangeseekbar.RangeSeekBar;
 
 import android.os.Handler;
 
@@ -67,8 +64,8 @@ import android.os.Environment;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import android.provider.DocumentsContract;
 
@@ -79,20 +76,24 @@ import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.whatsapp_toolkit.Utils.FileOperations;
 import com.cradoapps.whatsapp_toolkit.Utils.RecentGalleryRefresher;
+import com.jaygoo.widget.OnRangeChangedListener;
 import com.wang.avi.AVLoadingIndicatorView;
-
 import me.grantland.widget.AutofitTextView;
 
 public class Video_Trimmer extends AppCompatActivity {
 
     private static final int REQUEST_TAKE_GALLERY_VIDEO = 100;
     private VideoView videoView;
-    private RangeSeekBar rangeSeekBar;
+    boolean isVideoRunning;
+    //private RangeSeekBar rangeSeekBar;
+    com.jaygoo.widget.RangeSeekBar newRange;
+    int seekBarSelectedLeftProgress=0;
+    int seekBarSelectedRightProgress=0;
     private int stopPosition;
     private Uri selectedVideoUri;
     private TextView tvLeft, tvRight;
     ConstraintLayout introLayout;
-    private int duration;
+    private int selectedVideoMaxDuration;
     private Runnable r;
     private int choice = 0;
     //    private ScrollView mainlayout;
@@ -116,7 +117,7 @@ public class Video_Trimmer extends AppCompatActivity {
     Boolean Edit_Mode = false;
     AVLoadingIndicatorView avi;
     String EditingVideoName = null;
-    LinearLayout editLayout;
+    RelativeLayout edit_Layout_root;
     TextView videoName_TV;
     EditText VideoName_ET;
     ImageView edit_icon;
@@ -146,6 +147,7 @@ public class Video_Trimmer extends AppCompatActivity {
     CheckBox isAudioRequired_CKBOX, isVideoRequired_CKBOX, isVideoSplitRequired_CKBOX;
     TextView audioSettingsHead, videoSettingsHead, trimSettingsHead;
     Spinner splitDurationSpinner;
+    Spinner splitAndTrimShortcutSpinner;
 
     int selectedVideoDuration = 300001;
 
@@ -163,6 +165,8 @@ public class Video_Trimmer extends AppCompatActivity {
 
     MaterialRippleLayout uploadVideoRipple;
 
+    int timerCount=0;
+    Timer timerForVideoViewCutOff;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -175,10 +179,11 @@ public class Video_Trimmer extends AppCompatActivity {
         uploadVideoRipple=findViewById(R.id.uploadVideoRipple);
         cutVideo = (TextView) findViewById(R.id.cropVideo);
 
-        tvLeft = (TextView) findViewById(R.id.tvLeft);
-        tvRight = (TextView) findViewById(R.id.tvRight);
-        videoView = (VideoView) findViewById(R.id.videoView);
-        rangeSeekBar = (RangeSeekBar) findViewById(R.id.rangeSeekBar);
+        tvLeft =   findViewById(R.id.tvLeft);
+        tvRight =   findViewById(R.id.tvRight);
+        videoView =   findViewById(R.id.videoView);
+        //rangeSeekBar = (RangeSeekBar) findViewById(R.id.rangeSeekBar);
+        newRange=findViewById(R.id.newRange);
 //        mainlayout = (ScrollView) findViewById(R.id.mainlayout);
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("Hang tight! This may take a while");
@@ -195,7 +200,7 @@ public class Video_Trimmer extends AppCompatActivity {
         avi = findViewById(R.id.avi);
         avi.show();
 
-        editLayout = findViewById(R.id.edit_Layout);
+        edit_Layout_root = findViewById(R.id.edit_Layout_root);
         videoName_TV = findViewById(R.id.videoName_TV);
         VideoName_ET = findViewById(R.id.videoName_ET);
         edit_icon = findViewById(R.id.edit_icon);
@@ -218,7 +223,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
         progressBarLayout = findViewById(R.id.progressBarLayout);
 
-        editLayout.setVisibility(View.GONE);
+        edit_Layout_root.setVisibility(View.GONE);
         player_control.setVisibility(View.GONE);
         player.setVisibility(View.GONE);
 
@@ -249,12 +254,15 @@ public class Video_Trimmer extends AppCompatActivity {
         trimSettingsHead.setTypeface(customFont_M);
 
         splitDurationSpinner = findViewById(R.id.splitDurationSpinner);
+        splitAndTrimShortcutSpinner=findViewById(R.id.splitAndTrimShortcutSpinner);
 
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(Video_Trimmer.this,
                 android.R.layout.simple_spinner_item, videoSplitDurations);
 
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         splitDurationSpinner.setAdapter(adapter);
+        splitAndTrimShortcutSpinner.setAdapter(adapter);
+
         splitDurationSpinner.setVisibility(View.GONE);
         spinnerListener();
 
@@ -288,6 +296,11 @@ public class Video_Trimmer extends AppCompatActivity {
             }
         });
 
+      //  videoViewPlayDurationListener();
+
+        timerToStopVideoAtSelectedEndDuration();
+
+
 //        cutVideo.setOnClickListener(new View.OnClickListener() {
 //            @Override
 //            public void onClick(View v) {
@@ -303,6 +316,67 @@ public class Video_Trimmer extends AppCompatActivity {
 
 
     }
+
+    private void timerToStopVideoAtSelectedEndDuration() {
+
+
+        timerForVideoViewCutOff = new Timer();
+        timerForVideoViewCutOff.scheduleAtFixedRate(new TimerTask() {
+
+                                  @Override
+                                  public void run() {
+                                     System.out.println("Video player Listening "+timerCount);
+                                     if(videoView.isPlaying()){
+                                         try {
+                                             System.out.println("Video player current duration "+videoView.getCurrentPosition()/1000);
+                                             System.out.println("Video player end duration "+seekBarSelectedRightProgress);
+
+                                             if( (videoView.getCurrentPosition()/1000) >= seekBarSelectedRightProgress){
+                                                 videoView.seekTo(seekBarSelectedLeftProgress*1000);
+                                             }
+                                         } catch (Exception e) {
+                                             CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                                             e.printStackTrace();
+                                         }
+
+                                     }
+                                      timerCount++;
+                                  }
+
+                              },
+                0,
+                1000);
+
+
+    }
+
+//    private void videoViewPlayDurationListener() {
+//
+//        videoView.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+//            public void onPrepared(MediaPlayer mp) {
+//                isVideoRunning = true;
+//                final int duration = videoView.getDuration();
+//
+//                new Thread(new Runnable() {
+//                    public void run() {
+//                        do{
+//                                    int time = (duration - videoView.getCurrentPosition())/1000;
+//                                    System.out.println("VIDEO VIEW PLAYING "+time);
+//
+//                            try {
+//                                Thread.sleep(500);
+//                            } catch (InterruptedException e) {
+//                                e.printStackTrace();
+//                            }
+//                            if(!isVideoRunning) break;
+//                        }
+//                        while(videoView.getCurrentPosition()<duration);
+//                    }
+//                }).start();
+//            }
+//        });
+//    }
+
 
     public void trim() {
 
@@ -435,6 +509,61 @@ public class Video_Trimmer extends AppCompatActivity {
 
             }
         });
+
+        splitAndTrimShortcutSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int position, long l) {
+                switch (position) {
+                    case 0:
+                        if (validateAndAssignTime(15000)) {
+                            spinnerSelectedPosition = position;
+                            splitAndTrim = true;
+                        } else {
+                            spinnerSelectedPosition = 0;
+                            splitAndTrim = false;
+                        }
+
+                        break;
+                    case 1:
+
+                        if (validateAndAssignTime(30000)) {
+                            spinnerSelectedPosition = position;
+                            splitAndTrim = true;
+                        } else {
+                            spinnerSelectedPosition = 0;
+                            splitAndTrim = false;
+                        }
+                        break;
+                    case 2:
+
+                        if (validateAndAssignTime(60000)) {
+                            spinnerSelectedPosition = position;
+                            splitAndTrim = true;
+                        } else {
+                            spinnerSelectedPosition = 0;
+                            splitAndTrim = false;
+                        }
+                        break;
+                    case 3:
+
+                        if (validateAndAssignTime(300000)) {
+                            spinnerSelectedPosition = position;
+                            splitAndTrim = true;
+                        } else {
+                            spinnerSelectedPosition = 0;
+                            splitAndTrim = false;
+                        }
+
+                        break;
+
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
     }
 
     private boolean validateAndAssignTime(int seconds) {
@@ -449,6 +578,7 @@ public class Video_Trimmer extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Uploaded video duration is less than your selection", Toast.LENGTH_LONG).show();
             videoSplitTime = 15000;
             splitDurationSpinner.setSelection(0);
+            splitAndTrimShortcutSpinner.setSelection(0);
             isValid = false;
         }
 
@@ -484,7 +614,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
         player_control.setVisibility(View.VISIBLE);
         player.setVisibility(View.VISIBLE);
-        editLayout.setVisibility(View.VISIBLE);
+        edit_Layout_root.setVisibility(View.VISIBLE);
 
         TranslateAnimation anim1 = new TranslateAnimation(0, 0, 2000, 0);
         anim1.setDuration(300);
@@ -525,11 +655,11 @@ public class Video_Trimmer extends AppCompatActivity {
 
         TranslateAnimation anim3 = new TranslateAnimation(0, 0, 0, 2000);
         anim3.setDuration(800);
-        editLayout.setAnimation(anim3);
+        edit_Layout_root.setAnimation(anim3);
 
         player_control.setVisibility(View.GONE);
         player.setVisibility(View.GONE);
-        editLayout.setVisibility(View.GONE);
+        edit_Layout_root.setVisibility(View.GONE);
 
         settings_layout.setVisibility(View.VISIBLE);
         TranslateAnimation anim4 = new TranslateAnimation(0, 0, 2000, 0);
@@ -541,6 +671,8 @@ public class Video_Trimmer extends AppCompatActivity {
 
     public void trim(View view) {
 
+        timerForVideoViewCutOff.cancel();
+
         ClickEffectBouncer.animate(getApplicationContext(),view);
         try {
             trim();
@@ -549,6 +681,11 @@ public class Video_Trimmer extends AppCompatActivity {
             e.printStackTrace();
         }
 
+    }
+
+    public void openShortCutSpinnerForSplitAndTrim(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
+        splitAndTrimShortcutSpinner.performClick();
     }
 
     private class CreateTmpFileAndProceed extends AsyncTask<String, String, Long> {
@@ -561,7 +698,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
                     videoView.stopPlayback();
                     progressBarLayout.setVisibility(View.VISIBLE);
-                    editLayout.setVisibility(View.GONE);
+                    edit_Layout_root.setVisibility(View.GONE);
                     introLayout.setVisibility(View.GONE);
                     uploadVideo.setVisibility(View.GONE);
                     cutVideo.setVisibility(View.GONE);
@@ -621,7 +758,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
                     videoView.stopPlayback();
                     progressBarLayout.setVisibility(View.VISIBLE);
-                    editLayout.setVisibility(View.GONE);
+                    edit_Layout_root.setVisibility(View.GONE);
                     introLayout.setVisibility(View.GONE);
                     uploadVideo.setVisibility(View.GONE);
                     cutVideo.setVisibility(View.GONE);
@@ -655,10 +792,16 @@ public class Video_Trimmer extends AppCompatActivity {
 
             if (splitAndTrim) {
 
-                cutVideoInLoop(rangeSeekBar.getSelectedMinValue().intValue() * 1000, rangeSeekBar.getSelectedMaxValue().intValue() * 1000);
+                System.out.println("TRIMMING STATUS\nMODE: splitAndTrim\nMIN: "+seekBarSelectedLeftProgress * 1000+"\nMAX: "+
+                        seekBarSelectedRightProgress* 1000);
+
+                cutVideoInLoop(  seekBarSelectedLeftProgress * 1000, seekBarSelectedRightProgress * 1000);
 
             } else {
-                executeCutVideoCommand(rangeSeekBar.getSelectedMinValue().intValue() * 1000, rangeSeekBar.getSelectedMaxValue().intValue() * 1000, 1);
+
+                System.out.println("TRIMMING STATUS\nMODE: full cut\nMIN: "+seekBarSelectedLeftProgress * 1000+"\nMAX: "+
+                        seekBarSelectedRightProgress * 1000);
+                executeCutVideoCommand( seekBarSelectedLeftProgress * 1000, seekBarSelectedRightProgress * 1000, 1);
             }
 
 
@@ -890,6 +1033,7 @@ public class Video_Trimmer extends AppCompatActivity {
         super.onResume();
         videoView.seekTo(stopPosition);
         videoView.start();
+
     }
 
     @Override
@@ -902,6 +1046,7 @@ public class Video_Trimmer extends AppCompatActivity {
                     selectedVideoUri = data.getData();
                     videoView.setVideoURI(selectedVideoUri);
                     videoView.start();
+
                     introLayout.setVisibility(View.GONE);
                     uploadVideo.setVisibility(View.GONE);
                     avi.hide();
@@ -909,7 +1054,7 @@ public class Video_Trimmer extends AppCompatActivity {
                     player_control.setVisibility(View.VISIBLE);
                     player.setVisibility(View.VISIBLE);
                     VideoStatus = true;
-                    editLayout.setVisibility(View.VISIBLE);
+                    edit_Layout_root.setVisibility(View.VISIBLE);
 
                     //header_text.setBackgroundResource(R.drawable.pick_head);
                     header_text.setText("EDIT");
@@ -945,7 +1090,9 @@ public class Video_Trimmer extends AppCompatActivity {
                         @Override
                         public void onPrepared(MediaPlayer mp) {
                             // TODO Auto-generated method stub
-                            duration = mp.getDuration() / 1000;
+                            selectedVideoMaxDuration = mp.getDuration() / 1000;
+                            seekBarSelectedRightProgress=selectedVideoMaxDuration;
+
                             tvLeft.setText("00:00:00");
 
                             selectedVideoDuration = mp.getDuration();
@@ -955,31 +1102,78 @@ public class Video_Trimmer extends AppCompatActivity {
 
                             tvRight.setText(getTime(mp.getDuration() / 1000));
                             mp.setLooping(true);
-                            rangeSeekBar.setRangeValues(0, duration);
-                            rangeSeekBar.setSelectedMinValue(0);
+                            //rangeSeekBar.setRangeValues(0, duration);
+
+                            newRange.setRange(0, selectedVideoMaxDuration);
+
+                            //rangeSeekBar.setSelectedMinValue(0);
+                            System.out.println("Total Video Duration: "+mp.getDuration());
+                            newRange.setValue(0, selectedVideoMaxDuration);
                             // Toast.makeText(getApplicationContext(),mp.getDuration()+"",Toast.LENGTH_LONG).show();
-                            rangeSeekBar.setSelectedMaxValue(mp.getDuration());
-                            rangeSeekBar.setEnabled(true);
+                            //rangeSeekBar.setSelectedMaxValue(mp.getDuration());
+                            //rangeSeekBar.setEnabled(true);
 
-                            rangeSeekBar.setOnRangeSeekBarChangeListener(new RangeSeekBar.OnRangeSeekBarChangeListener() {
+//                            rangeSeekBar.setOnRangeSeekBarChangeListener(new RangeSeekBar.OnRangeSeekBarChangeListener() {
+//
+//
+//                                @Override
+//                                public void onRangeSeekBarValuesChanged(RangeSeekBar bar, Object minValue, Object maxValue) {
+//
+//
+//                                    videoView.seekTo((int) minValue * 1000);
+//
+//                                    // selectedVideoDuration = selectedVideoDuration_Orginal-((int) bar.getSelectedMaxValue());
+//
+//                                    // selectedVideoDuration = selectedVideoDuration-((int) bar.getSelectedMinValue());
+//
+//                                    //System.out.println("Selected Duration: "+selectedVideoDuration);
+//
+//
+//                                    tvLeft.setText(getTime((int) bar.getSelectedMinValue()));
+//
+//                                    tvRight.setText(getTime((int) bar.getSelectedMaxValue()));
+//
+//                                }
+//                            });
 
+                            newRange.setOnRangeChangedListener(new OnRangeChangedListener() {
+                                @Override
+                                public void onRangeChanged(com.jaygoo.widget.RangeSeekBar view, float leftValue, float rightValue, boolean isFromUser) {
+                                    videoView.seekTo((int) leftValue * 1000);
+                                    tvLeft.setText(getTime((int) leftValue));
+
+                                    tvRight.setText(getTime((int) rightValue));
+
+
+                                    if(Math.round(leftValue) < 0){
+                                        seekBarSelectedLeftProgress=0;
+                                    }
+                                    else{
+                                        seekBarSelectedLeftProgress=Math.round(leftValue);
+                                    }
+
+                                    if(Math.round(rightValue) > selectedVideoMaxDuration){
+                                        seekBarSelectedRightProgress =selectedVideoMaxDuration;
+                                    }
+                                    else{
+                                        seekBarSelectedRightProgress=Math.round(rightValue);
+                                    }
+
+                                    System.out.println("LEFT PROGRESS: "+Math.round(leftValue));
+                                    System.out.println("RIGHT PROGRESS: "+Math.round(rightValue));
+//                                    System.out.println("MIN PROGRESS: "+newRange.getMinProgress());
+//                                    System.out.println("MAX PROGRESS: "+newRange.getMaxProgress());
+//                                    System.out.println("GET LEFT: "+newRange.getLineLeft());
+//                                    System.out.println("GET RIGHT: "+newRange.getLineRight());
+                                }
 
                                 @Override
-                                public void onRangeSeekBarValuesChanged(RangeSeekBar bar, Object minValue, Object maxValue) {
+                                public void onStartTrackingTouch(com.jaygoo.widget.RangeSeekBar view, boolean isLeft) {
 
+                                }
 
-                                    videoView.seekTo((int) minValue * 1000);
-
-                                    // selectedVideoDuration = selectedVideoDuration_Orginal-((int) bar.getSelectedMaxValue());
-
-                                    // selectedVideoDuration = selectedVideoDuration-((int) bar.getSelectedMinValue());
-
-                                    //System.out.println("Selected Duration: "+selectedVideoDuration);
-
-
-                                    tvLeft.setText(getTime((int) bar.getSelectedMinValue()));
-
-                                    tvRight.setText(getTime((int) bar.getSelectedMaxValue()));
+                                @Override
+                                public void onStopTrackingTouch(com.jaygoo.widget.RangeSeekBar view, boolean isLeft) {
 
                                 }
                             });
@@ -989,8 +1183,8 @@ public class Video_Trimmer extends AppCompatActivity {
                                 @Override
                                 public void run() {
 
-                                    if (videoView.getCurrentPosition() >= rangeSeekBar.getSelectedMaxValue().intValue() * 1000)
-                                        videoView.seekTo(rangeSeekBar.getSelectedMinValue().intValue() * 1000);
+                                    if (videoView.getCurrentPosition() >= Math.round(newRange.getMaxProgress()) * 1000)
+                                        videoView.seekTo(Math.round(newRange.getMinProgress()) * 1000);
                                     handler.postDelayed(r, 1000);
                                 }
                             }, 1000);
@@ -1482,6 +1676,7 @@ public class Video_Trimmer extends AppCompatActivity {
         } else {
             VideoStatus = true;
             videoView.start();
+
             play_pause.setBackground(getResources().getDrawable(R.drawable.trim_pause));
         }
 
@@ -1585,24 +1780,63 @@ public class Video_Trimmer extends AppCompatActivity {
 
     public void goBack(View view) {
 
+
+
         if (Edit_Mode) {
-            if (isSettingsOpened)
+            if (isSettingsOpened){
                 animateAndCloseSettings();
+            }
+            else{
 
-            isAudioRequired = true;
-            isVideoRequired = true;
-            splitAndTrim = false;
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
 
-            introLayout.setVisibility(View.VISIBLE);
-            uploadVideo.setVisibility(View.VISIBLE);
-            cutVideo.setVisibility(View.GONE);
-            player_control.setVisibility(View.GONE);
-            player.setVisibility(View.GONE);
-            editLayout.setVisibility(View.GONE);
-            //header_text.setBackgroundResource(R.drawable.home);
-            header_text.setText("VIDEO TRIMMER");
-            videoView.stopPlayback();
-            Edit_Mode = false;
+                builder.setTitle("Discard Changes");
+                builder.setMessage("Are you sure?");
+
+                builder.setPositiveButton("YES", new DialogInterface.OnClickListener() {
+
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+
+                        timerForVideoViewCutOff.cancel();
+
+                        isAudioRequired = true;
+                        isVideoRequired = true;
+                        splitAndTrim = false;
+
+                        introLayout.setVisibility(View.VISIBLE);
+                        uploadVideo.setVisibility(View.VISIBLE);
+                        cutVideo.setVisibility(View.GONE);
+                        player_control.setVisibility(View.GONE);
+                        player.setVisibility(View.GONE);
+                        edit_Layout_root.setVisibility(View.GONE);
+                        //header_text.setBackgroundResource(R.drawable.home);
+                        header_text.setText("VIDEO TRIMMER");
+                        videoView.stopPlayback();
+                        Edit_Mode = false;
+
+
+                    }
+                });
+
+                builder.setNegativeButton("NO", new DialogInterface.OnClickListener() {
+
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        // Do nothing
+                        dialog.dismiss();
+                    }
+                });
+
+                AlertDialog alert = builder.create();
+                alert.show();
+
+
+            }
+
+
+
         } else {
             Edit_Mode = false;
 
@@ -1615,23 +1849,57 @@ public class Video_Trimmer extends AppCompatActivity {
     @Override
     public void onBackPressed() {
         if (Edit_Mode) {
-            if (isSettingsOpened)
+            if (isSettingsOpened){
                 animateAndCloseSettings();
+            }
+            else{
 
-            isAudioRequired = true;
-            isVideoRequired = true;
-            splitAndTrim = false;
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
 
-            introLayout.setVisibility(View.VISIBLE);
-            uploadVideo.setVisibility(View.VISIBLE);
-            cutVideo.setVisibility(View.GONE);
-            player_control.setVisibility(View.GONE);
-            player.setVisibility(View.GONE);
-            editLayout.setVisibility(View.GONE);
-            //header_text.setBackgroundResource(R.drawable.home);
-            header_text.setText("VIDEO TRIMMER");
-            videoView.stopPlayback();
-            Edit_Mode = false;
+                builder.setTitle("Discard Changes");
+                builder.setMessage("Are you sure?");
+
+                builder.setPositiveButton("YES", new DialogInterface.OnClickListener() {
+
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+
+                        timerForVideoViewCutOff.cancel();
+
+                        isAudioRequired = true;
+                        isVideoRequired = true;
+                        splitAndTrim = false;
+
+                        introLayout.setVisibility(View.VISIBLE);
+                        uploadVideo.setVisibility(View.VISIBLE);
+                        cutVideo.setVisibility(View.GONE);
+                        player_control.setVisibility(View.GONE);
+                        player.setVisibility(View.GONE);
+                        edit_Layout_root.setVisibility(View.GONE);
+                        //header_text.setBackgroundResource(R.drawable.home);
+                        header_text.setText("VIDEO TRIMMER");
+                        videoView.stopPlayback();
+                        Edit_Mode = false;
+
+
+                    }
+                });
+
+                builder.setNegativeButton("NO", new DialogInterface.OnClickListener() {
+
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        // Do nothing
+                        dialog.dismiss();
+                    }
+                });
+
+                AlertDialog alert = builder.create();
+                alert.show();
+
+
+            }
 
         } else {
             Edit_Mode = false;
@@ -1653,7 +1921,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
         error_PopUp.setVisibility(View.VISIBLE);
 
-        editLayout.setVisibility(View.GONE);
+        edit_Layout_root.setVisibility(View.GONE);
 
         introLayout.setVisibility(View.GONE);
         uploadVideo.setVisibility(View.GONE);
