@@ -49,7 +49,6 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -118,7 +117,7 @@ public class Video_Trimmer extends AppCompatActivity {
     Boolean Edit_Mode = false;
     AVLoadingIndicatorView avi;
     String EditingVideoName = null;
-    LinearLayout editLayout;
+    RelativeLayout edit_Layout_root;
     TextView videoName_TV;
     EditText VideoName_ET;
     ImageView edit_icon;
@@ -148,6 +147,7 @@ public class Video_Trimmer extends AppCompatActivity {
     CheckBox isAudioRequired_CKBOX, isVideoRequired_CKBOX, isVideoSplitRequired_CKBOX;
     TextView audioSettingsHead, videoSettingsHead, trimSettingsHead;
     Spinner splitDurationSpinner;
+    Spinner splitAndTrimShortcutSpinner;
 
     int selectedVideoDuration = 300001;
 
@@ -200,7 +200,7 @@ public class Video_Trimmer extends AppCompatActivity {
         avi = findViewById(R.id.avi);
         avi.show();
 
-        editLayout = findViewById(R.id.edit_Layout);
+        edit_Layout_root = findViewById(R.id.edit_Layout_root);
         videoName_TV = findViewById(R.id.videoName_TV);
         VideoName_ET = findViewById(R.id.videoName_ET);
         edit_icon = findViewById(R.id.edit_icon);
@@ -223,7 +223,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
         progressBarLayout = findViewById(R.id.progressBarLayout);
 
-        editLayout.setVisibility(View.GONE);
+        edit_Layout_root.setVisibility(View.GONE);
         player_control.setVisibility(View.GONE);
         player.setVisibility(View.GONE);
 
@@ -254,12 +254,15 @@ public class Video_Trimmer extends AppCompatActivity {
         trimSettingsHead.setTypeface(customFont_M);
 
         splitDurationSpinner = findViewById(R.id.splitDurationSpinner);
+        splitAndTrimShortcutSpinner=findViewById(R.id.splitAndTrimShortcutSpinner);
 
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(Video_Trimmer.this,
                 android.R.layout.simple_spinner_item, videoSplitDurations);
 
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         splitDurationSpinner.setAdapter(adapter);
+        splitAndTrimShortcutSpinner.setAdapter(adapter);
+
         splitDurationSpinner.setVisibility(View.GONE);
         spinnerListener();
 
@@ -506,6 +509,61 @@ public class Video_Trimmer extends AppCompatActivity {
 
             }
         });
+
+        splitAndTrimShortcutSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int position, long l) {
+                switch (position) {
+                    case 0:
+                        if (validateAndAssignTime(15000)) {
+                            spinnerSelectedPosition = position;
+                            splitAndTrim = true;
+                        } else {
+                            spinnerSelectedPosition = 0;
+                            splitAndTrim = false;
+                        }
+
+                        break;
+                    case 1:
+
+                        if (validateAndAssignTime(30000)) {
+                            spinnerSelectedPosition = position;
+                            splitAndTrim = true;
+                        } else {
+                            spinnerSelectedPosition = 0;
+                            splitAndTrim = false;
+                        }
+                        break;
+                    case 2:
+
+                        if (validateAndAssignTime(60000)) {
+                            spinnerSelectedPosition = position;
+                            splitAndTrim = true;
+                        } else {
+                            spinnerSelectedPosition = 0;
+                            splitAndTrim = false;
+                        }
+                        break;
+                    case 3:
+
+                        if (validateAndAssignTime(300000)) {
+                            spinnerSelectedPosition = position;
+                            splitAndTrim = true;
+                        } else {
+                            spinnerSelectedPosition = 0;
+                            splitAndTrim = false;
+                        }
+
+                        break;
+
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
     }
 
     private boolean validateAndAssignTime(int seconds) {
@@ -520,6 +578,7 @@ public class Video_Trimmer extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Uploaded video duration is less than your selection", Toast.LENGTH_LONG).show();
             videoSplitTime = 15000;
             splitDurationSpinner.setSelection(0);
+            splitAndTrimShortcutSpinner.setSelection(0);
             isValid = false;
         }
 
@@ -555,7 +614,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
         player_control.setVisibility(View.VISIBLE);
         player.setVisibility(View.VISIBLE);
-        editLayout.setVisibility(View.VISIBLE);
+        edit_Layout_root.setVisibility(View.VISIBLE);
 
         TranslateAnimation anim1 = new TranslateAnimation(0, 0, 2000, 0);
         anim1.setDuration(300);
@@ -596,11 +655,11 @@ public class Video_Trimmer extends AppCompatActivity {
 
         TranslateAnimation anim3 = new TranslateAnimation(0, 0, 0, 2000);
         anim3.setDuration(800);
-        editLayout.setAnimation(anim3);
+        edit_Layout_root.setAnimation(anim3);
 
         player_control.setVisibility(View.GONE);
         player.setVisibility(View.GONE);
-        editLayout.setVisibility(View.GONE);
+        edit_Layout_root.setVisibility(View.GONE);
 
         settings_layout.setVisibility(View.VISIBLE);
         TranslateAnimation anim4 = new TranslateAnimation(0, 0, 2000, 0);
@@ -624,6 +683,11 @@ public class Video_Trimmer extends AppCompatActivity {
 
     }
 
+    public void openShortCutSpinnerForSplitAndTrim(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(),view);
+        splitAndTrimShortcutSpinner.performClick();
+    }
+
     private class CreateTmpFileAndProceed extends AsyncTask<String, String, Long> {
         @Override
         protected void onPreExecute() {
@@ -634,7 +698,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
                     videoView.stopPlayback();
                     progressBarLayout.setVisibility(View.VISIBLE);
-                    editLayout.setVisibility(View.GONE);
+                    edit_Layout_root.setVisibility(View.GONE);
                     introLayout.setVisibility(View.GONE);
                     uploadVideo.setVisibility(View.GONE);
                     cutVideo.setVisibility(View.GONE);
@@ -694,7 +758,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
                     videoView.stopPlayback();
                     progressBarLayout.setVisibility(View.VISIBLE);
-                    editLayout.setVisibility(View.GONE);
+                    edit_Layout_root.setVisibility(View.GONE);
                     introLayout.setVisibility(View.GONE);
                     uploadVideo.setVisibility(View.GONE);
                     cutVideo.setVisibility(View.GONE);
@@ -990,7 +1054,7 @@ public class Video_Trimmer extends AppCompatActivity {
                     player_control.setVisibility(View.VISIBLE);
                     player.setVisibility(View.VISIBLE);
                     VideoStatus = true;
-                    editLayout.setVisibility(View.VISIBLE);
+                    edit_Layout_root.setVisibility(View.VISIBLE);
 
                     //header_text.setBackgroundResource(R.drawable.pick_head);
                     header_text.setText("EDIT");
@@ -1716,6 +1780,8 @@ public class Video_Trimmer extends AppCompatActivity {
 
     public void goBack(View view) {
 
+
+
         if (Edit_Mode) {
             if (isSettingsOpened){
                 animateAndCloseSettings();
@@ -1732,6 +1798,8 @@ public class Video_Trimmer extends AppCompatActivity {
                     public void onClick(DialogInterface dialog, int which) {
                         dialog.dismiss();
 
+                        timerForVideoViewCutOff.cancel();
+
                         isAudioRequired = true;
                         isVideoRequired = true;
                         splitAndTrim = false;
@@ -1741,7 +1809,7 @@ public class Video_Trimmer extends AppCompatActivity {
                         cutVideo.setVisibility(View.GONE);
                         player_control.setVisibility(View.GONE);
                         player.setVisibility(View.GONE);
-                        editLayout.setVisibility(View.GONE);
+                        edit_Layout_root.setVisibility(View.GONE);
                         //header_text.setBackgroundResource(R.drawable.home);
                         header_text.setText("VIDEO TRIMMER");
                         videoView.stopPlayback();
@@ -1781,23 +1849,57 @@ public class Video_Trimmer extends AppCompatActivity {
     @Override
     public void onBackPressed() {
         if (Edit_Mode) {
-            if (isSettingsOpened)
+            if (isSettingsOpened){
                 animateAndCloseSettings();
+            }
+            else{
 
-            isAudioRequired = true;
-            isVideoRequired = true;
-            splitAndTrim = false;
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
 
-            introLayout.setVisibility(View.VISIBLE);
-            uploadVideo.setVisibility(View.VISIBLE);
-            cutVideo.setVisibility(View.GONE);
-            player_control.setVisibility(View.GONE);
-            player.setVisibility(View.GONE);
-            editLayout.setVisibility(View.GONE);
-            //header_text.setBackgroundResource(R.drawable.home);
-            header_text.setText("VIDEO TRIMMER");
-            videoView.stopPlayback();
-            Edit_Mode = false;
+                builder.setTitle("Discard Changes");
+                builder.setMessage("Are you sure?");
+
+                builder.setPositiveButton("YES", new DialogInterface.OnClickListener() {
+
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+
+                        timerForVideoViewCutOff.cancel();
+
+                        isAudioRequired = true;
+                        isVideoRequired = true;
+                        splitAndTrim = false;
+
+                        introLayout.setVisibility(View.VISIBLE);
+                        uploadVideo.setVisibility(View.VISIBLE);
+                        cutVideo.setVisibility(View.GONE);
+                        player_control.setVisibility(View.GONE);
+                        player.setVisibility(View.GONE);
+                        edit_Layout_root.setVisibility(View.GONE);
+                        //header_text.setBackgroundResource(R.drawable.home);
+                        header_text.setText("VIDEO TRIMMER");
+                        videoView.stopPlayback();
+                        Edit_Mode = false;
+
+
+                    }
+                });
+
+                builder.setNegativeButton("NO", new DialogInterface.OnClickListener() {
+
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        // Do nothing
+                        dialog.dismiss();
+                    }
+                });
+
+                AlertDialog alert = builder.create();
+                alert.show();
+
+
+            }
 
         } else {
             Edit_Mode = false;
@@ -1819,7 +1921,7 @@ public class Video_Trimmer extends AppCompatActivity {
 
         error_PopUp.setVisibility(View.VISIBLE);
 
-        editLayout.setVisibility(View.GONE);
+        edit_Layout_root.setVisibility(View.GONE);
 
         introLayout.setVisibility(View.GONE);
         uploadVideo.setVisibility(View.GONE);
