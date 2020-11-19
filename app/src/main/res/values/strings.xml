@@ -725,12 +725,43 @@
 
 <!--    App Introduction-->
     <string name="stickerMakerAppIntroDescription">
-        Design amazing stickers for WhatsApp using Sticker Maker.
+        Design amazing stickers for WhatsApp using Sticker Maker.\n
         Creating your own stickers is easy here\n
         1. Select an image\n
         2. Remove Background\n
         3. Add decorations or text\n
         4. Save and add it to WhatsApp.
+    </string>
+
+    <string name="broadcasterAppIntroDescription">
+        A powerful tool for social media &amp; digital marketing to share daily ads. Organize media
+        files and WhatsApp contacts/groups to share multiple media files simultaneously without any hassle\n
+        1. Super share helps you to share multiple media files along with captions\n
+        2. Quick access to WhatsApp contacts and groups
+    </string>
+
+    <string name="memoryManagerAppIntroDescription">
+        Manages the memory used by Whatsapp media files. Displays the real-time storage consumed by WhatsApp.
+        Enables you to clean your WhatsApp media files at once if your phone runs out of memory
+    </string>
+
+    <string name="dpEditorAppIntroDescription">
+        Generate an attractive and fully customizable DP for
+        WhatsApp using stylish frames and square tools with minimal efforts
+    </string>
+
+    <string name="instaDownloaderAppIntroDescription">
+        Download your Instagram photos, videos, stories, reels,
+        and HD IGTV videos directly to your phone and instantly share them on WhatsApp
+    </string>
+
+    <string name="videoTrimmerAppIntroDescription">
+        Trim your long videos into 30-second clips and share them in WhatsApp status\n
+        •Extract audio from video\n
+        •Remove audio for videos\n
+        •Trim videos\n
+        •Split videos for multiple durations
+
     </string>
 <!--    App Introduction-->
 

@@ -21,6 +21,7 @@ import com.cradoapps.whatsapp_toolkit.Utils.Constants;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.whatsapp_toolkit.Utils.FileUtils;
+import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
 import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 import io.supercharge.shimmerlayout.ShimmerLayout;
@@ -75,8 +76,18 @@ public class Splash extends AppCompatActivity {
                         if (ContextCompat.checkSelfPermission(Splash.this,
                                 Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
 
-                            Intent i = new Intent(getApplicationContext(), Get_Permission.class);
-                            startActivity(i);
+                            Boolean isAppIntroductionDisplayed=SharedPrefs.
+                                    getBooleanPreference(getApplicationContext(),"isAppIntroductionDisplayed");
+
+                            if(Boolean.TRUE.equals(isAppIntroductionDisplayed)){
+                                Intent i = new Intent(getApplicationContext(), Get_Permission.class);
+                                startActivity(i);
+                            }
+                            else{
+                                Intent i = new Intent(getApplicationContext(), AppIntroduction.class);
+                                startActivity(i);
+                            }
+
 
                         } else {
 
