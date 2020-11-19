@@ -1,5 +1,6 @@
 package com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -101,6 +102,7 @@ public class Create_New_Sticker_MODAL_FRAGMENT extends BottomSheetDialogFragment
 
         btnCreate = v.findViewById(R.id.btn_create);
         btnCreate.setOnClickListener(new View.OnClickListener() {
+            @SuppressLint("IntentReset")
             @Override
             public void onClick(View v) {
                 //  startActivity(new Intent(getActivity(),YourActivity.class));

@@ -66,32 +66,6 @@ public class PowerSaverHelper_Doze {
         return pm.isIgnoringBatteryOptimizations(packageName) ? WhiteListedInBatteryOptimizations.WHITE_LISTED : WhiteListedInBatteryOptimizations.NOT_WHITE_LISTED;
     }
 
-    @TargetApi(Build.VERSION_CODES.M)
-    @RequiresPermission(Manifest.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-    @Nullable
-    public static Intent prepareIntentForWhiteListingOfBatteryOptimization(@NonNull Context context, @NonNull String packageName, boolean alsoWhenWhiteListed) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP)
-            return null;
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS) == PackageManager.PERMISSION_DENIED)
-            return null;
-        final WhiteListedInBatteryOptimizations appIsWhiteListedFromPowerSave = getIfAppIsWhiteListedFromBatteryOptimizations(context, packageName);
-        Intent intent = null;
-        switch (appIsWhiteListedFromPowerSave) {
-            case WHITE_LISTED:
-                if (alsoWhenWhiteListed)
-                    intent = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
-                break;
-            case NOT_WHITE_LISTED:
-                intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).setData(Uri.parse("package:" + packageName));
-                break;
-            case ERROR_GETTING_STATE:
-            case UNKNOWN_TOO_OLD_ANDROID_API_FOR_CHECKING:
-            case IRRELEVANT_OLD_ANDROID_API:
-            default:
-                break;
-        }
-        return intent;
-    }
 
     /**
      * registers a receiver to listen to power-save events. returns true iff succeeded to register the broadcastReceiver.

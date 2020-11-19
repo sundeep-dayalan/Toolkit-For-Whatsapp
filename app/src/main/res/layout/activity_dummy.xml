@@ -81,15 +81,6 @@
 
     </DatePicker>
 
-    <Button
-        android:onClick="getDozePermission"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="get battery opt permission"
-        app:layout_constraintBottom_toTopOf="@+id/button"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView10" />
 
     <Button
         android:id="@+id/button3"

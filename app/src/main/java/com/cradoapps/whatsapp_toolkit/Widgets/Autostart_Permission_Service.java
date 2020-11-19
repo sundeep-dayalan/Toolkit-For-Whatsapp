@@ -2,6 +2,7 @@ package com.cradoapps.whatsapp_toolkit.Widgets;
 
 import androidx.annotation.Nullable;
 
+import android.annotation.SuppressLint;
 import android.app.Service;
 import android.content.Intent;
 import android.graphics.PixelFormat;
@@ -39,6 +40,7 @@ public class Autostart_Permission_Service extends Service {
     }
 
 
+    @SuppressLint("InflateParams")
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         super.onCreate();

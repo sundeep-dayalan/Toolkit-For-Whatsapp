@@ -166,6 +166,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     Bitmap compressedImageBitmap;
 
 
+    @SuppressLint("CutPasteId")
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -1769,6 +1770,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         startActivityForResult(Intent.createChooser(intent, "Select Picture"), PICK_REQUEST);
     }
 
+    @SuppressLint("IntentReset")
     public void addImageLayer(View view) {
 
         ClickEffectBouncer.animate(getApplicationContext(),view);

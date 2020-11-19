@@ -291,9 +291,8 @@
             <RelativeLayout
                 android:onClick="clearFocusEditText"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_below="@id/header"
-                android:layout_marginLeft="20dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
                 android:background="#FFF">
 
 

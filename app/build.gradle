@@ -50,8 +50,8 @@ android {
 
     lintOptions {
 
-
-        checkReleaseBuilds true
+//        quiet false
+        checkReleaseBuilds false
         abortOnError false
         //gradlew lint  - to run lint
 

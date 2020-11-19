@@ -38,7 +38,6 @@
         android:layout_above="@+id/textCustomizer"
         android:layout_below="@+id/add_text_done_tv"
         android:background="@null"
-        android:focusedByDefault="true"
         android:focusable="true"
         android:focusableInTouchMode="true"
         android:gravity="center"

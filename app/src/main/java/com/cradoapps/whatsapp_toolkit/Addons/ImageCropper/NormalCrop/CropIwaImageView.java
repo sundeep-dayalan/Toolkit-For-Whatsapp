@@ -19,12 +19,9 @@ import com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.NormalCrop.util.Matrix
 import com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.NormalCrop.util.MatrixUtils;
 import com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.NormalCrop.util.TensionInterpolator;
 
-/**
- * @author Yaroslav Polyakov https://github.com/polyak01
- * 03.02.2017.
- */
+ 
 @SuppressLint("ViewConstructor")
-class CropIwaImageView extends ImageView implements OnNewBoundsListener, ConfigChangeListener {
+class CropIwaImageView extends androidx.appcompat.widget.AppCompatImageView implements OnNewBoundsListener, ConfigChangeListener {
 
     private Matrix imageMatrix;
     private MatrixUtils matrixUtils;

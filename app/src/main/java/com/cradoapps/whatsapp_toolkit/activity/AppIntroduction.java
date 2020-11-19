@@ -45,7 +45,7 @@ public class AppIntroduction extends AppIntro {
                 "Sticker Maker",
                 getApplicationContext().getString(R.string.stickerMakerAppIntroDescription),
                 R.drawable.sticker_logo_black ,
-                R.color.black ,
+                R.color.black , // getResources().getDimension(resource)
                 R.color.white,
                 R.color.white,
                 R.font.googlesans_regular,
