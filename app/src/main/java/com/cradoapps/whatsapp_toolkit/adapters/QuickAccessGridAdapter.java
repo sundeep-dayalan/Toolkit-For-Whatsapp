@@ -1,5 +1,6 @@
 package com.cradoapps.whatsapp_toolkit.adapters;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.net.Uri;
 import android.view.LayoutInflater;
@@ -49,6 +50,7 @@ public class QuickAccessGridAdapter extends BaseAdapter {
     }
 
     // 5
+    @SuppressLint("InflateParams")
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
 

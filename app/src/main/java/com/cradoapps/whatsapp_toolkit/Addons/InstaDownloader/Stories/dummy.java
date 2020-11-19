@@ -43,7 +43,6 @@ import com.google.gson.Gson;
 import com.snatik.storage.Storage;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.localpojo.DrawerMenuPojo;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
-import com.cradoapps.whatsapp_toolkit.Addons.dummy_NotificationPublisher;
 import com.cradoapps.whatsapp_toolkit.Encryption.CradoFileEncryption;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
@@ -91,7 +90,6 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     private final static String default_notification_channel_id = "default";
     Button btnDate;
     final Calendar myCalendar = Calendar.getInstance();
-    private static final int IGNORE_BATTERY_OPTIMIZATION_REQUEST = 1002;
 
 
     PendingIntent pendingIntent;
@@ -99,7 +97,6 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     Intent alarmIntent;
 
     String negativeButtonText = "Use account password";
-
 
     Storage storage;
 
@@ -229,20 +226,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         }
     }
 
-    private void askIgnoreOptimization() {
-        Toast.makeText(getApplicationContext(), "Asking", Toast.LENGTH_LONG).show();
 
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-
-            Toast.makeText(getApplicationContext(), "Enterted", Toast.LENGTH_LONG).show();
-
-            Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
-            intent.setData(Uri.parse("package:" + getPackageName()));
-            startActivityForResult(intent, IGNORE_BATTERY_OPTIMIZATION_REQUEST);
-        } else {
-            Toast.makeText(getApplicationContext(), "Moving", Toast.LENGTH_LONG).show();
-        }
-    }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_START)
     public void onEnterForeground() {
@@ -351,18 +335,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
 
     }
 
-    public void getDozePermission(View view) {
-        Intent intent = new Intent();
-        String packageName = context.getPackageName();
-        PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
-        if (pm.isIgnoringBatteryOptimizations(packageName))
-            intent.setAction(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
-        else {
-            intent.setAction(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
-            intent.setData(Uri.parse("package:" + packageName));
-        }
-        context.startActivity(intent);
-    }
+
 
     public void getAllSharedPref(View view) {
         System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
@@ -456,7 +429,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     private void AutoUpdateDataInBackground() {
         // Retrieve a PendingIntent that will perform a dbroadcast
 
-        alarmIntent = new Intent(dummy.this, dummy_NotificationPublisher.class);
+        alarmIntent = null;
         pendingIntent = PendingIntent.getBroadcast(dummy.this, 0, alarmIntent, 0);
         alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
 
@@ -482,15 +455,7 @@ public class dummy extends BaseActivity implements LifecycleObserver {
     }
 
 
-    private void scheduleNotification(Notification notification, long delay) {
-        Intent notificationIntent = new Intent(this, dummy_NotificationPublisher.class);
-        notificationIntent.putExtra(dummy_NotificationPublisher.NOTIFICATION_ID, 1);
-        notificationIntent.putExtra(dummy_NotificationPublisher.NOTIFICATION, notification);
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
-        AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-        assert alarmManager != null;
-        alarmManager.set(AlarmManager.ELAPSED_REALTIME_WAKEUP, delay, pendingIntent);
-    }
+
 
     private Notification getNotification(String content) {
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, default_notification_channel_id);
@@ -502,26 +467,6 @@ public class dummy extends BaseActivity implements LifecycleObserver {
         return builder.build();
     }
 
-    DatePickerDialog.OnDateSetListener date = new DatePickerDialog.OnDateSetListener() {
-        @Override
-        public void onDateSet(DatePicker view, int year, int monthOfYear, int dayOfMonth) {
-            myCalendar.set(Calendar.YEAR, year);
-            myCalendar.set(Calendar.MONTH, monthOfYear);
-            myCalendar.set(Calendar.DAY_OF_MONTH, dayOfMonth);
-            updateLabel();
-        }
-    };
-
-
-    private void updateLabel() {
-        String myFormat = "dd/MM/yy"; //In which you need put here
-        SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.getDefault());
-        Date date = myCalendar.getTime();
-        btnDate.setText(sdf.format(date));
-
-        Toast.makeText(getApplicationContext(), "Set for " + sdf.format(date), Toast.LENGTH_LONG).show();
-        scheduleNotification(getNotification(btnDate.getText().toString()), 5000);
-    }
 
 
     private class populateForm extends AsyncTask<String, String, Long> {

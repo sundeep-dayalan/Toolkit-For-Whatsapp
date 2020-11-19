@@ -8,6 +8,7 @@
 
 package com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
@@ -474,6 +475,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         }
     }
 
+    @SuppressLint("IntentReset")
     public void addNewSticker(View view) throws IOException, JSONException {
 
         ClickEffectBouncer.animate(getApplicationContext(),view);

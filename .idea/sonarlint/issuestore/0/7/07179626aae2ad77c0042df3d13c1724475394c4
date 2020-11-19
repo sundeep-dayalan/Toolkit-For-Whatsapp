@@ -1,0 +1,23 @@
+
+E
+java:S3740'"/Provide the parametrized type for this generic.(ñ¦—†
+>
+java:S1604'"(Make this anonymous inner class a lambda(ñ¦—†
+J
+java:S1066>"/Merge this if statement with the enclosing one.(ñÙÓîúÿÿÿÿ
+†
+java:S1319t"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ËÆÕ
+†
+java:S1319}"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ş€øÆ
+†
+java:S1319y"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Äİ­ƒ
+m
+java:S3776"RRefactor this method to reduce its Cognitive Complexity from 21 to the 15 allowed.(ŠŞÏ’úÿÿÿÿ
+†
+java:S1319o"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(æ´Õ
+J
+java:S1066b"/Merge this if statement with the enclosing one.(¾°ôªøÿÿÿÿ
+O
+java:S1118":Add a private constructor to hide the implicit public one.(ÎÓƒd
+m
+java:S3776K"RRefactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.(ö“’İÿÿÿÿÿ

@@ -16,7 +16,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.NormalCrop.image.CropIwaResultReceiver;
-import com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.NormalCrop.sample.adapter.CropGalleryAdapter;
 import com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.NormalCrop.sample.util.Permissions;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
@@ -27,7 +26,6 @@ public class CropGalleryActivity extends AppCompatActivity implements CropIwaRes
     private static final String TAG_CONFIRM_DELETE_IMAGE = "confirm_delete";
 
     private CropIwaResultReceiver cropResultReceiver;
-    private CropGalleryAdapter cropGalleryAdapter;
 
     private static final int REQUEST_CHOOSE_PHOTO = 1101;
     private static final int REQUEST_STORAGE_PERMISSION = 9;
@@ -102,7 +100,7 @@ public class CropGalleryActivity extends AppCompatActivity implements CropIwaRes
 
     @Override
     public void onCropSuccess(Uri croppedUri) {
-        cropGalleryAdapter.addImage(croppedUri);
+        //cropGalleryAdapter.addImage(croppedUri);
         Log.d("Received123", "Rec");
     }
 

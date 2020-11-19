@@ -20,6 +20,8 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -2218,7 +2220,13 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                 //showLoading();
                 System.out.println("Getting USER_ID");
-                new GetUserInfo(user_id).execute();
+                new Handler(Looper.getMainLooper()).post(new Runnable() {
+                    @Override
+                    public void run() {
+                        new GetUserInfo(user_id).execute();
+                    }
+                });
+
             } else {
 
                 System.out.println("LOADING STORIES");
@@ -2226,7 +2234,13 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 //changeFragment(new StoriesFragment());
 
                 populateStoryFragment populateStoryFragment = new populateStoryFragment();
-                populateStoryFragment.execute(new StoriesFragment());
+                new Handler(Looper.getMainLooper()).post(new Runnable() {
+                    @Override
+                    public void run() {
+                        populateStoryFragment.execute(new StoriesFragment());
+                    }
+                });
+
             }
             return null;
 

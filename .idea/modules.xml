@@ -2,8 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Crado-Official-work_copy.iml" filepath="$PROJECT_DIR$/.idea/modules/Crado-Official-work_copy.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Crado-Official-work_copy.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Crado-Official-work_copy.app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Crado-Official-lint-fixes.iml" filepath="$PROJECT_DIR$/.idea/modules/Crado-Official-lint-fixes.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Crado-Official-lint-fixes.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Crado-Official-lint-fixes.app.iml" />
     </modules>
   </component>
 </project>
