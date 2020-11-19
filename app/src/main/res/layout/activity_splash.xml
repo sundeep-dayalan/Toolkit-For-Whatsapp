@@ -24,6 +24,7 @@
         android:layout_centerHorizontal="true"
         app:shimmer_color="#75FFFFFF"
         app:shimmer_auto_start="true"
+
         android:layout_height="wrap_content">
     <ImageView
         android:id="@+id/logo"
