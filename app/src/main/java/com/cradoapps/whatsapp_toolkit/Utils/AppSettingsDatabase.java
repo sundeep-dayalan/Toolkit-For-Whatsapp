@@ -25,6 +25,7 @@ public class AppSettingsDatabase {
         return result;
     }
 
+
     public static String loadJSONFromAsset() {
 
         String json = null;
@@ -32,12 +33,10 @@ public class AppSettingsDatabase {
         try {
             json = CradoFileEncryption.decrypt(FILE_LOCATION + FILE_NAME);
 
-            //Log.d("RESPONSE: ", ""+json);
-
             System.out.println("RESPONSE:  \n" + json);
         } catch (Exception ex) {
-
             CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
             System.out.println("Error in retrieving encrypted content:  \n" + json);
             ex.printStackTrace();
 
@@ -46,6 +45,7 @@ public class AppSettingsDatabase {
 
         return json;
     }
+
 
     public static void createJsonFile() throws IOException, JSONException {
 

@@ -51,6 +51,7 @@ import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Stories.dummy;
+import com.cradoapps.whatsapp_toolkit.Utils.AdmobHelper;
 import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
 import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
@@ -58,6 +59,7 @@ import com.cradoapps.whatsapp_toolkit.Utils.QuickAccess;
 import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
 import com.cradoapps.whatsapp_toolkit.adapters.QuickAccessGridAdapter;
 import com.github.florent37.viewanimator.ViewAnimator;
+import com.google.android.gms.ads.AdView;
 import com.google.android.material.navigation.NavigationView;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Insta_Downloader;
@@ -124,6 +126,8 @@ public class HomeActivity extends AppCompatActivity
     CardView cardWhatsAppStatus, cardBroadcaster, cardStickerMaker, cardVideoTrimmer, cardPhotoEditor, cardDpEditor, cardInstaDownloader, cardMyFiles, cardMemoryManager;
 
     RelativeLayout contentLayout, quickAccessLayout;
+
+    AdView bannerAd1;
 
 
     @Override
@@ -346,6 +350,9 @@ public class HomeActivity extends AppCompatActivity
 
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
+
+        bannerAd1=findViewById(R.id.bannerAd1);
+        AdmobHelper.showBannerAd(bannerAd1);
 
 
         Toolbar toolbar = findViewById(R.id.toolbar);
