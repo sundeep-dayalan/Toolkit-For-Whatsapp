@@ -55,6 +55,7 @@ import com.cradoapps.whatsapp_toolkit.Utils.AdmobHelper;
 import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
 import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
+import com.cradoapps.whatsapp_toolkit.Utils.ClipboardMonitorService;
 import com.cradoapps.whatsapp_toolkit.Utils.QuickAccess;
 import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
 import com.cradoapps.whatsapp_toolkit.adapters.QuickAccessGridAdapter;
@@ -173,6 +174,12 @@ public class HomeActivity extends AppCompatActivity
                 }
 
             });
+
+            try {
+                startService(new Intent(HomeActivity.this, ClipboardMonitorService.class));
+            } catch (Exception exception) {
+                exception.printStackTrace();
+            }
 
 
         }

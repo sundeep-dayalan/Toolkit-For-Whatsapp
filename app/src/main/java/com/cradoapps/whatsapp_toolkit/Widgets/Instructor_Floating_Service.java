@@ -127,6 +127,9 @@ public class Instructor_Floating_Service extends Service {
                     e.printStackTrace();
                 }
             }
+            else{
+                stopSelf();
+            }
         }
 
 

@@ -58,6 +58,7 @@ import com.arlib.floatingsearchview.suggestions.model.SearchSuggestion;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
+import com.cradoapps.whatsapp_toolkit.Utils.ClipboardMonitorService;
 import com.cradoapps.whatsapp_toolkit.Widgets.Instructor_Floating_Service;
 import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster;
 import com.google.android.material.navigation.NavigationView;
@@ -219,6 +220,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             setTheme();
             initViews();
             createDirectory();
+
 
 
             ValidateAndStartBgProcess bgProcess = new ValidateAndStartBgProcess();
