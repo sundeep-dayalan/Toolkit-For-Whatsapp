@@ -89,7 +89,7 @@ dependencies {
 
 
     //implementation 'com.github.chrisbanes:PhotoView:2.1.3'
-    implementation 'io.alterac.blurkit:blurkit:1.1.0'
+//    implementation 'io.alterac.blurkit:blurkit:1.1.0'     rathish007
 
 //    implementation 'hari.bounceview:bounceview:0.1.0'     rathish007
 
