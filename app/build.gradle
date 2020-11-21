@@ -50,7 +50,10 @@ android {
 
     lintOptions {
 
+//        quiet false
         checkReleaseBuilds false
+        abortOnError false
+        //gradlew lint  - to run lint
 
     }
 }
@@ -261,5 +264,8 @@ dependencies {
     implementation 'com.github.woxingxiao:BounceScrollView:1.5-androidx'
 
     implementation 'com.github.AppIntro:AppIntro:6.0.0'
+    implementation 'com.codesgood:justifiedtextview:1.1.0'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.17'
 
+    implementation 'com.github.Jay-Goo:RangeSeekBar:2.0.4'
 }

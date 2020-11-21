@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<RelativeLayout xmlns:tools="http://schemas.android.com/tools"
     android:background="#00000000"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:card_view="http://schemas.android.com/apk/res-auto"
@@ -212,9 +212,9 @@
                           android:layout_marginTop="10dp"
                           android:layout_marginStart="10dp"
                           android:textSize="10sp"
-                          android:autoSizeMaxTextSize="10sp"
-                          android:autoSizeMinTextSize="8sp"
-                          android:textColor="#000"/>
+                          app:minTextSize="8sp"
+                          android:textColor="#000"
+                          tools:ignore="SmallSp" />
 
 
 

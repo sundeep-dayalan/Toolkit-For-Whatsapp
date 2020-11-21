@@ -435,6 +435,7 @@ public class PhotoEditor implements BrushViewChangeListener {
      * @param viewType image,text or emoji
      * @return rootview
      */
+    @SuppressLint("InflateParams")
     private View getLayout(final ViewType viewType) {
         View rootView = null;
         switch (viewType) {

@@ -64,7 +64,7 @@
                     android:id="@+id/headEmail"
                     android:layout_width="wrap_content"
                     android:layout_height="20dp"
-                    android:text="Cloud1Storage@gmail.com"
+                    android:text=""
                     android:layout_toEndOf="@id/google_logo"
                     android:layout_toStartOf="@id/openAccount"
                     android:layout_centerVertical="true"
@@ -73,11 +73,10 @@
                     android:maxLines="1"
                     android:paddingRight="5dp"
                     android:paddingLeft="5dp"
-                    android:autoSizeMaxTextSize="12sp"
-                    android:autoSizeMinTextSize="10sp"
                     android:paddingStart="5dp"
                     android:layout_marginStart="5dp"
                     android:textSize="14sp"
+                    app:minTextSize="8sp"
                     android:textColor="#000"/>
 
                 <TextView
@@ -136,35 +135,33 @@
                         android:id="@+id/accountName"
                         android:layout_width="match_parent"
                         android:layout_height="20dp"
-                        android:text="Cloud1Storage@gmail.com"
+                        android:text=""
                         android:layout_gravity="center_vertical"
                         android:gravity="center_vertical"
                         android:maxLines="1"
                         android:paddingRight="5dp"
                         android:paddingLeft="5dp"
-                        android:autoSizeMaxTextSize="12sp"
-                        android:autoSizeMinTextSize="10sp"
                         android:paddingStart="5dp"
                         android:layout_marginStart="10dp"
                         android:textSize="16sp"
+                        app:minTextSize="8sp"
                         android:textColor="#000"/>
 
                     <me.grantland.widget.AutofitTextView
                         android:id="@+id/accountEmail"
                         android:layout_width="match_parent"
                         android:layout_height="20dp"
-                        android:text="Cloud1Storage@gmail.com"
+                        android:text=""
                         android:layout_gravity="center_vertical"
                         android:gravity="center_vertical"
                         android:maxLines="1"
                         android:paddingRight="5dp"
                         android:layout_marginTop="5dp"
                         android:paddingLeft="5dp"
-                        android:autoSizeMaxTextSize="12sp"
-                        android:autoSizeMinTextSize="10sp"
                         android:paddingStart="5dp"
                         android:layout_marginStart="10dp"
                         android:textSize="14sp"
+                        app:minTextSize="8sp"
                         android:textColor="#716C6C"/>
 
                 </LinearLayout>

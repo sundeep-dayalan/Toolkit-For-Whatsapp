@@ -1,5 +1,6 @@
 package com.cradoapps.whatsapp_toolkit.adapters;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Typeface;
@@ -29,6 +30,7 @@ public class Grid_View_Adapter_for_Stories extends BaseAdapter {
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
     }
 
+    @SuppressLint("InflateParams")
     public View getView(int position, View convertView, ViewGroup parent) {
 
         LayoutInflater inflater = (LayoutInflater) context

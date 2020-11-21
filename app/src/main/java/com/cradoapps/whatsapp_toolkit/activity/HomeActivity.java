@@ -51,6 +51,7 @@ import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
 import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Stories.dummy;
+import com.cradoapps.whatsapp_toolkit.Utils.AdmobHelper;
 import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
 import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
@@ -58,6 +59,7 @@ import com.cradoapps.whatsapp_toolkit.Utils.QuickAccess;
 import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
 import com.cradoapps.whatsapp_toolkit.adapters.QuickAccessGridAdapter;
 import com.github.florent37.viewanimator.ViewAnimator;
+import com.google.android.gms.ads.AdView;
 import com.google.android.material.navigation.NavigationView;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader.Insta_Downloader;
@@ -125,6 +127,8 @@ public class HomeActivity extends AppCompatActivity
 
     RelativeLayout contentLayout, quickAccessLayout;
 
+    AdView bannerAd1;
+
 
     @Override
     protected void onResume() {
@@ -141,59 +145,92 @@ public class HomeActivity extends AppCompatActivity
 
         getWindow().setStatusBarColor(ContextCompat.getColor(HomeActivity.this, R.color.home_activity_dark_bg));
 
-
-        System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
-
-        try {
-            if (!AppSettingsDatabase.getJsonFile_Availability()) {
-                AppSettingsDatabase.createJsonFile();
-            }
-        } catch (IOException | JSONException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            new FileUtils().initializeAppFolders();
-        } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-            e.printStackTrace();
-        }
-
         customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
         customFont_L = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
 
         updateLayoutReferences();
 
-       //if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
-            new AppNotice(this).askRating();
-       // }
+        //System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
 
-        try {
-            updatedStoriesSection();
-            updateFileManager();
-            updateMemoryManager();
-
-        } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-
-        }
-
-        try {
-            createNecessaryFolders();
-        } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-            e.printStackTrace();
-        }
-
-        //QUICK ACCESS CODE
-
-        updateQuickAccess();
-
-        //QUICK ACCESS CODE
+        StartHomeActivitiy startHomeActivitiy = new StartHomeActivitiy();
+        startHomeActivitiy.execute();
 
 
     }//ON CREATE
+
+    private class StartHomeActivitiy extends AsyncTask<String, String, Long> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
+                new AppNotice(getApplicationContext()).askRating();
+            }
+
+//            runOnUiThread(() -> {
+//
+//
+//            });
+
+
+        }
+
+        @Override
+        protected Long doInBackground(String... paths) {
+
+            try {
+                if (!AppSettingsDatabase.getJsonFile_Availability()) {
+                    AppSettingsDatabase.createJsonFile();
+                }
+            } catch (IOException | JSONException e) {
+                e.printStackTrace();
+            }
+
+            try {
+                new FileUtils().initializeAppFolders();
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                e.printStackTrace();
+            }
+
+            try {
+                updatedStoriesSection();
+                updateFileManager();
+                updateMemoryManager();
+
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+
+            }
+
+            try {
+                createNecessaryFolders();
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                e.printStackTrace();
+            }
+
+            //QUICK ACCESS CODE
+
+            runOnUiThread(() -> {
+                updateQuickAccess();
+            });
+
+
+            //QUICK ACCESS CODE
+
+            return null;
+
+        }
+
+        @Override
+        protected void onPostExecute(Long aLong) {
+            super.onPostExecute(aLong);
+
+
+        }
+    }
 
     private void updateQuickAccess() {
         String[] recentActivitiesArray = QuickAccess.calculateRecentsActivity();
@@ -230,8 +267,7 @@ public class HomeActivity extends AppCompatActivity
                 } else {
                     quickAccessLayout.setVisibility(View.GONE);
                 }
-            }
-            else {
+            } else {
                 AppSettingsDatabase.createJsonFile();
             }
         } catch (JSONException | IOException e) {
@@ -314,6 +350,9 @@ public class HomeActivity extends AppCompatActivity
 
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
+
+        bannerAd1=findViewById(R.id.bannerAd1);
+        AdmobHelper.showBannerAd(bannerAd1);
 
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -1344,8 +1383,6 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-
-
     private void shareApp() {
 
         Intent sendIntent = new Intent();
@@ -1418,18 +1455,6 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
     public void openDrawer(View view) {
         ClickEffectBouncer.animate(getApplicationContext(), view);
         drawer.openDrawer(GravityCompat.START);
@@ -1458,29 +1483,29 @@ public class HomeActivity extends AppCompatActivity
         startActivity(in);
     }
 
-    public void followUsOnInstagram(View v){
-        ClickEffectBouncer.animate(getApplicationContext(),v);
+    public void followUsOnInstagram(View v) {
+        ClickEffectBouncer.animate(getApplicationContext(), v);
         gotoCradoInstagramPage();
     }
 
-    public void followUsOnTwitter(View v){
-        ClickEffectBouncer.animate(getApplicationContext(),v);
+    public void followUsOnTwitter(View v) {
+        ClickEffectBouncer.animate(getApplicationContext(), v);
         gotoCradoTwitterPage();
     }
 
     public void gotoCradoInstagramPage() {
 
         Intent intentAiguilleur;
-        String scheme = "http://instagram.com/_u/"+Constants.COMPANY_INSTAGRAM_USERNAME;
-        String path = "https://instagram.com/"+Constants.COMPANY_INSTAGRAM_USERNAME;
-        String nomPackageInfo ="com.instagram.android";
+        String scheme = "http://instagram.com/_u/" + Constants.COMPANY_INSTAGRAM_USERNAME;
+        String path = "https://instagram.com/" + Constants.COMPANY_INSTAGRAM_USERNAME;
+        String nomPackageInfo = "com.instagram.android";
         try {
             getApplicationContext().getPackageManager().getPackageInfo(nomPackageInfo, 0);
             intentAiguilleur = new Intent(Intent.ACTION_VIEW, Uri.parse(scheme));
         } catch (Exception e) {
             intentAiguilleur = new Intent(Intent.ACTION_VIEW, Uri.parse(path));
         }
-         startActivity(intentAiguilleur);
+        startActivity(intentAiguilleur);
 
     }
 
@@ -1490,11 +1515,11 @@ public class HomeActivity extends AppCompatActivity
         try {
             // get the Twitter app if possible
             this.getPackageManager().getPackageInfo("com.twitter.android", 0);
-            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("twitter://user?user_id="+Constants.COMPANY_TWITTER_USERNAME));
+            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("twitter://user?user_id=" + Constants.COMPANY_TWITTER_USERNAME));
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         } catch (Exception e) {
             // no Twitter app, revert to browser
-            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://twitter.com/"+Constants.COMPANY_TWITTER_USERNAME));
+            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://twitter.com/" + Constants.COMPANY_TWITTER_USERNAME));
         }
         this.startActivity(intent);
     }

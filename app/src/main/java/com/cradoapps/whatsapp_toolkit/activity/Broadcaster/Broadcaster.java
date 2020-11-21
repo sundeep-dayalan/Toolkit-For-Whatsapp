@@ -1211,6 +1211,8 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                     try {
                         //Toast.makeText(holder.itemView.getContext(),"-"+getId(holder.getAdapterPosition()),Toast.LENGTH_LONG).show();
 
+                        save_broadcaster.setClickable(true);
+                        save_broadcaster.setEnabled(true);
                         populateForm_andOpen(RecyclerViewAdapter.getId(viewHolder.getAdapterPosition()));
                         mAdapter.restoreItem();
                     } catch (Exception e) {
@@ -1602,9 +1604,9 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
 
             if (isValid) {
 
-
                 save_broadcaster.setEnabled(false);
                 save_broadcaster.setClickable(false);
+
 
                 System.out.println("Name: " + DATA_Name);
                 System.out.println("New Catgpry: " + DATA_New_Category);
@@ -1667,7 +1669,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                                 //new code for reminder
 
                                 populateRecyclerView();
-                                Toast.makeText(getApplicationContext(), "Update successful", Toast.LENGTH_LONG).show();
+                                Toast.makeText(getApplicationContext(), "Update successful", Toast.LENGTH_SHORT).show();
 
                                 TranslateAnimation anim2 = new TranslateAnimation(0, 0, 0, 2000);
                                 anim2.setDuration(300);
@@ -1681,6 +1683,9 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                             }
                         }
                     } else {
+
+
+
                         if (Broadcaster_JSON.getJsonFile_Availability()) {
                             if (isNewCategory) {
                                 Broadcaster_JSON.addCategories(DATA_New_Category);
@@ -1717,7 +1722,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                             }
                             //new code for reminder
 
-                            Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getApplicationContext(), "Broadcaster created successfully", Toast.LENGTH_SHORT).show();
                             //populateRecyclerView();
                             openCreatedBroadcaster(broadcastId);
                             isNewCategory = false;
@@ -1750,7 +1755,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
                             }
                             //new code for reminder
 
-                            Toast.makeText(getApplicationContext(), "Broadcaster added successfully", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getApplicationContext(), "Broadcaster created successfully", Toast.LENGTH_SHORT).show();
                             //populateRecyclerView();
                             openCreatedBroadcaster(broadcastId);
                             isNewCategory = false;

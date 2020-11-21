@@ -1,5 +1,6 @@
 package com.cradoapps.whatsapp_toolkit.activity;
 
+import android.annotation.SuppressLint;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
@@ -313,6 +314,7 @@ public class Dp_Editor extends AppCompatActivity {
     }
 
 
+    @SuppressLint("IntentReset")
     public void pick(View view) throws IOException {
 
         if (isUploaded) {

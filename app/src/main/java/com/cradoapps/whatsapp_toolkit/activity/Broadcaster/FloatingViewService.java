@@ -1,5 +1,6 @@
 package com.cradoapps.whatsapp_toolkit.activity.Broadcaster;
 
+import android.annotation.SuppressLint;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
@@ -67,6 +68,7 @@ public class FloatingViewService extends Service {
         super.onCreate();
     }
 
+    @SuppressLint("InflateParams")
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         super.onCreate();

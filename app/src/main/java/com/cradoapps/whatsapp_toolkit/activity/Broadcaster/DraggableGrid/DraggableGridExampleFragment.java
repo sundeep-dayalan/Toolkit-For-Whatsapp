@@ -313,9 +313,11 @@ public class DraggableGridExampleFragment extends Fragment implements DraggableG
 
         if (ExampleDataProvider.itemsCount == 0) {
             no_files_found_info.setVisibility(View.VISIBLE);
+            backupFiles.setVisibility(View.GONE);
             toolbar.setVisibility(View.GONE);
         } else {
             no_files_found_info.setVisibility(View.GONE);
+            backupFiles.setVisibility(View.VISIBLE);
             toolbar.setVisibility(View.VISIBLE);
         }
 
