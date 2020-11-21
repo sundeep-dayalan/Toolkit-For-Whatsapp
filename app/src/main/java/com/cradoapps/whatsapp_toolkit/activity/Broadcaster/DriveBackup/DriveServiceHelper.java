@@ -89,10 +89,30 @@ public class DriveServiceHelper {
                     System.out.println("id:" + myFile.getId());
                     //                myFile.execute();
                 } catch (GoogleJsonResponseException e) {
-                    e.printStackTrace();
-                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
-                    System.out.println("Message: " + e);
 
+                    CrashReport.convertAndWriteExceptionToCrashReport(e, context);
+                    System.out.println("Message: " + e.getDetails().getMessage().toString());
+
+                    new Handler(Looper.getMainLooper()).post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if(e.getDetails().getMessage().contains("exceeded") && e.getDetails().getMessage().contains("storage")){
+                                Toast.makeText(context,"Your Google Drive is running out-of-storage. " +
+                                        "Free up some space and try again later",Toast.LENGTH_LONG).show();
+
+
+
+                            }
+                            else{
+                                Toast.makeText(context,
+                                        "Something went wrong. Try again later",Toast.LENGTH_LONG).show();
+
+
+
+
+                            }
+                        }
+                    });
                     //handle storage issues
 
 //                    Handler  mHandler = new Handler(Looper.getMainLooper()) {
