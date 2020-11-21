@@ -15,6 +15,7 @@ import com.google.gson.Gson;
 import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
 
 import java.io.BufferedWriter;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -74,8 +75,15 @@ public class StickerPacksManager {
 
             // File contentFile = new File(context.getAssets()+"/contents.json");
 //            new FileInputStream(contentFile)
+
+
+
             File contentFile = new File(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME);
-            try (InputStream contentsInputStream = new FileInputStream(contentFile)) {
+
+
+            // new encryption method
+            try {
+                InputStream contentsInputStream = new ByteArrayInputStream(StickerGenerator_JSON.loadJSONFromAsset().getBytes());
                 stickerPackList = ContentFileParser.parseStickerPacks(contentsInputStream);
             } catch (IOException | IllegalStateException e) {
 
@@ -83,6 +91,18 @@ public class StickerPacksManager {
                 //throw new RuntimeException("contents.json" + " file has some issues: " + e.getMessage(), e);
                 Log.i("Content provider: ", Constants.STICKERS_DATABASE_JSON_FILE_NAME + " file has some issues: " + e.getMessage());
             }
+
+            //OLD Traditional method
+
+            //            try (InputStream contentsInputStream = new FileInputStream(contentFile)) {
+//
+//                stickerPackList = ContentFileParser.parseStickerPacks(contentsInputStream);
+//            } catch (IOException | IllegalStateException e) {
+//
+//                CrashReport.convertAndWriteExceptionToCrashReport(e, context);
+//                //throw new RuntimeException("contents.json" + " file has some issues: " + e.getMessage(), e);
+//                Log.i("Content provider: ", Constants.STICKERS_DATABASE_JSON_FILE_NAME + " file has some issues: " + e.getMessage());
+//            }
         }
         return stickerPackList;
     }

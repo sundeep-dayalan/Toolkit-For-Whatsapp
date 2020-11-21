@@ -2,7 +2,10 @@ package com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator.utils;
 
 import android.util.Log;
 
+import com.cradoapps.whatsapp_toolkit.Encryption.CradoFileEncryption;
+import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
+import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -33,6 +36,64 @@ public class StickerGenerator_JSON {
         }
 
         return result;
+    }
+
+//    public static String loadJSONFromAsset() {
+//        String json = null;
+//        File file = new File(FILE_LOCATION + FILE_NAME);
+//        try {
+//            InputStream contentsInputStream = new FileInputStream(file);
+//            InputStream is = contentsInputStream;
+//            int size = is.available();
+//            byte[] buffer = new byte[size];
+//            is.read(buffer);
+//            is.close();
+//            json = new String(buffer, "UTF-8");
+//        } catch (IOException ex) {
+//            ex.printStackTrace();
+//            return null;
+//        }
+//        return json;
+//    }
+
+
+    // Also impact in StickerManager.java (ln: 83)  ************** ********** IMPORTTANT
+
+    public static String loadJSONFromAsset() {
+
+        String json = null;
+
+        try {
+            json = CradoFileEncryption.decrypt(FILE_LOCATION + FILE_NAME);
+
+            //Log.d("RESPONSE: ", ""+json);
+
+            System.out.println("RESPONSE:  \n" + json);
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
+            System.out.println("Error in retrieving encrypted content:  \n" + json);
+            ex.printStackTrace();
+
+        }
+
+
+        return json;
+    }
+
+    public static void encryptAndSave(String content) {
+
+        try {
+            CradoFileEncryption.encrypt(content, FILE_LOCATION + FILE_NAME);
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
+            System.out.println("Error in encrypting content: \n");
+            ex.printStackTrace();
+
+        }
+
+
     }
 
     public static void createJsonFile(String identifier, String packName, String creatorName, String image_version, String tray_image, String image) throws IOException, JSONException {
@@ -86,11 +147,21 @@ public class StickerGenerator_JSON {
         obj.put("sticker_packs", sticker_packs);
 
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(obj.toString());
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter.flush();
-        fileWriter.close();
+        try {
+            encryptAndSave(obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
     }
 
@@ -114,13 +185,23 @@ public class StickerGenerator_JSON {
 
         }
 
-        file = new File(FILE_LOCATION + FILE_NAME);
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
     }
 
@@ -158,14 +239,24 @@ public class StickerGenerator_JSON {
 
         Whole_obj.put("sticker_packs", Packs_arr_obj);
 
-        file = new File(FILE_LOCATION + FILE_NAME);
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        Log.d("JSON_DATA", "addStickerPack: " + Whole_obj.toString());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        Log.d("JSON_DATA", "addStickerPack: " + Whole_obj.toString());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
     }
 
     public static void deleteStickerPack(String identifier) throws JSONException, IOException {
@@ -196,13 +287,23 @@ public class StickerGenerator_JSON {
         if (found)
             Packs_arr_obj.remove(position);
 
-        file = new File(FILE_LOCATION + FILE_NAME);
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
     }
 
@@ -250,13 +351,23 @@ public class StickerGenerator_JSON {
             System.out.println("Added " + fileName);
         }
 
-        file = new File(FILE_LOCATION + FILE_NAME);
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
         return result;
     }
@@ -307,34 +418,28 @@ public class StickerGenerator_JSON {
             System.out.println("Removed " + fileName);
         }
 
-        file = new File(FILE_LOCATION + FILE_NAME);
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
         return result;
     }
 
-    public static String loadJSONFromAsset() {
-        String json = null;
-        File file = new File(FILE_LOCATION + FILE_NAME);
-        try {
-            InputStream contentsInputStream = new FileInputStream(file);
-            InputStream is = contentsInputStream;
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-            json = new String(buffer, "UTF-8");
-        } catch (IOException ex) {
-            ex.printStackTrace();
-            return null;
-        }
-        return json;
-    }
+
 
     public static void deleteDirectory(File dir) {
 
@@ -387,13 +492,23 @@ public class StickerGenerator_JSON {
         }
 
 
-        file = new File(FILE_LOCATION + FILE_NAME);
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
     }
 

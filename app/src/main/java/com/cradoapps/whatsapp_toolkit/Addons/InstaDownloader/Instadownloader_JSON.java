@@ -2,6 +2,7 @@ package com.cradoapps.whatsapp_toolkit.Addons.InstaDownloader;
 
 import android.util.Log;
 
+import com.cradoapps.whatsapp_toolkit.Encryption.CradoFileEncryption;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
 import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
@@ -22,7 +23,7 @@ import java.util.Locale;
 
 import static com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator.utils.StickerGenerator_JSON.fileWriter;
 
-public class DownloadRecords {
+public class Instadownloader_JSON {
 
     public static String FILE_LOCATION = Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION;
     public static String FILE_NAME = Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME;
@@ -48,23 +49,60 @@ public class DownloadRecords {
         return result;
     }
 
+//    public static String loadJSONFromAsset() {
+//        String json = null;
+//        File file = new File(FILE_LOCATION + FILE_NAME);
+//        try {
+//            InputStream contentsInputStream = new FileInputStream(file);
+//            InputStream is = contentsInputStream;
+//            int size = is.available();
+//            byte[] buffer = new byte[size];
+//            is.read(buffer);
+//            is.close();
+//            json = new String(buffer, "UTF-8");
+//        } catch (IOException ex) {
+//            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+//            ex.printStackTrace();
+//            return null;
+//        }
+//        return json;
+//    }
+
     public static String loadJSONFromAsset() {
+
         String json = null;
-        File file = new File(FILE_LOCATION + FILE_NAME);
+
         try {
-            InputStream contentsInputStream = new FileInputStream(file);
-            InputStream is = contentsInputStream;
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-            json = new String(buffer, "UTF-8");
-        } catch (IOException ex) {
+            json = CradoFileEncryption.decrypt(FILE_LOCATION + FILE_NAME);
+
+            //Log.d("RESPONSE: ", ""+json);
+
+            System.out.println("RESPONSE:  \n" + json);
+        } catch (Exception ex) {
             CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
+            System.out.println("Error in retrieving encrypted content:  \n" + json);
             ex.printStackTrace();
-            return null;
+
         }
+
+
         return json;
+    }
+
+    public static void encryptAndSave(String content) {
+
+        try {
+            CradoFileEncryption.encrypt(content, FILE_LOCATION + FILE_NAME);
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
+            System.out.println("Error in encrypting content: \n");
+            ex.printStackTrace();
+
+        }
+
+
     }
 
     public static void createJsonFile(String url, String path, String profileURL, String uName, String desc) throws IOException, JSONException {
@@ -104,12 +142,22 @@ public class DownloadRecords {
         obj.put("records", records);
 
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(obj.toString());
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter.flush();
-        fileWriter.close();
 
+        try {
+            encryptAndSave(obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
     }
 
@@ -134,12 +182,22 @@ public class DownloadRecords {
 
         file = new File(FILE_LOCATION + FILE_NAME);
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        Log.d("JSON_DATA", "addStickerPack: " + Whole_obj.toString());
-        fileWriter.write(Whole_obj.toString());
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        Log.d("JSON_DATA", "addStickerPack: " + Whole_obj.toString());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter.flush();
-        fileWriter.close();
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
 
     }
@@ -194,14 +252,24 @@ public class DownloadRecords {
 //        }
 
 
-        File file;
-        file = new File(FILE_LOCATION + FILE_NAME);
+//        File file;
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
     }
 
@@ -244,15 +312,25 @@ public class DownloadRecords {
         Whole_obj.put("username", username);
         Whole_obj.put("profilepic_url", url);
 
-        File file;
+//        File file;
+//
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        file = new File(FILE_LOCATION + FILE_NAME);
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
 
-        fileWriter.flush();
-        fileWriter.close();
+        }
 
 
     }
@@ -266,15 +344,25 @@ public class DownloadRecords {
         JSONObject Whole_obj = new JSONObject(loadJSONFromAsset());
         Whole_obj.put("lastlogin", formatter.format(date));
 
-        File file;
+//        File file;
+//
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        file = new File(FILE_LOCATION + FILE_NAME);
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
 
-        fileWriter.flush();
-        fileWriter.close();
+        }
 
     }
 
@@ -357,11 +445,21 @@ public class DownloadRecords {
         obj.put("records", records);
 
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(obj.toString());
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter.flush();
-        fileWriter.close();
+        try {
+            encryptAndSave(obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
+
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
 
     }
@@ -491,15 +589,25 @@ public class DownloadRecords {
         records.put(temp_obj);
         Whole_obj.put("records", records);
 
-        File file;
+//        File file;
+//
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        file = new File(FILE_LOCATION + FILE_NAME);
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
 
-        fileWriter.flush();
-        fileWriter.close();
+        }
 
 
     }
@@ -603,14 +711,24 @@ public class DownloadRecords {
 //            records_arr.remove(position);
 //        }
 
-        File file;
-        file = new File(FILE_LOCATION + FILE_NAME);
+//        File file;
+//        file = new File(FILE_LOCATION + FILE_NAME);
+//
+//        fileWriter = new FileWriter(file.getAbsolutePath());
+//        fileWriter.write(Whole_obj.toString());
+//
+//        fileWriter.flush();
+//        fileWriter.close();
 
-        fileWriter = new FileWriter(file.getAbsolutePath());
-        fileWriter.write(Whole_obj.toString());
+        try {
+            encryptAndSave(Whole_obj.toString());
+        } catch (Exception ex) {
+            CrashReport.convertAndWriteExceptionToCrashReport(ex, App.getAppContext());
 
-        fileWriter.flush();
-        fileWriter.close();
+            System.out.println("Error in encryption \n");
+            ex.printStackTrace();
+
+        }
 
     }
 

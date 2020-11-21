@@ -263,9 +263,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                 //auto logout
                 try {
-                    if (DownloadRecords.getJsonFile_Availability() && !( DownloadRecords.getLastLogin().equals("null"))) {
+                    if (Instadownloader_JSON.getJsonFile_Availability() && !( Instadownloader_JSON.getLastLogin().equals("null"))) {
                         SimpleDateFormat myFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
-                        String inputString1 = DownloadRecords.getLastLogin();
+                        String inputString1 = Instadownloader_JSON.getLastLogin();
                         System.out.println("Last login: " + inputString1);
                         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
                         Date date = new Date();
@@ -329,11 +329,11 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
             try {
-                if (!DownloadRecords.getJsonFile_Availability()) {
+                if (!Instadownloader_JSON.getJsonFile_Availability()) {
                     ArrayList<String> dummyPaths = new ArrayList<>();
                     dummyPaths.add("test1");
                     dummyPaths.add("test2");
-                    DownloadRecords.new_createJsonFile("testurl", dummyPaths, "test_pro_url", "test_uname", "test_desc");
+                    Instadownloader_JSON.new_createJsonFile("testurl", dummyPaths, "test_pro_url", "test_uname", "test_desc");
                     logoutUser();
                 }
 
@@ -364,7 +364,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     getStories();  //Async Task
 
                     try {
-                        if (DownloadRecords.getJsonFile_Availability()) {
+                        if (Instadownloader_JSON.getJsonFile_Availability()) {
                             updateRecords updateRecords = new updateRecords();
                             updateRecords.execute();
                         }
@@ -702,7 +702,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         if (!isAlreadyAvailable) {
             try {
-                DownloadRecords.new_addRecords(link_edit_text.getText().toString(), outPutFiles, profilePicUrl, username, description);
+                Instadownloader_JSON.new_addRecords(link_edit_text.getText().toString(), outPutFiles, profilePicUrl, username, description);
             } catch (IOException | JSONException e) {
                 CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                 e.printStackTrace();
@@ -732,7 +732,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             }
 
 
-            if (DownloadRecords.isAlreadyDownloaded(link_edit_text.getText().toString())) {
+            if (Instadownloader_JSON.isAlreadyDownloaded(link_edit_text.getText().toString())) {
                 try {
 
                     System.out.println("Already downloaded link - getting details ");
@@ -1524,9 +1524,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         protected Long doInBackground(String... paths) {
 
             try {
-                if (DownloadRecords.getJsonFile_Availability()) {
+                if (Instadownloader_JSON.getJsonFile_Availability()) {
                     try {
-                        DownloadRecords.new_updateRecords();
+                        Instadownloader_JSON.new_updateRecords();
                     } catch (IOException | JSONException e) {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                         e.printStackTrace();
@@ -1545,11 +1545,11 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
 
-//            if(DownloadRecords.getJsonFile_Availability())
+//            if(Instadownloader_JSON.getJsonFile_Availability())
 //            {
 //                try {
-//                   // DownloadRecords.updateRecords();
-//                    DownloadRecords.addRecords("testurl2","testpath2");
+//                   // Instadownloader_JSON.updateRecords();
+//                    Instadownloader_JSON.addRecords("testurl2","testpath2");
 //                } catch (IOException e) {
 //                    e.printStackTrace();
 //                } catch (JSONException e) {
@@ -1573,10 +1573,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         protected Long doInBackground(String... paths) {
 
             try {
-                if (DownloadRecords.getJsonFile_Availability()) {
+                if (Instadownloader_JSON.getJsonFile_Availability()) {
                     try {
-                        details = DownloadRecords.getUrlDetails(link_edit_text.getText().toString());
-                        // DownloadRecords.addRecords("testurl2","testpath2");
+                        details = Instadownloader_JSON.getUrlDetails(link_edit_text.getText().toString());
+                        // Instadownloader_JSON.addRecords("testurl2","testpath2");
                     } catch (IOException e) {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
@@ -1610,7 +1610,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 downloadMessage = "Already Downloaded";
 
                 outPutFiles.clear();
-                outPutFiles = DownloadRecords.new_getLocalFileDetails(link_edit_text.getText().toString());
+                outPutFiles = Instadownloader_JSON.new_getLocalFileDetails(link_edit_text.getText().toString());
 
                 FilePath = outPutFiles.get(0);
                 videoDownloadComplete(FilePath);
@@ -1709,10 +1709,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         protected Long doInBackground(String... paths) {
 
             try {
-                if (DownloadRecords.getJsonFile_Availability()) {
+                if (Instadownloader_JSON.getJsonFile_Availability()) {
                     try {
-                        user_details = DownloadRecords.getUserDetails();
-                        // DownloadRecords.addRecords("testurl2","testpath2");
+                        user_details = Instadownloader_JSON.getUserDetails();
+                        // Instadownloader_JSON.addRecords("testurl2","testpath2");
                     } catch (JSONException e) {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
@@ -1764,10 +1764,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             String profilePicURL = paths[1];
 
             try {
-                if (DownloadRecords.getJsonFile_Availability()) {
+                if (Instadownloader_JSON.getJsonFile_Availability()) {
                     try {
 
-                        DownloadRecords.addUserDetails(username, profilePicURL);
+                        Instadownloader_JSON.addUserDetails(username, profilePicURL);
 
                     } catch (JSONException | IOException e) {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());

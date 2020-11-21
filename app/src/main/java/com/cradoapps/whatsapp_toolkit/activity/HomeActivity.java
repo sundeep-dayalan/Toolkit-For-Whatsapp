@@ -151,7 +151,7 @@ public class HomeActivity extends AppCompatActivity
 
         updateLayoutReferences();
 
-        //System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
+        System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
 
         StartHomeActivitiy startHomeActivitiy = new StartHomeActivitiy();
         startHomeActivitiy.execute();
@@ -164,14 +164,15 @@ public class HomeActivity extends AppCompatActivity
         protected void onPreExecute() {
             super.onPreExecute();
 
-            if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
-                new AppNotice(getApplicationContext()).askRating();
-            }
 
-//            runOnUiThread(() -> {
-//
-//
-//            });
+
+            runOnUiThread(() -> {
+
+                if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
+                    new AppNotice(HomeActivity.this).askRating();
+                }
+
+            });
 
 
         }

@@ -345,7 +345,7 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
 //                        if (usersObject.has("biography"))
 //                            bio = usersObject.getString("biography");
 
-                        DownloadRecords.addUserDetails(_username, profile_pic);
+                        Instadownloader_JSON.addUserDetails(_username, profile_pic);
 
 
                     }
@@ -359,7 +359,7 @@ public class InstagramOfficalLoginActivity extends AppCompatActivity {
                     intent.putExtra("isNewLogin", true);
 
                     try {
-                        DownloadRecords.addLastLogin();
+                        Instadownloader_JSON.addLastLogin();
                     } catch (IOException | JSONException e) {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
