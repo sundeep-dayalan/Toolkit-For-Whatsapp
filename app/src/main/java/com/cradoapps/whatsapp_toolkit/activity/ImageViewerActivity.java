@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -40,6 +41,13 @@ public class ImageViewerActivity extends AppCompatActivity {
     MaterialRippleLayout shareLayout,saveLayout;
     AVLoadingIndicatorView shareAviLoader;
 
+    public static String INTENT_KEY_SAVE="isSaveBtnRequired";
+    public static String INTENT_KEY_SHARE="isShareBtnRequired";
+    Boolean isSaveBtnRequired=false;
+    Boolean isShareBtnRequired=false;
+
+    RelativeLayout shareBtn,saveBtn;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -60,11 +68,19 @@ public class ImageViewerActivity extends AppCompatActivity {
 
         mPhotoView = findViewById(R.id.imageviewer);
 
+        shareBtn=findViewById(R.id.shareBtn);
+        saveBtn=findViewById(R.id.saveBtn);
+
 
         try {
-            path = getIntent().getExtras().getString("path");
+            if ( getIntent()!=null && getIntent().getExtras()!=null) {
+                path = getIntent().getExtras().getString("path");
+
             imageUri = getIntent().getParcelableExtra("URI");
-            show_save_button = getIntent().getExtras().getString("save");
+            isSaveBtnRequired = getIntent().getExtras().getBoolean(INTENT_KEY_SAVE);
+            isShareBtnRequired = getIntent().getExtras().getBoolean(INTENT_KEY_SHARE);
+
+            }
 
         } catch (NullPointerException e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
@@ -72,29 +88,54 @@ public class ImageViewerActivity extends AppCompatActivity {
         }
 
 
-        if (imageUri == null)   // for sticker view from sticker details activity
+        if (path != null)   // for sticker view from sticker details activity
         {
+
+            System.out.println("MODE: for normal view\n"
+                    +" isSaveBtnRequired: "+isSaveBtnRequired
+            +"isShareBtnRequired: "+isShareBtnRequired);
             mPhotoView.setImageURI(Uri.parse(path));
 
-            if (show_save_button != null) {
-                if (!show_save_button.equals("true")) {
+            saveLayout.setVisibility(View.VISIBLE);
+            shareLayout.setVisibility(View.VISIBLE);
+
+
+            if (!isSaveBtnRequired) {
                     saveLayout.setVisibility(View.GONE);
-                    shareLayout.setVisibility(View.VISIBLE);
                 }
+
+            if (!isShareBtnRequired) {
+                shareLayout.setVisibility(View.GONE);
             }
 
+
         } else {
+
+            System.out.println("MODE: sticker view\n"
+                    +" isSaveBtnRequired: "+isSaveBtnRequired
+                    +"isShareBtnRequired: "+isShareBtnRequired);
 //            Picasso.get()
 //                    .load(imageUri) // Add this
 //                    .config(Bitmap.Config.RGB_565)
 //                    .into(mPhotoView);
 
+            saveLayout.setVisibility(View.VISIBLE);
+            shareLayout.setVisibility(View.VISIBLE);
+
+
+            if (!isSaveBtnRequired) {
+                saveLayout.setVisibility(View.GONE);
+            }
+
+            if (!isShareBtnRequired) {
+                shareLayout.setVisibility(View.GONE);
+            }
+
+
             Glide.with(this)
                     .load(imageUri)
                     .into(mPhotoView);
 
-            saveLayout.setVisibility(View.GONE);
-            shareLayout.setVisibility(View.VISIBLE);
         }
 
 
@@ -153,8 +194,12 @@ public class ImageViewerActivity extends AppCompatActivity {
             //ClickEffectBouncer.animate(getApplicationContext(),view);
             shareFiles.setVisibility(View.GONE);
             shareAviLoader.setVisibility(View.VISIBLE);
-            File file = new File(path);
-           shareFile(file);
+            if (path!=null) {
+                File file = new File(path);
+                shareFile(file);
+            } else{
+                shareUri(imageUri);
+            }
         } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             Toast.makeText(getApplicationContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
@@ -188,6 +233,27 @@ public class ImageViewerActivity extends AppCompatActivity {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
             startActivityForResult(Intent.createChooser(intent, "Sharing " + uris.size() + " files.."), 200);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
+            e.printStackTrace();
+        }
+
+
+    }
+
+    public void shareUri(Uri uri) {
+        try {
+            ArrayList<Uri> uris = new ArrayList<>();
+
+            uris.add(uri);
+
+
+            Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
+
+            intent.setType("image/*");
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            intent.putExtra(Intent.EXTRA_STREAM, uri);
+            startActivityForResult(Intent.createChooser(intent, "Sharing.."), 200);
         } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             e.printStackTrace();

@@ -23,6 +23,7 @@ public class SharedPrefs {
     public static final String PREFS_NAME = Constants.SHARED_PREF_NAME;
 
     public static final String SUPERSHARE_KEY = "supershare_status";
+    public static final String INSTAGRAM_INSTRUCTOR_CLOSE_KEY = "insta_instructor_close_permenently";
 
     private static SharedPreferences pref;
 

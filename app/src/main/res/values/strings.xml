@@ -605,7 +605,7 @@
     <string name="autoStarthead">Reminders help sharing timely broadcasts</string>
     <string name="autoStartDesc">Allow/Whitelist Toolkit to send you broadcast reminders. Ignore if you already granted it.</string>
 
-    <string name="quickAccessDesc">Helps you to quickly navigate to your recent tools</string>
+    <string name="quickAccessDesc">Helps you to quickly navigate to your recent tools in Home screen</string>
     <!--    <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App considers this as mandatory permission-->
     <!--    to use supershare functionality while sharing your broadcasts.</string>-->
     <string name="floatingOverAppsDesc">Permit Toolkit to display over other apps. App requires this permission
@@ -676,7 +676,7 @@
     <string name="autostart_permission_service_desc">Allow app to run in background</string>
 
     <string name="supershare_description"><u>(Recommended for WhatsApp)</u> \nWhy supershare? If your broadcast contents contain text messages and media files with the caption, supershare helps you in that case.</string>
-    <string name="widget_permission_desc">Allow display over the apps</string>
+    <string name="display_over_apps">Allow display over the apps</string>
     <string name="instagram_signin_privacy_desc">While signing in, the app collects some of your account details including Instagram Username, profile picture, sessions, and cookies in order to view/download posts from private accounts. All details that the app collects are securely stored by the latest encryption and will be deleted when the user logouts. App promises that it won\'t steal any of your sensitive information.</string>
     <!--    <string name="agreement_insta_signin">  I agree to the <u>privacy policy</u> and above-mentioned statement</string>-->
     <string name="agreement_insta_signin">  By signing in, you agree to our <u>privacy policy</u> and that you have read above, including our Cookie use</string>
@@ -769,7 +769,19 @@
 
     <!--    Admob-->
     <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>
-
     <!--    Admob-->
+
+    <string name="enableAutostartPermissionDesc">Scroll and search for
+        Toolkit. Grant permission by enabling the button. Click below to close info</string>
+
+    <string name="instagramInstructorDesc">
+        Step 1: Click Menu (3 dots)
+        \n
+        Step 2: Click COPY LINK
+    </string>
+
+    <string name="instagramInstructorDescPermanentClose">
+        <u>Don\'t show this ever again</u>
+    </string>
 
 </resources>

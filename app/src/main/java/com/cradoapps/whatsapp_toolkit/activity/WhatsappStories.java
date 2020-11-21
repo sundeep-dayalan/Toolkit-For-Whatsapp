@@ -387,6 +387,8 @@ public class WhatsappStories extends AppCompatActivity {
                         if (tabLayout.getSelectedTabPosition() == 0) {
                             Intent i = new Intent(WhatsappStories.this, ImageViewerActivity.class);
                             i.putExtra("path", path_TV.getText().toString());
+                            i.putExtra(ImageViewerActivity.INTENT_KEY_SAVE,true);
+                            i.putExtra(ImageViewerActivity.INTENT_KEY_SHARE,true);
                             startActivity(i);
                         } else {
                             Intent i = new Intent(WhatsappStories.this, VideoViewerActivity.class);
@@ -399,6 +401,8 @@ public class WhatsappStories extends AppCompatActivity {
                         if (tabLayout.getSelectedTabPosition() == 0) {
                             Intent i = new Intent(WhatsappStories.this, ImageViewerActivity.class);
                             i.putExtra("path", path_TV.getText().toString());
+                            i.putExtra(ImageViewerActivity.INTENT_KEY_SAVE,true);
+                            i.putExtra(ImageViewerActivity.INTENT_KEY_SHARE,true);
                             startActivity(i);
                         } else {
                             Intent i = new Intent(WhatsappStories.this, VideoViewerActivity.class);

@@ -77,6 +77,7 @@
             android:layout_height="40dp"
             android:layout_marginEnd="20dp" >
             <RelativeLayout
+                android:id="@+id/saveBtn"
                 android:onClick="saveThisStory"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -107,6 +108,7 @@
             android:background="@drawable/all_file_format_button" >
 
             <RelativeLayout
+                android:id="@+id/shareBtn"
                 android:onClick="shareThisStory"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

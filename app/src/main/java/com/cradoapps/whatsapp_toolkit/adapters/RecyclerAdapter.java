@@ -112,6 +112,8 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
 
                             Intent i = new Intent(mContext, ImageViewerActivity.class);
                             i.putExtra("path", mDataset.get(ourPosition).getPath());
+                            i.putExtra(ImageViewerActivity.INTENT_KEY_SAVE,true);
+                            i.putExtra(ImageViewerActivity.INTENT_KEY_SHARE,true);
                             mContext.startActivity(i);
 
                         }

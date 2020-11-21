@@ -89,6 +89,8 @@ public class StickerPreviewAdapter extends RecyclerView.Adapter<StickerPreviewVi
                 ClickEffectBouncer.animate(context,view);
                 Intent in = new Intent(context, ImageViewerActivity.class);
                 in.putExtra("URI", ImageUtils.getStickerImageAsset(stickerPack.identifier, stickerPack.getStickers().get(i).imageFileName));
+                in.putExtra(ImageViewerActivity.INTENT_KEY_SAVE,false);
+                in.putExtra(ImageViewerActivity.INTENT_KEY_SHARE,true);
                 in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(in);
             }

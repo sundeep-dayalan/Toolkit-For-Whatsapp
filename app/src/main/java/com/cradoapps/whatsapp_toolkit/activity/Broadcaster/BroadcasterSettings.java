@@ -37,7 +37,7 @@ import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
-import com.cradoapps.whatsapp_toolkit.Widgets.Autostart_Permission_Service;
+import com.cradoapps.whatsapp_toolkit.Widgets.Instructor_Floating_Service;
 import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
 import com.cradoapps.whatsapp_toolkit.adapters.ExpandableListAdapter;
 import com.wang.avi.AVLoadingIndicatorView;
@@ -317,7 +317,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 
                         askPermission();
 
-//                        Intent serviceIntent = new Intent(BroadcasterSettings.this, Autostart_Permission_Service.class);
+//                        Intent serviceIntent = new Intent(BroadcasterSettings.this, Instructor_Floating_Service.class);
 //                        serviceIntent.putExtra("type","widget");
 //                        startService(serviceIntent);
 
@@ -1765,8 +1765,8 @@ public class BroadcasterSettings extends AppCompatActivity {
 
         getAutostartPermission();
 
-        Intent serviceIntent = new Intent(BroadcasterSettings.this, Autostart_Permission_Service.class);
-        serviceIntent.putExtra("type", "autostart");
+        Intent serviceIntent = new Intent(BroadcasterSettings.this, Instructor_Floating_Service.class);
+        serviceIntent.putExtra(Instructor_Floating_Service.TYPE_INTENT_KEY, Instructor_Floating_Service.TYPE_AUTOSTART);
         startService(serviceIntent);
 
 

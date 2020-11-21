@@ -41,6 +41,7 @@ import android.widget.Toast;
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.cradoapps.whatsapp_toolkit.Utils.DoubleClickPreventer;
+import com.cradoapps.whatsapp_toolkit.Widgets.Instructor_Floating_Service;
 import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
 import com.dpro.widgets.OnWeekdaysChangeListener;
 import com.dpro.widgets.WeekdaysPicker;
@@ -50,7 +51,6 @@ import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.Listeners.OnSwipeTouchListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.whatsapp_toolkit.Utils.ActivityTransitionStyle;
-import com.cradoapps.whatsapp_toolkit.Widgets.Autostart_Permission_Service;
 import com.cradoapps.whatsapp_toolkit.activity.CrashReport;
 import com.cradoapps.whatsapp_toolkit.activity.HomeActivity;
 import com.wang.avi.AVLoadingIndicatorView;
@@ -2313,8 +2313,8 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
 
     public void getAutostartPermission(View view) {
 
-        Intent serviceIntent = new Intent(Broadcaster.this, Autostart_Permission_Service.class);
-        serviceIntent.putExtra("type", "autostart");
+        Intent serviceIntent = new Intent(Broadcaster.this, Instructor_Floating_Service.class);
+        serviceIntent.putExtra(Instructor_Floating_Service.TYPE_INTENT_KEY, Instructor_Floating_Service.TYPE_AUTOSTART);
         startService(serviceIntent);
 
         getAutostartPermission();

@@ -20,7 +20,6 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
-import android.text.Html;
 import android.view.View;
 import android.view.animation.TranslateAnimation;
 import android.widget.CompoundButton;
@@ -36,7 +35,7 @@ import com.cradoapps.whatsapp_toolkit.Utils.AppNotice;
 import com.cradoapps.whatsapp_toolkit.Utils.AppSettingsDatabase;
 import com.cradoapps.whatsapp_toolkit.Utils.FileUtils;
 import com.cradoapps.whatsapp_toolkit.Utils.SharedPrefs;
-import com.cradoapps.whatsapp_toolkit.Widgets.Autostart_Permission_Service;
+import com.cradoapps.whatsapp_toolkit.Widgets.Instructor_Floating_Service;
 import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster_JSON;
 
 import org.json.JSONException;
@@ -435,8 +434,8 @@ public class Settings extends AppCompatActivity {
 
         getAutostartPermission();
 
-        Intent serviceIntent = new Intent(Settings.this, Autostart_Permission_Service.class);
-        serviceIntent.putExtra("type", "autostart");
+        Intent serviceIntent = new Intent(Settings.this, Instructor_Floating_Service.class);
+        serviceIntent.putExtra(Instructor_Floating_Service.TYPE_INTENT_KEY, Instructor_Floating_Service.TYPE_AUTOSTART);
         startService(serviceIntent);
     }
 
@@ -505,9 +504,25 @@ public class Settings extends AppCompatActivity {
 
     public void openFloatingWindowPermission(View view) {
 
+
+
         Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                 Uri.parse("package:" + getPackageName()));
         startActivityForResult(intent, SYSTEM_ALERT_WINDOW_PERMISSION);
+
+//        new Timer().schedule(
+//                new TimerTask(){
+//
+//                    @Override
+//                    public void run(){
+//                        Intent serviceIntent = new Intent(Settings.this, Instructor_Floating_Service.class);
+//                        serviceIntent.putExtra(Instructor_Floating_Service.TYPE_INTENT_KEY, Instructor_Floating_Service.TYPE_DISPLAY_OVER_APPS);
+//                        startService(serviceIntent);
+//                        //if you need some code to run when the delay expires
+//                    }
+//
+//                }, 1000);
+
     }
 
     private void getAutostartPermission() {

@@ -148,7 +148,7 @@
             android:enabled="true"
             android:exported="false" />
         <service
-            android:name=".Widgets.Autostart_Permission_Service"
+            android:name=".Widgets.Instructor_Floating_Service"
             android:enabled="true"
             android:exported="false" /> <!-- //services -->
         <provider

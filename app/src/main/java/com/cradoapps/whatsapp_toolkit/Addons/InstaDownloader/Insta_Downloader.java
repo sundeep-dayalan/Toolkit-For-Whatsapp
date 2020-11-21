@@ -58,6 +58,8 @@ import com.arlib.floatingsearchview.suggestions.model.SearchSuggestion;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
+import com.cradoapps.whatsapp_toolkit.Widgets.Instructor_Floating_Service;
+import com.cradoapps.whatsapp_toolkit.activity.Broadcaster.Broadcaster;
 import com.google.android.material.navigation.NavigationView;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 //import com.sundeep.Rado_Whatsapp_Toolkit.Addons.InstaDownloader.Stories.data.localpojo.DrawerMenuPojo;
@@ -659,6 +661,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     public void openInstagram(View view) {
         ClickEffectBouncer.animate(getApplicationContext(), view);
+        Intent serviceIntent = new Intent(Insta_Downloader.this, Instructor_Floating_Service.class);
+        serviceIntent.putExtra(Instructor_Floating_Service.TYPE_INTENT_KEY, Instructor_Floating_Service.TYPE_INSTAGRAM_INSTRUCTOR);
+        startService(serviceIntent);
         gotoinstagram();
     }
 
@@ -1671,6 +1676,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             } else {
                 Intent in = new Intent(Insta_Downloader.this, ImageViewerActivity.class);
                 in.putExtra("path", FilePath);
+                in.putExtra(ImageViewerActivity.INTENT_KEY_SAVE,false);
+                in.putExtra(ImageViewerActivity.INTENT_KEY_SHARE,true);
                 in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(in);
             }
