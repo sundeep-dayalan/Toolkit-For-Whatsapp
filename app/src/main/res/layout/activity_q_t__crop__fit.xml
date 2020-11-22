@@ -306,8 +306,7 @@
             android:layout_marginTop="20dp"
             android:orientation="vertical">
 
-            <LinearLayout
-                android:layout_gravity="center_horizontal"
+            <RelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
@@ -316,13 +315,18 @@
                     android:layout_width="90dp"
                     android:layout_height="wrap_content"
                     android:text="Margin size"
+                    android:layout_alignParentStart="true"
                     android:maxLines="2"
                     android:textColor="#000"
                     android:textSize="16sp"/>
                 <SeekBar
                     android:id="@+id/seekbar_margin_size"
-                    android:layout_gravity="center_vertical"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/margin_TV"
+                    android:layout_toStartOf="@id/marginSizeText"
                     android:layout_marginLeft="10dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
                     android:layout_width="198dp"
                     android:layout_height="wrap_content"/>
                 <TextView
@@ -330,21 +334,24 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
+                    android:layout_alignParentEnd="true"
                     android:layout_gravity="center"
                     android:textColor="#000"
                     android:textSize="14sp"
                     />
 
-            </LinearLayout>
+            </RelativeLayout>
 
             <LinearLayout
                 android:layout_gravity="center_horizontal"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
+                android:weightSum="6"
                 android:layout_marginTop="20dp">
                 <TextView
                     android:id="@+id/margin_color_TV"
+                    android:layout_weight="2"
                     android:layout_width="100dp"
                     android:layout_height="wrap_content"
                     android:text="Margin color"
@@ -360,12 +367,14 @@
 <!--                    android:layout_height="wrap_content"/>-->
                 <TextView
                     android:id="@+id/marginColor"
+                    android:layout_weight="1"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:background="#EAE7E7"
                     android:onClick="setMarginColor"/>
 
                 <TextView
+                    android:layout_weight="2"
                     android:layout_marginLeft="30dp"
                     android:id="@+id/background_color_TV"
                     android:layout_width="135dp"
@@ -382,10 +391,12 @@
 <!--                    android:layout_width="150dp"-->
 <!--                    android:layout_height="wrap_content"/>-->
                 <TextView
+                    android:layout_weight="1"
                     android:id="@+id/backgroundColor"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:background="@color/black"
+
                     android:onClick="setBackgroundColor"/>
 
 
