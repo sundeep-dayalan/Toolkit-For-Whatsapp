@@ -14,6 +14,11 @@ import android.os.Environment;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.os.Bundle;
+import android.renderscript.Allocation;
+import android.renderscript.Element;
+import android.renderscript.RenderScript;
+import android.renderscript.ScriptIntrinsicBlur;
+import android.speech.tts.TextToSpeech;
 import android.util.Log;
 import android.view.View;
 import android.view.animation.TranslateAnimation;
@@ -41,8 +46,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
-import io.alterac.blurkit.BlurLayout;
+//import io.alterac.blurkit.BlurLayout;
 import me.grantland.widget.AutofitTextView;
+import top.defaults.colorpicker.ColorPickerPopup;
 
 public class Dp_Editor extends AppCompatActivity {
     private static final String TEMP_PHOTO_FILE = "rado.jpg";
@@ -59,7 +65,7 @@ public class Dp_Editor extends AppCompatActivity {
     String[] styles;
     int number_Of_Styles = 0;
     int applied_style = 0;
-    BlurLayout blurLayout;
+    ImageView blurLayout;
     Uri Image_uri = null;
     String Image_path = null;
     ZoomLayout zoomLayout;
@@ -78,6 +84,9 @@ public class Dp_Editor extends AppCompatActivity {
 
     boolean isStyleApplied = false;
     String currentlyAppliedStyle = "";
+    int initialMarginColor=15394791;
+    int initialBackgroundColor=0;
+    TextView marginSizeText;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -87,7 +96,7 @@ public class Dp_Editor extends AppCompatActivity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
-
+        marginSizeText=findViewById(R.id.marginSizeText);
         imageView = findViewById(R.id.imageView);
         //imageView.setImageResource(R.drawable.logo);
 //        lp= (RelativeLayout.LayoutParams) imageView
@@ -100,8 +109,8 @@ public class Dp_Editor extends AppCompatActivity {
         editArea = findViewById(R.id.editArea);
         circle_indication = findViewById(R.id.circle_indication);
         seekbar_margin_size = findViewById(R.id.seekbar_margin_size);
-        seekbar_margin_color = findViewById(R.id.seekbar_margin_color);
-        seekbar_background_color = findViewById(R.id.seekbar_background_color);
+//        seekbar_margin_color = findViewById(R.id.seekbar_margin_color);
+//        seekbar_background_color = findViewById(R.id.seekbar_background_color);
         margin_layout = findViewById(R.id.margin_layout);
         blurLayout = findViewById(R.id.blurLayout);
         bg_image = findViewById(R.id.bg_image);
@@ -187,6 +196,7 @@ public class Dp_Editor extends AppCompatActivity {
         seekbar_margin_size.setMin(0);
         seekbar_margin_size.setMax(200);
 
+
         seekbar_margin_size.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int i, boolean b) {
@@ -194,6 +204,7 @@ public class Dp_Editor extends AppCompatActivity {
                 RelativeLayout.LayoutParams relativeParams = (RelativeLayout.LayoutParams) margin_layout.getLayoutParams();
                 relativeParams.setMargins(i, i, i, i);  // left, top, right, bottom
                 margin_layout.setLayoutParams(relativeParams);
+                marginSizeText.setText(String.valueOf(i/10));
             }
 
             @Override
@@ -207,110 +218,207 @@ public class Dp_Editor extends AppCompatActivity {
             }
         });
 
-        seekbar_margin_color.setMax(256 * 7 - 1);
-        seekbar_margin_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (fromUser) {
-                    int r = 0;
-                    int g = 0;
-                    int b = 0;
+//        seekbar_margin_color.setMax(256 * 7 - 1);
+//        seekbar_margin_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+//            @Override
+//            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+//                if (fromUser) {
+//                    int r = 0;
+//                    int g = 0;
+//                    int b = 0;
+//
+//                    if (progress < 256) {
+//                        b = progress;
+//                    } else if (progress < 256 * 2) {
+//                        g = progress % 256;
+//                        b = 256 - progress % 256;
+//                    } else if (progress < 256 * 3) {
+//                        g = 255;
+//                        b = progress % 256;
+//                    } else if (progress < 256 * 4) {
+//                        r = progress % 256;
+//                        g = 256 - progress % 256;
+//                        b = 256 - progress % 256;
+//                    } else if (progress < 256 * 5) {
+//                        r = 255;
+//                        g = 0;
+//                        b = progress % 256;
+//                    } else if (progress < 256 * 6) {
+//                        r = 255;
+//                        g = progress % 256;
+//                        b = 256 - progress % 256;
+//                    } else if (progress < 256 * 7) {
+//                        r = 255;
+//                        g = 255;
+//                        b = progress % 256;
+//                    }
+//
+//                    editArea.setBackgroundColor(Color.argb(255, r, g, b));
+//                }
+//            }
+//
+//            @Override
+//            public void onStartTrackingTouch(SeekBar seekBar) {
+//
+//            }
+//
+//            @Override
+//            public void onStopTrackingTouch(SeekBar seekBar) {
+//
+//            }
+//        });
 
-                    if (progress < 256) {
-                        b = progress;
-                    } else if (progress < 256 * 2) {
-                        g = progress % 256;
-                        b = 256 - progress % 256;
-                    } else if (progress < 256 * 3) {
-                        g = 255;
-                        b = progress % 256;
-                    } else if (progress < 256 * 4) {
-                        r = progress % 256;
-                        g = 256 - progress % 256;
-                        b = 256 - progress % 256;
-                    } else if (progress < 256 * 5) {
-                        r = 255;
-                        g = 0;
-                        b = progress % 256;
-                    } else if (progress < 256 * 6) {
-                        r = 255;
-                        g = progress % 256;
-                        b = 256 - progress % 256;
-                    } else if (progress < 256 * 7) {
-                        r = 255;
-                        g = 255;
-                        b = progress % 256;
+//        seekbar_background_color.setMax(256 * 7 - 1);
+//        seekbar_background_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+//            @Override
+//            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+//                if (fromUser) {
+//
+//                    System.out.println("Progess: " + progress);
+//
+//                    int r = 0;
+//                    int g = 0;
+//                    int b = 0;
+//
+//                    if (progress < 256) {
+//                        b = progress;
+//                    } else if (progress < 256 * 2) {
+//                        g = progress % 256;
+//                        b = 256 - progress % 256;
+//                    } else if (progress < 256 * 3) {
+//                        g = 255;
+//                        b = progress % 256;
+//                    } else if (progress < 256 * 4) {
+//                        r = progress % 256;
+//                        g = 256 - progress % 256;
+//                        b = 256 - progress % 256;
+//                    } else if (progress < 256 * 5) {
+//                        r = 255;
+//                        g = 0;
+//                        b = progress % 256;
+//                    } else if (progress < 256 * 6) {
+//                        r = 255;
+//                        g = progress % 256;
+//                        b = 256 - progress % 256;
+//                    } else if (progress < 256 * 7) {
+//                        r = 255;
+//                        g = 255;
+//                        b = progress % 256;
+//                    }
+//
+//                    margin_layout.setBackgroundColor(Color.argb(255, r, g, b));
+//                }
+//            }
+//
+//            @Override
+//            public void onStartTrackingTouch(SeekBar seekBar) {
+//
+//            }
+//
+//            @Override
+//            public void onStopTrackingTouch(SeekBar seekBar) {
+//
+//            }
+//        });
+
+
+
+
+    }
+
+    public void setMarginColor(View view){
+        new ColorPickerPopup.Builder(this)
+
+                .initialColor(initialMarginColor) // Set initial color
+                .enableBrightness(true) // Enable brightness slider or not
+                .enableAlpha(false) // Enable alpha slider or not
+                .okTitle("SELECT")
+                .cancelTitle("CANCEL")
+                .showIndicator(true)
+                .showValue(false)
+                .build()
+                .show(view, new ColorPickerPopup.ColorPickerObserver() {
+                    @Override
+                    public void onColorPicked(int selectedColor) {
+
+
+                        try {
+                            editArea.setBackgroundColor(Color.argb(
+                                    (selectedColor >> 24) & 0xFF,
+                                    (selectedColor >> 16) & 0xFF,
+                                    (selectedColor >> 8) & 0xFF,
+                                    (selectedColor) & 0xFF
+                            ));
+
+//                            margin_layout.setBackgroundColor(Color.argb(255, r, g, b));
+                        } catch (Exception e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                            editArea.setBackgroundColor(Color.parseColor("#636161"));
+                            e.printStackTrace();
+                        }
+
+                        TextView marginColorTextView=(TextView)findViewById(R.id.marginColor);
+                        marginColorTextView.setBackgroundColor(selectedColor);
+                        initialMarginColor=selectedColor;
+//                        selectedStickerOutlineColorFromColorPalette = selectedColor;
+//                        StickerOutline_r= (selectedColor >> 16) & 0xFF;
+//                        StickerOutline_g = (selectedColor >> 8) & 0xFF;
+//                        StickerOutline_b = (selectedColor) & 0xFF;
+//                        StickerOutline_a = (selectedColor >> 24) & 0xFF;
+
+                        //Toast.makeText(getApplicationContext(),"Color: "+ String.format("#%06X", (0xFFFFFF & selectedColor)),Toast.LENGTH_SHORT).show();
                     }
 
-                    editArea.setBackgroundColor(Color.argb(255, r, g, b));
-                }
-            }
 
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
+                });
+    }
 
-            }
 
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
+    public void setBackgroundColor(View view){
+        new ColorPickerPopup.Builder(this)
 
-            }
-        });
+                .initialColor(initialBackgroundColor) // Set initial color
+                .enableBrightness(true) // Enable brightness slider or not
+                .enableAlpha(false) // Enable alpha slider or not
+                .okTitle("SELECT")
+                .cancelTitle("CANCEL")
+                .showIndicator(true)
+                .showValue(false)
+                .build()
+                .show(view, new ColorPickerPopup.ColorPickerObserver() {
+                    @Override
+                    public void onColorPicked(int selectedColor) {
 
-        seekbar_background_color.setMax(256 * 7 - 1);
-        seekbar_background_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (fromUser) {
 
-                    System.out.println("Progess: " + progress);
+                        try {
+                            margin_layout.setBackgroundColor(Color.argb(
+                                    (selectedColor >> 24) & 0xFF,
+                                    (selectedColor >> 16) & 0xFF,
+                                    (selectedColor >> 8) & 0xFF,
+                                    (selectedColor) & 0xFF
+                            ));
 
-                    int r = 0;
-                    int g = 0;
-                    int b = 0;
+//                            margin_layout.setBackgroundColor(Color.argb(255, r, g, b));
+                        } catch (Exception e) {
+                            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                            margin_layout.setBackgroundColor(Color.parseColor("#636161"));
+                            e.printStackTrace();
+                        }
 
-                    if (progress < 256) {
-                        b = progress;
-                    } else if (progress < 256 * 2) {
-                        g = progress % 256;
-                        b = 256 - progress % 256;
-                    } else if (progress < 256 * 3) {
-                        g = 255;
-                        b = progress % 256;
-                    } else if (progress < 256 * 4) {
-                        r = progress % 256;
-                        g = 256 - progress % 256;
-                        b = 256 - progress % 256;
-                    } else if (progress < 256 * 5) {
-                        r = 255;
-                        g = 0;
-                        b = progress % 256;
-                    } else if (progress < 256 * 6) {
-                        r = 255;
-                        g = progress % 256;
-                        b = 256 - progress % 256;
-                    } else if (progress < 256 * 7) {
-                        r = 255;
-                        g = 255;
-                        b = progress % 256;
+                        TextView backgroundColorTextView=(TextView)findViewById(R.id.backgroundColor);
+                        backgroundColorTextView.setBackgroundColor(selectedColor);
+                        initialBackgroundColor=selectedColor;
+//                        selectedStickerOutlineColorFromColorPalette = selectedColor;
+//                        StickerOutline_r= (selectedColor >> 16) & 0xFF;
+//                        StickerOutline_g = (selectedColor >> 8) & 0xFF;
+//                        StickerOutline_b = (selectedColor) & 0xFF;
+//                        StickerOutline_a = (selectedColor >> 24) & 0xFF;
+
+                        //Toast.makeText(getApplicationContext(),"Color: "+ String.format("#%06X", (0xFFFFFF & selectedColor)),Toast.LENGTH_SHORT).show();
                     }
 
-                    margin_layout.setBackgroundColor(Color.argb(255, r, g, b));
-                }
-            }
 
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-
-            }
-        });
-
-
+                });
     }
 
 
@@ -397,6 +505,9 @@ public class Dp_Editor extends AppCompatActivity {
                         avi.setVisibility(View.GONE);
 
                         imageView.setImageBitmap(bitmap);
+                        Bitmap a=blur(getApplicationContext(),bitmap,0.1f,15f);
+                        blurLayout.setImageBitmap(a);
+
                         editor.setVisibility(View.VISIBLE);
                         //uploadVideo.setBackgroundResource(R.drawable.dp_save_button);
                         btn_save.setVisibility(View.VISIBLE);
@@ -915,4 +1026,24 @@ public class Dp_Editor extends AppCompatActivity {
             blurLayout.setVisibility(View.GONE);
         }
     }
+
+    public static Bitmap blur(Context context, Bitmap image,float BITMAP_SCALE,float BLUR_RADIUS) {
+        int width = Math.round(image.getWidth() * BITMAP_SCALE);
+        int height = Math.round(image.getHeight() * BITMAP_SCALE);
+
+        Bitmap inputBitmap = Bitmap.createScaledBitmap(image, width, height, false);
+        Bitmap outputBitmap = Bitmap.createBitmap(inputBitmap);
+
+        RenderScript rs = RenderScript.create(context);
+        ScriptIntrinsicBlur theIntrinsic = ScriptIntrinsicBlur.create(rs, Element.U8_4(rs));
+        Allocation tmpIn = Allocation.createFromBitmap(rs, inputBitmap);
+        Allocation tmpOut = Allocation.createFromBitmap(rs, outputBitmap);
+        theIntrinsic.setRadius(BLUR_RADIUS);
+        theIntrinsic.setInput(tmpIn);
+        theIntrinsic.forEach(tmpOut);
+        tmpOut.copyTo(outputBitmap);
+
+        return outputBitmap;
+    }
+
 }

@@ -48,7 +48,7 @@
             android:id="@+id/info_head"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-           android:layout_gravity="center_horizontal"
+            android:layout_gravity="center_horizontal"
             android:text="Make stunning \ndisplay pictures"
             android:textSize="25sp"
             android:maxLines="2"
@@ -62,16 +62,16 @@
 
 
 
-<!--    <TextView
-        android:id="@+id/output_path"
-        android:layout_width="wrap_content"
-        android:layout_marginLeft="50dp"
-        android:layout_marginRight="50dp"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:textSize="10dp"
-        android:text=""
-        android:layout_marginTop="30dp"/>-->
+    <!--    <TextView
+            android:id="@+id/output_path"
+            android:layout_width="wrap_content"
+            android:layout_marginLeft="50dp"
+            android:layout_marginRight="50dp"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:textSize="10dp"
+            android:text=""
+            android:layout_marginTop="30dp"/>-->
 
 
     <RelativeLayout
@@ -165,14 +165,14 @@
         android:layout_centerHorizontal="true"
         android:orientation="vertical">
 
-    <!--    <TextView
+        <!--    <TextView
 
-            android:layout_alignParentTop="true"
-            android:layout_width="200dp"
-            android:layout_height="30dp"
-            android:layout_centerHorizontal="true"
-            android:background="@drawable/drag_info"
-            android:layout_marginBottom="20dp"/>-->
+                android:layout_alignParentTop="true"
+                android:layout_width="200dp"
+                android:layout_height="30dp"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/drag_info"
+                android:layout_marginBottom="20dp"/>-->
 
         <LinearLayout
             android:layout_centerHorizontal="true"
@@ -215,7 +215,7 @@
                 android:layout_height="match_parent"
                 android:layout_centerHorizontal="true"
                 android:layout_centerVertical="true"
-                android:background="#FFF"
+                android:background="#000"
                 android:layout_margin="1dp">
                 <ImageView
                     android:layout_width="match_parent"
@@ -223,50 +223,49 @@
                     android:scaleType="centerCrop"
                     android:id="@+id/bg_image"/>
 
-                <io.alterac.blurkit.BlurLayout
+                <ImageView
                     android:visibility="gone"
                     android:id="@+id/blurLayout"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    blurkit:blk_blurRadius="15"
-                    blurkit:blk_downscaleFactor="0.1"
-                    blurkit:blk_fps="0" />
+                    android:scaleType="centerCrop"
+                    />
 
 
-                    <com.otaliastudios.zoom.ZoomLayout
-                        android:id="@+id/ZoomLayout"
+                <com.otaliastudios.zoom.ZoomLayout
+                    android:id="@+id/ZoomLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="vertical|horizontal"
+                    app:transformation="centerInside"
+                    app:transformationGravity="auto"
+                    app:alignment="center"
+                    app:overScrollHorizontal="true"
+                    app:overScrollVertical="true"
+                    app:overPinchable="true"
+                    app:horizontalPanEnabled="true"
+                    app:verticalPanEnabled="true"
+                    app:zoomEnabled="true"
+                    app:flingEnabled="true"
+                    app:scrollEnabled="true"
+                    app:oneFingerScrollEnabled="true"
+                    app:twoFingersScrollEnabled="true"
+                    app:threeFingersScrollEnabled="true"
+                    android:scrollbarSize="0dp"
+                    app:minZoom="0.1"
+                    app:minZoomType="zoom"
+                    app:maxZoom="15.5"
+                    app:maxZoomType="zoom"
+                    app:animationDuration="280"
+                    app:hasClickableChildren="false">
+
+                    <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:scrollbars="vertical|horizontal"
-                        app:transformation="centerInside"
-                        app:transformationGravity="auto"
-                        app:alignment="center"
-                        app:overScrollHorizontal="true"
-                        app:overScrollVertical="true"
-                        app:overPinchable="true"
-                        app:horizontalPanEnabled="true"
-                        app:verticalPanEnabled="true"
-                        app:zoomEnabled="true"
-                        app:flingEnabled="true"
-                        app:scrollEnabled="true"
-                        app:oneFingerScrollEnabled="true"
-                        app:twoFingersScrollEnabled="true"
-                        app:threeFingersScrollEnabled="true"
-                        android:scrollbarSize="0dp"
-                        app:minZoom="0.1"
-                        app:minZoomType="zoom"
-                        app:maxZoom="15.5"
-                        app:maxZoomType="zoom"
-                        app:animationDuration="280"
-                        app:hasClickableChildren="false">
+                        android:scaleType="centerCrop"
+                        android:id="@+id/imageView"/>
 
-                        <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:scaleType="centerCrop"
-                            android:id="@+id/imageView"/>
-
-                    </com.otaliastudios.zoom.ZoomLayout>
+                </com.otaliastudios.zoom.ZoomLayout>
 
 
 
@@ -279,7 +278,7 @@
 
 
             </RelativeLayout>
-<!--            END OF MARGIN LAYOUT-->
+            <!--            END OF MARGIN LAYOUT-->
 
 
             <TextView
@@ -289,14 +288,14 @@
                 android:layout_height="match_parent"
                 android:background="@drawable/circle"/>
 
-<!--            FOR INDICATION-->
+            <!--            FOR INDICATION-->
 
 
 
 
 
         </RelativeLayout>
-<!--        END OF EDIT LAYOUT-->
+        <!--        END OF EDIT LAYOUT-->
 
         <LinearLayout
             android:layout_above="@id/styles_head"
@@ -307,48 +306,99 @@
             android:layout_marginTop="20dp"
             android:orientation="vertical">
 
-            <LinearLayout
-                android:layout_gravity="center_horizontal"
+            <RelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
                 <TextView
                     android:id="@+id/margin_TV"
-                    android:layout_width="120dp"
+                    android:layout_width="90dp"
                     android:layout_height="wrap_content"
                     android:text="Margin size"
+                    android:layout_alignParentStart="true"
                     android:maxLines="2"
                     android:textColor="#000"
                     android:textSize="16sp"/>
                 <SeekBar
                     android:id="@+id/seekbar_margin_size"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginLeft="20dp"
-                    android:layout_width="150dp"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@id/margin_TV"
+                    android:layout_toStartOf="@id/marginSizeText"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_width="198dp"
                     android:layout_height="wrap_content"/>
+                <TextView
+                    android:id="@+id/marginSizeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:layout_alignParentEnd="true"
+                    android:layout_gravity="center"
+                    android:textColor="#000"
+                    android:textSize="14sp"
+                    />
 
-            </LinearLayout>
+            </RelativeLayout>
 
             <LinearLayout
                 android:layout_gravity="center_horizontal"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
+                android:weightSum="6"
                 android:layout_marginTop="20dp">
                 <TextView
                     android:id="@+id/margin_color_TV"
-                    android:layout_width="120dp"
+                    android:layout_weight="2"
+                    android:layout_width="100dp"
                     android:layout_height="wrap_content"
                     android:text="Margin color"
                     android:maxLines="2"
                     android:textColor="#000"
-                    android:textSize="16sp"/>
-                <SeekBar
-                    android:id="@+id/seekbar_margin_color"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginLeft="20dp"
-                    android:layout_width="150dp"
-                    android:layout_height="wrap_content"/>
+                    android:textSize="16sp"
+                    android:onClick="setMarginColor"/>
+                <!--                <SeekBar-->
+                <!--                    android:id="@+id/seekbar_margin_color"-->
+                <!--                    android:layout_gravity="center_vertical"-->
+                <!--                    android:layout_marginLeft="20dp"-->
+                <!--                    android:layout_width="150dp"-->
+                <!--                    android:layout_height="wrap_content"/>-->
+                <TextView
+                    android:id="@+id/marginColor"
+                    android:layout_weight="1"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="#EAE7E7"
+                    android:onClick="setMarginColor"/>
+
+                <TextView
+                    android:layout_weight="2"
+                    android:layout_marginLeft="30dp"
+                    android:id="@+id/background_color_TV"
+                    android:layout_width="135dp"
+                    android:layout_height="wrap_content"
+                    android:text="Background color"
+                    android:maxLines="2"
+                    android:textColor="#000"
+                    android:textSize="16sp"
+                    android:onClick="setBackgroundColor"/>
+                <!--                <SeekBar-->
+                <!--                    android:id="@+id/seekbar_background_color"-->
+                <!--                    android:layout_gravity="center_vertical"-->
+                <!--                    android:layout_marginLeft="20dp"-->
+                <!--                    android:layout_width="150dp"-->
+                <!--                    android:layout_height="wrap_content"/>-->
+                <TextView
+                    android:layout_weight="1"
+                    android:id="@+id/backgroundColor"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@color/black"
+
+                    android:onClick="setBackgroundColor"/>
+
 
             </LinearLayout>
 
@@ -358,20 +408,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginTop="20dp">
-                <TextView
-                    android:id="@+id/background_color_TV"
-                    android:layout_width="120dp"
-                    android:layout_height="wrap_content"
-                    android:text="Background color"
-                    android:maxLines="2"
-                    android:textColor="#000"
-                    android:textSize="16sp"/>
-                <SeekBar
-                    android:id="@+id/seekbar_background_color"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginLeft="20dp"
-                    android:layout_width="150dp"
-                    android:layout_height="wrap_content"/>
 
             </LinearLayout>
 
@@ -394,7 +430,7 @@
                 android:layout_width="30dp"
                 android:layout_height="match_parent"
                 android:layout_alignParentRight="true"
-                 />
+                />
 
         </RelativeLayout>
 
@@ -464,21 +500,21 @@
                     android:background="@drawable/dp_editor_styles_background"
                     android:text="SOLID" />
 
-              <!--  <RelativeLayout
-                    android:layout_width="100dp"
-                    android:layout_height="50dp"
-                    android:layout_gravity="center_vertical"
-                    android:layout_marginStart="20dp"
-                    android:background="@drawable/dp_editor_styles_background">
+                <!--  <RelativeLayout
+                      android:layout_width="100dp"
+                      android:layout_height="50dp"
+                      android:layout_gravity="center_vertical"
+                      android:layout_marginStart="20dp"
+                      android:background="@drawable/dp_editor_styles_background">
 
-                    <TextView
-                        android:layout_centerHorizontal="true"
-                        android:layout_centerVertical="true"
-                        android:layout_width="50dp"
-                        android:layout_height="15dp"
-                        android:background="@drawable/logo_white"/>
+                      <TextView
+                          android:layout_centerHorizontal="true"
+                          android:layout_centerVertical="true"
+                          android:layout_width="50dp"
+                          android:layout_height="15dp"
+                          android:background="@drawable/logo_white"/>
 
-                </RelativeLayout>-->
+                  </RelativeLayout>-->
 
                 <TextView
                     android:onClick="applyFameStyle"
@@ -612,7 +648,6 @@
         android:layout_width="50dp"
         android:layout_height="30dp"
         style="@style/AVLoadingIndicatorView"
-        android:visibility="visible"
         app:indicatorName="LineScaleIndicator"
         app:indicatorColor="@color/blueish_theme"
         android:layout_alignParentBottom="true"
@@ -621,6 +656,7 @@
         />
 
     <com.balysv.materialripple.MaterialRippleLayout
+
         android:id="@+id/uploadVideoRipple"
         app:mrl_rippleOverlay="@bool/rippleOverlay"
         app:mrl_rippleColor="@color/rippleColorForDarkSurface"
