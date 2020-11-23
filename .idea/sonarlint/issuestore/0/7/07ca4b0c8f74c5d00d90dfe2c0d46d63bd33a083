@@ -1,0 +1,29 @@
+
+U	java:S106/"9Replace this use of System.out or System.err by a logger.(ô‘Ğ8¢…½©ß.
+L
+java:S1874."/Remove this use of "getText"; it is deprecated.(ÄŞ…·8¢…½©ß.
+H
+java:S1128"+Remove this unused import 'java.util.Date'.(¸…¼ü8¢…½©ß.
+U
+java:S1128	"3Remove this unused import 'android.os.Environment'.(É¿‹Ãûÿÿÿÿ8¢…½©ß.
+U
+java:S1128"3Remove this unused import 'android.text.TextUtils'.(û˜½Õøÿÿÿÿ8¢…½©ß.
+W
+java:S1128"5Remove this unused import 'android.content.ClipData'.(°ú‚üÿÿÿÿ8¢…½©ß.
+R
+java:S1128"0Remove this unused import 'java.io.IOException'.(ªº»Úıÿÿÿÿ8¢…½©ß.
+O
+java:S1128"-Remove this unused import 'android.util.Log'.(Ô¦Ø²øÿÿÿÿ8¢…½©ß.
+O
+java:S1128"3Remove this unused import 'java.io.BufferedWriter'.(¬õº/8¢…½©ß.
+c
+java:S1128"ARemove this unused import 'java.util.concurrent.ExecutorService'.(æ÷–£ùÿÿÿÿ8¢…½©ß.
+Q
+java:S1128"/Remove this unused import 'java.io.FileWriter'.(Ã‘ÅÃıÿÿÿÿ8¢…½©ß.
+F
+java:S1128")Remove this unused import 'java.io.File'.(†Ğ¥Å8¢…½©ß.
+]
+java:S1128";Remove this unused import 'java.util.concurrent.Executors'.(äåÒÛÿÿÿÿÿ8¢…½©ß.
+J
+java:S1604,"(Make this anonymous inner class a lambda(ú”„±şÿÿÿÿ8¢…½©ß.
+{	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(š‡¯úÿÿÿÿ8¢…½©ß.

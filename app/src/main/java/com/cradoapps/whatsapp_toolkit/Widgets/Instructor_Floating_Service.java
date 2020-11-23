@@ -172,7 +172,7 @@ public class Instructor_Floating_Service extends Service {
                 t.cancel();
                 stopSelf();
                 ClickEffectBouncer.animate(mFloatingView.getContext(),v);
-                SharedPrefs.setBooleanPreference(getApplicationContext(),SharedPrefs.INSTAGRAM_INSTRUCTOR_CLOSE_KEY,true);
+
             }
         });
 
@@ -182,6 +182,7 @@ public class Instructor_Floating_Service extends Service {
                 t.cancel();
                 stopSelf();
                 ClickEffectBouncer.animate(mFloatingView.getContext(),v);
+                SharedPrefs.setBooleanPreference(getApplicationContext(),SharedPrefs.INSTAGRAM_INSTRUCTOR_CLOSE_KEY,true);
             }
         });
 

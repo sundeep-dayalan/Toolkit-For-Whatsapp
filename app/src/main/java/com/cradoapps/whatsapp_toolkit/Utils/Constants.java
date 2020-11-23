@@ -156,5 +156,6 @@ public class Constants {
     public final static String QUICKACCESS_MEMORY_MANAGER_Activity =MEMORY_MANAGER_ACTIVITY_LABEL;
 
 
+    public static boolean isInstantDownload=false;
 
 }

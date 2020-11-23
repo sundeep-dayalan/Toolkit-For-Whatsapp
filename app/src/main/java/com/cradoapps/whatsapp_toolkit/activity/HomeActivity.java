@@ -177,6 +177,13 @@ public class HomeActivity extends AppCompatActivity
 
             try {
                 startService(new Intent(HomeActivity.this, ClipboardMonitorService.class));
+
+//                Intent intent = new Intent(getApplicationContext(), ClipboardMonitorService.class);
+//                getApplicationContext().startService(intent);
+//
+//                ContextCompat.startForegroundService(getApplicationContext(), intent);
+
+
             } catch (Exception exception) {
                 exception.printStackTrace();
             }

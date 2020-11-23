@@ -193,20 +193,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
     public boolean isSearchDataPopulatedInDataHelper = false;
 
     TextView search_button;
+    boolean isInstaDownload = false;
 
-
-    /**
-     * Change this to {@code false} when you want to use the downloadable Emoji font.
-     */
-    private static final boolean USE_BUNDLED_EMOJI = true;
-
-    // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F4BB] (PERSONAL COMPUTER)
-    private static final String WOMAN_TECHNOLOGIST = "\uD83D\uDC69\u200D\uD83D\uDCBB";
-
-    // [U+1F469] (WOMAN) + [U+200D] (ZERO WIDTH JOINER) + [U+1F3A4] (MICROPHONE)
-    private static final String WOMAN_SINGER = "\uD83D\uDC69\u200D\uD83C\uDFA4";
-
-    static final String EMOJI = WOMAN_TECHNOLOGIST + " " + WOMAN_SINGER;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -220,7 +208,6 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             setTheme();
             initViews();
             createDirectory();
-
 
 
             ValidateAndStartBgProcess bgProcess = new ValidateAndStartBgProcess();
@@ -267,7 +254,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
                 //auto logout
                 try {
-                    if (Instadownloader_JSON.getJsonFile_Availability() && !( Instadownloader_JSON.getLastLogin().equals("null"))) {
+                    if (Instadownloader_JSON.getJsonFile_Availability() && !(Instadownloader_JSON.getLastLogin().equals("null"))) {
                         SimpleDateFormat myFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
                         String inputString1 = Instadownloader_JSON.getLastLogin();
                         System.out.println("Last login: " + inputString1);
@@ -367,6 +354,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                     showPasteURLLayout(true);
                     getStories();  //Async Task
 
+                    performInstantDownload();
+
                     try {
                         if (Instadownloader_JSON.getJsonFile_Availability()) {
                             updateRecords updateRecords = new updateRecords();
@@ -387,6 +376,17 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
             }
 
+        }
+    }
+
+    private void performInstantDownload() {
+
+
+        if (Constants.isInstantDownload) {
+            Constants.isInstantDownload = false;
+            Toast.makeText(getApplicationContext(), "Click download to start", Toast.LENGTH_SHORT).show();
+            pasteFromClipboard(null);
+            //download_button.performClick();
         }
     }
 
@@ -1078,6 +1078,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     public void goBack(View view) {
 
+        Constants.isInstantDownload = false;
+
         try {
             SearchDataHelper.userId.clear();
             SearchDataHelper.profilePicUrls.clear();
@@ -1274,7 +1276,18 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         System.out.println("username:" + username + " description:" + description + " " + "profilePicUrl:" + profilePicUrl);
 
                     } else {
-                        showErrorDiolog();
+
+                        runOnUiThread(new Runnable() {
+
+                            @Override
+                            public void run() {
+
+                                showErrorDiolog();
+
+                            }
+                        });
+
+
                         throw new InvalidParameterException("getFollowedUserDataAndMediaDescription returned null values");
                     }
 
@@ -1678,8 +1691,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             } else {
                 Intent in = new Intent(Insta_Downloader.this, ImageViewerActivity.class);
                 in.putExtra("path", FilePath);
-                in.putExtra(ImageViewerActivity.INTENT_KEY_SAVE,false);
-                in.putExtra(ImageViewerActivity.INTENT_KEY_SHARE,true);
+                in.putExtra(ImageViewerActivity.INTENT_KEY_SAVE, false);
+                in.putExtra(ImageViewerActivity.INTENT_KEY_SHARE, true);
                 in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(in);
             }

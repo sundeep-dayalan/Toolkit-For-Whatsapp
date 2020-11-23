@@ -1,6 +1,5 @@
 package com.cradoapps.whatsapp_toolkit.Utils;
 
-import android.app.IntentService;
 import android.app.Service;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -12,62 +11,85 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
-
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.Date;
 
 /**
  * Monitors the {@link ClipboardManager} for changes and logs the text to a file.
  */
-public class ClipboardMonitorService extends IntentService {
+public class ClipboardMonitorService extends Service {
 
+    private ClipboardManager mClipboardManager;
+    Context context=getBaseContext();
 
- 
-    public ClipboardMonitorService( ) {
-        super("clipboard");
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        mClipboardManager =
+                (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        mClipboardManager.addPrimaryClipChangedListener(
+                mOnPrimaryClipChangedListener);
     }
 
     @Override
-    public int onStartCommand(Intent intent, int flags, int startId) {
+    public void onDestroy() {
+        super.onDestroy();
 
-        clipBoardListener();
-
-        return Service.START_STICKY;
+        if (mClipboardManager != null) {
+            mClipboardManager.removePrimaryClipChangedListener(
+                    mOnPrimaryClipChangedListener);
+        }
     }
-
-    private void clipBoardListener() {
-
-        final ClipboardManager clipboard = (ClipboardManager) this.getSystemService(Context.CLIPBOARD_SERVICE);
-        clipboard.addPrimaryClipChangedListener( new ClipboardManager.OnPrimaryClipChangedListener() {
-            public void onPrimaryClipChanged() {
-                String a = clipboard.getText().toString();
-                System.out.println("Opening InstaDownloader\n"+a);
-                Toast.makeText(getBaseContext(),"Opening InstaDownloader\n"+a,Toast.LENGTH_LONG).show();
-
-
-            }
-        });
-
-    }
-
-
 
     @Override
     public IBinder onBind(Intent intent) {
         return null;
     }
 
-    @Override
-    protected void onHandleIntent(@Nullable Intent intent) {
-
-        clipBoardListener();
+    private boolean isExternalStorageWritable() {
+        String state = Environment.getExternalStorageState();
+        if (Environment.MEDIA_MOUNTED.equals(state)) {
+            return true;
+        }
+        return false;
     }
 
+    private ClipboardManager.OnPrimaryClipChangedListener mOnPrimaryClipChangedListener =
+            new ClipboardManager.OnPrimaryClipChangedListener() {
+                @Override
+                public void onPrimaryClipChanged() {
+                    ClipData clip = mClipboardManager.getPrimaryClip();
 
+                    if (clip!=null) {
+                        String a = clip.getItemAt(0).getText().toString();
+                        Log.d("CLIPDATA: ",a);
+                        //Toast.makeText(getBaseContext(), "Copy:\n" + a, Toast.LENGTH_LONG).show();
+
+
+                        Intent serviceIntent = new Intent(getApplicationContext(), FloatingServiceInstaDownloaderButton.class);
+                        serviceIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        getApplicationContext().startService(serviceIntent);
+                    }
+                }
+            };
+
+    private class WriteHistoryRunnable implements Runnable {
+        private final Date mNow;
+        private final CharSequence mTextToWrite;
+
+        public WriteHistoryRunnable(CharSequence text) {
+            mNow = new Date(System.currentTimeMillis());
+            mTextToWrite = text;
+        }
+
+        @Override
+        public void run() {
+            if (TextUtils.isEmpty(mTextToWrite)) {
+
+                return;
+            }
+
+
+        }
+    }
 }
