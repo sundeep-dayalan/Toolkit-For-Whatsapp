@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#9A000000"
-    tools:context=".Widgets.Instructor_Floating_Service">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.Widgets.Instructor_Floating_Service">
 
     <TextView
 
@@ -179,7 +179,6 @@
                     android:layout_marginStart="10dp"/>
 
                 <LinearLayout
-                    android:id="@+id/insta_username_layout"
                     android:layout_width="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_height="wrap_content"
@@ -214,7 +213,6 @@
 
 
                 <com.wang.avi.AVLoadingIndicatorView
-                    android:id="@+id/clickHereAviAnimation"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     style="@style/AVLoadingIndicatorView"
@@ -275,7 +273,6 @@
                         android:background="@drawable/insta_comment"/>
 
                     <TextView
-                        android:id="@+id/insta_send"
                         android:layout_toEndOf="@id/insta_comment"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
@@ -283,7 +280,6 @@
                         android:background="@drawable/insta_send"/>
 
                     <TextView
-                        android:id="@+id/insta_save"
                         android:layout_alignParentEnd="true"
                         android:layout_marginEnd="20dp"
                         android:layout_width="20dp"
@@ -341,7 +337,6 @@
 
         <TextView
             android:visibility="visible"
-            android:id="@+id/instagramInstructorDesc"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/instagramInstructorDesc"

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
 
-    tools:context=".Addons.ImageCropper.Crop_Adjust_BOTTOM_FRAGMENT">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.Crop_Adjust_BOTTOM_FRAGMENT">
 
 
     <LinearLayout

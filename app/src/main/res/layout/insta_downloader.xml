@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF"
     xmlns:card_view="http://schemas.android.com/apk/res-auto"
-    tools:context=".Addons.InstaDownloader.Insta_Downloader">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Insta_Downloader">
 
     <com.balysv.materialripple.MaterialRippleLayout
         android:id="@+id/back_ripple"

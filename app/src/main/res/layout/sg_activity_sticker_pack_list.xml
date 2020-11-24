@@ -6,7 +6,7 @@
     xmlns:card_view="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Addons.StickerGenerator.StickerPackListActivity"
+    tools:context="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackListActivity"
     tools:showIn="@layout/sg_activity_sticker_pack_list"
     android:background="#FFFFFF">
 
@@ -291,14 +291,6 @@
 
 
 
-            <TextView
-                android:visibility="gone"
-                android:layout_width="150dp"
-                android:layout_height="20dp"
-                android:background="@drawable/broadcast_info"
-                android:layout_below="@id/status_LL"
-                android:layout_centerHorizontal="true"
-                android:layout_marginTop="50dp"/>
 
 
 

@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#FFFFFF"
-    tools:context=".activity.ImageViewerActivity">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.ImageViewerActivity">
 
 <!--    <android.support.design.widget.AppBarLayout-->
 <!--        android:id="@+id/appbar"-->

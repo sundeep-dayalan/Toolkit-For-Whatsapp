@@ -1,0 +1,640 @@
+package com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Stories.fragments;
+
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
+import android.media.MediaScannerConnection;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.StrictMode;
+import android.provider.MediaStore;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.widget.VideoView;
+
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.target.Target;
+import com.bumptech.glide.request.transition.Transition;
+import com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.models.StoryModel;
+import com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.utils.InstaUtils;
+import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
+import com.jsibbold.zoomage.ZoomageView;
+import com.cradoapps.toolkit_for_whatsapp.Utils.App;
+import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
+import com.cradoapps.toolkit_for_whatsapp.Utils.InternetConnectivityHelper;
+import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
+import com.cradoapps.whatsapp_toolkit.R;
+import com.cradoapps.toolkit_for_whatsapp.activity.ViewFiles_GridView;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Created by Crado on 04-09-2020.
+ */
+
+
+public class StoryFragment extends Fragment {
+    private ZoomageView imageView;
+    private TextView save, share;
+    TextView back, downloads, progress_text;
+    private Bitmap bitmap;
+
+    private StoryModel storyItem;
+    private String url;
+    private boolean isDownloadImagePost;
+
+    private FrameLayout video;
+
+    private VideoView videoView;
+
+    private Context context;
+    private static Boolean isFromNet;
+    private String vidUrl;
+    private File cachedFile;
+
+    ImageView playButton;
+
+    private View view;
+
+    RelativeLayout progressBarLayout;
+
+    public void setDownloadedFile(boolean downloadedFile) {
+        isDownloadedFile = downloadedFile;
+    }
+
+    boolean isDownloadedFile = false;
+
+    public void setAlreadyDownloaded(boolean alreadyDownloaded) {
+        isAlreadyDownloaded = alreadyDownloaded;
+    }
+
+    private boolean isAlreadyDownloaded;
+
+    public StoryFragment() {
+        // Required empty public constructor
+    }
+
+    public void setUserVisibleHint(boolean isVisibleToUser) {
+        super.setUserVisibleHint(isVisibleToUser);
+        if (this.isVisible()) {
+            if (!isVisibleToUser)   // If we are becoming invisible, then...
+            {
+                if (videoView != null) {
+
+                    videoView.pause();
+
+                }
+            } else {
+                if (videoView != null) {
+
+                    //videoView.setPlayWhenReady(true);
+                    videoView.start();
+
+                }
+            }
+        }
+    }
+
+    public static StoryFragment newInstance(Boolean isFromNet) {
+        StoryFragment storyFragment = new StoryFragment();
+        isFromNet(isFromNet);
+
+        return storyFragment;
+    }
+
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        this.context = context;
+
+    }
+
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+
+        view = inflater.inflate(R.layout.fragment_story, container, false);
+
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(view.getContext()));
+
+        StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
+        StrictMode.setVmPolicy(builder.build());
+
+        imageView = view.findViewById(R.id.story_imageview);
+
+        downloads = view.findViewById(R.id.downloads);
+        save = view.findViewById(R.id.button_save);
+        share = view.findViewById(R.id.button_share);
+        back = view.findViewById(R.id.back);
+
+        video = view.findViewById(R.id.video_layout);
+        videoView = view.findViewById(R.id.video_view);
+
+        progressBarLayout = view.findViewById(R.id.progressBarLayout);
+        progress_text = view.findViewById(R.id.progress_text);
+        playButton=view.findViewById(R.id.playButton);
+        playButton.setVisibility(View.GONE);
+
+        videoView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                if(videoView.isPlaying()){
+                    videoView.pause();
+                    playButton.setVisibility(View.VISIBLE);
+                }
+                else{
+                    videoView.start();
+                    playButton.setVisibility(View.GONE);
+                }
+
+            }
+        });
+
+
+        setStory();
+
+        if (isDownloadedFile) {
+            save.setVisibility(View.GONE);
+        }
+
+        back.setOnClickListener(v -> {
+
+
+            assert getFragmentManager() != null;
+            if (getFragmentManager().getBackStackEntryCount() == 0) {
+                Objects.requireNonNull(getActivity()).finish();
+            } else {
+                getFragmentManager().popBackStack();
+            }
+
+
+        });
+
+        downloads.setOnClickListener(v -> {
+
+
+            Intent in = new Intent(getActivity(), ViewFiles_GridView.class);
+            in.putExtra("title", "STORIES");
+            in.putExtra("path", Constants.INSTADOWNLOADER_STORIES_FILES_PATH);
+            view.getContext().startActivity(in);
+
+        });
+
+
+        save.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                ClickEffectBouncer.animate(getContext(), view);
+
+                if (isAlreadyDownloaded) {
+                    Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
+                } else {
+                    if (url.endsWith(".jpg") && bitmap != null) {
+                        saveImage(bitmap);
+                    } else {
+                        if (url.contains(".jpg") && isDownloadImagePost) {
+                            saveImage(bitmap);
+                            Toast.makeText(context, "Already downloaded", Toast.LENGTH_SHORT).show();
+                        } else {
+                            if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
+                                new saveVideo(vidUrl).execute(new String[0]);
+                            } else {
+                                Toast.makeText(App.getAppContext(), "No internet connection!", Toast.LENGTH_SHORT).show();
+                            }
+
+                        }
+
+                    }
+                }
+
+
+            }
+        });
+
+        share.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                ClickEffectBouncer.animate(getContext(), view);
+
+                if (!isFromNet) {
+                    if (storyItem.getType() == 0) {
+                        shareLocalImage(storyItem.getFilePath());
+                    } else {
+                        shareLocalVideo(storyItem.getFilePath());
+                    }
+                } else {
+                    if (url.endsWith(".jpg")) {
+                        if (bitmap != null) {
+                            String bitmapPath = MediaStore.Images.Media.insertImage(getActivity().getContentResolver(), bitmap, "title", null);
+                            Uri bitmapUri = Uri.parse(bitmapPath);
+
+                            Intent intent = new Intent(Intent.ACTION_SEND);
+                            intent.setType("image/png");
+                            intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
+                            startActivity(Intent.createChooser(intent, "Share via..."));
+                        } else {
+                            Toast.makeText(getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+                        }
+                    } else {
+                        if (url.contains(".jpg") && isDownloadImagePost) {
+                            if (bitmap != null) {
+                                String bitmapPath = MediaStore.Images.Media.insertImage(getActivity().getContentResolver(), bitmap, "title", null);
+                                Uri bitmapUri = Uri.parse(bitmapPath);
+
+                                Intent intent = new Intent(Intent.ACTION_SEND);
+                                intent.setType("image/png");
+                                intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
+                                startActivity(Intent.createChooser(intent, "Share via..."));
+                            } else {
+                                Toast.makeText(getContext(), "Something went wrong", Toast.LENGTH_SHORT).show();
+                            }
+                        } else
+                            new ShareVid().execute(new String[0]);
+                    }
+                }
+            }
+        });
+
+
+        return view;
+    }
+
+    public void setStoryList(StoryModel story) {
+        this.storyItem = story;
+    }
+
+    public void getStories(String url) {
+        this.url = url;
+    }
+
+    public void setIsDownloadImagePost(Boolean isDownloadImagePost) {
+        this.isDownloadImagePost = isDownloadImagePost;
+    }
+
+
+    private void setStory() {
+
+        if (!isFromNet) {
+            if (storyItem.getSaved()) {
+
+                Glide.with(getActivity()).load(storyItem.getFilePath()).thumbnail(0.5f).listener(new RequestListener<Drawable>() {
+                    @Override
+                    public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                        return false;
+                    }
+
+
+                    @Override
+                    public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+
+
+                        return false;
+                    }
+                }).into(imageView);
+
+                if (storyItem.getType() == 1) {
+                    video.setVisibility(View.VISIBLE);
+                    imageView.setVisibility(View.GONE);
+                    //videoView.setSource(storyItem.getFilePath());
+                    videoView.setVideoPath(storyItem.getFilePath());
+                }
+
+
+            }
+        } else {
+            Glide.with(getActivity()).asBitmap().load(url).thumbnail(0.5f).into(new SimpleTarget<Bitmap>() {
+                @Override
+                public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
+                    bitmap = resource;
+                    imageView.setImageBitmap(bitmap);
+                }
+            });
+
+            if (!url.endsWith(".jpg")) {
+                if (url.contains(".jpg") && isDownloadImagePost) {
+                } else {
+
+                    vidUrl = InstaUtils.vids.get(url);
+                    if (vidUrl == null) vidUrl = url;
+                    video.setVisibility(View.VISIBLE);
+                    imageView.setVisibility(View.GONE);
+                    //videoView.setSource(vidUrl);
+                    videoView.setVideoPath(vidUrl);
+                    Log.d("playing_vid", "" + vidUrl);
+
+                }
+
+            }
+
+            save.setVisibility(View.VISIBLE);
+        }
+
+    }
+
+
+    private void saveImage(Bitmap bitmap) {
+        File file = new File(Constants.INSTADOWNLOADER_STORIES_FILES_PATH);
+        if (!file.exists())
+            file.mkdirs();
+
+        String fileName = "04-12-97-" + System.currentTimeMillis() + ".jpg";
+
+        File newImage = new File(file, fileName);
+        if (newImage.exists()) file.delete();
+        try {
+            FileOutputStream out = new FileOutputStream(newImage);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, out);
+            out.flush();
+            out.close();
+
+            Toast.makeText(getActivity(), "Download Complete", Toast.LENGTH_SHORT).show();
+
+            if (Build.VERSION.SDK_INT >= 19) {
+                MediaScannerConnection.scanFile(getActivity(), new String[]{newImage.getAbsolutePath()}, null, new MediaScannerConnection.OnScanCompletedListener() {
+                    public void onScanCompleted(String path, Uri uri) {
+                    }
+                });
+            } else {
+                getActivity().sendBroadcast(new Intent("android.intent.action.MEDIA_MOUNTED", Uri.fromFile(newImage)));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    private void shareLocalImage(String path) {
+        Uri bitmapUri = Uri.parse(path);
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("image/png");
+        intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
+        startActivity(Intent.createChooser(intent, "Share via..."));
+    }
+
+    private void shareLocalVideo(String path) {
+        Uri uri = Uri.parse(path);
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("video/*");
+        intent.putExtra(Intent.EXTRA_STREAM, uri);
+        startActivity(Intent.createChooser(intent, "Share via..."));
+    }
+
+
+    private static void isFromNet(Boolean val) {
+        if (val == null) isFromNet = false;
+        else
+            isFromNet = val;
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+       // if (videoView.getPlayer())  removed in size optimisation
+
+        if(videoView.isPlaying())
+            videoView.stopPlayback();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (isFromNet == null)
+            isFromNet(false);
+
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+      //  if (videoView.getPlayer().isPlaying())     removed in size optimisation
+            //videoView.stopPlayer();
+
+
+        if(videoView.isPlaying())
+            videoView.stopPlayback();
+
+
+    }
+
+
+    private class saveVideo extends AsyncTask<String, Integer, List<String>> {
+        File newVid;
+        String url;
+
+        private saveVideo(String url) {
+            this.url = url;
+        }
+
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+
+            showProgressDiolog();
+            messageProgressDiolog("Downloading");
+
+        }
+
+        protected List<String> doInBackground(String... args) {
+            String fileName = "04-12-97" + "-" + System.currentTimeMillis() + ".mp4";
+
+            File file = new File(Constants.INSTADOWNLOADER_STORIES_FILES_PATH);
+            if (storyItem == null) storyItem = new StoryModel();
+            storyItem.setFilePath(file.getPath());
+            storyItem.setFileName(fileName);
+            if (!file.exists()) file.mkdirs();
+
+
+            newVid = new File(file, fileName);
+            if (!newVid.exists())
+                try {
+                    newVid.createNewFile();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
+            try {
+                HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+                connection.connect();
+                int lenghtOfFile = connection.getContentLength();
+                FileOutputStream out = new FileOutputStream(newVid);
+                InputStream is = connection.getInputStream();
+                byte[] buffer = new byte[1024];
+                long total = 0;
+                while (true) {
+                    int len1 = is.read(buffer);
+                    total += (long) len1;
+                    publishProgress(new Integer[]{Integer.valueOf((int) ((100 * total) / ((long) lenghtOfFile)))});
+                    if (len1 == -1) {
+                        break;
+                    }
+                    out.write(buffer, 0, len1);
+                }
+                out.close();
+                is.close();
+            } catch (Exception e2) {
+                e2.printStackTrace();
+            }
+            return null;
+        }
+
+        @Override
+        protected void onProgressUpdate(Integer... values) {
+            super.onProgressUpdate(values);
+
+            messageProgressDiolog("Downloading " + values[0].intValue() + "%");
+        }
+
+        protected void onPostExecute(List<String> list) {
+
+            try {
+                dismissProgressDiolog();
+                Toast.makeText(getActivity(), "Download Complete", Toast.LENGTH_SHORT).show();
+                if (Build.VERSION.SDK_INT >= 19) {
+                    MediaScannerConnection.scanFile(getActivity(), new String[]{newVid.getAbsolutePath()}, null, new MediaScannerConnection.OnScanCompletedListener() {
+                        public void onScanCompleted(String path, Uri uri) {
+                        }
+                    });
+                } else {
+                    getActivity().sendBroadcast(new Intent("android.intent.action.MEDIA_MOUNTED", Uri.fromFile(newVid)));
+                }
+            } catch (Exception e) {
+                try {
+                    Toast.makeText(getActivity(), "Error downloading video. Please try again", Toast.LENGTH_SHORT).show();
+                } catch (Exception ew) {
+
+                }
+
+            }
+        }
+    }
+
+    public Uri getLocalBitmapUri() {
+
+        if (Environment.getExternalStorageState().equals("mounted")) {
+            this.cachedFile = new File(getActivity().getExternalCacheDir() + "/.data");
+        } else {
+            this.cachedFile = new File(getActivity().getCacheDir() + "/.data");
+        }
+
+        if (!this.cachedFile.exists()) {
+            this.cachedFile.mkdir();
+        }
+        File file = new File(this.cachedFile.getAbsolutePath() + "/" + String.valueOf(System.currentTimeMillis()) + ".mp4");
+        file.getParentFile().mkdirs();
+        if (file.exists()) {
+            file.delete();
+        }
+        try {
+            FileOutputStream out = new FileOutputStream(file);
+            InputStream is = (InputStream) new URL(vidUrl).getContent();
+            byte[] buffer = new byte[1024];
+            while (true) {
+                int len1 = is.read(buffer);
+                if (len1 == -1) {
+                    out.close();
+                    is.close();
+                    return Uri.fromFile(file);
+                }
+                out.write(buffer, 0, len1);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+
+    private class ShareVid extends AsyncTask<String, String, List<String>> {
+
+        Uri uri;
+
+        private ShareVid() {
+        }
+
+        protected void onPreExecute() {
+            showProgressDiolog();
+            messageProgressDiolog("Preparing to share");
+            super.onPreExecute();
+        }
+
+        protected List<String> doInBackground(String... args) {
+            try {
+
+                this.uri = getLocalBitmapUri();
+
+                shareFiles(this.uri);
+
+
+            } catch (Exception e) {
+            }
+            return null;
+        }
+
+        protected void onPostExecute(List<String> list) {
+            dismissProgressDiolog();
+
+        }
+    }
+
+    public void shareFiles(Uri uri) {
+        ArrayList<Uri> uris = new ArrayList<>();
+        uris.add(uri);
+
+
+        Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
+
+        String[] mimeTypes = {"video/*"};
+        intent.setType("*/*");
+        intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+        startActivity(Intent.createChooser(intent, "Sharing story.."));
+
+
+    }
+
+    public void showProgressDiolog() {
+        progressBarLayout.setVisibility(View.VISIBLE);
+    }
+
+    public void dismissProgressDiolog() {
+        progressBarLayout.setVisibility(View.GONE);
+    }
+
+    public void messageProgressDiolog(String message) {
+        progress_text.setText(message);
+    }
+
+}

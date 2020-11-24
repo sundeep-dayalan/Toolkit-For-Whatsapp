@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:background="#FFFFFF"
     android:layout_height="match_parent"
-    tools:context=".activity.Splash">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.Splash">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -66,11 +66,10 @@
 
 
     <TextView
-        android:id="@+id/whatsapp_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/googlesans_regular"
-        android:text="for WhatsApp"
+        android:text="for Whatsapp"
         android:layout_marginTop="3dp"
         android:textSize="16sp"
         android:layout_below="@id/toolkit_text"

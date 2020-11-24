@@ -9,7 +9,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFF"
-    tools:context=".activity.Broadcaster.Broadcaster">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcaster">
 
     <RelativeLayout
         android:gravity="top"
@@ -858,15 +858,7 @@
         </LinearLayout>
 
 
-        
-        <TextView
-            android:visibility="gone"
-            android:layout_width="150dp"
-            android:layout_height="20dp"
-            android:background="@drawable/broadcast_info"
-            android:layout_below="@id/status_LL"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="50dp"/>
+
 
 
 

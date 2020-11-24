@@ -1,0 +1,158 @@
+package com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Stories;
+
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.bumptech.glide.Glide;
+import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
+import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
+import com.cradoapps.whatsapp_toolkit.R;
+
+import com.cradoapps.toolkit_for_whatsapp.Utils.RecentGalleryRefresher;
+import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
+import com.cradoapps.toolkit_for_whatsapp.activity.ViewFiles_GridView;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+
+public class ViewProfileActivity extends BaseActivity {
+    private String TAG = ViewProfileActivity.class.getName();
+    private ImageView imageView;
+    private TextView save, share, downloads;
+    private Bitmap bitmap;
+    private LinearLayout buttons;
+    private TextView back;
+    private String username = "", userId = "";
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        setContentView(R.layout.activity_view_profile);
+
+        imageView = findViewById(R.id.main_imageview);
+        downloads = findViewById(R.id.downloads);
+        save = findViewById(R.id.button_save);
+        share = findViewById(R.id.button_share);
+        buttons = findViewById(R.id.button_options);
+        back = findViewById(R.id.back);
+
+        save.setVisibility(View.VISIBLE);
+
+
+        try {
+            bitmap = BitmapFactory.decodeStream(ViewProfileActivity.this.openFileInput("myImage"));
+            Glide.with(this).load(bitmap).into(imageView);
+        } catch (FileNotFoundException e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+        }
+
+        if (getIntent() != null) {
+            userId = getIntent().getStringExtra("user_id");
+            username = getIntent().getStringExtra("username");
+
+        }
+
+        back.setOnClickListener(v -> {
+
+            onBackPressed();
+
+        });
+
+        downloads.setOnClickListener(v -> {
+            Intent in = new Intent(ViewProfileActivity.this, ViewFiles_GridView.class);
+            in.putExtra("title", "PROFILE PICTURES");
+            in.putExtra("path", Constants.INSTADOWNLOADER_PROPIC_FILES_PATH);
+            startActivity(in);
+        });
+
+        imageView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (buttons.isShown())
+                    buttons.setVisibility(View.GONE);
+                else
+                    buttons.setVisibility(View.VISIBLE);
+            }
+        });
+
+
+        save.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                saveImage(bitmap);
+
+
+            }
+        });
+
+        share.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String bitmapPath = MediaStore.Images.Media.insertImage(getContentResolver(), bitmap, "title", null);
+                if (bitmapPath != null) {
+                    Uri bitmapUri = Uri.parse(bitmapPath);
+
+                    Intent intent = new Intent(Intent.ACTION_SEND);
+                    intent.setType("image/png");
+                    intent.putExtra(Intent.EXTRA_STREAM, bitmapUri);
+                    startActivity(Intent.createChooser(intent, "Share via..."));
+                } else {
+                    Toast.makeText(ViewProfileActivity.this, "Something went wrong!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+
+    }
+
+    private void saveImage(Bitmap bitmap) {
+        File file = new File(Constants.INSTADOWNLOADER_PROPIC_FILES_PATH);
+        if (!file.exists())
+            file.mkdirs();
+
+        String fileName = username + "-" + System.currentTimeMillis() + ".jpg";
+
+        File newImage = new File(file, fileName);
+        if (newImage.exists()) file.delete();
+        try {
+            FileOutputStream out = new FileOutputStream(newImage);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, out);
+            out.flush();
+            out.close();
+
+
+            Toast.makeText(this, "Download Complete", Toast.LENGTH_SHORT).show();
+
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+        }
+
+        try {
+            new RecentGalleryRefresher().addToRecents(this, newImage);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+            e.printStackTrace();
+        }
+
+    }
+
+
+}

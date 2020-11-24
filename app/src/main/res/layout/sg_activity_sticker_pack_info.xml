@@ -6,7 +6,7 @@
     android:background="@color/infoPageBackgroundColor"
     android:orientation="vertical"
     android:paddingTop="8dp"
-    tools:context=".Addons.StickerGenerator.StickerPackInfoActivity">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackInfoActivity">
 
     <LinearLayout
         android:layout_width="match_parent"

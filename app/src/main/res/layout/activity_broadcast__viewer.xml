@@ -8,7 +8,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFF"
-    tools:context=".activity.Broadcaster.Broadcast_Viewer">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcast_Viewer">
 
     <RelativeLayout
 
@@ -93,7 +93,7 @@
             android:layout_height="40dp"
             android:layout_alignParentEnd="true"
             android:layout_marginEnd="20dp"
-            android:gravity="center_horizontal |center_vertical"
+            android:gravity="center_horizontal|center_vertical"
             android:text="Add All"
             android:textSize="18sp"
             android:fontFamily="@font/googlesans_regular"

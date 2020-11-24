@@ -59,7 +59,7 @@
 
     </RelativeLayout>
 
-    <com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.FreeHandCrop.SomeView
+    <com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.FreeHandCrop.SomeView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/png"

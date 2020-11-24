@@ -6,23 +6,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFF"
-    tools:context=".activity.Dp_Editor"
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.Dp_Editor"
     xmlns:blurkit="http://schemas.android.com/apk/res-auto">
 
-    <TextView
-        android:visibility="gone"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:background="@drawable/bg_one"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentRight="true"/>
-    <TextView
-        android:visibility="gone"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:background="@drawable/bg_fdf"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentLeft="true"/>
 
     <LinearLayout
         android:layout_width="wrap_content"

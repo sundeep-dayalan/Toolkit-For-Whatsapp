@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Bottom_Fragment.sort_viewfiles">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.Bottom_Fragment.sort_viewfiles">
 
     <TextView
         android:id="@+id/head"

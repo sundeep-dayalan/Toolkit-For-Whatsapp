@@ -1,0 +1,27 @@
+
+\
+java:S2184F"FCast one of the operands of this multiplication operation to a "long".(Ãµ×Ï
+Q	java:S110"<This class has 9 parents which is greater than 5 authorized.(†ÕÉ¶
+C
+java:S1604}"(Make this anonymous inner class a lambda(˜ã¯þÿÿÿÿ
+D
+java:S1604"(Make this anonymous inner class a lambda(˜ã¯þÿÿÿÿ
+;
+java:S1659"%Declare "logo_bg" on a separate line.(ÉÙðÝ
+g	java:S116"RRename this field "logo_bg" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÉÙðÝ
+q	java:S116 "WRename this field "toolkit_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆõÓõýÿÿÿÿ
+m
+java:S3776'"RRefactor this method to reduce its Cognitive Complexity from 16 to the 15 allowed.(ž¨Œþÿÿÿÿ
+U
+java:S1854J"?Remove this useless assignment to local variable "permissions".(ãÁ·¡
+P
+java:S1161C":Add the "@Override" annotation above this method signature(“–ýþ
+V	java:S125b"<This block of commented-out lines of code should be removed.(úŽýéùÿÿÿÿ
+T	java:S106Ž"9Replace this use of System.out or System.err by a logger.(óƒ¯Šùÿÿÿÿ
+R
+java:S2696§"6Make the enclosing method "static" or remove this set.(Å‰»øÿÿÿÿ
+R	java:S125œ"<This block of commented-out lines of code should be removed.(æ¶Žü
+T	java:S106¯"9Replace this use of System.out or System.err by a logger.(ç‘çŒûÿÿÿÿ
+T	java:S106Â"9Replace this use of System.out or System.err by a logger.(¤ï˜Žûÿÿÿÿ
+F
+java:S1481J"0Remove this unused "permissions" local variable.(ãÁ·¡

@@ -8,7 +8,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
-    <com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.NormalCrop.CropIwaView
+    <com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.CropIwaView
         android:id="@+id/crop_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#fff"
-    tools:context=".activity.MemoryManager.Memory_Manager">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.MemoryManager.Memory_Manager">
 
 
     <RelativeLayout
@@ -68,6 +68,9 @@
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
+
+
+
 
                 <pl.pawelkleczkowski.customgauge.CustomGauge
                     android:id="@+id/gauge"
@@ -168,7 +171,7 @@
                     android:layout_marginTop="15dp"
                     android:fontFamily="@font/googlesans_regular"
                     android:maxLines="1"
-                    android:text="WhatsApp Usage"
+                    android:text="Whatsapp Usage"
                     android:textColor="#252424"
                     android:textSize="16sp"
                     app:minTextSize="12sp" />
@@ -185,13 +188,7 @@
                     android:textSize="16sp"
                     app:minTextSize="12sp" />
 
-                <Button
-                    android:layout_width="100dp"
-                    android:layout_height="30dp"
-                    android:layout_gravity="bottom"
-                    android:layout_marginTop="20dp"
-                    android:background="@drawable/smart_clean_button_bg"
-                    android:visibility="gone" />
+
 
             </LinearLayout>
 

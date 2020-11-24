@@ -9,7 +9,6 @@
     <string name="tab_image"></string>
     <string name="tab_video"></string>
     <string name="share_using">Share using</string>
-    <string name="license">License</string>
     <string name="if_not_permitted">Storage permission is mandatory</string>
     <string name="imageviewer_error">Oops, Some error occurred</string>
 
@@ -18,9 +17,6 @@
 
     <string name="msg_crop_failed">Crop failed: %s</string>
 
-    <string name="btn_new_crop">New crop</string>
-
-    <string name="transition_view_image" translatable="false">view_image</string>
     <string name="mi_done">Done</string>
 
 
@@ -527,7 +523,7 @@
 
     <string name="label_brush">Brush</string>
     <string name="msg_save_image_to_share">Please save image to share</string>
-    <string name="msg_share_image">Share Image</string>>
+    <string name="msg_share_image">Share Image</string>
 
     <!--    Whatsapp Stickers-->
 
@@ -537,7 +533,6 @@
     <string name="add_button_content_description">Add sticker pack to WhatsApp</string>
     <string name="dot">•</string>
     <string name="title_activity_sticker_pack_details_multiple_pack">Sticker details</string>
-    <string name="title_activity_sticker_pack_info">Info</string>
     <string name="view_webpage">View webpage</string>
     <string name="send_email">Send email</string>
     <string name="privacy_policy">Privacy policy</string>
@@ -627,12 +622,12 @@
     <string name="resetInstaDownloaderData">Incase of any problems (includes application crash, malfunctions), try resetting
         your Insta Downloader data. All your Insta Downloader related files/data will be deleted.</string>
 
-    <string name="resetToolkit">This will erase all data &amp; app settings related to <b>Toolkit for WhatsApp</b>, including\n
+    <string name="resetToolkit">This will erase all data &amp; app settings related to <b>Toolkit for Whatsapp</b>, including\n
                                 •App generated files/folders\n
                                 •Sensitive information and logs\n
                                 •User accounts &amp; Caches</string>
 
-    <string name="cradoSettingsInformation">Crado - Toolkit for WhatsApp  •  Terms &amp; Privacy</string>
+    <string name="cradoSettingsInformation">Crado - Toolkit for Whatsapp  •  Terms &amp; Privacy</string>
 
 
     <!--    <string name="save_txt"><u>Save</u></string>-->
@@ -768,7 +763,12 @@
 
 
     <!--    Admob-->
+<!--    Test ads-->
     <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>
+    
+
+<!--    Main ads-->
+<!--    <string name="bannerAdsAppId">ca-app-pub-5112592627022142~2465498199</string>-->
     <!--    Admob-->
 
     <string name="enableAutostartPermissionDesc">Scroll and search for

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:background="#FFFFFF"
     android:layout_height="match_parent"
-    tools:context=".activity.FileViewer.All_Format_File_Viewer">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.FileViewer.All_Format_File_Viewer">
 
     <RelativeLayout
         android:background="#FFF"

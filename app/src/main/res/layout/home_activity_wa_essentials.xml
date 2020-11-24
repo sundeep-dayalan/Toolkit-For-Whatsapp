@@ -13,7 +13,7 @@
         <me.grantland.widget.AutofitTextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="WhatsApp essentials"
+            android:text="Essentials"
             android:textColor="#737373"
             android:textSize="16sp"
             android:maxLines="1"
@@ -83,7 +83,7 @@
                                 android:fontFamily="@font/googlesans_regular"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="WhatsApp Status"/>
+                                android:text="Status Downloader"/>
 
                         </RelativeLayout>
 

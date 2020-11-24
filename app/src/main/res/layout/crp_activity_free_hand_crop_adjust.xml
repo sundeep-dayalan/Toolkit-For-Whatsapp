@@ -64,7 +64,7 @@
         android:background="@drawable/png"
         android:layout_height="match_parent">
 
-    <com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.FreeHandCrop.FreeHandCropAdjustView
+    <com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.FreeHandCrop.FreeHandCropAdjustView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:id="@+id/adjust_view"

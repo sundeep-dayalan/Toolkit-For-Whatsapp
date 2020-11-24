@@ -1,0 +1,301 @@
+
+g
+java:S1301Ú"KReplace this "switch" statement by "if" statements to increase readability.(×ö³–úÿÿÿÿ
+e
+java:S2095Ó"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(õ¬Ê†
+`
+java:S2095Î"IUse try-with-resources or close this "InputStream" in a "finally" clause.(ËòÃò
+d
+java:S1192å
+"HDefine a constant instead of duplicating this literal "content" 3 times.(‹Û’œûÿÿÿÿ
+j
+java:S1192–"NDefine a constant instead of duplicating this literal "VIDEO TRIMMER" 3 times.(üêÓÈÿÿÿÿÿ
+D
+java:S1199Û"-Extract this nested code block into a method.(½ÌüÀ
+I
+java:S1199”"-Extract this nested code block into a method.(ÒÌâ–øÿÿÿÿ
+V	java:S110S"<This class has 9 parents which is greater than 5 authorized.(É‚ıÿÿÿÿ
+g	java:S101S"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(É‚ıÿÿÿÿ
+l	java:S117¼
+"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³—ŸÑùÿÿÿÿ
+A
+java:S5411ˆ"*Use the primitive boolean expression here.(Ş­Ğµ
+F
+java:S5411ù"*Use the primitive boolean expression here.(¢è£§ùÿÿÿÿ
+F
+java:S5411»"*Use the primitive boolean expression here.(¢è£§ùÿÿÿÿ
+A
+java:S5411•"*Use the primitive boolean expression here.(ıçŠİ
+?
+java:S1604œ"(Make this anonymous inner class a lambda(½Ö™©
+?
+java:S1604›"(Make this anonymous inner class a lambda(Âÿñ
+?
+java:S1604§"(Make this anonymous inner class a lambda(†Ğ½Ò
+?
+java:S1604³"(Make this anonymous inner class a lambda(Æ¸­ø
+D
+java:S1604¸"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+D
+java:S1604ô"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+?
+java:S1604®"(Make this anonymous inner class a lambda(âıùç
+D
+java:S1604	"(Make this anonymous inner class a lambda(Õ«Âøÿÿÿÿ
+?
+java:S1604À"(Make this anonymous inner class a lambda(‚«İü
+?
+java:S1604ø"(Make this anonymous inner class a lambda(úˆ¨—
+?
+java:S1604„"(Make this anonymous inner class a lambda(Çè†Î
+D
+java:S1604"(Make this anonymous inner class a lambda(…‘ğñÿÿÿÿÿ
+?
+java:S1604Æ"(Make this anonymous inner class a lambda(Çè†Î
+D
+java:S1604à"(Make this anonymous inner class a lambda(…‘ğñÿÿÿÿÿ
+[
+java:S2259È"DA "NullPointerException" could be thrown; "cursor" is nullable here.(®¶ëü
+[
+java:S2259¤"DA "NullPointerException" could be thrown; "cursor" is nullable here.(®¶ëü
+J
+java:S1121	".Extract the assignment out of this expression.(Õ«Âøÿÿÿÿ
+p
+java:S1450b"URemove the "choice" field and declare it as a local variable in the relevant methods.(”Øìİşÿÿÿÿ
+p
+java:S1450e"ZRemove the "desFilePath" field and declare it as a local variable in the relevant methods.( ¬œ†
+w
+java:S1450h"aRemove the "lastReverseCommand" field and declare it as a local variable in the relevant methods.(¿¯Óí
+x
+java:S1450f"]Remove the "progressDialog" field and declare it as a local variable in the relevant methods.(·á…Çùÿÿÿÿ
+;
+java:S1659^"%Declare "tvRight" on a separate line.(•öáí
+<
+java:S1659n"&Declare "cutVideo" on a separate line.(Ò–è±
+>
+java:S1659n"(Declare "play_pause" on a separate line.(Ò–è±
+?
+java:S1659n")Declare "header_text" on a separate line.(Ò–è±
+?
+java:S1659n")Declare "error_PopUp" on a separate line.(Ò–è±
+@
+java:S1659}"*Declare "customFont_M" on a separate line.(÷š±
+@
+java:S1659}"*Declare "customFont_R" on a separate line.(÷š±
+@
+java:S1659}"*Declare "customFont_B" on a separate line.(÷š±
+A
+java:S1659‡"*Declare "saveSettings" on a separate line.(Š‡ â
+I
+java:S1659“"3Declare "isVideoRequired_CKBOX" on a separate line.(ù»÷\
+N
+java:S1659“"8Declare "isVideoSplitRequired_CKBOX" on a separate line.(ù»÷\
+F
+java:S1659”"/Declare "videoSettingsHead" on a separate line.(œØïì
+E
+java:S1659”".Declare "trimSettingsHead" on a separate line.(œØïì
+j	java:S116n"URename this field "play_pause" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò–è±
+k	java:S116n"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò–è±
+k	java:S116n"VRename this field "error_PopUp" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò–è±
+n	java:S116o"YRename this field "player_control" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(°äÁ®
+p	java:S116q"VRename this field "VideoStatus" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦íÎ¹ıÿÿÿÿ
+i	java:S116s"TRename this field "dummy_URL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(™…î¤
+i	java:S116u"TRename this field "Edit_Mode" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(…©Ú
+u	java:S116w"[Rename this field "EditingVideoName" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²¸á¶ıÿÿÿÿ
+p	java:S116x"[Rename this field "edit_Layout_root" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Å êù
+l	java:S116y"WRename this field "videoName_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×Ã»±
+q	java:S116z"WRename this field "VideoName_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŞÀ»äıÿÿÿÿ
+i	java:S116{"TRename this field "edit_icon" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¹ŞÜú
+i	java:S116|"TRename this field "edit_mode" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­Ÿ¢•
+l	java:S116}"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷š±
+l	java:S116}"WRename this field "customFont_R" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷š±
+l	java:S116}"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷š±
+m	java:S116‡"WRename this field "settings_btn" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Š‡ â
+u	java:S116“"`Rename this field "isAudioRequired_CKBOX" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù»÷\
+u	java:S116“"`Rename this field "isVideoRequired_CKBOX" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù»÷\
+z	java:S116“"eRename this field "isVideoSplitRequired_CKBOX" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù»÷\
+~	java:S116š"hRename this field "selectedVideoDuration_Orginal" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ş‚¿Ş
+u	java:S116Ÿ"ZRename this field "settings_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Çºäöûÿÿÿÿ
+k	java:S116¢"URename this field "intro_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚åìö
+€
+java:S1845|"jRename field "edit_mode" to prevent any misunderstanding/clash with field "Edit_Mode" defined on line 117.(­Ÿ¢•
+Q	java:S125X"<This block of commented-out lines of code should be removed.(·ÂÎ•
+V	java:S125c"<This block of commented-out lines of code should be removed.(‘…—ışÿÿÿÿ
+Q
+java:S1874f"6Remove this use of "ProgressDialog"; it is deprecated.(·á…Çùÿÿÿÿ
+t
+java:S2293l"YReplace the type specification in this constructor call with the diamond operator ("<>").(ŞÍ§æûÿÿÿÿ
+W	java:S125¹"<This block of commented-out lines of code should be removed.(ëœ³øÿÿÿÿ
+R	java:S125»"<This block of commented-out lines of code should be removed.(ËÄ·µ
+R
+java:S1874¼"6Remove this use of "ProgressDialog"; it is deprecated.(¿Ú•ğúÿÿÿÿ
+M
+java:S1874¿"6Remove this use of "ProgressDialog"; it is deprecated.(•‹Ñï
+p
+java:S2293ƒ"YReplace the type specification in this constructor call with the diamond operator ("<>").(±‡ö
+R	java:S125«"<This block of commented-out lines of code should be removed.(—äà
+W	java:S125°"<This block of commented-out lines of code should be removed.(‘˜¹ëùÿÿÿÿ
+N	java:S106È"9Replace this use of System.out or System.err by a logger.(¾šñ]
+T	java:S106Ë"9Replace this use of System.out or System.err by a logger.(Š¿Ü¤øÿÿÿÿ
+O	java:S106Ì"9Replace this use of System.out or System.err by a logger.(¹¨úÊ
+Q	java:S125á"<This block of commented-out lines of code should be removed.(éÆ–1
+?
+java:S1940Ä")Use the opposite operator ("<=") instead.(½©§7
+n
+java:S3776Ğ"RRefactor this method to reduce its Cognitive Complexity from 36 to the 15 allowed.(ÛÀ—Òıÿÿÿÿ
+
+java:S1186ü"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ¢®Êøÿÿÿÿ
+=	java:S131Õ""Add a default case to this switch.(¼œóÛüÿÿÿÿ
+
+java:S1186³"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ¢®Êøÿÿÿÿ
+=	java:S131„""Add a default case to this switch.(¼œóÛüÿÿÿÿ
+T	java:S106¿"9Replace this use of System.out or System.err by a logger.(ú‹üâúÿÿÿÿ
+R	java:S125ï"<This block of commented-out lines of code should be removed.(‹ùöİ
+O
+java:S1874ı"3Remove this use of "getDrawable"; it is deprecated.(¨¡©ûÿÿÿÿ
+R	java:S125Ã"<This block of commented-out lines of code should be removed.(¿ĞÔ­
+W	java:S125Å"<This block of commented-out lines of code should be removed.(³ÃÜ¦øÿÿÿÿ
+W	java:S125Ç"<This block of commented-out lines of code should be removed.(¾Åª°üÿÿÿÿ
+R	java:S125ÿ"<This block of commented-out lines of code should be removed.(¿ĞÔ­
+W	java:S125"<This block of commented-out lines of code should be removed.(³ÃÜ¦øÿÿÿÿ
+W	java:S125ƒ"<This block of commented-out lines of code should be removed.(¾Åª°üÿÿÿÿ
+T	java:S106›"9Replace this use of System.out or System.err by a logger.(œÇ‡üüÿÿÿÿ
+O	java:S106¢"9Replace this use of System.out or System.err by a logger.(¸¿æ
+˜
+java:S1186°"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(“–ış
+W	java:S125¾"<This block of commented-out lines of code should be removed.(Ö¾èÿÿÿÿÿ
+W	java:S125À"<This block of commented-out lines of code should be removed.(×¿ÑÈüÿÿÿÿ
+W	java:S125Å"<This block of commented-out lines of code should be removed.(Ö¾èÿÿÿÿÿ
+R	java:S125Ç"<This block of commented-out lines of code should be removed.(“»©
+r
+java:S3923Ë"[Remove this conditional structure or edit its code blocks so that they're not all the same.(õœ™Ç
+W	java:S125Ò"<This block of commented-out lines of code should be removed.(îä–ûÿÿÿÿ
+R
+java:S1854ó"6Remove this useless assignment to local variable "no".(ÔÖš¼ùÿÿÿÿ
+W	java:S125…"<This block of commented-out lines of code should be removed.(³³ºıûÿÿÿÿ
+R	java:S125"<This block of commented-out lines of code should be removed.(–Áƒ¨
+R	java:S125¡"<This block of commented-out lines of code should be removed.(‚ªßÃ
+s
+java:S3252½"WUse static access with "androidx.core.content.ContextCompat" for "checkSelfPermission".(Ï³ïşÿÿÿÿ
+n
+java:S3252¾"WUse static access with "androidx.core.content.ContextCompat" for "checkSelfPermission".(Û·«‹
+p
+java:S2293¿"YReplace the type specification in this constructor call with the diamond operator ("<>").(¤µõ¹
+T
+java:S1197Ù"8Move the array designator from the variable to the type.(ÿÃ²şÿÿÿÿ
+=	java:S131Ú""Add a default case to this switch.(×ö³–úÿÿÿÿ
+R	java:S125ã"<This block of commented-out lines of code should be removed.(¨Æå
+W	java:S125ò"<This block of commented-out lines of code should be removed.(ôÙˆüùÿÿÿÿ
+i
+java:S3776"RRefactor this method to reduce its Cognitive Complexity from 24 to the 15 allowed.(ŸŒ¹Ñ
+W	java:S125£"<This block of commented-out lines of code should be removed.(Àóåóûÿÿÿÿ
+W	java:S125ª"<This block of commented-out lines of code should be removed.(¸Á¥¸ûÿÿÿÿ
+]
+java:S1858«"A"getPath" returns a string, there's no need to call "toString()".(½¥àúùÿÿÿÿ
+R	java:S125¬"<This block of commented-out lines of code should be removed.(ùÄØö
+W	java:S125³"<This block of commented-out lines of code should be removed.(÷êË‹şÿÿÿÿ
+N
+java:S1135Ä"2Complete the task associated to this TODO comment.(» æÿÿÿÿÿ
+W	java:S125Ñ"<This block of commented-out lines of code should be removed.(ĞÎ¤üÿÿÿÿ
+O	java:S106Ö"9Replace this use of System.out or System.err by a logger.(ÀÌÇù
+R	java:S125Õ"<This block of commented-out lines of code should be removed.(áµ¤š
+W	java:S125Ø"<This block of commented-out lines of code should be removed.(Á½ÄŞÿÿÿÿÿ
+Q	java:S125Ü"<This block of commented-out lines of code should be removed.(šÌ“&
+˜
+java:S1186“	"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(œî…­
+—
+java:S1186˜	"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(•Õ—"
+O	java:S106Š	"9Replace this use of System.out or System.err by a logger.(é´ï
+T	java:S106‹	"9Replace this use of System.out or System.err by a logger.(ÀÃ½êüÿÿÿÿ
+W	java:S125Œ	"<This block of commented-out lines of code should be removed.(ûŒŒÀøÿÿÿÿ
+W	java:S125«	"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+Y
+java:S1854Ä	"=Remove this useless assignment to local variable "moviesDir".(Äºçóúÿÿÿÿ
+T
+java:S1854å	"8Remove this useless assignment to local variable "time".(¥Ñ»úüÿÿÿÿ
+W
+java:S1854ã	"ARemove this useless assignment to local variable "totalNumFiles".(øĞ«)
+W	java:S125Ê	"<This block of commented-out lines of code should be removed.(ØÜ²øùÿÿÿÿ
+W	java:S125Ö	"<This block of commented-out lines of code should be removed.(²ş€±ÿÿÿÿÿ
+R	java:S125Ø	"<This block of commented-out lines of code should be removed.(—…ÆÅ
+B
+java:S1075ó	"&Remove this hard-coded path-delimiter.(®Ğ“üÿÿÿÿ
+W	java:S125÷	"<This block of commented-out lines of code should be removed.(¢üÊíûÿÿÿÿ
+T	java:S106ü	"9Replace this use of System.out or System.err by a logger.(¦ÔÔúÿÿÿÿ
+i
+java:S3776
+"RRefactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.(×ÎÄ°
+W	java:S125°
+"<This block of commented-out lines of code should be removed.(”„´şÿÿÿÿ
+R	java:S125»
+"<This block of commented-out lines of code should be removed.(”ÎèÓ
+R	java:S125È
+"<This block of commented-out lines of code should be removed.(¡ö»Ò
+W	java:S125Ì
+"<This block of commented-out lines of code should be removed.(öéøñıÿÿÿÿ
+W	java:S125ß
+"<This block of commented-out lines of code should be removed.(Íçßûÿÿÿÿ
+W	java:S125û
+"<This block of commented-out lines of code should be removed.(ıìßÿÿÿÿÿ
+h
+java:S1858‡"L"selection" is already a string, there's no need to call "toString()" on it.(€şÃúÿÿÿÿ
+R	java:S125—"<This block of commented-out lines of code should be removed.(ııø
+O
+java:S1197Á"8Move the array designator from the variable to the type.(Íª»§
+W	java:S125Ä"<This block of commented-out lines of code should be removed.(êØĞ¥ÿÿÿÿÿ
+j
+java:S4042×"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(áùˆ«ûÿÿÿÿ
+R	java:S125Ú"<This block of commented-out lines of code should be removed.(†çà
+O
+java:S1874‹"3Remove this use of "getDrawable"; it is deprecated.(¨¡©ûÿÿÿÿ
+O
+java:S1874"3Remove this use of "getDrawable"; it is deprecated.(¤ŠıÓşÿÿÿÿ
+]
+java:S1075Ü"ARefactor your code to get this URI from a customizable parameter.(‘Æ†´úÿÿÿÿ
+j
+java:S4042å"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(«‰Ü©ÿÿÿÿÿ
+V	java:S899å";Do something with the "boolean" value returned by "delete".(«‰Ü©ÿÿÿÿÿ
+B
+java:S1172õ"+Remove this unused method parameter "view".(©Ò“¶
+R	java:S125•"<This block of commented-out lines of code should be removed.(¿ĞÔ­
+R	java:S125×"<This block of commented-out lines of code should be removed.(¿ĞÔ­
+B
+java:S1172ø"+Remove this unused method parameter "view".(—àÂŸ
+R	java:S125‹"<This block of commented-out lines of code should be removed.(¿ĞÔ­
+B
+java:S1172”"+Remove this unused method parameter "view".(şç…
+W	java:S125š"<This block of commented-out lines of code should be removed.(¨å™Ãûÿÿÿÿ
+h
+java:S3252±"LUse static access with "android.content.Context" for "INPUT_METHOD_SERVICE".(‚Â¥ûÿÿÿÿ
+R	java:S125º"<This block of commented-out lines of code should be removed.(‘¼‚ü
+W
+java:S1117Ì"@Rename "desFilePath" which hides the field declared at line 101.(É³è¿
+V	java:S899Ò"@Do something with the "boolean" value returned by "setWritable".(ÚëËÄ
+O
+java:S1197Ô"8Move the array designator from the variable to the type.(î¨İ«
+T	java:S106á"9Replace this use of System.out or System.err by a logger.(¿¨ºŸûÿÿÿÿ
+d
+java:S4042ö"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(Œ‹°
+P	java:S899ö";Do something with the "boolean" value returned by "delete".(Œ‹°
+H
+java:S1481ã	"2Remove this unused "totalNumFiles" local variable.(øĞ«)
+E
+java:S1481å	")Remove this unused "time" local variable.(¥Ñ»úüÿÿÿÿ
+J
+java:S1481Ä	".Remove this unused "moviesDir" local variable.(Äºçóúÿÿÿÿ
+E
+java:S1068b"*Remove this unused "choice" private field.(”Øìİşÿÿÿÿ
+B
+java:S1068g",Remove this unused "FILEPATH" private field.(ïºªÔ
+L
+java:S1068h"6Remove this unused "lastReverseCommand" private field.(¿¯Óí
+A
+java:S1068i"+Remove this unused "appname" private field.(¸¨Ò
+L
+java:S3398Å"0Move this method into "CreateTmpFileAndProceed".(•‰™™ıÿÿÿÿ
+S
+java:S1144¬"<Remove this unused private "isProcessingInitialized" method.(÷¯¢š
+T
+java:S1144³"8Remove this unused private "reverseVideoCommand" method.(Â‰’ªşÿÿÿÿ
+_
+java:S1144ò"CRemove this unused private "showUnsupportedExceptionDialog" method.(Â«Å¤úÿÿÿÿ

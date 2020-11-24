@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/blueish_theme"
-    tools:context=".Bottom_Fragment.Instadownloader_signin">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.Bottom_Fragment.Instadownloader_signin">
 
 
     <RelativeLayout

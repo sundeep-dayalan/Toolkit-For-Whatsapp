@@ -102,7 +102,7 @@
         android:layout_marginBottom="20dp">
 
 
-        <com.cradoapps.whatsapp_toolkit.Addons.ImageCropper.NormalCrop.CropIwaView
+        <com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.CropIwaView
             android:id="@+id/crop_view"
             android:layout_below="@id/header"
             android:layout_width="match_parent"

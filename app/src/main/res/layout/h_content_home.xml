@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/home_activity_dark_bg"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
-    tools:context="com.cradoapps.whatsapp_toolkit.activity.HomeActivity"
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.HomeActivity"
     tools:showIn="@layout/h_app_bar_home">
 
 
@@ -67,7 +67,7 @@
                 android:fontFamily="@font/googlesans_regular"
                 android:maxLines="1"
                 android:paddingStart="2dp"
-                android:text="for WhatsApp"
+                android:text="for Whatsapp"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 app:minTextSize="8sp" />

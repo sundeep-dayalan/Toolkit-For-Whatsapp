@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFF"
-    tools:context=".activity.ViewFiles_GridView">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.ViewFiles_GridView">
 
     <RelativeLayout
         android:layout_width="match_parent"

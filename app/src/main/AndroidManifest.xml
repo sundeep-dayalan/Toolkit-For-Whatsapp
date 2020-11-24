@@ -12,7 +12,7 @@
 
 
     <application
-        android:name=".Utils.App"
+        android:name="com.cradoapps.toolkit_for_whatsapp.Utils.App"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:icon="@drawable/logo"
@@ -21,56 +21,78 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         >
-        <activity android:name=".activity.AppIntroduction"
-            android:label="My Custom AppIntro"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.AppIntroduction"
+            android:screenOrientation="portrait"/>
         <activity
-            android:name=".activity.CrashReport"
+            android:name="com.cradoapps.toolkit_for_whatsapp.activity.CrashReport"
+            android:screenOrientation="portrait"
             android:process=":report_process" />
-        <activity android:name=".activity.Settings" />
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.Settings"
+            android:screenOrientation="portrait"/>
         <activity
-            android:name=".Bottom_Fragment.Instadownloader_signin"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Bottom_Fragment.Instadownloader_signin"
+            android:screenOrientation="portrait"
             tools:ignore="Instantiatable" />
         <activity
-            android:name=".Bottom_Fragment.Instadownloader_download_result"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Bottom_Fragment.Instadownloader_download_result"
+            android:screenOrientation="portrait"
             tools:ignore="Instantiatable" />
-        <activity android:name=".activity.FileViewer.All_Format_File_Viewer" />
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.FileViewer.All_Format_File_Viewer"
+            android:screenOrientation="portrait"/>
         <activity
-            android:name=".activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT"
+            android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT"
+            android:screenOrientation="portrait"
             tools:ignore="Instantiatable" />
-        <activity android:name=".activity.Broadcaster.dummy_Broadcaster" />
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.dummy_Broadcaster"
+            android:screenOrientation="portrait"/>
         <activity
-            android:name=".activity.Broadcaster.Bottom_Fragment_Caption"
+            android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Bottom_Fragment_Caption"
+            android:screenOrientation="portrait"
             tools:ignore="Instantiatable" />
-        <activity android:name=".Addons.InstaDownloader.Stories.dummy">
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Stories.dummy"
+            android:screenOrientation="portrait">
 
             <!-- <intent-filter> -->
             <!-- <action android:name="android.intent.action.SET_ALARM" /> -->
             <!-- <category android:name="android.intent.category.DEFAULT" /> -->
             <!-- </intent-filter> -->
         </activity>
-        <activity android:name=".activity.Broadcaster.Broadcast_Viewer" />
-        <activity android:name=".Addons.InstaDownloader.Insta_Downloader" />
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcast_Viewer"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Insta_Downloader"
+            android:screenOrientation="portrait"/>
         <activity
-            android:name=".Bottom_Fragment.sort_viewfiles"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Bottom_Fragment.sort_viewfiles"
+            android:screenOrientation="portrait"
             tools:ignore="Instantiatable" />
         <activity
-            android:name=".Addons.ImageCropper.Crop_Adjust_BOTTOM_FRAGMENT"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.Crop_Adjust_BOTTOM_FRAGMENT"
+            android:screenOrientation="portrait"
             tools:ignore="Instantiatable" />
-        <activity android:name=".activity.HomeActivity" />
-        <activity android:name=".Addons.StickerGenerator.EditMode" />
-        <activity android:name=".Addons.StickerGenerator.EntryActivity" />
-        <activity android:name=".Addons.PhotoEditor.MainCode.EditImageActivity" />
-        <activity android:name=".activity.Get_Permission" />
-        <activity android:name=".activity.MemoryManager.Memory_Manager" />
-        <activity android:name=".activity.Video_Trimmer" />
-        <activity android:name=".Addons.StickerGenerator.StickerPackListActivity" />
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.HomeActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.EditMode"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.EntryActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.PhotoEditor.MainCode.EditImageActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.Get_Permission"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.MemoryManager.Memory_Manager"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.Video_Trimmer"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackListActivity"
+            android:screenOrientation="portrait"/>
 
         <meta-data
             android:name="com.google.android.gms.version"
             android:value="@integer/google_play_services_version" />
 
         <activity
-            android:name=".activity.Splash"
+            android:name="com.cradoapps.toolkit_for_whatsapp.activity.Splash"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -78,88 +100,105 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".Addons.InstaDownloader.InstagramOfficalLoginActivity" />
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.InstagramOfficalLoginActivity"
+            android:screenOrientation="portrait"/>
         <activity
-            android:name=".activity.WhatsappStories"
-            android:label="@string/title_activity_saved_stories"
+            android:name="com.cradoapps.toolkit_for_whatsapp.activity.WhatsappStories"
+            android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
-        <activity android:name=".activity.ImageViewerActivity" />
-        <activity android:name=".activity.VideoViewerActivity" /> <!-- android:screenOrientation="portrait" -->
-        <activity android:name=".activity.Dp_Editor" /> <!-- android:screenOrientation="portrait" -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" /> <!-- //Stickers -->
-        <activity android:name=".activity.ViewFiles_GridView" />
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.ImageViewerActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.VideoViewerActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.Dp_Editor"
+            android:screenOrientation="portrait"/>
+       
+        <!-- //Stickers -->
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.ViewFiles_GridView"
+            android:screenOrientation="portrait"/>
         <activity
-            android:name=".Addons.StickerGenerator.StickerPackDetailsActivity"
-            android:parentActivityName=".Addons.StickerGenerator.StickerPackListActivity"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackDetailsActivity"
+            android:parentActivityName="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackListActivity"
+            android:screenOrientation="portrait"
             tools:ignore="UnusedAttribute">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator.StickerPackListActivity" />
+                android:value="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackListActivity" />
         </activity>
         <activity
-            android:name=".Addons.StickerGenerator.StickerPackInfoActivity"
-            android:label="@string/title_activity_sticker_pack_info"
-            android:parentActivityName=".Addons.StickerGenerator.StickerPackDetailsActivity"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackInfoActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackDetailsActivity"
             tools:ignore="UnusedAttribute">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator.StickerPackDetailsActivity" />
+                android:value="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackDetailsActivity" />
         </activity>
         <activity
-            android:name=".Addons.ImageCropper.NormalCrop.sample.CropActivity"
-            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
+            android:name="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.sample.CropActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
         <activity
-            android:name=".Addons.ImageCropper.FreeHandCrop.FreeHandCropActivity"
-            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
+            android:name="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.FreeHandCrop.FreeHandCropActivity"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
         <activity
-            android:name=".Addons.ImageCropper.CropResultReceiver.CropResultReceiver"
-            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
+            android:name="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.CropResultReceiver.CropResultReceiver"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
         <activity
-            android:name=".Addons.ImageCropper.FreeHandCrop.FreeHandCropAdjust"
-            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
-        <activity android:name=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
-        <activity android:name=".Addons.InstaDownloader.Stories.ViewStoryActivity" />
-        <activity android:name=".Addons.InstaDownloader.Stories.ViewProfileActivity" /> <!-- <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" /> -->
-        <activity android:name=".activity.Broadcaster.Broadcaster" />
-        <activity android:name=".activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles" />
-        <activity android:name=".activity.Broadcaster.BroadcasterSettings" />
+            android:name="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.FreeHandCrop.FreeHandCropAdjust"
+            android:screenOrientation="portrait"
+            android:parentActivityName="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Stories.ViewStoryActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Stories.ViewProfileActivity"
+            android:screenOrientation="portrait"/> <!-- <activity android:name=".Addons.InstaDownloader.Stories.DownloadHistoryActivity" /> -->
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcaster"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles"
+            android:screenOrientation="portrait"/>
+        <activity android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.BroadcasterSettings"
+            android:screenOrientation="portrait"/>
         <activity
             android:name="com.thefinestartist.finestwebview.FinestWebViewActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:screenOrientation="sensor"
-            android:theme="@style/FinestWebViewTheme.Light" /> <!-- //services -->
+            android:theme="@style/FinestWebViewTheme.Light" />
+
+        <!-- //services -->
         <service
-            android:name=".activity.Broadcaster.DriveBackup.DriveUploadService"
+            android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.DriveBackup.DriveUploadService"
             android:enabled="true"
             android:exported="true" />
         <service
-            android:name=".activity.Broadcaster.DriveBackup.DriveServiceHelper"
+            android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.DriveBackup.DriveServiceHelper"
             android:enabled="true"
             android:exported="true"
             tools:ignore="Instantiatable" />
         <service
-            android:name=".activity.Broadcaster.FloatingViewService"
+            android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.FloatingViewService"
             android:enabled="true"
             android:exported="false" />
         <service
-            android:name=".Widgets.Instructor_Floating_Service"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Widgets.Instructor_Floating_Service"
             android:enabled="true"
             android:exported="false" />
         <service
-            android:name=".Utils.ClipboardMonitorService"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Utils.ClipboardMonitorService"
             android:label="ClipboardMonitorService"
             android:process=":my_process"
             android:exported="false"/>
 
         <service
-            android:name=".Utils.FloatingServiceInstaDownloaderButton"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Utils.FloatingServiceInstaDownloaderButton"
             android:enabled="true"
             android:exported="false" />
         <!-- //services -->
         <provider
-            android:name=".Addons.StickerGenerator.StickerContentProvider"
+            android:name="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerContentProvider"
             android:authorities="${contentProviderAuthority}"
             android:enabled="true"
             android:exported="true"

@@ -181,7 +181,7 @@
         android:layout_marginRight="10dp"
         android:layout_marginBottom="20dp">
 
-        <com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator.BottomFadingRecyclerView
+        <com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.BottomFadingRecyclerView
             android:id="@+id/sticker_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF"
-    tools:context=".activity.Video_Trimmer">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.Video_Trimmer">
 
 
     <RelativeLayout xmlns:rsb="http://schemas.android.com/apk/res-auto"
@@ -109,7 +109,6 @@
             android:layout_below="@id/header">
 
             <LinearLayout
-                android:id="@+id/edit_Layout"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_alignParentStart="true"

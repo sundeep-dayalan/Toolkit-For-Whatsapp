@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".activity.Broadcaster.dummy_Broadcaster">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.dummy_Broadcaster">
 
     <Button
         android:onClick="open"

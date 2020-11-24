@@ -6,7 +6,7 @@
     android:background="#FFF"
     android:layout_height="match_parent"
     xmlns:card_view="http://schemas.android.com/apk/res-auto"
-    tools:context=".Addons.StickerGenerator.EditMode">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.EditMode">
     <RelativeLayout
         android:gravity="top"
         app:layout_constraintLeft_toLeftOf="parent"
