@@ -67,8 +67,7 @@
             android:textColor="#000"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:minTextSize="12sp"
-            tools:text="Name" />
+            app:minTextSize="12sp" />
 
         <TextView
             android:id="@+id/author"
@@ -81,7 +80,7 @@
             android:maxLines="1"
             app:layout_constraintStart_toEndOf="@+id/tray_image"
             app:layout_constraintTop_toBottomOf="@+id/pack_name"
-            tools:text="Author" />
+           />
 
         <TextView
             android:id="@+id/dot"
@@ -100,10 +99,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/pack_name"
-            android:layout_marginLeft="10dp"
+            android:layout_marginStart="10dp"
             android:layout_marginTop="10dp"
-            android:layout_toRightOf="@id/dot"
-            tools:text="Size" />
+            android:layout_toEndOf="@id/dot"
+             />
 
         <!--        <TextView-->
         <!--            android:id="@+id/addNew"-->

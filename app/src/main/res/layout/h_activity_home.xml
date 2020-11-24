@@ -14,14 +14,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!--    <com.shreyaspatil.material.navigationview.MaterialNavigationView-->
-    <!--        android:id="@+id/nav_view"-->
-    <!--        android:theme="@style/Widget.NavigationView.RippleEffect"-->
-    <!--        android:layout_width="10dp"-->
-    <!--        android:layout_height="match_parent"-->
-    <!--        app:itemStyle="rounded_right"-->
-    <!--        app:menu="@menu/custom_menu_layout"/>-->
-
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"

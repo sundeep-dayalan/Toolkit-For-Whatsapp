@@ -1,6 +1,7 @@
 package com.cradoapps.whatsapp_toolkit.activity;
 
 import android.content.Intent;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.net.Uri;
 
@@ -9,8 +10,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
+import android.os.Build;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.RelativeLayout;
@@ -21,6 +25,7 @@ import com.balysv.materialripple.MaterialRippleLayout;
 import com.bumptech.glide.Glide;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
+import com.cradoapps.whatsapp_toolkit.Utils.PhoneDisplayHelper;
 import com.jsibbold.zoomage.ZoomageView;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.Listeners.OnSwipeTouchListener;
@@ -51,8 +56,13 @@ public class ImageViewerActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        requestWindowFeature(Window.FEATURE_NO_TITLE);
-        this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN);
+
+        try {
+            PhoneDisplayHelper.makeStatusBarTextColorAsBlack(this);
+            PhoneDisplayHelper.makeAsFullScreenActivity(this);
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
 
         setContentView(R.layout.i_activity_image_viewer);
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
@@ -162,6 +172,12 @@ public class ImageViewerActivity extends AppCompatActivity {
 
     }
 
+
+    public static int convertDpToPixel ( float dp){
+        DisplayMetrics metrics = Resources.getSystem().getDisplayMetrics();
+        float px = dp * (metrics.densityDpi / 160f);
+        return Math.round(px);
+    }
 
     @Override
     public void onBackPressed() {

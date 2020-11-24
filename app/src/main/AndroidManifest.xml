@@ -63,7 +63,6 @@
         <activity android:name=".activity.Get_Permission" />
         <activity android:name=".activity.MemoryManager.Memory_Manager" />
         <activity android:name=".activity.Video_Trimmer" />
-        <activity android:name=".activity.Video_Trimmer_Preview" />
         <activity android:name=".Addons.StickerGenerator.StickerPackListActivity" />
 
         <meta-data
@@ -108,10 +107,6 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.cradoapps.whatsapp_toolkit.Addons.StickerGenerator.StickerPackDetailsActivity" />
         </activity>
-        <activity
-            android:name=".Addons.ImageCropper.NormalCrop.sample.ViewImageActivity"
-            android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity"
-            android:theme="@style/ViewImageActivityTheme" />
         <activity
             android:name=".Addons.ImageCropper.NormalCrop.sample.CropActivity"
             android:parentActivityName=".Addons.ImageCropper.NormalCrop.sample.CropGalleryActivity" />

@@ -15,10 +15,8 @@
         android:layout_width="@dimen/editor_size"
         android:layout_height="@dimen/editor_size"
         android:layout_margin="4dp"
-        android:layout_marginBottom="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@drawable/ic_brush"  />
 
@@ -26,7 +24,8 @@
         android:id="@+id/txtTool"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="2dp"
+        android:fontFamily="@font/googlesans_regular"
         android:textColor="@android:color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

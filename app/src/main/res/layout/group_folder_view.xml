@@ -32,7 +32,7 @@
             android:layout_toStartOf="@+id/groupSearchDropdown"
             android:paddingStart="5dp"
             android:textSize="17sp"
-            android:text="Hello world hello world hello word hello world hello world hello world"
+            android:text=""
             android:maxLines="2"
             android:lineSpacingExtra="10dp"
             android:paddingEnd="10dp"

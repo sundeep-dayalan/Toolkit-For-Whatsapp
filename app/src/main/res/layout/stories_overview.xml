@@ -166,7 +166,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="25dp"
-            android:layout_toRightOf="@id/avi"
+            android:layout_toEndOf="@id/avi"
             android:text="Fetching stories..."
             android:textColor="#CFC9C9"
             android:textSize="18sp" />

@@ -23,6 +23,7 @@ import com.cradoapps.whatsapp_toolkit.Listeners.OnSwipeTouchListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
+import com.cradoapps.whatsapp_toolkit.Utils.PhoneDisplayHelper;
 import com.cradoapps.whatsapp_toolkit.data.FilesData;
 import com.cradoapps.whatsapp_toolkit.Utils.FileOperations;
 import com.wang.avi.AVLoadingIndicatorView;
@@ -54,9 +55,16 @@ public class VideoViewerActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        requestWindowFeature(Window.FEATURE_NO_TITLE);
-        this.getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN);
+
         setContentView(R.layout.activity_video_viewer);
+
+        try {
+            PhoneDisplayHelper.makeStatusBarTextColorAsBlack(this);
+            PhoneDisplayHelper.makeAsFullScreenActivity(this);
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
+
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 
 

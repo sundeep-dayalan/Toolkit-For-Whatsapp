@@ -27,7 +27,7 @@
         android:textColor="#228B22"
         android:layout_marginEnd="20dp"
         android:maxLines="2"
-        android:text="Welcome Sundeep0412"/>
+        android:text="Welcome"/>
 
     <RelativeLayout
         android:layout_below="@id/welcome_greet"
@@ -56,9 +56,9 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="10dp"
                     android:id="@+id/google_logo"
-                    android:background="@drawable/google_logo"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"/>
+                    android:background="@drawable/user_logo"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"/>
 
                 <me.grantland.widget.AutofitTextView
                     android:id="@+id/headEmail"
@@ -318,7 +318,7 @@
                 android:layout_width="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_height="wrap_content"
-                android:text="Googlee drive backup path: Rado/amway"/>
+                android:text=""/>
 
             <TextView
                 android:layout_width="wrap_content"

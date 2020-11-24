@@ -69,7 +69,7 @@
 
 
         <ImageView
-            android:layout_toRightOf="@id/username_tv_ripple"
+            android:layout_toEndOf="@id/username_tv_ripple"
             android:onClick="viewProfile"
             android:id="@+id/user_profile_picImage"
             android:layout_width="35dp"
@@ -86,7 +86,7 @@
         android:text="Insta Downloader"
         android:textColor="#000"
         android:layout_below="@id/back_ripple"
-        android:layout_toRightOf="@id/back_ripple"
+        android:layout_toEndOf="@id/back_ripple"
         android:layout_marginTop="40dp"
         android:textSize="25sp"/>
 
@@ -97,7 +97,7 @@
         android:id="@+id/desc"
         android:text="@string/insta_downloader_desc"
         android:layout_below="@id/head"
-        android:layout_toRightOf="@id/back_ripple"
+        android:layout_toEndOf="@id/back_ripple"
         android:layout_marginTop="10dp"
         android:textSize="12sp"
         android:textColor="#5E5D5D"/>
@@ -197,7 +197,7 @@
         android:layout_below="@+id/paste_url_layout"
         android:gravity="center_vertical|center_horizontal"
         android:background="@drawable/ash_rounded_button"
-        android:layout_toRightOf="@id/back_ripple"
+        android:layout_toEndOf="@id/back_ripple"
         android:layout_marginTop="30dp" />
 
     <TextView
@@ -238,8 +238,8 @@
             android:layout_width="15dp"
             android:layout_height="15dp"
             android:background="@drawable/instagram_official_logo"
-            android:layout_toRightOf="@id/Opentext"
-            android:layout_marginLeft="8dp"
+            android:layout_toEndOf="@id/Opentext"
+            android:layout_marginStart="8dp"
             android:layout_centerVertical="true"/>
 
     </RelativeLayout>
@@ -333,13 +333,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="#8B000000"
-                    android:text="07:45"
+                    android:text=""
                     android:textSize="8sp"
                     android:textAlignment="center"
                     android:padding="3dp"
                     android:textColor="#FFF"
                     android:layout_alignParentBottom="true"
-                    android:layout_marginRight="10dp"/>
+                    android:layout_marginEnd="10dp"
+                    tools:ignore="SmallSp" />
 
             </RelativeLayout>
 
@@ -353,7 +354,7 @@
                 android:layout_marginRight="20dp">
 
                 <TextView
-                    android:layout_marginLeft="10dp"
+                    android:layout_marginStart="10dp"
                     android:id="@+id/downloaded_head_2"
                     android:layout_width="150dp"
                     android:layout_height="wrap_content"
@@ -368,7 +369,7 @@
                     android:layout_width="150dp"
                     android:layout_height="wrap_content"
                     android:maxLines="3"
-                    android:layout_marginLeft="10dp"
+                    android:layout_marginStart="10dp"
                     android:text=""
                     android:textColor="#000"
                     android:layout_marginTop="8dp"
@@ -402,8 +403,8 @@
             android:id="@+id/error_head"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/info"
-            android:layout_marginLeft="20dp"
+            android:layout_toEndOf="@id/info"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="15dp"
             android:text="Couldn't download post"
             android:textSize="14sp"
@@ -413,13 +414,14 @@
             android:id="@+id/error_desc"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/info"
+            android:layout_toEndOf="@id/info"
             android:text="Sorry for the inconvenience"
             android:layout_below="@id/error_head"
             android:textSize="10sp"
-            android:layout_marginLeft="20dp"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="5dp"
-            android:textColor="#FFF"/>
+            android:textColor="#FFF"
+            tools:ignore="SmallSp" />
 
     </RelativeLayout>
 

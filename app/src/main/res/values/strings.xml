@@ -627,12 +627,12 @@
     <string name="resetInstaDownloaderData">Incase of any problems (includes application crash, malfunctions), try resetting
         your Insta Downloader data. All your Insta Downloader related files/data will be deleted.</string>
 
-    <string name="resetToolkit">This will erase all data &amp; app settings related to <b>WhatsApp Toolkit</b>, including\n
+    <string name="resetToolkit">This will erase all data &amp; app settings related to <b>Toolkit for WhatsApp</b>, including\n
                                 •App generated files/folders\n
                                 •Sensitive information and logs\n
                                 •User accounts &amp; Caches</string>
 
-    <string name="cradoSettingsInformation">Crado - WhatsApp Toolkit  •  Terms &amp; Privacy</string>
+    <string name="cradoSettingsInformation">Crado - Toolkit for WhatsApp  •  Terms &amp; Privacy</string>
 
 
     <!--    <string name="save_txt"><u>Save</u></string>-->
@@ -741,7 +741,7 @@
     </string>
 
     <string name="memoryManagerAppIntroDescription">
-        Manages the memory used by Whatsapp media files. Displays the real-time storage consumed by WhatsApp.
+        Manages the memory used by WhatsApp media files. Displays the real-time storage consumed by WhatsApp.
         Enables you to clean your WhatsApp media files at once if your phone runs out of memory
     </string>
 

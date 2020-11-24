@@ -18,6 +18,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.cooltechworks.views.WhatsAppEditText;
+import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.cradoapps.whatsapp_toolkit.Utils.App;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
@@ -178,6 +179,7 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
             @Override
             public void onClick(View view) {
 
+                ClickEffectBouncer.animate(getContext(),view);
 
                 try {
                     int startSelection = caption.getSelectionStart();
@@ -272,6 +274,9 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
         italicFormat.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                ClickEffectBouncer.animate(getContext(),view);
+
 
                 try {
                     int startSelection = caption.getSelectionStart();
@@ -399,6 +404,8 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
             @Override
             public void onClick(View view) {
 
+                ClickEffectBouncer.animate(getContext(),view);
+
                 try {
                     int startSelection = caption.getSelectionStart();
                     int endSelection = caption.getSelectionEnd();
@@ -523,6 +530,8 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
             @Override
             public void onClick(View view) {
 
+                ClickEffectBouncer.animate(getContext(),view);
+
                 try {
                     int startSelection = caption.getSelectionStart();
                     int endSelection = caption.getSelectionEnd();
@@ -588,6 +597,9 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
         uppercase_font_style.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                ClickEffectBouncer.animate(getContext(),view);
+
                 try {
 
                     int startSelection = caption.getSelectionStart();
@@ -626,6 +638,8 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
         lowercase_font_style.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                ClickEffectBouncer.animate(getContext(),view);
                 try {
                     int startSelection = caption.getSelectionStart();
                     int endSelection = caption.getSelectionEnd();
@@ -662,6 +676,9 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
         copyCaption.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                ClickEffectBouncer.animate(getContext(),view);
+
                 try {
                     ClipboardManager clipboard = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
                     ClipData clip = ClipData.newPlainText("Caption", caption.getText().toString());
@@ -681,6 +698,8 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
         done.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                ClickEffectBouncer.animate(getContext(),view);
 
                 try {
                     int position = ((Broadcast_Viewer) getContext()).currentPage;
@@ -753,6 +772,8 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
         undo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                ClickEffectBouncer.animate(getContext(),view);
                 try {
 
                     caption.setText(undo_redo_list.get(undo_redo_list.size() - 2));
@@ -774,6 +795,8 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
         redo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                ClickEffectBouncer.animate(getContext(),view);
                 try {
 
                 } catch (Exception e) {

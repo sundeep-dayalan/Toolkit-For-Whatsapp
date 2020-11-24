@@ -17,10 +17,10 @@ public class Constants {
     public final static String COMPANY_TEMP_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
 
 
-    public final static String ROOT_DIRECTORY_NAME = "WhatsApp Toolkit/";
+    public final static String ROOT_DIRECTORY_NAME = "Toolkit for WhatsApp/";
     public final static String ROOT_DIRECTORY = COMPANY_ROOT_DIRECTORY + ROOT_DIRECTORY_NAME;
 
-    public final static String ROOT_TEMP_DIRECTORY_NAME = "WhatsApp Toolkit/";
+    public final static String ROOT_TEMP_DIRECTORY_NAME = "Toolkit for WhatsApp/";
     public final static String ROOT_TEMP_DIRECTORY = COMPANY_TEMP_DIRECTORY + ROOT_TEMP_DIRECTORY_NAME;
 
     public final static String ERRORLOGS_FOLDERNAME = "Logs/";

@@ -53,16 +53,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/googlesans_regular"
-                android:maxLines="1"
-                android:text="WhatsApp"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                app:minTextSize="8sp" />
-
-            <me.grantland.widget.AutofitTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/googlesans_regular"
                 android:letterSpacing="0.1"
                 android:onClick="dummy"
                 android:text="Toolkit"
@@ -70,6 +60,19 @@
                 android:textSize="26sp"
                 android:textStyle="bold"
                 app:minTextSize="18sp" />
+
+            <me.grantland.widget.AutofitTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/googlesans_regular"
+                android:maxLines="1"
+                android:paddingStart="2dp"
+                android:text="for WhatsApp"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                app:minTextSize="8sp" />
+
+
 
 
         </LinearLayout>

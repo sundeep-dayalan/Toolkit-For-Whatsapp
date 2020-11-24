@@ -26,6 +26,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.VideoView;
 
+import com.cradoapps.whatsapp_toolkit.Utils.ClickEffectBouncer;
 import com.cradoapps.whatsapp_toolkit.Utils.Constants;
 import com.cradoapps.whatsapp_toolkit.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
@@ -864,10 +865,12 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
     public void removeFileFromTray(View view) {
 
+        ClickEffectBouncer.animate(getApplicationContext(),view);
+
         if (FILES.size() == 1) {
             super.onBackPressed();
         } else {
-            Toast.makeText(getApplicationContext(), "REMOVE " + currentPage, Toast.LENGTH_SHORT).show();
+            //Toast.makeText(getApplicationContext(), "REMOVE " + currentPage, Toast.LENGTH_SHORT).show();
             int temp = currentPage;
             FILES.remove(currentPage);
 
@@ -890,6 +893,8 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
     public void add_shareFiles(View view) {
         //Toast.makeText(getApplicationContext(),"ADD/SHARE",Toast.LENGTH_SHORT).show();
+
+        ClickEffectBouncer.animate(getApplicationContext(),view);
 
         if (isIntentPickerMode() || isTextMessageAdderMode()) {
             saveFiles();

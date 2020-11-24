@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:textColor="#000"
             android:id="@+id/overview_username"
-            android:text="dskslgfgdgfgfdgdfgdfgfdgfdgfdgdfgslkdg"
+            android:text=""
             android:textSize="16sp"
             android:textStyle="bold"
             android:maxLines="1"
