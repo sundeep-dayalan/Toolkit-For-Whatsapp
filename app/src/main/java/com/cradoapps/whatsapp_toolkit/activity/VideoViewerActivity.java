@@ -45,6 +45,11 @@ public class VideoViewerActivity extends AppCompatActivity {
 
     boolean isPlaying=true;
 
+    public static String INTENT_KEY_SAVE="isSaveBtnRequired";
+    public static String INTENT_KEY_SHARE="isShareBtnRequired";
+    Boolean isSaveBtnRequired=false;
+    Boolean isShareBtnRequired=false;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -80,6 +85,23 @@ public class VideoViewerActivity extends AppCompatActivity {
         try {
             position = getIntent().getExtras().getInt("position");
             path = getIntent().getExtras().getString("path");
+            isSaveBtnRequired = getIntent().getExtras().getBoolean(INTENT_KEY_SAVE);
+            isShareBtnRequired = getIntent().getExtras().getBoolean(INTENT_KEY_SHARE);
+
+            if (!isSaveBtnRequired) {
+                saveLayout.setVisibility(View.GONE);
+            }
+            else{
+                saveLayout.setVisibility(View.VISIBLE);
+            }
+
+            if (!isShareBtnRequired) {
+                shareLayout.setVisibility(View.GONE);
+            }
+            else{
+                shareLayout.setVisibility(View.VISIBLE);
+            }
+
         } catch (NullPointerException e) {
 
             CrashReport.convertAndWriteExceptionToCrashReport(e, this);

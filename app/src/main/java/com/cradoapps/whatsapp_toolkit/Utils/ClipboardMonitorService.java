@@ -59,16 +59,22 @@ public class ClipboardMonitorService extends Service {
                 @Override
                 public void onPrimaryClipChanged() {
                     ClipData clip = mClipboardManager.getPrimaryClip();
+                    ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
 
                     if (clip!=null) {
                         String a = clip.getItemAt(0).getText().toString();
                         Log.d("CLIPDATA: ",a);
-                        //Toast.makeText(getBaseContext(), "Copy:\n" + a, Toast.LENGTH_LONG).show();
+
+                        if (mClipboardManager.getPrimaryClip() != null) {
+                            if (clipboard.getText().toString().contains("https://www.instagram.com/") || clipboard.getText().toString().contains("https://i.instagram.com/")) {
+                                Intent serviceIntent = new Intent(getApplicationContext(), FloatingServiceInstaDownloaderButton.class);
+                                serviceIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                getApplicationContext().startService(serviceIntent);
+                            }
+                        }
 
 
-                        Intent serviceIntent = new Intent(getApplicationContext(), FloatingServiceInstaDownloaderButton.class);
-                        serviceIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        getApplicationContext().startService(serviceIntent);
+
                     }
                 }
             };

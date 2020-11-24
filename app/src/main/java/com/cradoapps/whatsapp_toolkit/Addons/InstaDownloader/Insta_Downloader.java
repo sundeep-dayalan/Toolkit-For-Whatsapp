@@ -384,9 +384,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         if (Constants.isInstantDownload) {
             Constants.isInstantDownload = false;
-            Toast.makeText(getApplicationContext(), "Click download to start", Toast.LENGTH_SHORT).show();
+            //Toast.makeText(getApplicationContext(), "Click download to start", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "Preparing to download...", Toast.LENGTH_SHORT).show();
             pasteFromClipboard(null);
-            //download_button.performClick();
+            download_button.performClick();
         }
     }
 
@@ -1677,6 +1678,8 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             } else {
                 Intent in = new Intent(Insta_Downloader.this, VideoViewerActivity.class);
                 in.putExtra("path", FilePath);
+                in.putExtra(VideoViewerActivity.INTENT_KEY_SAVE,false);
+                in.putExtra(VideoViewerActivity.INTENT_KEY_SHARE,true);
                 in.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(in);
             }

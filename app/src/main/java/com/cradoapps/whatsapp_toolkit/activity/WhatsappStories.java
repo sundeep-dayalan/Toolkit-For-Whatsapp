@@ -394,6 +394,8 @@ public class WhatsappStories extends AppCompatActivity {
                             Intent i = new Intent(WhatsappStories.this, VideoViewerActivity.class);
                             i.putExtra("position", position);
                             i.putExtra("path", path_TV.getText().toString());
+                            i.putExtra(VideoViewerActivity.INTENT_KEY_SAVE,true);
+                            i.putExtra(VideoViewerActivity.INTENT_KEY_SHARE,true);
                             startActivity(i);
 
                         }
@@ -408,6 +410,8 @@ public class WhatsappStories extends AppCompatActivity {
                             Intent i = new Intent(WhatsappStories.this, VideoViewerActivity.class);
                             i.putExtra("position", position);
                             i.putExtra("path", path_TV.getText().toString());
+                            i.putExtra(VideoViewerActivity.INTENT_KEY_SAVE,true);
+                            i.putExtra(VideoViewerActivity.INTENT_KEY_SHARE,true);
                             startActivity(i);
 
                         }

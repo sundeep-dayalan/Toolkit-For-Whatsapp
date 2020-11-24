@@ -138,6 +138,8 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
                             Intent i = new Intent(mContext, VideoViewerActivity.class);
                             i.putExtra("position", ourPosition);
                             i.putExtra("path", "");
+                            i.putExtra(VideoViewerActivity.INTENT_KEY_SAVE,true);
+                            i.putExtra(VideoViewerActivity.INTENT_KEY_SHARE,true);
                             mContext.startActivity(i);
 
 
