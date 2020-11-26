@@ -301,6 +301,8 @@ public class Broadcast_Viewer extends AppCompatActivity {
             removeFile.setVisibility(View.VISIBLE);
             add_shareFiles.setText("Add All");
 
+            
+
         }
 
         @Override

@@ -75,6 +75,7 @@ public class BroadcasterSettings extends AppCompatActivity {
     String gFolderName;
     SmartMaterialSpinner searchFolder_Dropdown;
     MaterialRippleLayout shareButton;
+    RelativeLayout shareLayoutRl;
     //Button btnAddFolder;
     TextView btnResetFilter;
     boolean isFilterApplied = false;
@@ -126,6 +127,7 @@ public class BroadcasterSettings extends AppCompatActivity {
         TempFolderHeaderArray = new ArrayList<String>();
         expListView = findViewById(R.id.lvExp);
         shareButton = findViewById(R.id.btn_share);
+        shareLayoutRl=findViewById(R.id.shareLayoutRl);
         searchFolder_Dropdown = findViewById(R.id.category_Dropdown);
         btnResetFilter = findViewById(R.id.reset_filter);
         superShareSwitch = findViewById(R.id.cb_description);
@@ -598,6 +600,9 @@ public class BroadcasterSettings extends AppCompatActivity {
         shareButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                avi.setVisibility(View.VISIBLE);
+
                 if(intentUrlArray.size()==1){
                     sendIntentForSingleJsonObject(intentUrlArray.get(0),null);
                 }else if(getIfOnlyMessages()){
@@ -836,7 +841,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 
                 TranslateAnimation anim2 = new TranslateAnimation(0, 0, 100, 0);
                 anim2.setDuration(400);
-                shareButton.setAnimation(anim2);
+                //shareLayoutRl.setAnimation(anim2);
 
                 anim2.setAnimationListener(new Animation.AnimationListener() {
                     @Override
@@ -846,7 +851,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 
                     @Override
                     public void onAnimationEnd(Animation animation) {
-                        avi.setVisibility(View.VISIBLE);
+
                     }
 
                     @Override
