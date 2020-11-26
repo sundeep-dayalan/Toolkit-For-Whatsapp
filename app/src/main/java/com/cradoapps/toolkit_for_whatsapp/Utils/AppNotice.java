@@ -19,6 +19,7 @@ import android.view.WindowManager;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcast_Viewer;
 import com.cradoapps.toolkit_for_whatsapp.activity.ViewFiles_GridView;
 import com.cradoapps.toolkit_for_whatsapp.adapters.GridView_Adapter_for_View_files;
 import com.ebanx.swipebtn.OnStateChangeListener;
@@ -504,6 +505,30 @@ public class AppNotice {
                     Uri.parse("https://play.google.com/store/apps/details?id="+appId));
             context.startActivity(webIntent);
         }
+    }
+
+    public void showBroadcasterAddFilesLimitReached(String title, String message) {
+
+        image_card.setVisibility(View.VISIBLE);
+        image_card.setBackgroundResource(R.drawable.swipte_to_delete_warning_icon);
+        head.setVisibility(View.VISIBLE);
+        head.setText(title);
+        this.message.setVisibility(View.VISIBLE);
+        this.message.setText(Html.fromHtml(message));
+        dialog.show();
+
+        cancel_btn.setVisibility(View.GONE);
+
+        ok_btn.setVisibility(View.GONE);
+        ok_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.dismiss();
+
+
+            }
+        });
+
     }
 
 

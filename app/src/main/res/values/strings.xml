@@ -785,4 +785,11 @@
         <u>Don\'t show this ever again</u>
     </string>
 
+    <string name="broadcasterViewFilesHeavyLoad">
+        Try not to attempt to add files with a larger size at a time.
+        You added files with file size %1$s which will force your phone memory to do a lot of work.
+        You can add files with %2$s size at a time.
+        Try adding files with smaller sizes.
+    </string>
+
 </resources>

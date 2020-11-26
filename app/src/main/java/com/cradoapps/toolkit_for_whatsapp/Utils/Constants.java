@@ -80,6 +80,8 @@ public class Constants {
     public final static String BROADCASTER_INPROGRESS_STATUS = "inprogress";
     public final static String BROADCASTER_INCOMPLETE_STATUS = "incomplete";
     public final static String BROADCASTER_YETTOBACKUP_STATUS = "yettobackup";
+    //public static long BROADCASTER_ADD_MEDIA_FILES_LIMIT_AT_A_TIME_IN_VIEWFILES = 268999999;  //241MB
+    public static long BROADCASTER_ADD_MEDIA_FILES_LIMIT_AT_A_TIME_IN_VIEWFILES = Runtime.getRuntime().maxMemory() - 10000000;  //10mb for buffer
 
     public final static String TOOLKIT_DIRECTORY_NAME = "config-toolkit/";
     public final static String APP_SETTINGS_RECORDS_JSON_FILE_PATH = TEMP_DIRECTORY_PATH + TOOLKIT_DIRECTORY_NAME;

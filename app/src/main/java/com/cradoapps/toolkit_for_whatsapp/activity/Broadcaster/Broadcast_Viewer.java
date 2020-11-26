@@ -27,6 +27,7 @@ import android.widget.Toast;
 import android.widget.VideoView;
 
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
+import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.DraggableGrid.Broadcaster_ViewFiles;
@@ -42,6 +43,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 
 import me.grantland.widget.AutofitTextView;
@@ -88,6 +90,9 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
     JSONObject receivedBroadcasterObject = new JSONObject();
 
+    public static boolean isoverload=false; //broadcasterv view files add over 240 MB
+    public static  String overloadSize;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -95,6 +100,9 @@ public class Broadcast_Viewer extends AppCompatActivity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
+
+        isoverload=false;
+
 
         initViews();
 
@@ -298,10 +306,14 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
             FILES = intent.getExtras().getParcelableArrayList("files");
 
+
+
             removeFile.setVisibility(View.VISIBLE);
             add_shareFiles.setText("Add All");
 
-            
+
+            calculateTotalFileSize(FILES);
+
 
         }
 
@@ -330,6 +342,105 @@ public class Broadcast_Viewer extends AppCompatActivity {
             System.out.println("FILES COUNT: " + FILES.size());
 
         }
+    }
+
+    private void calculateTotalFileSize(ArrayList<Uri> files) {
+
+        long size=0;
+        for (int i=0; i<files.size();i++) {
+            try {
+                File f = new File(files.get(i).getPath());
+                System.out.println("Added files Size: "+getSize(getApplicationContext(),files.get(i)));
+                size = size + (Long.parseLong(getSize(getApplicationContext(),files.get(i)))) ;
+            } catch (NumberFormatException e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e,getApplicationContext());
+                e.printStackTrace();
+            }
+        }
+
+        // Get current size of heap in bytes
+        long heapSize = Runtime.getRuntime().totalMemory();
+
+// Get maximum size of heap in bytes. The heap cannot grow beyond this size.// Any attempt will result in an OutOfMemoryException.
+        long heapMaxSize = Runtime.getRuntime().maxMemory();
+
+        // Get amount of free memory within the heap in bytes. This size will increase // after garbage collection and decrease as new objects are created.
+        long heapFreeSize = Runtime.getRuntime().freeMemory();
+        System.out.println("HEAP MEMORY DETAILS: \n"+
+                "heapSize: "+heapSize+
+                "\nheapMaxSize: "+heapMaxSize+
+                "\nheapFreeSize: "+heapFreeSize);
+        //Toast.makeText(getApplicationContext(),convertToStringRepresentation(size),Toast.LENGTH_LONG).show();
+        System.out.println("Added files TOTAL Size: "+size);
+
+        if(size >0 && size>Constants.BROADCASTER_ADD_MEDIA_FILES_LIMIT_AT_A_TIME_IN_VIEWFILES){
+
+            isoverload=true;
+            overloadSize=convertToStringRepresentation(size);
+            onBackPressed();
+        }
+        else{
+            isoverload=false;
+        }
+    }
+
+
+
+    public static String getSize(Context context, Uri uri) {
+        String fileSize = null;
+        Cursor cursor = context.getContentResolver()
+                .query(uri, null, null, null, null, null);
+        try {
+            if (cursor != null && cursor.moveToFirst()) {
+
+                // get file size
+                int sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE);
+                if (!cursor.isNull(sizeIndex)) {
+                    fileSize = cursor.getString(sizeIndex);
+                }
+            }
+        } finally {
+            cursor.close();
+        }
+        return fileSize;
+    }
+
+
+    public String convertToStringRepresentation(final long value) {
+
+        long K = 1024;
+        final long M = K * K;
+        final long G = M * K;
+        final long T = G * K;
+        final long[] dividers = new long[]{T, G, M, K, 1};
+        final String[] units = new String[]{"TB", "GB", "MB", "KB", "B"};
+        if (value < 1)
+            return "Empty";
+        String result = null;
+        for (int i = 0; i < dividers.length; i++) {
+            final long divider = dividers[i];
+            if (value >= divider) {
+                result = format(value, divider, units[i]);
+                break;
+            }
+        }
+
+        if (result == null) {
+            result = "Empty";
+            System.out.println("Error in convertToStringRepresentation");
+        }
+
+        return result;
+    }
+
+    private String format(final long value,
+                          final long divider,
+                          final String unit) {
+        final double result =
+                divider > 1 ? (double) value / (double) divider : (double) value;
+
+
+        return new DecimalFormat("#,##0.#").format(result) + " " + unit;
     }
 
     public Uri getImageUri(Bitmap src, Bitmap.CompressFormat format, int quality) {
@@ -863,6 +974,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
     public void goBack(View view) {
         super.onBackPressed();
+        //finish();
     }
 
     public void removeFileFromTray(View view) {
