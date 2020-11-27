@@ -120,7 +120,7 @@ public class Constants {
     public static String VIDEO_TRIMMER_ACTIVITY_LABEL = "Video Trimmer";
     public static String PHOTO_EDITOR_ACTIVITY_LABEL = "Photo Editor";
     public static String DP_EDITOR_ACTIVITY_LABEL = "DP Editor";
-    public static String WHATSAPP_STATUS_ACTIVITY_LABEL = "WhastApp Status";
+    public static String WHATSAPP_STATUS_ACTIVITY_LABEL = "Status Downloader";
     public static String BROADCASTER_ACTIVITY_LABEL = "Broadcaster";
     public static String MEMORY_MANAGER_ACTIVITY_LABEL = "Memory Manager";
 
