@@ -91,7 +91,7 @@ public class Dp_Editor extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_q_t__crop__fit);
+        setContentView(R.layout.activity_dp_editor);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
@@ -388,6 +388,7 @@ public class Dp_Editor extends AppCompatActivity {
                     @Override
                     public void onColorPicked(int selectedColor) {
 
+                        System.out.println("Selected bg color: "+selectedColor );
 
                         try {
                             margin_layout.setBackgroundColor(Color.argb(

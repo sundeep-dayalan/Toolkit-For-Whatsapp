@@ -149,7 +149,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
         android:layout_centerHorizontal="true"
-        android:orientation="vertical">
+        android:orientation="vertical" >
 
         <!--    <TextView
 
@@ -187,105 +187,120 @@
 
         </LinearLayout>
 
-        <RelativeLayout
-            android:id="@+id/editArea"
-            android:layout_below="@id/editor_info"
-            android:layout_centerHorizontal="true"
-            android:layout_width="250dp"
-            android:layout_height="250dp"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/editAreaConstraintLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true"
+            android:layout_below="@id/editor_info"
             android:background="#EAE7E7">
+
             <RelativeLayout
-                android:id="@+id/margin_layout"
+                android:id="@+id/editArea"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
-                android:background="#000"
-                android:layout_margin="1dp">
-                <ImageView
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                >
+                <RelativeLayout
+                    android:id="@+id/margin_layout"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:id="@+id/bg_image"/>
-
-                <ImageView
-                    android:visibility="gone"
-                    android:id="@+id/blurLayout"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    />
-
-
-                <com.otaliastudios.zoom.ZoomLayout
-                    android:id="@+id/ZoomLayout"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:scrollbars="vertical|horizontal"
-                    app:transformation="centerInside"
-                    app:transformationGravity="auto"
-                    app:alignment="center"
-                    app:overScrollHorizontal="true"
-                    app:overScrollVertical="true"
-                    app:overPinchable="true"
-                    app:horizontalPanEnabled="true"
-                    app:verticalPanEnabled="true"
-                    app:zoomEnabled="true"
-                    app:flingEnabled="true"
-                    app:scrollEnabled="true"
-                    app:oneFingerScrollEnabled="true"
-                    app:twoFingersScrollEnabled="true"
-                    app:threeFingersScrollEnabled="true"
-                    android:scrollbarSize="0dp"
-                    app:minZoom="0.1"
-                    app:minZoomType="zoom"
-                    app:maxZoom="15.5"
-                    app:maxZoomType="zoom"
-                    app:animationDuration="280"
-                    app:hasClickableChildren="false">
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:background="#000"
+                    android:layout_margin="1dp">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:id="@+id/bg_image"/>
 
                     <ImageView
+                        android:visibility="gone"
+                        android:id="@+id/blurLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        />
+
+
+                    <com.otaliastudios.zoom.ZoomLayout
+                        android:id="@+id/ZoomLayout"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:scaleType="centerCrop"
-                        android:id="@+id/imageView"/>
+                        android:scrollbars="vertical|horizontal"
+                        app:transformation="centerInside"
+                        app:transformationGravity="auto"
+                        app:alignment="center"
+                        app:overScrollHorizontal="true"
+                        app:overScrollVertical="true"
+                        app:overPinchable="true"
+                        app:horizontalPanEnabled="true"
+                        app:verticalPanEnabled="true"
+                        app:zoomEnabled="true"
+                        app:flingEnabled="true"
+                        app:scrollEnabled="true"
+                        app:oneFingerScrollEnabled="true"
+                        app:twoFingersScrollEnabled="true"
+                        app:threeFingersScrollEnabled="true"
+                        android:scrollbarSize="0dp"
+                        app:minZoom="0.1"
+                        app:minZoomType="zoom"
+                        app:maxZoom="15.5"
+                        app:maxZoomType="zoom"
+                        app:animationDuration="280"
+                        app:hasClickableChildren="false">
 
-                </com.otaliastudios.zoom.ZoomLayout>
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:scaleType="centerCrop"
+                            android:id="@+id/imageView"/>
+
+                    </com.otaliastudios.zoom.ZoomLayout>
 
 
 
-                <ImageView
-                    android:visibility="gone"
-                    android:id="@+id/overLay_Frame"
+                    <ImageView
+                        android:visibility="gone"
+                        android:id="@+id/overLay_Frame"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"/>
+
+
+
+                </RelativeLayout>
+                <!--            END OF MARGIN LAYOUT-->
+
+
+                <TextView
+                    android:visibility="visible"
+                    android:id="@+id/circle_indication"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"/>
+                    android:layout_height="match_parent"
+                    android:background="@drawable/circle"/>
+
+                <!--            FOR INDICATION-->
+
+
 
 
 
             </RelativeLayout>
-            <!--            END OF MARGIN LAYOUT-->
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-            <TextView
-                android:visibility="visible"
-                android:id="@+id/circle_indication"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@drawable/circle"/>
-
-            <!--            FOR INDICATION-->
-
-
-
-
-
-        </RelativeLayout>
         <!--        END OF EDIT LAYOUT-->
 
         <LinearLayout
             android:layout_above="@id/styles_head"
             android:id="@+id/controls"
+            android:layout_below="@id/editAreaConstraintLayout"
             android:layout_gravity="center_horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
