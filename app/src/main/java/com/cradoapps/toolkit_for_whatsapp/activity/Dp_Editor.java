@@ -84,7 +84,7 @@ public class Dp_Editor extends AppCompatActivity {
     boolean isStyleApplied = false;
     String currentlyAppliedStyle = "";
     int initialMarginColor=15394791;
-    int initialBackgroundColor=0;
+    int initialBackgroundColor=15394791;
     TextView marginSizeText;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
