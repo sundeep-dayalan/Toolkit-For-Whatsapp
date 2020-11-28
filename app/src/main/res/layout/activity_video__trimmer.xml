@@ -186,7 +186,7 @@
 
                 <Spinner
                     android:id="@+id/splitAndTrimShortcutSpinner"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
 
                 <TextView
@@ -385,20 +385,6 @@
                     android:layout_marginEnd="20dp"
                     android:layout_below="@id/play_pause"/>
 
-                <org.florescu.android.rangeseekbar.RangeSeekBar
-                    android:id="@+id/rangeSeekBar"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/newRange"
-                    android:layout_gravity="end"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginTop="-20dp"
-                    android:layout_marginRight="10dp"
-                    android:visibility="gone"
-                    app:internalPadding="10dp"
-                    app:showLabels="true"
-                    rsb:activeColor="#0022FB"
-                    rsb:textAboveThumbsColor="#FFF" />
 
                 <TextView
                     android:id="@+id/tvLeft"
@@ -418,10 +404,23 @@
                     android:text="--:--"
                     android:textColor="#fff" />
 
+                <TextView
+                    android:id="@+id/trimEnbledNotifier"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:text="Split and trim enabled for 15s"
+                    android:textSize="10sp"
+                    android:layout_below="@id/newRange"
+                    android:layout_marginTop="-10dp"
+                    android:textColor="#9FFFFFFF"
+                    android:textStyle="italic"
+                    android:fontFamily="@font/googlesans_regular"/>
+
                 <LinearLayout
                     android:layout_width="105dp"
                     android:layout_height="40dp"
-                    android:layout_below="@id/rangeSeekBar"
+                    android:layout_below="@id/newRange"
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="20dp"
                     android:background="@drawable/settings_bg"
@@ -450,7 +449,7 @@
                 <LinearLayout
                     android:layout_width="100dp"
                     android:layout_height="40dp"
-                    android:layout_below="@id/rangeSeekBar"
+                    android:layout_below="@id/newRange"
                     android:layout_alignParentEnd="true"
                     android:layout_marginTop="20dp"
                     android:layout_marginEnd="20dp"
@@ -561,6 +560,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
+                            android:checked="false"
                             android:text="Trim video into clips"
                             android:textColor="#2E2C2C"
                             android:textSize="16sp" />

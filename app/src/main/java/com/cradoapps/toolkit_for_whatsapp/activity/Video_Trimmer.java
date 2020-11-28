@@ -144,6 +144,13 @@ public class Video_Trimmer extends AppCompatActivity {
     private static final String[] videoSplitDurations = {"15 Seconds", "30 Seconds (WhatsApp Status)"
             , "1 Minute", "5 Minutes"};
 
+    private static final String[] videoSplitDurationsForShortCutTrim = {
+            "15 Seconds",
+            "30 Seconds (WhatsApp Status)"
+            , "1 Minute",
+            "5 Minutes",
+            "Not required"};
+
     CheckBox isAudioRequired_CKBOX, isVideoRequired_CKBOX, isVideoSplitRequired_CKBOX;
     TextView audioSettingsHead, videoSettingsHead, trimSettingsHead;
     Spinner splitDurationSpinner;
@@ -168,6 +175,7 @@ public class Video_Trimmer extends AppCompatActivity {
     int timerCount=0;
     Timer timerForVideoViewCutOff;
 
+    TextView trimEnbledNotifier;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -182,7 +190,7 @@ public class Video_Trimmer extends AppCompatActivity {
         tvLeft =   findViewById(R.id.tvLeft);
         tvRight =   findViewById(R.id.tvRight);
         videoView =   findViewById(R.id.videoView);
-        //rangeSeekBar = (RangeSeekBar) findViewById(R.id.rangeSeekBar);
+
         newRange=findViewById(R.id.newRange);
 //        mainlayout = (ScrollView) findViewById(R.id.mainlayout);
         progressDialog = new ProgressDialog(this);
@@ -235,11 +243,13 @@ public class Video_Trimmer extends AppCompatActivity {
         isAudioRequired_CKBOX = findViewById(R.id.isAudioRequired_CKBOX);
         isVideoRequired_CKBOX = findViewById(R.id.isVideoRequired_CKBOX);
         isVideoSplitRequired_CKBOX = findViewById(R.id.isVideoSplitRequired_CKBOX);
-
+        isVideoSplitRequired_CKBOX.setChecked(false);
 
         isAudioRequired_CKBOX.setTypeface(customFont_R);
         isVideoRequired_CKBOX.setTypeface(customFont_R);
         isVideoSplitRequired_CKBOX.setTypeface(customFont_R);
+        trimEnbledNotifier=findViewById(R.id.trimEnbledNotifier);
+        trimEnbledNotifier.setVisibility(View.GONE);
 
         checkBoxListeners();
 
@@ -256,12 +266,15 @@ public class Video_Trimmer extends AppCompatActivity {
         splitDurationSpinner = findViewById(R.id.splitDurationSpinner);
         splitAndTrimShortcutSpinner=findViewById(R.id.splitAndTrimShortcutSpinner);
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(Video_Trimmer.this,
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(Video_Trimmer.this,
                 android.R.layout.simple_spinner_item, videoSplitDurations);
+
+        ArrayAdapter<String> adapterForShortCutTrim = new ArrayAdapter<String>(Video_Trimmer.this,
+                android.R.layout.simple_spinner_item, videoSplitDurationsForShortCutTrim);
 
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         splitDurationSpinner.setAdapter(adapter);
-        splitAndTrimShortcutSpinner.setAdapter(adapter);
+        splitAndTrimShortcutSpinner.setAdapter(adapterForShortCutTrim);
 
         splitDurationSpinner.setVisibility(View.GONE);
         spinnerListener();
@@ -414,8 +427,13 @@ public class Video_Trimmer extends AppCompatActivity {
 
                 if (!state) {
                     isAudioRequired = true;
+
+
+
+
                 } else {
                     isAudioRequired = false;
+                    isVideoRequired_CKBOX.setChecked(false);
                 }
             }
         });
@@ -426,8 +444,13 @@ public class Video_Trimmer extends AppCompatActivity {
 
                 if (!state) {
                     isVideoRequired = true;
+
+
+
+
                 } else {
                     isVideoRequired = false;
+                    isAudioRequired_CKBOX.setChecked(false);
                 }
             }
         });
@@ -442,6 +465,8 @@ public class Video_Trimmer extends AppCompatActivity {
                     splitDurationSpinner.setVisibility(View.GONE);
                     splitAndTrim = false;
                 }
+
+                checkAndDisplaySplitEnablerNotifier();
 
             }
         });
@@ -458,7 +483,10 @@ public class Video_Trimmer extends AppCompatActivity {
             splitDurationSpinner.setVisibility(View.VISIBLE);
             videoSplitTime = 15000;  // default value
             splitAndTrim = true;
+            System.out.println("Ebaling splitAndTrim: "+splitAndTrim);
         }
+
+        checkAndDisplaySplitEnablerNotifier();
     }
 
     private void spinnerListener() {
@@ -502,6 +530,8 @@ public class Video_Trimmer extends AppCompatActivity {
                         break;
 
                 }
+
+                checkAndDisplaySplitEnablerNotifier();
             }
 
             @Override
@@ -514,10 +544,13 @@ public class Video_Trimmer extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int position, long l) {
                 switch (position) {
+
+
                     case 0:
                         if (validateAndAssignTime(15000)) {
                             spinnerSelectedPosition = position;
                             splitAndTrim = true;
+                            System.out.println("Ebaling2 splitAndTrim: "+splitAndTrim);
                         } else {
                             spinnerSelectedPosition = 0;
                             splitAndTrim = false;
@@ -529,6 +562,7 @@ public class Video_Trimmer extends AppCompatActivity {
                         if (validateAndAssignTime(30000)) {
                             spinnerSelectedPosition = position;
                             splitAndTrim = true;
+                            System.out.println("Ebaling3 splitAndTrim: "+splitAndTrim);
                         } else {
                             spinnerSelectedPosition = 0;
                             splitAndTrim = false;
@@ -539,6 +573,7 @@ public class Video_Trimmer extends AppCompatActivity {
                         if (validateAndAssignTime(60000)) {
                             spinnerSelectedPosition = position;
                             splitAndTrim = true;
+                            System.out.println("Ebaling4 splitAndTrim: "+splitAndTrim);
                         } else {
                             spinnerSelectedPosition = 0;
                             splitAndTrim = false;
@@ -549,6 +584,7 @@ public class Video_Trimmer extends AppCompatActivity {
                         if (validateAndAssignTime(300000)) {
                             spinnerSelectedPosition = position;
                             splitAndTrim = true;
+                            System.out.println("Ebaling7 splitAndTrim: "+splitAndTrim);
                         } else {
                             spinnerSelectedPosition = 0;
                             splitAndTrim = false;
@@ -556,7 +592,16 @@ public class Video_Trimmer extends AppCompatActivity {
 
                         break;
 
+
+                    case 4:
+                        spinnerSelectedPosition = 0;
+                        splitAndTrim = false;
+
                 }
+
+                checkAndDisplaySplitEnablerNotifier();
+
+
             }
 
             @Override
@@ -666,6 +711,7 @@ public class Video_Trimmer extends AppCompatActivity {
         anim4.setDuration(300);
         settings_layout.setAnimation(anim4);
 
+        checkAndDisplaySplitEnablerNotifier();
 
     }
 
@@ -1815,6 +1861,8 @@ public class Video_Trimmer extends AppCompatActivity {
                         videoView.stopPlayback();
                         Edit_Mode = false;
 
+                        checkAndDisplaySplitEnablerNotifier();
+
 
                     }
                 });
@@ -1880,7 +1928,7 @@ public class Video_Trimmer extends AppCompatActivity {
                         header_text.setText("VIDEO TRIMMER");
                         videoView.stopPlayback();
                         Edit_Mode = false;
-
+                        checkAndDisplaySplitEnablerNotifier();
 
                     }
                 });
@@ -2038,6 +2086,29 @@ public class Video_Trimmer extends AppCompatActivity {
         fileOrDirectory.delete();
     }
 
+    public void checkAndDisplaySplitEnablerNotifier(){
+
+        String message="Split and trim enabled";
+
+        if(splitAndTrim){
+            trimEnbledNotifier.setVisibility(View.VISIBLE);
+            if(videoSplitTime== 15000){
+                trimEnbledNotifier.setText(message+" for 15s");
+            }else if( videoSplitTime == 30000){
+                trimEnbledNotifier.setText(message+" for 30s");
+            }else if( videoSplitTime == 60000){
+                trimEnbledNotifier.setText(message+" for 1min");
+            }else if( videoSplitTime == 300000){
+                trimEnbledNotifier.setText(message+" for 5min");
+            }
+            else{
+                trimEnbledNotifier.setText(message);
+            }
+        }
+        else{
+            trimEnbledNotifier.setVisibility(View.GONE);
+        }
+    }
 
 }
 
