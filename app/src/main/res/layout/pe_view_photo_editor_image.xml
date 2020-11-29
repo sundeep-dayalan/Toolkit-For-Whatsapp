@@ -5,8 +5,8 @@
 
     <ImageView
         android:id="@+id/imgPhotoEditorClose"
-        android:layout_width="10dp"
-        android:layout_height="10dp"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
         android:layout_gravity="top|end"
         android:elevation="1dp"
         android:src="@drawable/ic_remove" />

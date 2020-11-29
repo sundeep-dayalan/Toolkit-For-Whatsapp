@@ -67,7 +67,7 @@ public class StickerBSFragment extends BottomSheetDialogFragment {
         if (behavior != null && behavior instanceof BottomSheetBehavior) {
             ((BottomSheetBehavior) behavior).setBottomSheetCallback(mBottomSheetBehaviorCallback);
         }
-        ((View) contentView.getParent()).setBackgroundColor(getResources().getColor(android.R.color.transparent));
+        ((View) contentView.getParent()).setBackgroundColor(getResources().getColor(android.R.color.white));
         RecyclerView rvEmoji = contentView.findViewById(R.id.rvEmoji);
 
         GridLayoutManager gridLayoutManager = new GridLayoutManager(getActivity(), 3);
@@ -85,7 +85,11 @@ public class StickerBSFragment extends BottomSheetDialogFragment {
     public class StickerAdapter extends RecyclerView.Adapter<StickerAdapter.ViewHolder> {
 
         int[] stickerList = new int[]{
-                R.drawable.aa, R.drawable.bb, R.drawable.coolers
+                R.drawable.hair_a,R.drawable.hair_b,R.drawable.hair_c,R.drawable.hair_d,R.drawable.hair_e,R.drawable.hair_f,R.drawable.hair_g,R.drawable.hair_h,R.drawable.hair_i,
+                R.drawable.love_a,R.drawable.love_b,R.drawable.love_c,R.drawable.love_d,R.drawable.love_e,
+                R.drawable.mask_a,R.drawable.mask_b,R.drawable.mask_c,
+                R.drawable.moustache_a,R.drawable.moustache_b,R.drawable.moustache_c,R.drawable.moustache_d,R.drawable.moustache_e,R.drawable.moustache_f,R.drawable.moustache_g,
+                R.drawable.thug_life_a,R.drawable.thug_life_b,R.drawable.thug_life_c,R.drawable.thug_life_d,R.drawable.thug_life_e,R.drawable.thug_life_f,R.drawable.thug_life_g,R.drawable.thug_life_h,R.drawable.thug_life_i,R.drawable.thug_life_j,R.drawable.thug_life_k,R.drawable.thug_life_l,R.drawable.thug_life_m
         };
 
         @Override
