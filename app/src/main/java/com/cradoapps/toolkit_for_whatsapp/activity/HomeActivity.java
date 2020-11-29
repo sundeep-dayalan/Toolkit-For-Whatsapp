@@ -823,8 +823,8 @@ public class HomeActivity extends AppCompatActivity
     public void dummy(View view) {
 
         //animateCards();
-        Intent intent = new Intent(HomeActivity.this, AppIntroduction.class);
-        startActivity(intent);
+//        Intent intent = new Intent(HomeActivity.this, AppIntroduction.class);
+//        startActivity(intent);
     }
 
     public void openSettings(View view) {

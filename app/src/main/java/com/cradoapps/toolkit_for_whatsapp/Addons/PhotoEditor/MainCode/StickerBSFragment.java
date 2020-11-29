@@ -84,7 +84,9 @@ public class StickerBSFragment extends BottomSheetDialogFragment {
 
     public class StickerAdapter extends RecyclerView.Adapter<StickerAdapter.ViewHolder> {
 
-        int[] stickerList = new int[]{R.drawable.aa, R.drawable.bb, R.drawable.coolers};
+        int[] stickerList = new int[]{
+                R.drawable.aa, R.drawable.bb, R.drawable.coolers
+        };
 
         @Override
         public ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
