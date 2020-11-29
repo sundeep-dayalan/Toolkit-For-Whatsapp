@@ -1,0 +1,36 @@
+
+V	java:S110,"<This class has 9 parents which is greater than 5 authorized.(ĞÕîĞûÿÿÿÿ
+u
+java:S1104/"ZMake BROADCASTER_ID a static final constant or non-public and provide accessors if needed.(×êóõıÿÿÿÿ
+t
+java:S3008/"YRename this field "BROADCASTER_ID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×êóõıÿÿÿÿ
+]	java:S1252"<This block of commented-out lines of code should be removed.(åßüÿÿÿÿ8Ñõ´¤à.
+Y
+java:S2696¥"6Make the enclosing method "static" or remove this set.(·áâüÿÿÿÿ8Ñõ´¤à.
+r	java:S117j"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ8¸©ë¥à.
+t
+java:S11043"^Make driveServiceHelper a static final constant or non-public and provide accessors if needed.(×äƒË
+Z	java:S106}"9Replace this use of System.out or System.err by a logger.(åÆ‚ÿüÿÿÿÿ8¸©ë¥à.
+O
+java:S1444/"4Make this "public static BROADCASTER_ID" field final(×êóõıÿÿÿÿ
+X	java:S125("<This block of commented-out lines of code should be removed.(€¹éñ8Ñõ´¤à.
+Y
+java:S2696ª"6Make the enclosing method "static" or remove this set.(ç…âºûÿÿÿÿ8Ñõ´¤à.
+z
+java:S11041"XMake overloadSize a static final constant or non-public and provide accessors if needed.(ÓÌÊÅıÿÿÿÿ8Ñõ´¤à.
+U	java:S106J"9Replace this use of System.out or System.err by a logger.(²Äåú8Ñõ´¤à.
+T
+java:S2696¸"6Make the enclosing method "static" or remove this set.(œ³ø8Ñõ´¤à.
+N
+java:S14443"8Make this "public static driveServiceHelper" field final(×äƒË
+T
+java:S2696©"6Make the enclosing method "static" or remove this set.(³åƒİ8Ñõ´¤à.
+[	java:S106º"9Replace this use of System.out or System.err by a logger.(Ü£ú†şÿÿÿÿ8Ñõ´¤à.
+X
+java:S2696D"6Make the enclosing method "static" or remove this set.(ÊïÇøÿÿÿÿ8Ñõ´¤à.
+g	java:S101,"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ĞÕîĞûÿÿÿÿ
+Y	java:S125"<This block of commented-out lines of code should be removed.(¢ÚÛæ8Ñõ´¤à.
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¸Æ”À
+T
+java:S2696¼"6Make the enclosing method "static" or remove this set.(˜¦Ñ8Ñõ´¤à.
+X	java:S125>"<This block of commented-out lines of code should be removed.(äğÉ8Ñõ´¤à.

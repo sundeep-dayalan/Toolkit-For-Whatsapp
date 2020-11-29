@@ -93,7 +93,7 @@ dependencies {
 
 //    implementation 'hari.bounceview:bounceview:0.1.0'     rathish007
 
-    implementation 'org.florescu.android.rangeseekbar:rangeseekbar-library:0.3.0'
+    //implementation 'org.florescu.android.rangeseekbar:rangeseekbar-library:0.3.0'   //rathish007
 //    implementation fileTree(dir: 'libs', include: ['*.jar'])
 //    implementation 'com.github.shts:StoriesProgressView:3.0.0'    rathish007
 //    implementation 'com.jakewharton.timber:timber:4.7.1'      //rathish007
@@ -253,7 +253,7 @@ dependencies {
 //    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.17'     rathish
 
 
-    implementation 'com.thefinestartist:finestwebview:1.2.7'
+    //implementation 'com.thefinestartist:finestwebview:1.2.7' // sundeep
 
     implementation 'com.github.duanhong169:colorpicker:1.1.6'
 

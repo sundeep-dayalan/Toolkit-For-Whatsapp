@@ -1,0 +1,16 @@
+
+S	java:S106A"9Replace this use of System.out or System.err by a logger.(€«ÄÂøÿÿÿÿ
+P
+java:S1118":Add a private constructor to hide the implicit public one.(Ğİû†
+P	java:S125("<This block of commented-out lines of code should be removed.(ÏÜÿ
+i
+java:S1192@"NDefine a constant instead of duplicating this literal "QuickAccess::" 3 times.(€«ÄÂøÿÿÿÿ
+S	java:S106#"9Replace this use of System.out or System.err by a logger.(äßæÿÿÿÿÿ
+<
+java:S1168J"&Return an empty array instead of null.(¥¹ï
+S	java:S106B"9Replace this use of System.out or System.err by a logger.(€«ÄÂøÿÿÿÿ
+S	java:S106@"9Replace this use of System.out or System.err by a logger.(€«ÄÂøÿÿÿÿ
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
+N	java:S106D"9Replace this use of System.out or System.err by a logger.(÷ æõ
+`
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(ƒØİ»ıÿÿÿÿ

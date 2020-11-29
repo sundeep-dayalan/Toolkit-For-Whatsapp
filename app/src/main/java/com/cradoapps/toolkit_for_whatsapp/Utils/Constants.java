@@ -128,9 +128,17 @@ public class Constants {
 
     //website links
     public static String CRADO_WEBSITE_URL = "https://www.cradoapps.com";
-    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_URL = "https://www.cradoapps.com";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_URL = "https://www.cradoapps.com/toolkit-for-whatsapp";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=broadcaster";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_INSTADOWNLOADER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=insta_downloader";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=photo_editor";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=dp_editor";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=memory_manager";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=video_trimmer";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=sticker_maker";
+    public static String CRADO_WHATSAPPTOOLKIT_FAQ_URL = "https://www.cradoapps.com/toolkit-for-whatsapp-faq";
     public static String CRADO_PRIVACY_POLICY_URL = "https://www.cradoapps.com/privacy-policy";
-    public static String PLAYSTORE_LINK="https://play.google.com/store/apps/details?id=com.cradoapps.whatsapp_toolkit";
+    public static String PLAYSTORE_LINK_PREFIX ="https://play.google.com/store/apps/details?id=";
     public static String CRADO_WHATSAPPTOOLKIT_EMAIL_ADDRESS = "noreply.cradoapps@gmail.com";
 
 

@@ -1,0 +1,143 @@
+
+W	java:S125Ñ"<This block of commented-out lines of code should be removed.( Ì×ûÿÿÿÿ
+R	java:S125”"<This block of commented-out lines of code should be removed.(ÈÒØø
+W	java:S125±"<This block of commented-out lines of code should be removed.(²ŸçÔşÿÿÿÿ
+R	java:S125×"<This block of commented-out lines of code should be removed.(‚ìÒ—
+C
+java:S1604W"(Make this anonymous inner class a lambda(šò›µúÿÿÿÿ
+i	java:S1169"TRename this field "list_icon" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ì£·«
+
+java:S4165É"hRemove this useless assignment; "inVideoTab" already holds the assigned value along all execution paths.(ôÚ‹Î
+R
+java:S2696Ô"6Make the enclosing method "static" or remove this set.(ƒ™¬ÿÿÿÿÿ
+?
+java:S1185Ç"(Remove this method to simply inherit it.(ËĞƒ
+[
+java:S2583Ö"DChange this condition so that it does not always evaluate to "false"(ˆùğ
+W	java:S125Ó"<This block of commented-out lines of code should be removed.(²ŸçÔşÿÿÿÿ
+v	java:S116,"\Rename this field "WhatsAppVidoesArr" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(éŞ¦²ùÿÿÿÿ
+W	java:S125ş"<This block of commented-out lines of code should be removed.(÷…ÚÓùÿÿÿÿ
+W	java:S125¹"<This block of commented-out lines of code should be removed.(•ÆÎúÿÿÿÿ
+F
+java:S5411“"*Use the primitive boolean expression here.(±õÚøÿÿÿÿ
+R	java:S125–"<This block of commented-out lines of code should be removed.(‚ìÒ—
+p
+java:S3012À"YUse "Arrays.copyOf", "Arrays.asList", "Collections.addAll" or "System.arraycopy" instead.(Ú¥·…
+W	java:S125û"<This block of commented-out lines of code should be removed.(•ÆÎúÿÿÿÿ
+F
+java:S5411€"*Use the primitive boolean expression here.(‡Ø‹ãıÿÿÿÿ
+@
+java:S5411³"*Use the primitive boolean expression here.(ÖÈ
+F
+java:S5411ô"*Use the primitive boolean expression here.(±õÚøÿÿÿÿ
+A
+java:S3398"*Move this method into "MyGestureListener".(ÖôïÔ
+A
+java:S5411Ö"*Use the primitive boolean expression here.(ˆùğ
+f
+java:S1874Š"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(³ßùŒşÿÿÿÿ
+V	java:S110&"<This class has 9 parents which is greater than 5 authorized.(Ôµø½şÿÿÿÿ
+@
+java:S5411õ"*Use the primitive boolean expression here.(ÖÈ
+R
+java:S2696Õ"6Make the enclosing method "static" or remove this set.(³µ øÿÿÿÿ
+F
+java:S5411Ÿ"*Use the primitive boolean expression here.(‡Ø‹ãıÿÿÿÿ
+A
+java:S1172ô"+Remove this unused method parameter "view".(¯¢ç
+R
+java:S1874‹"<Remove this use of "FragmentPagerAdapter"; it is deprecated.(‘í›\
+A
+java:S5411•"*Use the primitive boolean expression here.(ˆùğ
+„
+java:S4165‹"hRemove this useless assignment; "inVideoTab" already holds the assigned value along all execution paths.(ğ•í²ûÿÿÿÿ
+A
+java:S5411´"*Use the primitive boolean expression here.(ˆùğ
+`
+java:S2583Ÿ"DChange this condition so that it does not always evaluate to "false"(‡Ø‹ãıÿÿÿÿ
+B
+java:S1172"+Remove this unused method parameter "view".(Ôâ™„
+`
+java:S2583€"DChange this condition so that it does not always evaluate to "false"(‡Ø‹ãıÿÿÿÿ
+@
+java:S5411”"*Use the primitive boolean expression here.(ÖÈ
+@
+java:S5411‚"*Use the primitive boolean expression here.(ÖÈ
+R	java:S125µ"<This block of commented-out lines of code should be removed.(‚ìÒ—
+B
+java:S1172Ï"+Remove this unused method parameter "view".(©Ò“¶
+l	java:S117€"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÍÜ£øÿÿÿÿ
+R	java:S125Ï"<This block of commented-out lines of code should be removed.(µÖ °
+W	java:S125ó"<This block of commented-out lines of code should be removed.(²ŸçÔşÿÿÿÿ
+_
+java:S2583¾"CChange this condition so that it does not always evaluate to "true"(‡Ø‹ãıÿÿÿÿ
+L
+java:S1659>"1Declare "inRecentStoriesPage" on a separate line.(¾ùâüÿÿÿÿ
+F
+java:S5411à"*Use the primitive boolean expression here.(‡Ø‹ãıÿÿÿÿ
+P
+java:S4973¹"9Use the "equals" method if value comparison was intended.(Æû¶€
+q	java:S116+"\Rename this field "WhatsAppImagesArr" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùÿë
+O
+java:S1197±"8Move the array designator from the variable to the type.(âÔŞ»
+F
+java:S3398ğ"*Move this method into "MyGestureListener".(¢ò°Çûÿÿÿÿ
+„
+java:S4165ª"hRemove this useless assignment; "inVideoTab" already holds the assigned value along all execution paths.(ğ•í²ûÿÿÿÿ
+]	java:S125G"<This block of commented-out lines of code should be removed.(ñ¥ùšøÿÿÿÿ8ß±¸”á.
+[
+java:S2583´"DChange this condition so that it does not always evaluate to "false"(ˆùğ
+W	java:S125®"<This block of commented-out lines of code should be removed.(–“Åıÿÿÿÿ
+W	java:S125"<This block of commented-out lines of code should be removed.(íû»ìşÿÿÿÿ
+L
+java:S2696Ó"6Make the enclosing method "static" or remove this set.(çñX
+A
+java:S3398Ğ"*Move this method into "MyGestureListener".(Òëé°
+Z
+java:S2583ö"CChange this condition so that it does not always evaluate to "true"(ˆùğ
+_
+java:S2583à"CChange this condition so that it does not always evaluate to "true"(‡Ø‹ãıÿÿÿÿ
+A
+java:S3398“"*Move this method into "MyGestureListener".(İ‡ôÉ
+R	java:S125ñ"<This block of commented-out lines of code should be removed.(˜ÀâÑ
+i	java:S1169"TRename this field "grid_icon" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ì£·«
+M
+java:S2696Ò"6Make the enclosing method "static" or remove this set.(õı ¦
+n	java:S116-"YRename this field "SavedImagesArr" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œ¯ãè
+@
+java:S5411İ"*Use the primitive boolean expression here.(ÖÈ
+W	java:S125š"<This block of commented-out lines of code should be removed.(•ÆÎúÿÿÿÿ
+F
+java:S5411¾"*Use the primitive boolean expression here.(‡Ø‹ãıÿÿÿÿ
+R	java:S125«"<This block of commented-out lines of code should be removed.(æ·­Ç
+Z
+java:S2583•"CChange this condition so that it does not always evaluate to "true"(ˆùğ
+W	java:S125’"<This block of commented-out lines of code should be removed.(²ŸçÔşÿÿÿÿ
+R	java:S125÷"<This block of commented-out lines of code should be removed.(‚ìÒ—
+G
+java:S1172Ô"+Remove this unused method parameter "view".(»Ú”şÿÿÿÿ
+
+java:S4165ë"hRemove this useless assignment; "inVideoTab" already holds the assigned value along all execution paths.(ôÚ‹Î
+q
+java:S3923‚"[Remove this conditional structure or edit its code blocks so that they're not all the same.(ÖÈ
+B
+java:S1172¯"+Remove this unused method parameter "view".(å£ò­
+A
+java:S5411ö"*Use the primitive boolean expression here.(ˆùğ
+C
+java:S1659>"(Declare "inVideoTab" on a separate line.(¾ùâüÿÿÿÿ
+n
+java:S3776¶"RRefactor this method to reduce its Cognitive Complexity from 16 to the 15 allowed.(šººÿÿÿÿÿ
+W	java:S125Û"<This block of commented-out lines of code should be removed.(•ÆÎúÿÿÿÿ
+=
+java:S16599"'Declare "list_icon" on a separate line.(ì£·«
+h	java:S101Å"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Ú¬Èóúÿÿÿÿ
+F
+java:S5411²"*Use the primitive boolean expression here.(±õÚøÿÿÿÿ
+@
+java:S5411Õ"*Use the primitive boolean expression here.(ÖÈ
+D
+java:S1604ü"(Make this anonymous inner class a lambda(·­íüÿÿÿÿ
+F
+java:S5411Ô"*Use the primitive boolean expression here.(±õÚøÿÿÿÿ
+s	java:S116."YRename this field "SavedVideosArr" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(è€ë‹úÿÿÿÿ

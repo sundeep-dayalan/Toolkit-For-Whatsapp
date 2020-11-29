@@ -1,0 +1,159 @@
+
+n
+java:S3008"XRename this field "FILE_LOCATION" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï¡Ôã
+T	java:S106"9Replace this use of System.out or System.err by a logger.(„œøÿÿÿÿ
+K
+java:S1444"0Make this "public static fileReader" field final(ØÓ³’øÿÿÿÿ
+T	java:S106¬"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+\	java:S899j"BDo something with the "boolean" value returned by "createNewFile".(Ğ’Íùÿÿÿÿ
+B
+java:S1905¯"&Remove this unnecessary cast to "int".(”ÛßÅøÿÿÿÿ
+k	java:S117r"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(øêÿ‘ıÿÿÿÿ
+D
+java:S1481Ñ"-Remove this unused "position" local variable.(³”ŸÔ
+j
+java:S3008"TRename this field "FILE_NAME" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰½§
+W	java:S125ï"<This block of commented-out lines of code should be removed.(óç¡ìüÿÿÿÿ
+W	java:S125¢"<This block of commented-out lines of code should be removed.(óç¡ìüÿÿÿÿ
+g	java:S117»"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦İ“Ú
+_
+java:S1192Œ"IDefine a constant instead of duplicating this literal "stickers" 6 times.(ÑÂÔ+
+V	java:S899ø";Do something with the "boolean" value returned by "delete".(²Œ­ûÿÿÿÿ
+=
+java:S1075÷"&Remove this hard-coded path-delimiter.(ˆÉ§±
+T	java:S106´"9Replace this use of System.out or System.err by a logger.(Ò±øµüÿÿÿÿ
+k
+java:S1104"PMake file a static final constant or non-public and provide accessors if needed.(÷ı›şÿÿÿÿ
+T	java:S106à"9Replace this use of System.out or System.err by a logger.(·à¿·ÿÿÿÿÿ
+T	java:S106Ÿ"9Replace this use of System.out or System.err by a logger.(œß–ùÿÿÿÿ
+g	java:S117Í"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾Í÷Ö
+W	java:S125ì"<This block of commented-out lines of code should be removed.(óç¡ìüÿÿÿÿ
+V	java:S899Á";Do something with the "boolean" value returned by "delete".(¼ú™ıÿÿÿÿ
+e
+java:S4042Ç"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(íÔˆ¢
+=
+java:S1075İ"&Remove this hard-coded path-delimiter.(÷ªéÿ
+l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îù§ùÿÿÿÿ
+ƒ
+java:S1130Í"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(¾Í÷Ö
+g	java:S117ß"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²´ª¤
+j
+java:S4042Á"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼ú™ıÿÿÿÿ
+l	java:S117Ğ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îù§ùÿÿÿÿ
+N	java:S106D"9Replace this use of System.out or System.err by a logger.(Àöê¹
+g	java:S117Í"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾Í÷Ö
+F
+java:S1481Ó"*Remove this unused "found" local variable.(Íªäúÿÿÿÿ
+g	java:S117‚"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²´ª¤
+g
+java:S1192ƒ"KDefine a constant instead of duplicating this literal "image_file" 5 times.(µãûüÿÿÿÿ
+P
+java:S1118":Add a private constructor to hide the implicit public one.(•ûŸ¨
+V	java:S899Ã";Do something with the "boolean" value returned by "delete".(¼ú™ıÿÿÿÿ
+g	java:S117È"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²´ª¤
+F
+java:S1444"0Make this "public static fileWriter" field final(í©†º
+l	java:S117¶"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(àú¡Ôÿÿÿÿÿ
+l	java:S117€"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(àú¡Ôÿÿÿÿÿ
+l
+java:S1104"VMake fileWriter a static final constant or non-public and provide accessors if needed.(í©†º
+W	java:S125À"<This block of commented-out lines of code should be removed.(Ñò‘ûùÿÿÿÿ
+k	java:S117`"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(£±ã‘ÿÿÿÿÿ
+g	java:S117…"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦İ“Ú
+W	java:S125ß"<This block of commented-out lines of code should be removed.(óç¡ìüÿÿÿÿ
+ˆ
+java:S1130Ë"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(€É´£úÿÿÿÿ
+c	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷ÑÇ
+g
+java:S1104"QMake cahce a static final constant or non-public and provide accessors if needed.(ÓÎ§›
+l	java:S117Š"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬ï¤Õùÿÿÿÿ
+M	java:S106X"9Replace this use of System.out or System.err by a logger.(Ò÷
+T	java:S106ı"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+l	java:S117©"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îù§ùÿÿÿÿ
+T	java:S106"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+J
+java:S1444"4Make this "public static PLAYSTORE_LINK" field final(Ê±Œ
+g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+T	java:S106¯"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(‚û€
+E
+java:S1444"/Make this "public static FILE_NAME" field final(‰½§
+T	java:S106ù"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+l	java:S117¨"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(àú¡Ôÿÿÿÿÿ
+k
+java:S1104"UMake FILE_NAME a static final constant or non-public and provide accessors if needed.(‰½§
+I
+java:S1481Ç"-Remove this unused "stickers" local variable.(‚ªóûÿÿÿÿ
+ˆ
+java:S1130¥"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(„•®Èÿÿÿÿÿ
+?	java:S108‰")Either remove or fill this block of code.(”ı¾
+T	java:S106ì"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+g	java:S117µ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+ˆ
+java:S1130ô"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(î ‡˜ùÿÿÿÿ
+l	java:S117Î"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(àú¡Ôÿÿÿÿÿ
+ƒ
+java:S1130³"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(î˜‚Ø
+T	java:S106Æ"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(…ø†üÿÿÿÿ
+Q	java:S125“"<This block of commented-out lines of code should be removed.(†²ü/
+l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(àú¡Ôÿÿÿÿÿ
+^
+java:S1192‰"GDefine a constant instead of duplicating this literal "emojis" 3 times.(Ïòºã
+N	java:S106H"9Replace this use of System.out or System.err by a logger.( ÀŒ
+O	java:S106Ü"9Replace this use of System.out or System.err by a logger.(ŞÃòã
+s
+java:S1192"WDefine a constant instead of duplicating this literal "Error in encryption \n" 7 times.(ü§Şáşÿÿÿÿ
+p
+java:S1104"ZMake PLAYSTORE_LINK a static final constant or non-public and provide accessors if needed.(Ê±Œ
+q
+java:S1104"VMake fileReader a static final constant or non-public and provide accessors if needed.(ØÓ³’øÿÿÿÿ
+A
+java:S1444"+Make this "public static cahce" field final(ÓÎ§›
+k	java:S117`"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(£±ã‘ÿÿÿÿÿ
+W	java:S125Ÿ"<This block of commented-out lines of code should be removed.(óç¡ìüÿÿÿÿ
+f
+java:S1192u"KDefine a constant instead of duplicating this literal "identifier" 7 times.(óÇ’°ıÿÿÿÿ
+k
+java:S1192"ODefine a constant instead of duplicating this literal "sticker_packs" 13 times.(û›¼úÿÿÿÿ
+Q	java:S899Ç";Do something with the "boolean" value returned by "delete".(íÔˆ¢
+ƒ
+java:S1130ƒ"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(·ŸŒ†
+n
+java:S1192z"SDefine a constant instead of duplicating this literal "image_data_version" 4 times.(œ¯ĞÚÿÿÿÿÿ
+j
+java:S4042Ã"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼ú™ıÿÿÿÿ
+?	java:S108ù")Either remove or fill this block of code.(”ı¾
+g	java:S117Ï"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+O	java:S106‹"9Replace this use of System.out or System.err by a logger.(ÿÒ÷Ğ
+o
+java:S1104"YMake FILE_LOCATION a static final constant or non-public and provide accessors if needed.(Ï¡Ôã
+b	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(•ûŸ¨
+l	java:S117·"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îù§ùÿÿÿÿ
+W	java:S125¹"<This block of commented-out lines of code should be removed.(óç¡ìüÿÿÿÿ
+I
+java:S1444"3Make this "public static FILE_LOCATION" field final(Ï¡Ôã
+T	java:S106°"9Replace this use of System.out or System.err by a logger.(ËŠƒşÿÿÿÿ
+l	java:S117Ï"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îù§ùÿÿÿÿ
+k	java:S117s"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¢¹´Àıÿÿÿÿ
+V	java:S125&"<This block of commented-out lines of code should be removed.(˜Ä”úÿÿÿÿ
+g	java:S117ÿ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+Q	java:S125B"<This block of commented-out lines of code should be removed.(ŞÔµò
+g	java:S117Ô"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦İ“Ú
+g	java:S117§"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îù§ùÿÿÿÿ
+D
+java:S1481¹"-Remove this unused "position" local variable.(³”ŸÔ
+o
+java:S3008"YRename this field "PLAYSTORE_LINK" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê±Œ
+E
+java:S1444"*Make this "public static file" field final(÷ı›şÿÿÿÿ
+H
+java:S1481Ô"1Remove this unused "stickers_Arr" local variable.(¦İ“Ú
+g	java:S117Í"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+T	java:S106±"9Replace this use of System.out or System.err by a logger.(Ôåéšÿÿÿÿÿ
+X
+java:S1854Ç"<Remove this useless assignment to local variable "stickers".(‚ªóûÿÿÿÿ
+j
+java:S4042ø"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(²Œ­ûÿÿÿÿ
+l	java:S117Ò"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¢¹´Àıÿÿÿÿ

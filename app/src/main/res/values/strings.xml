@@ -717,8 +717,7 @@
     <string name="superShareWarning">Please enable super share since the broadcast only contains text messages</string>
 
 
-
-<!--    App Introduction-->
+    <!--    App Introduction-->
     <string name="stickerMakerAppIntroDescription">
         Design amazing stickers for WhatsApp using Sticker Maker.\n
         Creating your own stickers is easy here\n
@@ -758,18 +757,16 @@
         •Split videos for multiple durations
 
     </string>
-<!--    App Introduction-->
-
+    <!--    App Introduction-->
 
 
     <!--    Admob-->
-<!--    Test ads-->
+    <!--    Test ads-->
     <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>
 
-    
 
-<!--    Main ads-->
-<!--    <string name="bannerAdsAppId">ca-app-pub-5112592627022142~2465498199</string>-->
+    <!--    Main ads-->
+    <!--    <string name="bannerAdsAppId">ca-app-pub-5112592627022142~2465498199</string>-->
     <!--    Admob-->
 
     <string name="enableAutostartPermissionDesc">Scroll and search for
@@ -795,5 +792,8 @@
     <string name="noWhatsAppFiles">
         The WhatsApp generated folder "%1$s" is not found. Try installing WhatsApp or update the latest version
     </string>
+    <string name="title_activity_website__loader">FullscreenActivity</string>
+    <string name="dummy_button">Dummy Button</string>
+    <string name="dummy_content">DUMMY\nCONTENT</string>
 
 </resources>

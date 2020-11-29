@@ -1,0 +1,14 @@
+
+P
+java:S11414"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+P
+java:S1141;"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
+@
+java:S54112"*Use the primitive boolean expression here.(¸ï¿è
+V	java:S125"<This block of commented-out lines of code should be removed.(ûé°™şÿÿÿÿ
+V	java:S125"<This block of commented-out lines of code should be removed.(Œõ¼Äıÿÿÿÿ
+Q	java:S125"<This block of commented-out lines of code should be removed.(›Ùˆ·
+V	java:S125#"<This block of commented-out lines of code should be removed.(§Ù–åıÿÿÿÿ
+b	java:S100+"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Â“ßV
+\	java:S899<"BDo something with the "boolean" value returned by "createNewFile".(è£†ğşÿÿÿÿ

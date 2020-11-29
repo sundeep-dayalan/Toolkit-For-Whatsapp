@@ -1,5 +1,4 @@
-<resources
-    xmlns:tools="http://schemas.android.com/tools">
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
@@ -38,23 +37,23 @@
         <item name="android:textSize">14sp</item>
     </style>
 
-<!--    <style name="AppThemeWithOutActionBar" parent="Theme.AppCompat.Light.NoActionBar">-->
-<!--        &lt;!&ndash; Customize your theme here. &ndash;&gt;-->
-<!--        <item name="android:fontFamily">@font/googlesans_regular</item>-->
-<!--        <item name="android:statusBarColor" tools:targetApi="lollipop">#ffffff</item>-->
-<!--        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>-->
-<!--        <item name="windowActionBar">true</item>-->
-<!--        <item name="windowNoTitle">true</item>-->
-<!--    </style>-->
+    <!--    <style name="AppThemeWithOutActionBar" parent="Theme.AppCompat.Light.NoActionBar">-->
+    <!--        &lt;!&ndash; Customize your theme here. &ndash;&gt;-->
+    <!--        <item name="android:fontFamily">@font/googlesans_regular</item>-->
+    <!--        <item name="android:statusBarColor" tools:targetApi="lollipop">#ffffff</item>-->
+    <!--        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>-->
+    <!--        <item name="windowActionBar">true</item>-->
+    <!--        <item name="windowNoTitle">true</item>-->
+    <!--    </style>-->
 
-<!--    <style name="MyBaseTheme" parent="Base.Theme.AppCompat.Light">-->
-<!--        <item name="colorPrimary">@color/colorPrimary</item>-->
-<!--        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>-->
-<!--        <item name="colorAccent">@color/colorAccent</item>-->
-<!--        <item name="android:fontFamily">@font/googlesans_regular</item>-->
-<!--        <item name="android:statusBarColor" tools:targetApi="lollipop">#ffffff</item>-->
-<!--        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>-->
-<!--    </style>-->
+    <!--    <style name="MyBaseTheme" parent="Base.Theme.AppCompat.Light">-->
+    <!--        <item name="colorPrimary">@color/colorPrimary</item>-->
+    <!--        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>-->
+    <!--        <item name="colorAccent">@color/colorAccent</item>-->
+    <!--        <item name="android:fontFamily">@font/googlesans_regular</item>-->
+    <!--        <item name="android:statusBarColor" tools:targetApi="lollipop">#ffffff</item>-->
+    <!--        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>-->
+    <!--    </style>-->
 
     <style name="InfoButtonStyle">
         <item name="android:layout_width">match_parent</item>
@@ -69,14 +68,14 @@
         <item name="android:foreground">?android:attr/selectableItemBackground</item>
     </style>
 
-<!--    <style name="StickerPreviewButtonText" parent="Widget.AppCompat.Button.Borderless">-->
-<!--        <item name="android:textColor">@android:color/white</item>-->
-<!--        <item name="android:textSize">14sp</item>-->
-<!--        <item name="android:textStyle">bold</item>-->
-<!--        <item name="android:singleLine">true</item>-->
-<!--        <item name="android:ellipsize">end</item>-->
-<!--        <item name="android:textAllCaps">true</item>-->
-<!--    </style>-->
+    <!--    <style name="StickerPreviewButtonText" parent="Widget.AppCompat.Button.Borderless">-->
+    <!--        <item name="android:textColor">@android:color/white</item>-->
+    <!--        <item name="android:textSize">14sp</item>-->
+    <!--        <item name="android:textStyle">bold</item>-->
+    <!--        <item name="android:singleLine">true</item>-->
+    <!--        <item name="android:ellipsize">end</item>-->
+    <!--        <item name="android:textAllCaps">true</item>-->
+    <!--    </style>-->
 
     <style name="sticker_packs_list_item_author_style">
         <item name="android:gravity">center_vertical</item>
@@ -96,7 +95,7 @@
     </style>
 
 
-    <style name="FullScreenDialogStyle"  >
+    <style name="FullScreenDialogStyle">
         <item name="android:windowNoTitle">true</item>
         <item name="colorPrimaryDark">#FFFFFF</item>
         <item name="colorPrimary">#FFFFFF</item>
@@ -128,6 +127,15 @@
         <!--        <item name="android:paddingTop">@dimen/activity_vertical_margin</item>-->
         <item name="android:scrollbarStyle">outsideOverlay</item>
         <item name="android:scrollbars">vertical</item>
+    </style>
+
+    <style name="Widget.AppTheme.ActionBar.Fullscreen" parent="Widget.AppCompat.ActionBar">
+        <item name="android:background">@color/black_overlay</item>
+    </style>
+
+    <style name="Widget.AppTheme.ButtonBar.Fullscreen" parent="">
+        <item name="android:background">@color/black_overlay</item>
+        <item name="android:buttonBarStyle">?android:attr/buttonBarStyle</item>
     </style>
 
 

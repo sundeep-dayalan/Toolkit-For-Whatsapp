@@ -1,0 +1,22 @@
+
+k	java:S117E"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Åƒ‡¾ùÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(‚û€
+U
+java:S1118":Add a private constructor to hide the implicit public one.(Ó™€¸ÿÿÿÿÿ
+3
+java:S2119"Save and re-use this "Random".(¼İÅf
+i
+java:S4042#"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(ñ¦Ğéÿÿÿÿÿ
+U	java:S899#";Do something with the "boolean" value returned by "delete".(ñ¦Ğéÿÿÿÿÿ
+d
+java:S4042'"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(íÔˆ¢
+P	java:S899'";Do something with the "boolean" value returned by "delete".(íÔˆ¢
+V	java:S125+"<This block of commented-out lines of code should be removed.(ü™Š¬ùÿÿÿÿ
+h
+java:S3252B"MUse static access with "android.provider.MediaStore$MediaColumns" for "DATA".(ÅöÔ¡üÿÿÿÿ
+G
+java:S1874B",Remove this use of "DATA"; it is deprecated.(ÅöÔ¡üÿÿÿÿ
+h
+java:S3252E"MUse static access with "android.provider.MediaStore$MediaColumns" for "DATA".(Åƒ‡¾ùÿÿÿÿ
+G
+java:S1874E",Remove this use of "DATA"; it is deprecated.(Åƒ‡¾ùÿÿÿÿ

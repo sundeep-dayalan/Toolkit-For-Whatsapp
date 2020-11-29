@@ -41,6 +41,7 @@ import com.cradoapps.toolkit_for_whatsapp.Utils.AdmobHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.App;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppSettingsDatabase;
+import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClipboardMonitorService;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
@@ -59,7 +60,6 @@ import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcaster;
 import com.cradoapps.toolkit_for_whatsapp.activity.MemoryManager.Memory_Manager;
-import com.thefinestartist.finestwebview.FinestWebView;
 
 import org.json.JSONException;
 
@@ -1384,10 +1384,12 @@ public class HomeActivity extends AppCompatActivity
 
         if (id == R.id.nav_crado) {
 
-            new FinestWebView.Builder(this).show(Constants.CRADO_WEBSITE_URL);
+            new BrowserHelper(this).openUrl(Constants.CRADO_WEBSITE_URL);
+
+
 
         } else if (id == R.id.nav_privacy) {
-            new FinestWebView.Builder(this).show(Constants.CRADO_PRIVACY_POLICY_URL);
+            new BrowserHelper(this).openUrl(Constants.CRADO_PRIVACY_POLICY_URL);
 
 
         } else if (id == R.id.nav_myfiles) {
@@ -1404,6 +1406,13 @@ public class HomeActivity extends AppCompatActivity
             Intent in = new Intent(HomeActivity.this, Settings.class);
             startActivity(in);
         }
+        else if (id == R.id.nav_helpcenter) {
+            new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_URL);
+        }
+        else if (id == R.id.nav_faqs) {
+            new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_FAQ_URL);
+        }
+
 //
 //        else if(id == R.id.nav_send_mail){
 //            sendUsMail();

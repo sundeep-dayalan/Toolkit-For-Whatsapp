@@ -1,0 +1,199 @@
+
+[	java:S106‡"9Replace this use of System.out or System.err by a logger.(¼£ÍÔúÿÿÿÿ8ý¸¦÷à.
+G
+java:S1659Q",Declare "style_birthday" on a separate line.(ô‰©îùÿÿÿÿ
+g
+java:S1301à"KReplace this "switch" statement by "if" statements to increase readability.(×ö³–úÿÿÿÿ
+n	java:S116H"TRename this field "margin_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ü•‰ïúÿÿÿÿ
+e
+java:S2095³"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(•õçË
+i	java:S100ô"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îž­Ÿúÿÿÿÿ
+E
+java:S10687"/Remove this unused "RESULT_CROP" private field.(ËºêÅ
+l	java:S117†"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª•ÝÉÿÿÿÿÿ
+C
+java:S1659Q"(Declare "style_tint" on a separate line.(ô‰©îùÿÿÿÿ
+U
+java:S1874—"9Remove this use of "buildDrawingCache"; it is deprecated.(–‰æôûÿÿÿÿ
+W	java:S125Ê"<This block of commented-out lines of code should be removed.(»Âàûÿÿÿÿ
+O	java:S106æ"9Replace this use of System.out or System.err by a logger.(È¶’Ð
+R
+java:S1854¡";Remove this useless assignment to local variable "tempDir".(¶ˆ‡
+D
+java:S1659Q")Declare "style_scrub" on a separate line.(ô‰©îùÿÿÿÿ
+i	java:S116N"TRename this field "styles_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÖÓÒÐ
+m	java:S116?"XRename this field "margin_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ßÞ¥©
+o	java:S116Q"URename this field "style_love" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+o	java:S116Q"URename this field "style_fame" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+R	java:S125à"<This block of commented-out lines of code should be removed.(Éñ€Þ
+E
+java:S1659I"*Declare "customFont_B" on a separate line.(ø¸åÓýÿÿÿÿ
+C
+java:S1659Q"(Declare "style_love" on a separate line.(ô‰©îùÿÿÿÿ
+E
+java:S1659I"*Declare "customFont_R" on a separate line.(ø¸åÓýÿÿÿÿ
+h	java:S116M"SRename this field "btn_save" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚øƒ
+‹
+java:S1130“"tRemove the declaration of thrown exception 'java.net.URISyntaxException', as it cannot be thrown from method's body.(¾ÅÖ½
+x	java:S116H"^Rename this field "background_color_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ü•‰ïúÿÿÿÿ
+l	java:S116B"XRename this field "applied_style" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù­É9
+f	java:S116L"RRename this field "info_bg" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(åøÙC
+A
+java:S1659R"&Declare "initialX" on a separate line.(¼†«àüÿÿÿÿ
+=	java:S131à""Add a default case to this switch.(×ö³–úÿÿÿÿ
+i	java:S100µ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Žª§Ìûÿÿÿÿ
+K
+java:S1144À"/Remove this unused private "getTempUri" method.(ôõ£Îþÿÿÿÿ
+t	java:S1169"_Rename this field "seekbar_margin_color" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ËÁýä
+d	java:S100ñ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îæ´¸
+n	java:S116O"TRename this field "info_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚°ý¶þÿÿÿÿ
+B
+java:S1659H"'Declare "margin_TV" on a separate line.(ü•‰ïúÿÿÿÿ
+o	java:S116Q"URename this field "style_blur" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+G
+java:S1172‚"+Remove this unused method parameter "view".(¡’»Êúÿÿÿÿ
+G
+java:S16599"1Declare "seekbar_margin_size" on a separate line.(ËÁýä
+:
+java:S1659L"%Declare "info_bg" on a separate line.(åøÙC
+S
+java:S1874™"7Remove this use of "getDrawingCache"; it is deprecated.(¡²Üöûÿÿÿÿ
+E
+java:S1659;"/Declare "circle_indication" on a separate line.(€˜×¥
+G
+java:S1172á"+Remove this unused method parameter "view".(É˜ì×ýÿÿÿÿ
+f	java:S116L"RRename this field "save_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(åøÙC
+n
+java:S3776Û"RRefactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.(å³ÇÕûÿÿÿÿ
+i
+java:S3776“"RRefactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.(¾ÅÖ½
+=
+java:S1659N"'Declare "styles_TV" on a separate line.(ÖÓÒÐ
+C
+java:S1874±",Remove this use of "DATA"; it is deprecated.(´Ë¡é
+b	java:S1014"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(×½’
+q	java:S116;"\Rename this field "circle_indication" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(€˜×¥
+W	java:S125¡"<This block of commented-out lines of code should be removed.(õÁÖ›üÿÿÿÿ
+Z
+java:S1874¡"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¶ˆ‡
+M
+java:S1874ê"1Remove this use of "getBitmap"; it is deprecated.(œ¨þÌûÿÿÿÿ
+C
+java:S1659Q"(Declare "style_dark" on a separate line.(ô‰©îùÿÿÿÿ
+O	java:S106¸"9Replace this use of System.out or System.err by a logger.(¹™ÔÑ
+R	java:S125¼"<This block of commented-out lines of code should be removed.(Á„ŒŒ
+d	java:S100ë"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¹¹¯
+W	java:S125ð"<This block of commented-out lines of code should be removed.(õÁÖ›üÿÿÿÿ
+d	java:S100Ò"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ßïú‚
+<
+java:S16598"&Declare "bg_image" on a separate line.(±ã¬€
+R	java:S125‘"<This block of commented-out lines of code should be removed.(Éñ€Þ
+R	java:S125Ž"<This block of commented-out lines of code should be removed.(ÂºŽ¼
+R	java:S125å"<This block of commented-out lines of code should be removed.(ð¿þ¸
+_
+java:S1874Ç"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ÍÿÖûýÿÿÿÿ
+D	java:S108£")Either remove or fill this block of code.(ù”¡¾üÿÿÿÿ
+p	java:S116Q"VRename this field "style_black" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+q	java:S116I"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø¸åÓýÿÿÿÿ
+h	java:S1168"SRename this field "bg_image" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(±ã¬€
+o	java:S116Q"URename this field "style_tint" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+C
+java:S1659Q"(Declare "style_holy" on a separate line.(ô‰©îùÿÿÿÿ
+i	java:S100Ê"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ž÷˜˜ÿÿÿÿÿ
+t	java:S116H"ZRename this field "margin_color_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ü•‰ïúÿÿÿÿ
+H
+java:S16599"2Declare "seekbar_margin_color" on a separate line.(ËÁýä
+T	java:S106‰"9Replace this use of System.out or System.err by a logger.(¨õÎƒúÿÿÿÿ
+G
+java:S1659Q",Declare "style_solid_bg" on a separate line.(ô‰©îùÿÿÿÿ
+R	java:S125­"<This block of commented-out lines of code should be removed.(ä„•·
+d
+java:S3252µ"MUse static access with "android.provider.MediaStore$MediaColumns" for "DATA".(ñ²ùÏ
+g	java:S117µ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ñ²ùÏ
+Q
+java:S1141¼"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+s	java:S1169"^Rename this field "seekbar_margin_size" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ËÁýä
+Q	java:S1250"<This block of commented-out lines of code should be removed.(ûµÈ‡
+?	java:S108Ê")Either remove or fill this block of code.(ï­£Ä
+]
+java:S1126Õ"AReplace this if-then-else statement by a single return statement.(æº¢›øÿÿÿÿ
+Q	java:S125z"<This block of commented-out lines of code should be removed.(Úí¹Ï
+]	java:S899É"BDo something with the "boolean" value returned by "createNewFile".(ôü¿Ÿÿÿÿÿÿ
+q	java:S116I"WRename this field "customFont_R" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø¸åÓýÿÿÿÿ
+X
+java:S1858æ"A"getPath" returns a string, there's no need to call "toString()".(È¶’Ð
+Q	java:S1104"<This class has 9 parents which is greater than 5 authorized.(×½’
+W	java:S125¹"<This block of commented-out lines of code should be removed.(¾Ñ€íþÿÿÿÿ
+p	java:S116Q"VRename this field "style_scrub" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+`
+java:S2259ü"D"NullPointerException" will be thrown when invoking method "blur()".(¸Ïì¶üÿÿÿÿ
+r	java:S116G"XRename this field "overLay_Frame" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õŽ°Ðüÿÿÿÿ
+q	java:S116I"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø¸åÓýÿÿÿÿ
+Z
+java:S2583ã"CChange this condition so that it does not always evaluate to "true"(¨÷ý
+s	java:S116Q"YRename this field "style_birthday" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+R	java:S125›"<This block of commented-out lines of code should be removed.(­Åœì
+A
+java:S5411¬"*Use the primitive boolean expression here.(Ð†Úù
+A
+java:S1659R"&Declare "initialY" on a separate line.(¼†«àüÿÿÿÿ
+W	java:S125€"<This block of commented-out lines of code should be removed.(Äÿ÷ùùÿÿÿÿ
+T	java:S106«"9Replace this use of System.out or System.err by a logger.(ÂåÔÙûÿÿÿÿ
+n	java:S116D"TRename this field "Image_uri" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ê­™Íüÿÿÿÿ
+V	java:S125o"<This block of commented-out lines of code should be removed.(ÚÔÒ‚ùÿÿÿÿ
+B
+java:S1172Ý"+Remove this unused method parameter "view".(©Ò“¶
+E
+java:S1659I"*Declare "customFont_M" on a separate line.(ø¸åÓýÿÿÿÿ
+C
+java:S1659Q"(Declare "style_fame" on a separate line.(ô‰©îùÿÿÿÿ
+R	java:S125œ"<This block of commented-out lines of code should be removed.(ÀüðÎ
+u	java:S116A"[Rename this field "number_Of_Styles" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„Ñîäÿÿÿÿÿ
+7
+java:S11707"!Make this final field static too.(ËºêÅ
+Z
+java:S1874•">Remove this use of "setDrawingCacheEnabled"; it is deprecated.(€ùƒáûÿÿÿÿ
+L
+java:S16599"6Declare "seekbar_background_color" on a separate line.(ËÁýä
+s	java:S116Q"YRename this field "style_solid_bg" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+o	java:S116Q"URename this field "style_holy" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+V
+java:S1161Û":Add the "@Override" annotation above this method signature(å³ÇÕûÿÿÿÿ
+B
+java:S1172Û"+Remove this unused method parameter "view".(ÿ·ý±
+R	java:S125®"<This block of commented-out lines of code should be removed.(ð¿þ¸
+i	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.( Åõîøÿÿÿÿ
+i	java:S100ß"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùˆ¹Öûÿÿÿÿ
+
+java:S1186Ò"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ®çâùÿÿÿÿ
+q	java:S116N"\Rename this field "dp_editor_info_tv" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÖÓÒÐ
+x	java:S1169"cRename this field "seekbar_background_color" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ËÁýä
+k	java:S1167"VRename this field "RESULT_CROP" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ËºêÅ
+o	java:S116Q"URename this field "style_dark" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô‰©îùÿÿÿÿ
+A
+java:S1172õ"+Remove this unused method parameter "view".(þÂæ
+l	java:S117†"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª•ÝÉÿÿÿÿÿ
+i	java:S100„"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÍŠ€Šøÿÿÿÿ
+i	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÜõÊàüÿÿÿÿ
+d
+java:S3252±"MUse static access with "android.provider.MediaStore$MediaColumns" for "DATA".(´Ë¡é
+R	java:S125ê"<This block of commented-out lines of code should be removed.(­Åœì
+H
+java:S1659H"-Declare "margin_color_TV" on a separate line.(ü•‰ïúÿÿÿÿ
+W	java:S125Ü"<This block of commented-out lines of code should be removed.(“óþ·ûÿÿÿÿ
+_
+java:S1874œ"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¥­º­ÿÿÿÿÿ
+j	java:S116E"URename this field "Image_path" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(åžŒÏ
+P	java:S125d"<This block of commented-out lines of code should be removed.(ë”
+˜
+java:S1186×"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(‰ÁÕ–
+:
+java:S1659L"%Declare "save_TV" on a separate line.(åøÙC
+G
+java:S1172è"+Remove this unused method parameter "view".(´ÞÙýÿÿÿÿ
+C
+java:S1874µ",Remove this use of "DATA"; it is deprecated.(ñ²ùÏ
+W	java:S125÷"<This block of commented-out lines of code should be removed.(Þà¹øÿÿÿÿ
+j	java:S116L"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(åøÙC
+D
+java:S1659Q")Declare "style_black" on a separate line.(ô‰©îùÿÿÿÿ

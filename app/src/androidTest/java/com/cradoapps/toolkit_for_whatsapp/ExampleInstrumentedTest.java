@@ -1,4 +1,4 @@
-package com.cradoapps.whatsapp_toolkit;
+package com.cradoapps.toolkit_for_whatsapp;
 
 import android.content.Context;
 

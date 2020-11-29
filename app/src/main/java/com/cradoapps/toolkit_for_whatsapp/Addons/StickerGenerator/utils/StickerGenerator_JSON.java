@@ -4,6 +4,7 @@ import com.cradoapps.toolkit_for_whatsapp.Encryption.CradoFileEncryption;
 import com.cradoapps.toolkit_for_whatsapp.Utils.App;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
+import com.cradoapps.whatsapp_toolkit.BuildConfig;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -20,7 +21,7 @@ public class StickerGenerator_JSON {
     public static FileReader fileReader;
     public static String FILE_LOCATION = Constants.STICKERS_DATABASE_FILE_LOCATION;
     public static String FILE_NAME = Constants.STICKERS_DATABASE_JSON_FILE_NAME;
-    public static String PLAYSTORE_LINK = Constants.PLAYSTORE_LINK;
+    public static String PLAYSTORE_LINK = Constants.PLAYSTORE_LINK_PREFIX + BuildConfig.APPLICATION_ID;
     public static boolean cahce = false;
 
     public static boolean getJsonFile_Availability() {

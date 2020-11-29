@@ -22,10 +22,16 @@
                     android:title="Settings" />
 
                 <item
+                    android:id="@+id/nav_helpcenter"
                     android:icon="@drawable/nav_help_logo"
                     android:title="Help center" />
+                <item
+                    android:id="@+id/nav_faqs"
+                    android:icon="@drawable/nav_faq_logo"
+                    android:title="FAQ" />
 
                 <item
+                    android:id="@+id/nav_shareapp"
                     android:icon="@drawable/nav_logo_suggest"
                     android:title="Suggest your friend" />
             </group>
