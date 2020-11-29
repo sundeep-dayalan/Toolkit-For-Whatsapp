@@ -68,11 +68,11 @@ public class WhatsappStories extends AppCompatActivity {
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
 
-        try {
-            this.getSupportActionBar().hide();
-        } catch (NullPointerException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-        }
+//        try {
+//            this.getSupportActionBar().hide();
+//        } catch (NullPointerException e) {
+//            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+//        }
         setContentView(R.layout.st_activity_saved_stories);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         customFont = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");

@@ -531,5 +531,31 @@ public class AppNotice {
 
     }
 
+    public void noWhatsAppRelatedFiles(String title, String folderName) {
+
+        image_card.setVisibility(View.VISIBLE);
+        image_card.setBackgroundResource(R.drawable.swipte_to_delete_warning_icon);
+        head.setVisibility(View.VISIBLE);
+        head.setText(title);
+        this.message.setVisibility(View.VISIBLE);
+        String info= context.getString(R.string.noWhatsAppFiles, folderName);
+        this.message.setText(Html.fromHtml(info));
+        dialog.show();
+
+        cancel_btn.setVisibility(View.GONE);
+
+
+        ok_btn.setVisibility(View.GONE);
+        ok_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.dismiss();
+
+
+            }
+        });
+
+    }
+
 
 }

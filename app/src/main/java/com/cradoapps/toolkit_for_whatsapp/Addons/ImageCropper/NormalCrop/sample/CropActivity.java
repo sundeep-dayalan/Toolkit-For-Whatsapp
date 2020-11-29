@@ -1,5 +1,6 @@
 package com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.sample;
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Typeface;
@@ -11,6 +12,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.ScaleAnimation;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -53,6 +55,23 @@ public class CropActivity extends AppCompatActivity {
     TextView headerText, btn_continue;
     Typeface customfont, sans_bold, sans_light, sans_medium;
     AutofitTextView upNextDesc;
+    RelativeLayout continue_section;
+    TextView skipBtn;
+
+    ProgressDialog progressBar;
+
+
+    @Override
+    protected void onResume() {
+        System.out.println("Back to Crop Activity");
+        continue_section.setVisibility(View.VISIBLE);
+        skipBtn.setVisibility(View.VISIBLE);
+        if (progressBar!=null) {
+            progressBar.dismiss();
+        }
+        super.onResume();
+    }
+
 
     @Override
     @SuppressWarnings("ConstantConditions")
@@ -62,6 +81,7 @@ public class CropActivity extends AppCompatActivity {
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
+         progressBar= new ProgressDialog(this);
 //        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
 //
 //        toolbar.setTitle(R.string.title_crop);
@@ -87,8 +107,8 @@ public class CropActivity extends AppCompatActivity {
         btn_continue = findViewById(R.id.btn_continue);
         btn_continue.setTypeface(sans_medium);
         upNextDesc = findViewById(R.id.upNextDesc);
-        String desc = "Upnext: " + Constants.STICKER_MAKER_ACTIVITY_LABEL;
-        upNextDesc.setText(desc);
+        //String desc = "Upnext: " + Constants.STICKER_MAKER_ACTIVITY_LABEL;
+        //upNextDesc.setText(desc);
 
         upNextDesc.setTypeface(sans_light);
         freeHandCrop = findViewById(R.id.free_hand_crop);
@@ -96,6 +116,8 @@ public class CropActivity extends AppCompatActivity {
         flipHorizontal = findViewById(R.id.flip_horizontal);
         flipVertical = findViewById(R.id.flip_vertical);
 
+        continue_section=findViewById(R.id.continue_section);
+        skipBtn=findViewById(R.id.skipBtn);
         scaleAnimateView(freeHandCrop);
 
         freeHandCrop.setOnClickListener(new View.OnClickListener() {
@@ -198,8 +220,14 @@ public class CropActivity extends AppCompatActivity {
 
     public void continueMethod(View view) {
 
-        ClickEffectBouncer.animate(getApplicationContext(),view);
+        progressBar.setCancelable(false);
+        progressBar.setMessage("Processing ...");
+        progressBar.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        progressBar.show();
 
+
+        continue_section.setVisibility(View.GONE);
+        //ClickEffectBouncer.animate(getApplicationContext(),view);
         DoubleClickPreventer.preventTwoClick(view);
 //        view.setClickable(false);
 //        view.setEnabled(false);
@@ -210,9 +238,10 @@ public class CropActivity extends AppCompatActivity {
 
     public void skip(View view) {
 
+        skipBtn.setVisibility(View.GONE);
 //        view.setEnabled(false);
 //        view.setClickable(false);
-        DoubleClickPreventer.preventTwoClick(view);
+        //DoubleClickPreventer.preventTwoClick(view);
 
         if (identifier_data == null) {
             //Intent in=new Intent(EditMode.this,StickerPackListActivity.class);

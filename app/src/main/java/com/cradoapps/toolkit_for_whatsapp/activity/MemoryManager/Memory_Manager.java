@@ -51,6 +51,7 @@ public class Memory_Manager extends AppCompatActivity {
 
 
     public String ROOT_FOLDER = "WhatsApp";
+    //public static String ROOT_FOLDER = "Testcopy";
     //public String ROOT_FOLDER = "Test";
 
 //    public static String WHATSAPP_MEDIA="/"+ROOT_FOLDER;

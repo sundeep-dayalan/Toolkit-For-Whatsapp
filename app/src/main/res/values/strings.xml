@@ -792,4 +792,8 @@
         Try adding files with smaller sizes.
     </string>
 
+    <string name="noWhatsAppFiles">
+        The WhatsApp generated folder "%1$s" is not found. Try installing WhatsApp or update the latest version
+    </string>
+
 </resources>

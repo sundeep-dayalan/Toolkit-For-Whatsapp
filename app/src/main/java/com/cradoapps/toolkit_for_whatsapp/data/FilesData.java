@@ -12,7 +12,7 @@ import java.util.Comparator;
 public class FilesData {
 
 
-    private static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
+    private static final String WHATSAPP_STATUSES_LOCATION = Constants.WHATSAPP_STATUSES_LOCATION;
     private static final String SAVED_FILES_LOCATION = Constants.WHATSAPPSTATUS_DIRECTORY_PATH;
     private static ArrayList<File> whatsAppFilesImages = new ArrayList<>();
     private static ArrayList<File> whatsAppFilesVideos = new ArrayList<>();

@@ -73,7 +73,7 @@ public class QuickAccess {
         if(zeroIndex==0){
             return null;
         }else{
-            if(zeroIndex>3){
+            if( zeroIndex>3 || zeroIndex==-1 ){
                 zeroIndex=4;
             }
             return Arrays.copyOfRange(activiesRecentsNameArray, 0, zeroIndex);
