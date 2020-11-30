@@ -3,8 +3,10 @@ package com.cradoapps.toolkit_for_whatsapp.activity;
 import android.Manifest;
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
@@ -26,6 +28,7 @@ import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.content.ContextCompat;
 
 import android.provider.MediaStore;
+import android.provider.OpenableColumns;
 import android.view.View;
 
 import androidx.core.view.GravityCompat;
@@ -1420,6 +1423,8 @@ public class HomeActivity extends AppCompatActivity
         }
         else if (id == R.id.nav_faqs) {
             new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_FAQ_URL);
+
+            //System.out.println("Added files Size: "+(new File(Constants.ERRORLOGS_FILE_PATH).length()));
         }
         else if (id == R.id.nav_shareapp) {
 
@@ -1445,6 +1450,25 @@ public class HomeActivity extends AppCompatActivity
         DrawerLayout drawer = findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);
         return true;
+    }
+
+    public static String getSize(Context context, Uri uri) {
+        String fileSize = null;
+        Cursor cursor = context.getContentResolver()
+                .query(uri, null, null, null, null, null);
+        try {
+            if (cursor != null && cursor.moveToFirst()) {
+
+                // get file size
+                int sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE);
+                if (!cursor.isNull(sizeIndex)) {
+                    fileSize = cursor.getString(sizeIndex);
+                }
+            }
+        } finally {
+            cursor.close();
+        }
+        return fileSize;
     }
 
 

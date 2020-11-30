@@ -85,14 +85,19 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
         String sStackTrace = stackTrace;
 
 
+
+
         try {
+
+
+
             File myObj = new File(Constants.ERRORLOGS_FILE_PATH);
             if (!myObj.exists()) {
                 myObj.createNewFile();
             }
             FileWriter myWriter = new FileWriter(Constants.ERRORLOGS_FILE_PATH, true);
             myWriter.write("-----------------------------------------------\n");
-            myWriter.write("HD: " + "CRADO-WHATSAPP TOOLKIT-CRASH REPORT" + "\n");  //do not alter this header
+            myWriter.write("HD: " + "CRADO-TOOLKIT FOR WHATSAPP-CRASH REPORT" + "\n");  //do not alter this header
             myWriter.write("TS: " + currentDateTimeString + "\n");
             myWriter.write("CN: " + Filename + "\n");
             myWriter.write("-----------------------------------------------\n");
@@ -107,6 +112,30 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
     }
 
     public static void convertAndWriteExceptionToCrashReport(Exception e, Context activity) {
+
+
+        try{
+            File limitCheck = new File(Constants.ERRORLOGS_FILE_PATH);
+            System.out.println("LIMIT CHECK");
+            if (limitCheck.exists()) {
+                System.out.println("inside LIMIT CHECK");
+                if(limitCheck.length()>Constants.ERRORLOGS_FILE_SIZE_LIMIT){
+                    try {
+
+                        limitCheck.delete();
+                        System.out.println("Error file deleted over limit reached");
+                    } catch (Exception exception) {
+                        exception.printStackTrace();
+                    }
+                }
+                else{
+                    System.out.println("Error file under limit only");
+                }
+            }
+        }catch (Exception ex){
+            ex.printStackTrace();
+        }
+
 
         String exceptionAsString = "No error received";
         if (e != null) {

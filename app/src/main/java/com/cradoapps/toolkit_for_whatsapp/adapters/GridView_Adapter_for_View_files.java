@@ -111,7 +111,7 @@ public class GridView_Adapter_for_View_files extends RecyclerView.Adapter<GridVi
         try {
             extension = file_path.substring(file_path.lastIndexOf("."));
         } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, viewFilesContext);
+           // CrashReport.convertAndWriteExceptionToCrashReport(e, viewFilesContext);
             System.out.println("error " + file_path);
         }
 

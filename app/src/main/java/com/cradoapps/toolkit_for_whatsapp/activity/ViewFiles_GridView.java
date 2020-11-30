@@ -173,10 +173,13 @@ public class ViewFiles_GridView extends AppCompatActivity {
     public void getDirFiles() {
 
         try {
-            bottom_bar.dismiss();
+            //if(bottom_bar.isAdded()){
+                bottom_bar.dismiss();
+            //}
+
         } catch (Exception e) {
 
-            CrashReport.convertAndWriteExceptionToCrashReport(e, this);
+            //CrashReport.convertAndWriteExceptionToCrashReport(e, this);
         }
 
         Progress_iteration = 0;
@@ -348,8 +351,10 @@ public class ViewFiles_GridView extends AppCompatActivity {
             sort_btn.setVisibility(View.GONE);
         } else if (both.size() == 1) {
             menu_selectall.setText(both.size() + " item");
+            sort_btn.setVisibility(View.VISIBLE);
         } else {
             menu_selectall.setText(both.size() + " items");
+            sort_btn.setVisibility(View.VISIBLE);
         }
 
         menu_selected_count_TV.setVisibility(View.GONE);
@@ -515,9 +520,11 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
             } else if (both.size() == 1) {
                 menu_selectall.setText(both.size() + " item");
+                sort_btn.setVisibility(View.VISIBLE);
 
             } else {
                 menu_selectall.setText(both.size() + " items");
+                sort_btn.setVisibility(View.VISIBLE);
             }
 
 
@@ -1047,9 +1054,11 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         } else if (both.size() == 1) {
             menu_selectall.setText(both.size() + " item");
+            sort_btn.setVisibility(View.VISIBLE);
 
         } else {
             menu_selectall.setText(both.size() + " items");
+            sort_btn.setVisibility(View.VISIBLE);
         }
 
 
@@ -1133,9 +1142,11 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
         } else if (both.size() == 1) {
             menu_selectall.setText(both.size() + " item");
+            sort_btn.setVisibility(View.VISIBLE);
 
         } else {
             menu_selectall.setText(both.size() + " items");
+            sort_btn.setVisibility(View.VISIBLE);
         }
 
         menu_selected_count_TV.setVisibility(View.GONE);

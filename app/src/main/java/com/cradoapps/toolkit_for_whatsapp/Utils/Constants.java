@@ -29,6 +29,7 @@ public class Constants {
     public final static String ERRORLOGS_ROOT_DIRECTORY = ERRORLOGS_ROOT + ROOT_TEMP_DIRECTORY_NAME;
     public final static String ERRORLOGS_FILENAME = "Crash-Report.txt";
     public final static String ERRORLOGS_FILE_PATH = ERRORLOGS_ROOT_DIRECTORY + ERRORLOGS_FILENAME;
+    public final static long ERRORLOGS_FILE_SIZE_LIMIT = 5000000;  //5mb  allows till 4.5mb
 
     public final static String TMP_FOLDER_NAME = ".temp/";
     public final static String TEMP_DIRECTORY_PATH = ROOT_DIRECTORY + TMP_FOLDER_NAME;
