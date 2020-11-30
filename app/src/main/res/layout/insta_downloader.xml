@@ -212,15 +212,15 @@
         android:layout_below="@+id/paste_url_layout"
         android:layout_toEndOf="@id/clear_text"
         android:layout_marginTop="30dp"
-        android:layout_marginStart="20dp"/>
+        android:layout_marginStart="10dp"/>
 
     <RelativeLayout
         android:id="@+id/openInstaBTN"
         android:onClick="openInstagram"
-        android:layout_width="80dp"
+        android:layout_width="wrap_content"
         android:layout_height="35dp"
         android:layout_marginTop="30dp"
-        android:layout_marginLeft="20dp"
+        android:layout_marginStart="10dp"
         android:layout_below="@+id/paste_url_layout"
         android:layout_toEndOf="@id/paste_text"
         android:background="@drawable/ash_rounded_button">
@@ -231,6 +231,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginStart="12dp"
+            android:maxLines="1"
             android:textColor="#AB000000"
             android:text="Open"/>
 
@@ -240,6 +241,7 @@
             android:background="@drawable/instagram_official_logo"
             android:layout_toEndOf="@id/Opentext"
             android:layout_marginStart="8dp"
+            android:layout_marginEnd="10dp"
             android:layout_centerVertical="true"/>
 
     </RelativeLayout>

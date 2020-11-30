@@ -309,7 +309,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Toolkit for WhatsApp"
+                        android:text="Toolkit for Whatsapp"
                         android:textColor="#535252"
                         android:layout_marginStart="10dp"
                         android:fontFamily="@font/googlesans_regular"/>

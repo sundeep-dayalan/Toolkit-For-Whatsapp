@@ -23,6 +23,7 @@
         android:layout_height="wrap_content">
 
         <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/rippleBack"
             app:mrl_rippleOverlay="@bool/rippleOverlay"
             app:mrl_rippleColor="@color/rippleColorForLightSurface"
             app:mrl_rippleHover="@bool/rippleHover"
@@ -49,14 +50,42 @@
             android:layout_centerVertical="true"
             android:id="@+id/header_text"
             android:gravity="center"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textStyle="bold"
             android:textColor="#000000"
             android:textSize="20sp"
+            android:layout_toEndOf="@id/rippleBack"
+            android:layout_toStartOf="@id/settingsRipple"
             android:text="BROADCASTER"/>
 
         <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/infoRipple"
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_toStartOf="@id/settingsRipple"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="10dp">
+
+
+            <TextView
+                android:onClick="openBroadcasterInfo"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:background="@drawable/info_logo_black"
+                />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
+
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/settingsRipple"
             app:mrl_rippleOverlay="@bool/rippleOverlay"
             app:mrl_rippleColor="@color/rippleColorForLightSurface"
             app:mrl_rippleHover="@bool/rippleHover"
@@ -67,7 +96,7 @@
             android:layout_height="30dp"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:layout_marginEnd="20dp">
+            android:layout_marginEnd="10dp">
 
 
             <TextView

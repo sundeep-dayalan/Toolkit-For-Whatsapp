@@ -1437,7 +1437,7 @@ public class HomeActivity extends AppCompatActivity
                     Constants.PLAYSTORE_LINK_PREFIX + BuildConfig.APPLICATION_ID,
                     Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_URL,
                     Constants.CRADO_WEBSITE_URL));
-            startActivity(Intent.createChooser(share1, "Share Image using"));
+            startActivity(Intent.createChooser(share1, "Share with your friends"));
 
         }
 

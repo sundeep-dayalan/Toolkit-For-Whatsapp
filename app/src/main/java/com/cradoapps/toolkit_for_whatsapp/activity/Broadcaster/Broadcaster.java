@@ -43,6 +43,7 @@ import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.OnSwipeTouchListener;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ActivityTransitionStyle;
 import com.cradoapps.toolkit_for_whatsapp.Utils.App;
+import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.DoubleClickPreventer;
@@ -417,6 +418,15 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
             e.printStackTrace();
         }
 
+    }
+
+    public void openBroadcasterInfo(View view) {
+        try {
+            new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER);
+        } catch (Exception exception) {
+            CrashReport.convertAndWriteExceptionToCrashReport(exception,this);
+            exception.printStackTrace();
+        }
     }
 
 

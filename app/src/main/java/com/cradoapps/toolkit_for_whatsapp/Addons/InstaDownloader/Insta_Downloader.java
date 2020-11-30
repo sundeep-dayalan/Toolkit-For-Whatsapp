@@ -22,6 +22,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -75,6 +76,7 @@ import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.RecentGalleryRefresher;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.toolkit_for_whatsapp.Widgets.Instructor_Floating_Service;
+import com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.BroadcasterSettings;
 import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
 import com.cradoapps.toolkit_for_whatsapp.activity.HomeActivity;
 import com.cradoapps.toolkit_for_whatsapp.activity.ImageViewerActivity;
@@ -470,8 +472,15 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         setup_floating_story_search_view();
 
+        if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (Settings.canDrawOverlays(Insta_Downloader.this)))) {
+            Opentext.setText("Open");
+        }
+        else{
+            Opentext.setText("How to use on");
+        }
 
-    } //initViews
+
+        } //initViews
 
     private void setup_floating_story_search_view() {
 
@@ -655,11 +664,21 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
     public void openInstagram(View view) {
+
         ClickEffectBouncer.animate(getApplicationContext(), view);
-        Intent serviceIntent = new Intent(Insta_Downloader.this, Instructor_Floating_Service.class);
-        serviceIntent.putExtra(Instructor_Floating_Service.TYPE_INTENT_KEY, Instructor_Floating_Service.TYPE_INSTAGRAM_INSTRUCTOR);
-        startService(serviceIntent);
-        gotoinstagram();
+
+        if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (Settings.canDrawOverlays(Insta_Downloader.this)))) {
+            gotoinstagram();
+        }
+        else{
+            Intent serviceIntent = new Intent(Insta_Downloader.this, Instructor_Floating_Service.class);
+            serviceIntent.putExtra(Instructor_Floating_Service.TYPE_INTENT_KEY, Instructor_Floating_Service.TYPE_INSTAGRAM_INSTRUCTOR);
+            startService(serviceIntent);
+            gotoinstagram();
+        }
+
+
+
     }
 
     public void gotoinstagram() {
