@@ -43,9 +43,7 @@
             android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcaster_Backup_BTM_FRGMNT"
             android:screenOrientation="portrait"
             tools:ignore="Instantiatable" />
-        <activity
-            android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.dummy_Broadcaster"
-            android:screenOrientation="portrait" />
+
         <activity
             android:name="com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Bottom_Fragment_Caption"
             android:screenOrientation="portrait"

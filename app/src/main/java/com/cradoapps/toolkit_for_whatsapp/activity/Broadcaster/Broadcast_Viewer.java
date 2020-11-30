@@ -1155,13 +1155,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
         startActivity(intent);
     }
 
-    public void errorWhileSavingFiles() {
 
-        Intent in = new Intent(this, dummy_Broadcaster.class);
-        in.putExtra("status", false);
-        startActivity(in);
-
-    }
 
 
     public void updateCaption(View view) throws JSONException {
