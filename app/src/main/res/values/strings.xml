@@ -793,7 +793,48 @@
         The WhatsApp generated folder "%1$s" is not found. Try installing WhatsApp or update the latest version
     </string>
     <string name="title_activity_website__loader">FullscreenActivity</string>
-    <string name="dummy_button">Dummy Button</string>
-    <string name="dummy_content">DUMMY\nCONTENT</string>
+    <string name="suggestYourFriendsText"> Download your app for free\n
+        %1$s \n\n
+        For more info, visit\n
+        %2$s \n\n
+        Crado – Toolkit for WhatsApp \n
+        Toolkit for WhatsApp presents you with all the mind-boggling features required in 2021.
+        From Status Saver for WhatsApp to some exciting tools like Broadcaster,
+        Sticker creator/generator, Video trimmer for WhatsApp status, Photo Editor, DP Editor for WhatsApp,
+        Insta Downloader for Instagram, Memory Manager to manage WhatsApp media files, and so forth     \n\n
+        Top Features \n\n
+        1. Download WhatsApp status\n
+        Download WhatsApp status directly to your gallery and share instantly on
+        WhatsApp or in other social media platforms without asking your friend to share it with you. \n\n
+        2. Video Trimmer \n
+        Trim your long videos into 30-second clips and share them in WhatsApp status.
+        But not limited to, multiple video trim tools will help you to make your videos better.  \n\n
+        3. Photo Editor  \n
+        Edit your photos like a pro for WhatsApp. Enhance your photos with filters and customize
+        it with Crop tools, stylish stickers, emojis, texts, and draw tools.  \n\n
+        4. File Manager \n
+        View/delete all WhatsApp related media files in one single app.  \n\n
+        5. Memory Manager  \n
+        Manages the memory used by WhatsApp media files. Displays the real-time storage consumed by WhatsApp.
+        Enables you to clean your WhatsApp Media Files at once if your phone runs out of memory.   \n\n
+        6. Sticker Maker \n
+        Create awesome stickers with a powerful sticker editor for WhatsApp by
+        removing the background and adding texts, emojis, stickers, and so forth   \n\n
+        7. Broadcaster  \n
+        A powerful tool for social media &amp; digital marketing to share daily ads.
+        Organize media files and WhatsApp contacts/groups to share multiple media files
+        simultaneously without any hassle. Experience the power of marketing tools built
+        especially for WhatsApp.   \n\n
+        8. DP Editor  \n
+        Generate an attractive and fully customizable DP for WhatsApp using frames
+        and square tools with minimal effort.  \n\n
+        9. Insta Downloader \n
+        Download your Instagram photos, videos, stories, reels, and
+        HD IGTV videos directly to your phone and instantly share them on WhatsApp.
+        Also allows you to download post from private accounts in Instagram. \n\n
+        Designed and developed by Crado\n
+        %3$s
+        </string>
+
 
 </resources>

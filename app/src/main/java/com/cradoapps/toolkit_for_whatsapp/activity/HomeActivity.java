@@ -1,8 +1,12 @@
 package com.cradoapps.toolkit_for_whatsapp.activity;
 
 import android.Manifest;
+import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -21,6 +25,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.content.ContextCompat;
 
+import android.provider.MediaStore;
 import android.view.View;
 
 import androidx.core.view.GravityCompat;
@@ -50,6 +55,7 @@ import com.cradoapps.toolkit_for_whatsapp.Utils.QuickAccess;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.toolkit_for_whatsapp.data.FilesData;
 import com.cradoapps.toolkit_for_whatsapp.adapters.QuickAccessGridAdapter;
+import com.cradoapps.whatsapp_toolkit.BuildConfig;
 import com.github.florent37.viewanimator.ViewAnimator;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.navigation.NavigationView;
@@ -63,8 +69,11 @@ import com.cradoapps.toolkit_for_whatsapp.activity.MemoryManager.Memory_Manager;
 
 import org.json.JSONException;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.text.DecimalFormat;
 
 import pl.pawelkleczkowski.customgauge.CustomGauge;
@@ -1412,12 +1421,26 @@ public class HomeActivity extends AppCompatActivity
         else if (id == R.id.nav_faqs) {
             new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_FAQ_URL);
         }
+        else if (id == R.id.nav_shareapp) {
 
-//
-//        else if(id == R.id.nav_send_mail){
-//            sendUsMail();
-//
-//        }
+            Toast.makeText(getApplicationContext(),"Preparing to share...",Toast.LENGTH_SHORT).show();
+            Bitmap b =BitmapFactory.decodeResource(getResources(),R.drawable.toolkit_for_whatsapp_share_banner);
+            Intent share1 = new Intent(Intent.ACTION_SEND);
+            share1.setType("image/jpeg");
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            b.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+            String path = MediaStore.Images.Media.insertImage(getContentResolver(),
+                    b, "Title", null);
+            Uri imageUri1 =  Uri.parse(path);
+            share1.putExtra(Intent.EXTRA_STREAM, imageUri1);
+            share1.putExtra(Intent.EXTRA_TEXT, getApplicationContext().getString(R.string.suggestYourFriendsText,
+                    Constants.PLAYSTORE_LINK_PREFIX + BuildConfig.APPLICATION_ID,
+                    Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_URL,
+                    Constants.CRADO_WEBSITE_URL));
+            startActivity(Intent.createChooser(share1, "Share Image using"));
+
+        }
+
 
         DrawerLayout drawer = findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);
