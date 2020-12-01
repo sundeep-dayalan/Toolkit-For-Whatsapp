@@ -102,6 +102,7 @@ public class StoriesFragment extends Fragment {
                 CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
                 e.printStackTrace();
                 System.out.println("hidePreloader1");
+               // ((Insta_Downloader) Objects.requireNonNull(getContext())).showErrorDiolog();
                 ((Insta_Downloader) Objects.requireNonNull(getContext())).hidePreloader(false);
             }
 

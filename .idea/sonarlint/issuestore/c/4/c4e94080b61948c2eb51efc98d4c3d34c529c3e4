@@ -1,224 +1,215 @@
 
-Y	java:S125"<This block of commented-out lines of code should be removed.(‰¤â¬8ìêü¥à.
-R	java:S125Ì"<This block of commented-out lines of code should be removed.(€¯Ë
-p	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ñåËûÿÿÿÿ8ìêü¥à.
-X
-java:S1141Á"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8ìêü¥à.
-k	java:S100ğ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡úÃİ8ìêü¥à.
-T	java:S106Ó"9Replace this use of System.out or System.err by a logger.(ŠÈî–úÿÿÿÿ
+O	java:S125"<This block of commented-out lines of code should be removed.(·­•‘
 R
-java:S1444]"0Make this "public static isoverload" field final(®›‚ùÿÿÿÿ8¤«½¤à.
-p	java:S116B"VRename this field "add_caption" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ö£é¿ûÿÿÿÿ
-T
-java:S2696ú"6Make the enclosing method "static" or remove this set.(¨ÜºÆ8ôĞÁ¤à.
-k	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œûäñ8ìêü¥à.
-u	java:S116@"[Rename this field "view_pager_count" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öêìúÿÿÿÿ
-[	java:S106Š"9Replace this use of System.out or System.err by a logger.(ŠÈî–úÿÿÿÿ8ìêü¥à.
-a
-java:S1155á">Use isEmpty() to check whether the collection is empty or not.(œ÷¯Çøÿÿÿÿ8ìêü¥à.
-T	java:S106ã"9Replace this use of System.out or System.err by a logger.(îë“ïûÿÿÿÿ
-n	java:S117Ô"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(´éÄ©8ìêü¥à.
-W	java:S125È"<This block of commented-out lines of code should be removed.(İâˆùÿÿÿÿ
-b
-java:S1854µ"DRemove this useless assignment to local variable "respectiveObject".(ˆÒ³ã8ìêü¥à.
-r	java:S116S"XRename this field "progress_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï¡İ—ùÿÿÿÿ
-@
-java:S1659?"*Declare "customFont_L" on a separate line.(³ØÉ
-b
-java:S1854‘"DRemove this useless assignment to local variable "respectiveObject".(ˆÒ³ã8ìêü¥à.
-Y	java:S125Õ"<This block of commented-out lines of code should be removed.(ï±ÙÉ8ìêü¥à.
-T
-java:S1444^"2Make this "public static overloadSize" field final(ç¢­…ùÿÿÿÿ8ğÉ½¤à.
-[	java:S106Ó"9Replace this use of System.out or System.err by a logger.(ÔÚâ¸ıÿÿÿÿ8ìêü¥à.
-[	java:S106®"9Replace this use of System.out or System.err by a logger.(åÆ‚ÿüÿÿÿÿ8ìêü¥à.
-f
-java:S1104M"PMake MODE a static final constant or non-public and provide accessors if needed.(‹œ›
-n	java:S117­"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ö²8ìêü¥à.
-W	java:S125›"<This block of commented-out lines of code should be removed.(¶ùÇüÿÿÿÿÿ
-w
-java:S1104I"aMake MODE_BROADCAST_VIEWER a static final constant or non-public and provide accessors if needed.(ß–Ğ³
-z
-java:S1104^"XMake overloadSize a static final constant or non-public and provide accessors if needed.(ç¢­…ùÿÿÿÿ8öû¼¤à.
-R
-java:S1066Á"/Merge this if statement with the enclosing one.(ÍĞÂåúÿÿÿÿ8ìêü¥à.
-T	java:S106¤"9Replace this use of System.out or System.err by a logger.(ƒ«ŠËÿÿÿÿÿ
-s	java:S116@"YRename this field "add_shareFiles" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öêìúÿÿÿÿ
-v	java:S116E"bRename this field "bottom_fragment_caption" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ç¹ğ
-O	java:S106¥"9Replace this use of System.out or System.err by a logger.(ôá“·
-b	java:S101ü"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ãõ›
-n	java:S116?"YRename this field "customFont_EXO" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
-O	java:S106â"9Replace this use of System.out or System.err by a logger.(ôá“·
-[
-java:S2589¶"8Remove this expression which always evaluates to "false"(©Üà‚ıÿÿÿÿ8ìêü¥à.
-X	java:S125Ù"<This block of commented-out lines of code should be removed.(Ìï(8ìêü¥à.
-k	java:S100¡"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Äó8ìêü¥à.
-Q
-java:S1444I";Make this "public static MODE_BROADCAST_VIEWER" field final(ß–Ğ³
-I
-java:S1172Ï"+Remove this unused method parameter "view".(©Ò“¶8ìêü¥à.
-u
-java:S3776š"RRefactor this method to reduce its Cognitive Complexity from 38 to the 15 allowed.(‰ ¡ùÿÿÿÿ8ìêü¥à.
-^	java:S125Û"<This block of commented-out lines of code should be removed.(÷™í×ÿÿÿÿÿ8ìêü¥à.
-[	java:S106Ë"9Replace this use of System.out or System.err by a logger.(ÁÊÕŒüÿÿÿÿ8ìêü¥à.
-l	java:S116?"WRename this field "customFont_L" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
-T	java:S106Ô"9Replace this use of System.out or System.err by a logger.(¥¯Ğíıÿÿÿÿ
-s	java:S116:"^Rename this field "temp_localFilePaths" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùä¥
-O	java:S106á"9Replace this use of System.out or System.err by a logger.(ªğŠ
-^
-java:S1854Í"@Remove this useless assignment to local variable "singleObject".(Å‡¸­8ìêü¥à.
-h	java:S101±"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(‡„¡åüÿÿÿÿ
-b
-java:S2259“"DA "NullPointerException" could be thrown; "cursor" is nullable here.(®¶ëü8ìêü¥à.
-Q
-java:S1444K";Make this "public static MODE_ADD_TEXT_MESSAGE" field final(”¹˜¨
-^	java:S125â"<This block of commented-out lines of code should be removed.(¥×í„şÿÿÿÿ8ìêü¥à.
-[	java:S106”"9Replace this use of System.out or System.err by a logger.(•«‡˜øÿÿÿÿ8ìêü¥à.
-^	java:S125€	"<This block of commented-out lines of code should be removed.(–“Åıÿÿÿÿ8ìêü¥à.
-Y	java:S125ñ"<This block of commented-out lines of code should be removed.( Œ­Ø8ìêü¥à.
-^	java:S125¸"<This block of commented-out lines of code should be removed.(ÀñÍşÿÿÿÿ8ìêü¥à.
-g	java:S1013"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ßµùÿÿÿÿ
-_
-java:S1192Ä"HDefine a constant instead of duplicating this literal "caption" 5 times.(ŸÂÕà
-^	java:S125Ñ"<This block of commented-out lines of code should be removed.(Àµ®ãüÿÿÿÿ8ìêü¥à.
-m	java:S116O"YRename this field "BROADCASTER_ID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÚêÆ5
-n	java:S117ù"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷ëö8ìêü¥à.
-o
-java:S1104O"ZMake BROADCASTER_ID a static final constant or non-public and provide accessors if needed.(ÚêÆ5
-v
-java:S3008K"`Rename this field "MODE_ADD_TEXT_MESSAGE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”¹˜¨
-i	java:S1166"TRename this field "NUM_PAGES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(á÷şİ
-V	java:S125m"<This block of commented-out lines of code should be removed.(¤·³ÿÿÿÿÿ
-T	java:S106¢"9Replace this use of System.out or System.err by a logger.(ëßŠ üÿÿÿÿ
-p	java:S100±"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(âöÁßÿÿÿÿÿ8ìêü¥à.
-V	java:S106é"9Replace this use of System.out or System.err by a logger.(Ú©Éã8ìêü¥à.
-]
-java:S1117	":Rename "intent" which hides the field declared at line 87.(¬ŸÈÛùÿÿÿÿ8ìêü¥à.
-j	java:S1167"PRename this field "FILES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÎöüüÿÿÿÿ
-s	java:S117æ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¸ø–ßûÿÿÿÿ8ìêü¥à.
-•
-java:S13198"The type of the "textMessagePositions" object should be an interface such as "List" rather than the implementation "ArrayList".(ÓÔ€­
-V	java:S106Ü"9Replace this use of System.out or System.err by a logger.(©¼İò8ìêü¥à.
-B
-java:S1659?",Declare "customFont_EXO" on a separate line.(³ØÉ
-V	java:S1103"<This class has 9 parents which is greater than 5 authorized.(ßµùÿÿÿÿ
-’
-java:S1130	"oRemove the declaration of thrown exception 'org.json.JSONException', as it cannot be thrown from method's body.(ûÙ¥¢şÿÿÿÿ8ìêü¥à.
-b	java:S101®"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(š¶Ä0
-e
-java:S3008M"ORename this field "MODE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹œ›
-7
-java:S1116;"Remove this empty statement.(Åñ­õşÿÿÿÿ
-:
-java:S1659?"$Declare "gothic" on a separate line.(³ØÉ
-E
-java:S3398ş""Move this method into "SaveFiles".(­¢ ©üÿÿÿÿ8ìêü¥à.
-m
-java:S11045"WMake currentPage a static final constant or non-public and provide accessors if needed.(ãğ¡ï
-R	java:S125†"<This block of commented-out lines of code should be removed.(œı›É
-k
-java:S3398"MMove this method into "InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE".(Œûäñ8ìêü¥à.
-g	java:S117Â"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ¿ö¾
-n	java:S117§"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê¥ê8ìêü¥à.
-O	java:S106Õ"9Replace this use of System.out or System.err by a logger.(ªğŠ
-I
-java:S1659@".Declare "view_pager_count" on a separate line.(öêìúÿÿÿÿ
-v
-java:S3008I"`Rename this field "MODE_BROADCAST_VIEWER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß–Ğ³
-[	java:S106š"9Replace this use of System.out or System.err by a logger.(ÁÊÕŒüÿÿÿÿ8ìêü¥à.
-[
-java:S1197Õ"8Move the array designator from the variable to the type.(ãã‚Áûÿÿÿÿ8ìêü¥à.
-V	java:S106ñ"9Replace this use of System.out or System.err by a logger.(İàÇâ8ÌÅû¥à.
-V	java:S106˜"9Replace this use of System.out or System.err by a logger.(Ğ­–µ8ìêü¥à.
-Y	java:S125ä"<This block of commented-out lines of code should be removed.(ÂÙ™É8ìêü¥à.
-@
-java:S1444M"*Make this "public static MODE" field final(‹œ›
-n	java:S117„"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ¿ö¾8ìêü¥à.
-R	java:S125ˆ"<This block of commented-out lines of code should be removed.(½‘Ñ³
-v
-java:S1192Ò"XDefine a constant instead of duplicating this literal "Unsupported File Format" 5 times.(ß²€¤8ìêü¥à.
-X
-java:S2696h"6Make the enclosing method "static" or remove this set.(ş¸º¤úÿÿÿÿ8¬‘¡¥à.
-x
-java:S3008G"]Rename this field "MODE_INTENT_PICKER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Õ¬íùÿÿÿÿ
-k	java:S116="VRename this field "whatsApp_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÍÒĞÍ
+java:S1444"2Make this "public static overloadSize" field final(ç¢­…ùÿÿÿÿ8ğÉ½¤à.
+K
+java:S1172"+Remove this unused method parameter "view".(ûÙ¥¢şÿÿÿÿ8ìêü¥à.
+k	java:S116"YRename this field "BROADCASTER_ID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÚêÆ5
+Q	java:S106"9Replace this use of System.out or System.err by a logger.(ëßŠ üÿÿÿÿ
 r
-java:S1104B"WMake add_caption a static final constant or non-public and provide accessors if needed.(ö£é¿ûÿÿÿÿ
-O	java:S106¦"9Replace this use of System.out or System.err by a logger.(ÔÓ«¼
-D
-java:S1075”"&Remove this hard-coded path-delimiter.(Ä³Ìš8ìêü¥à.
-l	java:S116?"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
-’
-java:S1130À"oRemove the declaration of thrown exception 'org.json.JSONException', as it cannot be thrown from method's body.(ïçøÿÿÿÿ8ìêü¥à.
-k
-java:S3398Û"MMove this method into "InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE".(‹ôÎ©8®§ã¡à.
-O	java:S106£"9Replace this use of System.out or System.err by a logger.(ªğŠ
-D
-java:S1481à"&Remove this unused "f" local variable.(˜—¶Ä8ØŞ¢à.
-p
-java:S3398Æ"MMove this method into "InitalizeAndPopulateViewPager_BROADCASTERVIEWER_MODE".(¬®‘üÿÿÿÿ8ìêü¥à.
-h
-java:S1192á"QDefine a constant instead of duplicating this literal "BROADCASTER ID: " 3 times.(ªğŠ
-s	java:S117›"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ8ìêü¥à.
-T
-java:S2696û"6Make the enclosing method "static" or remove this set.(‚òÉœ8ìêü¥à.
-V	java:S106ö"9Replace this use of System.out or System.err by a logger.(ó†Ñï8ìêü¥à.
-Y
-java:S2696ÿ"6Make the enclosing method "static" or remove this set.(ş¸º¤úÿÿÿÿ8ìêü¥à.
-[
-java:S2589«"8Remove this expression which always evaluates to "false"(©Üà‚ıÿÿÿÿ8ìêü¥à.
-N
-java:S1172	"+Remove this unused method parameter "view".(ûÙ¥¢şÿÿÿÿ8ìêü¥à.
-s	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ñåËûÿÿÿÿ8ìêü¥à.
-R	java:S125Ğ"<This block of commented-out lines of code should be removed.(·­•‘
-V
-java:S1874Â"3Remove this use of "insertImage"; it is deprecated.(É´²£øÿÿÿÿ8ìêü¥à.
-¤
-java:S1186‰"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ç–Ÿ´ÿÿÿÿÿ8ìêü¥à.
-d
-java:S1854£"ARemove this useless assignment to local variable "currentObject".(ŠşÔşÿÿÿÿ8ìêü¥à.
-n	java:S117ü"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê¥ê8ìêü¥à.
-v
-java:S11048"`Make textMessagePositions a static final constant or non-public and provide accessors if needed.(ÓÔ€­
-x
-java:S1104]"VMake isoverload a static final constant or non-public and provide accessors if needed.(®›‚ùÿÿÿÿ8¤«½¤à.
-<
-java:S1659Q"!Declare "dir" on a separate line.(ş‡’´úÿÿÿÿ
-O	java:S106§"9Replace this use of System.out or System.err by a logger.(á©â½
-b
-java:S1854¥"DRemove this useless assignment to local variable "respectiveObject".(ˆÒ³ã8ìêü¥à.
-L
-java:S2696q"6Make the enclosing method "static" or remove this set.(ª·š
-^	java:S125õ"<This block of commented-out lines of code should be removed.(Ì»îƒúÿÿÿÿ8ìêü¥à.
-Y	java:S125ì"<This block of commented-out lines of code should be removed.(¾ı„ú8ìêü¥à.
-t
-java:S11049"YMake broadcasterID a static final constant or non-public and provide accessors if needed.(Ûš³²ûÿÿÿÿ
-q
-java:S1128"ORemove this unused import 'com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice'.(¬àÆšøÿÿÿÿ8´¡Â¤à.
-Y	java:S125×"<This block of commented-out lines of code should be removed.(ÔŞ®8ìêü¥à.
-p	java:S100À"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ïçøÿÿÿÿ8ìêü¥à.
-e
-java:S1192â"NDefine a constant instead of duplicating this literal "FILES COUNT: " 3 times.(ôá“·
-o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
+java:S1104"YMake broadcasterID a static final constant or non-public and provide accessors if needed.(Ûš³²ûÿÿÿÿ
+8
+java:S1659"$Declare "gothic" on a separate line.(³ØÉ
+Q	java:S106"9Replace this use of System.out or System.err by a logger.(îë“ïûÿÿÿÿ
+P
+java:S1854"5Remove this useless assignment to local variable "f".(˜—¶Ä8ØŞ¢à.
+Q
+java:S2696"6Make the enclosing method "static" or remove this set.(¨ÜºÆ8ôĞÁ¤à.
 u
-java:S1104:"_Make temp_localFilePaths a static final constant or non-public and provide accessors if needed.(ùä¥
-w
-java:S1104K"aMake MODE_ADD_TEXT_MESSAGE a static final constant or non-public and provide accessors if needed.(”¹˜¨
-[
-java:S2589Ã"8Remove this expression which always evaluates to "false"(©Üà‚ıÿÿÿÿ8ìêü¥à.
-@
-java:S1659?"*Declare "customFont_M" on a separate line.(³ØÉ
-O	java:S106à"9Replace this use of System.out or System.err by a logger.(ù®‚‚
-S
-java:S1854à"5Remove this useless assignment to local variable "f".(˜—¶Ä8ØŞ¢à.
-[	java:S106á"9Replace this use of System.out or System.err by a logger.(Øµü­ÿÿÿÿÿ8ØŞ¢à.
-¤
-java:S1186„"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(î¬ïùÿÿÿÿ8ìêü¥à.
-l	java:S116?"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
-S
-java:S1444G"8Make this "public static MODE_INTENT_PICKER" field final(Õ¬íùÿÿÿÿ
-s	java:S117¹"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø½Åøÿÿÿÿ8ìêü¥à.
-y
-java:S1104G"^Make MODE_INTENT_PICKER a static final constant or non-public and provide accessors if needed.(Õ¬íùÿÿÿÿ
+java:S1104"aMake MODE_ADD_TEXT_MESSAGE a static final constant or non-public and provide accessors if needed.(”¹˜¨
+m	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(âöÁßÿÿÿÿÿ8ìêü¥à.
+V	java:S125"<This block of commented-out lines of code should be removed.(ÂÙ™É8ìêü¥à.
+S	java:S106"9Replace this use of System.out or System.err by a logger.(ó†Ñï8ìêü¥à.
+O
+java:S1444";Make this "public static MODE_BROADCAST_VIEWER" field final(ß–Ğ³
+d
+java:S1104"PMake MODE a static final constant or non-public and provide accessors if needed.(‹œ›
+x
+java:S1104"XMake overloadSize a static final constant or non-public and provide accessors if needed.(ç¢­…ùÿÿÿÿ8öû¼¤à.
+e
+java:S1192"QDefine a constant instead of duplicating this literal "BROADCASTER ID: " 3 times.(ªğŠ
+p	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¸ø–ßûÿÿÿÿ8ìêü¥à.
+V
+java:S2696"6Make the enclosing method "static" or remove this set.(ş¸º¤úÿÿÿÿ8ìêü¥à.
+L	java:S106"9Replace this use of System.out or System.err by a logger.(ªğŠ
+V
+java:S2696"6Make the enclosing method "static" or remove this set.(ş¸º¤úÿÿÿÿ8¬‘¡¥à.
+s
+java:S1192"XDefine a constant instead of duplicating this literal "Unsupported File Format" 5 times.(ß²€¤8ìêü¥à.
+h
+java:S3398"MMove this method into "InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE".(‹ôÎ©8®§ã¡à.
+g	java:S116"TRename this field "NUM_PAGES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(á÷şİ
+s
+java:S1104"_Make temp_localFilePaths a static final constant or non-public and provide accessors if needed.(ùä¥
+i	java:S116"VRename this field "whatsApp_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÍÒĞÍ
+d	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ¿ö¾
+v
+java:S1104"VMake isoverload a static final constant or non-public and provide accessors if needed.(®›‚ùÿÿÿÿ8¤«½¤à.
+S	java:S106"9Replace this use of System.out or System.err by a logger.(Ú©Éã8ìêü¥à.
 p
-java:S3776­"RRefactor this method to reduce its Cognitive Complexity from 22 to the 15 allowed.(Ö²8ìêü¥à.
-O	java:S106Ö"9Replace this use of System.out or System.err by a logger.(ôá“·
+java:S1104"WMake add_caption a static final constant or non-public and provide accessors if needed.(ö£é¿ûÿÿÿÿ
+L	java:S106"9Replace this use of System.out or System.err by a logger.(ÔÓ«¼
+X
+java:S2589"8Remove this expression which always evaluates to "false"(©Üà‚ıÿÿÿÿ8ìêü¥à.
+e	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(‡„¡åüÿÿÿÿ
+L	java:S106"9Replace this use of System.out or System.err by a logger.(ù®‚‚
+b
+java:S1192"NDefine a constant instead of duplicating this literal "FILES COUNT: " 3 times.(ôá“·
+h	java:S116"PRename this field "FILES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÎöüüÿÿÿÿ
+u
+java:S1104"aMake MODE_BROADCAST_VIEWER a static final constant or non-public and provide accessors if needed.(ß–Ğ³
+l	java:S116"YRename this field "customFont_EXO" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
+t
+java:S1104"`Make textMessagePositions a static final constant or non-public and provide accessors if needed.(ÓÔ€­
+s	java:S116"[Rename this field "view_pager_count" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öêìúÿÿÿÿ
+X	java:S106"9Replace this use of System.out or System.err by a logger.(Øµü­ÿÿÿÿÿ8ØŞ¢à.
+B
+java:S3398""Move this method into "SaveFiles".(­¢ ©üÿÿÿÿ8ìêü¥à.
+>
+java:S1659"*Declare "customFont_L" on a separate line.(³ØÉ
+S	java:S106"9Replace this use of System.out or System.err by a logger.(©¼İò8ìêü¥à.
+[	java:S125"<This block of commented-out lines of code should be removed.(¥×í„şÿÿÿÿ8ìêü¥à.
+[
+java:S1854"@Remove this useless assignment to local variable "singleObject".(Å‡¸­8ìêü¥à.
+o
+java:S1128"ORemove this unused import 'com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice'.(¬àÆšøÿÿÿÿ8´¡Â¤à.
+U	java:S125"<This block of commented-out lines of code should be removed.(Ìï(8ìêü¥à.
+[	java:S125"<This block of commented-out lines of code should be removed.(ÀñÍşÿÿÿÿ8ìêü¥à.
+m	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ïçøÿÿÿÿ8ìêü¥à.
+X
+java:S1197"8Move the array designator from the variable to the type.(ãã‚Áûÿÿÿÿ8ìêü¥à.
+X	java:S106"9Replace this use of System.out or System.err by a logger.(ÔÚâ¸ıÿÿÿÿ8ìêü¥à.
+[	java:S125"<This block of commented-out lines of code should be removed.(Àµ®ãüÿÿÿÿ8ìêü¥à.
+Z
+java:S1117":Rename "intent" which hides the field declared at line 87.(¬ŸÈÛùÿÿÿÿ8ìêü¥à.
+_
+java:S1854"DRemove this useless assignment to local variable "respectiveObject".(ˆÒ³ã8ìêü¥à.
+>
+java:S1444"*Make this "public static MODE" field final(‹œ›
+p	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ8ìêü¥à.
+O	java:S125"<This block of commented-out lines of code should be removed.(œı›É
+S	java:S106"9Replace this use of System.out or System.err by a logger.(İàÇâ8ÌÅû¥à.
+X	java:S106"9Replace this use of System.out or System.err by a logger.(•«‡˜øÿÿÿÿ8ìêü¥à.
+k
+java:S1104"WMake currentPage a static final constant or non-public and provide accessors if needed.(ãğ¡ï
+L	java:S106"9Replace this use of System.out or System.err by a logger.(ôá“·
+S	java:S106"9Replace this use of System.out or System.err by a logger.(Ğ­–µ8ìêü¥à.
+L	java:S106"9Replace this use of System.out or System.err by a logger.(ªğŠ
+h
+java:S3398"MMove this method into "InitalizeAndPopulateViewPager_BROADCASTERPICKER_MODE".(Œûäñ8ìêü¥à.
+U
+java:S1141"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8ìêü¥à.
+v
+java:S3008"]Rename this field "MODE_INTENT_PICKER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Õ¬íùÿÿÿÿ
+T	java:S125"<This block of commented-out lines of code should be removed.(¤·³ÿÿÿÿÿ
+X	java:S106"9Replace this use of System.out or System.err by a logger.(ÁÊÕŒüÿÿÿÿ8ìêü¥à.
+A
+java:S1075"&Remove this hard-coded path-delimiter.(Ä³Ìš8ìêü¥à.
+J
+java:S2696"6Make the enclosing method "static" or remove this set.(ª·š
+Q	java:S106"9Replace this use of System.out or System.err by a logger.(ŠÈî–úÿÿÿÿ
+[	java:S125"<This block of commented-out lines of code should be removed.(÷™í×ÿÿÿÿÿ8ìêü¥à.
+Q
+java:S1444"8Make this "public static MODE_INTENT_PICKER" field final(Õ¬íùÿÿÿÿ
+V	java:S125"<This block of commented-out lines of code should be removed.(ï±ÙÉ8ìêü¥à.
+\
+java:S1192"HDefine a constant instead of duplicating this literal "caption" 5 times.(ŸÂÕà
+¡
+java:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ç–Ÿ´ÿÿÿÿÿ8ìêü¥à.
+Q	java:S106"9Replace this use of System.out or System.err by a logger.(ƒ«ŠËÿÿÿÿÿ
+P
+java:S1444"0Make this "public static isoverload" field final(®›‚ùÿÿÿÿ8¤«½¤à.
+c
+java:S3008"ORename this field "MODE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹œ›
+:
+java:S1659"!Declare "dir" on a separate line.(ş‡’´úÿÿÿÿ
+5
+java:S1116"Remove this empty statement.(Åñ­õşÿÿÿÿ
+h	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Äó8ìêü¥à.
+h	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡úÃİ8ìêü¥à.
+m
+java:S3398"MMove this method into "InitalizeAndPopulateViewPager_BROADCASTERVIEWER_MODE".(¬®‘üÿÿÿÿ8ìêü¥à.
+O
+java:S1444";Make this "public static MODE_ADD_TEXT_MESSAGE" field final(”¹˜¨
+a
+java:S1854"ARemove this useless assignment to local variable "currentObject".(ŠşÔşÿÿÿÿ8ìêü¥à.
+L	java:S106"9Replace this use of System.out or System.err by a logger.(á©â½
+[	java:S125"<This block of commented-out lines of code should be removed.(–“Åıÿÿÿÿ8ìêü¥à.
+m	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
+O
+java:S1066"/Merge this if statement with the enclosing one.(ÍĞÂåúÿÿÿÿ8ìêü¥à.
+t
+java:S3008"`Rename this field "MODE_ADD_TEXT_MESSAGE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”¹˜¨
+V	java:S125"<This block of commented-out lines of code should be removed.(¾ı„ú8ìêü¥à.
+T	java:S125"<This block of commented-out lines of code should be removed.(İâˆùÿÿÿÿ
+X
+java:S2589"8Remove this expression which always evaluates to "false"(©Üà‚ıÿÿÿÿ8ìêü¥à.
+V	java:S125"<This block of commented-out lines of code should be removed.(‰¤â¬8ìêü¥à.
+_
+java:S2259"DA "NullPointerException" could be thrown; "cursor" is nullable here.(®¶ëü8ìêü¥à.
+q	java:S116"YRename this field "add_shareFiles" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öêìúÿÿÿÿ
+X	java:S106"9Replace this use of System.out or System.err by a logger.(ŠÈî–úÿÿÿÿ8ìêü¥à.
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ¿ö¾8ìêü¥à.
+p	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø½Åøÿÿÿÿ8ìêü¥à.
+@
+java:S1659",Declare "customFont_EXO" on a separate line.(³ØÉ
+q	java:S116"^Rename this field "temp_localFilePaths" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùä¥
+j	java:S116"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
+_	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(š¶Ä0
+L	java:S106"9Replace this use of System.out or System.err by a logger.(ôá“·
+_	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ãõ›
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(´éÄ©8ìêü¥à.
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ö²8ìêü¥à.
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷ëö8ìêü¥à.
+G
+java:S1659".Declare "view_pager_count" on a separate line.(öêìúÿÿÿÿ
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê¥ê8ìêü¥à.
+p	java:S116"XRename this field "progress_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï¡İ—ùÿÿÿÿ
+T	java:S125"<This block of commented-out lines of code should be removed.(¶ùÇüÿÿÿÿÿ
+X	java:S106"9Replace this use of System.out or System.err by a logger.(åÆ‚ÿüÿÿÿÿ8ìêü¥à.
+m	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ñåËûÿÿÿÿ8ìêü¥à.
+t
+java:S3008"`Rename this field "MODE_BROADCAST_VIEWER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß–Ğ³
+r
+java:S3776"RRefactor this method to reduce its Cognitive Complexity from 38 to the 15 allowed.(‰ ¡ùÿÿÿÿ8ìêü¥à.
+A
+java:S1481"&Remove this unused "f" local variable.(˜—¶Ä8ØŞ¢à.
+e	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ßµùÿÿÿÿ
+X
+java:S2589"8Remove this expression which always evaluates to "false"(©Üà‚ıÿÿÿÿ8ìêü¥à.
+m
+java:S1104"ZMake BROADCASTER_ID a static final constant or non-public and provide accessors if needed.(ÚêÆ5
+>
+java:S1659"*Declare "customFont_M" on a separate line.(³ØÉ
+w
+java:S1104"^Make MODE_INTENT_PICKER a static final constant or non-public and provide accessors if needed.(Õ¬íùÿÿÿÿ
+¡
+java:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(î¬ïùÿÿÿÿ8ìêü¥à.
+h	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œûäñ8ìêü¥à.
+Q
+java:S2696"6Make the enclosing method "static" or remove this set.(‚òÉœ8ìêü¥à.
+X	java:S106"9Replace this use of System.out or System.err by a logger.(ÁÊÕŒüÿÿÿÿ8ìêü¥à.
+_
+java:S1854"DRemove this useless assignment to local variable "respectiveObject".(ˆÒ³ã8ìêü¥à.
+p	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ñåËûÿÿÿÿ8ìêü¥à.
+t	java:S116"bRename this field "bottom_fragment_caption" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ç¹ğ
+m
+java:S3776"RRefactor this method to reduce its Cognitive Complexity from 22 to the 15 allowed.(Ö²8ìêü¥à.
+V	java:S125"<This block of commented-out lines of code should be removed.( Œ­Ø8ìêü¥à.
+Q	java:S106"9Replace this use of System.out or System.err by a logger.(¥¯Ğíıÿÿÿÿ
+L	java:S106"9Replace this use of System.out or System.err by a logger.(ªğŠ
+_
+java:S1854"DRemove this useless assignment to local variable "respectiveObject".(ˆÒ³ã8ìêü¥à.
+L	java:S106"9Replace this use of System.out or System.err by a logger.(ôá“·
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê¥ê8ìêü¥à.
+F
+java:S1172"+Remove this unused method parameter "view".(©Ò“¶8ìêü¥à.
+“
+java:S1319"The type of the "textMessagePositions" object should be an interface such as "List" rather than the implementation "ArrayList".(ÓÔ€­
+j	java:S116"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
+n	java:S116"VRename this field "add_caption" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ö£é¿ûÿÿÿÿ
+V	java:S125"<This block of commented-out lines of code should be removed.(ÔŞ®8ìêü¥à.
+O	java:S125"<This block of commented-out lines of code should be removed.(½‘Ñ³
+j	java:S116"WRename this field "customFont_L" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
+[	java:S125"<This block of commented-out lines of code should be removed.(Ì»îƒúÿÿÿÿ8ìêü¥à.
+O	java:S125"<This block of commented-out lines of code should be removed.(€¯Ë

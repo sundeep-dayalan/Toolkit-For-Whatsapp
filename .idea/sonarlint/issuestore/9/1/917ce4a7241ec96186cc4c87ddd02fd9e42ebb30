@@ -1,0 +1,20 @@
+
+k
+java:S2095"RUse try-with-resources or close this "BufferedOutputStream" in a "finally" clause.(Ì¡Ñûÿÿÿÿ
+Y	java:S112"FDefine and throw a dedicated exception instead of using a generic one.(„„‡
+m	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
+X
+java:S2259"DA "NullPointerException" could be thrown; "cursor" is nullable here.(®¶ëü
+L
+java:S1128"8Remove this unused import 'android.provider.MediaStore'.(ãçšş
+L
+java:S1128"3Remove this unused import 'android.os.Environment'.(É¿‹Ãûÿÿÿÿ
+F
+java:S1128"-Remove this unused import 'android.os.Build'.(ãÇ¤Úıÿÿÿÿ
+S
+java:S1128"?Remove this unused import 'android.provider.DocumentsContract'.(åŒÒ
+Q
+java:S1128"8Remove this unused import 'android.content.ContentUris'.(Å¹ä­ùÿÿÿÿ
+c
+java:S2674"JCheck the return value of the "read" call to see how many bytes were read.(À»Ûëşÿÿÿÿ
+Q	java:S106"9Replace this use of System.out or System.err by a logger.(Àƒö‹úÿÿÿÿ

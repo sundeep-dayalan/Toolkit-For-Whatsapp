@@ -2,11 +2,15 @@ package com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.utils;
 
 import android.content.Context;
 import android.net.Uri.Builder;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.StrictMode;
 import android.util.Log;
 
+import com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Insta_Downloader;
 import com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.models.StoryModel;
 import com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.models.UserObject;
+import com.cradoapps.toolkit_for_whatsapp.Utils.App;
 import com.cradoapps.whatsapp_toolkit.BuildConfig;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
@@ -28,6 +32,7 @@ import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.GZIPInputStream;
@@ -209,6 +214,8 @@ public class InstaUtils {
             result = buildResultString(httpURLConnection);
         } catch (Exception e4) {
             CrashReport.convertAndWriteExceptionToCrashReport(e4, context);
+
+
             e4.printStackTrace();
         }
 

@@ -1,0 +1,21 @@
+
+H
+java:S1066"/Merge this if statement with the enclosing one.(¤‡àéþÿÿÿÿ
+`	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ß®€
+;
+java:S1659""Declare "deny" on a separate line.(ú¿ýÿÿÿÿ
+D
+java:S1659"+Declare "floating_desc" on a separate line.(üÑÙþÿÿÿÿ
+p	java:S116"]Rename this field "storage_permission" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê‘½ü
+	java:S116"gRename this field "display_over_apps_permission" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ë…†ûÿÿÿÿ
+n	java:S116"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Òœ¶þÿÿÿÿ
+e	java:S116"SRename this field "gothic_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‘“ª%
+q	java:S116"YRename this field "autoStart_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(üÑÙþÿÿÿÿ
+p	java:S116"XRename this field "floating_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(üÑÙþÿÿÿÿ
+>
+java:S1172"+Remove this unused method parameter "view".(‹‰†.
+?
+java:S1172"+Remove this unused method parameter "view".(˜†š³
+O	java:S125"<This block of commented-out lines of code should be removed.(Èâ¶¿
+?
+java:S1172"+Remove this unused method parameter "view".(Ñ¤ŒÞ
