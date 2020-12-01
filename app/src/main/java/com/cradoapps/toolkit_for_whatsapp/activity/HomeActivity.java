@@ -151,27 +151,37 @@ public class HomeActivity extends AppCompatActivity
         customFont_L = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
 
-        updateLayoutReferences();
-        
-        checkWhatsAppFilesAvailablility();
+        try {
+            updateLayoutReferences();
 
-        System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
+            checkWhatsAppFilesAvailablility();
 
-        StartHomeActivitiy startHomeActivitiy = new StartHomeActivitiy();
-        startHomeActivitiy.execute();
+            System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
+
+            StartHomeActivitiy startHomeActivitiy = new StartHomeActivitiy();
+            startHomeActivitiy.execute();
+        } catch (Exception exception) {
+            exception.printStackTrace();
+            CrashReport.convertAndWriteExceptionToCrashReport(exception,this);
+        }
 
 
     }//ON CREATE
 
     private void checkWhatsAppFilesAvailablility() {
 
-        if(new File(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA).exists()){
-            mediaFilesLayout.setVisibility(View.VISIBLE);
-            memoryManagerLayout.setVisibility(View.VISIBLE);
-        }
-        else{
-            mediaFilesLayout.setVisibility(View.GONE);
-            memoryManagerLayout.setVisibility(View.GONE);
+        try {
+            if(new File(Environment.getExternalStorageDirectory().toString()+WHATSAPP_MEDIA).exists()){
+                mediaFilesLayout.setVisibility(View.VISIBLE);
+                memoryManagerLayout.setVisibility(View.VISIBLE);
+            }
+            else{
+                mediaFilesLayout.setVisibility(View.GONE);
+                memoryManagerLayout.setVisibility(View.GONE);
+            }
+        } catch (Exception exception) {
+            exception.printStackTrace();
+            CrashReport.convertAndWriteExceptionToCrashReport(exception,this);
         }
 
 
@@ -203,6 +213,7 @@ public class HomeActivity extends AppCompatActivity
 
             } catch (Exception exception) {
                 exception.printStackTrace();
+                CrashReport.convertAndWriteExceptionToCrashReport(exception,getApplicationContext());
             }
 
 
