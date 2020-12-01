@@ -29,7 +29,7 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
     String className_erroroccured;
     Typeface customFont;
     TextView header_text;
-    ImageView head_image;
+    ImageView head_image;  //24  27 Lynden Charge hours in MSPS
 
 
     @Override

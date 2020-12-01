@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Crado-Official.iml" filepath="$PROJECT_DIR$/.idea/modules/Crado-Official.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/Crado-Official.iml" filepath="$PROJECT_DIR$/.idea/Crado-Official.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Crado-Official.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Crado-Official.app.iml" />
     </modules>
   </component>

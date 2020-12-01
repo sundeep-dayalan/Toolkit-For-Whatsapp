@@ -1,0 +1,19 @@
+Index: .idea/modules.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- .idea/modules.xml	(revision 081e152f16f58e479d32927c70a72bd0af6df8fd)
++++ .idea/modules.xml	(revision 081e152f16f58e479d32927c70a72bd0af6df8fd)
+@@ -1,9 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="ProjectModuleManager">
+-    <modules>
+-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Crado-Official-work_copy.iml" filepath="$PROJECT_DIR$/.idea/modules/Crado-Official-work_copy.iml" />
+-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Crado-Official-work_copy.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Crado-Official-work_copy.app.iml" />
+-    </modules>
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git app/release/output-metadata.json app/release/output-metadata.json
