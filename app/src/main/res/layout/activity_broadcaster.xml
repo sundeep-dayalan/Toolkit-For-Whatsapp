@@ -383,7 +383,6 @@
                         android:id="@+id/category_Dropdown"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:smsp_errorText="Example: Business, Social marketing"
                         app:smsp_errorTextAlignment="align_left"
                         app:smsp_floatingLabelColor="#B7BDBF"
                         app:smsp_floatingLabelText="Category"

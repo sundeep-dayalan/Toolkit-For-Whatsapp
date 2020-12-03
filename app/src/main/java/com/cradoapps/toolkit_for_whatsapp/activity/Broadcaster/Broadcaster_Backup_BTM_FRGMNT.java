@@ -34,6 +34,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.SignInButton;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -56,6 +57,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     static RelativeLayout upToDate_Layout;
     String BACKUP_STATUS;
     static ProgressBar progressBarLayout;
+    static SignInButton sign_in_button;
 
     boolean isBackupNowClicked = false;
 
@@ -76,6 +78,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
     Uri AccountProfileURI;
 
     static TextView drivePath;
+
+    static RelativeLayout drivePathLayot;
 
 
     public Broadcaster_Backup_BTM_FRGMNT() {
@@ -123,6 +127,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                     TranslateAnimation headAnim = new TranslateAnimation(0, 0, 50, 0);
                     headAnim.setDuration(100);
                     head.setAnimation(headAnim);
+                    drivePathLayot.setVisibility(View.VISIBLE);
                 } else {
                     openAccount.setBackgroundResource(R.drawable.up_arrow);
                     isAccountDetailsOpened = true;
@@ -136,6 +141,20 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                     TranslateAnimation emailAnim = new TranslateAnimation(0, 0, -50, 0);
                     emailAnim.setDuration(200);
                     accountEmail.setAnimation(emailAnim);
+
+                    drivePathLayot.setVisibility(View.GONE);
+                }
+            }
+        });
+
+        sign_in_button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (isConnected()) {
+                    requestSignIn();
+                } else {
+                    Toast.makeText(getContext(), "No Internet Connectivity", Toast.LENGTH_SHORT).show();
+                    dismiss();
                 }
             }
         });
@@ -149,6 +168,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
                 accountInfo.setVisibility(View.GONE);
                 backupControl.setVisibility(View.VISIBLE);
                 setSigninRequired_State();
+                drivePathLayot.setVisibility(View.VISIBLE);
 
             }
         });
@@ -244,6 +264,9 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         drivePath = v.findViewById(R.id.drivePath);
         drivePath.setVisibility(View.GONE);
 
+        sign_in_button=v.findViewById(R.id.sign_in_button);
+        drivePathLayot=v.findViewById(R.id.drivePathLayot);
+
         setDrivePath();
     }
 
@@ -312,6 +335,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         upToDate_Layout.setVisibility(View.GONE);
         backup_btn.setVisibility(View.VISIBLE);
         backup_btn.setText("Cancel");
+        sign_in_button.setVisibility(View.GONE);
         status_logo.setBackgroundResource(R.drawable.yettobackup_drive);
         backupStatus.setText(getResources().getString(R.string.backup_note_inProgess));
         backupStatus.setTextColor(Color.parseColor("#228B22"));
@@ -363,6 +387,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
 
         upToDate_Layout.setVisibility(View.VISIBLE);
         backup_btn.setVisibility(View.GONE);
+        sign_in_button.setVisibility(View.GONE);
         status_logo.setBackgroundResource(R.drawable.uptodate_drive);
         backupStatus.setText("Files are safe");
         backupStatus.setTextColor(Color.parseColor("#228B22"));
@@ -379,6 +404,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         upToDate_Layout.setVisibility(View.GONE);
         backup_btn.setVisibility(View.VISIBLE);
         backup_btn.setText("Resume backup");
+        sign_in_button.setVisibility(View.GONE);
         status_logo.setBackgroundResource(R.drawable.yettobackup_drive);
         backupStatus.setText("Action required!");
         backupStatus.setTextColor(Color.parseColor("#FF0000"));
@@ -395,6 +421,7 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         upToDate_Layout.setVisibility(View.GONE);
         backup_btn.setVisibility(View.VISIBLE);
         backup_btn.setText("Back up now");
+        sign_in_button.setVisibility(View.GONE);
         status_logo.setBackgroundResource(R.drawable.yettobackup_drive);
         backupStatus.setText(getResources().getString(R.string.backup_note_negative));
         backupStatus.setTextColor(Color.parseColor("#FF0000"));
@@ -409,8 +436,9 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         progressBarLayout.setVisibility(View.GONE);
 
         upToDate_Layout.setVisibility(View.GONE);
-        backup_btn.setVisibility(View.VISIBLE);
+        backup_btn.setVisibility(View.GONE);
         backup_btn.setText("Sign in");
+        sign_in_button.setVisibility(View.VISIBLE);
         status_logo.setBackgroundResource(R.drawable.yettobackup_drive);
         backupStatus.setText(getResources().getString(R.string.signin_note_negative));
         backupStatus.setTextColor(Color.parseColor("#FF0000"));

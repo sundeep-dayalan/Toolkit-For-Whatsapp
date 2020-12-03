@@ -656,7 +656,7 @@
     <string name="AutostartNotSupported"><h1 style="text-align:center;">Handset not supported</h1>\n\n
         Try enabling Autostart, Notification permission and disabling battery saver in Settings</string>
 
-    <string name="backup_head">Backup your files \nto Google drive</string>
+    <string name="backup_head">Backup your files \nto Google Drive</string>
 
     <string name="backup_note_inProgess">Backup in progress..</string>
 
@@ -665,7 +665,12 @@
     <string name="signin_note_negative">Signin required!</string>
 
 
-    <string name="noteForGoogleDrive_general">\u26A0 <u>Note:</u> During broadcaster backup, only media files will be backup-ed and stored in Google drive. Captions and text messages can\'t be backup-ed. Files are safe in cloud storage and rely on Google security.</string>
+    <string name="noteForGoogleDrive_general">\u26A0 <u>Note:</u> During broadcaster backup,
+        only media files will be backup-ed and stored in Google drive. Captions and text messages
+        can\'t be backup-ed. Files are safe in cloud storage and rely on Google security.
+        <u><a href="https://www.cradoapps.com/privacy-policy">Privacy policy</a></u></string>
+
+
     <string name="quick_access_desc">Add your WhatsApp contacts and groups to share broadcast content in just a click. Organize them using folders.</string>
     <string name="new_folder"><b>+</b> New folder</string>
     <string name="autostart_permission_service_desc">Allow app to run in background</string>
@@ -762,11 +767,11 @@
 
     <!--    Admob-->
     <!--    Test ads-->
-<!--    <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>-->
+    <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>
 
 
     <!--    Main ads-->
-        <string name="bannerAdsAppId">ca-app-pub-5112592627022142~2465498199</string>
+<!--        <string name="bannerAdsAppId">ca-app-pub-5112592627022142~2465498199</string>-->
     <!--    Admob-->
 
     <string name="enableAutostartPermissionDesc">Scroll and search for
@@ -835,6 +840,10 @@
         Designed and developed by Crado\n
         %3$s
         </string>
+
+    <string name="whatsappNotFound">It seems like you haven\'t installed the WhatsApp application.
+        Try again after installing or updating to latest version of WhatsApp</string>
+    <string name="signoutInfo_Backup">By signing out, the app will delete your account information collected during sign-in but not limited to the Google user data, app will also revoke access to your Google Drive files.</string>
 
 
 </resources>

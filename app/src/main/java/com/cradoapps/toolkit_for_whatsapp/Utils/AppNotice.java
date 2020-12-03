@@ -32,10 +32,13 @@ import org.json.JSONException;
 
 import java.util.List;
 
+import me.grantland.widget.AutofitTextView;
+
 public class AppNotice {
 
     Typeface customFont, customFont_B, customFont_M, customFont_R;
-    TextView image_card, head, message, ok_btn, cancel_btn;
+    TextView image_card,  message, ok_btn, cancel_btn;
+    AutofitTextView head;
     RelativeLayout rootLayout;
     Dialog dialog;
     boolean isCancelable = true;
@@ -540,6 +543,31 @@ public class AppNotice {
         this.message.setVisibility(View.VISIBLE);
         String info= context.getString(R.string.noWhatsAppFiles, folderName);
         this.message.setText(Html.fromHtml(info));
+        dialog.show();
+
+        cancel_btn.setVisibility(View.GONE);
+
+
+        ok_btn.setVisibility(View.GONE);
+        ok_btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.dismiss();
+
+
+            }
+        });
+
+    }
+
+    public void showErrorMessage(String title, String info) {
+
+        image_card.setVisibility(View.VISIBLE);
+        image_card.setBackgroundResource(R.drawable.swipte_to_delete_warning_icon);
+        head.setVisibility(View.VISIBLE);
+        head.setText(title);
+        this.message.setVisibility(View.VISIBLE);
+        this.message.setText(info);
         dialog.show();
 
         cancel_btn.setVisibility(View.GONE);

@@ -29,44 +29,49 @@ public class FilesData {
         File[] files;
         File parentDir = new File(Environment.getExternalStorageDirectory().toString() + WHATSAPP_STATUSES_LOCATION);
 
-        if (!parentDir.exists())
-            parentDir.mkdirs();
+//        if (!parentDir.exists())
+//            parentDir.mkdirs();
 
 
-        files = parentDir.listFiles();
+        if(parentDir.exists()){
+            files = parentDir.listFiles();
 
-        //new
-        Arrays.sort(files, new Comparator() {
-            public int compare(Object o1, Object o2) {
+            //new
+            Arrays.sort(files, new Comparator() {
+                public int compare(Object o1, Object o2) {
 
-                if (((File) o1).lastModified() > ((File) o2).lastModified()) {
-                    return -1;
-                } else if (((File) o1).lastModified() < ((File) o2).lastModified()) {
-                    return +1;
-                } else {
-                    return 0;
+                    if (((File) o1).lastModified() > ((File) o2).lastModified()) {
+                        return -1;
+                    } else if (((File) o1).lastModified() < ((File) o2).lastModified()) {
+                        return +1;
+                    } else {
+                        return 0;
+                    }
                 }
-            }
-        });
-        //new
+            });
+            //new
 
-        if (files != null) {
-            for (File file : files) {
+            if (files != null) {
+                for (File file : files) {
 
-                if (file.getName().endsWith(".jpg")) {
-                    if (!whatsAppFilesImages.contains(file))
-                        whatsAppFilesImages.add(file);
-                } else if (file.getName().endsWith(".gif") ||
-                        file.getName().endsWith(".mp4")) {
+                    if (file.getName().endsWith(".jpg")) {
+                        if (!whatsAppFilesImages.contains(file))
+                            whatsAppFilesImages.add(file);
+                    } else if (file.getName().endsWith(".gif") ||
+                            file.getName().endsWith(".mp4")) {
 
-                    if (!whatsAppFilesVideos.contains(file))
-                        whatsAppFilesVideos.add(file);
+                        if (!whatsAppFilesVideos.contains(file))
+                            whatsAppFilesVideos.add(file);
 
+                    }
                 }
-            }
 
+
+            }
 
         }
+
+
 
 
     }

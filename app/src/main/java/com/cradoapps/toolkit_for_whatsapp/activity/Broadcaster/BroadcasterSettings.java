@@ -35,6 +35,7 @@ import androidx.core.content.FileProvider;
 import com.balysv.materialripple.MaterialRippleLayout;
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
+import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.toolkit_for_whatsapp.Widgets.Instructor_Floating_Service;
 import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
@@ -1419,8 +1420,10 @@ public class BroadcasterSettings extends AppCompatActivity {
         try {
             startActivityForResult(intent, activitycode);
         } catch (Exception e) {
+            e.printStackTrace();
+            new AppNotice(this).showErrorMessage("WhatsApp not found", getApplicationContext().getString(R.string.whatsappNotFound));
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-            Toast.makeText(BroadcasterSettings.this, "Error", Toast.LENGTH_SHORT).show();  //no activity found to handle this intent means whatsapp is not installed
+            //Toast.makeText(BroadcasterSettings.this, "Error", Toast.LENGTH_SHORT).show();  //no activity found to handle this intent means whatsapp is not installed
         }
     }
 
