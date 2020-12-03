@@ -86,28 +86,32 @@ public class FilesData {
         File[] files;
         File parentDir = new File(SAVED_FILES_LOCATION);
 
-        if (!parentDir.exists())
-            parentDir.mkdirs();
+//        if (!parentDir.exists())
+//            parentDir.mkdirs();
 
+        if (parentDir.exists()){
 
-        files = parentDir.listFiles();
-        if (files != null) {
-            for (File file : files) {
+            files = parentDir.listFiles();
+            if (files != null) {
+                for (File file : files) {
 
-                if (file.getName().endsWith(".jpg")) {
-                    if (!savedFilesImages.contains(file))
-                        savedFilesImages.add(file);
-                } else if (file.getName().endsWith(".gif") ||
-                        file.getName().endsWith(".mp4")) {
+                    if (file.getName().endsWith(".jpg")) {
+                        if (!savedFilesImages.contains(file))
+                            savedFilesImages.add(file);
+                    } else if (file.getName().endsWith(".gif") ||
+                            file.getName().endsWith(".mp4")) {
 
-                    if (!savedFilesVideos.contains(file))
-                        savedFilesVideos.add(file);
+                        if (!savedFilesVideos.contains(file))
+                            savedFilesVideos.add(file);
 
+                    }
                 }
+
+
             }
 
-
         }
+
 
 
     }

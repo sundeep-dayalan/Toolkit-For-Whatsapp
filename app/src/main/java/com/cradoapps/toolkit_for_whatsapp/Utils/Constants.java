@@ -10,8 +10,8 @@ public class Constants {
     public final static String COMPANY_INSTAGRAM_USERNAME = "cradoapps";
     public final static String COMPANY_TWITTER_USERNAME = "Cradoapps";
 
-    public static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
-    //public static final String WHATSAPP_STATUSES_LOCATION = "/Testcopy/Media/.Statuses";
+    //public static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
+    public static final String WHATSAPP_STATUSES_LOCATION = "/Testcopy/Media/.Statuses";
 
     public final static String COMPANY_ROOT_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/";
     public final static String COMPANY_TEMP_DIRECTORY_FOLDER_NAME = ".temp/";

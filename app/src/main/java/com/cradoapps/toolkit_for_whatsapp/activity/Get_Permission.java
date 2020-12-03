@@ -120,6 +120,7 @@ public class Get_Permission extends AppCompatActivity {
         ClickEffectBouncer.animate(getApplicationContext(),view);
         view.setClickable(false);
         view.setEnabled(false);
+         view.setVisibility(View.GONE);
         Intent intent = new Intent(Get_Permission.this, HomeActivity.class);
 //                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 //                    ActivityOptionsCompat options = ActivityOptionsCompat.

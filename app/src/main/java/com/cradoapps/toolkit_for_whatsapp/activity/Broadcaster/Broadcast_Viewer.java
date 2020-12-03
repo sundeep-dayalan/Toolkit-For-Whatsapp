@@ -686,7 +686,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
             } else {
 
-                add_caption.setText("View caption");
+                add_caption.setText("Click to View caption");
             }
 
             if (isTextMessageAdderMode()) {
@@ -697,7 +697,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
                 } else {
 
-                    add_caption.setText("View message");
+                    add_caption.setText("Click to edit message");
                 }
             }
 
@@ -710,7 +710,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
                     } else {
 
-                        add_caption.setText("View message");
+                        add_caption.setText("Click to edit message");
                     }
                 }
             }
