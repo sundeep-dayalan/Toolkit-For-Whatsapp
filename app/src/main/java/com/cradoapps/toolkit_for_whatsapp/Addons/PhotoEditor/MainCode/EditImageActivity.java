@@ -121,8 +121,9 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     Uri intent_uri;
     String IDENTIFIER = "IDENTIFIER";
     String identifier_data;
-    TextView imgUndo;
-    TextView imgRedo, imgCrop;
+    RelativeLayout imgUndo;
+    RelativeLayout imgRedo;
+    RelativeLayout cropImageLayout;
 
     TextView save_button;
 
@@ -164,6 +165,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
     Uri mSaveImageUri;
 
     Bitmap compressedImageBitmap;
+    Bitmap compressedRootImageBitmap;
 
 
     @SuppressLint("CutPasteId")
@@ -214,7 +216,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         camera_avi.hide();
         gallery_avi.hide();
 
-        imgCrop = findViewById(R.id.imgCrop);
+        cropImageLayout = findViewById(R.id.cropImageLayout);
 
 
         if (intent_uri != null) {
@@ -268,11 +270,11 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
         if (isEditingForSticker) {
             stickerOutlineCustomizer.setVisibility(View.VISIBLE);
-            imgCrop.setVisibility(View.GONE);
+            cropImageLayout.setVisibility(View.GONE);
 
         } else {
             stickerOutlineCustomizer.setVisibility(View.GONE);
-            imgCrop.setVisibility(View.VISIBLE);
+            cropImageLayout.setVisibility(View.VISIBLE);
         }
 
         seekBarListeners();
@@ -764,7 +766,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
         // cropView.setImage(compressedImageBitmap);
 //        mPhotoEditorView.getSource().setImageBitmap(bm);
-        cropView.setImageUri(getImageUri(getApplicationContext(), compressedImageBitmap));
+        cropView.setImageUri(getImageUri(getApplicationContext(), compressedRootImageBitmap));
 //        ImageView sampleImage=(ImageView) findViewById(R.id.sampleImage);
 //        sampleImage.setImageBitmap(bm);
 
@@ -1092,6 +1094,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                     Bitmap photo = (Bitmap) data.getExtras().get("data");
                     compressedImageBitmap = photo;
                     mPhotoEditorView.getSource().setImageBitmap(photo);
+                    compressedRootImageBitmap=compressedImageBitmap;
                     break;
                 case PICK_REQUEST:
                     try {
@@ -1339,6 +1342,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 addingImageLayer = false;
             } else {
                 mPhotoEditorView.getSource().setImageBitmap(compressedBitmap);
+                compressedRootImageBitmap=compressedImageBitmap;
             }
 
 
@@ -1790,7 +1794,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
     public void closeFilters(View view) {
 
-        ClickEffectBouncer.animate(getApplicationContext(),view);
+        //ClickEffectBouncer.animate(getApplicationContext(),view);
 
         if (mIsFilterVisible) {
             showFilter(false);

@@ -52,6 +52,65 @@
             android:layout_centerVertical="true"
             android:layout_centerHorizontal="true"
             />
+
+        <LinearLayout
+            android:id="@+id/undoRedoLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentTop="true"
+            android:layout_margin="10dp"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:id="@+id/imgUndo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/undo_redo_layout_bg">
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/pe_undo"
+                    />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/imgRedo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/undo_redo_layout_bg">
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/pe_redo"
+                    />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:onClick="clearAll"
+                android:background="@drawable/undo_redo_layout_bg">
+
+                <TextView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/pe_clear_all"
+                    />
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
     </RelativeLayout>
 
 
@@ -129,50 +188,110 @@
             android:textColor="@android:color/white"
             >
 
-            <TextView
-                android:id="@+id/imgUndo"
-                android:layout_width="30dp"
+<!--            <TextView-->
+<!--                android:visibility="gone"-->
+<!--                android:id="@+id/imgUndo"-->
+<!--                android:layout_width="30dp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:padding="8dp"-->
+<!--                android:background="@drawable/pe_undo"/>-->
+
+
+<!--            <TextView-->
+<!--                android:visibility="gone"-->
+<!--                android:id="@+id/imgRedo"-->
+<!--                android:layout_width="30dp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:padding="8dp"-->
+<!--                android:layout_marginStart="10dp"-->
+<!--                android:background="@drawable/pe_redo" />-->
+
+
+<!--            <TextView-->
+
+<!--                android:onClick="clearAll"-->
+<!--                android:layout_width="30dp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:padding="8dp"-->
+<!--                android:layout_marginStart="10dp"-->
+<!--                android:background="@drawable/pe_clear_all" />-->
+
+
+            <RelativeLayout
+                android:id="@+id/cropImageLayout"
+                android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:padding="8dp"
-                android:background="@drawable/pe_undo"/>
-
-
-            <TextView
-                android:id="@+id/imgRedo"
-                android:layout_width="30dp"
-                android:layout_height="match_parent"
-                android:padding="8dp"
-                android:layout_marginStart="10dp"
-                android:background="@drawable/pe_redo" />
-
-
-            <TextView
-
-                android:onClick="clearAll"
-                android:layout_width="30dp"
-                android:layout_height="match_parent"
-                android:padding="8dp"
-                android:layout_marginStart="10dp"
-                android:background="@drawable/pe_clear_all" />
-
-
-            <TextView
-                android:onClick="addImageLayer"
-                android:layout_width="30dp"
-                android:layout_height="match_parent"
-                android:padding="8dp"
-                android:layout_marginStart="10dp"
-                android:background="@drawable/pe_add_photo" />
-
-            <TextView
                 android:onClick="enableCropDialog"
-                android:id="@+id/imgCrop"
-                android:layout_width="30dp"
+                android:background="@drawable/dark_rounded_button">
+
+                <TextView
+                    android:id="@+id/cropImageLogo"
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/pe_crop" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="Crop tools"
+                    android:textColor="#FFFFFF"
+                    android:layout_toEndOf="@id/cropImageLogo"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:textSize="12sp"
+                    tools:ignore="SmallSp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:padding="8dp"
-                android:layout_marginEnd="5dp"
+                android:onClick="addImageLayer"
                 android:layout_marginStart="10dp"
-                android:background="@drawable/pe_crop" />
+                android:background="@drawable/dark_rounded_button">
+
+                <TextView
+                    android:id="@+id/addImageLogo"
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/pe_add_photo" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/googlesans_regular"
+                    android:text="Add image"
+                    android:textColor="#FFFFFF"
+                    android:layout_toEndOf="@id/addImageLogo"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:textSize="12sp"
+                    tools:ignore="SmallSp" />
+            </RelativeLayout>
+
+<!--            <TextView-->
+<!--                android:onClick="addImageLayer"-->
+<!--                android:layout_width="30dp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:padding="8dp"-->
+<!--                android:layout_marginStart="10dp"-->
+<!--                android:background="@drawable/pe_add_photo" />-->
+
+<!--            <TextView-->
+<!--                android:onClick="enableCropDialog"-->
+<!--                android:id="@+id/imgCrop"-->
+<!--                android:layout_width="30dp"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:padding="8dp"-->
+<!--                android:layout_marginEnd="5dp"-->
+<!--                android:layout_marginStart="10dp"-->
+<!--                android:background="@drawable/pe_crop" />-->
 
 
 
