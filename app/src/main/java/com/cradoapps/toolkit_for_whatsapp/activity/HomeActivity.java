@@ -97,8 +97,8 @@ public class HomeActivity extends AppCompatActivity
     TextView photos_count_TV, videos_count_TV, stickers_count_TV, voice_count_TV, gif_count_TV, documents_count_TV,
             audio_count_TV;
     TextView total_Media_Size_Range_TV;
-    public static String ROOT_FOLDER = "Testcopy";
-   // public static String ROOT_FOLDER = "WhatsApp";
+   // public static String ROOT_FOLDER = "Testcopy";
+    public static String ROOT_FOLDER = "WhatsApp";
 
     GridView recentActivitiesGridView;
 
