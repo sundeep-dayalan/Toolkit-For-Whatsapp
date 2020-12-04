@@ -13,16 +13,20 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.ImageView;
 
 import com.bumptech.glide.Glide;
+import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.FileUtils;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcaster_JSON;
+import com.google.common.base.Splitter;
 
 import io.supercharge.shimmerlayout.ShimmerLayout;
 import me.grantland.widget.AutofitTextView;
@@ -84,8 +88,30 @@ public class Splash extends AppCompatActivity {
                                 startActivity(i);
                             }
                             else{
-                                Intent i = new Intent(getApplicationContext(), AppIntroduction.class);
-                                startActivity(i);
+
+
+                                if(Build.VERSION.SDK_INT > 29){
+
+
+                                    try {
+                                       Splash.this.runOnUiThread(new Runnable() {
+                                            public void run() {
+                                                new AppNotice(Splash.this).showErrorMessage("Handset not supported",
+                                                        "We apologize for inconvenience. " +
+                                                                "Still our app is not compatible for (Android 11 or higher users)");
+
+                                            }
+                                        });
+                                   } catch (Exception exception) {
+                                        exception.printStackTrace();
+                                    }
+
+
+                                }else{
+                                    Intent i = new Intent(getApplicationContext(), AppIntroduction.class);
+                                    startActivity(i);
+                                }
+
                             }
 
 

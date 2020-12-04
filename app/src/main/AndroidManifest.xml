@@ -9,6 +9,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
+    <uses-sdk android:minSdkVersion="23"
+        android:targetSdkVersion="29"
+        android:maxSdkVersion="29" />
+
     <application
         android:name="com.cradoapps.toolkit_for_whatsapp.Utils.App"
         android:allowBackup="true"
