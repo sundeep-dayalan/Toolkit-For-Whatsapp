@@ -767,12 +767,12 @@
 
     <!--    Admob-->
     <!--    Test ads-->
-    <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>
+<!--    <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>-->
 
 
     <!--    Main ads-->
 <!--        <string name="bannerAdsAppId">ca-app-pub-5112592627022142~2465498199</string>  //not working-->
-<!--    <string name="bannerAdsAppId">ca-app-pub-5112592627022142/3323461905</string>-->
+    <string name="bannerAdsAppId">ca-app-pub-5112592627022142/3323461905</string>
     <!--    Admob-->
 
     <string name="enableAutostartPermissionDesc">Scroll and search for
