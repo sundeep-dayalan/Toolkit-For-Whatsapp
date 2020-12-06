@@ -798,7 +798,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     public void download(View view) {
 
-        ClickEffectBouncer.animate(getApplicationContext(), view);
+       // ClickEffectBouncer.animate(getApplicationContext(), view);
 
         try {
             download_button.setVisibility(View.INVISIBLE);
@@ -1769,13 +1769,20 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
 
-            username_tv.setText(user_details.get(0));
+            if(user_details!=null && !(user_details.get(0).equals("null")) && !(user_details.get(0)).isEmpty()){
+                username_tv.setText(user_details.get(0));
+            }
+            else{
+                username_tv.setText("Instagram user");
+            }
+
 
             presentUserName = user_details.get(0);
 
             Glide.with(getApplicationContext())
                     .load(user_details.get(1))
                     .apply(new RequestOptions().circleCrop())
+                    .placeholder(R.drawable.user_logo)
                     .into(user_profile_picImage);
 
             username_tv.setVisibility(View.VISIBLE);

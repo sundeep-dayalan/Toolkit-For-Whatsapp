@@ -140,6 +140,19 @@ public class Video_Trimmer extends AppCompatActivity {
     boolean isAudioRequired = true;
     boolean isVideoRequired = true;
     boolean splitAndTrim = false;
+
+    @Override
+    protected void onDestroy() {
+        timerForVideoViewCutOff.cancel();
+        super.onDestroy();
+    }
+
+    @Override
+    protected void onStop() {
+        timerForVideoViewCutOff.cancel();
+        super.onStop();
+    }
+
     int videoSplitTime = 30000;  //default for whatsapp
     private static final String[] videoSplitDurations = {"15 Seconds", "30 Seconds (WhatsApp Status)"
             , "1 Minute", "5 Minutes"};
@@ -1889,6 +1902,7 @@ public class Video_Trimmer extends AppCompatActivity {
             Edit_Mode = false;
 
             super.onBackPressed();
+            timerForVideoViewCutOff.cancel();
 
         }
 

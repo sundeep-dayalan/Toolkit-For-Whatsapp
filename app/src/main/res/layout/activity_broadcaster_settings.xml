@@ -144,8 +144,87 @@
             </RelativeLayout>
 
             <RelativeLayout
-
+                android:id="@+id/floating_window_permission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="30dp"
                 android:layout_below="@id/reminder_permission"
+                android:visibility="gone">
+
+                <RelativeLayout
+                    android:id="@+id/floating_window_permissions_head_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <me.grantland.widget.AutofitTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/allowfloatingWindow_Btn_RL_ripple"
+                        android:maxLines="1"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/googlesans_regular"
+                        android:text="Display over other apps"
+                        android:textColor="#000"
+                        android:textSize="18sp"
+                        app:minTextSize="12sp"/>
+
+                    <com.balysv.materialripple.MaterialRippleLayout
+                        android:id="@+id/allowfloatingWindow_Btn_RL_ripple"
+                        app:mrl_rippleOverlay="@bool/rippleOverlay"
+                        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                        app:mrl_rippleHover="@bool/rippleHover"
+                        app:mrl_rippleDimension="@dimen/rippleDimension"
+                        app:mrl_rippleRoundedCorners="20dp"
+                        app:mrl_rippleDuration="@integer/rippleDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="35dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true">
+
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/button_theme_bg"
+                            android:onClick="openFloatingWindowPermission">
+
+                            <me.grantland.widget.AutofitTextView
+                                android:id="@+id/allowfloatingWindow_Btn_TV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:text="@string/allow_str"
+                                android:textColor="#008EB5"
+                                android:textSize="16sp"
+                                app:minTextSize="10sp"
+                                android:textStyle="bold" />
+
+                        </RelativeLayout>
+
+                    </com.balysv.materialripple.MaterialRippleLayout>
+
+
+
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/floating_window_permissions_head_layout"
+                    android:layout_marginTop="10dp"
+                    android:textColor="#978B8B"
+                    android:text="@string/floatingOverAppsDesc" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+
+                android:layout_below="@id/floating_window_permission"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
                 android:layout_width="match_parent"
@@ -407,7 +486,7 @@
         />-->
 
     <RelativeLayout
-        android:visibility="visible"
+        android:visibility="gone"
         android:id="@+id/share"
         android:layout_width="match_parent"
         android:layout_height="200dp"

@@ -77,6 +77,27 @@ public class BroadcasterSettings extends AppCompatActivity {
     SmartMaterialSpinner searchFolder_Dropdown;
     MaterialRippleLayout shareButton;
     RelativeLayout shareLayoutRl;
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(BroadcasterSettings.this)))) {
+
+            runOnUiThread(() -> {
+                floating_window_permission.setVisibility(View.VISIBLE);
+            });
+
+        } else {
+
+
+            runOnUiThread(() -> {
+                floating_window_permission.setVisibility(View.GONE);
+            });
+
+        }
+    }
+
     //Button btnAddFolder;
     TextView btnResetFilter;
     boolean isFilterApplied = false;
@@ -89,7 +110,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 
     public static boolean isShareInLoop = false;
 
-    RelativeLayout permissions, searchResults_desc;
+    RelativeLayout permissions, searchResults_desc,floating_window_permission;
     TextView permisions_head, allowAutostart_Btn_TV, autoStart_desc, quickAccess_head, btnAddFolder, quickAccess_desc, searchResult;
 
     TextView noFoldersFound;
@@ -138,13 +159,14 @@ public class BroadcasterSettings extends AppCompatActivity {
 
         permissions = findViewById(R.id.reminder_permission);
         permisions_head = findViewById(R.id.permisions_head);
-        permisions_head.setTypeface(customFont_M);
+        permisions_head.setTypeface(customFont_R);
+        floating_window_permission=findViewById(R.id.floating_window_permission);
         allowAutostart_Btn_TV = findViewById(R.id.allowAutostart_Btn_TV);
         allowAutostart_Btn_TV.setTypeface(customFont_R);
         autoStart_desc = findViewById(R.id.autoStart_desc);
         //autoStart_desc.setTypeface(customFont_R);
         quickAccess_head = findViewById(R.id.quickAccess_head);
-        quickAccess_head.setTypeface(customFont_M);
+        quickAccess_head.setTypeface(customFont_R);
         btnAddFolder = findViewById(R.id.addNewFolder_Btn_TV);
         btnAddFolder.setTypeface(customFont_R);
         quickAccess_desc = findViewById(R.id.quickAccess_desc);
@@ -211,6 +233,13 @@ public class BroadcasterSettings extends AppCompatActivity {
 
     public void addFolder(View view) {
         showAddFolderPopup();
+    }
+
+    public void openFloatingWindowPermission(View view) {
+
+        Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:" + getPackageName()));
+        startActivityForResult(intent, SYSTEM_ALERT_WINDOW_PERMISSION);
     }
 
 //    public void shareBroadcaster(View view) {
@@ -819,6 +848,7 @@ public class BroadcasterSettings extends AppCompatActivity {
                 animateContents();
 
                 permissions.setVisibility(View.GONE);
+                floating_window_permission.setVisibility(View.GONE);
 
                 addNewFolder_Btn_RL.setVisibility(View.GONE);
 
@@ -900,7 +930,24 @@ public class BroadcasterSettings extends AppCompatActivity {
 
                 shareLayout.setVisibility(View.GONE);
 
-                permissions.setVisibility(View.VISIBLE);
+                permissions.setVisibility(View.GONE);  // make visible after providing reminder functionality
+
+
+
+                if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(BroadcasterSettings.this)))) {
+
+                    runOnUiThread(() -> {
+                        floating_window_permission.setVisibility(View.VISIBLE);
+                    });
+
+                } else {
+
+
+                    runOnUiThread(() -> {
+                        floating_window_permission.setVisibility(View.GONE);
+                    });
+
+                }
 
                 //folderLogo.setVisibility(View.GONE);
 

@@ -134,8 +134,13 @@ public class HomeActivity extends AppCompatActivity
     @Override
     protected void onResume() {
         System.out.println("Back to Home activity");
-        updateQuickAccess();
-        checkWhatsAppFilesAvailablility();
+        try {
+            updateQuickAccess();
+            checkWhatsAppFilesAvailablility();
+        } catch (Exception exception) {
+            exception.printStackTrace();
+            CrashReport.convertAndWriteExceptionToCrashReport(exception,this);
+        }
         super.onResume();
     }
 
@@ -1379,7 +1384,14 @@ public class HomeActivity extends AppCompatActivity
             if (!isBackPressed) {
                 isBackPressed = true;
             } else {
-                System.exit(0);
+                //System.exit(0);
+                //android.os.Process.killProcess(android.os.Process.myPid());
+                try {
+                    finishAffinity();
+                } catch (Exception exception) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(exception,this);
+                    exception.printStackTrace();
+                }
             }
         }
     }
@@ -1490,16 +1502,20 @@ public class HomeActivity extends AppCompatActivity
 
     public void onRecentStories(View v) {
 
-        ClickEffectBouncer.animate(getApplicationContext(), v);
+//        ClickEffectBouncer.animate(getApplicationContext(), v);
+//
+//        if (new File(Environment.getExternalStorageDirectory()+WHATSAPP_STATUSES_LOCATION).exists()) {
+//            QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_WHATSAPP_STATUS_Activity);
+//            pressedButtonId = 1;
+//            requestStoragePermission();
+//        } else {
+//            new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp statues not found","Statuses");
+//        }
 
-        if (new File(Environment.getExternalStorageDirectory()+WHATSAPP_STATUSES_LOCATION).exists()) {
-            QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_WHATSAPP_STATUS_Activity);
-            pressedButtonId = 1;
-            requestStoragePermission();
-        } else {
-            new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp statues not found","Statuses");
-        }
 
+        //Dummy
+        int a=0;
+         a=a/0;
 
 
 //        Intent i = new Intent(this, Dp_Editor.class);

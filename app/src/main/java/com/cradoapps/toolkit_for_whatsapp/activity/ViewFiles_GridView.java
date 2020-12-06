@@ -480,12 +480,17 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
             System.out.println("yearSort: " + yearSort);
 
-            if (yearSort) {
-                both.addAll(Arrays.asList(files_arr));
-            } else {
+            try {
+                if (yearSort) {
+                    both.addAll(Arrays.asList(files_arr));
+                } else {
 
-                both.addAll(Arrays.asList(directories_arr));
-                both.addAll(Arrays.asList(files_arr));
+                    both.addAll(Arrays.asList(directories_arr));
+                    both.addAll(Arrays.asList(files_arr));
+                }
+            } catch (Exception exception) {
+                CrashReport.convertAndWriteExceptionToCrashReport(exception,ViewFiles_GridView.this);
+                exception.printStackTrace();
             }
 
             //String [] concatedArgs = new String[directories_arr.length+files_arr.length];
@@ -555,28 +560,33 @@ public class ViewFiles_GridView extends AppCompatActivity {
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void getAvailableYears_for_sort() {
 
-        if (files_arr != null) {
-            for (int i = 0; i < files_arr.length; i++) {
-                Path path = Paths.get(files_arr[i].getAbsolutePath());
-                FileTime fileTime = null;
-                try {
-                    fileTime = Files.getLastModifiedTime(path);
-                } catch (IOException e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-                    e.printStackTrace();
+        try {
+            if (files_arr != null) {
+                for (int i = 0; i < files_arr.length; i++) {
+                    Path path = Paths.get(files_arr[i].getAbsolutePath());
+                    FileTime fileTime = null;
+                    try {
+                        fileTime = Files.getLastModifiedTime(path);
+                    } catch (IOException e) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                        e.printStackTrace();
+                    }
+
+                    DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+                    String date = dateFormat.format(fileTime.toMillis());
+                    String date_arr[] = date.split("/");
+
+                    if (!availableYears.contains(date_arr[2])) {
+
+                        System.out.println("FOUND " + date_arr[2]);
+                        availableYears.add(date_arr[2]);
+                    }
+                    // System.out.println("LAST MODIFIED "+dateFormat.format(fileTime.toMillis()));
                 }
-
-                DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-                String date = dateFormat.format(fileTime.toMillis());
-                String date_arr[] = date.split("/");
-
-                if (!availableYears.contains(date_arr[2])) {
-
-                    System.out.println("FOUND " + date_arr[2]);
-                    availableYears.add(date_arr[2]);
-                }
-                // System.out.println("LAST MODIFIED "+dateFormat.format(fileTime.toMillis()));
             }
+        } catch (Exception exception) {
+            CrashReport.convertAndWriteExceptionToCrashReport(exception,ViewFiles_GridView.this);
+            exception.printStackTrace();
         }
 
 

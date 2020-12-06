@@ -1173,6 +1173,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
 
                             try {
                                 mAdapter.removeItem(position);
+                                mAdapter.notifyDataSetChanged();
                             } catch (JSONException e) {
                                 CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                                 e.printStackTrace();

@@ -43,6 +43,8 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
         header_text.setTypeface(customFont);
         head_image = findViewById(R.id.head_image);
 
+        System.out.println("Crash report activity started "+this);
+
 
         Glide.with(this)
                 .load(R.drawable.car_collision)
@@ -161,7 +163,7 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
             }
             FileWriter myWriter = new FileWriter(Constants.ERRORLOGS_FILE_PATH, true);
             myWriter.write("-----------------------------------------------\n");
-            myWriter.write("HD: " + "CRADO-WHATSAPP TOOLKIT-CRASH REPORT" + "\n");  //do not alter this header
+            myWriter.write("HD: " + "CRADO-TOOLKIT FOR WHATSAPP-CRASH REPORT" + "\n");  //do not alter this header
             myWriter.write("TS: " + currentDateTimeString + "\n");
             myWriter.write("CN: " + Filename + "\n");
             myWriter.write("-----------------------------------------------\n");
@@ -206,8 +208,12 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
 
     public void goBack(View view) {
 
-        Intent in = new Intent(getApplicationContext(), HomeActivity.class);
-        startActivity(in);
+//        Intent in = new Intent(getApplicationContext(), HomeActivity.class);
+//        startActivity(in);
+
+        System.exit(0);
+//        android.os.Process.killProcess(android.os.Process.myPid());
+        //finish();
     }
 
     public void goToSettings(View view) {

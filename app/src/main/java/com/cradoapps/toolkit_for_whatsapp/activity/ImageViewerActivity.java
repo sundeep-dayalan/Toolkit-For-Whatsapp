@@ -10,6 +10,7 @@ import androidx.core.content.FileProvider;
 
 import android.os.Bundle;
 import android.util.DisplayMetrics;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -164,6 +165,8 @@ public class ImageViewerActivity extends AppCompatActivity {
 
 
     }
+
+
 
 
     public static int convertDpToPixel ( float dp){

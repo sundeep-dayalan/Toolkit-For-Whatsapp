@@ -32,15 +32,19 @@ public class CrashReportListener implements Thread.UncaughtExceptionHandler {
         StringWriter sw = new StringWriter();
         throwable.printStackTrace(new PrintWriter(sw));
         String exceptionAsString = sw.toString();
-        // System.out.println("Reason "+exceptionAsString);
+        System.out.println("Reason "+exceptionAsString);
 
         try {
 
             Intent in = new Intent(context, CrashReport.class);
+            System.out.println("intent "+in);
             in.putExtra("EXTRA_STACKTRACE", exceptionAsString);
             in.putExtra("EXTRA_CLASS_NAME", context.getClass().getSimpleName());
+            System.out.println("staring "+context.getClass().getSimpleName());
             context.startActivity(in);
+            System.out.println("stared "+in.getPackage());
         } catch (Exception e) {
+            e.printStackTrace();
             CrashReport.convertAndWriteExceptionToCrashReport(e, context);
             System.out.println("Can't open activity");
         }
