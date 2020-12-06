@@ -216,7 +216,7 @@ public class ExpandableListAdapter extends BaseExpandableListAdapter {
 
                 System.out.println("BugCheck:" + _isUrlArrayNull);
 
-                Toast.makeText(_context, position + "", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(_context, position + "", Toast.LENGTH_SHORT).show();
                 String groupAddress = "";
                 try {
                     groupAddress = (String) (_listDataChild.get(folderName).get(position).get("groupAddress"));

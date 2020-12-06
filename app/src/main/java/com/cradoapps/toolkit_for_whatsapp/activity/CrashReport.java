@@ -52,19 +52,19 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
                 .centerCrop()
                 .into(head_image);
 
-        try {
-            stackTrace = getIntent().getStringExtra("EXTRA_STACKTRACE");
-            className_erroroccured = getIntent().getStringExtra("EXTRA_CLASS_NAME");
-            System.out.println("Error received in Error Handler: \n" + stackTrace);
-
-            if (stackTrace != null && className_erroroccured != null && !stackTrace.isEmpty() && !className_erroroccured.isEmpty()) {
-                writeExceptionToCrashReport(stackTrace, className_erroroccured);
-            }
-
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+//        try {
+//            stackTrace = getIntent().getStringExtra("EXTRA_STACKTRACE");
+//            className_erroroccured = getIntent().getStringExtra("EXTRA_CLASS_NAME");
+//            System.out.println("Error received in Error Handler: \n" + stackTrace);
+//
+//            if (stackTrace != null && className_erroroccured != null && !stackTrace.isEmpty() && !className_erroroccured.isEmpty()) {
+//                writeExceptionToCrashReport(stackTrace, className_erroroccured);
+//            }
+//
+//
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
 
     }
 
@@ -208,12 +208,15 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
 
     public void goBack(View view) {
 
-//        Intent in = new Intent(getApplicationContext(), HomeActivity.class);
-//        startActivity(in);
+        Intent in = new Intent(getApplicationContext(), HomeActivity.class);
+        startActivity(in);
 
-        System.exit(0);
+       // System.exit(0);
 //        android.os.Process.killProcess(android.os.Process.myPid());
         //finish();
+
+
+
     }
 
     public void goToSettings(View view) {

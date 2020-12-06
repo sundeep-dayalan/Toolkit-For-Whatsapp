@@ -1,5 +1,7 @@
 package com.cradoapps.toolkit_for_whatsapp.Listeners;
 
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
@@ -36,13 +38,33 @@ public class CrashReportListener implements Thread.UncaughtExceptionHandler {
 
         try {
 
-            Intent in = new Intent(context, CrashReport.class);
-            System.out.println("intent "+in);
-            in.putExtra("EXTRA_STACKTRACE", exceptionAsString);
-            in.putExtra("EXTRA_CLASS_NAME", context.getClass().getSimpleName());
-            System.out.println("staring "+context.getClass().getSimpleName());
-            context.startActivity(in);
-            System.out.println("stared "+in.getPackage());
+            if (exceptionAsString != null && context.getClass().getSimpleName() != null && !exceptionAsString.isEmpty() && !context.getClass().getSimpleName().isEmpty()) {
+                CrashReport.writeExceptionToCrashReport(exceptionAsString, context.getClass().getSimpleName());
+            }
+
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        try {
+
+//            Intent in = new Intent(context, CrashReport.class);
+//            System.out.println("intent "+in);
+//            in.putExtra("EXTRA_STACKTRACE", exceptionAsString);
+//            in.putExtra("EXTRA_CLASS_NAME", context.getClass().getSimpleName());
+//            System.out.println("staring "+context.getClass().getSimpleName());
+//            context.startActivity(in);
+//            System.out.println("stared "+in.getPackage());
+
+            Intent mStartActivity = new Intent(context, CrashReport.class);
+            int mPendingIntentId = 123456;
+            PendingIntent mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId,    mStartActivity, PendingIntent.FLAG_CANCEL_CURRENT);
+            AlarmManager mgr = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
+            mgr.set(AlarmManager.RTC, System.currentTimeMillis() + 1000, mPendingIntent);
+            System.exit(0);
+            //finishAffinity();
+
         } catch (Exception e) {
             e.printStackTrace();
             CrashReport.convertAndWriteExceptionToCrashReport(e, context);

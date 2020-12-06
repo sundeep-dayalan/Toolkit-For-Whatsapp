@@ -67,7 +67,8 @@ public class Get_Permission extends AppCompatActivity {
     }
 
     public void deny(View view) {
-        System.exit(0);
+        //System.exit(0);
+        finishAffinity();
     }
 
     @Override

@@ -24,6 +24,7 @@ import android.view.View;
 import android.view.animation.TranslateAnimation;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -60,6 +61,8 @@ public class Settings extends AppCompatActivity {
     boolean memoryManagerIsAuthToDelete = true;
 
     LinearLayout settings;
+
+    RelativeLayout sendCrashReportLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -248,6 +251,21 @@ public class Settings extends AppCompatActivity {
             }
 
 
+            File crashReport=new File(Constants.ERRORLOGS_FILE_PATH);
+            if(crashReport.exists()){
+                runOnUiThread(() -> {
+                sendCrashReportLayout.setVisibility(View.VISIBLE);
+                System.out.println("sendCrashReportLayout: "+"VISIBLE");
+                });
+            }
+            else{
+                runOnUiThread(() -> {
+                    sendCrashReportLayout.setVisibility(View.GONE);
+                    System.out.println("sendCrashReportLayout: "+"GONE");
+                });
+            }
+
+
             return null;
 
         }
@@ -281,6 +299,8 @@ public class Settings extends AppCompatActivity {
 
         quickaccess_switch = findViewById(R.id.quickaccess_switch);
         quickaccess_head_TV = findViewById(R.id.quickaccess_head_TV);
+
+        sendCrashReportLayout=findViewById(R.id.sendCrashReportLayout);
 
         try {
             if (AppSettingsDatabase.getIsQuickAccessEnabled()) {
