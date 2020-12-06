@@ -142,6 +142,9 @@ public class Constants {
     public static String PLAYSTORE_LINK_PREFIX ="https://play.google.com/store/apps/details?id=";
     public static String CRADO_WHATSAPPTOOLKIT_EMAIL_ADDRESS = "noreply.cradoapps@gmail.com";
 
+    //video links
+    public static String CRADO_WHATSAPPTOOLKIT_YOUTUBE_VIDEO_BROADCASTER = "https://youtu.be/gYPawJTsjv4";
+
 
     //Share error logs
     public static String ERROR_LOG_SHARE_SUBJECT = "CrashReport-WhatsAppToolkit";

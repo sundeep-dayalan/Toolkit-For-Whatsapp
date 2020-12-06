@@ -267,7 +267,7 @@
                             app:smsp_searchHeaderText="Search Folders"
                             app:smsp_searchHeaderBackgroundColor="#008EB5"
                             app:smsp_arrowColor="#00000000"
-                            app:smsp_isReSelectable="true"
+                            app:smsp_isReSelectable="false"
                             app:smsp_underlineColor="#00000000"   />
 
                         <RelativeLayout

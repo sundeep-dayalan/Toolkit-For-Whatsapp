@@ -422,7 +422,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
 
     public void openBroadcasterInfo(View view) {
         try {
-            new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER);
+            new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_YOUTUBE_VIDEO_BROADCASTER);
         } catch (Exception exception) {
             CrashReport.convertAndWriteExceptionToCrashReport(exception,this);
             exception.printStackTrace();

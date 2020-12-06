@@ -1502,20 +1502,20 @@ public class HomeActivity extends AppCompatActivity
 
     public void onRecentStories(View v) {
 
-//        ClickEffectBouncer.animate(getApplicationContext(), v);
-//
-//        if (new File(Environment.getExternalStorageDirectory()+WHATSAPP_STATUSES_LOCATION).exists()) {
-//            QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_WHATSAPP_STATUS_Activity);
-//            pressedButtonId = 1;
-//            requestStoragePermission();
-//        } else {
-//            new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp statues not found","Statuses");
-//        }
+        ClickEffectBouncer.animate(getApplicationContext(), v);
+
+        if (new File(Environment.getExternalStorageDirectory()+WHATSAPP_STATUSES_LOCATION).exists()) {
+            QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_WHATSAPP_STATUS_Activity);
+            pressedButtonId = 1;
+            requestStoragePermission();
+        } else {
+            new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp statues not found","Statuses");
+        }
 
 
         //Dummy
-        int a=0;
-         a=a/0;
+//        int a=0;
+//         a=a/0;
 
 
 //        Intent i = new Intent(this, Dp_Editor.class);

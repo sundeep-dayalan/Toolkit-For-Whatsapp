@@ -992,6 +992,8 @@ public class BroadcasterSettings extends AppCompatActivity {
                 //new
 
                 searchResults_desc.setVisibility(View.VISIBLE);
+                System.out.println("ItemSelect - Folder:"+FolderHeaderArray);
+                System.out.println("ItemSelect - Temp:"+TempFolderHeaderArray);
                 isFilterApplied = true;
                 expListView.expandGroup(0, true);
             }
@@ -1013,7 +1015,7 @@ public class BroadcasterSettings extends AppCompatActivity {
 //        Button dialogButton = (Button) dialog.findViewById(R.id.dialogButtonOK);
         TextView popupHeader = (TextView) dialog.findViewById(R.id.tv_custom_popup_header);
         popupHeader.setText("Adding new folder");
-        popupHeader.setTypeface(customFont_M);
+        popupHeader.setTypeface(customFont_R);
 
         EditText etFolderName = dialog.findViewById(R.id.et_popup_text);
         etFolderName.setHint("Enter folder name");
@@ -1256,11 +1258,11 @@ public class BroadcasterSettings extends AppCompatActivity {
 
         TextView popupHeader = (TextView) dialog.findViewById(R.id.tv_custom_popup_header);
         popupHeader.setText("Adding new Contact/Group");
-        popupHeader.setTypeface(customFont_M);
+        popupHeader.setTypeface(customFont_R);
 
 
         EditText etGroupName = dialog.findViewById(R.id.et_popup_text);
-        etGroupName.setHint("Enter Contact/Group name");
+        etGroupName.setHint("Enter Contact/Group alias name");
         TextView btnAddGroup = dialog.findViewById(R.id.btn_add_group);
 
         TextView btnAddFolder = dialog.findViewById(R.id.btn_add_folder);
@@ -1563,12 +1565,13 @@ public class BroadcasterSettings extends AppCompatActivity {
 
         TextView popupHeader = (TextView) dialog.findViewById(R.id.tv_custom_popup_header);
         popupHeader.setText("Adding new Contact/Group");
-        popupHeader.setTypeface(customFont_M);
+        popupHeader.setTypeface(customFont_R);
 
         // set the custom dialog components - text, image and button
 //        Button dialogButton = (Button) dialog.findViewById(R.id.dialogButtonOK);
 
         EditText etGroupName = dialog.findViewById(R.id.et_popup_text);
+        etGroupName.setHint("Enter Contact/Group alias name");
         TextView btnAddGroup = dialog.findViewById(R.id.btn_add_group);
 
         TextView btnAddFolder = dialog.findViewById(R.id.btn_add_folder);
@@ -1640,6 +1643,9 @@ public class BroadcasterSettings extends AppCompatActivity {
         TempFolderHeaderArray.clear();
         ResetExpandableList();
         searchFolder_Dropdown.setItem(FolderHeaderArray);
+
+        System.out.println("Reset - Folder:"+FolderHeaderArray);
+        System.out.println("Reset - Temp:"+TempFolderHeaderArray);
     }
 
 

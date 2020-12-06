@@ -29,7 +29,7 @@
             android:screenOrientation="portrait" />
         <activity
             android:name="com.cradoapps.toolkit_for_whatsapp.activity.CrashReport"
-
+            android:process=":report_process"
             android:screenOrientation="portrait" />
         <activity
             android:name="com.cradoapps.toolkit_for_whatsapp.activity.Settings"

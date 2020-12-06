@@ -36,33 +36,33 @@ public class CrashReportListener implements Thread.UncaughtExceptionHandler {
         String exceptionAsString = sw.toString();
         System.out.println("Reason "+exceptionAsString);
 
+//        try {
+//
+//            if (exceptionAsString != null && context.getClass().getSimpleName() != null && !exceptionAsString.isEmpty() && !context.getClass().getSimpleName().isEmpty()) {
+//                CrashReport.writeExceptionToCrashReport(exceptionAsString, context.getClass().getSimpleName());
+//            }
+//
+//
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+
         try {
 
-            if (exceptionAsString != null && context.getClass().getSimpleName() != null && !exceptionAsString.isEmpty() && !context.getClass().getSimpleName().isEmpty()) {
-                CrashReport.writeExceptionToCrashReport(exceptionAsString, context.getClass().getSimpleName());
-            }
+            Intent in = new Intent(context, CrashReport.class);
+            System.out.println("intent "+in);
+            in.putExtra("EXTRA_STACKTRACE", exceptionAsString);
+            in.putExtra("EXTRA_CLASS_NAME", context.getClass().getSimpleName());
+            System.out.println("staring "+context.getClass().getSimpleName());
+            context.startActivity(in);
+            System.out.println("stared "+in.getPackage());
 
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        try {
-
-//            Intent in = new Intent(context, CrashReport.class);
-//            System.out.println("intent "+in);
-//            in.putExtra("EXTRA_STACKTRACE", exceptionAsString);
-//            in.putExtra("EXTRA_CLASS_NAME", context.getClass().getSimpleName());
-//            System.out.println("staring "+context.getClass().getSimpleName());
-//            context.startActivity(in);
-//            System.out.println("stared "+in.getPackage());
-
-            Intent mStartActivity = new Intent(context, CrashReport.class);
-            int mPendingIntentId = 123456;
-            PendingIntent mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId,    mStartActivity, PendingIntent.FLAG_CANCEL_CURRENT);
-            AlarmManager mgr = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
-            mgr.set(AlarmManager.RTC, System.currentTimeMillis() + 1000, mPendingIntent);
-            System.exit(0);
+//            Intent mStartActivity = new Intent(context, CrashReport.class);
+//            int mPendingIntentId = 123456;
+//            PendingIntent mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId,    mStartActivity, PendingIntent.FLAG_CANCEL_CURRENT);
+//            AlarmManager mgr = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
+//            mgr.set(AlarmManager.RTC, System.currentTimeMillis() + 1000, mPendingIntent);
+//            System.exit(0);
             //finishAffinity();
 
         } catch (Exception e) {
