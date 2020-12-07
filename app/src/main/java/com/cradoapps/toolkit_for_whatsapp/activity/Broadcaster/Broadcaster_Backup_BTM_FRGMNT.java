@@ -265,6 +265,8 @@ public class Broadcaster_Backup_BTM_FRGMNT extends BottomSheetDialogFragment {
         drivePath.setVisibility(View.GONE);
 
         sign_in_button=v.findViewById(R.id.sign_in_button);
+        sign_in_button.setSize(SignInButton.SIZE_WIDE);
+        sign_in_button.setColorScheme(SignInButton.COLOR_DARK);
         drivePathLayot=v.findViewById(R.id.drivePathLayot);
 
         setDrivePath();

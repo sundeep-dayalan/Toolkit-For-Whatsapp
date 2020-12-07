@@ -857,7 +857,7 @@
                     android:paddingBottom="5dp"
                     android:gravity="center_vertical"
                     android:fontFamily="@font/googlesans_regular"
-                    android:text="WhatsApp Toolkit"
+                    android:text="Toolkit settings"
                     android:textColor="#000"
                     android:textSize="18sp" />
 
