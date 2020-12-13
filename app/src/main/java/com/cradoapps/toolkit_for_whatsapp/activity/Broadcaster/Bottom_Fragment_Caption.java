@@ -1,5 +1,6 @@
 package com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster;
 
+import android.app.Dialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -13,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.TranslateAnimation;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -33,7 +35,8 @@ import java.util.ArrayList;
 public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
 
 
-    public static WhatsAppEditText caption;
+    //public static WhatsAppEditText caption;
+    public static EditText caption;
     TextView boldFormat, strikeFormat, italicFormat, monospaceFormat, uppercase_font_style, lowercase_font_style, captionHead, formatHead, copyCaption, done, redo, undo;
     Typeface customFont_B, customFont_L;
     RelativeLayout formater, captionArea;
@@ -76,6 +79,8 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
         undo.setVisibility(View.GONE);
     }
 
+
+
     @Override
     public void onPause() {
         try {
@@ -96,6 +101,26 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
 
     }
 
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        getDialog().setOnKeyListener(new DialogInterface.OnKeyListener()
+        {
+            @Override
+            public boolean onKey(android.content.DialogInterface dialog, int keyCode,android.view.KeyEvent event) {
+
+                if ((keyCode ==  android.view.KeyEvent.KEYCODE_BACK))
+                {
+                    saveAllChanges();
+                    return true; // pretend we've processed it
+                }
+                else
+                    return false; // pass on to be processed as normal
+            }
+        });
+    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -701,37 +726,8 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
 
                 ClickEffectBouncer.animate(getContext(),view);
 
-                try {
-                    int position = ((Broadcast_Viewer) getContext()).currentPage;
-                    ((Broadcast_Viewer) getContext()).update_caption_in_Temp_localFilePaths_JsonArray(position, caption.getText().toString().trim());
 
-
-                    //*********************************************************************************************
-                    // in Broadcasterviewer mode, caption will be updated in JsonFile also.
-                    // These changes will also be in local object in temp_localFilePaths(Broadcast_Viewer.class)
-
-                    if (((Broadcast_Viewer) getContext()).isBroadcastViewerMode()) {
-                        try {
-                            Broadcaster_JSON.updateCaption(((Broadcast_Viewer) getContext()).BROADCASTER_ID, position, caption.getText().toString().trim());
-
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                            System.out.println("FAILED TO UPDATE CAPTION IN JSON FILE");
-                        }
-                    }
-
-                    //*********************************************************************************************
-
-                    //getFragmentManager().popBackStack();
-                    dismiss();
-                    undo_redo_list.clear();
-
-                    undo.setVisibility(View.GONE);
-                } catch (Exception e) {
-                    CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
-                    Toast.makeText(getContext(), "Failed to save changes!", Toast.LENGTH_SHORT).show();
-                }
-
+                saveAllChanges();
 
             }
         });
@@ -809,6 +805,40 @@ public class Bottom_Fragment_Caption extends BottomSheetDialogFragment {
 
 
         return v;
+    }
+
+    private void saveAllChanges() {
+
+        try {
+            int position = ((Broadcast_Viewer) getContext()).currentPage;
+            ((Broadcast_Viewer) getContext()).update_caption_in_Temp_localFilePaths_JsonArray(position, caption.getText().toString().trim());
+
+
+            //*********************************************************************************************
+            // in Broadcasterviewer mode, caption will be updated in JsonFile also.
+            // These changes will also be in local object in temp_localFilePaths(Broadcast_Viewer.class)
+
+            if (((Broadcast_Viewer) getContext()).isBroadcastViewerMode()) {
+                try {
+                    Broadcaster_JSON.updateCaption(((Broadcast_Viewer) getContext()).BROADCASTER_ID, position, caption.getText().toString().trim());
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    System.out.println("FAILED TO UPDATE CAPTION IN JSON FILE");
+                }
+            }
+
+            //*********************************************************************************************
+
+            //getFragmentManager().popBackStack();
+            dismiss();
+            undo_redo_list.clear();
+
+            undo.setVisibility(View.GONE);
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, getContext());
+            Toast.makeText(getContext(), "Failed to save changes!", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void animateElements() {

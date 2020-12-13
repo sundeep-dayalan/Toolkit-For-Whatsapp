@@ -94,6 +94,16 @@ public class Broadcast_Viewer extends AppCompatActivity {
     public static  String overloadSize;
 
     @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+
+        if(bottom_fragment_caption.isVisible()){
+            Toast.makeText(getApplicationContext(),"Click Done",Toast.LENGTH_SHORT).show();
+            bottom_fragment_caption.dismiss();
+        }
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_broadcast__viewer);
@@ -343,6 +353,8 @@ public class Broadcast_Viewer extends AppCompatActivity {
 
         }
     }
+
+
 
     private void calculateTotalFileSize(ArrayList<Uri> files) {
 

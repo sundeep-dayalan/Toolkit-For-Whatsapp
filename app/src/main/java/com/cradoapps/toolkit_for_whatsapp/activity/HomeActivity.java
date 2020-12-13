@@ -78,6 +78,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.text.DecimalFormat;
+import java.util.Objects;
 
 import pl.pawelkleczkowski.customgauge.CustomGauge;
 
@@ -1255,8 +1256,89 @@ public class HomeActivity extends AppCompatActivity
             count = 0;
             if (files != null) {
                 for (File file : files) {
-
+//
+//                    if(file.isFile()){
+//                        count++;
+//                    }
                     count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    public static long getFolderCountForVoiceNotes(File dir) {
+        long count = 0;
+        File[] files;
+
+
+        if (!dir.exists()) {
+            count = 0;
+        } else {
+            files = dir.listFiles();
+            count = 0;
+            if (files != null) {
+                for (File file : files) {
+
+                        count+=getFolderCount(file);
+                        if(file.listFiles()!=null){
+                            count+= file.listFiles().length;
+                        }
+
+                       // count++;
+
+
+
+                }
+            }
+        }
+        return count;
+    }
+
+
+     public static long getFolderCountForDocumentsAudio(File dir) {
+        long count = 0;
+        File[] files;
+
+
+        if (!dir.exists()) {
+            count = 0;
+        } else {
+            files = dir.listFiles();
+            count = 0;
+            if (files != null) {
+                for (File file : files) {
+
+                        if(file.isFile()) {
+                            count++;
+                        }
+
+                }
+            }
+        }
+        return count;
+    }
+
+    public static long getFolderCountForPhotosVideosGifStickers(File dir) {
+        long count = 0;
+        File[] files;
+
+
+        if (!dir.exists()) {
+            count = 0;
+        } else {
+            files = dir.listFiles();
+            count = 0;
+            if (files != null) {
+                for (File file : files) {
+
+                    if(file.isFile() && (file.getName().endsWith(".jpg")
+                            || file.getName().endsWith(".png") || file.getName().endsWith(".jpeg")
+                            || file.getName().endsWith(".webp")|| file.getName().endsWith(".mp4")
+                            || file.getName().endsWith(".opus"))){
+                        count++;
+                    }
+
                 }
             }
         }
@@ -1303,7 +1385,17 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
 
-            getRecentStoriesCount();
+            runOnUiThread(new Runnable() {
+
+                @Override
+                public void run() {
+
+                    getRecentStoriesCount();
+
+                }
+            });
+
+
             return null;
 
         }
@@ -1335,7 +1427,11 @@ public class HomeActivity extends AppCompatActivity
         if (files != null) {
             for (File file : files) {
 
-                count++;
+                if (file.getName().endsWith(".jpg") || file.getName().endsWith(".gif") ||
+                        file.getName().endsWith(".mp4")) {
+                    count++;
+                }
+
             }
 
 
@@ -1383,6 +1479,7 @@ public class HomeActivity extends AppCompatActivity
         } else {
             if (!isBackPressed) {
                 isBackPressed = true;
+                Toast.makeText(getApplicationContext(),"Press again to close Toolkit" , Toast.LENGTH_SHORT).show();
             } else {
                 //System.exit(0);
                 //android.os.Process.killProcess(android.os.Process.myPid());

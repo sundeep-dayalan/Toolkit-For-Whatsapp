@@ -5,6 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.media.MediaPlayer;
 import android.net.Uri;
+import android.os.Handler;
 import android.os.Parcelable;
 import android.provider.OpenableColumns;
 import android.util.Log;
@@ -142,11 +143,20 @@ public class Broadcaster_Slider_Adapter extends PagerAdapter {
             audioPlayerContainer.setVisibility(View.GONE);
             play_button.setVisibility(View.GONE);
 
-            Glide.with(context)
-                    .load(DATA)
-                    .fitCenter()
-                    .placeholder(R.drawable.image_placeholder)
-                    .into(imageView);
+            new Handler().post(new Runnable() {
+                @Override
+                public void run() {
+
+                    Glide.with(context)
+                            .load(DATA)
+                            .fitCenter()
+                            .placeholder(R.drawable.image_placeholder)
+                            .into(imageView);
+
+                }
+            });
+
+
 
         } else if (getMimeType(context, DATA).equals("mp4") ||
                 getMimeType(context, DATA).equals("3gp") ||

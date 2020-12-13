@@ -88,7 +88,8 @@ public class Splash extends AppCompatActivity {
                                 startActivity(i);
                             }
                             else{
-
+//                                Intent i = new Intent(getApplicationContext(), AppIntroduction.class);
+//                                startActivity(i);
 
                                 if(Build.VERSION.SDK_INT > 29){
 
