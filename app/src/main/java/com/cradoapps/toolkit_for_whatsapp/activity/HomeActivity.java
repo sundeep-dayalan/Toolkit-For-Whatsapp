@@ -75,6 +75,7 @@ import org.json.JSONException;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.FilenameFilter;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.text.DecimalFormat;
@@ -892,7 +893,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
             File file = new File(paths[0]);
-            return getFolderCount(file);
+            return getFolderCountForPhotosVideosGifStickers(file);
         }
 
         @Override
@@ -901,6 +902,7 @@ public class HomeActivity extends AppCompatActivity
 
 
             if (!Sent_Photos_Calculated) {
+                System.out.println("Whatsapp Received Photos count: "+aLong);
                 AsyncTaskPhotos asyncTask = new AsyncTaskPhotos();
                 asyncTask.execute(Environment.getExternalStorageDirectory().toString() + WHATSAPP_MEDIA_PHOTOS + "/Sent");
                 Sent_Photos_Calculated = true;
@@ -909,6 +911,7 @@ public class HomeActivity extends AppCompatActivity
                 photos_count_TV.setText(String.valueOf(aLong));
             } else {
                 try {
+                    System.out.println("Whatsapp sent Photos count: "+aLong);
                     Long total = Long.valueOf(photos_count_TV.getText().toString()) + aLong;
                     photos_count_TV.setText(String.valueOf(total));
                     Sent_Photos_Calculated = false;
@@ -931,7 +934,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
             File file = new File(paths[0]);
-            return getFolderCount(file);
+            return getFolderCountForPhotosVideosGifStickers(file);
         }
 
         @Override
@@ -968,7 +971,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
             File file = new File(paths[0]);
-            return getFolderCount(file);
+            return getFolderCountForPhotosVideosGifStickers(file);
         }
 
         @Override
@@ -990,7 +993,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
             File file = new File(paths[0]);
-            return getFolderCount(file);
+            return getFolderCountForPhotosVideosGifStickers(file);
         }
 
         @Override
@@ -1027,7 +1030,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
             File file = new File(paths[0]);
-            return getFolderCount(file);
+            return getFolderCountForVoiceNotes(file);
         }
 
         @Override
@@ -1048,7 +1051,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
             File file = new File(paths[0]);
-            return getFolderCount(file);
+            return getFolderCountForDocumentsAudio(file);
         }
 
         @Override
@@ -1084,7 +1087,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
             File file = new File(paths[0]);
-            return getFolderCount(file);
+            return getFolderCountForDocumentsAudio(file);
         }
 
         @Override
@@ -1257,10 +1260,10 @@ public class HomeActivity extends AppCompatActivity
             if (files != null) {
                 for (File file : files) {
 //
-//                    if(file.isFile()){
-//                        count++;
-//                    }
-                    count++;
+                    if(file.isFile()){
+                        count++;
+                    }
+                   // count++;
                 }
             }
         }
@@ -1280,14 +1283,22 @@ public class HomeActivity extends AppCompatActivity
             if (files != null) {
                 for (File file : files) {
 
-                        count+=getFolderCount(file);
-                        if(file.listFiles()!=null){
-                            count+= file.listFiles().length;
-                        }
+//                        count+=getFolderCount(file);
+//                        if(file.listFiles()!=null){
+//                            count+= file.listFiles().length;
+//                        }
 
                        // count++;
 
+                    if(file.listFiles()!=null) {
+                        count += file.listFiles(new FilenameFilter() {
+                            public boolean accept(File dir, String name) {
+                                System.out.println("Voice note : "+name);
 
+                                return name.toLowerCase().endsWith(".opus");
+                            }
+                        }).length;
+                    }
 
                 }
             }
@@ -1335,7 +1346,7 @@ public class HomeActivity extends AppCompatActivity
                     if(file.isFile() && (file.getName().endsWith(".jpg")
                             || file.getName().endsWith(".png") || file.getName().endsWith(".jpeg")
                             || file.getName().endsWith(".webp")|| file.getName().endsWith(".mp4")
-                            || file.getName().endsWith(".opus"))){
+                            )){
                         count++;
                     }
 

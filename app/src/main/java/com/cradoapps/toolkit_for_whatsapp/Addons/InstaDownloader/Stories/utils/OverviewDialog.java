@@ -208,8 +208,9 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
 
             if (response != null) {
                 try {
-                    JSONObject jsonObject = new JSONObject(response);
-                    Log.e("response", jsonObject.toString());
+                    Log.e("response", response.toString());
+                   // JSONObject jsonObject = new JSONObject(response);
+
                     IntagramProfileResponse intagramProfileResponse = new Gson().fromJson(response, IntagramProfileResponse.class);
                     if (intagramProfileResponse.getGraphql() != null && intagramProfileResponse.getGraphql().getUser() != null) {
                         final String newLink = intagramProfileResponse.getGraphql().getUser().getProfilePicUrlHd();
@@ -239,7 +240,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
 
                     }
 
-                } catch (JSONException e) {
+                } catch (Exception e) {
 
                     progressBar.setVisibility(View.GONE);
                     e.printStackTrace();
