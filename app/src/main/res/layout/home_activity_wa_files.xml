@@ -14,7 +14,7 @@
     <me.grantland.widget.AutofitTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Media files"
+        android:text="Whatsapp Media files"
         android:textColor="#737373"
         android:textSize="16sp"
         android:maxLines="1"

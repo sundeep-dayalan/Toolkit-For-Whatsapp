@@ -70,6 +70,7 @@ import java.util.TimerTask;
 import android.provider.DocumentsContract;
 
 import com.balysv.materialripple.MaterialRippleLayout;
+import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.FileOperations;
@@ -747,6 +748,10 @@ public class Video_Trimmer extends AppCompatActivity {
         splitAndTrimShortcutSpinner.performClick();
     }
 
+    public void openVideoTrimmerInfo(View view) {
+        new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER);
+    }
+
     private class CreateTmpFileAndProceed extends AsyncTask<String, String, Long> {
         @Override
         protected void onPreExecute() {
@@ -1150,7 +1155,9 @@ public class Video_Trimmer extends AppCompatActivity {
                         public void onPrepared(MediaPlayer mp) {
                             // TODO Auto-generated method stub
                             selectedVideoMaxDuration = mp.getDuration() / 1000;
-                            seekBarSelectedRightProgress=selectedVideoMaxDuration;
+
+                            if(selectedVideoMaxDuration!=0){
+                            seekBarSelectedRightProgress = selectedVideoMaxDuration;
 
                             tvLeft.setText("00:00:00");
 
@@ -1163,37 +1170,17 @@ public class Video_Trimmer extends AppCompatActivity {
                             mp.setLooping(true);
                             //rangeSeekBar.setRangeValues(0, duration);
 
-                            newRange.setRange(0, selectedVideoMaxDuration);
+                            try {
+                                System.out.println("Range: 0-" + selectedVideoMaxDuration);
+                                newRange.setRange(0, selectedVideoMaxDuration);
+                            } catch (Exception exception) {
+
+                                exception.printStackTrace();
+                            }
 
                             //rangeSeekBar.setSelectedMinValue(0);
-                            System.out.println("Total Video Duration: "+mp.getDuration());
+                            System.out.println("Total Video Duration: " + mp.getDuration());
                             newRange.setValue(0, selectedVideoMaxDuration);
-                            // Toast.makeText(getApplicationContext(),mp.getDuration()+"",Toast.LENGTH_LONG).show();
-                            //rangeSeekBar.setSelectedMaxValue(mp.getDuration());
-                            //rangeSeekBar.setEnabled(true);
-
-//                            rangeSeekBar.setOnRangeSeekBarChangeListener(new RangeSeekBar.OnRangeSeekBarChangeListener() {
-//
-//
-//                                @Override
-//                                public void onRangeSeekBarValuesChanged(RangeSeekBar bar, Object minValue, Object maxValue) {
-//
-//
-//                                    videoView.seekTo((int) minValue * 1000);
-//
-//                                    // selectedVideoDuration = selectedVideoDuration_Orginal-((int) bar.getSelectedMaxValue());
-//
-//                                    // selectedVideoDuration = selectedVideoDuration-((int) bar.getSelectedMinValue());
-//
-//                                    //System.out.println("Selected Duration: "+selectedVideoDuration);
-//
-//
-//                                    tvLeft.setText(getTime((int) bar.getSelectedMinValue()));
-//
-//                                    tvRight.setText(getTime((int) bar.getSelectedMaxValue()));
-//
-//                                }
-//                            });
 
                             newRange.setOnRangeChangedListener(new OnRangeChangedListener() {
                                 @Override
@@ -1204,22 +1191,20 @@ public class Video_Trimmer extends AppCompatActivity {
                                     tvRight.setText(getTime((int) rightValue));
 
 
-                                    if(Math.round(leftValue) < 0){
-                                        seekBarSelectedLeftProgress=0;
-                                    }
-                                    else{
-                                        seekBarSelectedLeftProgress=Math.round(leftValue);
-                                    }
-
-                                    if(Math.round(rightValue) > selectedVideoMaxDuration){
-                                        seekBarSelectedRightProgress =selectedVideoMaxDuration;
-                                    }
-                                    else{
-                                        seekBarSelectedRightProgress=Math.round(rightValue);
+                                    if (Math.round(leftValue) < 0) {
+                                        seekBarSelectedLeftProgress = 0;
+                                    } else {
+                                        seekBarSelectedLeftProgress = Math.round(leftValue);
                                     }
 
-                                    System.out.println("LEFT PROGRESS: "+Math.round(leftValue));
-                                    System.out.println("RIGHT PROGRESS: "+Math.round(rightValue));
+                                    if (Math.round(rightValue) > selectedVideoMaxDuration) {
+                                        seekBarSelectedRightProgress = selectedVideoMaxDuration;
+                                    } else {
+                                        seekBarSelectedRightProgress = Math.round(rightValue);
+                                    }
+
+                                    System.out.println("LEFT PROGRESS: " + Math.round(leftValue));
+                                    System.out.println("RIGHT PROGRESS: " + Math.round(rightValue));
 //                                    System.out.println("MIN PROGRESS: "+newRange.getMinProgress());
 //                                    System.out.println("MAX PROGRESS: "+newRange.getMaxProgress());
 //                                    System.out.println("GET LEFT: "+newRange.getLineLeft());
@@ -1248,6 +1233,7 @@ public class Video_Trimmer extends AppCompatActivity {
                                 }
                             }, 1000);
 
+                        }
                         }
                     });
 

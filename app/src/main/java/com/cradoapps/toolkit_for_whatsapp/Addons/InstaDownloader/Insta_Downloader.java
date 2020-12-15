@@ -71,6 +71,7 @@ import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ActivityTransitionStyle;
 import com.cradoapps.toolkit_for_whatsapp.Utils.App;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
+import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.RecentGalleryRefresher;
@@ -224,6 +225,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
         imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY);
 
+    }
+
+    public void openInstadownloaderInfo(View view) {
+        new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_INSTADOWNLOADER);
     }
 
 

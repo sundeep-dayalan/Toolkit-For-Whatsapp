@@ -31,6 +31,32 @@
             android:background="@drawable/goback_logo"/>
     </com.balysv.materialripple.MaterialRippleLayout>
 
+    <com.balysv.materialripple.MaterialRippleLayout
+        android:id="@+id/infoRipple"
+        app:mrl_rippleOverlay="@bool/rippleOverlay"
+        app:mrl_rippleColor="@color/rippleColorForLightSurface"
+        app:mrl_rippleHover="@bool/rippleHover"
+        app:mrl_rippleDimension="@dimen/rippleDimension"
+        app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+        app:mrl_rippleDuration="@integer/rippleDuration"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_marginTop="7dp"
+        android:layout_marginStart="20dp"
+        android:layout_toEndOf="@id/back_ripple"
+        >
+
+
+        <TextView
+            android:onClick="openInstadownloaderInfo"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:background="@drawable/info_logo_black"
+            />
+
+    </com.balysv.materialripple.MaterialRippleLayout>
+
 
 
     <RelativeLayout

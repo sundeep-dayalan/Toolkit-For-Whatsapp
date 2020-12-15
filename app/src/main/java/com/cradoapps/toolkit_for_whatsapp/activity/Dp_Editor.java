@@ -31,6 +31,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.balysv.materialripple.MaterialRippleLayout;
 import com.cradoapps.toolkit_for_whatsapp.Utils.App;
+import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.RecentGalleryRefresher;
@@ -87,6 +88,8 @@ public class Dp_Editor extends AppCompatActivity {
     int initialBackgroundColor=15394791;
     TextView marginSizeText;
 
+    TextView infoIcon;
+
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -138,6 +141,8 @@ public class Dp_Editor extends AppCompatActivity {
         save_TV.setTypeface(customFont_R);
         btn_save = findViewById(R.id.btn_save);
         btn_save.setVisibility(View.GONE);
+        infoIcon=findViewById(R.id.infoIcon);
+        infoIcon.setVisibility(View.VISIBLE);
 
         dp_editor_info_tv = findViewById(R.id.dp_editor_info_tv);
         dp_editor_info_tv.setTypeface(customFont_R);
@@ -511,6 +516,7 @@ public class Dp_Editor extends AppCompatActivity {
                         editor.setVisibility(View.VISIBLE);
                         //uploadVideo.setBackgroundResource(R.drawable.dp_save_button);
                         btn_save.setVisibility(View.VISIBLE);
+                        infoIcon.setVisibility(View.GONE);
                         isUploaded = true;
                         info_bg.setVisibility(View.GONE);
 
@@ -1046,4 +1052,7 @@ public class Dp_Editor extends AppCompatActivity {
         return outputBitmap;
     }
 
+    public void openDpEditorInfo(View view) {
+        new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR);
+    }
 }

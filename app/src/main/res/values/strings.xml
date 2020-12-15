@@ -561,7 +561,7 @@
 
 
     <!--    <string name="insta_downloader_desc">Download Instagram posts and videos and repost them on WhatsApp and other social medias</string>-->
-    <string name="insta_downloader_desc">Download Instagram posts and videos and share them on social medias</string>
+    <string name="insta_downloader_desc">Download Instagram posts/IGTV videos and share them on WhatsApp</string>
 
     <string name="share_with_whatsapp_desc">Video will be automatically trimmed into multiple parts while sharing with whatsApp</string>
     <string name="share_with_whatsapp_head">Whats stops you? Try this</string>
@@ -767,11 +767,11 @@
 
     <!--    Admob-->
     <!--    Test ads-->
-    <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>
+<!--    <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>-->
 
 
     <!--    Main ads-->
-<!--    <string name="bannerAdsAppId">ca-app-pub-5112592627022142/3323461905</string>-->
+    <string name="bannerAdsAppId">ca-app-pub-5112592627022142/3323461905</string>
     <!--    Admob-->
 
     <string name="enableAutostartPermissionDesc">Scroll and search for

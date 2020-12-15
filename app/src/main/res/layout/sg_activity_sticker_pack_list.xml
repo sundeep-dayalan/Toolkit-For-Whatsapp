@@ -59,6 +59,30 @@
                 android:text="MY STICKERS"/>
 
 
+            <com.balysv.materialripple.MaterialRippleLayout
+                android:id="@+id/infoRipple"
+                app:mrl_rippleOverlay="@bool/rippleOverlay"
+                app:mrl_rippleColor="@color/rippleColorForLightSurface"
+                app:mrl_rippleHover="@bool/rippleHover"
+                app:mrl_rippleDimension="@dimen/rippleDimension"
+                app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+                app:mrl_rippleDuration="@integer/rippleDuration"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="10dp">
+
+
+                <TextView
+                    android:onClick="openStickerMakerInfo"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/info_logo_black"
+                    />
+
+            </com.balysv.materialripple.MaterialRippleLayout>
+
         </RelativeLayout>
 
 

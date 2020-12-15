@@ -34,10 +34,14 @@ import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.List;
 
@@ -189,6 +193,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
         @Override
         protected String doInBackground(Void... params) {
             HttpClient httpClient = new DefaultHttpClient();
+            System.out.println("Requesting URL: "+url);
             HttpGet httpGet = new HttpGet(url);
             try {
                 HttpResponse response = httpClient.execute(httpGet);
@@ -257,6 +262,7 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
             }
         }
     }
+
 
     private class RequestProfileInstagramAPI extends AsyncTask<Void, String, String> {
 

@@ -33,6 +33,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.utils.StickerGenerator_JSON;
 import com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.utils.StickerPacksManager;
+import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
@@ -617,6 +618,12 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         Intent in = new Intent(StickerPackListActivity.this, HomeActivity.class);
         startActivity(in);
 //        }
+
+    }
+
+    public void openStickerMakerInfo(View view){
+
+        new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER);
 
     }
 

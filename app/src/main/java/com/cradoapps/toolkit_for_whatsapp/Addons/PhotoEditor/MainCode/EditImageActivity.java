@@ -69,6 +69,7 @@ import com.cradoapps.toolkit_for_whatsapp.Addons.PhotoEditor.ViewType;
 import com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackDetailsActivity;
 import com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerPackListActivity;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
+import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.RecentGalleryRefresher;
@@ -1296,6 +1297,10 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
 
 
                 });
+    }
+
+    public void openPhotoEditorInfo(View view) {
+        new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR);
     }
 
 

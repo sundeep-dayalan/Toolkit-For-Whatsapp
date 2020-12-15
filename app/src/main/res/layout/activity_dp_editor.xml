@@ -67,13 +67,27 @@
         android:layout_marginTop="10dp"
         android:layout_height="wrap_content">
 
-        <TextView
-            android:id="@+id/back"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/backRipple"
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="10dp"
-            android:background="@drawable/goback_logo"/>
+            android:layout_marginStart="10dp">
+
+            <TextView
+                android:layout_gravity="center"
+                android:id="@+id/back"
+                android:onClick="goBack"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:background="@drawable/goback_logo"/>
+        </com.balysv.materialripple.MaterialRippleLayout>
         <TextView
             android:layout_centerHorizontal="true"
             android:layout_centerVertical="true"
@@ -96,6 +110,7 @@
             android:layout_width="wrap_content"
             android:layout_height="30dp"
             android:layout_marginEnd="20dp"
+            android:layout_centerVertical="true"
             android:layout_alignParentEnd="true">
 
             <RelativeLayout
@@ -132,6 +147,33 @@
         </com.balysv.materialripple.MaterialRippleLayout>
 
 
+        <com.balysv.materialripple.MaterialRippleLayout
+            android:id="@+id/infoRipple"
+            app:mrl_rippleOverlay="@bool/rippleOverlay"
+            app:mrl_rippleColor="@color/rippleColorForLightSurface"
+            app:mrl_rippleHover="@bool/rippleHover"
+            app:mrl_rippleDimension="@dimen/rippleDimension"
+            app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
+            app:mrl_rippleDuration="@integer/rippleDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="10dp">
+
+
+            <TextView
+                android:onClick="openDpEditorInfo"
+                android:layout_width="20dp"
+                android:id="@+id/infoIcon"
+                android:visibility="gone"
+                android:layout_height="20dp"
+                android:layout_margin="10dp"
+                android:layout_gravity="center"
+                android:background="@drawable/info_logo_black"
+                />
+
+        </com.balysv.materialripple.MaterialRippleLayout>
 
 
     </RelativeLayout>

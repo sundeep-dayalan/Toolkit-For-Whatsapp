@@ -21,6 +21,7 @@ import androidx.core.widget.NestedScrollView;
 
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
+import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.PermissionHelper;
@@ -579,6 +580,10 @@ public class Memory_Manager extends AppCompatActivity {
         in.putExtra("title", "STICKERS");
         in.putExtra("path", WHATSAPP_MEDIA_STICKERS);
         startActivity(in);
+    }
+
+    public void openMemoryManagerInfo(View view) {
+        new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER);
     }
 
 
