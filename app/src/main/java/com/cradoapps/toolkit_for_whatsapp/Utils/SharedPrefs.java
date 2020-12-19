@@ -154,6 +154,7 @@ public class SharedPrefs {
         editor.putInt("opennumber", openedTimes);
         editor.apply();
 
+        System.out.println("openedTimes: "+openedTimes+" rated: "+rated);
 
         return ((!rated && (openedTimes % 5) == 0));
 

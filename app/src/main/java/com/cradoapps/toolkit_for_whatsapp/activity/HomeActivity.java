@@ -207,6 +207,12 @@ public class HomeActivity extends AppCompatActivity
                     new AppNotice(HomeActivity.this).askRating();
                 }
 
+//                if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
+//                    InAppReviewManager inAppReviewManager=new InAppReviewManager(HomeActivity.this,HomeActivity.this);
+//                    inAppReviewManager.openInAppReviewScreen();
+//
+//                }
+
             });
 
             try {
