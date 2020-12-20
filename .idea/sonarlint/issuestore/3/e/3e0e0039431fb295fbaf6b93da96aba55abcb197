@@ -1,0 +1,34 @@
+
+d	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†©èÚ
+d	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†©èÚ
+m	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
+m	java:S116"ZRename this field "NOTIFICATION_ID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶«ç¶
+t	java:S116"\Rename this field "NOTIFICATION_WORK" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼ÒïŒıÿÿÿÿ
+Q	java:S106"9Replace this use of System.out or System.err by a logger.(ä·ÌÆûÿÿÿÿ
+T	java:S125"<This block of commented-out lines of code should be removed.(ÍØÒ†ùÿÿÿÿ
+M
+java:S2130"9Use "Integer.parseInt" for this string-to-int conversion.(û½Àì
+R
+java:S2130"9Use "Integer.parseInt" for this string-to-int conversion.(ÿ©í‚üÿÿÿÿ
+M
+java:S2130"9Use "Integer.parseInt" for this string-to-int conversion.(™®‹ú
+R
+java:S2130"9Use "Integer.parseInt" for this string-to-int conversion.(ÀÎ°ÿÿÿÿÿ
+M
+java:S2130"9Use "Integer.parseInt" for this string-to-int conversion.(íØ¹
+Q	java:S106"9Replace this use of System.out or System.err by a logger.(³úæ´ıÿÿÿÿ
+O	java:S125"<This block of commented-out lines of code should be removed.(êˆÇì
+R
+java:S2130"9Use "Integer.parseInt" for this string-to-int conversion.(ÀÎ°ÿÿÿÿÿ
+M
+java:S2130"9Use "Integer.parseInt" for this string-to-int conversion.(íØ¹
+O	java:S125"<This block of commented-out lines of code should be removed.(¾¦‘©
+T	java:S125"<This block of commented-out lines of code should be removed.(È€œÉÿÿÿÿÿ
+O	java:S125"<This block of commented-out lines of code should be removed.(Ìƒ•ò
+L	java:S106"9Replace this use of System.out or System.err by a logger.(°Ñ°
+L	java:S106"9Replace this use of System.out or System.err by a logger.(õì¯Ô
+L	java:S106"9Replace this use of System.out or System.err by a logger.(Éà¤
+O	java:S125"<This block of commented-out lines of code should be removed.(ÿ©Óı
+T	java:S125"<This block of commented-out lines of code should be removed.(©ñ±¸øÿÿÿÿ
+T	java:S125"<This block of commented-out lines of code should be removed.(‰ºÔ×ûÿÿÿÿ
+T	java:S125"<This block of commented-out lines of code should be removed.(šõé¯øÿÿÿÿ

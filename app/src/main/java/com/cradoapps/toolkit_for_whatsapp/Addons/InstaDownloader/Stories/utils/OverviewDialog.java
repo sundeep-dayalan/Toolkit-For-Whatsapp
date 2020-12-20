@@ -46,10 +46,12 @@ import java.net.URL;
 import java.util.List;
 
 import cz.msebera.android.httpclient.HttpEntity;
+import cz.msebera.android.httpclient.HttpHeaders;
 import cz.msebera.android.httpclient.HttpResponse;
 import cz.msebera.android.httpclient.client.HttpClient;
 import cz.msebera.android.httpclient.client.methods.HttpGet;
 import cz.msebera.android.httpclient.impl.client.DefaultHttpClient;
+import cz.msebera.android.httpclient.protocol.HTTP;
 import cz.msebera.android.httpclient.util.EntityUtils;
 
 /**
@@ -195,6 +197,9 @@ public class OverviewDialog extends Dialog implements View.OnClickListener {
             HttpClient httpClient = new DefaultHttpClient();
             System.out.println("Requesting URL: "+url);
             HttpGet httpGet = new HttpGet(url);
+            httpGet.setHeader(HTTP.USER_AGENT, "Instagram 9.5.2 (iPhone7,2; iPhone OS 9_3_3; en_US; en-US; scale=2.00; 750x1334) AppleWebKit/420+");
+            httpGet.setHeader(HttpHeaders.ACCEPT, "*/*");
+
             try {
                 HttpResponse response = httpClient.execute(httpGet);
                 HttpEntity httpEntity = response.getEntity();

@@ -1,81 +1,81 @@
 
+Z
+java:S1155Ç">Use isEmpty() to check whether the collection is empty or not.(—ìÚÜøÿÿÿÿ
+D
+java:S1604Ê"(Make this anonymous inner class a lambda(İíõŠüÿÿÿÿ
+q	java:S116'"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø¸åÓıÿÿÿÿ
+E
+java:S1659'"*Declare "customFont_B" on a separate line.(ø¸åÓıÿÿÿÿ
+D
+java:S1604ñ"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
 ?
-java:S1659&"$Declare "ok_btn" on a separate line.(˜…Íûÿÿÿÿ
-D
-java:S1604Š"(Make this anonymous inner class a lambda(İíõŠüÿÿÿÿ
-D
-java:S1604î"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
-A
-java:S5411ñ"*Use the primitive boolean expression here.(Ú¨³Ô
+java:S1604’"(Make this anonymous inner class a lambda(×ú¾¢
+e
+java:S1192±"IDefine a constant instead of duplicating this literal "NO DLETE" 3 times.(‚ßºüÿÿÿÿ
+P	java:S125>"<This block of commented-out lines of code should be removed.(Ö€*
+E
+java:S1659'"*Declare "customFont_R" on a separate line.(ø¸åÓıÿÿÿÿ
+q	java:S116'"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø¸åÓıÿÿÿÿ
+m	java:S116("QRename this field "ok_btn" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(û’Æß8„ÂøŞç.
+S
+java:S1874ˆ"0Remove this use of "fromHtml"; it is deprecated.(ÆÑå“úÿÿÿÿ8÷¶Ó¥à.
 K
-java:S1604‹"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ8Ú”º£à.
-R	java:S125Ó"<This block of commented-out lines of code should be removed.(Óã÷’
+java:S1604Ò"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ8‰áå˜á.
+E
+java:S1659("(Declare "cancel_btn" on a separate line.(û’Æß8„ÂøŞç.
+K
+java:S1604š"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ8Ú”º£à.
+Q	java:S125B"<This block of commented-out lines of code should be removed.(¨¿¥í
 D
-java:S1604Ç"(Make this anonymous inner class a lambda(İíõŠüÿÿÿÿ
-W	java:S125"<This block of commented-out lines of code should be removed.(¤Òşÿÿÿÿ
+java:S1604­"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
+D
+java:S1604"(Make this anonymous inner class a lambda(İíõŠüÿÿÿÿ
+R	java:S125î"<This block of commented-out lines of code should be removed.(ÖÃ´¤
+W	java:S125“"<This block of commented-out lines of code should be removed.(¤Òşÿÿÿÿ
 ‡
 java:S1128"eRemove this unused import 'com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcast_Viewer'.(Ì½ªòşÿÿÿÿ8‡ÎÚ¤à.
-e
-java:S1192®"IDefine a constant instead of duplicating this literal "NO DLETE" 3 times.(‚ßºüÿÿÿÿ
-K
-java:S1604¥"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ8‰áå˜á.
-V	java:S1259"<This block of commented-out lines of code should be removed.(Ûëè‘ıÿÿÿÿ
-Q	java:S125?"<This block of commented-out lines of code should be removed.(¨¿¥í
-T	java:S106Ó"9Replace this use of System.out or System.err by a logger.(‚ßºüÿÿÿÿ
-O	java:S106í"9Replace this use of System.out or System.err by a logger.(•Šï
-D
-java:S1604Ï"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
-G
-java:S1874Ÿ"0Remove this use of "fromHtml"; it is deprecated.(ò´öÔ
-T	java:S106‡"9Replace this use of System.out or System.err by a logger.(‚ßºüÿÿÿÿ
-t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
-C
-java:S1604x"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
-P	java:S125;"<This block of commented-out lines of code should be removed.(Ö€*
-Q	java:S125_"<This block of commented-out lines of code should be removed.(…ÖÛ‘
-R	java:S125§"<This block of commented-out lines of code should be removed.(ÖÃ´¤
-M
-java:S1874"0Remove this use of "fromHtml"; it is deprecated.(„ì€o8‰áå˜á.
-O	java:S106Ë"9Replace this use of System.out or System.err by a logger.(•Šï
-D
-java:S1604—"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
+R	java:S125ª"<This block of commented-out lines of code should be removed.(ÖÃ´¤
 ?
-java:S1604"(Make this anonymous inner class a lambda(×ú¾¢
-D
-java:S1604é"(Make this anonymous inner class a lambda(İíõŠüÿÿÿÿ
-q	java:S116%"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø¸åÓıÿÿÿÿ
-q	java:S116%"WRename this field "customFont_R" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø¸åÓıÿÿÿÿ
-F
-java:S5411™"*Use the primitive boolean expression here.(áµ£³ıÿÿÿÿ
-E
-java:S1659%"*Declare "customFont_R" on a separate line.(ø¸åÓıÿÿÿÿ
-Z
-java:S1155Ä">Use isEmpty() to check whether the collection is empty or not.(—ìÚÜøÿÿÿÿ
-t	java:S116*"ZRename this field "swipe_to_delete" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¢ÁÇÙüÿÿÿÿ
-@
-java:S1659&"%Declare "message" on a separate line.(˜…Íûÿÿÿÿ
-o	java:S116&"URename this field "cancel_btn" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(˜…Íûÿÿÿÿ
-q	java:S116%"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø¸åÓıÿÿÿÿ
-S
-java:S1874…"0Remove this use of "fromHtml"; it is deprecated.(ÆÑå“úÿÿÿÿ8÷¶Ó¥à.
-E
-java:S1659%"*Declare "customFont_M" on a separate line.(ø¸åÓıÿÿÿÿ
+java:S1604¥"(Make this anonymous inner class a lambda(×ú¾¢
+T	java:S106±"9Replace this use of System.out or System.err by a logger.(‚ßºüÿÿÿÿ
 ]
-java:S1192"FDefine a constant instead of duplicating this literal "DLETE" 3 times.(•Šï
-T	java:S106®"9Replace this use of System.out or System.err by a logger.(‚ßºüÿÿÿÿ
-o	java:S116&"URename this field "image_card" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(˜…Íûÿÿÿÿ
-=
-java:S1659&""Declare "head" on a separate line.(˜…Íûÿÿÿÿ
+java:S1192‘"FDefine a constant instead of duplicating this literal "DLETE" 3 times.(•Šï
+M
+java:S1874¡"0Remove this use of "fromHtml"; it is deprecated.(„ì€o8‰áå˜á.
+O	java:S106Î"9Replace this use of System.out or System.err by a logger.(•Šï
+B
+java:S1659("%Declare "message" on a separate line.(û’Æß8„ÂøŞç.
+V	java:S125<"<This block of commented-out lines of code should be removed.(Ûëè‘ıÿÿÿÿ
 D
-java:S1604ª"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
+java:S1604¨"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
+q	java:S116("URename this field "cancel_btn" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(û’Æß8„ÂøŞç.
 >
-java:S1604Z"(Make this anonymous inner class a lambda(×ú¾¢
+java:S1604]"(Make this anonymous inner class a lambda(×ú¾¢
+O	java:S106‘"9Replace this use of System.out or System.err by a logger.(•Šï
+T	java:S106Š"9Replace this use of System.out or System.err by a logger.(‚ßºüÿÿÿÿ
+A
+java:S5411ô"*Use the primitive boolean expression here.(Ú¨³Ô
 E
-java:S1659%"*Declare "customFont_B" on a separate line.(ø¸åÓıÿÿÿÿ
-R	java:S125ë"<This block of commented-out lines of code should be removed.(ÖÃ´¤
-?
-java:S1604¢"(Make this anonymous inner class a lambda(×ú¾¢
-k	java:S116&"QRename this field "ok_btn" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(˜…Íûÿÿÿÿ
+java:S1659'"*Declare "customFont_M" on a separate line.(ø¸åÓıÿÿÿÿ
+R	java:S125Ö"<This block of commented-out lines of code should be removed.(Óã÷’
+q	java:S116'"WRename this field "customFont_R" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø¸åÓıÿÿÿÿ
+Q	java:S125b"<This block of commented-out lines of code should be removed.(…ÖÛ‘
+D
+java:S1604"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
+G
+java:S1874¢"0Remove this use of "fromHtml"; it is deprecated.(ò´öÔ
+t	java:S116-"ZRename this field "swipe_to_delete" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¢ÁÇÙüÿÿÿÿ
+T	java:S106Ö"9Replace this use of System.out or System.err by a logger.(‚ßºüÿÿÿÿ
 C
-java:S1659&"(Declare "cancel_btn" on a separate line.(˜…Íûÿÿÿÿ
-O	java:S106"9Replace this use of System.out or System.err by a logger.(•Šï
+java:S1604{"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ
+D
+java:S1604ì"(Make this anonymous inner class a lambda(İíõŠüÿÿÿÿ
+A
+java:S1659("$Declare "ok_btn" on a separate line.(û’Æß8„ÂøŞç.
+O	java:S106ğ"9Replace this use of System.out or System.err by a logger.(•Šï
+K
+java:S1604Á"(Make this anonymous inner class a lambda(èŒÔùÿÿÿÿ8„ÂøŞç.
+q	java:S116("URename this field "image_card" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(û’Æß8„ÂøŞç.
+F
+java:S5411œ"*Use the primitive boolean expression here.(áµ£³ıÿÿÿÿ

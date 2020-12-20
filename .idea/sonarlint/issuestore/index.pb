@@ -15,3 +15,13 @@ Wapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Listeners/CrashReportListe
 Wapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/Broadcaster/PathUtil.java,9\1\917ce4a7241ec96186cc4c87ddd02fd9e42ebb30
 ~
 Napp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/CrashReport.java,0\d\0d78b33a3fb433785637adb6463fefc605632446
+ˆ
+Xapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/Broadcaster/Remainder.java,3\e\3e0e0039431fb295fbaf6b93da96aba55abcb197
+y
+Iapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/Splash.java,7\7\77f5307420a5fb211e4aafdd3f888ee2e2bd62f2
+{
+Kapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/SharedPrefs.java,4\b\4b4e3a8a1ea78971a8d673fdba5f2e9a7333de0f
+y
+Iapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/AppNotice.java,6\2\6253ae3e82763ab97c279840be602b3b78ee59cc
+‚
+Rapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/InAppReviewManager.java,a\2\a244645c5a7e17d788956f75d984bf105e77ed99

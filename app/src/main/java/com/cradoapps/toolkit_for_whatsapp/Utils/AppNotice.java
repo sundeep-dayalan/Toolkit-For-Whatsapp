@@ -20,6 +20,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcast_Viewer;
+import com.cradoapps.toolkit_for_whatsapp.activity.HomeActivity;
 import com.cradoapps.toolkit_for_whatsapp.activity.ViewFiles_GridView;
 import com.cradoapps.toolkit_for_whatsapp.adapters.GridView_Adapter_for_View_files;
 import com.ebanx.swipebtn.OnStateChangeListener;
@@ -155,7 +156,14 @@ public class AppNotice {
             @Override
             public void onClick(View view) {
                 dialog.dismiss();
-                openAppRating(context);
+                //openAppRating(context);
+                try {
+                    InAppReviewManager inAppReviewManager = new InAppReviewManager(context,(Activity)context);
+                    inAppReviewManager.openInAppReviewScreen();
+                } catch (Exception exception) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(exception,context);
+                    exception.printStackTrace();
+                }
             }
         });
 

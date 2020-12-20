@@ -20,8 +20,8 @@ public class InAppReviewManager {
     public InAppReviewManager(Context context,Activity approachingActivity){
         this.context=context;
         this.activity=approachingActivity;
-        //manager = ReviewManagerFactory.create(context);
-        manager = new FakeReviewManager(context);
+        manager = ReviewManagerFactory.create(context);
+        //manager = new FakeReviewManager(context);
     }
 
     public void openInAppReviewScreen(){
@@ -50,11 +50,11 @@ public class InAppReviewManager {
                     });
                 }
                 else{
-                    new AppNotice(context).askRating();
+                    Toast.makeText(context,"Something went wrong!",Toast.LENGTH_SHORT).show();
                 }
 
             } else {
-                new AppNotice(context).askRating();
+                Toast.makeText(context,"Something went wrong! Try again later",Toast.LENGTH_SHORT).show();
             }
         });
     }

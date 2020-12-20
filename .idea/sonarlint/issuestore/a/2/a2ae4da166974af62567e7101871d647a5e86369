@@ -1,221 +1,323 @@
 
-M
-java:S1444"4Make this "public static WHATSAPP_MEDIA" field final(éÂş²ıÿÿÿÿ
-V	java:S125"<This block of commented-out lines of code should be removed.(÷ÿÜ¤8…Ä§šá.
-v
-java:S3008"]Rename this field "WHATSAPP_MEDIA_GIF" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ııøÿÿÿÿ
-[	java:S125"<This block of commented-out lines of code should be removed.(•œşãûÿÿÿÿ8…Ä§šá.
-j	java:S116"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø¤ô¦
-j	java:S116"WRename this field "gif_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
-[	java:S125"<This block of commented-out lines of code should be removed.(“«Ğôÿÿÿÿÿ8…Ä§šá.
+I
+java:S3398æ"+Move this method into "StartHomeActivitiy".(ÄÊıµ8…Ä§šá.
+p	java:S100ñ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿ª½²üÿÿÿÿ8…Ä§šá.
+H
+java:S1612",Replace this lambda with a method reference.(ç‘‹ôüÿÿÿÿ
+U	java:S106Š"9Replace this use of System.out or System.err by a logger.(«±Èj8…Ä§šá.
+p
+java:S3776£"RRefactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.(ßíËã8…Ä§šá.
+f
+java:S1874Ä"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ŞÅóâşÿÿÿÿ8ùßˆŞç.
+s	java:S116b"^Rename this field "total_Media_Size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆÎù
 @
-java:S1659",Declare "audio_count_TV" on a separate line.(ÂŸÒÜ
-l	java:S116"YRename this field "audio_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÂŸÒÜ
-O
-java:S1444";Make this "public static WHATSAPP_MEDIA_PHOTOS" field final(Š¬”©
-p	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ8±Êç™á.
-|	java:S116"dRename this field "Sent_Documents_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-m	java:S116"ZRename this field "videos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
+java:S1659c"*Declare "gif_count_TV" on a separate line.(×‚óõ
+^	java:S125İ"<This block of commented-out lines of code should be removed.(•œşãûÿÿÿÿ8…Ä§šá.
+V	java:S106¦"9Replace this use of System.out or System.err by a logger.(Ÿíú™8…Ä§šá.
+^	java:S125İ"<This block of commented-out lines of code should be removed.(ı™ŠÜøÿÿÿÿ8…Ä§šá.
+a
+java:S1874Õ"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(îì¬Ô8ùßˆŞç.
+i
+java:S1192‘"FDefine a constant instead of duplicating this literal "/Sent" 5 times.(âÍğÑÿÿÿÿÿ8±Êç™á.
+H
+java:S5411ñ"*Use the primitive boolean expression here.(ì™ı8±Êç™á.
+[
+java:S1444r"@Make this "public static WHATSAPP_MEDIA_VOICE_NOTES" field final(·ŸËÛûÿÿÿÿ
 Y
-java:S1444"@Make this "public static WHATSAPP_MEDIA_VOICE_NOTES" field final(·ŸËÛûÿÿÿÿ
-u
-java:S1104"aMake WHATSAPP_MEDIA_PHOTOS a static final constant or non-public and provide accessors if needed.(Š¬”©
->
-java:S1659"*Declare "customFont_M" on a separate line.(Ø¤ô¦
-g	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(í¢Ø8±Êç™á.
-C
-java:S1185"(Remove this method to simply inherit it.(ËĞƒ8…Ä§šá.
-E
-java:S5411"*Use the primitive boolean expression here.(Ÿòú8±Êç™á.
-A	java:S131""Add a default case to this switch.(Ò“ÿšùÿÿÿÿ8…Ä§šá.
-S	java:S106"9Replace this use of System.out or System.err by a logger.(ûİ×¿8…Ä§šá.
-F
-java:S1659"-Declare "cardBroadcaster" on a separate line.(ÿà°Üüÿÿÿÿ
-Q
-java:S1444"8Make this "public static WHATSAPP_MEDIA_GIF" field final(¯ııøÿÿÿÿ
-m
-java:S3776"RRefactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.(ßíËã8…Ä§šá.
-i	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÅôÜ£şÿÿÿÿ
-[	java:S125"<This block of commented-out lines of code should be removed.(ı™ŠÜøÿÿÿÿ8…Ä§šá.
-l	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Š†Ìúÿÿÿÿ8±Êç™á.
-F
-java:S3398"+Move this method into "StartHomeActivitiy".(ÄÊıµ8…Ä§šá.
-f
-java:S1192"FDefine a constant instead of duplicating this literal "/Sent" 5 times.(âÍğÑÿÿÿÿÿ8±Êç™á.
-u
-java:S3008"bRename this field "WHATSAPP_MEDIA_STICKERS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ş¼€7
-}
-java:S1104"dMake WHATSAPP_MEDIA_DOCUMENTS a static final constant or non-public and provide accessors if needed.(˜±„Öüÿÿÿÿ
-J
-java:S5411"*Use the primitive boolean expression here.(¼É»çùÿÿÿÿ8±Êç™á.
-f
-java:S1192"FDefine a constant instead of duplicating this literal "title" 9 times.(İâƒèüÿÿÿÿ8‰¦İ™á.
-q
-java:S3008"VRename this field "ROOT_FOLDER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëæ8ğ£§šá.
-m	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù®ˆüÿÿÿÿ8…Ä§šá.
-S	java:S106"9Replace this use of System.out or System.err by a logger.(‰÷ıÛ8…Ä§šá.
-y
-java:S3008"`Rename this field "WHATSAPP_MEDIA_VIDEOS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ãÓ£ÿÿÿÿÿ
-|	java:S116"dRename this field "total_Media_Size_Range_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºá‚›øÿÿÿÿ
-H
-java:S1659"/Declare "quickAccessLayout" on a separate line.(û„ÜÈùÿÿÿÿ
-E
-java:S1612",Replace this lambda with a method reference.(ç‘‹ôüÿÿÿÿ
-[	java:S125"<This block of commented-out lines of code should be removed.(ü¿„…üÿÿÿÿ8…Ä§šá.
-L
-java:S1602",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ8…Ä§šá.
->
-java:S1659"*Declare "gif_count_TV" on a separate line.(×‚óõ
-j	java:S116"WRename this field "memory_guage" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ò ø¾
-U
-java:S1117":Rename "drawer" which hides the field declared at line 95.(…üµø8…Ä§šá.
-
-java:S1104"fMake WHATSAPP_MEDIA_VOICE_NOTES a static final constant or non-public and provide accessors if needed.(·ŸËÛûÿÿÿÿ
-M
-java:S1659"4Declare "Sent_Videos_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
-E
-java:S5411"*Use the primitive boolean expression here.(‰ ÷â8±Êç™á.
-L
-java:S1444"1Make this "public static ROOT_FOLDER" field final(ëæ8ğ£§šá.
-E
-java:S5411"*Use the primitive boolean expression here.(ì™ı8±Êç™á.
-D
-java:S1659"0Declare "documents_count_TV" on a separate line.(×‚óõ
+java:S1444t">Make this "public static WHATSAPP_MEDIA_DOCUMENTS" field final(˜±„Öüÿÿÿÿ
+X
+java:S1117Õ":Rename "drawer" which hides the field declared at line 97.(…üµø8…Ä§šá.
+q	java:S116c"\Rename this field "stickers_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
+b
+java:S2259Ë"DA "NullPointerException" could be thrown; "cursor" is nullable here.(®¶ëü8ıÕâíá.
 G
-java:S1659".Declare "cardVideoTrimmer" on a separate line.(ÿà°Üüÿÿÿÿ
-[	java:S125"<This block of commented-out lines of code should be removed.(ÿ˜âÖùÿÿÿÿ8…Ä§šá.
-w
-java:S1104"^Make WHATSAPP_MEDIA_GIF a static final constant or non-public and provide accessors if needed.(¯ııøÿÿÿÿ
-t
-java:S3008"`Rename this field "WHATSAPP_MEDIA_PHOTOS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Š¬”©
-y	java:S116"aRename this field "Sent_Photos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-r
-java:S3008"YRename this field "WHATSAPP_MEDIA" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(éÂş²ıÿÿÿÿ
-B
-java:S1659")Declare "cardMyFiles" on a separate line.(ÿà°Üüÿÿÿÿ
-V	java:S125"<This block of commented-out lines of code should be removed.(³­8…Ä§šá.
-r
-java:S1104"WMake ROOT_FOLDER a static final constant or non-public and provide accessors if needed.(ëæ8ğ£§šá.
-|
-java:S3008"cRename this field "WHATSAPP_MEDIA_DOCUMENTS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(˜±„Öüÿÿÿÿ
-T
-java:S1444";Make this "public static WHATSAPP_MEDIA_VIDEOS" field final(­ãÓ£ÿÿÿÿÿ
+java:S1659b"1Declare "total_Media_Size_TV" on a separate line.(ÆÎù
+I
+java:S1659€"-Declare "cardPhotoEditor" on a separate line.(ÿà°Üüÿÿÿÿ
+{	java:S116y"aRename this field "Sent_Videos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+f
+java:S1874©"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¾Â€ıÿÿÿÿ8ùßˆŞç.
 F
-java:S1659"-Declare "cardPhotoEditor" on a separate line.(ÿà°Üüÿÿÿÿ
-U
-java:S3398"5Move this method into "AsyncTask_RecentStoriesCount".(¿ ÿÿÿÿÿ8…Ä§šá.
-U
-java:S1117":Rename "drawer" which hides the field declared at line 95.(…üµø8…Ä§šá.
-q	java:S116"^Rename this field "total_Media_Size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆÎù
-m	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(àÒí¶øÿÿÿÿ8…Ä§šá.
-y
-java:S1104"`Make WHATSAPP_MEDIA_AUDIO a static final constant or non-public and provide accessors if needed.(²¨øÛøÿÿÿÿ
-[	java:S125"<This block of commented-out lines of code should be removed.(ø½Ûİşÿÿÿÿ8…Ä§šá.
-y	java:S116"aRename this field "Sent_Videos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-s
-java:S1104"ZMake WHATSAPP_MEDIA a static final constant or non-public and provide accessors if needed.(éÂş²ıÿÿÿÿ
-U	java:S125"<This block of commented-out lines of code should be removed.(ÑØ«X8…Ä§šá.
-~
-java:S3008"eRename this field "WHATSAPP_MEDIA_VOICE_NOTES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·ŸËÛûÿÿÿÿ
-S
-java:S1444":Make this "public static WHATSAPP_MEDIA_AUDIO" field final(²¨øÛøÿÿÿÿ
-C
-java:S1185"(Remove this method to simply inherit it.(ËĞƒ8…Ä§šá.
-D
-java:S1659"0Declare "TOTAL_STORAGE_SIZE" on a separate line.(¾®Ëú
-C
-java:S1185"(Remove this method to simply inherit it.(åš«8…Ä§šá.
-I
-java:S1481")Remove this unused "file" local variable.(àÎÙóÿÿÿÿÿ8…Ä§šá.
-L
-java:S1659"3Declare "Sent_Audio_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
-[	java:S125"<This block of commented-out lines of code should be removed.(ØæäÒüÿÿÿÿ8…Ä§šá.
-W
-java:S1444">Make this "public static WHATSAPP_MEDIA_DOCUMENTS" field final(˜±„Öüÿÿÿÿ
-o	java:S116"\Rename this field "stickers_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
-J
-java:S5411"*Use the primitive boolean expression here.(Ì…Ï­úÿÿÿÿ8±Êç™á.
-p	java:S116"]Rename this field "TOTAL_STORAGE_SIZE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾®Ëú
->
-java:S1659"*Declare "customFont_L" on a separate line.(Ø¤ô¦
-J
-java:S5411"*Use the primitive boolean expression here.(“ ü–ıÿÿÿÿ8±Êç™á.
-E
-java:S1659"1Declare "total_Media_Size_TV" on a separate line.(ÆÎù
-P
-java:S1659"7Declare "Sent_Documents_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
-J
-java:S1659"1Declare "cardInstaDownloader" on a separate line.(ÿà°Üüÿÿÿÿ
-I
-java:S1481")Remove this unused "file" local variable.(àÎÙóÿÿÿÿÿ8…Ä§šá.
-h	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦¤˜å8…Ä§šá.
-C
-java:S1659"/Declare "stickers_count_TV" on a separate line.(×‚óõ
-[	java:S125"<This block of commented-out lines of code should be removed.(å¸üùÿÿÿÿ8…Ä§šá.
-n	java:S116"[Rename this field "TOTAL_MEDIA_SIZE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾®Ëú
-V	java:S125"<This block of commented-out lines of code should be removed.(‹»±ç8…Ä§šá.
-m	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¤¢šÅüÿÿÿÿ8…Ä§šá.
-K
-java:S1172"+Remove this unused method parameter "view".(óÆ•şÿÿÿÿ8…Ä§šá.
-C
-java:S1185"(Remove this method to simply inherit it.(åš«8…Ä§šá.
+java:S1185ß"(Remove this method to simply inherit it.(ËĞƒ8…Ä§šá.
+Y	java:S125ö"<This block of commented-out lines of code should be removed.(› ›‹8…Ä§šá.
+`
+java:S1874†"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(æ„õ,8ùßˆŞç.
+Q
+java:S1128M"5Remove this unused import 'java.io.FileOutputStream'.(˜«ªg8şÕâíá.
+^	java:S125Ò"<This block of commented-out lines of code should be removed.(ëèê³ûÿÿÿÿ8ÖªÆŞç.
+f
+java:S1874—"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(°˜ùˆÿÿÿÿÿ8ùßˆŞç.
+X
+java:S1874	"5Remove this use of "getBlockCount"; it is deprecated.(ê›Ù˜ùÿÿÿÿ8ùßˆŞç.
 x
-java:S3008"_Rename this field "WHATSAPP_MEDIA_AUDIO" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²¨øÛøÿÿÿÿ
-v	java:S116"^Rename this field "Sent_GIF_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-v
-java:S1104"cMake WHATSAPP_MEDIA_STICKERS a static final constant or non-public and provide accessors if needed.(Ş¼€7
-x	java:S116"`Rename this field "Sent_Audio_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-S	java:S106"9Replace this use of System.out or System.err by a logger.(Ÿíú™8…Ä§šá.
-l	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Üó¦°ıÿÿÿÿ8±Êç™á.
-p	java:S116"]Rename this field "documents_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
-h	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(òŠ¢ı8…Ä§šá.
-p	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îûÏ‡øÿÿÿÿ8±Êç™á.
-k
-java:S1301"KReplace this "switch" statement by "if" statements to increase readability.(Ò“ÿšùÿÿÿÿ8±Êç™á.
-@
-java:S1659",Declare "voice_count_TV" on a separate line.(×‚óõ
-j	java:S116"WRename this field "customFont_L" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø¤ô¦
-J
-java:S1659"1Declare "Sent_GIF_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
-l	java:S116"YRename this field "voice_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
-C
-java:S1659"*Declare "cardDpEditor" on a separate line.(ÿà°Üüÿÿÿÿ
-m	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿ª½²üÿÿÿÿ8…Ä§šá.
+java:S2637¨"ZParameter 2 to this call is marked "androidx.annotation.NonNull" but null could be passed.(Öƒà8ùßˆŞç.
+l	java:S116~"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø¤ô¦
+F
+java:S1185œ"(Remove this method to simply inherit it.(åš«8…Ä§šá.
+N
+java:S1172è"+Remove this unused method parameter "view".(óÆ•şÿÿÿÿ8…Ä§šá.
+M
+java:S5411¶"*Use the primitive boolean expression here.(Ì…Ï­úÿÿÿÿ8±Êç™á.
+w
+java:S1104o"aMake WHATSAPP_MEDIA_PHOTOS a static final constant or non-public and provide accessors if needed.(Š¬”©
+s	java:S117Í	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ8±Êç™á.
+^	java:S125Œ
+"<This block of commented-out lines of code should be removed.(à½‰ùûÿÿÿÿ8ùßˆŞç.
 z
-java:S1104"aMake WHATSAPP_MEDIA_VIDEOS a static final constant or non-public and provide accessors if needed.(­ãÓ£ÿÿÿÿÿ
-m	java:S116"ZRename this field "photos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
-Q
-java:S1659"1Declare "memoryManagerLayout" on a separate line.(ı´µ’úÿÿÿÿ8ë™…šá.
-G
-java:S1659".Declare "cardStickerMaker" on a separate line.(ÿà°Üüÿÿÿÿ
-[	java:S125"<This block of commented-out lines of code should be removed.(ºìÎÏùÿÿÿÿ8…Ä§šá.
-R
-java:S2589"7Remove this expression which always evaluates to "true"(í‘¯ã8±Êç™á.
+java:S3008u"_Rename this field "WHATSAPP_MEDIA_AUDIO" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²¨øÛøÿÿÿÿ
+F
+java:S1185"(Remove this method to simply inherit it.(åš«8…Ä§šá.
+a
+java:S1874"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(Ø—¸8ùßˆŞç.
+p	java:S100¬"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù®ˆüÿÿÿÿ8…Ä§šá.
+f
+java:S1874Ï"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ëƒØéÿÿÿÿÿ8ùßˆŞç.
+
+java:S1104t"dMake WHATSAPP_MEDIA_DOCUMENTS a static final constant or non-public and provide accessors if needed.(˜±„Öüÿÿÿÿ
 H
-java:S1659"/Declare "cardMemoryManager" on a separate line.(ÿà°Üüÿÿÿÿ
-h	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼”çÏ8…Ä§šá.
-m	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îûÏ‡øÿÿÿÿ8…Ä§šá.
-P
-java:S1444"=Make this "public static WHATSAPP_MEDIA_STICKERS" field final(Ş¼€7
-A
-java:S1659"-Declare "videos_count_TV" on a separate line.(×‚óõ
-V	java:S125"<This block of commented-out lines of code should be removed.(ª”·ê8…Ä§šá.
-V	java:S125"<This block of commented-out lines of code should be removed.(› ›‹8…Ä§šá.
-[	java:S125"<This block of commented-out lines of code should be removed.(¡Ã’üÿÿÿÿ8…Ä§šá.
-R	java:S106"9Replace this use of System.out or System.err by a logger.(«±Èj8…Ä§šá.
-j	java:S116"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø¤ô¦
-h	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(°¼Òİ8…Ä§šá.
-[	java:S125"<This block of commented-out lines of code should be removed.(ØæäÒüÿÿÿÿ8…Ä§šá.
-C
-java:S1185"(Remove this method to simply inherit it.(ËĞƒ8…Ä§šá.
-_
-java:S2259"DA "NullPointerException" could be thrown; "cursor" is nullable here.(®¶ëü8ıÕâíá.
-T
-java:S1128"4Remove this unused import 'android.app.AlertDialog'.(ª½øşüÿÿÿÿ8şÕâíá.
-Q
-java:S1128"1Remove this unused import 'java.io.OutputStream'.(Ó ³ÿÿÿÿÿ8şÕâíá.
-R
-java:S1128"7Remove this unused import 'android.app.ProgressDialog'.(¶ÍÔÓ8şÕâíá.
+java:S5411Ù"*Use the primitive boolean expression here.(Ÿòú8±Êç™á.
+E
+java:S1659€")Declare "cardMyFiles" on a separate line.(ÿà°Üüÿÿÿÿ
+l	java:S116~"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø¤ô¦
+f
+java:S1874”"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¤—¨»øÿÿÿÿ8ùßˆŞç.
+F
+java:S1659c"0Declare "documents_count_TV" on a separate line.(×‚óõ
+f
+java:S1874¶"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(‹êÏùÿÿÿÿ8ùßˆŞç.
+t
+java:S1104g"WMake ROOT_FOLDER a static final constant or non-public and provide accessors if needed.(ëæ8ğ£§šá.
+K
+java:S1659€"/Declare "cardMemoryManager" on a separate line.(ÿà°Üüÿÿÿÿ
+B
+java:S1659c",Declare "voice_count_TV" on a separate line.(×‚óõ
+H
+java:S5411·"*Use the primitive boolean expression here.(Œõ8ùßˆŞç.
+{
+java:S1104u"`Make WHATSAPP_MEDIA_AUDIO a static final constant or non-public and provide accessors if needed.(²¨øÛøÿÿÿÿ
+r	java:S116c"]Rename this field "documents_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
+o	java:S116c"ZRename this field "photos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
+f
+java:S1874²"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¥Ö½ëûÿÿÿÿ8ùßˆŞç.
+a
+java:S1874Š"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ß¹˜µ8ùßˆŞç.
+V	java:S106¦"9Replace this use of System.out or System.err by a logger.(ûİ×¿8…Ä§šá.
+s
+java:S3008g"VRename this field "ROOT_FOLDER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëæ8ğ£§šá.
+k	java:S100¼"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦¤˜å8…Ä§šá.
+H
+java:S5411«"*Use the primitive boolean expression here.(‰ ÷â8±Êç™á.
+V
+java:S1444p";Make this "public static WHATSAPP_MEDIA_VIDEOS" field final(­ãÓ£ÿÿÿÿÿ
+f
+java:S1874ó"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¯¿­‰ùÿÿÿÿ8ùßˆŞç.
+[	java:S106˜"9Replace this use of System.out or System.err by a logger.(°ˆâØúÿÿÿÿ8ùßˆŞç.
+^	java:S125İ"<This block of commented-out lines of code should be removed.(´£ç‚øÿÿÿÿ8ùßˆŞç.
+]	java:S125f"<This block of commented-out lines of code should be removed.(ü¿„…üÿÿÿÿ8…Ä§šá.
+D	java:S131õ""Add a default case to this switch.(Ò“ÿšùÿÿÿÿ8…Ä§šá.
+^	java:S125Ü
+"<This block of commented-out lines of code should be removed.(å¸üùÿÿÿÿ8…Ä§šá.
+€
+java:S3008r"eRename this field "WHATSAPP_MEDIA_VOICE_NOTES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·ŸËÛûÿÿÿÿ
+L
+java:S1659y"1Declare "Sent_GIF_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
 O
-java:S1128"5Remove this unused import 'java.io.FileOutputStream'.(˜«ªg8şÕâíá.
-V	java:S125"<This block of commented-out lines of code should be removed.(‘È†š8şÕâíá.
+java:S1602",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ8…Ä§šá.
+N
+java:S1444g"1Make this "public static ROOT_FOLDER" field final(ëæ8ğ£§šá.
+j	java:S101İ"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(í¢Ø8±Êç™á.
+i
+java:S1192µ"FDefine a constant instead of duplicating this literal "title" 9 times.(İâƒèüÿÿÿÿ8‰¦İ™á.
+f
+java:S1874ğ"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(Á±€Ğøÿÿÿÿ8ùßˆŞç.
+~
+java:S4144¤
+"`Update this method so that its implementation is not identical to "getFolderCount" on line 1256.(‚Ä§³8ùßˆŞç.
+t
+java:S3008n"YRename this field "WHATSAPP_MEDIA" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(éÂş²ıÿÿÿÿ
+
+java:S1104r"fMake WHATSAPP_MEDIA_VOICE_NOTES a static final constant or non-public and provide accessors if needed.(·ŸËÛûÿÿÿÿ
+f
+java:S1874¢"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(øòË‘üÿÿÿÿ8ùßˆŞç.
+R
+java:S1444q"=Make this "public static WHATSAPP_MEDIA_STICKERS" field final(Ş¼€7
+o	java:S101ó
+"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Üó¦°ıÿÿÿÿ8±Êç™á.
+@
+java:S1659~"*Declare "customFont_L" on a separate line.(Ø¤ô¦
+f
+java:S1874ã"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(§Œ–Úıÿÿÿÿ8ùßˆŞç.
+F
+java:S1604”
+"(Make this anonymous inner class a lambda(»Î¶ì8ùßˆŞç.
+T
+java:S1659†"1Declare "memoryManagerLayout" on a separate line.(ı´µ’úÿÿÿÿ8ë™…šá.
+n	java:S116d"YRename this field "audio_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÂŸÒÜ
+[	java:S106"9Replace this use of System.out or System.err by a logger.(ôË¢İüÿÿÿÿ8ùßˆŞç.
+O
+java:S1444n"4Make this "public static WHATSAPP_MEDIA" field final(éÂş²ıÿÿÿÿ
+I
+java:S1659€"-Declare "cardBroadcaster" on a separate line.(ÿà°Üüÿÿÿÿ
+Q
+java:S1444o";Make this "public static WHATSAPP_MEDIA_PHOTOS" field final(Š¬”©
+n	java:S116c"YRename this field "voice_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
+f
+java:S1874‘"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(âÍğÑÿÿÿÿÿ8ùßˆŞç.
+N
+java:S1659y"3Declare "Sent_Audio_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
+F
+java:S1659€"*Declare "cardDpEditor" on a separate line.(ÿà°Üüÿÿÿÿ
+n
+java:S1301õ"KReplace this "switch" statement by "if" statements to increase readability.(Ò“ÿšùÿÿÿÿ8±Êç™á.
+V
+java:S1128"4Remove this unused import 'android.app.AlertDialog'.(ª½øşüÿÿÿÿ8şÕâíá.
+~
+java:S3008t"cRename this field "WHATSAPP_MEDIA_DOCUMENTS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(˜±„Öüÿÿÿÿ
+a
+java:S1874¸"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ğÇ¨û8ùßˆŞç.
+|
+java:S1104p"aMake WHATSAPP_MEDIA_VIDEOS a static final constant or non-public and provide accessors if needed.(­ãÓ£ÿÿÿÿÿ
+{	java:S116y"aRename this field "Sent_Photos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+l	java:S116c"WRename this field "gif_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
+f
+java:S1874Ğ"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(Ë¼¤¤ıÿÿÿÿ8ùßˆŞç.
+s	java:S117§	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îûÏ‡øÿÿÿÿ8±Êç™á.
+K
+java:S1604ı
+"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8ùßˆŞç.
+T
+java:S1128"7Remove this unused import 'android.app.ProgressDialog'.(¶ÍÔÓ8şÕâíá.
+f
+java:S1874µ"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ÿÈÅ½ûÿÿÿÿ8ùßˆŞç.
+p	java:S116x"[Rename this field "TOTAL_MEDIA_SIZE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾®Ëú
+^	java:S125”"<This block of commented-out lines of code should be removed.(ø½Ûİşÿÿÿÿ8…Ä§šá.
+Y	java:S125 	"<This block of commented-out lines of code should be removed.(‹»±ç8…Ä§šá.
+H
+java:S5411´"*Use the primitive boolean expression here.(ñ‹‡æ8ùßˆŞç.
+U
+java:S1444u":Make this "public static WHATSAPP_MEDIA_AUDIO" field final(²¨øÛøÿÿÿÿ
+f
+java:S1874"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¶óÔŠüÿÿÿÿ8ùßˆŞç.
+l	java:S117Ï"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÅôÜ£şÿÿÿÿ
+C
+java:S1659c"-Declare "videos_count_TV" on a separate line.(×‚óõ
+f
+java:S1874£"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ˆ½éåúÿÿÿÿ8ùßˆŞç.
+M
+java:S5411Î"*Use the primitive boolean expression here.(“ ü–ıÿÿÿÿ8±Êç™á.
+M
+java:S5411"*Use the primitive boolean expression here.(¼É»çùÿÿÿÿ8±Êç™á.
+~	java:S116e"dRename this field "total_Media_Size_Range_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºá‚›øÿÿÿÿ
+k	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(°¼Òİ8…Ä§šá.
+o	java:S116c"ZRename this field "videos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‚óõ
+Y	java:S125Í"<This block of commented-out lines of code should be removed.(³­8…Ä§šá.
+f
+java:S1874Ó"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(Ş’é©øÿÿÿÿ8ùßˆŞç.
+~	java:S116y"dRename this field "Sent_Documents_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+Y	java:S125‘
+"<This block of commented-out lines of code should be removed.(ó×ÎÜ8ùßˆŞç.
+a
+java:S1874­"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(×½‹Ù8ùßˆŞç.
+X
+java:S1117¸":Rename "drawer" which hides the field declared at line 97.(…üµø8…Ä§šá.
+f
+java:S1874ß"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ïÖ‚¼úÿÿÿÿ8ùßˆŞç.
+@
+java:S1659~"*Declare "customFont_M" on a separate line.(Ø¤ô¦
+Y	java:S125š"<This block of commented-out lines of code should be removed.(ê’¡ä8ùßˆŞç.
+E
+java:S1659c"/Declare "stickers_count_TV" on a separate line.(×‚óõ
+B
+java:S1659d",Declare "audio_count_TV" on a separate line.(ÂŸÒÜ
+a
+java:S1874™"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(Ü¶ª8ùßˆŞç.
+^	java:S125ê"<This block of commented-out lines of code should be removed.(ºìÎÏùÿÿÿÿ8…Ä§šá.
+f
+java:S1874ó"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(›ğ †ûÿÿÿÿ8ùßˆŞç.
+a
+java:S1874‚"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(õù«¹8ùßˆŞç.
+[	java:S106–
+"9Replace this use of System.out or System.err by a logger.(£¢ÑÙùÿÿÿÿ8ùßˆŞç.
+X
+java:S3398•"5Move this method into "AsyncTask_RecentStoriesCount".(¿ ÿÿÿÿÿ8…Ä§šá.
+Y	java:S125ş"<This block of commented-out lines of code should be removed.(÷ÿÜ¤8…Ä§šá.
+Y	java:S125ß"<This block of commented-out lines of code should be removed.(ÇÊ¹Ü8ùßˆŞç.
+f
+java:S1874˜"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(æ›Æüÿÿÿÿ8ùßˆŞç.
+^	java:S125ã"<This block of commented-out lines of code should be removed.(ÿ˜âÖùÿÿÿÿ8…Ä§šá.
+R
+java:S1659y"7Declare "Sent_Documents_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
+p	java:S100Ü"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(àÒí¶øÿÿÿÿ8…Ä§šá.
+^	java:S125ë"<This block of commented-out lines of code should be removed.(ØæäÒüÿÿÿÿ8…Ä§šá.
+k	java:S100€"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼”çÏ8…Ä§šá.
+p	java:S100Í"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¤¢šÅüÿÿÿÿ8…Ä§šá.
+z	java:S116y"`Rename this field "Sent_Audio_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+U
+java:S2589È"7Remove this expression which always evaluates to "true"(í‘¯ã8±Êç™á.
+]	java:S110W"<This class has 9 parents which is greater than 5 authorized.(ë¶ £úÿÿÿÿ8ùßˆŞç.
+a
+java:S1874õ"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ĞíŠÚ8ùßˆŞç.
+k	java:S100¾"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(òŠ¢ı8…Ä§šá.
+Y	java:S125¡"<This block of commented-out lines of code should be removed.(‘È†š8şÕâíá.
+v
+java:S3008o"`Rename this field "WHATSAPP_MEDIA_PHOTOS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Š¬”©
+S
+java:S1444s"8Make this "public static WHATSAPP_MEDIA_GIF" field final(¯ııøÿÿÿÿ
+S
+java:S1128P"1Remove this unused import 'java.io.OutputStream'.(Ó ³ÿÿÿÿÿ8şÕâíá.
+Y	java:S125ø	"<This block of commented-out lines of code should be removed.(ó×ÎÜ8ùßˆŞç.
+F
+java:S1185„	"(Remove this method to simply inherit it.(ËĞƒ8…Ä§šá.
+p	java:S100§	"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îûÏ‡øÿÿÿÿ8…Ä§šá.
+a
+java:S1874À"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(Ê÷±Æ8ùßˆŞç.
+u
+java:S3776•"RRefactor this method to reduce its Cognitive Complexity from 18 to the 15 allowed.(¿ ÿÿÿÿÿ8ùßˆŞç.
+F
+java:S1659x"0Declare "TOTAL_STORAGE_SIZE" on a separate line.(¾®Ëú
+l	java:S116~"WRename this field "customFont_L" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø¤ô¦
+^	java:S125˜	"<This block of commented-out lines of code should be removed.(“«Ğôÿÿÿÿÿ8…Ä§šá.
+^	java:S125­"<This block of commented-out lines of code should be removed.(ØæäÒüÿÿÿÿ8…Ä§šá.
+r	java:S116x"]Rename this field "TOTAL_STORAGE_SIZE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾®Ëú
+M
+java:S1659€"1Declare "cardInstaDownloader" on a separate line.(ÿà°Üüÿÿÿÿ
+W
+java:S1874	"4Remove this use of "getBlockSize"; it is deprecated.(ÄÀÆûÿÿÿÿÿ8ùßˆŞç.
+x
+java:S1104q"cMake WHATSAPP_MEDIA_STICKERS a static final constant or non-public and provide accessors if needed.(Ş¼€7
+K
+java:S1128R".Remove this unused import 'java.util.Objects'.(¼¸õ›8ùßˆŞç.
+J
+java:S1659€".Declare "cardVideoTrimmer" on a separate line.(ÿà°Üüÿÿÿÿ
+f
+java:S1874÷"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(‡ï¾Õûÿÿÿÿ8ùßˆŞç.
+Y	java:S125Ä"<This block of commented-out lines of code should be removed.(ª”·ê8…Ä§šá.
+Q
+java:S1874«"3Remove this use of "insertImage"; it is deprecated.(Š„Ÿ†8ùßˆŞç.
+y
+java:S1104s"^Make WHATSAPP_MEDIA_GIF a static final constant or non-public and provide accessors if needed.(¯ııøÿÿÿÿ
+l	java:S116{"WRename this field "memory_guage" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ò ø¾
+O
+java:S1659y"4Declare "Sent_Videos_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
+{
+java:S3008p"`Rename this field "WHATSAPP_MEDIA_VIDEOS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ãÓ£ÿÿÿÿÿ
+u
+java:S1104n"ZMake WHATSAPP_MEDIA a static final constant or non-public and provide accessors if needed.(éÂş²ıÿÿÿÿ
+X	java:S125²"<This block of commented-out lines of code should be removed.(ÑØ«X8…Ä§šá.
+x
+java:S3008s"]Rename this field "WHATSAPP_MEDIA_GIF" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ııøÿÿÿÿ
+o	java:S101‚	"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Š†Ìúÿÿÿÿ8±Êç™á.
+F
+java:S1185õ
+"(Remove this method to simply inherit it.(ËĞƒ8…Ä§šá.
+w
+java:S3008q"bRename this field "WHATSAPP_MEDIA_STICKERS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ş¼€7
+^	java:S125ı"<This block of commented-out lines of code should be removed.(¡Ã’üÿÿÿÿ8…Ä§šá.
+K
+java:S1659‚"/Declare "quickAccessLayout" on a separate line.(û„ÜÈùÿÿÿÿ
+x	java:S116y"^Rename this field "Sent_GIF_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+J
+java:S1659€".Declare "cardStickerMaker" on a separate line.(ÿà°Üüÿÿÿÿ
+f
+java:S1874’"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ÏÉÎåşÿÿÿÿ8ùßˆŞç.
+V	java:S106©"9Replace this use of System.out or System.err by a logger.(‰÷ıÛ8…Ä§šá.
