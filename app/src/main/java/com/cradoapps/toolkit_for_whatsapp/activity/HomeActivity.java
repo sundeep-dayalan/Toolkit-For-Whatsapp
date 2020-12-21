@@ -1,6 +1,7 @@
 package com.cradoapps.toolkit_for_whatsapp.activity;
 
 import android.Manifest;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
@@ -54,6 +55,7 @@ import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClipboardMonitorService;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.FileUtils;
+import com.cradoapps.toolkit_for_whatsapp.Utils.InAppReviewManager;
 import com.cradoapps.toolkit_for_whatsapp.Utils.QuickAccess;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.toolkit_for_whatsapp.data.FilesData;
@@ -139,6 +141,18 @@ public class HomeActivity extends AppCompatActivity
         try {
             updateQuickAccess();
             checkWhatsAppFilesAvailablility();
+
+            if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
+                try {
+                    InAppReviewManager inAppReviewManager = new InAppReviewManager(HomeActivity.this,HomeActivity.this);
+                    inAppReviewManager.openInAppReviewScreen();
+                } catch (Exception exception) {
+                    CrashReport.convertAndWriteExceptionToCrashReport(exception,HomeActivity.this);
+                    exception.printStackTrace();
+                }
+
+            }
+
         } catch (Exception exception) {
             exception.printStackTrace();
             CrashReport.convertAndWriteExceptionToCrashReport(exception,this);
@@ -203,15 +217,20 @@ public class HomeActivity extends AppCompatActivity
 
             runOnUiThread(() -> {
 
-                if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
-                    new AppNotice(HomeActivity.this).askRating();
-                }
-
 //                if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
-//                    InAppReviewManager inAppReviewManager=new InAppReviewManager(HomeActivity.this,HomeActivity.this);
-//                    inAppReviewManager.openInAppReviewScreen();
-//
+//                    new AppNotice(HomeActivity.this).askRating();
 //                }
+
+                if (SharedPrefs.shouldItShowRateUs(getApplicationContext())) {
+                    try {
+                        InAppReviewManager inAppReviewManager = new InAppReviewManager(HomeActivity.this,HomeActivity.this);
+                        inAppReviewManager.openInAppReviewScreen();
+                    } catch (Exception exception) {
+                        CrashReport.convertAndWriteExceptionToCrashReport(exception,HomeActivity.this);
+                        exception.printStackTrace();
+                    }
+
+                }
 
             });
 

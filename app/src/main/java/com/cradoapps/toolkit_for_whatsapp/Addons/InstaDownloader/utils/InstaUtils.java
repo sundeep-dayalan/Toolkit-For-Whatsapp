@@ -58,6 +58,8 @@ public class InstaUtils {
     private static final String igAuth = "https://www.instagram.com/accounts/login/ajax/";
     private static final String ig = "https://www.instagram.com/";
     private static final String storiesFeed = "https://i.instagram.com/api/v1/feed/reels_tray/";
+    //static String versionName = BuildConfig.VERSION_NAME;
+    static String versionName = "1.1";
 
     public static String login(String username, String pass) throws Exception {
         getInitCookies(ig);
@@ -84,7 +86,7 @@ public class InstaUtils {
             extractAndSetCookies(httpURLConnection);
             JSONObject jsonObject = new JSONObject(buildResultString(httpURLConnection));
             if (jsonObject.get("user").toString().isEmpty()) {
-                return BuildConfig.VERSION_NAME;
+                return versionName;
             }
 
             return jsonObject.get("authenticated").toString();
@@ -497,7 +499,7 @@ public class InstaUtils {
                         if (pair.length == 2) {
                             session_id = pair[1];
                         } else {
-                            session_id = BuildConfig.VERSION_NAME;
+                            session_id = versionName;
                         }
                     }
                     if (parse.startsWith("ds_user_id")) {
@@ -505,7 +507,7 @@ public class InstaUtils {
                         if (pair.length == 2) {
                             user_id = pair[1];
                         } else {
-                            user_id = BuildConfig.VERSION_NAME;
+                            user_id = versionName;
                         }
                     }
                 }

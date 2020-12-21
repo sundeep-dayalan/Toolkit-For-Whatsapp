@@ -26,7 +26,7 @@ public class InAppReviewManager {
 
     public void openInAppReviewScreen(){
 
-        Toast.makeText(context,"Preparing for review",Toast.LENGTH_SHORT).show();
+        //Toast.makeText(context,"Preparing for review",Toast.LENGTH_SHORT).show();
 
         Task<ReviewInfo> request = manager.requestReviewFlow();
         request.addOnCompleteListener(task -> {
@@ -41,20 +41,20 @@ public class InAppReviewManager {
                         // matter the result, we continue our app flow.
 
                         if(reviewTask.isSuccessful()){
-                            Toast.makeText(context,"That's great! Thank you",Toast.LENGTH_SHORT).show();
+                            //Toast.makeText(context,"That's great! Thank you",Toast.LENGTH_SHORT).show();
 
                         }
                         else{
-                            Toast.makeText(context,"Not this time? Ok explore more",Toast.LENGTH_SHORT).show();
+                            //Toast.makeText(context,"Not this time? Ok explore more",Toast.LENGTH_SHORT).show();
                         }
                     });
                 }
                 else{
-                    Toast.makeText(context,"Something went wrong!",Toast.LENGTH_SHORT).show();
+                    //Toast.makeText(context,"Something went wrong!",Toast.LENGTH_SHORT).show();
                 }
 
             } else {
-                Toast.makeText(context,"Something went wrong! Try again later",Toast.LENGTH_SHORT).show();
+                //Toast.makeText(context,"Something went wrong! Try again later",Toast.LENGTH_SHORT).show();
             }
         });
     }
