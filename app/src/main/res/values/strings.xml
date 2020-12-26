@@ -613,13 +613,22 @@
     •Safe and transparent data processing</string>
     <string name="authToDeleteMyFilesDesc">For security reasons, app authenticates while deleting any file in My-Files.</string>
     <string name="authToDeleteMemoryManagerDesc">For security reasons, app authenticates while deleting any WhatsApp media files in Memory Manager.</string>
-    <string name="resetBroadcasterData">Incase of any problems (includes application crash, malfunctions), try resetting
+    <string name="resetBroadcasterData">In case of any problems (includes application crash, malfunctions), try resetting
         your broadcaster data. All your broadcaster related files/data will be deleted.</string>
+    <string name="restoreBroadcasterData">In case of any problems (includes application crash, malfunctions, failed to load broadcasts),
+        try restoring your broadcaster data. This may cause if your data file gets corrupted.
+        All your corrupted broadcaster data will be overwritten with uncorrupted data.</string>
+    <string name="restoreStickerGeneratorData">In case of any problems (includes application crash, malfunctions, failed to load sticker packs),
+        try restoring your stickers data. This may cause if your data file gets corrupted.
+        All your corrupted sticker generator data will be overwritten with uncorrupted data.</string>
+    <string name="restoreInstaDownloaderData">In case of any problems (includes application crash, malfunctions, failed to download posts),
+        try restoring your Insta Downloader data. This may cause if your data file gets corrupted.
+        All your corrupted Insta Downloader data will be overwritten with uncorrupted data.</string>
 
-    <string name="resetStickerGeneratorData">Incase of any problems (includes application crash, malfunctions, error adding/creating stickers), try resetting
+    <string name="resetStickerGeneratorData">In case of any problems (includes application crash, malfunctions, error adding/creating stickers), try resetting
         your stickers data. All your sticker generator related files/data will be deleted.</string>
 
-    <string name="resetInstaDownloaderData">Incase of any problems (includes application crash, malfunctions), try resetting
+    <string name="resetInstaDownloaderData">In case of any problems (includes application crash, malfunctions), try resetting
         your Insta Downloader data. All your Insta Downloader related files/data will be deleted.</string>
 
     <string name="resetToolkit">This will erase all data &amp; app settings related to <b>Toolkit for Whatsapp</b>, including\n
@@ -640,6 +649,7 @@
     <string name="granted_str">Granted</string>
     <string name="reset_str">Reset</string>
     <string name="share_str">Share</string>
+    <string name="restore_str">Restore</string>
 
     <string name="eraseAllData_str">Erase all data</string>
 
@@ -767,11 +777,11 @@
 
     <!--    Admob-->
     <!--    Test ads-->
-<!--    <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>-->
+    <string name="bannerAdsAppId">ca-app-pub-3940256099942544/6300978111</string>
 
 
     <!--    Main ads-->
-    <string name="bannerAdsAppId">ca-app-pub-5112592627022142/3323461905</string>
+<!--    <string name="bannerAdsAppId">ca-app-pub-5112592627022142/3323461905</string>-->
     <!--    Admob-->
 
     <string name="enableAutostartPermissionDesc">Scroll and search for
@@ -844,6 +854,7 @@
     <string name="whatsappNotFound">It seems like you haven\'t installed the WhatsApp application.
         Try again after installing or updating to latest version of WhatsApp</string>
     <string name="signoutInfo_Backup">By signing out, the app will delete your account information collected during sign-in but not limited to the Google user data, app will also revoke access to your Google Drive files.</string>
+
 
 
 </resources>

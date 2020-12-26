@@ -29,8 +29,10 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.cradoapps.toolkit_for_whatsapp.Addons.PhotoEditor.CustomEffect;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppSettingsDatabase;
+import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.FileUtils;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
@@ -42,7 +44,11 @@ import com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcaster_JSON;
 import org.json.JSONException;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.text.DecimalFormat;
 
 import me.grantland.widget.AutofitTextView;
@@ -59,6 +65,7 @@ public class Settings extends AppCompatActivity {
     static String currentAskForConfirmationKey;
     boolean myFilesIsAuthToDelete = true;
     boolean memoryManagerIsAuthToDelete = true;
+    RelativeLayout restoreSectionStickerGenerator,restoreSectionBroadcaster,restoreSectionInstaDownloader;
 
     LinearLayout settings;
 
@@ -162,6 +169,264 @@ public class Settings extends AppCompatActivity {
             Toast.makeText(getApplicationContext(), "Something went wrong! Try again later", Toast.LENGTH_SHORT).show();
         }
 
+    }
+
+    public void restoreStickerGeneratorFunctionality(View view) {
+        ClickEffectBouncer.animate(getApplicationContext(), view);
+
+        AlertDialog.Builder builder1 = new AlertDialog.Builder(Settings.this);
+        builder1.setMessage("By restoring previous data, some of your recently created sticker packs or " +
+                "added stickers can be loosed. Agree and continue?");
+        builder1.setCancelable(true);
+
+        builder1.setPositiveButton(
+                "Ok, proceed",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        File fileToBeDeleted = new File(Constants.STICKERS_DATABASE_FILE_LOCATION + Constants.STICKERS_DATABASE_JSON_FILE_NAME);
+                        if (fileToBeDeleted.exists()) {
+                            fileToBeDeleted.delete();
+                        }
+
+                        File stickerBackupRootFolder = new File(Constants.BACKUP_DIRECTORY_PATH + Constants.STICKERS_DATABASE_DIRECTORY_NAME);
+                        if(stickerBackupRootFolder.exists()){
+                            File backupFile = new File(stickerBackupRootFolder, Constants.STICKERS_DATABASE_JSON_FILE_NAME);
+
+                            if(backupFile.exists()){
+                                File restoreDestination = new File(Constants.STICKERS_DATABASE_FILE_LOCATION);
+                                try {
+                                    copyFile(backupFile, new File(restoreDestination, Constants.STICKERS_DATABASE_JSON_FILE_NAME));
+                                } catch (IOException e) {
+                                    CrashReport.convertAndWriteExceptionToCrashReport(e,Settings.this);
+                                    e.printStackTrace();
+                                }
+                            }
+
+                        }
+
+                        Toast.makeText(getApplicationContext(),"Successfully restored!",Toast.LENGTH_SHORT).show();
+
+                        restoreSectionStickerGenerator.setVisibility(View.GONE);
+                    }
+                });
+
+        builder1.setNegativeButton(
+                "Cancel",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        dialog.cancel();
+                    }
+                });
+
+        AlertDialog alert11 = builder1.create();
+        alert11.show();
+
+
+    }
+
+    public void restoreBroadcasterFunctionality(View view) {
+
+        ClickEffectBouncer.animate(getApplicationContext(), view);
+
+        AlertDialog.Builder builder1 = new AlertDialog.Builder(Settings.this);
+        builder1.setMessage("By restoring previous data, some of your recently created broadcasts or " +
+                "added media files can be loosed. Agree and continue?");
+        builder1.setCancelable(true);
+
+        builder1.setPositiveButton(
+                "Ok, proceed",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        File fileToBeDeleted = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION + Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
+                        if (fileToBeDeleted.exists()) {
+                            fileToBeDeleted.delete();
+                        }
+
+                        File broadcasterBackupRootFolder = new File(Constants.BACKUP_DIRECTORY_PATH + Constants.BROADCASTER_DATABASE_DIRECTORY_NAME);
+                        if(broadcasterBackupRootFolder.exists()){
+                            File backupFile = new File(broadcasterBackupRootFolder, Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
+
+                            if(backupFile.exists()){
+                                File restoreDestination = new File(Constants.BROADCASTER_DATABASE_JSON_FILE_LOCATION);
+                                try {
+                                    copyFile(backupFile, new File(restoreDestination, Constants.BROADCASTER_DATABASE_JSON_FILE_NAME));
+                                } catch (IOException e) {
+                                    CrashReport.convertAndWriteExceptionToCrashReport(e,Settings.this);
+                                    e.printStackTrace();
+                                }
+                            }
+
+                        }
+
+
+                        Toast.makeText(getApplicationContext(),"Successfully restored!",Toast.LENGTH_SHORT).show();
+
+                        restoreSectionBroadcaster.setVisibility(View.GONE);
+
+                    }
+                });
+
+        builder1.setNegativeButton(
+                "Cancel",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        dialog.cancel();
+                    }
+                });
+
+        AlertDialog alert11 = builder1.create();
+        alert11.show();
+
+    }
+
+    public void restoreInstaDownloaderFunctionality(View view) {
+
+        System.out.println("Called :: restoreInstaDownloaderFunctionality");
+
+        ClickEffectBouncer.animate(getApplicationContext(), view);
+
+        AlertDialog.Builder builder1 = new AlertDialog.Builder(Settings.this);
+        builder1.setMessage("By restoring previous data, some of your recently downloaded posts " +
+                " will be downloaded again. Agree and continue?");
+        builder1.setCancelable(true);
+
+        builder1.setPositiveButton(
+                "Ok, proceed",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        File fileToBeDeleted = new File(Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION + Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME);
+                        if (fileToBeDeleted.exists()) {
+                            fileToBeDeleted.delete();
+                        }
+
+
+                        File instadownloaderBackupRootFolder = new File(Constants.BACKUP_DIRECTORY_PATH + Constants.INSTADOWNLOADER_DATABASE_DIRECTORY_NAME);
+                        if(instadownloaderBackupRootFolder.exists()){
+                            File backupFile = new File(instadownloaderBackupRootFolder, Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME);
+
+                            if(backupFile.exists()){
+                                File restoreDestination = new File(Constants.INSTADOWNLOADER_DATABASE_FILE_LOCATION);
+                                try {
+                                    copyFile(backupFile, new File(restoreDestination, Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME));
+                                } catch (IOException e) {
+                                    CrashReport.convertAndWriteExceptionToCrashReport(e,Settings.this);
+                                    e.printStackTrace();
+                                }
+                            }
+
+
+                        }
+                        Toast.makeText(getApplicationContext(),"Successfully restored!",Toast.LENGTH_SHORT).show();
+
+                        restoreSectionInstaDownloader.setVisibility(View.GONE);
+                    }
+                });
+
+        builder1.setNegativeButton(
+                "Cancel",
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        dialog.cancel();
+                    }
+                });
+
+        AlertDialog alert11 = builder1.create();
+        alert11.show();
+
+    }
+
+    private void validateAndShowRestoreSections() {
+
+        hideRestoreSections();
+        System.out.println("Called");
+
+        File backupRootFolder=new File(Constants.BACKUP_DIRECTORY_PATH);
+        if(backupRootFolder.exists()){
+
+            //Broadcaster backup validation
+            File broadcasterBackupRootFolder = new File(Constants.BACKUP_DIRECTORY_PATH + Constants.BROADCASTER_DATABASE_DIRECTORY_NAME);
+            if(broadcasterBackupRootFolder.exists()){
+                File backupFile = new File(broadcasterBackupRootFolder, Constants.BROADCASTER_DATABASE_JSON_FILE_NAME);
+
+                if(backupFile.exists()){
+                    restoreSectionBroadcaster.setVisibility(View.VISIBLE);
+                }
+                else {
+                    restoreSectionBroadcaster.setVisibility(View.GONE);
+                }
+
+            }
+            else{
+                restoreSectionBroadcaster.setVisibility(View.GONE);
+            }
+
+            //Stickers backup validation
+            File stickerBackupRootFolder = new File(Constants.BACKUP_DIRECTORY_PATH + Constants.STICKERS_DATABASE_DIRECTORY_NAME);
+            if(stickerBackupRootFolder.exists()){
+                System.out.println("Called :: sticker backup  Root folder found");
+                File backupFile = new File(stickerBackupRootFolder, Constants.STICKERS_DATABASE_JSON_FILE_NAME);
+
+                if(backupFile.exists()){
+                    System.out.println("Called :: sticker backup  file found");
+                    restoreSectionStickerGenerator.setVisibility(View.VISIBLE);
+                }
+                else{
+                    restoreSectionStickerGenerator.setVisibility(View.GONE);
+                }
+
+            }
+            else{
+                restoreSectionStickerGenerator.setVisibility(View.GONE);
+            }
+            //Instadownloader backup validation
+            File instadownloaderBackupRootFolder = new File(Constants.BACKUP_DIRECTORY_PATH + Constants.INSTADOWNLOADER_DATABASE_DIRECTORY_NAME);
+            if(instadownloaderBackupRootFolder.exists()){
+                File backupFile = new File(instadownloaderBackupRootFolder, Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME);
+
+                if(backupFile.exists()){
+                    restoreSectionInstaDownloader.setVisibility(View.VISIBLE);
+                }
+                else{
+                    restoreSectionInstaDownloader.setVisibility(View.GONE);
+                }
+
+            }
+            else{
+                restoreSectionInstaDownloader.setVisibility(View.GONE);
+            }
+
+        }else{
+            hideRestoreSections();
+        }
+    }
+
+    private void hideRestoreSections() {
+        restoreSectionStickerGenerator.setVisibility(View.GONE);
+        restoreSectionBroadcaster.setVisibility(View.GONE);
+        restoreSectionInstaDownloader.setVisibility(View.GONE);
+    }
+
+    private void showRestoreSections() {
+        restoreSectionStickerGenerator.setVisibility(View.VISIBLE);
+        restoreSectionBroadcaster.setVisibility(View.VISIBLE);
+        restoreSectionInstaDownloader.setVisibility(View.VISIBLE);
+    }
+
+    private static void copyFile(File source, File dest) throws IOException {
+        InputStream is = null;
+        OutputStream os = null;
+        try {
+            is = new FileInputStream(source);
+            os = new FileOutputStream(dest);
+            byte[] buffer = new byte[1024];
+            int length;
+            while ((length = is.read(buffer)) > 0) {
+                os.write(buffer, 0, length);
+            }
+        } finally {
+            is.close();
+            os.close();
+        }
     }
 
 
@@ -300,6 +565,12 @@ public class Settings extends AppCompatActivity {
         quickaccess_switch = findViewById(R.id.quickaccess_switch);
         quickaccess_head_TV = findViewById(R.id.quickaccess_head_TV);
 
+        restoreSectionStickerGenerator=findViewById(R.id.restoreSectionStickerGenerator);
+        restoreSectionBroadcaster=findViewById(R.id.restoreSectionBroadcaster);
+        restoreSectionInstaDownloader=findViewById(R.id.restoreSectionInstaDownloader);
+
+        validateAndShowRestoreSections();
+
         sendCrashReportLayout=findViewById(R.id.sendCrashReportLayout);
 
         try {
@@ -334,6 +605,8 @@ public class Settings extends AppCompatActivity {
             }
         });
     }
+
+
 
     private void setMemoryManager_auth_delete_switch_Listener() {
 

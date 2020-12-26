@@ -15,9 +15,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Created by tirgei on 10/31/17.
- */
 
 public class SharedPrefs {
     public static final String PREFS_NAME = Constants.SHARED_PREF_NAME;

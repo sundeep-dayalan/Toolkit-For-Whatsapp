@@ -19,6 +19,7 @@ import android.view.View;
 import android.widget.ImageView;
 
 import com.bumptech.glide.Glide;
+import com.cradoapps.toolkit_for_whatsapp.Encryption.CradoFileEncryption;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.FileUtils;
@@ -27,6 +28,19 @@ import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcaster_JSON;
 import com.google.common.base.Splitter;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonSyntaxException;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 import io.supercharge.shimmerlayout.ShimmerLayout;
 import me.grantland.widget.AutofitTextView;
@@ -210,6 +224,16 @@ public class Splash extends AppCompatActivity {
                 e.printStackTrace();
             }
 
+
+            //Uncomment after testing
+
+            try {
+                initiateDbBackup();
+            } catch (Exception exception) {
+                CrashReport.convertAndWriteExceptionToCrashReport(exception, getApplicationContext());
+                exception.printStackTrace();
+            }
+
             return null;
 
         }
@@ -222,6 +246,145 @@ public class Splash extends AppCompatActivity {
             this.cancel(true);
 
         }
+    }
+
+    private void initiateDbBackup() {
+
+
+        System.out.println("***** Backup started *****");
+        File tempFolder = new File(Constants.TEMP_DIRECTORY_PATH);
+        if (tempFolder.exists()) {
+            File backupRootFolder = new File(Constants.BACKUP_DIRECTORY_PATH);
+            //backup root folder not exists, move all the available dbs to backup folder
+            if (!backupRootFolder.exists()) {
+                System.out.println("Creating new .backup folder");
+                backupRootFolder.mkdir();
+            }
+
+            File[] folders = tempFolder.listFiles();
+            for (File originalFolder : folders) {
+                if (originalFolder.isDirectory()) {
+                    File backupFolder = new File(backupRootFolder, originalFolder.getName());
+                    if (!backupFolder.exists()) {
+                        System.out.println("Creating "+backupFolder.getName()+" folder");
+                        backupFolder.mkdir();
+                    }
+
+                    File originalFile = new File(originalFolder, Constants.STICKERS_DATABASE_JSON_FILE_NAME);
+                    if (originalFile.exists()) {
+                        System.out.println("Original database file found for "+originalFile.getPath());
+                        File backupFile = new File(backupFolder, Constants.STICKERS_DATABASE_JSON_FILE_NAME);
+                        if (backupFile.exists()) {
+                            if (originalFile.lastModified() > backupFile.lastModified()) {
+                                //check if original file is not corrupted
+                                String originalFileJSON = null;
+                                try {
+                                    originalFileJSON = CradoFileEncryption.decrypt(originalFile.getPath());
+                                } catch (Exception exception) {
+                                    exception.printStackTrace();
+                                }
+                                if (isJSONValid(originalFileJSON)) {
+                                    try {
+                                        copyFile(originalFile, new File(backupFolder, originalFile.getName()));
+                                        System.out.println("Backup success\n" +
+                                                "File backup done for "+originalFile.getPath());
+                                    } catch (IOException e) {
+                                        e.printStackTrace();
+                                    }
+                                }
+                                else{
+                                    System.out.println("***** Alert! *****\n" +
+                                            " Invalid json string found in "+originalFile.getPath());
+                                }
+                            }
+                            else{
+                                System.out.println("Backup not required | originalFile.lastModified() > backupFile.lastModified()");
+                            }
+                        } else {
+
+                            System.out.println("Else part");
+
+                            String originalFileJSON = null;
+                            try {
+                                originalFileJSON = CradoFileEncryption.decrypt(originalFile.getPath());
+                            } catch (Exception exception) {
+                                originalFileJSON=null;
+                                //exception.printStackTrace();
+                            }
+
+                            if (isJSONValid(originalFileJSON)) {
+                                try {
+                                    copyFile(originalFile, new File(backupFolder, originalFile.getName()));
+                                    System.out.println("Backup success\n" +
+                                            "File backup done for "+originalFile.getPath());
+                                } catch (IOException e) {
+                                    e.printStackTrace();
+                                }
+                            }
+                            else{
+                                System.out.println("***** Alert! *****\n" +
+                                        " Invalid json string found in "+originalFile.getPath());
+                            }
+                        }
+                    }
+                    else{
+                        System.out.println("Original database file NOT found for "+originalFile.getPath());
+                    }
+
+
+                }
+            }
+
+
+        }
+        else{
+            System.out.println("Temp folder not found");
+        }
+    }
+
+    private static void copyFile(File source, File dest) throws IOException {
+        InputStream is = null;
+        OutputStream os = null;
+        try {
+            is = new FileInputStream(source);
+            os = new FileOutputStream(dest);
+            byte[] buffer = new byte[1024];
+            int length;
+            while ((length = is.read(buffer)) > 0) {
+                os.write(buffer, 0, length);
+            }
+        } finally {
+            is.close();
+            os.close();
+        }
+    }
+
+    public boolean isJSONValid(String jsonString) {
+
+        if(jsonString==null){
+            return false;
+        }
+
+        try {
+            new JSONObject(jsonString);
+        } catch (JSONException ex) {
+            try {
+                new JSONArray(jsonString);
+            } catch (JSONException ex1) {
+                return false;
+            }
+        }
+
+        try{
+            JsonParser parser = new JsonParser();
+            parser.parse(jsonString);
+        }
+        catch(JsonSyntaxException jse){
+            return false;
+        }
+
+
+        return true;
     }
 
 

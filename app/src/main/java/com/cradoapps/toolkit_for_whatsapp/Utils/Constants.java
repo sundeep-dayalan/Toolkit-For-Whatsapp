@@ -15,13 +15,15 @@ public class Constants {
 
     public final static String COMPANY_ROOT_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/";
     public final static String COMPANY_TEMP_DIRECTORY_FOLDER_NAME = ".temp/";
+
+
     public final static String COMPANY_TEMP_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
 
 
-    public final static String ROOT_DIRECTORY_NAME = "Toolkit for WhatsApp/";
+    public final static String ROOT_DIRECTORY_NAME = "Toolkit for Whatsapp/";
     public final static String ROOT_DIRECTORY = COMPANY_ROOT_DIRECTORY + ROOT_DIRECTORY_NAME;
 
-    public final static String ROOT_TEMP_DIRECTORY_NAME = "Toolkit for WhatsApp/";
+    public final static String ROOT_TEMP_DIRECTORY_NAME = "Toolkit for Whatsapp/";
     public final static String ROOT_TEMP_DIRECTORY = COMPANY_TEMP_DIRECTORY + ROOT_TEMP_DIRECTORY_NAME;
 
     public final static String ERRORLOGS_FOLDERNAME = "Logs/";
@@ -32,7 +34,9 @@ public class Constants {
     public final static long ERRORLOGS_FILE_SIZE_LIMIT = 5000000;  //5mb  allows till 4.5mb
 
     public final static String TMP_FOLDER_NAME = ".temp/";
+    public static final String BACKUP_FOLDER_NAME = ".backup/";
     public final static String TEMP_DIRECTORY_PATH = ROOT_DIRECTORY + TMP_FOLDER_NAME;
+    public static final String BACKUP_DIRECTORY_PATH = ROOT_DIRECTORY + BACKUP_FOLDER_NAME;
 
     public final static String WHATSAPPSTATUS_DIRECTORY_NAME = "WhatsApp Status/";
     public final static String WHATSAPPSTATUS_DIRECTORY_PATH = ROOT_DIRECTORY + WHATSAPPSTATUS_DIRECTORY_NAME;
@@ -55,6 +59,7 @@ public class Constants {
     public final static String INSTADOWNLOADER_PROFILE_PICTURE_FILES_DIRECTORY_NAME = "Profile Pictures/";
     public final static String INSTADOWNLOADER_STORIES_FILES_PATH = INSTADOWNLOADER_FILES_PATH + INSTADOWNLOADER_STORIES_FILES_DIRECTORY_NAME;
     public final static String INSTADOWNLOADER_PROPIC_FILES_PATH = INSTADOWNLOADER_FILES_PATH + INSTADOWNLOADER_PROFILE_PICTURE_FILES_DIRECTORY_NAME;
+
     public static long INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT = 59;
 
     public final static String PHOTOEDITOR_DIRECTORY_NAME = "Photo Editor/";
@@ -147,7 +152,7 @@ public class Constants {
 
 
     //Share error logs
-    public static String ERROR_LOG_SHARE_SUBJECT = "CrashReport-WhatsAppToolkit";
+    public static String ERROR_LOG_SHARE_SUBJECT = "CrashReport- Toolkit for Whatsapp";
     public static String ERROR_LOG_SHARE_BODY =
             "Thanks for helping us to improve and stabilize the application.\n\n" +
                     "Kindly do not expect reply because our bots are not yet trained for that";
