@@ -189,6 +189,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     TextView search_button;
     boolean isInstaDownload = false;
+    downloadFIle downloadTask;
+    HttpURLConnection httpConn;
+    boolean isDownloading=false;
 
 
     @Override
@@ -1081,7 +1084,11 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     private void downloadVideo(String videoUrl) {
         // Toast.makeText(this, videoUrl, Toast.LENGTH_SHORT).show();
-        new Insta_Downloader.downloadFIle(videoUrl).execute();
+        //new Insta_Downloader.downloadFIle(videoUrl).execute();
+
+        downloadTask=new downloadFIle(videoUrl);
+        downloadTask.execute();
+
     }
 
     public void login(View view) {
@@ -1095,21 +1102,64 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
     public void goBack(View view) {
 
-        Constants.isInstantDownload = false;
+        if(  isDownloading ){
+            AlertDialog.Builder builder1 = new AlertDialog.Builder(Insta_Downloader.this);
+            builder1.setMessage("Download in progress..\nAre you sure to stop downloading?");
+            builder1.setCancelable(true);
 
-        try {
-            SearchDataHelper.userId.clear();
-            SearchDataHelper.profilePicUrls.clear();
-            SearchDataHelper.userNames.clear();
-            SearchDataHelper.userObjects.clear();
-        } catch (Exception e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-            e.printStackTrace();
+            builder1.setPositiveButton(
+                    "Stop",
+                    new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int id) {
+                            Constants.isInstantDownload = false;
+
+                            try {
+                                SearchDataHelper.userId.clear();
+                                SearchDataHelper.profilePicUrls.clear();
+                                SearchDataHelper.userNames.clear();
+                                SearchDataHelper.userObjects.clear();
+                            } catch (Exception e) {
+                                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                                e.printStackTrace();
+                            }
+
+                            stopAllAsyncTasks();
+
+                            new ActivityTransitionStyle().animateAndMakeTransition(Insta_Downloader.this, HomeActivity.class);
+                        }
+                    });
+
+            builder1.setNegativeButton(
+                    "Cancel",
+                    new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int id) {
+                            dialog.cancel();
+                        }
+                    });
+
+            AlertDialog alert11 = builder1.create();
+            alert11.show();
+
+        }
+        else{
+            Constants.isInstantDownload = false;
+
+            try {
+                SearchDataHelper.userId.clear();
+                SearchDataHelper.profilePicUrls.clear();
+                SearchDataHelper.userNames.clear();
+                SearchDataHelper.userObjects.clear();
+            } catch (Exception e) {
+                CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
+                e.printStackTrace();
+            }
+
+            stopAllAsyncTasks();
+
+            new ActivityTransitionStyle().animateAndMakeTransition(this, HomeActivity.class);
         }
 
-        stopAllAsyncTasks();
 
-        new ActivityTransitionStyle().animateAndMakeTransition(this, HomeActivity.class);
     }
 
     public void viewProfile(View view) {
@@ -1201,6 +1251,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         protected void onPreExecute() {
             super.onPreExecute();
+            isDownloading=true;
         }
 
         protected String doInBackground(String... args) {
@@ -1211,7 +1262,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 String strCaption = null;
 
 
-                HttpURLConnection httpConn = (HttpURLConnection) new URL(urlString).openConnection();
+                httpConn = (HttpURLConnection) new URL(urlString).openConnection();
                 httpConn.setRequestMethod(HttpGet.METHOD_NAME);
                 httpConn.setRequestProperty("accept-encoding", "gzip, deflate, br");
                 httpConn.setRequestProperty("x-ig-capabilities", "3w==");
@@ -1259,14 +1310,28 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 String html = result;
 
                 System.out.println("FULL HTML DATA: ");
-                for (int j = 0; j < html.length(); j++) {
-                    if ((j + 3000) < html.length() - 1) {
-                        System.out.println(html.substring(j, j + 3000));
-                    } else {
-                        System.out.println(html.substring(j, html.length()));
-                    }
+                try {
+                    for (int j = 0; j < html.length(); j++) {
+                        if ((j + 3000) < html.length() - 1) {
+                            System.out.println(html.substring(j, j + 3000));
+                        } else {
+                            System.out.println(html.substring(j, html.length()));
+                        }
 
-                    j += 3000;
+                        j += 3000;
+                    }
+                } catch (Exception exception) {
+                    exception.printStackTrace();
+                    runOnUiThread(new Runnable() {
+
+                        @Override
+                        public void run() {
+
+                            showErrorDiolog();
+
+                        }
+                    });
+
                 }
 
 
@@ -1278,7 +1343,17 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                 } catch (Exception e) {
                     CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                     e.printStackTrace();
-                    throw new InvalidParameterException("getIsFollowing method exception");
+                    runOnUiThread(new Runnable() {
+
+                        @Override
+                        public void run() {
+
+                            showErrorDiolog();
+
+                        }
+                    });
+
+                    // throw new InvalidParameterException("getIsFollowing method exception");
                 }
 
                 if (isFollowing) {
@@ -1305,7 +1380,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         });
 
 
-                        throw new InvalidParameterException("getFollowedUserDataAndMediaDescription returned null values");
+                        //throw new InvalidParameterException("getFollowedUserDataAndMediaDescription returned null values");
                     }
 
 
@@ -1329,7 +1404,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
                         CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
                         e.printStackTrace();
                         showErrorDiolog();
-                        throw new InvalidParameterException("getMediaData method exception");
+                        //throw new InvalidParameterException("getMediaData method exception");
 
                     }
 
@@ -1383,6 +1458,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         protected void onPostExecute(String string) {
 //            circularProgress.dismiss();
 
+
+            custom_progress_TV.setText("");
+
             if (outPutFiles.size() > 0) {    //new if logic
                 FilePath = outPutFiles.get(0);
             }
@@ -1396,6 +1474,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             }
 
 
+            isDownloading=false;
         }
 
         void downloadImagesInArrayList(ArrayList<String> imageUrlArray) {
@@ -2356,6 +2435,17 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
         System.out.println("Stopping BG Process.........");
 
+        try {
+            if(downloadTask!=null){
+                downloadTask.cancel(true);
+            }
+
+            if( httpConn !=null ){
+                httpConn.disconnect();
+            }
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
 
         populateStoryFragment populateStoryFragment = new populateStoryFragment();
         // if(populateStoryFragment.getStatus() == AsyncTask.Status.RUNNING){

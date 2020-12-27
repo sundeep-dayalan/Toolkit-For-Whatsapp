@@ -227,12 +227,12 @@ public class Splash extends AppCompatActivity {
 
             //Uncomment after testing
 
-            try {
-                initiateDbBackup();
-            } catch (Exception exception) {
-                CrashReport.convertAndWriteExceptionToCrashReport(exception, getApplicationContext());
-                exception.printStackTrace();
-            }
+//            try {
+//                initiateDbBackup();
+//            } catch (Exception exception) {
+//                CrashReport.convertAndWriteExceptionToCrashReport(exception, getApplicationContext());
+//                exception.printStackTrace();
+//            }
 
             return null;
 

@@ -287,10 +287,10 @@
             android:layout_width="150dp"
             android:layout_height="150dp"
             android:layout_gravity="center"
-
             app:dotColor="#A59FBD"
             app:dotWidth="16dp"
             app:drawDot="true"
+            app:textSize="0sp"
             app:enableProgressAnimation="true"
             app:progressBackgroundColor="#828391"
             app:progressBackgroundStrokeWidth="8dp"
@@ -305,10 +305,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text=""
+            android:textStyle="normal"
+            android:fontFamily="@font/googlesans_regular"
             android:layout_centerHorizontal="true"
             android:layout_centerVertical="true"
-            android:textColor="#81FFFFFF"
-            android:textSize="30sp"/>
+            android:textColor="@color/blueish_theme"
+            android:textSize="35sp"/>
 
     </RelativeLayout>
 

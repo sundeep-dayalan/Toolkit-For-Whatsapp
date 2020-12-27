@@ -44,6 +44,28 @@ public class Instadownloader_download_result extends BottomSheetDialogFragment {
 
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        getDialog().setOnKeyListener(new DialogInterface.OnKeyListener()
+        {
+            @Override
+            public boolean onKey(android.content.DialogInterface dialog, int keyCode,android.view.KeyEvent event) {
+
+                if ((keyCode ==  android.view.KeyEvent.KEYCODE_BACK))
+                {
+                   // System.out.println("Closing..");
+                   closeFragment();
+
+                    return true; // pretend we've processed it
+                }
+                else
+                    return false; // pass on to be processed as normal
+            }
+        });
+    }
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -174,15 +196,19 @@ public class Instadownloader_download_result extends BottomSheetDialogFragment {
         close.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                closeFragment();
 
-                ((Insta_Downloader) getContext()).closeDownloadCompleteBottomFragment();
-                ((Insta_Downloader) getContext()).showPasteURLLayout(true);
-                ((Insta_Downloader) getContext()).link_edit_text.setText("");
             }
         });
 
 
         return v;
+    }
+
+    private void closeFragment(){
+        ((Insta_Downloader) getContext()).closeDownloadCompleteBottomFragment();
+        ((Insta_Downloader) getContext()).showPasteURLLayout(true);
+        ((Insta_Downloader) getContext()).link_edit_text.setText("");
     }
 
 }
