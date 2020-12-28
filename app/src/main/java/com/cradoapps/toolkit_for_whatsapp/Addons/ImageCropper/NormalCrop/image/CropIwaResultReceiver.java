@@ -10,6 +10,7 @@ import android.os.Bundle;
 import com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.sample.CropActivity;
 import com.cradoapps.toolkit_for_whatsapp.Addons.PhotoEditor.MainCode.EditImageActivity;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
+import com.cradoapps.toolkit_for_whatsapp.activity.Dp_Editor;
 
 
 /**
@@ -33,17 +34,28 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
 //        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 //        context.startActivity(intent);
 
+        System.out.println("Croping class: "+context);
+        System.out.println("isCropingForPhotoEditor: "+EditImageActivity.isCropingForPhotoEditor);
+        System.out.println("isCropingForDpEditor: "+Dp_Editor.isCropingForDpEditor);
+
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(context));
 
 
         if (EditImageActivity.isCropingForPhotoEditor) {
 
             Intent intent = new Intent(ACTION_CROP_COMPLETED);
-            System.out.println("Intent:" + intent);
+            System.out.println("Intent1:" + intent);
             intent.putExtra(EXTRA_URI, croppedImageUri);
             context.sendBroadcast(intent);
 
-        } else {
+        }
+        else if(Dp_Editor.isCropingForDpEditor){
+            Intent intent = new Intent(ACTION_CROP_COMPLETED);
+            System.out.println("Intent2:" + intent);
+            intent.putExtra(EXTRA_URI, croppedImageUri);
+            context.sendBroadcast(intent);
+        }
+        else {
 
             // String identifier_data= ((CropActivity)context).identifier_data;
 
@@ -102,30 +114,16 @@ public class CropIwaResultReceiver extends BroadcastReceiver {
                     listener.onCropSuccess((Uri) extras.getParcelable(EXTRA_URI));
                     EditImageActivity.isCropingForPhotoEditor = false;
                     //listener=null;
-                } else if (!(context instanceof EditImageActivity) && !isCropingForPhotoEditor) {
+                }
+                else if((context instanceof Dp_Editor)){
+                    System.out.println("Instance of : Dp_Editor");
+                    listener.onCropSuccess((Uri) extras.getParcelable(EXTRA_URI));
+                    Dp_Editor.isCropingForDpEditor = false;
+                }
+                else if (!(context instanceof EditImageActivity) && !isCropingForPhotoEditor
+                && !(context instanceof Dp_Editor) && !Dp_Editor.isCropingForDpEditor) {
                     listener = null;
                     System.out.println("Other ELSE:" + context.toString());
-
-//                    String identifier_data= ((CropActivity)context).identifier_data;
-//                    if(identifier_data==null){
-//
-//                        System.out.println("CropIwaResultReceiver: Opening Photo editor...");
-//                        Uri croppedImageUri=((Uri)extras.getParcelable(EXTRA_URI));
-//                        Intent in=new Intent(context, EditImageActivity.class);
-//                        in.setData(croppedImageUri);
-//                        in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//                        context.startActivity(in);
-//                    }
-//                    else{
-//                        System.out.println("CropIwaResultReceiver: Opening Sticker editor...");
-//
-//                        Intent in=new Intent(context,EditImageActivity.class);
-//                        Uri croppedImageUri=((Uri)extras.getParcelable(EXTRA_URI));
-//                        in.setData(croppedImageUri);
-//                        in.putExtra("IDENTIFIER",identifier_data);
-//                        in.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//                        context.startActivity(in);
-//                    }
 
 
                 }

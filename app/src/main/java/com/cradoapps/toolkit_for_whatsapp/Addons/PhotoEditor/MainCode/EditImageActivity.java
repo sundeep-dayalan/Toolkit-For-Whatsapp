@@ -92,7 +92,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         View.OnClickListener,
         PropertiesBSFragment.Properties,
         EmojiBSFragment.EmojiListener,
-        StickerBSFragment.StickerListener, EditingToolsAdapter.OnItemSelected, FilterListener, CropIwaResultReceiver.Listener {
+        StickerBSFragment.StickerListener, EditingToolsAdapter.OnItemSelected, FilterListener,
+        CropIwaResultReceiver.Listener {
     private CropIwaResultReceiver cropResultReceiver;
     private static final String TAG = EditImageActivity.class.getSimpleName();
     public static final String FILE_PROVIDER_AUTHORITY = "com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.fileprovider";

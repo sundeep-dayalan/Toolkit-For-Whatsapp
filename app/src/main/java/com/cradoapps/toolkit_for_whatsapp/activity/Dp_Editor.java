@@ -1,6 +1,7 @@
 package com.cradoapps.toolkit_for_whatsapp.activity;
 
 import android.annotation.SuppressLint;
+import android.app.Dialog;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
@@ -20,6 +21,7 @@ import android.renderscript.RenderScript;
 import android.renderscript.ScriptIntrinsicBlur;
 import android.util.Log;
 import android.view.View;
+import android.view.Window;
 import android.view.animation.TranslateAnimation;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -30,6 +32,9 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.balysv.materialripple.MaterialRippleLayout;
+import com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.CropIwaView;
+import com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.image.CropIwaResultReceiver;
+import com.cradoapps.toolkit_for_whatsapp.Addons.ImageCropper.NormalCrop.sample.config.CropViewConfigurator;
 import com.cradoapps.toolkit_for_whatsapp.Utils.App;
 import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
@@ -39,6 +44,7 @@ import com.otaliastudios.zoom.ZoomLayout;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.wang.avi.AVLoadingIndicatorView;
+import com.yarolegovich.mp.MaterialPreferenceScreen;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -50,7 +56,7 @@ import java.net.URISyntaxException;
 import me.grantland.widget.AutofitTextView;
 import top.defaults.colorpicker.ColorPickerPopup;
 
-public class Dp_Editor extends AppCompatActivity {
+public class Dp_Editor extends AppCompatActivity  implements   CropIwaResultReceiver.Listener{
     private static final String TEMP_PHOTO_FILE = "rado.jpg";
     private static final int REQ_CODE_PICK_IMAGE = 2;
     private final int RESULT_CROP = 400;
@@ -89,6 +95,8 @@ public class Dp_Editor extends AppCompatActivity {
     TextView marginSizeText;
 
     TextView infoIcon;
+    public static boolean isCropingForDpEditor=false;
+    private CropIwaResultReceiver cropResultReceiver;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -222,111 +230,9 @@ public class Dp_Editor extends AppCompatActivity {
             }
         });
 
-//        seekbar_margin_color.setMax(256 * 7 - 1);
-//        seekbar_margin_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-//            @Override
-//            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-//                if (fromUser) {
-//                    int r = 0;
-//                    int g = 0;
-//                    int b = 0;
-//
-//                    if (progress < 256) {
-//                        b = progress;
-//                    } else if (progress < 256 * 2) {
-//                        g = progress % 256;
-//                        b = 256 - progress % 256;
-//                    } else if (progress < 256 * 3) {
-//                        g = 255;
-//                        b = progress % 256;
-//                    } else if (progress < 256 * 4) {
-//                        r = progress % 256;
-//                        g = 256 - progress % 256;
-//                        b = 256 - progress % 256;
-//                    } else if (progress < 256 * 5) {
-//                        r = 255;
-//                        g = 0;
-//                        b = progress % 256;
-//                    } else if (progress < 256 * 6) {
-//                        r = 255;
-//                        g = progress % 256;
-//                        b = 256 - progress % 256;
-//                    } else if (progress < 256 * 7) {
-//                        r = 255;
-//                        g = 255;
-//                        b = progress % 256;
-//                    }
-//
-//                    editArea.setBackgroundColor(Color.argb(255, r, g, b));
-//                }
-//            }
-//
-//            @Override
-//            public void onStartTrackingTouch(SeekBar seekBar) {
-//
-//            }
-//
-//            @Override
-//            public void onStopTrackingTouch(SeekBar seekBar) {
-//
-//            }
-//        });
-
-//        seekbar_background_color.setMax(256 * 7 - 1);
-//        seekbar_background_color.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-//            @Override
-//            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-//                if (fromUser) {
-//
-//                    System.out.println("Progess: " + progress);
-//
-//                    int r = 0;
-//                    int g = 0;
-//                    int b = 0;
-//
-//                    if (progress < 256) {
-//                        b = progress;
-//                    } else if (progress < 256 * 2) {
-//                        g = progress % 256;
-//                        b = 256 - progress % 256;
-//                    } else if (progress < 256 * 3) {
-//                        g = 255;
-//                        b = progress % 256;
-//                    } else if (progress < 256 * 4) {
-//                        r = progress % 256;
-//                        g = 256 - progress % 256;
-//                        b = 256 - progress % 256;
-//                    } else if (progress < 256 * 5) {
-//                        r = 255;
-//                        g = 0;
-//                        b = progress % 256;
-//                    } else if (progress < 256 * 6) {
-//                        r = 255;
-//                        g = progress % 256;
-//                        b = 256 - progress % 256;
-//                    } else if (progress < 256 * 7) {
-//                        r = 255;
-//                        g = 255;
-//                        b = progress % 256;
-//                    }
-//
-//                    margin_layout.setBackgroundColor(Color.argb(255, r, g, b));
-//                }
-//            }
-//
-//            @Override
-//            public void onStartTrackingTouch(SeekBar seekBar) {
-//
-//            }
-//
-//            @Override
-//            public void onStopTrackingTouch(SeekBar seekBar) {
-//
-//            }
-//        });
-
-
-
+        cropResultReceiver = new CropIwaResultReceiver();
+        cropResultReceiver.setListener(this);
+        cropResultReceiver.register(this);
 
     }
 
@@ -1054,5 +960,103 @@ public class Dp_Editor extends AppCompatActivity {
 
     public void openDpEditorInfo(View view) {
         new BrowserHelper(this).openUrl(Constants.CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR);
+    }
+
+    public void openCropTools(View view) {
+
+
+        ClickEffectBouncer.animate(getApplicationContext(),view);
+
+        isCropingForDpEditor = true;
+
+        cropResultReceiver.setListener(this);
+
+        System.out.println("Crop Clicked");
+        final Dialog dialog = new Dialog(this, android.R.style.Theme_Light_NoTitleBar_Fullscreen);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.pe_crop_custom_dialog);
+        CropIwaView cropView = (CropIwaView) dialog.findViewById(R.id.crop_view);
+        MaterialPreferenceScreen cropPrefScreen = (MaterialPreferenceScreen) dialog.findViewById(R.id.crop_options);
+        CropViewConfigurator configurator = new CropViewConfigurator(cropView, cropPrefScreen);
+        cropPrefScreen.setStorageModule(configurator);
+        cropView.setImageUri(Image_uri);
+        TextView cropBtn =  dialog.findViewById(R.id.btn_crop);
+        TextView cancelBtn =  dialog.findViewById(R.id.btn_cancel);
+
+        cancelBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ClickEffectBouncer.animate(dialog.getContext(),view);
+                dialog.dismiss();
+            }
+        });
+
+
+        cropBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ClickEffectBouncer.animate(dialog.getContext(),v);
+                cropView.crop(configurator.getSelectedSaveConfig());
+                dialog.dismiss();
+            }
+        });
+
+        TextView rotateImage, flipHorizontal, flipVertical;
+        rotateImage = dialog.findViewById(R.id.rotate_image);
+        flipHorizontal = dialog.findViewById(R.id.flip_horizontal);
+        flipVertical = dialog.findViewById(R.id.flip_vertical);
+
+
+        rotateImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ClickEffectBouncer.animate(dialog.getContext(),view);
+                cropView.RotateBitmap(90);
+            }
+        });
+
+        flipHorizontal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ClickEffectBouncer.animate(dialog.getContext(),view);
+                cropView.flipHorizontalBitmap();
+            }
+        });
+
+        flipVertical.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ClickEffectBouncer.animate(dialog.getContext(),view);
+                cropView.flipVerticalBitmap();
+            }
+        });
+
+
+        dialog.show();
+    }
+
+
+    @Override
+    public void onCropSuccess(Uri croppedUri) {
+
+        isCropingForDpEditor=false;
+        if (croppedUri!=null) {
+            imageView.setImageURI(croppedUri);
+            System.out.println("Crop success!");
+        }
+    }
+
+    @Override
+    public void onCropFailed(Throwable e) {
+        isCropingForDpEditor=false;
+        System.out.println("Crop Failed!!!!!!!!!!!!!!!!!!!");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        isCropingForDpEditor = false;
+        cropResultReceiver.unregister(this);
     }
 }
