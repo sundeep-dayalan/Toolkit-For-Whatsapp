@@ -1,6 +1,7 @@
 package com.cradoapps.toolkit_for_whatsapp.activity;
 
 import android.Manifest;
+import android.animation.Animator;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -87,6 +88,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.DecimalFormat;
 
+import kotlin.random.Random;
 import pl.pawelkleczkowski.customgauge.CustomGauge;
 
 
@@ -416,6 +418,7 @@ public class HomeActivity extends AppCompatActivity
         TranslateAnimation anim1 = new TranslateAnimation(0, 0, 300, 0);
         anim1.setDuration(500);
         contentLayout.setAnimation(anim1);
+
 
         animateCards();
 

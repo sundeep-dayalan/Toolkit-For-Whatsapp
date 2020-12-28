@@ -46,6 +46,7 @@
                     card_view:cardCornerRadius="@dimen/homeActivityCardCornerRadius"
                     card_view:cardElevation="@dimen/homeActivityCardElevation"
                     card_view:cardUseCompatPadding="true"
+
                     android:backgroundTint="@color/homeactivityCardColor"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintDimensionRatio="1:0.6"
@@ -61,6 +62,7 @@
                         app:mrl_rippleDimension="@dimen/rippleDimension"
                         app:mrl_rippleRoundedCorners="@dimen/rippleCornerRadius"
                         app:mrl_rippleDuration="@integer/rippleDuration"
+
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content">
 
