@@ -16,7 +16,7 @@
     <dimen name="rippleDimension">10dp</dimen>
 
     <dimen name="homeActivityCardCornerRadius">10dp</dimen>
-    <dimen name="homeActivityCardElevation">2dp</dimen>
+    <dimen name="homeActivityCardElevation">0dp</dimen>
 
 
 </resources>

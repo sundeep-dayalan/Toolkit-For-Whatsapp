@@ -79,7 +79,7 @@
                                 android:maxLines="1"
                                 android:textSize="16sp"
                                 app:minTextSize="8sp"
-                                android:fontFamily="@font/googlesans_regular"
+                                android:fontFamily="@font/googlesans_medium"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="Photos"/>
@@ -197,7 +197,7 @@
                                 android:maxLines="1"
                                 android:textSize="16sp"
                                 app:minTextSize="8sp"
-                                android:fontFamily="@font/googlesans_regular"
+                                android:fontFamily="@font/googlesans_medium"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="Videos"/>
@@ -322,7 +322,7 @@
                                 android:maxLines="1"
                                 android:textSize="16sp"
                                 app:minTextSize="8sp"
-                                android:fontFamily="@font/googlesans_regular"
+                                android:fontFamily="@font/googlesans_medium"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="Stickers"/>
@@ -442,7 +442,7 @@
                                 android:maxLines="1"
                                 android:textSize="16sp"
                                 app:minTextSize="8sp"
-                                android:fontFamily="@font/googlesans_regular"
+                                android:fontFamily="@font/googlesans_medium"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="Voice Notes"/>
@@ -567,7 +567,7 @@
                                 android:maxLines="1"
                                 android:textSize="16sp"
                                 app:minTextSize="8sp"
-                                android:fontFamily="@font/googlesans_regular"
+                                android:fontFamily="@font/googlesans_medium"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="GIFs"/>
@@ -686,7 +686,7 @@
                                 android:maxLines="1"
                                 android:textSize="16sp"
                                 app:minTextSize="8sp"
-                                android:fontFamily="@font/googlesans_regular"
+                                android:fontFamily="@font/googlesans_medium"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="Audios"/>
@@ -810,7 +810,7 @@
                                 android:maxLines="1"
                                 android:textSize="16sp"
                                 app:minTextSize="8sp"
-                                android:fontFamily="@font/googlesans_regular"
+                                android:fontFamily="@font/googlesans_medium"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:text="Documents"/>

@@ -167,6 +167,21 @@ public class SharedPrefs {
 
     }
 
+    public static boolean shouldItShowIntertitialAd(Context context) {
+
+        SharedPreferences sharedPref = context.getSharedPreferences(SharedPrefs.PREFS_NAME, Context.MODE_PRIVATE);
+        int adinterval = sharedPref.getInt("adinterval", 0);
+        adinterval++;
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putInt("adinterval", adinterval);
+        editor.apply();
+
+        System.out.println("adinterval: "+adinterval);
+
+        return ((adinterval % 10) == 6);
+
+    }
+
 
     public static void savePref(String key, Object value) {
 

@@ -888,6 +888,8 @@ public class HomeActivity extends AppCompatActivity
 
        // initiateDbBackup();
 
+        System.out.println(SharedPrefs.shouldItShowIntertitialAd(HomeActivity.this));
+
     }
 
 
