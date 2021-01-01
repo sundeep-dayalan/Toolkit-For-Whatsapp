@@ -1,5 +1,3 @@
+### Alert - This repo no longer maintained
 
-# Crado - Official
-
-Rathish Uday
-Sundeep Dayalan
+Moved to [Crado Organisation repo](https://github.com/CradoApps/Toolkit-For-Whatsapp)
