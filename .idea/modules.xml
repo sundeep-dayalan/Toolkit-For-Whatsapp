@@ -2,8 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/Crado-Official.iml" filepath="$PROJECT_DIR$/.idea/Crado-Official.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Crado-Official.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Crado-Official.app.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Toolkit-For-Whatsapp.iml" filepath="$PROJECT_DIR$/.idea/modules/Toolkit-For-Whatsapp.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/Toolkit-For-Whatsapp.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/Toolkit-For-Whatsapp.app.iml" />
     </modules>
   </component>
 </project>
