@@ -62,7 +62,10 @@ import com.cradoapps.toolkit_for_whatsapp.adapters.QuickAccessGridAdapter;
 import com.cradoapps.whatsapp_toolkit.BuildConfig;
 import com.fasterxml.jackson.core.JsonFactory;
 import com.github.florent37.viewanimator.ViewAnimator;
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.InterstitialAd;
 import com.google.android.material.navigation.NavigationView;
 import com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Insta_Downloader;
 import com.cradoapps.toolkit_for_whatsapp.Addons.PhotoEditor.MainCode.EditImageActivity;
@@ -140,6 +143,9 @@ public class HomeActivity extends AppCompatActivity
     AdView bannerAd1;
 
     LinearLayout mediaFilesLayout, memoryManagerLayout;
+    static Class classToBeCalledAfterAdClose;
+
+    private static InterstitialAd mInterstitialAd;
 
     @Override
     protected void onResume() {
@@ -192,6 +198,8 @@ public class HomeActivity extends AppCompatActivity
             CrashReport.convertAndWriteExceptionToCrashReport(exception, this);
         }
 
+//        new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
+        loadAndInitializeInterstitialAds(HomeActivity.this);
 
     }//ON CREATE
 
@@ -825,8 +833,14 @@ public class HomeActivity extends AppCompatActivity
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_MEDIA).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
             QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_MEMORY_MANAGER_Activity);
-            Intent intent = new Intent(HomeActivity.this, Memory_Manager.class);
-            startActivity(intent);
+
+            if (showIntertitialAd()) {
+                classToBeCalledAfterAdClose = Memory_Manager.class;
+            } else {
+
+                Intent intent = new Intent(HomeActivity.this, Memory_Manager.class);
+                startActivity(intent);
+            }
         } else {
             new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp Media not found", "Media");
         }
@@ -837,22 +851,37 @@ public class HomeActivity extends AppCompatActivity
     public void openPhotoEditor(View view) {
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_PHOTO_EDITOR_Activity);
-        Intent intent = new Intent(HomeActivity.this, EditImageActivity.class);
-        startActivity(intent);
+
+        if (showIntertitialAd()) {
+            classToBeCalledAfterAdClose = EditImageActivity.class;
+        } else {
+            Intent intent = new Intent(HomeActivity.this, EditImageActivity.class);
+            startActivity(intent);
+        }
     }
 
     public void openStickerMaker(View view) {
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_STICKER_MAKER_Activity);
-        Intent intent = new Intent(HomeActivity.this, StickerPackListActivity.class);
-        startActivity(intent);
+
+        if (showIntertitialAd()) {
+            classToBeCalledAfterAdClose = StickerPackListActivity.class;
+        } else {
+            Intent intent = new Intent(HomeActivity.this, StickerPackListActivity.class);
+            startActivity(intent);
+        }
     }
 
     public void openDP_Editor(View view) {
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_DP_EDITOR_Activity);
-        Intent intent = new Intent(HomeActivity.this, Dp_Editor.class);
-        startActivity(intent);
+
+        if (showIntertitialAd()) {
+            classToBeCalledAfterAdClose = Dp_Editor.class;
+        } else {
+            Intent intent = new Intent(HomeActivity.this, Dp_Editor.class);
+            startActivity(intent);
+        }
     }
 
     public void goToInstaDownloader(View view) {
@@ -861,22 +890,36 @@ public class HomeActivity extends AppCompatActivity
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_INSTA_DOWNLOADER_Activity);
 
-        Intent intent = new Intent(HomeActivity.this, Insta_Downloader.class);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            ActivityOptionsCompat options = ActivityOptionsCompat.
-                    makeSceneTransitionAnimation(this, memory_guage, "insta_transition");
-            startActivity(intent, options.toBundle());
+        if (showIntertitialAd()) {
+            classToBeCalledAfterAdClose = Insta_Downloader.class;
         } else {
-            startActivity(intent);
+
+            Intent intent = new Intent(HomeActivity.this, Insta_Downloader.class);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                ActivityOptionsCompat options = ActivityOptionsCompat.
+                        makeSceneTransitionAnimation(this, memory_guage, "insta_transition");
+                startActivity(intent, options.toBundle());
+            } else {
+                startActivity(intent);
+            }
+
         }
 
     }
 
     public void openBroadcaster(View view) {
+
+
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_BROADCASTER_Activity);
-        Intent intent = new Intent(HomeActivity.this, Broadcaster.class);
-        startActivity(intent);
+
+        if (showIntertitialAd()) {
+            classToBeCalledAfterAdClose = Broadcaster.class;
+        } else {
+            Intent intent = new Intent(HomeActivity.this, Broadcaster.class);
+            startActivity(intent);
+        }
+
     }
 
     public void dummy(View view) {
@@ -886,10 +929,39 @@ public class HomeActivity extends AppCompatActivity
 //        startActivity(intent);
 
 
-       // initiateDbBackup();
+        // initiateDbBackup();
+
+         if (SharedPrefs.shouldItShowIntertitialAd(HomeActivity.this)) {
+        // new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
+
+//            if(new AdmobHelper().isInterstitialAdLoaded()){
+//                new AdmobHelper().displayInterstitialAd(HomeActivity.this);
+//                new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
+//            }
+//            else{
+//                new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
+//            }
+          }
+
 
     }
 
+
+    public void openActivityAfterAdClosed() {
+        System.out.println("Ad closed");
+        if (classToBeCalledAfterAdClose != null) {
+            try {
+                Intent intent = new Intent(HomeActivity.this, classToBeCalledAfterAdClose);
+                startActivity(intent);
+            } catch (Exception exception) {
+                exception.printStackTrace();
+            }
+            System.out.println("Opening " + classToBeCalledAfterAdClose);
+        } else {
+            System.out.println("Can't open " + classToBeCalledAfterAdClose);
+            Toast.makeText(getApplicationContext(), "Something went wrong!", Toast.LENGTH_SHORT).show();
+        }
+    }
 
 
     public void openSettings(View view) {
@@ -1642,10 +1714,16 @@ public class HomeActivity extends AppCompatActivity
 
         ClickEffectBouncer.animate(getApplicationContext(), v);
 
+
+
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_STATUSES_LOCATION).exists()) {
             QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_WHATSAPP_STATUS_Activity);
             pressedButtonId = 1;
-            requestStoragePermission();
+            if (showIntertitialAd()) {
+                classToBeCalledAfterAdClose = WhatsappStories.class;
+            } else {
+                requestStoragePermission();
+            }
         } else {
             new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp statues not found", "Statuses");
         }
@@ -1759,8 +1837,12 @@ public class HomeActivity extends AppCompatActivity
 
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_VIDEO_TRIMMER_Activity);
 
-        Intent i = new Intent(this, Video_Trimmer.class);
-        startActivity(i);
+        if (showIntertitialAd()) {
+            classToBeCalledAfterAdClose = Video_Trimmer.class;
+        } else {
+            Intent i = new Intent(this, Video_Trimmer.class);
+            startActivity(i);
+        }
     }
 
     public void openMyFiles(View view) {
@@ -1768,6 +1850,7 @@ public class HomeActivity extends AppCompatActivity
         ClickEffectBouncer.animate(getApplicationContext(), view);
 
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_MY_FILES_Activity);
+
 
         Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
         in.putExtra("title", "MY FILES");
@@ -1814,5 +1897,63 @@ public class HomeActivity extends AppCompatActivity
             intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://twitter.com/" + Constants.COMPANY_TWITTER_USERNAME));
         }
         this.startActivity(intent);
+    }
+
+    //admob logics
+
+    public void loadAndInitializeInterstitialAds(Context context) {
+        mInterstitialAd = new InterstitialAd(context);
+        mInterstitialAd.setAdUnitId(context.getString(R.string.interstitialAdsAppId));
+        mInterstitialAd.loadAd(new AdRequest.Builder().build());
+        setListener();
+    }
+
+    private void setListener() {
+        mInterstitialAd.setAdListener(new AdListener() {
+            @Override
+            public void onAdLoaded() {
+                // Code to be executed when an ad finishes loading.
+            }
+
+
+            @Override
+            public void onAdOpened() {
+                // Code to be executed when the ad is displayed.
+            }
+
+            @Override
+            public void onAdClicked() {
+                // Code to be executed when the user clicks on an ad.
+            }
+
+            @Override
+            public void onAdLeftApplication() {
+                // Code to be executed when the user has left the app.
+            }
+
+            @Override
+            public void onAdClosed() {
+                openActivityAfterAdClosed();
+            }
+        });
+    }
+
+    public boolean showIntertitialAd() {
+        if (SharedPrefs.shouldItShowIntertitialAd(HomeActivity.this)) {
+            // new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
+
+            if (mInterstitialAd.isLoaded()) {
+
+                mInterstitialAd.show();
+                //new AdmobHelper().displayInterstitialAd(HomeActivity.this);
+                //new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
+                return true;
+            } else {
+                loadAndInitializeInterstitialAds(HomeActivity.this);
+                return false;
+            }
+        } else {
+            return false;
+        }
     }
 }
