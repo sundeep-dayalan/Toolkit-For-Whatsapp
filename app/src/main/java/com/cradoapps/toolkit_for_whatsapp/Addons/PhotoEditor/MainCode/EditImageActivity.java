@@ -1095,6 +1095,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                     mPhotoEditor.clearAllViews();
                     Bitmap photo = (Bitmap) data.getExtras().get("data");
                     compressedImageBitmap = photo;
+                    //setPhotoEditorWidthDynamically(photo);
                     mPhotoEditorView.getSource().setImageBitmap(photo);
                     compressedRootImageBitmap=compressedImageBitmap;
                     break;
@@ -1347,6 +1348,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 mPhotoEditor.addImage(compressedBitmap);
                 addingImageLayer = false;
             } else {
+                //setPhotoEditorWidthDynamically(compressedBitmap);
                 mPhotoEditorView.getSource().setImageBitmap(compressedBitmap);
                 compressedRootImageBitmap=compressedImageBitmap;
             }
@@ -1844,6 +1846,8 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
             e.printStackTrace();
         }
+
+        //setPhotoEditorWidthDynamically(bitmap);
         mPhotoEditorView.getSource().setImageBitmap(bitmap);
         System.out.println("Crop Success!!!!!!!!!!!!!!!!!!!");
         //Toast.makeText(this,"Crop failed",Toast.LENGTH_SHORT).show();
@@ -1864,4 +1868,10 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         isCropingForPhotoEditor = false;
         cropResultReceiver.unregister(this);
     }
+
+//    private void setPhotoEditorWidthDynamically(Bitmap bitmap) {
+//        int width=bitmap.getWidth();
+//        mPhotoEditorView.getLayoutParams().width=width;
+//    }
+
 }
