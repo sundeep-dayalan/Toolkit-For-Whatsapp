@@ -323,6 +323,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
             try {
                 if (!Instadownloader_JSON.getJsonFile_Availability()) {
+                    System.out.println("Creating new Json dummy object");
                     ArrayList<String> dummyPaths = new ArrayList<>();
                     dummyPaths.add("test1");
                     dummyPaths.add("test2");
@@ -338,7 +339,10 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
             if (!isLoggedIn()) {
 
+                System.out.println("not logged in");
+
                 if (isConnected()) {
+                    System.out.println("Showing login screen");
 
                     showLogin();
                     username_tv.setVisibility(View.GONE);
@@ -353,6 +357,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
             } else {
 
                 if (isConnected()) {
+
+                    System.out.println("Instadownloaded started working");
+
                     showPasteURLLayout(true);
                     getStories();  //Async Task
 
@@ -999,11 +1006,13 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         if (SharedPrefs.getStringPreference(App.getAppContext(), "userid") != null) {
 
             if (SharedPrefs.getStringPreference(App.getAppContext(), "userid").length() < 4) {
+                System.out.println("userid: "+SharedPrefs.getStringPreference(App.getAppContext(), "userid"));
                 System.out.println("isLoggedIn = False UserID: " + SharedPrefs.getStringPreference(App.getAppContext(), "userid"));
 
                 result = false;
 
             } else {
+                System.out.println("userid: "+SharedPrefs.getStringPreference(App.getAppContext(), "userid"));
                 System.out.println("isLoggedIn = True UserID: " + SharedPrefs.getStringPreference(App.getAppContext(), "userid"));
 
                 result = true;
@@ -1209,7 +1218,7 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         window.show();
     }
 
-    private void logoutUser() {
+    public void logoutUser() {
 
         System.out.println("Logout Initiated");
 
@@ -1222,7 +1231,9 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 //        settings.edit().clear().commit();
 //
 //        getSharedPreferences("Rado", 0).edit().clear().commit();
-        SharedPrefs.clearPref(App.getAppContext());
+        //SharedPrefs.clearPref(App.getAppContext());   //     ALERT!!!!!!!!!!******************************************************
+
+        clearSharedPreferences();
 
 //        SharedPreferences preferences = getSharedPreferences("Rado", 0);
 //        preferences.edit().remove(UserID).commit();
@@ -1232,6 +1243,20 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
         System.out.println("HIDING");
         user_profile_picImage.setVisibility(View.GONE);
         showLogin();
+    }
+
+    private void clearSharedPreferences() {
+        //PREFS: {Status Downloader=1, opennumber=16, adinterval=1}
+        SharedPrefs.deleteSharedPref(this,"cooki");
+        SharedPrefs.deleteSharedPref(this,"profile_pic");
+        SharedPrefs.deleteSharedPref(this,"csrf");
+        SharedPrefs.deleteSharedPref(this,"sessionid");
+        SharedPrefs.deleteSharedPref(this,"userid");
+        SharedPrefs.deleteSharedPref(this,"token");
+        SharedPrefs.deleteSharedPref(this,"isLogin");
+        SharedPrefs.deleteSharedPref(this,"user_id");
+        SharedPrefs.deleteSharedPref(this,"username");
+
     }
 
     public void trimAndShare(View view) {

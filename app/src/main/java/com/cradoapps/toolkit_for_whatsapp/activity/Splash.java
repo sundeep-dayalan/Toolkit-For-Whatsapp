@@ -204,6 +204,8 @@ public class Splash extends AppCompatActivity {
 //                }
 //            });
 
+            
+
 
             Constants.isCurrentlyUploading = false;  // for backup reset
 

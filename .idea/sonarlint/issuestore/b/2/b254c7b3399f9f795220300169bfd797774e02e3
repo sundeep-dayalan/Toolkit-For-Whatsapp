@@ -1,0 +1,20 @@
+
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ýŽóÓùÿÿÿÿ
+Q
+java:S1066]"/Merge this if statement with the enclosing one.(â ÿøúÿÿÿÿ8ýî¢˜ì.
+O
+java:S1128"-Remove this unused import 'android.util.Log'.(Ô¦Ø²øÿÿÿÿ8ýî¢˜ì.
+x
+java:S1450"VRemove the "context" field and declare it as a local variable in the relevant methods.(ÄÖ¤–ýÿÿÿÿ8ýî¢˜ì.
+S
+java:S2696&"6Make the enclosing method "static" or remove this set.(„·ä·8ýî¢˜ì.
+X	java:S125)"<This block of commented-out lines of code should be removed.(È¢¥Á8ýî¢˜ì.
+X	java:S125,"<This block of commented-out lines of code should be removed.(Œé»û8ýî¢˜ì.
+c
+java:S1126L"AReplace this if-then-else statement by a single return statement.(â ÿøúÿÿÿÿ8ýî¢˜ì.
+X
+java:S2696["6Make the enclosing method "static" or remove this set.(ÕÜŽ–ýÿÿÿÿ8ýî¢˜ì.
+W
+java:S2209["5Change this instance-reference to a static reference.(ÕÜŽ–ýÿÿÿÿ8ýî¢˜ì.
+M
+java:S1068"+Remove this unused "context" private field.(ÄÖ¤–ýÿÿÿÿ8ýî¢˜ì.

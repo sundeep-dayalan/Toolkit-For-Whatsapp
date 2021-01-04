@@ -931,7 +931,7 @@ public class HomeActivity extends AppCompatActivity
 
         // initiateDbBackup();
 
-         if (SharedPrefs.shouldItShowIntertitialAd(HomeActivity.this)) {
+       //  if (SharedPrefs.shouldItShowIntertitialAd(HomeActivity.this)) {
         // new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
 
 //            if(new AdmobHelper().isInterstitialAdLoaded()){
@@ -941,9 +941,10 @@ public class HomeActivity extends AppCompatActivity
 //            else{
 //                new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
 //            }
-          }
+        //  }
 
 
+        //SharedPrefs.getAllSharePreferences(this);
     }
 
 

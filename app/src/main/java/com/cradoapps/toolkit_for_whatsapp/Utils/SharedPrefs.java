@@ -21,6 +21,7 @@ public class SharedPrefs {
 
     public static final String SUPERSHARE_KEY = "supershare_status";
     public static final String INSTAGRAM_INSTRUCTOR_CLOSE_KEY = "insta_instructor_close_permenently";
+    private static final String VERSION_NAME = "1.1";
 
     private static SharedPreferences pref;
 
@@ -40,12 +41,24 @@ public class SharedPrefs {
 //        }
         //use to print values
 
+        System.out.println("Printing shared prefs");
+        for (Map.Entry<String, ?> entry : allEntries.entrySet()) {
+            System.out.println(entry.getKey() + "/" + entry.getValue());
+        }
+
         return allEntries;
     }
 
     public  static void deleteAllSharedPref(Context c){
         SharedPreferences settings = c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         settings.edit().clear().apply();
+    }
+
+    public  static void deleteSharedPref(Context c, String key){
+        SharedPreferences settings = c.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = settings.edit();
+        editor.remove(key);
+        editor.commit();
     }
 
     public static boolean setStringPreference(Context c, String value, String key) {
@@ -56,7 +69,7 @@ public class SharedPrefs {
     }
 
     public static String getStringPreference(Context c, String key) {
-        return c.getSharedPreferences(PREFS_NAME, 0).getString(key, BuildConfig.VERSION_NAME);
+        return c.getSharedPreferences(PREFS_NAME, 0).getString(key, VERSION_NAME);
     }
 
     public static boolean setIntegerPreference(Context c, int value, String key) {

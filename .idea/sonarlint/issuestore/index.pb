@@ -25,3 +25,15 @@ y
 Iapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/AppNotice.java,6\2\6253ae3e82763ab97c279840be602b3b78ee59cc
 ‚
 Rapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/InAppReviewManager.java,a\2\a244645c5a7e17d788956f75d984bf105e77ed99
+9
+	README.md,8\e\8ec9a00bfd09b3190ac6b22251dbb1aa95a0579d
+Œ
+\app/src/main/java/com/cradoapps/toolkit_for_whatsapp/Addons/PhotoEditor/PhotoEditorView.java,c\4\c4eddda8882dc204d68ea79c5948ddcfa6cd3513
+—
+gapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Addons/PhotoEditor/MainCode/EditImageActivity.java,6\d\6de0e017917285a38a4231c25187f3b061b9fab1
+{
+Kapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/QuickAccess.java,a\a\aa15e5a1c3ea2eb1358405c131f3bf5726a69cec
+‰
+Yapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/adapters/QuickAccessGridAdapter.java,7\2\7201e8702f2012e5453330d65383049fd5234b9a
+{
+Kapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/AdmobHelper.java,b\2\b254c7b3399f9f795220300169bfd797774e02e3

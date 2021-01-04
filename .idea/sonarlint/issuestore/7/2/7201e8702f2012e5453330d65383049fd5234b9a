@@ -1,0 +1,9 @@
+
+k	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õŸ¸©ÿÿÿÿÿ
+k	java:S117T"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(’¶«›øÿÿÿÿ
+C
+java:S1604E"(Make this anonymous inner class a lambda(Ý‰Œ¤øÿÿÿÿ
+s	java:S116"YRename this field "ActivitiesList" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊûœÀÿÿÿÿÿ
+k	java:S116"WRename this field "grid_item_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ñÑˆ4
+B
+java:S1905N"'Remove this unnecessary cast to "View".(ÿºÖÇþÿÿÿÿ

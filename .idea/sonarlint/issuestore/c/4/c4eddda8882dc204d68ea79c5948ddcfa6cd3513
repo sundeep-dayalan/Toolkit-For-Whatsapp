@@ -1,0 +1,17 @@
+
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(åÒ×“ûÿÿÿÿ
+C
+java:S1604i"(Make this anonymous inner class a lambda(ìŞÂøÿÿÿÿÿ
+=
+java:S1659("(Declare "brushSrcId" on a separate line.(±¦[
+=
+java:S1659("(Declare "glFilterId" on a separate line.(±¦[
+n	java:S115("ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(±¦[
+n	java:S115("ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(±¦[
+n	java:S115("ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(±¦[
+Q	java:S125&"<This block of commented-out lines of code should be removed.(·´­§
+V	java:S125S"<This block of commented-out lines of code should be removed.(Ô¢Ã‰ùÿÿÿÿ
+Q	java:S125z"<This block of commented-out lines of code should be removed.(¹›–ê
+R	java:S125ˆ"<This block of commented-out lines of code should be removed.(şÎ˜ö
+C
+java:S1068(".Remove this unused "brushSrcId" private field.(±¦[

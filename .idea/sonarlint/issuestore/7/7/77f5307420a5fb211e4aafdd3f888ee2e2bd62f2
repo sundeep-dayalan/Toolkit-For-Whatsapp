@@ -1,38 +1,63 @@
 
+V	java:S106¯"9Replace this use of System.out or System.err by a logger.(Ž±­ˆ8ºšî–ì.
+[	java:S106€"9Replace this use of System.out or System.err by a logger.(ÄÏ²›úÿÿÿÿ8ºšî–ì.
+M
+java:S2093Þ"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿ8ºšî–ì.
+P
+java:S1161U":Add the "@Override" annotation above this method signature(“–ýþ
+U	java:S106×"9Replace this use of System.out or System.err by a logger.(Îûôh8ºšî–ì.
+^	java:S125º"<This block of commented-out lines of code should be removed.(ÿø×Àúÿÿÿÿ8ºšî–ì.
+W
+java:S1141o"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Í÷¿Ýç.
+T	java:S106Ú"9Replace this use of System.out or System.err by a logger.(ç‘çŒûÿÿÿÿ
+[	java:S106•"9Replace this use of System.out or System.err by a logger.(†ŒÓÕúÿÿÿÿ8ºšî–ì.
+U	java:S106À"9Replace this use of System.out or System.err by a logger.(ö­æl8ºšî–ì.
+[	java:S106ª"9Replace this use of System.out or System.err by a logger.(™ÕÐçþÿÿÿÿ8ºšî–ì.
+T	java:S106·"9Replace this use of System.out or System.err by a logger.(óƒ¯Šùÿÿÿÿ
+V	java:S106³"9Replace this use of System.out or System.err by a logger.( ³´Á8ºšî–ì.
+[	java:S106Ç"9Replace this use of System.out or System.err by a logger.(™ÕÐçþÿÿÿÿ8ºšî–ì.
+K
+java:S3398ý"(Move this method into "BackgroundTasks".(é·ºÚþÿÿÿÿ8ŸŽï–ì.
+D
+java:S1604¹"(Make this anonymous inner class a lambda(˜ã¯þÿÿÿÿ
+^
+java:S1128"<Remove this unused import 'com.google.common.base.Splitter'.(å°üúÿÿÿÿ8Í÷¿Ýç.
+T	java:S106÷"9Replace this use of System.out or System.err by a logger.(¤ï˜Žûÿÿÿÿ
+;
+java:S16591"%Declare "logo_bg" on a separate line.(ÉÙðÝ
 m
-java:S3776+"RRefactor this method to reduce its Cognitive Complexity from 28 to the 15 allowed.(ž¨Œþÿÿÿÿ
-T	java:S106Ý"9Replace this use of System.out or System.err by a logger.(¤ï˜Žûÿÿÿÿ
+java:S37769"RRefactor this method to reduce its Cognitive Complexity from 28 to the 15 allowed.(ž¨Œþÿÿÿÿ
+X	java:S125i"<This block of commented-out lines of code should be removed.(ÎÅÚî8Í÷¿Ýç.
+V	java:S106Í"9Replace this use of System.out or System.err by a logger.(²ôý¤8ºšî–ì.
+R	java:S125Å"<This block of commented-out lines of code should be removed.(æ¶Žü
+Q	java:S1100"<This class has 9 parents which is greater than 5 authorized.(†ÕÉ¶
+\
+java:S2184X"FCast one of the operands of this multiplication operation to a "long".(Ãµ×Ï
+V	java:S106"9Replace this use of System.out or System.err by a logger.(ÑëÿÑ8ºšî–ì.
+E
+java:S1604p"(Make this anonymous inner class a lambda(æä‹’8Í÷¿Ýç.
+D
+java:S1604¦"(Make this anonymous inner class a lambda(˜ã¯þÿÿÿÿ
+U	java:S106£"9Replace this use of System.out or System.err by a logger.(ö­æl8ºšî–ì.
+U	java:S106†"9Replace this use of System.out or System.err by a logger.(ŽÝÌQ8ºšî–ì.
+U
+java:S1854\"?Remove this useless assignment to local variable "permissions".(ãÁ·¡
+u
+java:S3776ý"RRefactor this method to reduce its Cognitive Complexity from 74 to the 15 allowed.(é·ºÚþÿÿÿÿ8ºšî–ì.
+F
+java:S1481\"0Remove this unused "permissions" local variable.(ãÁ·¡
+^
+java:S2259è"@A "NullPointerException" could be thrown; "os" is nullable here.(œñŽÑ8ºšî–ì.
+Y
+java:S2696Ò"6Make the enclosing method "static" or remove this set.(Å‰»øÿÿÿÿ8Ö°óç.
+g	java:S1161"RRename this field "logo_bg" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÉÙðÝ
+l
+java:S2095à"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(‡àôª8ºšî–ì.
 J
 java:S1128".Remove this unused import 'android.os.Looper'.(âå8Í÷¿Ýç.
-q	java:S116$"WRename this field "toolkit_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆõÓõýÿÿÿÿ
-T	java:S106Ê"9Replace this use of System.out or System.err by a logger.(ç‘çŒûÿÿÿÿ
-E
-java:S1604b"(Make this anonymous inner class a lambda(æä‹’8Í÷¿Ýç.
-X	java:S125["<This block of commented-out lines of code should be removed.(ÎÅÚî8Í÷¿Ýç.
-^
-java:S1128"<Remove this unused import 'com.google.common.base.Splitter'.(å°üúÿÿÿÿ8Í÷¿Ýç.
-P
-java:S1161G":Add the "@Override" annotation above this method signature(“–ýþ
-\
-java:S2184J"FCast one of the operands of this multiplication operation to a "long".(Ãµ×Ï
 L
 java:S1128"/Remove this unused import 'android.os.Handler'.(ûÛ’¡8Í÷¿Ýç.
-g	java:S116#"RRename this field "logo_bg" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÉÙðÝ
-T	java:S106©"9Replace this use of System.out or System.err by a logger.(óƒ¯Šùÿÿÿÿ
-D
-java:S1604«"(Make this anonymous inner class a lambda(˜ã¯þÿÿÿÿ
-U
-java:S1854N"?Remove this useless assignment to local variable "permissions".(ãÁ·¡
-W
-java:S1141a"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Í÷¿Ýç.
-;
-java:S1659#"%Declare "logo_bg" on a separate line.(ÉÙðÝ
-V	java:S125}"<This block of commented-out lines of code should be removed.(úŽýéùÿÿÿÿ
-R	java:S125·"<This block of commented-out lines of code should be removed.(æ¶Žü
-Q	java:S110""<This class has 9 parents which is greater than 5 authorized.(†ÕÉ¶
-F
-java:S1481N"0Remove this unused "permissions" local variable.(ãÁ·¡
-D
-java:S1604˜"(Make this anonymous inner class a lambda(˜ã¯þÿÿÿÿ
-Y
-java:S2696Â"6Make the enclosing method "static" or remove this set.(Å‰»øÿÿÿÿ8Ö°óç.
+q	java:S1162"WRename this field "toolkit_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆõÓõýÿÿÿÿ
+^
+java:S2259ç"@A "NullPointerException" could be thrown; "is" is nullable here.(þÑù8ºšî–ì.
+W	java:S125‹"<This block of commented-out lines of code should be removed.(úŽýéùÿÿÿÿ

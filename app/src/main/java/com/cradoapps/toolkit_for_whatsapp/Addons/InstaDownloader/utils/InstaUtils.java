@@ -419,25 +419,27 @@ public class InstaUtils {
         return session_id;
     }
 
-    public static String buildResultString(HttpURLConnection httpconn) throws Exception {
+    public static String buildResultString(HttpURLConnection httpconn) throws IOException {
         // System.out.println("HEllo");
-        BufferedReader rd = new BufferedReader(new InputStreamReader(httpconn.getInputStream()));
-        //System.out.println("HEllo1");
-        if ("gzip".equals(httpconn.getContentEncoding())) {
-            rd = new BufferedReader(new InputStreamReader(new GZIPInputStream(httpconn.getInputStream())));
-        }
-        // System.out.println("HEllo2");
-        // int i=0;
-        StringBuffer result = new StringBuffer();
-        String str;
-        while (true) {
-            str = rd.readLine();
-            if (str == null) {
-                return result.toString();
+
+            BufferedReader rd = new BufferedReader(new InputStreamReader(httpconn.getInputStream()));
+            //System.out.println("HEllo1");
+            if ("gzip".equals(httpconn.getContentEncoding())) {
+                rd = new BufferedReader(new InputStreamReader(new GZIPInputStream(httpconn.getInputStream())));
             }
-            // System.out.println("HEllo"+i++);
-            result.append(str);
-        }
+            // System.out.println("HEllo2");
+            // int i=0;
+            StringBuffer result = new StringBuffer();
+            String str;
+            while (true) {
+                str = rd.readLine();
+                if (str == null) {
+                    return result.toString();
+                }
+                // System.out.println("HEllo"+i++);
+                result.append(str);
+            }
+
     }
 
     public static String getInitCookies(String url) throws Exception {
