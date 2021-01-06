@@ -31,6 +31,7 @@ import android.transition.ChangeBounds;
 import android.transition.TransitionManager;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.animation.Animation;
 import android.view.animation.AnticipateOvershootInterpolator;
@@ -94,6 +95,9 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         EmojiBSFragment.EmojiListener,
         StickerBSFragment.StickerListener, EditingToolsAdapter.OnItemSelected, FilterListener,
         CropIwaResultReceiver.Listener {
+    private boolean isPhotoEditorDimensGot=false;
+    private float photoEditorLayoutWidth=0;
+    private float photoEditorLayoutHeight=0;
     private CropIwaResultReceiver cropResultReceiver;
     private static final String TAG = EditImageActivity.class.getSimpleName();
     public static final String FILE_PROVIDER_AUTHORITY = "com.sundeep.Rado_Whatsapp_Toolkit.Addons.PhotoEditor.MainCode.fileprovider";
@@ -1095,7 +1099,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                     mPhotoEditor.clearAllViews();
                     Bitmap photo = (Bitmap) data.getExtras().get("data");
                     compressedImageBitmap = photo;
-                    //setPhotoEditorWidthDynamically(photo);
+                    setPhotoEditorWidthDynamically(photo);
                     mPhotoEditorView.getSource().setImageBitmap(photo);
                     compressedRootImageBitmap=compressedImageBitmap;
                     break;
@@ -1348,7 +1352,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
                 mPhotoEditor.addImage(compressedBitmap);
                 addingImageLayer = false;
             } else {
-                //setPhotoEditorWidthDynamically(compressedBitmap);
+                setPhotoEditorWidthDynamically(compressedBitmap);
                 mPhotoEditorView.getSource().setImageBitmap(compressedBitmap);
                 compressedRootImageBitmap=compressedImageBitmap;
             }
@@ -1675,7 +1679,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         view.setEnabled(false);
         view.setVisibility(View.GONE);
 
-       // ClickEffectBouncer.animate(getApplicationContext(),view);
+        // ClickEffectBouncer.animate(getApplicationContext(),view);
 
         try {
 
@@ -1847,7 +1851,7 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
             e.printStackTrace();
         }
 
-        //setPhotoEditorWidthDynamically(bitmap);
+        setPhotoEditorWidthDynamically(bitmap);
         mPhotoEditorView.getSource().setImageBitmap(bitmap);
         System.out.println("Crop Success!!!!!!!!!!!!!!!!!!!");
         //Toast.makeText(this,"Crop failed",Toast.LENGTH_SHORT).show();
@@ -1869,9 +1873,60 @@ public class EditImageActivity extends BaseActivity implements OnPhotoEditorList
         cropResultReceiver.unregister(this);
     }
 
-//    private void setPhotoEditorWidthDynamically(Bitmap bitmap) {
-//        int width=bitmap.getWidth();
+    private void setPhotoEditorWidthDynamically(Bitmap bitmap) {
+
+        if(!isPhotoEditorDimensGot){
+            RelativeLayout root=(RelativeLayout) findViewById(R.id.root);
+            root.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override
+                public void onGlobalLayout() {
+                    root.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+
+                    float imgWidth=bitmap.getWidth();
+                    float imgHeight=bitmap.getHeight();
+                    float imgRatio=imgHeight/imgWidth;
+                    photoEditorLayoutWidth=root.getMeasuredWidth();
+                    photoEditorLayoutHeight=root.getMeasuredHeight();
+                    float layoutRatio=photoEditorLayoutHeight/photoEditorLayoutWidth;
+
+                    if(imgRatio>layoutRatio){
+                        float resultLayoutWidth=((float)imgWidth*(float)photoEditorLayoutHeight)/(float)imgHeight;
+                        System.out.println("imgWidth:"+imgWidth);
+                        System.out.println("imgHeight:"+imgHeight);
+//                        System.out.println("layoutWidth:"+layoutWidth);
+//                        System.out.println("layoutHeight:"+layoutHeight);
+                        System.out.println("resultLayoutWidth:"+resultLayoutWidth);
+//                        Toast.makeText(getApplicationContext(),"imgWidth:"+imgWidth+" "+"imgHeight:"+imgHeight+" "+"layoutWidth:"+layoutWidth+"layoutHeight:"+layoutHeight+"resultLayoutWidth:"+resultLayoutWidth,Toast.LENGTH_LONG).show();
+                        mPhotoEditorView.getLayoutParams().width=(int)resultLayoutWidth;
+                    }else{
+                        mPhotoEditorView.getLayoutParams().width=(int)photoEditorLayoutWidth;
+                    }
+
+
+                }
+            });
+            isPhotoEditorDimensGot=true;
+        }
+        else{
+            float imgWidth=bitmap.getWidth();
+            float imgHeight=bitmap.getHeight();
+            float imgRatio=imgHeight/imgWidth;
+            float layoutRatio=photoEditorLayoutHeight/photoEditorLayoutWidth;
+
+            if(imgRatio>layoutRatio){
+                float resultLayoutWidth=((float)imgWidth*(float)photoEditorLayoutHeight)/(float)imgHeight;
+                System.out.println("imgWidth:"+imgWidth);
+                System.out.println("imgHeight:"+imgHeight);
+                System.out.println("resultLayoutWidth:"+resultLayoutWidth);
+//                Toast.makeText(getApplicationContext(),"imgWidth:"+imgWidth+" "+"imgHeight:"+imgHeight+" "+"layoutWidth:"+layoutWidth+"layoutHeight:"+layoutHeight+"resultLayoutWidth:"+resultLayoutWidth,Toast.LENGTH_LONG).show();
+                mPhotoEditorView.getLayoutParams().width=(int)resultLayoutWidth;
+            }else{
+                mPhotoEditorView.getLayoutParams().width=(int)photoEditorLayoutWidth;
+            }
+
+        }
+
 //        mPhotoEditorView.getLayoutParams().width=width;
-//    }
+    }
 
 }

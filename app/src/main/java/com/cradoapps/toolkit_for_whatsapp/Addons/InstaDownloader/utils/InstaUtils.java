@@ -45,9 +45,7 @@ import cz.msebera.android.httpclient.client.utils.URLEncodedUtils;
 import cz.msebera.android.httpclient.cookie.SM;
 import cz.msebera.android.httpclient.protocol.HTTP;
 
-/**
- * Created by tirgei on 10/31/17.
- */
+
 
 public class InstaUtils {
     private static final String USER_AGENT = "Mozilla/5.0";

@@ -136,26 +136,53 @@ public class FilterViewAdapter extends RecyclerView.Adapter<FilterViewAdapter.Vi
 //        mPairList.add(new Pair<>("filters/rotate.jpg", PhotoFilter.ROTATE));
 
 
+        //OLD WORKING PAIRS
+//        mPairList.add(new Pair<>("new_filters/none.jpg", PhotoFilter.NONE));
+//        mPairList.add(new Pair<>("new_filters/brightness.jpg", PhotoFilter.BRIGHTNESS));
+//        mPairList.add(new Pair<>("new_filters/contrast.jpg", PhotoFilter.CONTRAST));
+//        mPairList.add(new Pair<>("new_filters/documentary.jpg", PhotoFilter.DOCUMENTARY));
+//        mPairList.add(new Pair<>("new_filters/dual_tone.jpg", PhotoFilter.DUE_TONE));
+//        mPairList.add(new Pair<>("new_filters/fill_light.jpg", PhotoFilter.FILL_LIGHT));
+//        mPairList.add(new Pair<>("new_filters/auto_fix.jpg", PhotoFilter.AUTO_FIX));
+//        mPairList.add(new Pair<>("new_filters/fish_eye.jpg", PhotoFilter.FISH_EYE));
+//        mPairList.add(new Pair<>("new_filters/grain.jpg", PhotoFilter.GRAIN));
+//        mPairList.add(new Pair<>("new_filters/gray_scale.jpg", PhotoFilter.GRAY_SCALE));
+//        mPairList.add(new Pair<>("new_filters/lomish.jpg", PhotoFilter.LOMISH));
+//        mPairList.add(new Pair<>("new_filters/negative.jpg", PhotoFilter.NEGATIVE));
+//        mPairList.add(new Pair<>("new_filters/posterize.jpg", PhotoFilter.POSTERIZE));
+//        mPairList.add(new Pair<>("new_filters/saturate.jpg", PhotoFilter.SATURATE));
+//        mPairList.add(new Pair<>("new_filters/sepia.jpg", PhotoFilter.SEPIA));
+//        mPairList.add(new Pair<>("new_filters/sharpen.jpg", PhotoFilter.SHARPEN));
+//        mPairList.add(new Pair<>("new_filters/temprature.jpg", PhotoFilter.TEMPERATURE));
+//        mPairList.add(new Pair<>("new_filters/tint.jpg", PhotoFilter.TINT));
+//        mPairList.add(new Pair<>("new_filters/vignette.jpg", PhotoFilter.VIGNETTE));
+//        mPairList.add(new Pair<>("new_filters/cross_process.jpg", PhotoFilter.CROSS_PROCESS));
+//        mPairList.add(new Pair<>("new_filters/b_n_w.jpg", PhotoFilter.BLACK_WHITE));
+//        mPairList.add(new Pair<>("new_filters/flip_horizental.jpg", PhotoFilter.FLIP_HORIZONTAL));
+//        mPairList.add(new Pair<>("new_filters/flip_vertical.jpg", PhotoFilter.FLIP_VERTICAL));
+//        mPairList.add(new Pair<>("new_filters/rotate.jpg", PhotoFilter.ROTATE));
+
+        //UDATED ARRANGEMENT AS RATHISH REQUESTED
         mPairList.add(new Pair<>("new_filters/none.jpg", PhotoFilter.NONE));
-        mPairList.add(new Pair<>("new_filters/brightness.jpg", PhotoFilter.BRIGHTNESS));
         mPairList.add(new Pair<>("new_filters/contrast.jpg", PhotoFilter.CONTRAST));
+        mPairList.add(new Pair<>("new_filters/auto_fix.jpg", PhotoFilter.AUTO_FIX));
+        mPairList.add(new Pair<>("new_filters/gray_scale.jpg", PhotoFilter.GRAY_SCALE));
+        mPairList.add(new Pair<>("new_filters/saturate.jpg", PhotoFilter.SATURATE));
+        mPairList.add(new Pair<>("new_filters/temprature.jpg", PhotoFilter.TEMPERATURE));
+        mPairList.add(new Pair<>("new_filters/cross_process.jpg", PhotoFilter.CROSS_PROCESS));
+        mPairList.add(new Pair<>("new_filters/brightness.jpg", PhotoFilter.BRIGHTNESS));
         mPairList.add(new Pair<>("new_filters/documentary.jpg", PhotoFilter.DOCUMENTARY));
         mPairList.add(new Pair<>("new_filters/dual_tone.jpg", PhotoFilter.DUE_TONE));
         mPairList.add(new Pair<>("new_filters/fill_light.jpg", PhotoFilter.FILL_LIGHT));
-        mPairList.add(new Pair<>("new_filters/auto_fix.jpg", PhotoFilter.AUTO_FIX));
         mPairList.add(new Pair<>("new_filters/fish_eye.jpg", PhotoFilter.FISH_EYE));
         mPairList.add(new Pair<>("new_filters/grain.jpg", PhotoFilter.GRAIN));
-        mPairList.add(new Pair<>("new_filters/gray_scale.jpg", PhotoFilter.GRAY_SCALE));
         mPairList.add(new Pair<>("new_filters/lomish.jpg", PhotoFilter.LOMISH));
         mPairList.add(new Pair<>("new_filters/negative.jpg", PhotoFilter.NEGATIVE));
         mPairList.add(new Pair<>("new_filters/posterize.jpg", PhotoFilter.POSTERIZE));
-        mPairList.add(new Pair<>("new_filters/saturate.jpg", PhotoFilter.SATURATE));
         mPairList.add(new Pair<>("new_filters/sepia.jpg", PhotoFilter.SEPIA));
         mPairList.add(new Pair<>("new_filters/sharpen.jpg", PhotoFilter.SHARPEN));
-        mPairList.add(new Pair<>("new_filters/temprature.jpg", PhotoFilter.TEMPERATURE));
         mPairList.add(new Pair<>("new_filters/tint.jpg", PhotoFilter.TINT));
         mPairList.add(new Pair<>("new_filters/vignette.jpg", PhotoFilter.VIGNETTE));
-        mPairList.add(new Pair<>("new_filters/cross_process.jpg", PhotoFilter.CROSS_PROCESS));
         mPairList.add(new Pair<>("new_filters/b_n_w.jpg", PhotoFilter.BLACK_WHITE));
         mPairList.add(new Pair<>("new_filters/flip_horizental.jpg", PhotoFilter.FLIP_HORIZONTAL));
         mPairList.add(new Pair<>("new_filters/flip_vertical.jpg", PhotoFilter.FLIP_VERTICAL));

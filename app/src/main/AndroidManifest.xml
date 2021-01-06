@@ -22,6 +22,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:requestLegacyExternalStorage="true"
+        android:largeHeap="true"
         >
         <activity
             android:name="com.cradoapps.toolkit_for_whatsapp.activity.AppIntroduction"
