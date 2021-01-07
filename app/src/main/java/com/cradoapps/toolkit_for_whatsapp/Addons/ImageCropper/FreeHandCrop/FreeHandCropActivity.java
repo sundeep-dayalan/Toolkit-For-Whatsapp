@@ -37,13 +37,15 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
 
+import static com.google.common.base.Ascii.FF;
+
 
 public class FreeHandCropActivity extends AppCompatActivity {
     public Bitmap mBitmap;
     private SomeView mSomeView;
     private Uri imageUri;
     public static Bitmap publicBitmap, fullBitmap;
-    double POINTS_DISTANCE = 25;
+    double POINTS_DISTANCE = 3;
     TextView headerText;
     Typeface customFont, sans;
     int VIEW_WIDTH, VIEW_HEIGHT;
@@ -269,12 +271,32 @@ public class FreeHandCropActivity extends AppCompatActivity {
         Point prevPoint = points.get(0);
         path.lineTo(prevPoint.x, prevPoint.y);
 
-        for (int i = 0; i < points.size(); i++) {
+        Point[] prevPoints=new Point[3];
+//        for (int i = 2; i < points.size(); i+=3) {
+//                path.cubicTo(points.get(i-2).x, points.get(i-2).y,points.get(i-1).x, points.get(i-1).y,points.get(i).x, points.get(i).y);
+//        }
+
+
+        int i=1;
+        int pointCount=1;
+        prevPoint=points.get(0);
+        prevPoints[0]=prevPoint;
+        while(i<points.size()) {
             if (getDistanceBetweenPoints(prevPoint, points.get(i)) > POINTS_DISTANCE) {
-                path.lineTo(points.get(i).x, points.get(i).y);
-                prevPoint = points.get(i);
+                prevPoint=points.get(i);
+                prevPoints[pointCount]=prevPoint;
+                pointCount++;
+                if(pointCount==3){
+                    pointCount=0;
+                    path.cubicTo(prevPoints[0].x, prevPoints[0].y,prevPoints[1].x, prevPoints[1].y,prevPoints[2].x, prevPoints[2].y);
+                }
             }
+            i++;
         }
+
+//        switch (pointCount){
+//            case 1:path.lineTo(prevPoints[0].x,prevPoints[0].y);
+//        }
         path.lineTo(points.get(points.size() - 1).x, points.get(points.size() - 1).y);
 
         canvas.drawPath(path, paint);
@@ -316,6 +338,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
         Bitmap croppedBitmap = BitmapTransform.trim(resultingImage);
         // return BitmapTransform.addBorderCustom(croppedBitmap,20,"#ff0000");
 //        publicBitmap=resultingImage;
+
         return croppedBitmap;
     }
 
@@ -458,6 +481,23 @@ public class FreeHandCropActivity extends AppCompatActivity {
 
     public void resetView() {
         mSomeView.resetView();
+    }
+
+//    private Bitmap addWhiteBorder(Bitmap bmp, int borderSize) {
+//        Bitmap bmpWithBorder = Bitmap.createBitmap(bmp.getWidth() + borderSize * 2, bmp.getHeight() + borderSize * 2, bmp.getConfig());
+//        Canvas canvas = new Canvas(bmpWithBorder);
+//        canvas.drawColor(Color.BLUE);
+//        canvas.drawBitmap(bmp, borderSize, borderSize, null);
+//        return bmpWithBorder;
+//    }
+
+    public Bitmap addWhiteBorder(Bitmap Src, int padding_x) {
+        int padding_y=padding_x;
+        Bitmap outputimage = Bitmap.createBitmap(Src.getWidth() + padding_x,Src.getHeight() + padding_y, Bitmap.Config.ARGB_8888);
+        Canvas can = new Canvas(outputimage);
+        can.drawARGB(FF,FF,FF,00); //This represents White color
+        can.drawBitmap(Src, padding_x, padding_y, null);
+        return outputimage;
     }
 
 }
