@@ -1,0 +1,13 @@
+
+D
+java:S14816".Remove this unused "fromAsset" local variable.(¹Û’ê
+S
+java:S18546"=Remove this useless assignment to local variable "fromAsset".(¹Û’ê
+V	java:S125T"<This block of commented-out lines of code should be removed.(½ç‹øÿÿÿÿ
+Q	java:S125@"<This block of commented-out lines of code should be removed.(ô¬¨
+^	java:S125Œ"<This block of commented-out lines of code should be removed.(Ð¢Ùíøÿÿÿÿ8¡«í.
+V	java:S125Y"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+>
+java:S1604Q"(Make this anonymous inner class a lambda(ú“Úå
+Q	java:S125q"<This block of commented-out lines of code should be removed.(ýÆßò
+n	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¿í¥3

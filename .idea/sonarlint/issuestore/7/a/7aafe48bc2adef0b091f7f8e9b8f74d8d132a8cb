@@ -1,0 +1,35 @@
+
+T	java:S106…"9Replace this use of System.out or System.err by a logger.(¦ÿ”şÿÿÿÿ
+?
+java:S1604“"(Make this anonymous inner class a lambda(„ÑñŒ
+l
+java:S1450ÿ"VRemove the "context" field and declare it as a local variable in the relevant methods.(êİç
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¬Ã¨ğúÿÿÿÿ
+C
+java:S1185<"(Remove this method to simply inherit it.(µ‚µõıÿÿÿÿ
+J
+java:S14442"4Make this "public static userObjectList" field final(æ×¬
+?
+java:S1604À"(Make this anonymous inner class a lambda(Ø¡Úü
+3
+java:S23862"Make this member "protected".(æ×¬
+œ
+java:S1186H"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úíùÿÿÿÿ
+N	java:S106h"9Replace this use of System.out or System.err by a logger.(‚¬½·
+T	java:S106»"9Replace this use of System.out or System.err by a logger.(¢©¦úÿÿÿÿ
+|
+java:S11044"fMake userObjectListForSearching a static final constant or non-public and provide accessors if needed.(–Ê×¡
+Y
+java:S1155t">Use isEmpty() to check whether the collection is empty or not.(üûÓ¼øÿÿÿÿ
+C	java:S108N")Either remove or fill this block of code.(‡ƒ½¤øÿÿÿÿ
+y
+java:S11043"^Make userObjectListCopy a static final constant or non-public and provide accessors if needed.(ËœÅâÿÿÿÿÿ
+Q	java:S125i"<This block of commented-out lines of code should be removed.(…¡ú
+T
+java:S3878ã"8Remove this array creation and simply pass the elements.(–Ò‹™ùÿÿÿÿ
+p
+java:S11042"ZMake userObjectList a static final constant or non-public and provide accessors if needed.(æ×¬
+T	java:S106Ø"9Replace this use of System.out or System.err by a logger.(ªê¥àùÿÿÿÿ
+T	java:S106ç"9Replace this use of System.out or System.err by a logger.(ÆÚîîúÿÿÿÿ
+A
+java:S1068ÿ"+Remove this unused "context" private field.(êİç

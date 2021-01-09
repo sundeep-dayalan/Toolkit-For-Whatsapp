@@ -1,0 +1,41 @@
+
+‘
+java:S1319"vThe type of the "profilePicUrls" object should be an interface such as "Map" rather than the implementation "HashMap".(ıé¼±úÿÿÿÿ
+„
+java:S1319"nThe type of the "userId" object should be an interface such as "Map" rather than the implementation "HashMap".(åó‰
+‡
+java:S1319"qThe type of the "userNames" object should be an interface such as "Map" rather than the implementation "HashMap".(ëìİ²
+G
+java:S1444"1Make this "public static userObjects" field final(éË„
+O
+java:S1444"4Make this "public static profilePicUrls" field final(ıé¼±úÿÿÿÿ
+B
+java:S1444",Make this "public static userId" field final(åó‰
+E
+java:S1444"/Make this "public static userNames" field final(ëìİ²
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(Ü·ÊØûÿÿÿÿ
+C
+java:S1604J"(Make this anonymous inner class a lambda(”ºº•ıÿÿÿÿ
+m
+java:S1104"WMake userObjects a static final constant or non-public and provide accessors if needed.(éË„
+u
+java:S1104"ZMake profilePicUrls a static final constant or non-public and provide accessors if needed.(ıé¼±úÿÿÿÿ
+h
+java:S1104"RMake userId a static final constant or non-public and provide accessors if needed.(åó‰
+k
+java:S1104"UMake userNames a static final constant or non-public and provide accessors if needed.(ëìİ²
+3
+java:S2386"Make this member "protected".(éË„
+8
+java:S2386"Make this member "protected".(ıé¼±úÿÿÿÿ
+3
+java:S2386"Make this member "protected".(åó‰
+3
+java:S2386"Make this member "protected".(ëìİ²
+m
+java:S3776 "RRefactor this method to reduce its Cognitive Complexity from 24 to the 15 allowed.(‚ı¨şÿÿÿÿ
+V	java:S125)"<This block of commented-out lines of code should be removed.(«ëùÿÿÿÿ
+\
+java:S2142/"FEither re-interrupt this method or rethrow the "InterruptedException".(ä ¹€
+V	java:S125+"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+N	java:S106t"9Replace this use of System.out or System.err by a logger.(Ñá¥‰

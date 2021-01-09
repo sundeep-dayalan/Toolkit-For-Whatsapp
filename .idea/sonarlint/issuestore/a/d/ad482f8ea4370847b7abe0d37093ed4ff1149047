@@ -1,0 +1,16 @@
+
+T
+java:S1155N">Use isEmpty() to check whether the collection is empty or not.(èõ£µ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ö“ºó
+E
+java:S5411*"*Use the primitive boolean expression here.(Ã¨½Óÿÿÿÿÿ
+@
+java:S5411@"*Use the primitive boolean expression here.(±—çõ
+L
+java:S1659"1Declare "isAlreadyDownloaded" on a separate line.(ÿÌƒŽÿÿÿÿÿ
+M
+java:S1659"2Declare "isFromDownloadScreen" on a separate line.(ÿÌƒŽÿÿÿÿÿ
+V
+java:S1874"ARemove this use of "FragmentStatePagerAdapter"; it is deprecated.(‘í›\
+C
+java:S1185W"(Remove this method to simply inherit it.(²øÏúýÿÿÿÿ

@@ -1,0 +1,52 @@
+
+ƒ
+java:S1319"mThe return type of this method should be an interface such as "Map" rather than the implementation "HashMap".(ß‰Œ
+†
+java:S1319c"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ÊµØ­
+„
+java:S1319À"mThe return type of this method should be an interface such as "Map" rather than the implementation "HashMap".(ÏÁŠ©
+e
+java:S1192~"JDefine a constant instead of duplicating this literal "video_url" 4 times.(æŸÓ ùÿÿÿÿ
+^
+java:S1192M"HDefine a constant instead of duplicating this literal "\\u0026" 6 times.(‘âÀ™
+y
+java:S1192"^Define a constant instead of duplicating this literal "window.__additionalDataLoaded" 3 times.(¦È¯ñüÿÿÿÿ
+_
+java:S1192K"IDefine a constant instead of duplicating this literal "username" 4 times.(¬œêÇ
+b
+java:S1192"GDefine a constant instead of duplicating this literal "script" 4 times.(õÍ³¨ÿÿÿÿÿ
+^
+java:S11922"HDefine a constant instead of duplicating this literal "graphql" 3 times.(„÷ü»
+a
+java:S1192;"FDefine a constant instead of duplicating this literal "edges" 3 times.(Û¤ ªøÿÿÿÿ
+m	java:S127-"XRefactor the code in order to not assign to this loop counter from within the loop body.(Õ°ß
+Z
+java:S1155">Use isEmpty() to check whether the collection is empty or not.(ã’Äÿÿÿÿÿ
+P
+java:S1141w"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+k	java:S117:"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÉÕû«øÿÿÿÿ
+k	java:S117A"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÉÕû«øÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(şàÖ
+h
+java:S3776"RRefactor this method to reduce its Cognitive Complexity from 23 to the 15 allowed.(ß‰Œ
+<
+java:S1659"&Declare "username" on a separate line.(Å¢á
+A
+java:S1659"+Declare "profilePicUrl" on a separate line.(Å¢á
+N	java:S106"9Replace this use of System.out or System.err by a logger.(Š¹ÙÀ
+S	java:S106$"9Replace this use of System.out or System.err by a logger.(´ó®éüÿÿÿÿ
+S	java:S106("9Replace this use of System.out or System.err by a logger.(­¬ñıÿÿÿÿ
+S	java:S106*"9Replace this use of System.out or System.err by a logger.(×½­øÿÿÿÿ
+S	java:S106H"9Replace this use of System.out or System.err by a logger.(úØ‘ğıÿÿÿÿ
+h
+java:S3776c"RRefactor this method to reduce its Cognitive Complexity from 25 to the 15 allowed.(ÊµØ­
+N	java:S106g"9Replace this use of System.out or System.err by a logger.(Š¹ÙÀ
+V	java:S125j"<This block of commented-out lines of code should be removed.(û¿´üùÿÿÿÿ
+S	java:S106z"9Replace this use of System.out or System.err by a logger.(’Àøÿÿÿÿ
+O	java:S106"9Replace this use of System.out or System.err by a logger.(Â»Ï
+O	java:S106¯"9Replace this use of System.out or System.err by a logger.(·´ìÖ
+W	java:S125²"<This block of commented-out lines of code should be removed.(û¿´üùÿÿÿÿ
+O	java:S106Å"9Replace this use of System.out or System.err by a logger.(·´ìÖ
+O	java:S106Ï"9Replace this use of System.out or System.err by a logger.(èğ›
+O	java:S106Ü"9Replace this use of System.out or System.err by a logger.(€öÈŒ
+O	java:S106İ"9Replace this use of System.out or System.err by a logger.(¨­Ëß

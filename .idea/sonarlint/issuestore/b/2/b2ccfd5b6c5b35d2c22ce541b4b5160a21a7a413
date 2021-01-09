@@ -1,0 +1,132 @@
+
+Y	java:S125¬"<This block of commented-out lines of code should be removed.(Ö°Ëâ8ËÈìì.
+¾
+java:S1192z"¢Define a constant instead of duplicating this literal "Instagram 9.5.2 (iPhone7,2; iPhone OS 9_3_3; en_US; en-US; scale=2.00; 750x1334) AppleWebKit/420+" 4 times.(£ßñğıÿÿÿÿ
+Q
+java:S1141é"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+h
+java:S1192x"RDefine a constant instead of duplicating this literal "x-ig-capabilities" 4 times.(÷ª˜¥
+e	java:S117a"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÛŠÂ'
+R	java:S125¥"<This block of commented-out lines of code should be removed.(ÿëúƒ
+{
+java:S1149Æ"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(˜İâœÿÿÿÿÿ
+Q
+java:S1141"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+8
+java:S23867"Make this member "protected".(“Œøÿÿÿÿ
+g	java:S117›"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ë³Šğ
+^	java:S125¨"<This block of commented-out lines of code should be removed.(áßúàıÿÿÿÿ8ËÈìì.
+\
+java:S1854ä"@Remove this useless assignment to local variable "responseCode".(ş§‘Ñÿÿÿÿÿ
+\	java:S112»"FDefine and throw a dedicated exception instead of using a generic one.(°êíç
+W	java:S125ò"<This block of commented-out lines of code should be removed.(Ç¸°ÿÿÿÿÿ
+g
+java:S1192}"QDefine a constant instead of duplicating this literal "i.instagram.com/" 4 times.(ÜÆÊâ
+m
+java:S1192w"RDefine a constant instead of duplicating this literal "gzip, deflate, br" 5 times.(—òî‘ıÿÿÿÿ
+R
+java:S1854Ä";Remove this useless assignment to local variable "resCode".(—ÚŸç
+C
+java:S16594"(Declare "session_id" on a separate line.(”Ñ£›ÿÿÿÿÿ
+‡
+java:S13197"lThe type of the "vids" object should be an interface such as "Map" rather than the implementation "HashMap".(“Œøÿÿÿÿ
+^
+java:S1192|"HUse already-defined constant 'ig' instead of duplicating its value here.(õÛ•ï
+‡
+java:S1319Ò"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Ğæ‰Ø
+C
+java:S1481Ä",Remove this unused "resCode" local variable.(—ÚŸç
+W	java:S125À"<This block of commented-out lines of code should be removed.(›È²”øÿÿÿÿ
+o	java:S1158"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(Ò¥¯Œ
+F
+java:S3740Œ"/Provide the parametrized type for this generic.(úÏı‡
+@
+java:S16594"%Declare "user_id" on a separate line.(”Ñ£›ÿÿÿÿÿ
+=
+java:S16594""Declare "csrf" on a separate line.(”Ñ£›ÿÿÿÿÿ
+c
+java:S1192~"MDefine a constant instead of duplicating this literal "; sessionid=" 4 times.(ä÷ÃÎ
+V	java:S125;"<This block of commented-out lines of code should be removed.(²èÈşÿÿÿÿ
+T	java:S106“"9Replace this use of System.out or System.err by a logger.(¨¶ÑÍşÿÿÿÿ
+p
+java:S30084"URename this field "session_id" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”Ñ£›ÿÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(şàÖ
+T	java:S106î"9Replace this use of System.out or System.err by a logger.(”ÌÅÕúÿÿÿÿ
+f
+java:S1192Ë"JDefine a constant instead of duplicating this literal "sessionid" 5 times.(­Û«úıÿÿÿÿ
+g
+java:S1192°"PDefine a constant instead of duplicating this literal "image_versions2" 4 times.(å×æ»
+‚
+java:S1149®"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(˜İâœÿÿÿÿÿ8ËÈìì.
+O	java:S106£"9Replace this use of System.out or System.err by a logger.(ŒÑğ©
+i
+java:S3776ê"RRefactor this method to reduce its Cognitive Complexity from 27 to the 15 allowed.(¼¸ÿ¦
+W	java:S125Ê"<This block of commented-out lines of code should be removed.(Ê”ù•øÿÿÿÿ
+F
+java:S3740¥"/Provide the parametrized type for this generic.(†üÔé
+F
+java:S3740§"/Provide the parametrized type for this generic.(¾ı¥Ï
+E
+java:S14447"*Make this "public static vids" field final(“Œøÿÿÿÿ
+b
+java:S1192°"KDefine a constant instead of duplicating this literal "candidates" 4 times.(å×æ»
+d
+java:S1192G"IDefine a constant instead of duplicating this literal "username" 4 times.(ß¨Ñéÿÿÿÿÿ
+K
+java:S3740ç"/Provide the parametrized type for this generic.(ôşŞ’şÿÿÿÿ
+‰
+java:S1128
+"gRemove this unused import 'com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Insta_Downloader'.(à ˜·şÿÿÿÿ8ùôâìì.
+k
+java:S11047"PMake vids a static final constant or non-public and provide accessors if needed.(“Œøÿÿÿÿ
+q
+java:S1192y"[Define a constant instead of duplicating this literal "en-GB,en-US;q=0.8,en;q=0.6" 4 times.(Ö­’’
+‡
+java:S1319ô"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Š³·Ó
+t	java:S1159"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.( ‚À¨ûÿÿÿÿ
+d
+java:S1128"IRemove this unused import 'com.cradoapps.toolkit_for_whatsapp.Utils.App'.(àğÓÁüÿÿÿÿ
+m
+java:S30084"RRename this field "user_id" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”Ñ£›ÿÿÿÿÿ
+O
+java:S4719I"9Replace charset name argument with StandardCharsets.UTF_8(ªÏ‰
+M
+java:S1481ä"1Remove this unused "responseCode" local variable.(ş§‘Ñÿÿÿÿÿ
+k
+java:S1192w"PDefine a constant instead of duplicating this literal "accept-encoding" 5 times.(—òî‘ıÿÿÿÿ
+D
+java:S1128#".Remove this unused import 'java.util.Objects'.(¼¸õ›
+C
+java:S1874I"-Remove this use of "UTF_8"; it is deprecated.(ªÏ‰
+K
+java:S3740æ"/Provide the parametrized type for this generic.(±ã“©ÿÿÿÿÿ
+K
+java:S3740è"/Provide the parametrized type for this generic.(¼Ùüÿÿÿÿ
+J
+java:S1128".Remove this unused import 'android.os.Looper'.(âå8ùôâìì.
+L
+java:S1128"/Remove this unused import 'android.os.Handler'.(ûÛ’¡8ùôâìì.
+c
+java:S1192È"GDefine a constant instead of duplicating this literal "userid" 3 times.(ğúÖşûÿÿÿÿ
+Š
+java:S4165E"oRemove this useless assignment; "httpURLConnection" already holds the assigned value along all execution paths.(€Œïìÿÿÿÿÿ
+R	java:S125˜"<This block of commented-out lines of code should be removed.(ªÊÚµ
+O	java:S106Ÿ"9Replace this use of System.out or System.err by a logger.(Ù½Ó»
+W	java:S125Æ"<This block of commented-out lines of code should be removed.(€ü²Éüÿÿÿÿ
+`
+java:S1192}"JDefine a constant instead of duplicating this literal "authority" 5 times.(ÜÆÊâ
+o	java:S115:"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(ìĞÂó
+Q
+java:S1141¨"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+P
+java:S11182":Add a private constructor to hide the implicit public one.(·½ªÓ
+T	java:S106—"9Replace this use of System.out or System.err by a logger.(‰İ˜¹úÿÿÿÿ
+T	java:S106 "9Replace this use of System.out or System.err by a logger.(”ÌÅÕúÿÿÿÿ
+E
+java:S3740¦"/Provide the parametrized type for this generic.(õ¯¥X
+^	java:S125µ"<This block of commented-out lines of code should be removed.(ïïÖùÿÿÿÿÿ8ËÈìì.
+F
+java:S3740Ş"/Provide the parametrized type for this generic.(úÏı‡
+b
+java:S1192~"LDefine a constant instead of duplicating this literal "ds_user_id=" 4 times.(ä÷ÃÎ
+T	java:S106"9Replace this use of System.out or System.err by a logger.(èı¿…ûÿÿÿÿ

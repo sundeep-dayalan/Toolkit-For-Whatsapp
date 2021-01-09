@@ -1,28 +1,30 @@
 
 P
 java:S1118":Add a private constructor to hide the implicit public one.(²ÍÉ²
+Z	java:S106."9Replace this use of System.out or System.err by a logger.(¡³ğåüÿÿÿÿ8Š¾¹íì.
 A
-java:S1168c"+Return an empty collection instead of null.(¥¹ï
-d
-java:S2095z"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(¦ıùñ
-\
-java:S1126o"AReplace this if-then-else statement by a single return statement.(ü¦§ıÿÿÿÿ
-}
-java:S1488#"bImmediately return this expression instead of assigning it to the temporary variable "allEntries".(®©¦Óÿÿÿÿÿ
-=
-java:S1110œ"!Remove these useless parentheses.(Ğà”Šÿÿÿÿÿ
-Q
-java:S1874Ï":Remove this use of "MODE_MULTI_PROCESS"; it is deprecated.(«¾Úİ
-‹
-java:S1319T"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Ê™¶Îıÿÿÿÿ
-t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
-V	java:S125%"<This block of commented-out lines of code should be removed.(ùŞÉÉøÿÿÿÿ
-A
-java:S1168g"+Return an empty collection instead of null.(¥¹ï
-a	java:S112¼"FDefine and throw a dedicated exception instead of using a generic one.(ˆè¤úÿÿÿÿ
+java:S1168t"+Return an empty collection instead of null.(¥¹ï
+U	java:S106,"9Replace this use of System.out or System.err by a logger.(ıâî8™•¼íì.
+e
+java:S2095‡"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(¦ıùñ
 J
-java:S3740"/Provide the parametrized type for this generic.(Ûïçµşÿÿÿÿ
-a	java:S112Ô"FDefine and throw a dedicated exception instead of using a generic one.(½åÁüúÿÿÿÿ
-T	java:S106Ì"9Replace this use of System.out or System.err by a logger.( ±³šıÿÿÿÿ
-V	java:S106š"9Replace this use of System.out or System.err by a logger.(İîŠ¹8Æï²Şç.
-[	java:S106ä"9Replace this use of System.out or System.err by a logger.(ï­Íïüÿÿÿÿ8™ª¨˜ì.
+java:S3740 "/Provide the parametrized type for this generic.(Ûïçµşÿÿÿÿ
+a	java:S112á"FDefine and throw a dedicated exception instead of using a generic one.(½åÁüúÿÿÿÿ
+[	java:S106ñ"9Replace this use of System.out or System.err by a logger.(ï­Íïüÿÿÿÿ8™ª¨˜ì.
+V	java:S106§"9Replace this use of System.out or System.err by a logger.(İîŠ¹8Æï²Şç.
+‹
+java:S1319a"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Ê™¶Îıÿÿÿÿ
+=
+java:S1110©"!Remove these useless parentheses.(Ğà”Šÿÿÿÿÿ
+A
+java:S1168p"+Return an empty collection instead of null.(¥¹ï
+i
+java:S1128	"GRemove this unused import 'com.cradoapps.whatsapp_toolkit.BuildConfig'.(”°½ÿÿÿÿÿ8¤Çíì.
+T	java:S106Ù"9Replace this use of System.out or System.err by a logger.( ±³šıÿÿÿÿ
+Q
+java:S1874Ü":Remove this use of "MODE_MULTI_PROCESS"; it is deprecated.(«¾Úİ
+\
+java:S1126|"AReplace this if-then-else statement by a single return statement.(ü¦§ıÿÿÿÿ
+V	java:S125&"<This block of commented-out lines of code should be removed.(ùŞÉÉøÿÿÿÿ
+a	java:S112É"FDefine and throw a dedicated exception instead of using a generic one.(ˆè¤úÿÿÿÿ
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ

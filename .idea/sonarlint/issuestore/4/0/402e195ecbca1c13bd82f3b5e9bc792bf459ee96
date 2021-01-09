@@ -1,0 +1,225 @@
+
+e
+java:S2095ª"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(‡àôª
+…	java:S116A"kRename this field "MemoryManager_auth_delete_switch" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ûáÏİÿÿÿÿÿ
+B
+java:S1172Ñ"+Remove this unused method parameter "view".(©Ò“¶
+C
+java:S1604y"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ
+?
+java:S1604¾"(Make this anonymous inner class a lambda(Î¬¯”
+?
+java:S1604Õ"(Make this anonymous inner class a lambda(ıºİ€
+D
+java:S1604ë"(Make this anonymous inner class a lambda(ÉÿìŒÿÿÿÿÿ
+T	java:S106¢"9Replace this use of System.out or System.err by a logger.(Ò«ï–úÿÿÿÿ
+c
+java:S1192Ü"GDefine a constant instead of duplicating this literal "Cancel" 4 times.(ê¤·Èøÿÿÿÿ
+
+java:S1192m"uDefine a constant instead of duplicating this literal "files won't be deleted. After reset, you can access " 3 times.(Á €îşÿÿÿÿ
+R	java:S125÷"<This block of commented-out lines of code should be removed.(ƒÍşŒ
+K
+java:S1659A"0Declare "quickaccess_switch" on a separate line.(ûáÏİÿÿÿÿÿ
+A
+java:S5411Ç"*Use the primitive boolean expression here.(ñ‹‡æ
+x	java:S116>"^Rename this field "quickaccess_head_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œ“åÓüÿÿÿÿ
+	java:S116A"eRename this field "myfiles_auth_delete_switch" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ûáÏİÿÿÿÿÿ
+W
+java:S2259²"@A "NullPointerException" could be thrown; "os" is nullable here.(œñÑ
+?
+java:S3398 "#Move this method into "ForceReset".(Ä›ñıÿÿÿÿ
+h
+java:S1192½"LDefine a constant instead of duplicating this literal "Ok, proceed" 3 times.(ŠåÙõıÿÿÿÿ
+T	java:S106Û"9Replace this use of System.out or System.err by a logger.( ¡˜¬ùÿÿÿÿ
+H
+java:S1602„",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+?
+java:S1604ô"(Make this anonymous inner class a lambda(Î¬¯”
+O	java:S106‘"9Replace this use of System.out or System.err by a logger.(‚ğ³
+z
+java:S1128 "_Remove this unused import 'com.cradoapps.toolkit_for_whatsapp.Addons.PhotoEditor.CustomEffect'.(úûó”ÿÿÿÿÿ
+H
+java:S1602Ë",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+G
+java:S1481Ó"0Remove this unused "permissions" local variable.(ãÁ·¡
+e
+java:S4042Ã"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¤ê¸è
+?
+java:S1604•"(Make this anonymous inner class a lambda(Î¬¯”
+G
+java:S1172é"+Remove this unused method parameter "view".(ş©ÎÖøÿÿÿÿ
+B
+java:S1172Û"+Remove this unused method parameter "view".(É§«¨
+R	java:S125é"<This block of commented-out lines of code should be removed.(ƒÍşŒ
+l	java:S117ë"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«Ôîıÿÿÿÿ
+G
+java:S1172å"+Remove this unused method parameter "view".(Í·¶óşÿÿÿÿ
+f	java:S117p"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ì‡˜ˆ
+i	java:S100‡"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ø©Šùÿÿÿÿ
+Q
+java:S1659E";Declare "restoreSectionInstaDownloader" on a separate line.(¹«‘‘
+O	java:S106"9Replace this use of System.out or System.err by a logger.(ÙçÜÓ
+	java:S116>"eRename this field "factory_reset_reset_Btn_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œ“åÓüÿÿÿÿ
+D
+java:S1604Š"(Make this anonymous inner class a lambda(ò­Ôíÿÿÿÿÿ
+f	java:S117İ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«ĞÛ
+Q	java:S899×";Do something with the "boolean" value returned by "delete".(¤ê¸è
+g	java:S117ñ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®ã’ø
+V
+java:S1854û"?Remove this useless assignment to local variable "permissions".(ãÁ·¡
+?
+java:S1185¡	"(Remove this method to simply inherit it.(ËĞƒ
+F
+java:S1172j"+Remove this unused method parameter "view".(ãÅ©Âşÿÿÿÿ
+S
+java:S1659>"8Declare "factory_reset_reset_Btn_TV" on a separate line.(Œ“åÓüÿÿÿÿ
+d
+java:S4042Ø"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(Œ‹°
+g	java:S117ã"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®ã’ø
+Q
+java:S2479Ì":Remove the non-escaped \u200C character from this literal.(Ÿä“¯
+O	java:S106¸"9Replace this use of System.out or System.err by a logger.(Æ¨¾“
+‚
+java:S1488¯"kImmediately return this expression instead of assigning it to the temporary variable "myQuittingDialogBox".(÷á¡Ù
+Q	java:S125x"<This block of commented-out lines of code should be removed.(ƒÍşŒ
+W	java:S125È	"<This block of commented-out lines of code should be removed.(å¸üùÿÿÿÿ
+M
+java:S2696’"6Make the enclosing method "static" or remove this set.(ÄÃê÷
+d
+java:S1192n"NDefine a constant instead of duplicating this literal "(Recommended)" 3 times.(´Ü®ş
+e
+java:S4042Â"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¤ê¸è
+d	java:S100®"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(™²ìŸ
+D
+java:S1604ê"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ
+T	java:S106š	"9Replace this use of System.out or System.err by a logger.(ÄÕø¾úÿÿÿÿ
+?
+java:S1185¡"(Remove this method to simply inherit it.(åš«
+e
+java:S4042§"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¤ê¸è
+g	java:S128ø"LEnd this switch case with an unconditional break, return or throw statement.(ıè¯ûÿÿÿÿ
+w	java:S116A"]Rename this field "quickaccess_switch" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ûáÏİÿÿÿÿÿ
+	java:S116>"eRename this field "allowfloatingWindow_Btn_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œ“åÓüÿÿÿÿ
+R	java:S125ò"<This block of commented-out lines of code should be removed.(ÑˆŠÎ
+G
+java:S1659>",Declare "storage_Btn_TV" on a separate line.(Œ“åÓüÿÿÿÿ
+Q	java:S899Ã";Do something with the "boolean" value returned by "delete".(¤ê¸è
+O	java:S106—"9Replace this use of System.out or System.err by a logger.(í¬Æß
+W	java:S125­"<This block of commented-out lines of code should be removed.(¯îÙ¸ıÿÿÿÿ
+Y
+java:S1659A">Declare "MemoryManager_auth_delete_switch" on a separate line.(ûáÏİÿÿÿÿÿ
+V	java:S1109"<This class has 9 parents which is greater than 5 authorized.(îØ©ÿÿÿÿÿ
+H
+java:S1602ï",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+T	java:S106©"9Replace this use of System.out or System.err by a logger.(†ºµ¾úÿÿÿÿ
+C
+java:S1199í"-Extract this nested code block into a method.(ãÿ—
+f	java:S117ï"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ªì
+g	java:S117á"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(úôğƒ
+Q	java:S899«";Do something with the "boolean" value returned by "delete".(¤ê¸è
+Q	java:S899ø";Do something with the "boolean" value returned by "delete".(¤ê¸è
+r
+java:S1192š"VDefine a constant instead of duplicating this literal "Full Reset Completed!" 3 times.(üÿš¤ıÿÿÿÿ
+l	java:S117Ø	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ
+e
+java:S4042±"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¤ê¸è
+}
+java:S1192"fDefine a constant instead of duplicating this literal "Something went wrong! Try again later" 6 times.(¢Ï¹‰
+G
+java:S1172Ü"+Remove this unused method parameter "view".(Òê¤³şÿÿÿÿ
+=	java:S131ë""Add a default case to this switch.(×ö³–úÿÿÿÿ
+Q	java:S899±";Do something with the "boolean" value returned by "delete".(¤ê¸è
+f	java:S117r"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®ã’ø
+B
+java:S1172Ú"+Remove this unused method parameter "view".(¦ÏÀõ
+V
+java:S1854Ó"?Remove this useless assignment to local variable "permissions".(ãÁ·¡
+?
+java:S1185¹"(Remove this method to simply inherit it.(ËĞƒ
+L
+java:S1659>"1Declare "quickaccess_head_TV" on a separate line.(Œ“åÓüÿÿÿÿ
+?
+java:S1185ï"(Remove this method to simply inherit it.(ËĞƒ
+I
+java:S1199ø"-Extract this nested code block into a method.(ıè¯ûÿÿÿÿ
+?
+java:S1604Í"(Make this anonymous inner class a lambda(Î¬¯”
+O	java:S106ô"9Replace this use of System.out or System.err by a logger.(Ÿò°Ü
+n
+java:S3776Ø"RRefactor this method to reduce its Cognitive Complexity from 23 to the 15 allowed.(­…Õôûÿÿÿÿ
+W
+java:S2259±"@A "NullPointerException" could be thrown; "is" is nullable here.(şÑù
+T
+java:S1144Ÿ"8Remove this unused private "showRestoreSections" method.(°¯ÌÇûÿÿÿÿ
+I
+java:S1199‹"-Extract this nested code block into a method.(åäÛ¨ÿÿÿÿÿ
+o
+java:S1192ª"YDefine a constant instead of duplicating this literal "Partial Reset Completed!" 3 times.(ı¬‡w
+Q	java:S899Â";Do something with the "boolean" value returned by "delete".(¤ê¸è
+T	java:S106ï"9Replace this use of System.out or System.err by a logger.(ÜÈ Ìşÿÿÿÿ
+e
+java:S4042”"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¤ê¸è
+H
+java:S1602Ä",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+H
+java:S1602»	",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+O	java:S106é"9Replace this use of System.out or System.err by a logger.(¼õóº
+f	java:S117l"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Óô¿
+Q	java:S899§";Do something with the "boolean" value returned by "delete".(¤ê¸è
+M
+java:S2696ó"6Make the enclosing method "static" or remove this set.(µ‹Û
+g	java:S116@"SRename this field "gothic_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‘“ª%
+s
+java:S1192Õ"WDefine a constant instead of duplicating this literal "Successfully restored!" 3 times.(‘¨èÿÿÿÿÿ
+p	java:S116?"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Òœ¶şÿÿÿÿ
+G
+java:S1172ü"+Remove this unused method parameter "view".(¹”ü–ùÿÿÿÿ
+Q	java:S899”";Do something with the "boolean" value returned by "delete".(¤ê¸è
+e
+java:S4042–"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¤ê¸è
+2
+java:S1700G"Rename field "settings"(Â¨û¾ùÿÿÿÿ
+h
+java:S3776æ"RRefactor this method to reduce its Cognitive Complexity from 25 to the 15 allowed.(¹Î¾
+?
+java:S1604µ"(Make this anonymous inner class a lambda(ÖÙ¡¶
+T	java:S106ø"9Replace this use of System.out or System.err by a logger.(ğ‰……ÿÿÿÿÿ
+Q	java:S899–";Do something with the "boolean" value returned by "delete".(¤ê¸è
+D
+java:S1604ø"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ
+A
+java:S1144c",Remove this unused private "animate" method.(åœ§B
+H
+java:S1602‚",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+?
+java:S1604İ"(Make this anonymous inner class a lambda(Î¬¯”
+F
+java:S2093¨"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿ
+G
+java:S1481û"0Remove this unused "permissions" local variable.(ãÁ·¡
+e
+java:S4042×"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¤ê¸è
+?
+java:S1604­"(Make this anonymous inner class a lambda(Î¬¯”
+D
+java:S1604¾"(Make this anonymous inner class a lambda(òİŸ÷ıÿÿÿÿ
+e
+java:S4042«"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¤ê¸è
+Q	java:S125Y"<This block of commented-out lines of code should be removed.(ğê¾¬
+s	java:S116>"YRename this field "storage_Btn_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œ“åÓüÿÿÿÿ
+e
+java:S4042ø"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¤ê¸è
+a	java:S128í"LEnd this switch case with an unconditional break, return or throw statement.(ãÿ—
+G
+java:S1172¤"+Remove this unused method parameter "view".(èÿ³ûÿÿÿÿ
+H
+java:S1602Ø",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+T	java:S106ë	"9Replace this use of System.out or System.err by a logger.(åÆ‚ÿüÿÿÿÿ
+M
+java:S1659E"7Declare "restoreSectionBroadcaster" on a separate line.(¹«‘‘
+H
+java:S1602ß",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+i	java:S100é"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(øş¢ùÿÿÿÿ
+P	java:S899Ø";Do something with the "boolean" value returned by "delete".(Œ‹°
+d
+java:S1192r"NDefine a constant instead of duplicating this literal "RESET OPTIONS" 3 times.(®ã’ø

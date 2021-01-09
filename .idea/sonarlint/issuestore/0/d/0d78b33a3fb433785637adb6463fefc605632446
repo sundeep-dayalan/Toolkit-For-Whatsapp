@@ -1,37 +1,40 @@
 
-n	java:S117—"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ïª‚8 Í¦ïá.
-w	java:S116"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Òœ¶şÿÿÿÿ8 Í¦ïá.
-[	java:S106„"9Replace this use of System.out or System.err by a logger.(¨´õºÿÿÿÿÿ8 Í¦ïá.
-f
-java:S2095¢"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ª ¦Ñ8 Í¦ïá.
-Z	java:S106w"9Replace this use of System.out or System.err by a logger.(œà¢¢şÿÿÿÿ8 Í¦ïá.
-p
-java:S4042}"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(æ¤—üÿÿÿÿ8 Í¦ïá.
-[	java:S106­"9Replace this use of System.out or System.err by a logger.(„£‘Úúÿÿÿÿ8 Í¦ïá.
-X	java:S110"<This class has 9 parents which is greater than 5 authorized.(Ù«·8 Í¦ïá.
-}	java:S116"aRename this field "className_erroroccured" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï˜²Œ8 Í¦ïá.
-I
-java:S1172Õ"+Remove this unused method parameter "view".(Ã“ëœ8 Í¦ïá.
-]	java:S125H"<This block of commented-out lines of code should be removed.(ÖÒŞŠøÿÿÿÿ8 Í¦ïá.
-U	java:S1068"9Replace this use of System.out or System.err by a logger.(Š½ê8 Í¦ïá.
-Z	java:S106~"9Replace this use of System.out or System.err by a logger.(¢­”úıÿÿÿÿ8 Í¦ïá.
-Z	java:S106m"9Replace this use of System.out or System.err by a logger.(„£‘Úúÿÿÿÿ8 Í¦ïá.
-e
-java:S2095b"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ª ¦Ñ8 Í¦ïá.
-V	java:S106«"9Replace this use of System.out or System.err by a logger.(—´èÚ8 Í¦ïá.
-[	java:S106Ê"9Replace this use of System.out or System.err by a logger.(ÄÕø¾úÿÿÿÿ8 Í¦ïá.
-U	java:S106k"9Replace this use of System.out or System.err by a logger.(—´èÚ8 Í¦ïá.
-I
-java:S1172Ï"+Remove this unused method parameter "view".(©Ò“¶8 Í¦ïá.
-
-java:S1192c"rDefine a constant instead of duplicating this literal "-----------------------------------------------\n" 4 times.(êªöì8 Í¦ïá.
-_	java:S899 "BDo something with the "boolean" value returned by "createNewFile".(ÎÕş8 Í¦ïá.
-\	java:S899}";Do something with the "boolean" value returned by "delete".(æ¤—üÿÿÿÿ8 Í¦ïá.
-Z	java:S106y"9Replace this use of System.out or System.err by a logger.(÷İÚûÿÿÿÿ8 Í¦ïá.
-m	java:S117Q"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«ì‘÷8 Í¦ïá.
-q	java:S116 "URename this field "head_image" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÛÕ™…8 Í¦ïá.
-^	java:S899`"BDo something with the "boolean" value returned by "createNewFile".(ÎÕş8 Í¦ïá.
+X	java:S110"<This class has 9 parents which is greater than 5 authorized.(Ù«·8 Í¦ïá.
+U	java:S106@"9Replace this use of System.out or System.err by a logger.(Š½ê8 Í¦ïá.
+U	java:S106s"9Replace this use of System.out or System.err by a logger.(—´èÚ8 Í¦ïá.
+m	java:S117Y"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«ì‘÷8 Í¦ïá.
+q	java:S116!"URename this field "head_image" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÛÕ™…8 Í¦ïá.
 N
-java:S1172Ú"+Remove this unused method parameter "view".(¹”ü–ùÿÿÿÿ8 Í¦ïá.
-W
-java:S1141{"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8 Í¦ïá.
+java:S1172é"+Remove this unused method parameter "view".(¹”ü–ùÿÿÿÿ8 Í¦ïá.
+I
+java:S1172×"+Remove this unused method parameter "view".(©Ò“¶8 Í¦ïá.
+Z	java:S106"9Replace this use of System.out or System.err by a logger.(œà¢¢şÿÿÿÿ8 Í¦ïá.
+Z	java:S106u"9Replace this use of System.out or System.err by a logger.(„£‘Úúÿÿÿÿ8êŸš¯î.
+U	java:S106/"9Replace this use of System.out or System.err by a logger.(à¬8êŸš¯î.
+q
+java:S4042…"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(æ¤—üÿÿÿÿ8 Í¦ïá.
+[	java:S106Œ"9Replace this use of System.out or System.err by a logger.(¨´õºÿÿÿÿÿ8 Í¦ïá.
+Y	java:S125Ù"<This block of commented-out lines of code should be removed.(Ã²8êŸš¯î.
+
+java:S1192k"rDefine a constant instead of duplicating this literal "-----------------------------------------------\n" 4 times.(êªöì8 Í¦ïá.
+^	java:S125Ü"<This block of commented-out lines of code should be removed.(´£ç‚øÿÿÿÿ8êŸš¯î.
+e
+java:S2095j"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ª ¦Ñ8 Í¦ïá.
+[	java:S106Ò"9Replace this use of System.out or System.err by a logger.(ÄÕø¾úÿÿÿÿ8 Í¦ïá.
+[	java:S106µ"9Replace this use of System.out or System.err by a logger.(„£‘Úúÿÿÿÿ8êŸš¯î.
+]	java:S125P"<This block of commented-out lines of code should be removed.(ÖÒŞŠøÿÿÿÿ8 Í¦ïá.
+n	java:S117Ÿ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ïª‚8 Í¦ïá.
+w	java:S116 "VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Òœ¶şÿÿÿÿ8 Í¦ïá.
+V	java:S106³"9Replace this use of System.out or System.err by a logger.(—´èÚ8 Í¦ïá.
+^	java:S899h"BDo something with the "boolean" value returned by "createNewFile".(ÎÕş8 Í¦ïá.
+]	java:S899…";Do something with the "boolean" value returned by "delete".(æ¤—üÿÿÿÿ8 Í¦ïá.
+_	java:S899¨"BDo something with the "boolean" value returned by "createNewFile".(ÎÕş8 Í¦ïá.
+I
+java:S1172ä"+Remove this unused method parameter "view".(Ã“ëœ8 Í¦ïá.
+f
+java:S2095ª"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ª ¦Ñ8 Í¦ïá.
+X
+java:S1141ƒ"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8 Í¦ïá.
+[	java:S106"9Replace this use of System.out or System.err by a logger.(÷İÚûÿÿÿÿ8êŸš¯î.
+}	java:S116"aRename this field "className_erroroccured" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï˜²Œ8 Í¦ïá.
+[	java:S106†"9Replace this use of System.out or System.err by a logger.(¢­”úıÿÿÿÿ8 Í¦ïá.

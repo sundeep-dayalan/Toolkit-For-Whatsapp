@@ -1,0 +1,35 @@
+
+U
+java:S1155¤">Use isEmpty() to check whether the collection is empty or not.(Ù‚©†
+f	java:S117R"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿ŠıÉ
+f	java:S117S"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ä Îº
+k	java:S117T"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÅÑµıÿÿÿÿ
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¬Ã¨ğúÿÿÿÿ
+i
+java:S14501"SRemove the "back" field and declare it as a local variable in the relevant methods.(–ºÃ¸
+k
+java:S1450A"VRemove the "context" field and declare it as a local variable in the relevant methods.(êİç
+i
+java:S1450."SRemove the "name" field and declare it as a local variable in the relevant methods.(¿ÊûŒ
+v
+java:S1450("[Remove the "recyclerView" field and declare it as a local variable in the relevant methods.(¿á© ıÿÿÿÿ
+m
+java:S1450'"WRemove the "username" field and declare it as a local variable in the relevant methods.(‹º¢
+6
+java:S1659." Declare "id" on a separate line.(¿ÊûŒ
+=
+java:S1659/"'Declare "noStories" on a separate line.(›Ííµ
+[
+java:S1854T"@Remove this useless assignment to local variable "customFont_M".(ÅÑµıÿÿÿÿ
+V
+java:S1854R"@Remove this useless assignment to local variable "customFont_B".(¿ŠıÉ
+1
+java:S3878{"Remove this array creation.(ô…¯°
+G
+java:S1481R"1Remove this unused "customFont_B" local variable.(¿ŠıÉ
+L
+java:S1481T"1Remove this unused "customFont_M" local variable.(ÅÑµıÿÿÿÿ
+>
+java:S1068-"(Remove this unused "user" private field.(ÜÁûÃ
+@
+java:S1068A"+Remove this unused "context" private field.(êİç

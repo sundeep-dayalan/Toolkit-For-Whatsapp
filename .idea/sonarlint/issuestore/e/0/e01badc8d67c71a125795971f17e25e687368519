@@ -1,0 +1,6 @@
+
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ĞéÁÄıÿÿÿÿ
+E
+java:S5411h"*Use the primitive boolean expression here.(Ç†óìÿÿÿÿÿ
+_
+java:S3358h"DExtract this nested ternary operation into an independent statement.(Ç†óìÿÿÿÿÿ

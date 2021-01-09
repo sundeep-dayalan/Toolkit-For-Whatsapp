@@ -1,0 +1,60 @@
+
+c	java:S101¤"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ù—¼Ã
+c	java:S101¿"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ö¶‘ğ
+c	java:S101Ú"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ûú€›
+h	java:S101«"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Ù¡ ¢üÿÿÿÿ
+c	java:S101‘"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(­É¥ë
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(é®­
+A
+java:S5411â"*Use the primitive boolean expression here.(ª·Ö
+F
+java:S5411ã"*Use the primitive boolean expression here.(×¦¬™ùÿÿÿÿ
+F
+java:S5411æ"*Use the primitive boolean expression here.(³Ïïäùÿÿÿÿ
+F
+java:S5411ç"*Use the primitive boolean expression here.(Õ™Ûºûÿÿÿÿ
+F
+java:S5411é"*Use the primitive boolean expression here.(¦‚Ôÿøÿÿÿÿ
+A
+java:S5411ê"*Use the primitive boolean expression here.(·Ë¹ÿ
+@
+java:S5411ñ"*Use the primitive boolean expression here.(Ñé÷Q
+F
+java:S5411ó"*Use the primitive boolean expression here.(µŠ©’üÿÿÿÿ
+F
+java:S5411ô"*Use the primitive boolean expression here.(Ê¬«ùÿÿÿÿ
+A
+java:S5411õ"*Use the primitive boolean expression here.(»½œ¿
+A
+java:S5411ö"*Use the primitive boolean expression here.(šÆèÌ
+F
+java:S5411ù"*Use the primitive boolean expression here.(¹µ†¸şÿÿÿÿ
+n
+java:S3776à"RRefactor this method to reduce its Cognitive Complexity from 38 to the 15 allowed.(Ú˜Í¤üÿÿÿÿ
+[
+java:S3358â"DExtract this nested ternary operation into an independent statement.(ª·Ö
+`
+java:S3358ã"DExtract this nested ternary operation into an independent statement.(×¦¬™ùÿÿÿÿ
+`
+java:S3358æ"DExtract this nested ternary operation into an independent statement.(³Ïïäùÿÿÿÿ
+`
+java:S3358ç"DExtract this nested ternary operation into an independent statement.(Õ™Ûºûÿÿÿÿ
+`
+java:S3358é"DExtract this nested ternary operation into an independent statement.(¦‚Ôÿøÿÿÿÿ
+[
+java:S3358ê"DExtract this nested ternary operation into an independent statement.(·Ë¹ÿ
+Z
+java:S3358ñ"DExtract this nested ternary operation into an independent statement.(Ñé÷Q
+`
+java:S3358ó"DExtract this nested ternary operation into an independent statement.(µŠ©’üÿÿÿÿ
+`
+java:S3358ô"DExtract this nested ternary operation into an independent statement.(Ê¬«ùÿÿÿÿ
+[
+java:S3358õ"DExtract this nested ternary operation into an independent statement.(»½œ¿
+[
+java:S3358ö"DExtract this nested ternary operation into an independent statement.(šÆèÌ
+`
+java:S3358ù"DExtract this nested ternary operation into an independent statement.(¹µ†¸şÿÿÿÿ
+
+java:S1186Ù	"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(Ú˜Í¤üÿÿÿÿ
+h	java:S116¿	"RRename this field "CREATOR" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰ÔÃÌ

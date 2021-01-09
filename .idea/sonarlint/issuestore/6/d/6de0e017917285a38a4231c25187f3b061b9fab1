@@ -1,382 +1,401 @@
 
-G
-java:S1172¸"+Remove this unused method parameter "view".(“Þä˜úÿÿÿÿ
-R	java:S125ì"<This block of commented-out lines of code should be removed.(†œ§Æ
-G
-java:S1172¶	"+Remove this unused method parameter "view".(”Ÿ£‰þÿÿÿÿ
-€	java:S116Œ"eRename this field "undo_redo_tools_SUB_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(á¢ÛÖúÿÿÿÿ
-G
-java:S1172¨"+Remove this unused method parameter "view".(É˜ì×ýÿÿÿÿ
-?
-java:S1604ª"(Make this anonymous inner class a lambda(‚Ô–û
-R	java:S125ß"<This block of commented-out lines of code should be removed.(Ñ»¿ì
-G
-java:S1172È"+Remove this unused method parameter "view".(Ã¯…¨úÿÿÿÿ
-W	java:S125"<This block of commented-out lines of code should be removed.(éôð²úÿÿÿÿ
-?
-java:S1604«"(Make this anonymous inner class a lambda(—äÊ‚
-t	java:S116‰"YRename this field "discard_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¸÷¶éýÿÿÿÿ
-R
-java:S2696ô"6Make the enclosing method "static" or remove this set.(‹àÇ†ùÿÿÿÿ
-v
-java:S1104‰"ZMake discard_button a static final constant or non-public and provide accessors if needed.(¸÷¶éýÿÿÿÿ
-H
-java:S1602Í
-",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-q	java:S116•"[Rename this field "StickerOutline_a" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Î€üŽ
-O
-java:S1444s"9Make this "public static isEditingForSticker" field final(®ÆÁ¤
-M
-java:S1144×"6Remove this unused private "handleIntentImage" method.(×°Ðò
-R	java:S125“"<This block of commented-out lines of code should be removed.(ÎàÝº
-p
-java:S1104y"ZMake textCustomizer a static final constant or non-public and provide accessors if needed.(ÛäÓŒ
-Q	java:S125Ñ"<This block of commented-out lines of code should be removed.(–äÚg
-w
-java:S1104‰"[Make pe_close_button a static final constant or non-public and provide accessors if needed.(¸÷¶éýÿÿÿÿ
-B
-java:S1172á"+Remove this unused method parameter "view".(ßƒÍµ
-j	java:S116|"URename this field "IDENTIFIER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëÛÀ‡
-i
-java:S3776Û"RRefactor this method to reduce its Cognitive Complexity from 27 to the 15 allowed.(êÓŸÁ
-b
-java:S1301µ"KReplace this "switch" statement by "if" statements to increase readability.(ŽºÖ
-C
-java:S1659m"(Declare "mRvFilters" on a separate line.(þ»Äüÿÿÿÿ
-R	java:S125é"<This block of commented-out lines of code should be removed.(Û±Ùõ
-k	java:S116t"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ú¤Ï›
-J
-java:S1874Ä"3Remove this use of "insertImage"; it is deprecated.(´·Äè
-T
-java:S2696Ã"6Make the enclosing method "static" or remove this set.(šéç¹8ÝÏµ–ì.
-J
-java:S1444y"4Make this "public static textCustomizer" field final(ÛäÓŒ
-}
-java:S1104Ž"aMake previewForPhotoEditor a static final constant or non-public and provide accessors if needed.(±ûòˆÿÿÿÿÿ
-‚
-java:S1104Œ"fMake undo_redo_tools_SUB_layout a static final constant or non-public and provide accessors if needed.(á¢ÛÖúÿÿÿÿ
-N	java:S106¶
-"9Replace this use of System.out or System.err by a logger.(Òî‚m
-]	java:S899ü"BDo something with the "boolean" value returned by "createNewFile".(Ð’Íùÿÿÿÿ
-m
-java:S1104¢"VMake stickerUri a static final constant or non-public and provide accessors if needed.(ö©ƒÇ
-R	java:S125â"<This block of commented-out lines of code should be removed.(»í‘ð
-@
-java:S1659t"*Declare "header_text2" on a separate line.(ú¤Ï›
-W	java:S125õ"<This block of commented-out lines of code should be removed.(î”â¦ÿÿÿÿÿ
-R	java:S125Ÿ"<This block of commented-out lines of code should be removed.(—îµ•
-?
-java:S1604”"(Make this anonymous inner class a lambda(û¨ûø
-I
-java:S1659†"-Declare "fromGallery_BTN" on a separate line.(Œ·Õ¼üÿÿÿÿ
-Q	java:S125ò"<This block of commented-out lines of code should be removed.(Ë‚æJ
-l	java:S116™"VRename this field "gallery_avi" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÄõëÐ
-8	java:S131µ""Add a default case to this switch.(ŽºÖ
-X	java:S125Ð"<This block of commented-out lines of code should be removed.(Þó8Þä–ì.
-u	java:S116‰"ZRename this field "pe_close_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¸÷¶éýÿÿÿÿ
-R	java:S125ý"<This block of commented-out lines of code should be removed.(òÍÓ…
-R	java:S125Â"<This block of commented-out lines of code should be removed.(ô†Þß
-l	java:S117 "QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼å”„ÿÿÿÿÿ
-l	java:S117„"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ
-R	java:S125…"<This block of commented-out lines of code should be removed.(×ý¶™
-W	java:S125Ÿ"<This block of commented-out lines of code should be removed.(êÔƒüÿÿÿÿ
-A
-java:S1659v"+Declare "color_palette" on a separate line.(Û´·¾
-Q	java:S125"<This block of commented-out lines of code should be removed.(‚±í@
-K
-java:S1604Ž"(Make this anonymous inner class a lambda(ÉÙ¬»ýÿÿÿÿ8¼øÎ–ì.
-W	java:S125”	"<This block of commented-out lines of code should be removed.(´ìŸ¨üÿÿÿÿ
-M
-java:S2696ª"6Make the enclosing method "static" or remove this set.(šéç¹
-N	java:S106­"9Replace this use of System.out or System.err by a logger.(·÷Šz
-R	java:S125ò"<This block of commented-out lines of code should be removed.(ÏÒÍù
-R	java:S125³
-"<This block of commented-out lines of code should be removed.(¶žÁ¿
-R	java:S125«"<This block of commented-out lines of code should be removed.(»†ºê
-C
-java:S1659l"(Declare "sans_light" on a separate line.(Ž¬Ëèúÿÿÿÿ
-m	java:S116v"XRename this field "color_palette" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Û´·¾
-d
-java:S1192Ï"HDefine a constant instead of duplicating this literal "image/*" 3 times.(í‰¬´ùÿÿÿÿ
-T
-java:S1444œ"=Make this "public static isCropingForPhotoEditor" field final(Âðóþ
-q	java:S116’"[Rename this field "StickerOutline_r" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶ªøþ
-M
-java:S2696á"6Make the enclosing method "static" or remove this set.(çùëý
-
-java:S1186ï"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
-g
-java:S1301Ã"KReplace this "switch" statement by "if" statements to increase readability.(×ö³–úÿÿÿÿ
-W	java:S125÷"<This block of commented-out lines of code should be removed.(˜ÉüÂüÿÿÿÿ
-O	java:S106å
-"9Replace this use of System.out or System.err by a logger.(ëÌÂÎ
-T
-java:S2696Ì"6Make the enclosing method "static" or remove this set.(šéç¹8ÝÏµ–ì.
-I
-java:S1481³"-Remove this unused "drawable" local variable.(œš¥®þÿÿÿÿ
-W	java:S125Â"<This block of commented-out lines of code should be removed.(ßù•¦ùÿÿÿÿ
-C
-java:S1659",Declare "flipHorizontal" on a separate line.(š—ƒÇ
-M
-java:S1874Í"1Remove this use of "getBitmap"; it is deprecated.(°ÿ×€ýÿÿÿÿ
-z
-java:S1104œ"cMake isCropingForPhotoEditor a static final constant or non-public and provide accessors if needed.(Âðóþ
-u
-java:S1104s"_Make isEditingForSticker a static final constant or non-public and provide accessors if needed.(®ÆÁ¤
-‡
-java:S1845¨"kRename method "saveImage" to prevent any misunderstanding/clash with field "saveImage" defined on line 137.(É˜ì×ýÿÿÿÿ
-B
-java:S1172Ô"+Remove this unused method parameter "view".(Ðûçî
-I
-java:S1659v"3Declare "outline_width_size_TV" on a separate line.(Û´·¾
-q
-java:S1104‰"UMake saveImage a static final constant or non-public and provide accessors if needed.(¸÷¶éýÿÿÿÿ
-o	java:S116l"URename this field "sans_light" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ž¬Ëèúÿÿÿÿ
-e
-java:S4042"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(íÔˆ¢
-K
-java:S1604Ó"(Make this anonymous inner class a lambda(ÉÙ¬»ýÿÿÿÿ8¼øÎ–ì.
-m	java:S116v"XRename this field "allignment_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Û´·¾
-Q	java:S125ë"<This block of commented-out lines of code should be removed.(ï­
-H
-java:S1874Ý"1Remove this use of "getBitmap"; it is deprecated.(ÿÒÁÖ
-Q	java:S899";Do something with the "boolean" value returned by "delete".(íÔˆ¢
-W	java:S125š"<This block of commented-out lines of code should be removed.(ùÖÈèÿÿÿÿÿ
-G
-java:S1659…"+Declare "addPhoto_desc" on a separate line.(ùÿÀ³øÿÿÿÿ
-R	java:S125Ï"<This block of commented-out lines of code should be removed.(…¹³û
-i	java:S100Ì"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Í¢’Æýÿÿÿÿ
-R	java:S125¹"<This block of commented-out lines of code should be removed.(éí
-u	java:S116†"ZRename this field "fromGallery_BTN" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œ·Õ¼üÿÿÿÿ
-?
-java:S1604Õ"(Make this anonymous inner class a lambda(ìñÐó
-v	java:S116w"\Rename this field "sneek_outlineSize" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ýáÖÊÿÿÿÿÿ
-t	java:S116†"YRename this field "fromCamera_BTN" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œ·Õ¼üÿÿÿÿ
-W	java:S125ß"<This block of commented-out lines of code should be removed.(àòßëøÿÿÿÿ
-W	java:S125 "<This block of commented-out lines of code should be removed.(õË¼¼úÿÿÿÿ
-V	java:S899‹";Do something with the "boolean" value returned by "delete".(¼žú™ýÿÿÿÿ
-W	java:S125õ"<This block of commented-out lines of code should be removed.(´¡ØØùÿÿÿÿ
-R	java:S125ƒ"<This block of commented-out lines of code should be removed.(ŠÊåÑ
-W	java:S125ñ"<This block of commented-out lines of code should be removed.(Š˜Ä®ùÿÿÿÿ
-G
-java:S1172à"+Remove this unused method parameter "view".(Ü¾òÿÿÿÿÿ
-R	java:S125“"<This block of commented-out lines of code should be removed.(Ð¢ßó
-D
-java:S1604Å"(Make this anonymous inner class a lambda(œ¨Äóÿÿÿÿÿ
-d	java:S100Ô"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ðûçî
-l	java:S116t"WRename this field "header_text2" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ú¤Ï›
-W	java:S125š	"<This block of commented-out lines of code should be removed.(´ìŸ¨üÿÿÿÿ
-R	java:S125©"<This block of commented-out lines of code should be removed.(¸Øçö
-<
-java:S1659v"&Declare "makeSkip" on a separate line.(Û´·¾
-P
-java:S1659‡"4Declare "fromGallery_BTN_ripple" on a separate line.(é¨þ›ùÿÿÿÿ
-W	java:S125´"<This block of commented-out lines of code should be removed.(þ…ªÍúÿÿÿÿ
-H
-java:S1659v"2Declare "stickerColor_palette" on a separate line.(Û´·¾
-B
-java:S1172˜
-"+Remove this unused method parameter "view".(ûô Œ
-W	java:S125Í"<This block of commented-out lines of code should be removed.(¦½ó§ùÿÿÿÿ
-I
-java:S1659‰"-Declare "pe_close_button" on a separate line.(¸÷¶éýÿÿÿÿ
-G
-java:S1172Ð"+Remove this unused method parameter "view".(Ûšš®ùÿÿÿÿ
-
-java:S1186¬"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ®çâùÿÿÿÿ
-H
-java:S1874´"1Remove this use of "getBitmap"; it is deprecated.(‰•ã
-G
-java:S1172¤"+Remove this unused method parameter "view".(ñðãèøÿÿÿÿ
-n	java:S116}"ZRename this field "identifier_data" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÄæÑZ
-R	java:S125®"<This block of commented-out lines of code should be removed.(ÏÒÍù
-I
-java:S1144×
-"2Remove this unused private "compressImage" method.(¥‰ë¤
-=	java:S131Ã""Add a default case to this switch.(×ö³–úÿÿÿÿ
-R	java:S125³"<This block of commented-out lines of code should be removed.(êâßÇ
-W	java:S125Ü"<This block of commented-out lines of code should be removed.(ùÖÈèÿÿÿÿÿ
-o	java:S116{"URename this field "intent_uri" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Žê—ýøÿÿÿÿ
-E
-java:S1659y"/Declare "outlineCustomizer" on a separate line.(ÛäÓŒ
-s
-java:S1104y"]Make outlineCustomizer a static final constant or non-public and provide accessors if needed.(ÛäÓŒ
-R	java:S125œ"<This block of commented-out lines of code should be removed.(£çøÌ
-t	java:S116v"_Rename this field "stickerColor_palette" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Û´·¾
-X	java:S125½"<This block of commented-out lines of code should be removed.( ÀÓv8ÝÏµ–ì.
-v	java:S116“"[Rename this field "StickerOutline_g" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ï®‘Þÿÿÿÿÿ
-K
-java:S1144È"/Remove this unused private "shareImage" method.(ŠÊÂÅùÿÿÿÿ
-W	java:S125¯"<This block of commented-out lines of code should be removed.(ËË¾¢øÿÿÿÿ
-R	java:S125‰"<This block of commented-out lines of code should be removed.(þŠüŽ
-t
-java:S1450l"YRemove the "sans_light" field and declare it as a local variable in the relevant methods.(Ž¬Ëèúÿÿÿÿ
-t	java:S116„"^Rename this field "add_photo_RL_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(°¸Óâ
-W	java:S125Ž"<This block of commented-out lines of code should be removed.(éôð²úÿÿÿÿ
-|	java:S116‡"aRename this field "fromGallery_BTN_ripple" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(é¨þ›ùÿÿÿÿ
-A
-java:S1659"*Declare "flipVertical" on a separate line.(š—ƒÇ
-s	java:S116…"XRename this field "addPhoto_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùÿÀ³øÿÿÿÿ
-D
-java:S1604°"(Make this anonymous inner class a lambda(çÄÝöøÿÿÿÿ
-M
-java:S1874Ó"1Remove this use of "getBitmap"; it is deprecated.(«¤Ÿåþÿÿÿÿ
-R	java:S125¦	"<This block of commented-out lines of code should be removed.(à±£´
-V	java:S899‰";Do something with the "boolean" value returned by "delete".(¼žú™ýÿÿÿÿ
-R	java:S125Ú"<This block of commented-out lines of code should be removed.(½ß„è
-M
-java:S2696ƒ"6Make the enclosing method "static" or remove this set.(’èÑ
-d	java:S100À"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ò‘íï
-j
-java:S4042‰"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼žú™ýÿÿÿÿ
-^	java:S125º"<This block of commented-out lines of code should be removed.(Ëæ¥šüÿÿÿÿ8êãä–ì.
-B
-java:S1172Ü"+Remove this unused method parameter "view".(§§˜—
-R	java:S125Ê"<This block of commented-out lines of code should be removed.(©í²Ë
-R	java:S125å"<This block of commented-out lines of code should be removed.(¼ÌÝÔ
-H
-java:S1612Í
-",Replace this lambda with a method reference.(ç‘‹ôüÿÿÿÿ
-F
-java:S5411Ã
-"*Use the primitive boolean expression here.(”¢–Óúÿÿÿÿ
-W	java:S125€"<This block of commented-out lines of code should be removed.(‰í˜Þüÿÿÿÿ
-q	java:S116”"[Rename this field "StickerOutline_b" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡å–õ
-M
-java:S2696‹"6Make the enclosing method "static" or remove this set.(ä˜ËÓ
-W	java:S125„"<This block of commented-out lines of code should be removed.( Œ£ýùÿÿÿÿ
-W	java:S125ß	"<This block of commented-out lines of code should be removed.(øŸµÜÿÿÿÿÿ
-?
-java:S1604‹"(Make this anonymous inner class a lambda(´æŽº
-R	java:S125Ö"<This block of commented-out lines of code should be removed.(ìŽÐ
-W	java:S125Ý"<This block of commented-out lines of code should be removed.(î”â¦ÿÿÿÿÿ
-g	java:S117Ç"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÎŸóó
-s
-java:S1450l"XRemove the "sans_bold" field and declare it as a local variable in the relevant methods.(Ž¬Ëèúÿÿÿÿ
-B
-java:S1172î"+Remove this unused method parameter "view".(þÕÝì
-D
-java:S1604Ï"(Make this anonymous inner class a lambda(íÍà©þÿÿÿÿ
-R	java:S125Æ"<This block of commented-out lines of code should be removed.(¥®‡Ê
-B
-java:S1172ë	"+Remove this unused method parameter "view".(îèÎþ
-D
-java:S1604·"(Make this anonymous inner class a lambda(Ü æ¨ûÿÿÿÿ
-W
-java:S1444Ž";Make this "public static previewForPhotoEditor" field final(±ûòˆÿÿÿÿÿ
-W	java:S125Å"<This block of commented-out lines of code should be removed.(ùÎÝ“ùÿÿÿÿ
-R	java:S125‡"<This block of commented-out lines of code should be removed.(ÎàÝº
-R	java:S125ç"<This block of commented-out lines of code should be removed.(©»Æ–
-R
-java:S2696‡"6Make the enclosing method "static" or remove this set.(è¶–îÿÿÿÿÿ
-R	java:S125"<This block of commented-out lines of code should be removed.(¤Å±Þ
-R	java:S125¿"<This block of commented-out lines of code should be removed.(ÏÒÍù
-W	java:S125Ÿ"<This block of commented-out lines of code should be removed.(öæ‡…ýÿÿÿÿ
-R	java:S125®"<This block of commented-out lines of code should be removed.(þŠüŽ
-˜
-java:S1186ã"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ð«Ôƒ
-B
-java:S1172Ø"+Remove this unused method parameter "view".(¶¡Ý—
+^	java:S110\"=This class has 10 parents which is greater than 5 authorized.(åÍ¹Šþÿÿÿÿ8¤Žö‰í.
+^	java:S125‰"<This block of commented-out lines of code should be removed.(¿¤þßúÿÿÿÿ8¥Žö‰í.
 t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÈÚÑÀüÿÿÿÿ
-W	java:S125·"<This block of commented-out lines of code should be removed.(§Â¼Òúÿÿÿÿ
-D
-java:S1604³"(Make this anonymous inner class a lambda(ªô§Ìûÿÿÿÿ
-u
-java:S1450l"ZRemove the "mWonderFont" field and declare it as a local variable in the relevant methods.(Ž¬Ëèúÿÿÿÿ
-d	java:S100Ü"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(§§˜—
-i	java:S100¼"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.( ø“†úÿÿÿÿ
-V	java:S106Å"9Replace this use of System.out or System.err by a logger.(Ëù³»8ÝÏµ–ì.
-W	java:S125ù"<This block of commented-out lines of code should be removed.(ºÌÒíüÿÿÿÿ
-R	java:S125¨"<This block of commented-out lines of code should be removed.(å„ÇŒ
-T	java:S106¯"9Replace this use of System.out or System.err by a logger.(Ù…¸“øÿÿÿÿ
-T	java:S106Þ
-"9Replace this use of System.out or System.err by a logger.(‰ÄŸÂýÿÿÿÿ
-R	java:S125¬"<This block of commented-out lines of code should be removed.(ÎàÝº
-d	java:S100Ø"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶¡Ý—
-i	java:S100à"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ü¾òÿÿÿÿÿ
-N	java:S106Ù
-"9Replace this use of System.out or System.err by a logger.(å©Žg
-H
-java:S1874Ê"1Remove this use of "getBitmap"; it is deprecated.(Ûîµ²
-n	java:S116l"TRename this field "sans_bold" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ž¬Ëèúÿÿÿÿ
-O	java:S106±
-"9Replace this use of System.out or System.err by a logger.(­òÿ˜
-I
-java:S1068k"3Remove this unused "mTxtCurrentTool" private field.(¸üº
-R
-java:S2696ë"6Make the enclosing method "static" or remove this set.(”Õà—ÿÿÿÿÿ
-s	java:S116…"XRename this field "addPhoto_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùÿÀ³øÿÿÿÿ
-W	java:S125Ë"<This block of commented-out lines of code should be removed.(´ìŸ¨üÿÿÿÿ
-i	java:S100Ð"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûšš®ùÿÿÿÿ
-D
-java:S1172×"-Remove this unused method parameter "source".(×°Ðò
-T	java:S106ü"9Replace this use of System.out or System.err by a logger.(Õú¶ãûÿÿÿÿ
-F
-java:S5411Ñ"*Use the primitive boolean expression here.(”¢–Óúÿÿÿÿ
-O
-java:S1874¶"3Remove this use of "insertImage"; it is deprecated.(É´²£øÿÿÿÿ
-G
-java:S1172Ì"+Remove this unused method parameter "view".(Í¢’Æýÿÿÿÿ
-{	java:S116‡"`Rename this field "fromCamera_BTN_ripple" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(é¨þ›ùÿÿÿÿ
-j
-java:S4042‹"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼žú™ýÿÿÿÿ
+i
+java:S1301¹"KReplace this "switch" statement by "if" statements to increase readability.(ŽºÖ8…Š‹í.
+n
+java:S1301Ç"KReplace this "switch" statement by "if" statements to increase readability.(×ö³–úÿÿÿÿ8…Š‹í.
+V
+java:S1444w"9Make this "public static isEditingForSticker" field final(®ÆÁ¤8…Š‹í.
+Q
+java:S1444}"4Make this "public static textCustomizer" field final(ÛäÓŒ8…Š‹í.
 T
-java:S2696Ñ"6Make the enclosing method "static" or remove this set.(þã€³8¼øÎ–ì.
+java:S1444}"7Make this "public static outlineCustomizer" field final(ÛäÓŒ8…Š‹í.
+^
+java:S1444’";Make this "public static previewForPhotoEditor" field final(±ûòˆÿÿÿÿÿ8…Š‹í.
+[
+java:S1444 "=Make this "public static isCropingForPhotoEditor" field final(Âðóþ8…Š‹í.
+k
+java:S1192Ó"HDefine a constant instead of duplicating this literal "image/*" 3 times.(í‰¬´ùÿÿÿÿ8…Š‹í.
+n	java:S117Ë"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÎŸóó8…Š‹í.
+s	java:S117¤"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼å”„ÿÿÿÿÿ8…Š‹í.
+s	java:S117ˆ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ8…Š‹í.
+O
+java:S1612Ñ
+",Replace this lambda with a method reference.(ç‘‹ôüÿÿÿÿ8…Š‹í.
+M
+java:S5411Õ"*Use the primitive boolean expression here.(”¢–Óúÿÿÿÿ8…Š‹í.
+M
+java:S5411Ç
+"*Use the primitive boolean expression here.(”¢–Óúÿÿÿÿ8…Š‹í.
+K
+java:S1604É"(Make this anonymous inner class a lambda(œ¨Äóÿÿÿÿÿ8…Š‹í.
+K
+java:S1604’"(Make this anonymous inner class a lambda(ÉÙ¬»ýÿÿÿÿ8…Š‹í.
+F
+java:S1604"(Make this anonymous inner class a lambda(´æŽº8…Š‹í.
+F
+java:S1604˜"(Make this anonymous inner class a lambda(û¨ûø8…Š‹í.
+F
+java:S1604§"(Make this anonymous inner class a lambda(§¯Çã8…Š‹í.
+F
+java:S1604¯"(Make this anonymous inner class a lambda(—äÊ‚8…Š‹í.
+K
+java:S1604·"(Make this anonymous inner class a lambda(ªô§Ìûÿÿÿÿ8…Š‹í.
+F
+java:S1604®"(Make this anonymous inner class a lambda(‚Ô–û8…Š‹í.
+K
+java:S1604´"(Make this anonymous inner class a lambda(çÄÝöøÿÿÿÿ8…Š‹í.
+K
+java:S1604»"(Make this anonymous inner class a lambda(Ü æ¨ûÿÿÿÿ8…Š‹í.
+K
+java:S1604×"(Make this anonymous inner class a lambda(ÉÙ¬»ýÿÿÿÿ8…Š‹í.
+K
+java:S1604Ó"(Make this anonymous inner class a lambda(íÍà©þÿÿÿÿ8…Š‹í.
+F
+java:S1604Ù"(Make this anonymous inner class a lambda(ìñÐó8…Š‹í.
+|
+java:S2259¾"^"NullPointerException" will be thrown when invoking method "setPhotoEditorWidthDynamically()".(â°®·8…Š‹í.
+|
+java:S1104w"_Make isEditingForSticker a static final constant or non-public and provide accessors if needed.(®ÆÁ¤8…Š‹í.
 w
-java:S1488©"`Immediately return this expression instead of assigning it to the temporary variable "rounded2".(Ëýž¤
-W	java:S125 	"<This block of commented-out lines of code should be removed.(´ìŸ¨üÿÿÿÿ
-R	java:S125ö"<This block of commented-out lines of code should be removed.(à¢Â
-k	java:S116™"URename this field "camera_avi" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÄõëÐ
-W	java:S125þ"<This block of commented-out lines of code should be removed.(¿Ï­†ÿÿÿÿÿ
-M
-java:S1874Ÿ"1Remove this use of "getBitmap"; it is deprecated.(¶¬ø¤úÿÿÿÿ
-R	java:S125â"<This block of commented-out lines of code should be removed.(Äµ¦ú
-R	java:S125÷"<This block of commented-out lines of code should be removed.(Å¥¤š
-R	java:S125ÿ"<This block of commented-out lines of code should be removed.(ìŽÐ
-R	java:S125å"<This block of commented-out lines of code should be removed.(†ÀúÛ
-M
-java:S1444y"7Make this "public static outlineCustomizer" field final(ÛäÓŒ
-@
-java:S1659™")Declare "gallery_avi" on a separate line.(ÄõëÐ
-Y	java:S125Ê"<This block of commented-out lines of code should be removed.(ºŒ«æ8ßüä–ì.
-W	java:S125”"<This block of commented-out lines of code should be removed.(“—²Óýÿÿÿÿ
-X
-java:S1144÷"ARemove this unused private "deleteTempDataOfFreeHandCrop" method.(’Ãí¹
+java:S1104}"ZMake textCustomizer a static final constant or non-public and provide accessors if needed.(ÛäÓŒ8…Š‹í.
+z
+java:S1104}"]Make outlineCustomizer a static final constant or non-public and provide accessors if needed.(ÛäÓŒ8…Š‹í.
+}
+java:S1104"ZMake discard_button a static final constant or non-public and provide accessors if needed.(¸÷¶éýÿÿÿÿ8…Š‹í.
+x
+java:S1104"UMake saveImage a static final constant or non-public and provide accessors if needed.(¸÷¶éýÿÿÿÿ8…Š‹í.
+~
+java:S1104"[Make pe_close_button a static final constant or non-public and provide accessors if needed.(¸÷¶éýÿÿÿÿ8…Š‹í.
+‰
+java:S1104"fMake undo_redo_tools_SUB_layout a static final constant or non-public and provide accessors if needed.(á¢ÛÖúÿÿÿÿ8…Š‹í.
+„
+java:S1104’"aMake previewForPhotoEditor a static final constant or non-public and provide accessors if needed.(±ûòˆÿÿÿÿÿ8…Š‹í.
+
+java:S1104 "cMake isCropingForPhotoEditor a static final constant or non-public and provide accessors if needed.(Âðóþ8…Š‹í.
+t
+java:S1104¦"VMake stickerUri a static final constant or non-public and provide accessors if needed.(ö©ƒÇ8…Š‹í.
+v
+java:S1104§"YMake stickerBitmap a static final constant or non-public and provide accessors if needed.(Ä¶Ü}8…Š‹í.
+~
+java:S1488­"`Immediately return this expression instead of assigning it to the temporary variable "rounded2".(Ëýž¤8…Š‹í.
+€
+java:S1450r"cRemove the "mEditingToolsAdapter" field and declare it as a local variable in the relevant methods.(§ˆ‚™8…Š‹í.
+|
+java:S1450p"ZRemove the "mWonderFont" field and declare it as a local variable in the relevant methods.(Ž¬Ëèúÿÿÿÿ8…Š‹í.
+z
+java:S1450p"XRemove the "sans_bold" field and declare it as a local variable in the relevant methods.(Ž¬Ëèúÿÿÿÿ8…Š‹í.
+{
+java:S1450p"YRemove the "sans_light" field and declare it as a local variable in the relevant methods.(Ž¬Ëèúÿÿÿÿ8…Š‹í.
+J
+java:S1659p"(Declare "sans_light" on a separate line.(Ž¬Ëèúÿÿÿÿ8…Š‹í.
+I
+java:S1659p"'Declare "sans_bold" on a separate line.(Ž¬Ëèúÿÿÿÿ8…Š‹í.
+J
+java:S1659q"(Declare "mRvFilters" on a separate line.(þ»Äüÿÿÿÿ8…Š‹í.
 G
-java:S1172‹"+Remove this unused method parameter "view".(Ä×¿’þÿÿÿÿ
-G
-java:S1172¼"+Remove this unused method parameter "view".( ø“†úÿÿÿÿ
-d	java:S100Ä"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ÔÜ¬
-?
-java:S1604£"(Make this anonymous inner class a lambda(§¯Çã
-T	java:S106ï"9Replace this use of System.out or System.err by a logger.(ÀÃ¢ûÿÿÿÿ
-W	java:S125ä	"<This block of commented-out lines of code should be removed.(õÁÖ›üÿÿÿÿ
-T	java:S106—"9Replace this use of System.out or System.err by a logger.(åÆ‚ÿüÿÿÿÿ
-B
-java:S1172„"+Remove this unused method parameter "view".(©Ò“¶
-q	java:S116‚"VRename this field "save_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×´Õùÿÿÿÿ
-W	java:S125²"<This block of commented-out lines of code should be removed.(ûøÛøÿÿÿÿ
-y
-java:S1450n"cRemove the "mEditingToolsAdapter" field and declare it as a local variable in the relevant methods.(§ˆ‚™
-B
-java:S1659l"'Declare "sans_bold" on a separate line.(Ž¬Ëèúÿÿÿÿ
-o
-java:S1104£"YMake stickerBitmap a static final constant or non-public and provide accessors if needed.(Ä¶Ü}
+java:S1659x"*Declare "header_text2" on a separate line.(ú¤Ï›8…Š‹í.
+P
+java:S1659z"3Declare "outline_width_size_TV" on a separate line.(Û´·¾8…Š‹í.
+H
+java:S1659z"+Declare "color_palette" on a separate line.(Û´·¾8…Š‹í.
 C
-java:S1659‰"'Declare "saveImage" on a separate line.(¸÷¶éýÿÿÿÿ
-R	java:S125¬	"<This block of commented-out lines of code should be removed.( §Éé
-W	java:S125Ð"<This block of commented-out lines of code should be removed.(Ú†³öþÿÿÿÿ
-B
-java:S1172Ä"+Remove this unused method parameter "view".(¯ÔÜ¬
-R	java:S125þ"<This block of commented-out lines of code should be removed.(šé…º
-B
-java:S1172À"+Remove this unused method parameter "view".(ò‘íï
-W	java:S125ú"<This block of commented-out lines of code should be removed.(‡ÑÃøÿÿÿÿ
-u	java:S116v"`Rename this field "outline_width_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Û´·¾
-i	java:S100¸"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(“Þä˜úÿÿÿÿ
-i	java:S100È"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ã¯…¨úÿÿÿÿ
-R	java:S125´"<This block of commented-out lines of code should be removed.(ÏÒÍù
-^	java:S110["=This class has 10 parents which is greater than 5 authorized.(åÍ¹Šþÿÿÿÿ8¼øÎ–ì.
-V	java:S106¼"9Replace this use of System.out or System.err by a logger.(“ùˆ8ÝÏµ–ì.
-^	java:S125Ç
-"<This block of commented-out lines of code should be removed.(Ï—æþÿÿÿÿ8„Ñå–ì.
+java:S1659z"&Declare "makeSkip" on a separate line.(Û´·¾8…Š‹í.
+O
+java:S1659z"2Declare "stickerColor_palette" on a separate line.(Û´·¾8…Š‹í.
+L
+java:S1659}"/Declare "outlineCustomizer" on a separate line.(ÛäÓŒ8…Š‹í.
+N
+java:S1659‰"+Declare "addPhoto_desc" on a separate line.(ùÿÀ³øÿÿÿÿ8…Š‹í.
+P
+java:S1659Š"-Declare "fromGallery_BTN" on a separate line.(Œ·Õ¼üÿÿÿÿ8…Š‹í.
+W
+java:S1659‹"4Declare "fromGallery_BTN_ripple" on a separate line.(é¨þ›ùÿÿÿÿ8…Š‹í.
+J
+java:S1659"'Declare "saveImage" on a separate line.(¸÷¶éýÿÿÿÿ8…Š‹í.
+P
+java:S1659"-Declare "pe_close_button" on a separate line.(¸÷¶éýÿÿÿÿ8…Š‹í.
+G
+java:S1659")Declare "gallery_avi" on a separate line.(ÄõëÐ8…Š‹í.
+v	java:S116p"URename this field "sans_light" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ž¬Ëèúÿÿÿÿ8…Š‹í.
+u	java:S116p"TRename this field "sans_bold" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ž¬Ëèúÿÿÿÿ8…Š‹í.
+r	java:S116x"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ú¤Ï›8…Š‹í.
+s	java:S116x"WRename this field "header_text2" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ú¤Ï›8…Š‹í.
+t	java:S116z"XRename this field "allignment_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Û´·¾8…Š‹í.
+|	java:S116z"`Rename this field "outline_width_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Û´·¾8…Š‹í.
+t	java:S116z"XRename this field "color_palette" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Û´·¾8…Š‹í.
+{	java:S116z"_Rename this field "stickerColor_palette" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Û´·¾8…Š‹í.
+}	java:S116{"\Rename this field "sneek_outlineSize" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ýáÖÊÿÿÿÿÿ8…Š‹í.
+v	java:S116"URename this field "intent_uri" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Žê—ýøÿÿÿÿ8…Š‹í.
+r	java:S116€"URename this field "IDENTIFIER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëÛÀ‡8…Š‹í.
+v	java:S116"ZRename this field "identifier_data" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÄæÑZ8…Š‹í.
+x	java:S116†"VRename this field "save_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×´Õùÿÿÿÿ8…Š‹í.
+{	java:S116ˆ"^Rename this field "add_photo_RL_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(°¸Óâ8…Š‹í.
+z	java:S116‰"XRename this field "addPhoto_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùÿÀ³øÿÿÿÿ8…Š‹í.
+z	java:S116‰"XRename this field "addPhoto_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùÿÀ³øÿÿÿÿ8…Š‹í.
+{	java:S116Š"YRename this field "fromCamera_BTN" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œ·Õ¼üÿÿÿÿ8…Š‹í.
+|	java:S116Š"ZRename this field "fromGallery_BTN" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œ·Õ¼üÿÿÿÿ8…Š‹í.
+‚	java:S116‹"`Rename this field "fromCamera_BTN_ripple" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(é¨þ›ùÿÿÿÿ8…Š‹í.
+ƒ	java:S116‹"aRename this field "fromGallery_BTN_ripple" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(é¨þ›ùÿÿÿÿ8…Š‹í.
+{	java:S116"YRename this field "discard_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¸÷¶éýÿÿÿÿ8…Š‹í.
+|	java:S116"ZRename this field "pe_close_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¸÷¶éýÿÿÿÿ8…Š‹í.
+‡	java:S116"eRename this field "undo_redo_tools_SUB_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(á¢ÛÖúÿÿÿÿ8…Š‹í.
+x	java:S116–"[Rename this field "StickerOutline_r" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶ªøþ8…Š‹í.
+}	java:S116—"[Rename this field "StickerOutline_g" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ï®‘Þÿÿÿÿÿ8…Š‹í.
+x	java:S116˜"[Rename this field "StickerOutline_b" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡å–õ8…Š‹í.
+x	java:S116™"[Rename this field "StickerOutline_a" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Î€üŽ8…Š‹í.
+r	java:S116"URename this field "camera_avi" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÄõëÐ8…Š‹í.
+s	java:S116"VRename this field "gallery_avi" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÄõëÐ8…Š‹í.
+Ž
+java:S1845¬"kRename method "saveImage" to prevent any misunderstanding/clash with field "saveImage" defined on line 141.(É˜ì×ýÿÿÿÿ8…Š‹í.
+^	java:S125£"<This block of commented-out lines of code should be removed.(öæ‡…ýÿÿÿÿ8…Š‹í.
+^	java:S125¶"<This block of commented-out lines of code should be removed.(ûøÛøÿÿÿÿ8…Š‹í.
+Y	java:S125½"<This block of commented-out lines of code should be removed.(éí8…Š‹í.
+^	java:S125Ñ"<This block of commented-out lines of code should be removed.(¦½ó§ùÿÿÿÿ8…Š‹í.
+T
+java:S2696å"6Make the enclosing method "static" or remove this set.(çùëý8…Š‹í.
+Y	java:S125æ"<This block of commented-out lines of code should be removed.(Äµ¦ú8…Š‹í.
+Y
+java:S2696ø"6Make the enclosing method "static" or remove this set.(‹àÇ†ùÿÿÿÿ8…Š‹í.
+Y	java:S125ö"<This block of commented-out lines of code should be removed.(ÏÒÍù8…Š‹í.
+T
+java:S2696‡"6Make the enclosing method "static" or remove this set.(’èÑ8…Š‹í.
+Y
+java:S2696‹"6Make the enclosing method "static" or remove this set.(è¶–îÿÿÿÿÿ8…Š‹í.
+Y	java:S125‰"<This block of commented-out lines of code should be removed.(×ý¶™8…Š‹í.
+Y	java:S125­"<This block of commented-out lines of code should be removed.(¸Øçö8…Š‹í.
+Y	java:S125¸"<This block of commented-out lines of code should be removed.(ÏÒÍù8…Š‹í.
+Y	java:S125Þ"<This block of commented-out lines of code should be removed.(½ß„è8…Š‹í.
+Y	java:S125ã"<This block of commented-out lines of code should be removed.(Ñ»¿ì8…Š‹í.
+Ÿ
+java:S1186ç"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ð«Ôƒ8…Š‹í.
+¤
+java:S1186ó"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ8…Š‹í.
+q
+java:S4042"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼žú™ýÿÿÿÿ8…Š‹í.
+]	java:S899";Do something with the "boolean" value returned by "delete".(¼žú™ýÿÿÿÿ8…Š‹í.
+q
+java:S4042"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼žú™ýÿÿÿÿ8…Š‹í.
+]	java:S899";Do something with the "boolean" value returned by "delete".(¼žú™ýÿÿÿÿ8…Š‹í.
+l
+java:S4042“"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(íÔˆ¢8…Š‹í.
+X	java:S899“";Do something with the "boolean" value returned by "delete".(íÔˆ¢8…Š‹í.
+¤
+java:S1186°"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ®çâùÿÿÿÿ8…Š‹í.
+^	java:S125£"<This block of commented-out lines of code should be removed.(êÔƒüÿÿÿÿ8…Š‹í.
+^	java:S125»"<This block of commented-out lines of code should be removed.(§Â¼Òúÿÿÿÿ8…Š‹í.
+Y	java:S125ð"<This block of commented-out lines of code should be removed.(†œ§Æ8…Š‹í.
+Y	java:S125²"<This block of commented-out lines of code should be removed.(ÏÒÍù8…Š‹í.
+^	java:S125¸"<This block of commented-out lines of code should be removed.(þ…ªÍúÿÿÿÿ8…Š‹í.
+Y	java:S125Ã"<This block of commented-out lines of code should be removed.(ÏÒÍù8…Š‹í.
+^	java:S125É"<This block of commented-out lines of code should be removed.(ùÎÝ“ùÿÿÿÿ8…Š‹í.
+O
+java:S1874Î"1Remove this use of "getBitmap"; it is deprecated.(Ûîµ²8…Š‹í.
+T
+java:S1874Ñ"1Remove this use of "getBitmap"; it is deprecated.(°ÿ×€ýÿÿÿÿ8…Š‹í.
+^	java:S125Ô"<This block of commented-out lines of code should be removed.(Ú†³öþÿÿÿÿ8…Š‹í.
+K
+java:S1172Û"-Remove this unused method parameter "source".(×°Ðò8…Š‹í.
+^	java:S125ã"<This block of commented-out lines of code should be removed.(àòßëøÿÿÿÿ8…Š‹í.
+X	java:S125ï"<This block of commented-out lines of code should be removed.(ï­8…Š‹í.
+^	java:S125û"<This block of commented-out lines of code should be removed.(˜ÉüÂüÿÿÿÿ8…Š‹í.
+^	java:S125þ"<This block of commented-out lines of code should be removed.(‡ÑÃøÿÿÿÿ8…Š‹í.
+Y	java:S125"<This block of commented-out lines of code should be removed.(òÍÓ…8…Š‹í.
+^	java:S125„"<This block of commented-out lines of code should be removed.(‰í˜Þüÿÿÿÿ8…Š‹í.
+Y	java:S125‡"<This block of commented-out lines of code should be removed.(ŠÊåÑ8…Š‹í.
+^	java:S125ž"<This block of commented-out lines of code should be removed.(ùÖÈèÿÿÿÿÿ8…Š‹í.
+?	java:S131¹""Add a default case to this switch.(ŽºÖ8…Š‹í.
+Y	java:S125Æ"<This block of commented-out lines of code should be removed.(ô†Þß8…Š‹í.
+Y	java:S125Ê"<This block of commented-out lines of code should be removed.(¥®‡Ê8…Š‹í.
+Y	java:S125Î"<This block of commented-out lines of code should be removed.(©í²Ë8…Š‹í.
+X	java:S125Õ"<This block of commented-out lines of code should be removed.(–äÚg8…Š‹í.
+Y	java:S125Ú"<This block of commented-out lines of code should be removed.(ìŽÐ8…Š‹í.
+J
+java:S1659¡",Declare "flipHorizontal" on a separate line.(š—ƒÇ8…Š‹í.
+H
+java:S1659¡"*Declare "flipVertical" on a separate line.(š—ƒÇ8…Š‹í.
+Y
+java:S2696ï"6Make the enclosing method "static" or remove this set.(”Õà—ÿÿÿÿÿ8…Š‹í.
+[	java:S106ó"9Replace this use of System.out or System.err by a logger.(ÀÃ¢ûÿÿÿÿ8…Š‹í.
+^	java:S125ù"<This block of commented-out lines of code should be removed.(´¡ØØùÿÿÿÿ8…Š‹í.
+[	java:S106€"9Replace this use of System.out or System.err by a logger.(Õú¶ãûÿÿÿÿ8…Š‹í.
+^	java:S125ý"<This block of commented-out lines of code should be removed.(ºÌÒíüÿÿÿÿ8…Š‹í.
+X	java:S125…"<This block of commented-out lines of code should be removed.(‚±í@8…Š‹í.
+^	java:S125ˆ"<This block of commented-out lines of code should be removed.( Œ£ýùÿÿÿÿ8…Š‹í.
+Q
+java:S1874È"3Remove this use of "insertImage"; it is deprecated.(´·Äè8…Š‹í.
+p
+java:S3776ß"RRefactor this method to reduce its Cognitive Complexity from 27 to the 15 allowed.(êÓŸÁ8…Š‹í.
+^	java:S125á"<This block of commented-out lines of code should be removed.(î”â¦ÿÿÿÿÿ8…Š‹í.
+Y	java:S125í"<This block of commented-out lines of code should be removed.(Û±Ùõ8…Š‹í.
+^	java:S125ù"<This block of commented-out lines of code should be removed.(î”â¦ÿÿÿÿÿ8…Š‹í.
+d	java:S899€"BDo something with the "boolean" value returned by "createNewFile".(Ð’Íùÿÿÿÿ8…Š‹í.
+Y	java:S125‚"<This block of commented-out lines of code should be removed.(šé…º8…Š‹í.
+T
+java:S2696"6Make the enclosing method "static" or remove this set.(ä˜ËÓ8…Š‹í.
+Y	java:S125 "<This block of commented-out lines of code should be removed.(£çøÌ8…Š‹í.
+T
+java:S1874£"1Remove this use of "getBitmap"; it is deprecated.(¶¬ø¤úÿÿÿÿ8…Š‹í.
+Y	java:S125°"<This block of commented-out lines of code should be removed.(ÎàÝº8…Š‹í.
+Y	java:S125²"<This block of commented-out lines of code should be removed.(þŠüŽ8…Š‹í.
+^	java:S125Æ"<This block of commented-out lines of code should be removed.(ßù•¦ùÿÿÿÿ8…Š‹í.
+Y	java:S125Ó"<This block of commented-out lines of code should be removed.(…¹³û8…Š‹í.
+Y	java:S125‹"<This block of commented-out lines of code should be removed.(ÎàÝº8…Š‹í.
+Y	java:S125"<This block of commented-out lines of code should be removed.(þŠüŽ8…Š‹í.
+Y	java:S125—"<This block of commented-out lines of code should be removed.(ÎàÝº8…Š‹í.
+Y	java:S125¡"<This block of commented-out lines of code should be removed.(¤Å±Þ8…Š‹í.
+^	java:S125¤"<This block of commented-out lines of code should be removed.(õË¼¼úÿÿÿÿ8…Š‹í.
+V
+java:S1874º"3Remove this use of "insertImage"; it is deprecated.(É´²£øÿÿÿÿ8…Š‹í.
+D	java:S131Ç""Add a default case to this switch.(×ö³–úÿÿÿÿ8…Š‹í.
+T
+java:S1874×"1Remove this use of "getBitmap"; it is deprecated.(«¤Ÿåþÿÿÿÿ8…Š‹í.
+O
+java:S1874á"1Remove this use of "getBitmap"; it is deprecated.(ÿÒÁÖ8…Š‹í.
+Y	java:S125ë"<This block of commented-out lines of code should be removed.(©»Æ–8…Š‹í.
+^	java:S125õ"<This block of commented-out lines of code should be removed.(Š˜Ä®ùÿÿÿÿ8…Š‹í.
+Y	java:S125ú"<This block of commented-out lines of code should be removed.(à¢Â8…Š‹í.
+^	java:S125˜	"<This block of commented-out lines of code should be removed.(´ìŸ¨üÿÿÿÿ8…Š‹í.
+^	java:S125ž	"<This block of commented-out lines of code should be removed.(´ìŸ¨üÿÿÿÿ8…Š‹í.
+^	java:S125¤	"<This block of commented-out lines of code should be removed.(´ìŸ¨üÿÿÿÿ8…Š‹í.
+Y	java:S125ª	"<This block of commented-out lines of code should be removed.(à±£´8…Š‹í.
+Y	java:S125°	"<This block of commented-out lines of code should be removed.( §Éé8…Š‹í.
+N
+java:S1172º	"+Remove this unused method parameter "view".(”Ÿ£‰þÿÿÿÿ8…Š‹í.
+^	java:S125ã	"<This block of commented-out lines of code should be removed.(øŸµÜÿÿÿÿÿ8…Š‹í.
+^	java:S125è	"<This block of commented-out lines of code should be removed.(õÁÖ›üÿÿÿÿ8…Š‹í.
+I
+java:S1172ï	"+Remove this unused method parameter "view".(îèÎþ8…Š‹í.
+I
+java:S1172œ
+"+Remove this unused method parameter "view".(ûô Œ8…Š‹í.
+V	java:S106µ
+"9Replace this use of System.out or System.err by a logger.(­òÿ˜8…Š‹í.
+Y	java:S125·
+"<This block of commented-out lines of code should be removed.(¶žÁ¿8…Š‹í.
+U	java:S106º
+"9Replace this use of System.out or System.err by a logger.(Òî‚m8…Š‹í.
+O
+java:S1602Ñ
+",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ8…Š‹í.
+U	java:S106Ý
+"9Replace this use of System.out or System.err by a logger.(å©Žg8…Š‹í.
+[	java:S106â
+"9Replace this use of System.out or System.err by a logger.(‰ÄŸÂýÿÿÿÿ8…Š‹í.
+V	java:S106é
+"9Replace this use of System.out or System.err by a logger.(ëÌÂÎ8…Š‹í.
+[	java:S106›"9Replace this use of System.out or System.err by a logger.(åÆ‚ÿüÿÿÿÿ8…Š‹í.
+^	java:S125Ï"<This block of commented-out lines of code should be removed.(´ìŸ¨üÿÿÿÿ8…Š‹í.
+T
+java:S2696Õ"6Make the enclosing method "static" or remove this set.(þã€³8…Š‹í.
+^	java:S125à"<This block of commented-out lines of code should be removed.(ùÖÈèÿÿÿÿÿ8…Š‹í.
+Y	java:S125æ"<This block of commented-out lines of code should be removed.(»í‘ð8…Š‹í.
+Y	java:S125é"<This block of commented-out lines of code should be removed.(†ÀúÛ8…Š‹í.
+^	java:S125˜"<This block of commented-out lines of code should be removed.(“—²Óýÿÿÿÿ8…Š‹í.
+Y	java:S125£"<This block of commented-out lines of code should be removed.(—îµ•8…Š‹í.
+p	java:S100¼"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(“Þä˜úÿÿÿÿ8…Š‹í.
+N
+java:S1172¼"+Remove this unused method parameter "view".(“Þä˜úÿÿÿÿ8…Š‹í.
+Y	java:S125¯"<This block of commented-out lines of code should be removed.(»†ºê8…Š‹í.
+p	java:S100À"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.( ø“†úÿÿÿÿ8…Š‹í.
+N
+java:S1172À"+Remove this unused method parameter "view".( ø“†úÿÿÿÿ8…Š‹í.
+k	java:S100Ä"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ò‘íï8…Š‹í.
+I
+java:S1172Ä"+Remove this unused method parameter "view".(ò‘íï8…Š‹í.
+k	java:S100È"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ÔÜ¬8…Š‹í.
+I
+java:S1172È"+Remove this unused method parameter "view".(¯ÔÜ¬8…Š‹í.
+p	java:S100Ì"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ã¯…¨úÿÿÿÿ8…Š‹í.
+N
+java:S1172Ì"+Remove this unused method parameter "view".(Ã¯…¨úÿÿÿÿ8…Š‹í.
+p	java:S100Ð"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Í¢’Æýÿÿÿÿ8…Š‹í.
+N
+java:S1172Ð"+Remove this unused method parameter "view".(Í¢’Æýÿÿÿÿ8…Š‹í.
+p	java:S100Ô"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûšš®ùÿÿÿÿ8…Š‹í.
+N
+java:S1172Ô"+Remove this unused method parameter "view".(Ûšš®ùÿÿÿÿ8…Š‹í.
+k	java:S100Ø"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ðûçî8…Š‹í.
+I
+java:S1172Ø"+Remove this unused method parameter "view".(Ðûçî8…Š‹í.
+k	java:S100Ü"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶¡Ý—8…Š‹í.
+I
+java:S1172Ü"+Remove this unused method parameter "view".(¶¡Ý—8…Š‹í.
+k	java:S100à"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(§§˜—8…Š‹í.
+I
+java:S1172à"+Remove this unused method parameter "view".(§§˜—8…Š‹í.
+p	java:S100ä"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ü¾òÿÿÿÿÿ8…Š‹í.
+N
+java:S1172ä"+Remove this unused method parameter "view".(Ü¾òÿÿÿÿÿ8…Š‹í.
+Y	java:S125û"<This block of commented-out lines of code should be removed.(Å¥¤š8…Š‹í.
+^	java:S125‚"<This block of commented-out lines of code should be removed.(¿Ï­†ÿÿÿÿÿ8…Š‹í.
+I
+java:S1172ˆ"+Remove this unused method parameter "view".(©Ò“¶8…Š‹í.
+^	java:S125’"<This block of commented-out lines of code should be removed.(éôð²úÿÿÿÿ8…Š‹í.
+N
+java:S1172¨"+Remove this unused method parameter "view".(ñðãèøÿÿÿÿ8…Š‹í.
+N
+java:S1172¬"+Remove this unused method parameter "view".(É˜ì×ýÿÿÿÿ8…Š‹í.
+^	java:S125³"<This block of commented-out lines of code should be removed.(ËË¾¢øÿÿÿÿ8…Š‹í.
+Y	java:S125·"<This block of commented-out lines of code should be removed.(êâßÇ8…Š‹í.
+I
+java:S1172å"+Remove this unused method parameter "view".(ßƒÍµ8…Š‹í.
+Y	java:S125é"<This block of commented-out lines of code should be removed.(¼ÌÝÔ8…Š‹í.
+I
+java:S1172ò"+Remove this unused method parameter "view".(þÕÝì8…Š‹í.
+X	java:S125ö"<This block of commented-out lines of code should be removed.(Ë‚æJ8…Š‹í.
+Y	java:S125ƒ"<This block of commented-out lines of code should be removed.(ìŽÐ8…Š‹í.
+N
+java:S1172"+Remove this unused method parameter "view".(Ä×¿’þÿÿÿÿ8…Š‹í.
+^	java:S125‘"<This block of commented-out lines of code should be removed.(éôð²úÿÿÿÿ8…Š‹í.
+Y	java:S125—"<This block of commented-out lines of code should be removed.(Ð¢ßó8…Š‹í.
+T
+java:S2696®"6Make the enclosing method "static" or remove this set.(šéç¹8…Š‹í.
+Y	java:S125¬"<This block of commented-out lines of code should be removed.(å„ÇŒ8…Š‹í.
+U	java:S106±"9Replace this use of System.out or System.err by a logger.(·÷Šz8…Š‹í.
+[	java:S106³"9Replace this use of System.out or System.err by a logger.(Ù…¸“øÿÿÿÿ8…Š‹í.
+O
+java:S1874¸"1Remove this use of "getBitmap"; it is deprecated.(‰•ã8…Š‹í.
+V	java:S106À"9Replace this use of System.out or System.err by a logger.(“ùˆ8…Š‹í.
+X	java:S125Á"<This block of commented-out lines of code should be removed.( ÀÓv8…Š‹í.
+T
+java:S2696Ç"6Make the enclosing method "static" or remove this set.(šéç¹8…Š‹í.
+V	java:S106É"9Replace this use of System.out or System.err by a logger.(Ëù³»8…Š‹í.
+T
+java:S2696Ð"6Make the enclosing method "static" or remove this set.(šéç¹8…Š‹í.
+K
+java:S1905å"(Remove this unnecessary cast to "float".(ßÖâÁúÿÿÿÿ8…Š‹í.
+K
+java:S1905å"(Remove this unnecessary cast to "float".(ßÖâÁúÿÿÿÿ8…Š‹í.
+K
+java:S1905å"(Remove this unnecessary cast to "float".(ßÖâÁúÿÿÿÿ8…Š‹í.
+[	java:S106æ"9Replace this use of System.out or System.err by a logger.(î Ñøÿÿÿÿ8…Š‹í.
+[	java:S106ç"9Replace this use of System.out or System.err by a logger.(ŽÆÊÃüÿÿÿÿ8…Š‹í.
+V	java:S106ê"9Replace this use of System.out or System.err by a logger.(Ç£Æ 8…Š‹í.
+Y	java:S125è"<This block of commented-out lines of code should be removed.(Õ‚ª8…Š‹í.
+Y	java:S125ë"<This block of commented-out lines of code should be removed.(€‡÷Ö8…Š‹í.
+K
+java:S1905ý"(Remove this unnecessary cast to "float".(ßÖâÁúÿÿÿÿ8…Š‹í.
+K
+java:S1905ý"(Remove this unnecessary cast to "float".(ßÖâÁúÿÿÿÿ8…Š‹í.
+K
+java:S1905ý"(Remove this unnecessary cast to "float".(ßÖâÁúÿÿÿÿ8…Š‹í.
+[	java:S106þ"9Replace this use of System.out or System.err by a logger.(î Ñøÿÿÿÿ8…Š‹í.
+[	java:S106ÿ"9Replace this use of System.out or System.err by a logger.(ŽÆÊÃüÿÿÿÿ8…Š‹í.
+V	java:S106€"9Replace this use of System.out or System.err by a logger.(Ç£Æ 8…Š‹í.
+Y	java:S125"<This block of commented-out lines of code should be removed.(€‡÷Ö8…Š‹í.
+P
+java:S1481·"-Remove this unused "drawable" local variable.(œš¥®þÿÿÿÿ8…Š‹í.
+P
+java:S1068o"3Remove this unused "mTxtCurrentTool" private field.(¸üº8…Š‹í.
+_
+java:S1144û"ARemove this unused private "deleteTempDataOfFreeHandCrop" method.(’Ãí¹8…Š‹í.
+T
+java:S1144Û"6Remove this unused private "handleIntentImage" method.(×°Ðò8…Š‹í.
+R
+java:S1144Ì"/Remove this unused private "shareImage" method.(ŠÊÂÅùÿÿÿÿ8…Š‹í.
+P
+java:S1144Û
+"2Remove this unused private "compressImage" method.(¥‰ë¤8…Š‹í.

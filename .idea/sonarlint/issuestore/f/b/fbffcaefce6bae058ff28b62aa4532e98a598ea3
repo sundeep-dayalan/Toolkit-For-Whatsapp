@@ -1,0 +1,12 @@
+
+f
+java:S13016"KReplace this "switch" statement by "if" statements to increase readability.(ÿ¶°Øüÿÿÿÿ
+f
+java:S1301K"KReplace this "switch" statement by "if" statements to increase readability.(ÿ¶°Øüÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ö“ºó
+>
+java:S1604^"(Make this anonymous inner class a lambda(úŸ®”
+<	java:S131K""Add a default case to this switch.(ÿ¶°Øüÿÿÿÿ
+S	java:S106e"9Replace this use of System.out or System.err by a logger.(İÑ™şşÿÿÿÿ
+P	java:S125l"<This block of commented-out lines of code should be removed.(ÌøˆZ
+W	java:S125•"<This block of commented-out lines of code should be removed.(Ä«ôûüÿÿÿÿ

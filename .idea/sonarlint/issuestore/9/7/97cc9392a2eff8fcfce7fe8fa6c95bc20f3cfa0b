@@ -1,0 +1,124 @@
+
+^	java:S125¸"<This block of commented-out lines of code should be removed.(Ş¶¼üÿÿÿÿ8àÄ“âí.
+Y	java:S125¹"<This block of commented-out lines of code should be removed.(š˜¹8àÄ“âí.
+q	java:S1163"URename this field "VIEW_WIDTH" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‹ûÄ8àÄ“âí.
+x
+java:S11047"[Make bitmapTopAdjust a static final constant or non-public and provide accessors if needed.(Üé™—8àÄ“âí.
+X	java:S125Ê"<This block of commented-out lines of code should be removed.(äÙ”*8àÄ“âí.
+X	java:S110+"<This class has 9 parents which is greater than 5 authorized.(ıÀĞà8àÄ“âí.
+r	java:S117i"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(óÍù¡úÿÿÿÿ8àÄ“âí.
+u
+java:S1104/"XMake publicBitmap a static final constant or non-public and provide accessors if needed.(Ê¤Ò8àÄ“âí.
+}
+java:S11048"`Make bitmapLeftAdjustTemp a static final constant or non-public and provide accessors if needed.(áÙÁá8àÄ“âí.
+}
+java:S11045"[Make identifier_data a static final constant or non-public and provide accessors if needed.(Å€¯ûÿÿÿÿ8àÄ“âí.
+Y	java:S125©"<This block of commented-out lines of code should be removed.(ˆÿñÂ8àÄ“âí.
+Q
+java:S1874Ã"3Remove this use of "insertImage"; it is deprecated.(´·Äè8àÄ“âí.
+W
+java:S14448":Make this "public static bitmapLeftAdjustTemp" field final(áÙÁá8àÄ“âí.
+Y
+java:S2696"6Make the enclosing method "static" or remove this set.(ñÕÏÿÿÿÿÿ8àÄ“âí.
+r	java:S1163"VRename this field "VIEW_HEIGHT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×‹ûÄ8àÄ“âí.
+~
+java:S1488Ù"`Immediately return this expression instead of assigning it to the temporary variable "distance".(²·¼Ì8àÄ“âí.
+V	java:S106"9Replace this use of System.out or System.err by a logger.(Ã­˜ğ8àÄ“âí.
+Y	java:S125ì"<This block of commented-out lines of code should be removed.(‡£à8àÄ“âí.
+^	java:S125¢"<This block of commented-out lines of code should be removed.(õË¼¼úÿÿÿÿ8àÄ“âí.
+p
+java:S1104,"SMake mBitmap a static final constant or non-public and provide accessors if needed.(²«¿×8àÄ“âí.
+^	java:S125Ç"<This block of commented-out lines of code should be removed.(ÒØßûÿÿÿÿ8àÄ“âí.
+Y	java:S125¤"<This block of commented-out lines of code should be removed.(âóó˜8àÄ“âí.
+q	java:S1164"URename this field "IDENTIFIER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëÛÀ‡8àÄ“âí.
+Y	java:S125Æ"<This block of commented-out lines of code should be removed.(š˜¹8àÄ“âí.
+^	java:S125ê"<This block of commented-out lines of code should be removed.(ÒØßûÿÿÿÿ8àÄ“âí.
+Y
+java:S2696²"6Make the enclosing method "static" or remove this set.(ÍÇëâüÿÿÿÿ8àÄ“âí.
+O
+java:S1874š"1Remove this use of "getBitmap"; it is deprecated.(ÜÌÑä8àÄ“âí.
+T
+java:S2696û"6Make the enclosing method "static" or remove this set.(ì‰Ñã8àÄ“âí.
+\
+java:S1854"?Remove this useless assignment to local variable "bitmapRatio".(Ü¤¶8àÄ“âí.
+V	java:S106À"9Replace this use of System.out or System.err by a logger.(óÀË÷8àÄ“âí.
+Y
+java:S2696"6Make the enclosing method "static" or remove this set.(¼¾–ÿÿÿÿÿ8àÄ“âí.
+a
+java:S1874»"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¿÷³×8àÄ“âí.
+s
+java:S1104/"VMake fullBitmap a static final constant or non-public and provide accessors if needed.(Ê¤Ò8àÄ“âí.
+^	java:S125­"<This block of commented-out lines of code should be removed.(ŒøŞØúÿÿÿÿ8àÄ“âí.
+s	java:S117î"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÿ¥«‰şÿÿÿÿ8àÄ“âí.
+n	java:S117ï"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ƒÙ§8àÄ“âí.
+^	java:S125§"<This block of commented-out lines of code should be removed.(ŒøŞØúÿÿÿÿ8àÄ“âí.
+[
+java:S14449"9Make this "public static bitmapTopAdjustTemp" field final(´»Åüÿÿÿÿ8àÄ“âí.
+R
+java:S1481¯"/Remove this unused "tempCanvas" local variable.(î‡Äûÿÿÿÿ8àÄ“âí.
+?
+java:S16592""Declare "sans" on a separate line.(Çáâê8àÄ“âí.
+M
+java:S1481"0Remove this unused "bitmapRatio" local variable.(Ü¤¶8àÄ“âí.
+^	java:S125ø"<This block of commented-out lines of code should be removed.(ŒøŞØúÿÿÿÿ8àÄ“âí.
+_
+java:S2184¿"ACast one of the operands of this addition operation to a "float".(»˜Äï8àÄ“âí.
+^	java:S125‡"<This block of commented-out lines of code should be removed.(Ú†³öşÿÿÿÿ8àÄ“âí.
+Z	java:S106P"9Replace this use of System.out or System.err by a logger.(Ã­êıÿÿÿÿ8àÄ“âí.
+O
+java:S1444/"2Make this "public static publicBitmap" field final(Ê¤Ò8àÄ“âí.
+~
+java:S11046"\Make bitmapLeftAdjust a static final constant or non-public and provide accessors if needed.(ş®½²ùÿÿÿÿ8àÄ“âí.
+M
+java:S1444/"0Make this "public static fullBitmap" field final(Ê¤Ò8àÄ“âí.
+Y	java:S125“"<This block of commented-out lines of code should be removed.(ñ¶ª8àÄ“âí.
+]	java:S125W"<This block of commented-out lines of code should be removed.(¤àí³ùÿÿÿÿ8àÄ“âí.
+Y	java:S125·"<This block of commented-out lines of code should be removed.(¦éà•8àÄ“âí.
+^	java:S125£"<This block of commented-out lines of code should be removed.(Ú†³öşÿÿÿÿ8àÄ“âí.
+v	java:S1160"ZRename this field "POINTS_DISTANCE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ó€ò¦8àÄ“âí.
+S
+java:S1874‡"0Remove this use of "getColor"; it is deprecated.(ïëÇÿÿÿÿÿ8àÄ“âí.
+X	java:S125"<This block of commented-out lines of code should be removed.(‡ŠÑU8àÄ“âí.
+^	java:S125³"<This block of commented-out lines of code should be removed.(ß¶şşúÿÿÿÿ8àÄ“âí.
+E
+java:S1659/"(Declare "fullBitmap" on a separate line.(Ê¤Ò8àÄ“âí.
+]	java:S125p"<This block of commented-out lines of code should be removed.(àòßëøÿÿÿÿ8àÄ“âí.
+
+java:S11049"_Make bitmapTopAdjustTemp a static final constant or non-public and provide accessors if needed.(´»Åüÿÿÿÿ8àÄ“âí.
+^	java:S125–"<This block of commented-out lines of code should be removed.(àòßëøÿÿÿÿ8àÄ“âí.
+^	java:S125ï"<This block of commented-out lines of code should be removed.(õË¼¼úÿÿÿÿ8àÄ“âí.
+^	java:S125ó"<This block of commented-out lines of code should be removed.(ŒøŞØúÿÿÿÿ8àÄ“âí.
+Y	java:S125„"<This block of commented-out lines of code should be removed.(ÜÓ¯ô8àÄ“âí.
+r	java:S117i"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(óÍù¡úÿÿÿÿ8àÄ“âí.
+X	java:S125¾"<This block of commented-out lines of code should be removed.(œå¥g8àÄ“âí.
+^	java:S125Ó"<This block of commented-out lines of code should be removed.(Â×Ëÿÿÿÿÿ8àÄ“âí.
+{	java:S1165"ZRename this field "identifier_data" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Å€¯ûÿÿÿÿ8àÄ“âí.
+Y	java:S125Æ"<This block of commented-out lines of code should be removed.(±¯¡í8àÄ“âí.
+^	java:S125æ"<This block of commented-out lines of code should be removed.(ª°ºùÿÿÿÿÿ8àÄ“âí.
+Y	java:S125ü"<This block of commented-out lines of code should be removed.(ô£œ®8àÄ“âí.
+F
+java:S1905·"(Remove this unnecessary cast to "float".(üéıˆ8àÄ“âí.
+s	java:S117î"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÿ¥«‰şÿÿÿÿ8àÄ“âí.
+N
+java:S1874t"1Remove this use of "getBitmap"; it is deprecated.(ÜÌÑä8àÄ“âí.
+F
+java:S16593")Declare "VIEW_HEIGHT" on a separate line.(×‹ûÄ8àÄ“âí.
+X	java:S125O"<This block of commented-out lines of code should be removed.(‚øóã8àÄ“âí.
+Y	java:S125ñ"<This block of commented-out lines of code should be removed.(âóó˜8àÄ“âí.
+n	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(­ÇÍ/
+K
+java:S1905¶"(Remove this unnecessary cast to "float".(ŒŠšåøÿÿÿÿ8àÄ“âí.
+^	java:S125ƒ"<This block of commented-out lines of code should be removed.(†‘¯Ôüÿÿÿÿ8àÄ“âí.
+Z	java:S106}"9Replace this use of System.out or System.err by a logger.(ÍÆòÿÿÿÿÿ8àÄ“âí.
+a
+java:S1854¯">Remove this useless assignment to local variable "tempCanvas".(î‡Äûÿÿÿÿ8àÄ“âí.
+I
+java:S1172Ş"+Remove this unused method parameter "view".(©Ò“¶8àÄ“âí.
+ˆ
+java:S1488Ò"eImmediately return this expression instead of assigning it to the temporary variable "croppedBitmap".(•Öÿÿÿÿÿ8àÄ“âí.
+o
+java:S1192o"RDefine a constant instead of duplicating this literal "EditImageActivity" 4 times.(®ı€•8àÄ“âí.
+d
+java:S2184Ä"ACast one of the operands of this addition operation to a "float".(‰‘°¬ÿÿÿÿÿ8àÄ“âí.
+`
+java:S2184Ù"BCast one of the operands of this addition operation to a "double".(²·¼Ì8àÄ“âí.

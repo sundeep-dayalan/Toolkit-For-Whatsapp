@@ -1,298 +1,315 @@
 
-w	java:S116["]Rename this field "searchResults_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨ÂÕÛıÿÿÿÿ
-W	java:S125Å"<This block of commented-out lines of code should be removed.(ç±Ãüÿÿÿÿÿ
-W
-java:S1117«
-"@Rename "btnAddFolder" which hides the field declared at line 92.(ÀÑÿµ
-T	java:S106İ"9Replace this use of System.out or System.err by a logger.(º—±‹üÿÿÿÿ
-T	java:S106¿"9Replace this use of System.out or System.err by a logger.(õØ÷äşÿÿÿÿ
 D
-java:S1604ğ"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-W	java:S125§"<This block of commented-out lines of code should be removed.(ûÉ¸İşÿÿÿÿ
-I
-java:S1444Y"3Make this "public static isShareInLoop" field final(ÁÖ²Æ
-o
-java:S1104Y"YMake isShareInLoop a static final constant or non-public and provide accessors if needed.(ÁÖ²Æ
-Q	java:S125:"<This block of commented-out lines of code should be removed.(™¢ˆ
-?
-java:S1604Ç	"(Make this anonymous inner class a lambda(şŒìÁ
+java:S1604Ó"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
 D
-java:S1604‚"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-N	java:S106‘"9Replace this use of System.out or System.err by a logger.(¡Úês
-?
-java:S1604Ó"(Make this anonymous inner class a lambda(Ë¦å
-f
-java:S1192ã"JDefine a constant instead of duplicating this literal "groupName" 5 times.(ó´µäÿÿÿÿÿ
-O	java:S106›"9Replace this use of System.out or System.err by a logger.(¸ıÙ
-I
-java:S1905Ó"-Remove this unnecessary cast to "JSONObject".(ø¸™©şÿÿÿÿ
-D
-java:S1604ƒ	"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ
-u
-java:S2293×"YReplace the type specification in this constructor call with the diamond operator ("<>").( ËÌßùÿÿÿÿ
-R	java:S125Î	"<This block of commented-out lines of code should be removed.(˜·æ
-C
-java:S1905Ò",Remove this unnecessary cast to "JSONArray".(Üßˆ­
-D
-java:S1604Ï"(Make this anonymous inner class a lambda(¶Íëäşÿÿÿÿ
-Q	java:S125Í"<This block of commented-out lines of code should be removed.(É°T
->
-java:S1604¡"(Make this anonymous inner class a lambda(µ¶é)
-W	java:S125"<This block of commented-out lines of code should be removed.(ãáªºúÿÿÿÿ
-W	java:S125ï"<This block of commented-out lines of code should be removed.(ç±Ãüÿÿÿÿÿ
-o
-java:S2293"YReplace the type specification in this constructor call with the diamond operator ("<>").(¾Æ¿é
-W	java:S125Ê"<This block of commented-out lines of code should be removed.(Îèôèøÿÿÿÿ
-D
-java:S1604û"(Make this anonymous inner class a lambda(ğƒñşÿÿÿÿ
-z	java:S116L"`Rename this field "searchFolder_Dropdown" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ªã·¢úÿÿÿÿ
-t	java:S116\"ZRename this field "permisions_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
-W	java:S125·
-"<This block of commented-out lines of code should be removed.(ô—’ƒıÿÿÿÿ
-G
-java:S1172ç"+Remove this unused method parameter "view".(Òê¤³şÿÿÿÿ
-Z
-java:S1155œ">Use isEmpty() to check whether the collection is empty or not.(ù„íôûÿÿÿÿ
-M
-java:S2696Ò"6Make the enclosing method "static" or remove this set.(Šé‰é
-R
-java:S2696œ"6Make the enclosing method "static" or remove this set.(´©Ü„üÿÿÿÿ
-j
-java:S1871¢"NThis branch's code block is the same as the block for the branch on line 1695.(Êû˜ºûÿÿÿÿ
-7
-java:S2129¢" Remove this "String" constructor(ÃË
-F
-java:S1066Ğ"/Merge this if statement with the enclosing one.(Œ¤²¹
-R	java:S125‹
-"<This block of commented-out lines of code should be removed.(˜·æ
-W	java:S125Î"<This block of commented-out lines of code should be removed.(Ó¨‡Ğùÿÿÿÿ
-R	java:S125"<This block of commented-out lines of code should be removed.(ˆúÿ¹
-W	java:S125â"<This block of commented-out lines of code should be removed.(â”ÔÒúÿÿÿÿ
-W	java:S125£
-"<This block of commented-out lines of code should be removed.(ç±Ãüÿÿÿÿÿ
-?
-java:S1659W"*Declare "customFont_M" on a separate line.(ï ­:
-˜
-java:S1186Ğ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
-W	java:S125£"<This block of commented-out lines of code should be removed.(ËôêŒüÿÿÿÿ
-R	java:S125"<This block of commented-out lines of code should be removed.(œ€Ñç
-W	java:S125ë"<This block of commented-out lines of code should be removed.(â”ÔÒúÿÿÿÿ
-d	java:S100ë
-"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õ•ãœ
-R	java:S125Í"<This block of commented-out lines of code should be removed.(±¨äë
-l	java:S117ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ßó¼§ûÿÿÿÿ
-G
-java:S1172Ó"+Remove this unused method parameter "view".(ôİ¼ëûÿÿÿÿ
-W
-java:S1117Î"@Rename "btnAddFolder" which hides the field declared at line 92.(ÀÑÿµ
-x	java:S116b"^Rename this field "addNewFolder_Btn_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ä…‘úÿÿÿÿ
-D
-java:S3398´"(Move this method into "PrepareListData".(“ŠÇÊıÿÿÿÿ
-<
-java:S1170F"!Make this final field static too.(Ôš¾îùÿÿÿÿ
-D
-java:S1604¹"(Make this anonymous inner class a lambda(ñ¾¤İùÿÿÿÿ
-_
-java:S1192Æ"HDefine a constant instead of duplicating this literal "contact" 4 times.(Œ¤²¹
-W	java:S125 "<This block of commented-out lines of code should be removed.(ŞãıĞÿÿÿÿÿ
-T	java:S106ç"9Replace this use of System.out or System.err by a logger.(‡ˆ…õşÿÿÿÿ
-W	java:S125¿"<This block of commented-out lines of code should be removed.(Îèôèøÿÿÿÿ
-p
-java:S2293ß"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ÿù…ñ
-?
-java:S1604¶"(Make this anonymous inner class a lambda(ã®Š¶
-D
-java:S1604Ä"(Make this anonymous inner class a lambda(ä§¢îøÿÿÿÿ
-W	java:S125™"<This block of commented-out lines of code should be removed.(°Ò‰šùÿÿÿÿ
-F
-java:S1066Æ"/Merge this if statement with the enclosing one.(Œ¤²¹
-D
-java:S1604©"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-
-java:S1186Ú"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
-D
-java:S1604Ï"(Make this anonymous inner class a lambda(¡ãëÌúÿÿÿÿ
->
-java:S1604‡"(Make this anonymous inner class a lambda(µ¶é)
-Y
-java:S1854Ù"=Remove this useless assignment to local variable "jsonArray".(ŒÖ•ñùÿÿÿÿ
-Q	java:S110<"<This class has 9 parents which is greater than 5 authorized.(¨óÙ¿
-W	java:S125õ"<This block of commented-out lines of code should be removed.(Îèôèøÿÿÿÿ
-W	java:S125é"<This block of commented-out lines of code should be removed.(¾€ëıÿÿÿÿ
-R	java:S125ˆ"<This block of commented-out lines of code should be removed.(Ú¨È°
-u	java:S116\"[Rename this field "quickAccess_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
-p	java:S116U"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Òœ¶şÿÿÿÿ
-D
-java:S1604Ç"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-?
-java:S1659W"*Declare "customFont_R" on a separate line.(ï ­:
-v	java:S116A"\Rename this field "FolderHeaderArray" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¸É“üÿÿÿÿ
-R	java:S125	"<This block of commented-out lines of code should be removed.(ƒÍşŒ
-W	java:S125î"<This block of commented-out lines of code should be removed.(éÕÈšıÿÿÿÿ
-K
-java:S3740à"/Provide the parametrized type for this generic.(–Ø¾‰ûÿÿÿÿ
->
-java:S1604×
-"(Make this anonymous inner class a lambda(µ¶é)
-¤
-java:S1186Õ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(šëÜµøÿÿÿÿ8ªûé à.
-T	java:S106²"9Replace this use of System.out or System.err by a logger.(‡“é§øÿÿÿÿ
-u
-java:S2293¾"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ê¨¡úÿÿÿÿ
-u	java:S116\"[Rename this field "quickAccess_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
-p
-java:S2293Ô"YReplace the type specification in this constructor call with the diamond operator ("<>").(¡á¨°
-W
-java:S1117Â	"@Rename "btnAddFolder" which hides the field declared at line 92.(ÀÑÿµ
-R	java:S125ˆ"<This block of commented-out lines of code should be removed.(«¤ƒ«
-W	java:S125"<This block of commented-out lines of code should be removed.(¾­æšüÿÿÿÿ
-R	java:S125‚	"<This block of commented-out lines of code should be removed.(ƒÍşŒ
-Q
-java:S1141¥"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-W
-java:S1117ô"@Rename "btnAddFolder" which hides the field declared at line 92.(ÀÑÿµ
-G
-java:S1659\",Declare "autoStart_desc" on a separate line.(ÈÅÏòûÿÿÿÿ
-W	java:S125Š	"<This block of commented-out lines of code should be removed.(¤ÎÔşÿÿÿÿ
-R	java:S125¤	"<This block of commented-out lines of code should be removed.(óÈƒÎ
-z	java:S116B"`Rename this field "TempFolderHeaderArray" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³‹Ø¯øÿÿÿÿ
-W	java:S125©"<This block of commented-out lines of code should be removed.(¼º¯İÿÿÿÿÿ
-T	java:S106İ"9Replace this use of System.out or System.err by a logger.(¶ÖÙ¶úÿÿÿÿ
-D
-java:S1604œ"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-u
-java:S2293Ì"YReplace the type specification in this constructor call with the diamond operator ("<>").(æãˆıÿÿÿÿ
-^
-java:S1192½"HDefine a constant instead of duplicating this literal "image/*" 3 times.(¬w
-D
-java:S1604î"(Make this anonymous inner class a lambda(÷×öúÿÿÿÿ
-M
-java:S2696È"6Make the enclosing method "static" or remove this set.(±»‡
-W	java:S125·	"<This block of commented-out lines of code should be removed.(ç±Ãüÿÿÿÿÿ
-†
-java:S1319ï"oThe type of the "list" object should be an interface such as "List" rather than the implementation "ArrayList".(“õØ¬
-W	java:S125ğ"<This block of commented-out lines of code should be removed.(’ÇÚüÿÿÿÿ
-O
-java:S1854Å"8Remove this useless assignment to local variable "info".(´¶
-R	java:S125¾"<This block of commented-out lines of code should be removed.(Ú±ıµ
-T	java:S106"9Replace this use of System.out or System.err by a logger.(¾ÙÔ¿úÿÿÿÿ
-R	java:S125°"<This block of commented-out lines of code should be removed.(Œ‘÷ï
-I
-java:S1659\".Declare "quickAccess_desc" on a separate line.(ÈÅÏòûÿÿÿÿ
-?
-java:S1604°
-"(Make this anonymous inner class a lambda(Ë¦å
-?
-java:S1604Ø"(Make this anonymous inner class a lambda(çùÜì
-Q	java:S125O"<This block of commented-out lines of code should be removed.(¦•ß
-g	java:S116W"SRename this field "gothic_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ï ­:
-D
-java:S1604À"(Make this anonymous inner class a lambda(ÎÍúÿÿÿÿÿ
-T	java:S106·"9Replace this use of System.out or System.err by a logger.(¾ÙÔ¿úÿÿÿÿ
-Q
-java:S2479…":Remove the non-escaped \u200C character from this literal.(Ÿä“¯
-g	java:S117™	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(á¾¬
-o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
-n
-java:S3776´"RRefactor this method to reduce its Cognitive Complexity from 62 to the 15 allowed.(“ŠÇÊıÿÿÿÿ
-i
-java:S1192ä"MDefine a constant instead of duplicating this literal "groupAddress" 4 times.(¿–åõúÿÿÿÿ
-Q
-java:S1141İ"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-R	java:S125«"<This block of commented-out lines of code should be removed.(êœÇĞ
-W	java:S125×"<This block of commented-out lines of code should be removed.(Ø¬í§ùÿÿÿÿ
-R	java:S125î"<This block of commented-out lines of code should be removed.(¢…à
-
-java:S1186¸"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ¢®Êøÿÿÿÿ
-@
-java:S1481Å")Remove this unused "info" local variable.(´¶
-?
-java:S3398Ê"(Move this method into "PrepareListData".(·£³•
-W	java:S125œ"<This block of commented-out lines of code should be removed.(æİĞ™ÿÿÿÿÿ
-W	java:S125ö"<This block of commented-out lines of code should be removed.(¾€ëıÿÿÿÿ
-Z
-java:S1155š">Use isEmpty() to check whether the collection is empty or not.(¤±˜Ëşÿÿÿÿ
-W	java:S125ò
-"<This block of commented-out lines of code should be removed.(¾€ëıÿÿÿÿ
-I
-java:S1444n"4Make this "public static isSettingsMode" field final(å‚Ô`
-W	java:S125½"<This block of commented-out lines of code should be removed.(ä¨–øÿÿÿÿ
-W	java:S125ã"<This block of commented-out lines of code should be removed.(§ØÁ¿ûÿÿÿÿ
-i
-java:S1192Ÿ"MDefine a constant instead of duplicating this literal "com.whatsapp" 5 times.(ªáÊüÿÿÿÿ
-R	java:S125Ÿ"<This block of commented-out lines of code should be removed.(²è‚Ü
-R	java:S125Â"<This block of commented-out lines of code should be removed.(§¹˜ƒ
-N
-java:S1659\"3Declare "allowAutostart_Btn_TV" on a separate line.(ÈÅÏòûÿÿÿÿ
-W	java:S125Å"<This block of commented-out lines of code should be removed.(ÎØÿ®ÿÿÿÿÿ
-?
-java:S1604ø"(Make this anonymous inner class a lambda(şŒìÁ
-z	java:S116\"`Rename this field "allowAutostart_Btn_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
-V	java:S125d"<This block of commented-out lines of code should be removed.(¤Òğ¹ıÿÿÿÿ
-W	java:S125°"<This block of commented-out lines of code should be removed.(Â±õˆûÿÿÿÿ
-R	java:S125¡"<This block of commented-out lines of code should be removed.(­îäì
-W	java:S125•"<This block of commented-out lines of code should be removed.(ü½’·úÿÿÿÿ
-s	java:S116\"YRename this field "autoStart_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
-W	java:S125Ú"<This block of commented-out lines of code should be removed.(ÏÅş²ÿÿÿÿÿ
-O	java:S106Ø"9Replace this use of System.out or System.err by a logger.(†µÀÎ
-K
-java:S1659["0Declare "searchResults_desc" on a separate line.(¨ÂÕÛıÿÿÿÿ
-o	java:S116h"ZRename this field "superShare_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨õù¿
-R	java:S125µ"<This block of commented-out lines of code should be removed.(÷úİÈ
-O	java:S106¾"9Replace this use of System.out or System.err by a logger.(ğ±÷²
-z	java:S116G"`Rename this field "GLOBAL_SHARE_WHATSAPP" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¸…ˆÿÿÿÿÿ
-R	java:S125¸"<This block of commented-out lines of code should be removed.(ïûşÅ
-W	java:S125ö"<This block of commented-out lines of code should be removed.(â”ÔÒúÿÿÿÿ
-W	java:S125”"<This block of commented-out lines of code should be removed.(ü£Ğšşÿÿÿÿ
-h	java:S116l"SRename this field "share_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÍÒ
-D
-java:S1604€"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-B
-java:S1172Ù"+Remove this unused method parameter "view".(©Ò“¶
-<
-java:S1170G"!Make this final field static too.(‹¸…ˆÿÿÿÿÿ
-O	java:S106˜"9Replace this use of System.out or System.err by a logger.(¤¬ë
-W	java:S125€"<This block of commented-out lines of code should be removed.(â”ÔÒúÿÿÿÿ
-	java:S116F"eRename this field "REQUEST_CODE_PICK_WHATSAPP" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ôš¾îùÿÿÿÿ
-I
-java:S1659\".Declare "quickAccess_head" on a separate line.(ÈÅÏòûÿÿÿÿ
-O	java:S106ƒ"9Replace this use of System.out or System.err by a logger.(ºà¾
-W	java:S125é"<This block of commented-out lines of code should be removed.(¢¸—“úÿÿÿÿ
-?
-java:S1185 "(Remove this method to simply inherit it.(åš«
+java:S1604–"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+W	java:S125™"<This block of commented-out lines of code should be removed.(ÏÅş²ÿÿÿÿÿ
 J
-java:S3740L"/Provide the parametrized type for this generic.(ªã·¢úÿÿÿÿ
-R	java:S125É"<This block of commented-out lines of code should be removed.(ãàø±
-‹
-java:S1319Ñ"oThe type of the "list" object should be an interface such as "List" rather than the implementation "ArrayList".(öê ışÿÿÿÿ
-E
-java:S1659\"*Declare "btnAddFolder" on a separate line.(ÈÅÏòûÿÿÿÿ
-i	java:S100à"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–Ø¾‰ûÿÿÿÿ
-E
-java:S1659\"*Declare "searchResult" on a separate line.(ÈÅÏòûÿÿÿÿ
-Q	java:S125}"<This block of commented-out lines of code should be removed.(Ã©Ï
-W	java:S125"<This block of commented-out lines of code should be removed.(ËªÆúÿÿÿÿ
-<
-java:S2129¡" Remove this "String" constructor(îÉûÿÿÿÿ
-u
-java:S2293Ë"YReplace the type specification in this constructor call with the diamond operator ("<>").(ç„«Ïûÿÿÿÿ
-R	java:S125	"<This block of commented-out lines of code should be removed.(íóŞ
-R	java:S125"<This block of commented-out lines of code should be removed.(½ş‹Ü
-Q
-java:S1141Ü"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+java:S1444†"4Make this "public static isSettingsMode" field final(å‚Ô`
+W	java:S125¨"<This block of commented-out lines of code should be removed.(¢¸—“úÿÿÿÿ
+W	java:S125È"<This block of commented-out lines of code should be removed.(ËôêŒüÿÿÿÿ
+?
+java:S1659o"*Declare "customFont_M" on a separate line.(ï ­:
 D
-java:S1604	"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ
-W	java:S125„"<This block of commented-out lines of code should be removed.(éÕÈšıÿÿÿÿ
-R	java:S125–"<This block of commented-out lines of code should be removed.(€œçá
-W	java:S125’"<This block of commented-out lines of code should be removed.(ÎğÄ»úÿÿÿÿ
-R
-java:S2696"6Make the enclosing method "static" or remove this set.(Ï—Ö´ıÿÿÿÿ
-k	java:S116W"WRename this field "customFont_R" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ï ­:
-T	java:S106ü"9Replace this use of System.out or System.err by a logger.(‰ÇÍ ıÿÿÿÿ
+java:S1604í"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+Z
+java:S1659s"8Declare "floating_window_permission" on a separate line.(ãôÆ¥øÿÿÿÿ8€™È©î.
+l	java:S117·	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ßó¼§ûÿÿÿÿ
+D
+java:S1604“"(Make this anonymous inner class a lambda(÷×öúÿÿÿÿ
+C
+java:S1905‹	",Remove this unnecessary cast to "JSONArray".(Üßˆ­
+u
+java:S2293ı"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ê¨¡úÿÿÿÿ
+I
+java:S1905Œ	"-Remove this unnecessary cast to "JSONObject".(ø¸™©şÿÿÿÿ
+I
+java:S1444q"3Make this "public static isShareInLoop" field final(ÁÖ²Æ
+I
+java:S1659t".Declare "quickAccess_head" on a separate line.(ÈÅÏòûÿÿÿÿ
+7
+java:S2129Ç" Remove this "String" constructor(ÃË
+W	java:S125ğ	"<This block of commented-out lines of code should be removed.(ç±Ãüÿÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
 >
-java:S1604ì	"(Make this anonymous inner class a lambda(µ¶é)
-k	java:S116W"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ï ­:
-W	java:S125À"<This block of commented-out lines of code should be removed.(„²À—ûÿÿÿÿ
+java:S1604İ"(Make this anonymous inner class a lambda(µ¶é)
+R	java:S125»	"<This block of commented-out lines of code should be removed.(ƒÍşŒ
+W	java:S125º"<This block of commented-out lines of code should be removed.(ü½’·úÿÿÿÿ
+u
+java:S2293…	"YReplace the type specification in this constructor call with the diamond operator ("<>").(æãˆıÿÿÿÿ
+W	java:S125ş"<This block of commented-out lines of code should be removed.(ç±Ãüÿÿÿÿÿ
+X
+java:S1117ä
+"ARename "btnAddFolder" which hides the field declared at line 116.(ÀÑÿµ
+W	java:S125Ü
+"<This block of commented-out lines of code should be removed.(ç±Ãüÿÿÿÿÿ
+W	java:S125›"<This block of commented-out lines of code should be removed.(â”ÔÒúÿÿÿÿ
+W	java:S125Á"<This block of commented-out lines of code should be removed.(æİĞ™ÿÿÿÿÿ
+g	java:S117Ò	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(á¾¬
+Q
+java:S1141Ê"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+T	java:S106¡"9Replace this use of System.out or System.err by a logger.(‰ÇÍ ıÿÿÿÿ
+K
+java:S3740Ÿ"/Provide the parametrized type for this generic.(–Ø¾‰ûÿÿÿÿ
+O
+java:S1602¹",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ8€™È©î.
+G
+java:S1659t",Declare "autoStart_desc" on a separate line.(ÈÅÏòûÿÿÿÿ
+X
+java:S1117‡"ARename "btnAddFolder" which hides the field declared at line 116.(ÀÑÿµ
+D
+java:S3398Ù"(Move this method into "PrepareListData".(“ŠÇÊıÿÿÿÿ
+O	java:S106À"9Replace this use of System.out or System.err by a logger.(¸ıÙ
+Q	java:S125ò"<This block of commented-out lines of code should be removed.(É°T
+M
+java:S2696í"6Make the enclosing method "static" or remove this set.(±»‡
+i	java:S100Ÿ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–Ø¾‰ûÿÿÿÿ
+W	java:S125•"<This block of commented-out lines of code should be removed.(’ÇÚüÿÿÿÿ
+[	java:S106ë"9Replace this use of System.out or System.err by a logger.(Ÿ™ŞŠûÿÿÿÿ8€™È©î.
+W	java:S125‡"<This block of commented-out lines of code should be removed.(â”ÔÒúÿÿÿÿ
+p
+java:S1104†"ZMake isSettingsMode a static final constant or non-public and provide accessors if needed.(å‚Ô`
+W	java:S125‰"<This block of commented-out lines of code should be removed.(§ØÁ¿ûÿÿÿÿ
+R	java:S125Ç	"<This block of commented-out lines of code should be removed.(íóŞ
+†
+java:S1319®"oThe type of the "list" object should be an interface such as "List" rather than the implementation "ArrayList".(“õØ¬
+Y	java:S125Ğ"<This block of commented-out lines of code should be removed.(êœÇĞ8€™È©î.
+N	java:S106¶"9Replace this use of System.out or System.err by a logger.(¡Úês
+W	java:S125ì"<This block of commented-out lines of code should be removed.(Ó¨‡Ğùÿÿÿÿ
+D
+java:S1604é"(Make this anonymous inner class a lambda(ä§¢îøÿÿÿÿ
+R	java:S125¿"<This block of commented-out lines of code should be removed.(«¤ƒ«
+R	java:S125İ	"<This block of commented-out lines of code should be removed.(óÈƒÎ
+p
+java:S2293œ"YReplace the type specification in this constructor call with the diamond operator ("<>").(¾Æ¿é
+N
+java:S1659t"3Declare "allowAutostart_Btn_TV" on a separate line.(ÈÅÏòûÿÿÿÿ
+Q
+java:S2479Ä":Remove the non-escaped \u200C character from this literal.(Ÿä“¯
+R	java:S125²"<This block of commented-out lines of code should be removed.(½ş‹Ü
+>
+java:S1604À"(Make this anonymous inner class a lambda(µ¶é)
+W	java:S125¹"<This block of commented-out lines of code should be removed.(ü£Ğšşÿÿÿÿ
+D
+java:S1604ô"(Make this anonymous inner class a lambda(¶Íëäşÿÿÿÿ
+‹
+java:S1319"oThe type of the "list" object should be an interface such as "List" rather than the implementation "ArrayList".(öê ışÿÿÿÿ
+˜
+java:S1186ö"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
+	java:S116I"eRename this field "REQUEST_CODE_PICK_WHATSAPP" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ôš¾îùÿÿÿÿ
+Y
+java:S1854ş"=Remove this useless assignment to local variable "jsonArray".(ŒÖ•ñùÿÿÿÿ
+W	java:S125š"<This block of commented-out lines of code should be removed.(Îèôèøÿÿÿÿ
+D
+java:S1604Î"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+C
+java:S1170J"!Make this final field static too.(‹¸…ˆÿÿÿÿÿ8€™È©î.
+W	java:S125¾"<This block of commented-out lines of code should be removed.(ŞãıĞÿÿÿÿÿ
+p	java:S116m"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Òœ¶şÿÿÿÿ
+z	java:S116J"`Rename this field "GLOBAL_SHARE_WHATSAPP" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¸…ˆÿÿÿÿÿ
+?
+java:S3398ƒ	"(Move this method into "PrepareListData".(·£³•
+~	java:S116s"]Rename this field "searchResults_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ãôÆ¥øÿÿÿÿ8€™È©î.
+D
+java:S1604§"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+W	java:S125Î"<This block of commented-out lines of code should be removed.(¼º¯İÿÿÿÿÿ
+F
+java:S1066‹"/Merge this if statement with the enclosing one.(Œ¤²¹
+R
+java:S2696Ã"6Make the enclosing method "static" or remove this set.(Ï—Ö´ıÿÿÿÿ
+W	java:S125Ã	"<This block of commented-out lines of code should be removed.(¤ÎÔşÿÿÿÿ
+g	java:S116o"SRename this field "gothic_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ï ­:
+J
+java:S3740O"/Provide the parametrized type for this generic.(ªã·¢úÿÿÿÿ
+[	java:S106ö"9Replace this use of System.out or System.err by a logger.(”¼ßßùÿÿÿÿ8€™È©î.
+Z
+java:S1155Õ">Use isEmpty() to check whether the collection is empty or not.(ù„íôûÿÿÿÿ
+>
+java:S1604¥
+"(Make this anonymous inner class a lambda(µ¶é)
+Q	java:S125g"<This block of commented-out lines of code should be removed.(¦•ß
+x	java:S116z"^Rename this field "addNewFolder_Btn_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ä…‘úÿÿÿÿ
+j
+java:S1871á"NThis branch's code block is the same as the block for the branch on line 1758.(Êû˜ºûÿÿÿÿ
+D
+java:S1604¦"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+T	java:S106ş"9Replace this use of System.out or System.err by a logger.(õØ÷äşÿÿÿÿ
+R	java:S125Æ"<This block of commented-out lines of code should be removed.(­îäì
+p	java:S116€"ZRename this field "superShare_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨õù¿
+W	java:S125Ì"<This block of commented-out lines of code should be removed.(ãáªºúÿÿÿÿ
+E
+java:S1659t"*Declare "btnAddFolder" on a separate line.(ÈÅÏòûÿÿÿÿ
+G
+java:S1172ñ"+Remove this unused method parameter "view".(ôİ¼ëûÿÿÿÿ
+i	java:S116„"SRename this field "share_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÍÒ
+O	java:S106ı"9Replace this use of System.out or System.err by a logger.(ğ±÷²
+n
+java:S3776Ù"RRefactor this method to reduce its Cognitive Complexity from 62 to the 15 allowed.(“ŠÇÊıÿÿÿÿ
+^	java:S125ï"<This block of commented-out lines of code should be removed.(Îèôèøÿÿÿÿ8€™È©î.
+¤
+java:S1186û"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(šëÜµøÿÿÿÿ8ªûé à.
+d	java:S100¤"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õ•ãœ
+G
+java:S1172¦"+Remove this unused method parameter "view".(Òê¤³şÿÿÿÿ
+v	java:S116D"\Rename this field "FolderHeaderArray" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¸É“üÿÿÿÿ
+u	java:S116t"[Rename this field "quickAccess_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
+p
+java:S2293ù"YReplace the type specification in this constructor call with the diamond operator ("<>").(¡á¨°
+<
+java:S1170I"!Make this final field static too.(Ôš¾îùÿÿÿÿ
+z	java:S116O"`Rename this field "searchFolder_Dropdown" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ªã·¢úÿÿÿÿ
+?
+java:S1604ı"(Make this anonymous inner class a lambda(çùÜì
+T	java:S106˜"9Replace this use of System.out or System.err by a logger.(¶ÖÙ¶úÿÿÿÿ
+
+java:S1186€"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
+
+java:S1186ñ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ¢®Êøÿÿÿÿ
+R	java:S125Ä
+"<This block of commented-out lines of code should be removed.(˜·æ
+W	java:S125ğ
+"<This block of commented-out lines of code should be removed.(ô—’ƒıÿÿÿÿ
+R	java:S125Ö	"<This block of commented-out lines of code should be removed.(ƒÍşŒ
+Q
+java:S1141•	"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+R
+java:S2696Á"6Make the enclosing method "static" or remove this set.(´©Ü„üÿÿÿÿ
+W	java:S125¯"<This block of commented-out lines of code should be removed.(¾€ëıÿÿÿÿ
+T	java:S106×"9Replace this use of System.out or System.err by a logger.(‡“é§øÿÿÿÿ
+R	java:S125İ"<This block of commented-out lines of code should be removed.(ïûşÅ
+t	java:S116t"ZRename this field "permisions_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
+R	java:S125é"<This block of commented-out lines of code should be removed.(Œ‘÷ï
+^
+java:S1192â"HDefine a constant instead of duplicating this literal "image/*" 3 times.(¬w
+R	java:S125Œ"<This block of commented-out lines of code should be removed.(±¨äë
+Q	java:S110?"<This class has 9 parents which is greater than 5 authorized.(¨óÙ¿
+>
+java:S1604"(Make this anonymous inner class a lambda(µ¶é)
+N
+java:S1602`",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ8€™È©î.
+R	java:S125´"<This block of commented-out lines of code should be removed.(ˆúÿ¹
+D
+java:S1604Ş"(Make this anonymous inner class a lambda(ñ¾¤İùÿÿÿÿ
+†	java:S116s"eRename this field "floating_window_permission" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ãôÆ¥øÿÿÿÿ8€™È©î.
+R	java:S125‡
+"<This block of commented-out lines of code should be removed.(˜·æ
+W	java:S125å"<This block of commented-out lines of code should be removed.(„²À—ûÿÿÿÿ
+z	java:S116t"`Rename this field "allowAutostart_Btn_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
+O
+java:S1602²",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ8€™È©î.
+B
+java:S1172˜"+Remove this unused method parameter "view".(©Ò“¶
+D
+java:S1604ô"(Make this anonymous inner class a lambda(¡ãëÌúÿÿÿÿ
+D
+java:S1604 "(Make this anonymous inner class a lambda(ğƒñşÿÿÿÿ
+R	java:S125´"<This block of commented-out lines of code should be removed.(€œçá
+R	java:S125ç"<This block of commented-out lines of code should be removed.(§¹˜ƒ
+W	java:S125ª"<This block of commented-out lines of code should be removed.(ç±Ãüÿÿÿÿÿ
+V	java:S125|"<This block of commented-out lines of code should be removed.(¤Òğ¹ıÿÿÿÿ
+R	java:S125Ú"<This block of commented-out lines of code should be removed.(÷úİÈ
+F
+java:S1066"/Merge this if statement with the enclosing one.(Œ¤²¹
+N
+java:S1172õ"+Remove this unused method parameter "view".(èÿ³ûÿÿÿÿ8€™È©î.
+R	java:S125­"<This block of commented-out lines of code should be removed.(Ú¨È°
+Z
+java:S1155¿">Use isEmpty() to check whether the collection is empty or not.(¤±˜Ëşÿÿÿÿ
 o
-java:S1104n"ZMake isSettingsMode a static final constant or non-public and provide accessors if needed.(å‚Ô`
-Y	java:S125Ì"<This block of commented-out lines of code should be removed.(š³Ç÷8äÕ§¡à.
+java:S1104q"YMake isShareInLoop a static final constant or non-public and provide accessors if needed.(ÁÖ²Æ
+R	java:S125”"<This block of commented-out lines of code should be removed.(¢…à
+R	java:S125Ü"<This block of commented-out lines of code should be removed.(Ú±ıµ
+D
+java:S1604¼	"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ
+Y	java:S125ò"<This block of commented-out lines of code should be removed.(š³Ç÷8äÕ§¡à.
+u
+java:S2293	"YReplace the type specification in this constructor call with the diamond operator ("<>").( ËÌßùÿÿÿÿ
+N
+java:S1602Y",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ8€™È©î.
+W	java:S125"<This block of commented-out lines of code should be removed.(â”ÔÒúÿÿÿÿ
+Q	java:S125="<This block of commented-out lines of code should be removed.(™¢ˆ
+R	java:S125Â"<This block of commented-out lines of code should be removed.(œ€Ñç
+O	java:S106½"9Replace this use of System.out or System.err by a logger.(¤¬ë
+[	java:S106÷"9Replace this use of System.out or System.err by a logger.(£œ°Îşÿÿÿÿ8€™È©î.
+R
+java:S1659s"0Declare "searchResults_desc" on a separate line.(ãôÆ¥øÿÿÿÿ8€™È©î.
+s	java:S116t"YRename this field "autoStart_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
+i
+java:S1192‰"MDefine a constant instead of duplicating this literal "groupAddress" 4 times.(¿–åõúÿÿÿÿ
+u
+java:S2293„	"YReplace the type specification in this constructor call with the diamond operator ("<>").(ç„«Ïûÿÿÿÿ
+R	java:S125ˆ"<This block of commented-out lines of code should be removed.(ãàø±
+X
+java:S1117û	"ARename "btnAddFolder" which hides the field declared at line 116.(ÀÑÿµ
+T	java:S106ö"9Replace this use of System.out or System.err by a logger.(¾ÙÔ¿úÿÿÿÿ
+f
+java:S1192œ"JDefine a constant instead of duplicating this literal "groupName" 5 times.(ó´µäÿÿÿÿÿ
+D
+java:S1604å"(Make this anonymous inner class a lambda(ÎÍúÿÿÿÿÿ
+[	java:S106ê"9Replace this use of System.out or System.err by a logger.(·î”Øûÿÿÿÿ8€™È©î.
+W	java:S125®"<This block of commented-out lines of code should be removed.(ËªÆúÿÿÿÿ
+Q
+java:S1141‚"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+R	java:S125š"<This block of commented-out lines of code should be removed.(Ã©Ï
+W	java:S125“"<This block of commented-out lines of code should be removed.(éÕÈšıÿÿÿÿ
+W	java:S125«"<This block of commented-out lines of code should be removed.(¾€ëıÿÿÿÿ
+k	java:S116o"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ï ­:
+?
+java:S1659o"*Declare "customFont_R" on a separate line.(ï ­:
+W	java:S125ü"<This block of commented-out lines of code should be removed.(Ø¬í§ùÿÿÿÿ
+@
+java:S1481„")Remove this unused "info" local variable.(´¶
+W	java:S125ä"<This block of commented-out lines of code should be removed.(Îèôèøÿÿÿÿ
+u	java:S116t"[Rename this field "quickAccess_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÅÏòûÿÿÿÿ
+?
+java:S1185Å"(Remove this method to simply inherit it.(åš«
+k	java:S116o"WRename this field "customFont_R" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ï ­:
+O	java:S106¨"9Replace this use of System.out or System.err by a logger.(ºà¾
+W	java:S125ì"<This block of commented-out lines of code should be removed.(Â±õˆûÿÿÿÿ
+_
+java:S1192"HDefine a constant instead of duplicating this literal "contact" 4 times.(Œ¤²¹
+p
+java:S2293˜"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ÿù…ñ
+I
+java:S1659t".Declare "quickAccess_desc" on a separate line.(ÈÅÏòûÿÿÿÿ
+W	java:S125·"<This block of commented-out lines of code should be removed.(ÎğÄ»úÿÿÿÿ
+?
+java:S1604Û"(Make this anonymous inner class a lambda(ã®Š¶
+W	java:S125ü"<This block of commented-out lines of code should be removed.(ä¨–øÿÿÿÿ
+i
+java:S1192Ä"MDefine a constant instead of duplicating this literal "com.whatsapp" 5 times.(ªáÊüÿÿÿÿ
+E
+java:S1659t"*Declare "searchResult" on a separate line.(ÈÅÏòûÿÿÿÿ
+W	java:S125Ğ"<This block of commented-out lines of code should be removed.(°Ò‰šùÿÿÿÿ
+D
+java:S1604×	"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ
+?
+java:S1604Œ"(Make this anonymous inner class a lambda(Ë¦å
+<
+java:S2129Æ" Remove this "String" constructor(îÉûÿÿÿÿ
+W	java:S125©"<This block of commented-out lines of code should be removed.(éÕÈšıÿÿÿÿ
+W	java:S125Ç"<This block of commented-out lines of code should be removed.(¾­æšüÿÿÿÿ
+M
+java:S2696÷"6Make the enclosing method "static" or remove this set.(Šé‰é
+W	java:S125ê"<This block of commented-out lines of code should be removed.(ÎØÿ®ÿÿÿÿÿ
+?
+java:S1604´"(Make this anonymous inner class a lambda(şŒìÁ
+T	java:S106Œ"9Replace this use of System.out or System.err by a logger.(‡ˆ…õşÿÿÿÿ
+X
+java:S1117°"ARename "btnAddFolder" which hides the field declared at line 116.(ÀÑÿµ
+T	java:S106‚"9Replace this use of System.out or System.err by a logger.(º—±‹üÿÿÿÿ
+W	java:S125Ì"<This block of commented-out lines of code should be removed.(ûÉ¸İşÿÿÿÿ
+W	java:S125¥"<This block of commented-out lines of code should be removed.(â”ÔÒúÿÿÿÿ
+z	java:S116E"`Rename this field "TempFolderHeaderArray" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³‹Ø¯øÿÿÿÿ
+T	java:S106²"9Replace this use of System.out or System.err by a logger.(¾ÙÔ¿úÿÿÿÿ
+R	java:S125Ú"<This block of commented-out lines of code should be removed.(²è‚Ü
+W	java:S125"<This block of commented-out lines of code should be removed.(¾€ëıÿÿÿÿ
+?
+java:S1604é
+"(Make this anonymous inner class a lambda(Ë¦å
+O	java:S106“"9Replace this use of System.out or System.err by a logger.(†µÀÎ
+O
+java:S1854„"8Remove this useless assignment to local variable "info".(´¶
+?
+java:S1604€
+"(Make this anonymous inner class a lambda(şŒìÁ

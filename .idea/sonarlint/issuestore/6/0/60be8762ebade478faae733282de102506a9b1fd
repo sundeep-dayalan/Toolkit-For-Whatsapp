@@ -1,0 +1,78 @@
+
+f
+java:S2095®"OUse try-with-resources or close this "DefaultHttpClient" in a "finally" clause.(Ëóƒå
+`
+java:S1192©"IDefine a constant instead of duplicating this literal "username" 3 times.(“»ı»
+V	java:S110/"<This class has 9 parents which is greater than 5 authorized.(û˛ä˝ˇˇˇˇ
+Q
+java:S1141Ë"5Extract this nested try block into a separate method.(°ª¢¸˘ˇˇˇˇ
+l	java:S117 "QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ˆˆß©ˇˇˇˇˇ
+l	java:S117ˆ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„˙Úà˘ˇˇˇˇ
+l	java:S117˜"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(úœ˛‡˙ˇˇˇˇ
+g	java:S117¡"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Åçã¨
+g	java:S117¡"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Åçã¨
+g	java:S117¡"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Åçã¨
+g	java:S117¡"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Åçã¨
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(∑êïÁ˙ˇˇˇˇ
+F
+java:S5411í"*Use the primitive boolean expression here.(Ì≠Í›˝ˇˇˇˇ
+l	java:S1167"WRename this field "redirect_url" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(“†˜‹
+Q	java:S125+"<This block of commented-out lines of code should be removed.(Á√’Ú
+P	java:S125-"<This block of commented-out lines of code should be removed.(ì†É0
+Q	java:S1253"<This block of commented-out lines of code should be removed.(…ˆØ
+V	java:S125>"<This block of commented-out lines of code should be removed.(Á∂∏ç˛ˇˇˇˇ
+Q	java:S125B"<This block of commented-out lines of code should be removed.(à§”Ú
+V	java:S125R"<This block of commented-out lines of code should be removed.(®ŒÄ ˛ˇˇˇˇ
+e
+java:S1874^"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(µ€Œ∞¸ˇˇˇˇ
+U
+java:S1161^":Add the "@Override" annotation above this method signature(µ€Œ∞¸ˇˇˇˇ
+V	java:S125c"<This block of commented-out lines of code should be removed.(á˝ç¡¸ˇˇˇˇ
+V	java:S125y"<This block of commented-out lines of code should be removed.(ÚÓïÌ¸ˇˇˇˇ
+R	java:S125Å"<This block of commented-out lines of code should be removed.(–£«ª
+W	java:S125É"<This block of commented-out lines of code should be removed.(Ô∑»Â˛ˇˇˇˇ
+Q	java:S125ì"<This block of commented-out lines of code should be removed.(íû«
+W	java:S125ù"<This block of commented-out lines of code should be removed.(Åô”‰ˇˇˇˇˇ
+R	java:S125†"<This block of commented-out lines of code should be removed.(¥≈¡Í
+W	java:S125¨"<This block of commented-out lines of code should be removed.(êèÉ‡˚ˇˇˇˇ
+R	java:S125≈"<This block of commented-out lines of code should be removed.(–£«ª
+N	java:S106…"9Replace this use of System.out or System.err by a logger.(ÿŒßq
+N	java:S106À"9Replace this use of System.out or System.err by a logger.(úÍçh
+T	java:S106Õ"9Replace this use of System.out or System.err by a logger.(±®æÜ˘ˇˇˇˇ
+O	java:S106œ"9Replace this use of System.out or System.err by a logger.(¯¡øü
+R
+java:S1117˙";Rename "cookies" which hides the field declared at line 52.(Œ—Ö∏
+h	java:S116õ"RRename this field "end_url" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûù·Ä
+j	java:S116ú"TRename this field "final_url" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Èå£•
+W	java:S125à"<This block of commented-out lines of code should be removed.(É·Òã˚ˇˇˇˇ
+N	java:S106°"9Replace this use of System.out or System.err by a logger.(ë¨áJ
+P
+java:S1874®"9Remove this use of "DefaultHttpClient"; it is deprecated.(Ëóƒå
+O	java:S106ª"9Replace this use of System.out or System.err by a logger.(ˇÒ≠»
+>
+java:S1659¡"'Declare "full_name" on a separate line.(Åçã¨
+@
+java:S1659¡")Declare "profile_pic" on a separate line.(Åçã¨
+8
+java:S1659¡"!Declare "bio" on a separate line.(Åçã¨
+@
+java:S1659¡")Declare "followed_by" on a separate line.(Åçã¨
+<
+java:S1659¡"%Declare "follows" on a separate line.(Åçã¨
+:
+java:S1659¡"#Declare "media" on a separate line.(Åçã¨
+R	java:S125…"<This block of commented-out lines of code should be removed.(Ã›ºå
+W	java:S125œ"<This block of commented-out lines of code should be removed.(®ë÷¶¸ˇˇˇˇ
+W	java:S125‰"<This block of commented-out lines of code should be removed.(£Ãªÿ˘ˇˇˇˇ
+E
+java:S1481¡".Remove this unused "full_name" local variable.(Åçã¨
+?
+java:S1481¡"(Remove this unused "bio" local variable.(Åçã¨
+G
+java:S1481¡"0Remove this unused "followed_by" local variable.(Åçã¨
+C
+java:S1481¡",Remove this unused "follows" local variable.(Åçã¨
+A
+java:S1481¡"*Remove this unused "media" local variable.(Åçã¨
+A
+java:S10682"+Remove this unused "toolbar" private field.(˛Æ∫ó

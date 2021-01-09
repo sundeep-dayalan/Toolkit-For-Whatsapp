@@ -1,20 +1,20 @@
 
-t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
+X	java:S125,"<This block of commented-out lines of code should be removed.(Œé»û8ıî¢˜ì.
+X	java:S125)"<This block of commented-out lines of code should be removed.(È¢¥Á8ıî¢˜ì.
 Q
 java:S1066]"/Merge this if statement with the enclosing one.(â ÿøúÿÿÿÿ8ıî¢˜ì.
 O
 java:S1128"-Remove this unused import 'android.util.Log'.(Ô¦Ø²øÿÿÿÿ8ıî¢˜ì.
 x
 java:S1450"VRemove the "context" field and declare it as a local variable in the relevant methods.(ÄÖ¤–ıÿÿÿÿ8ıî¢˜ì.
-S
-java:S2696&"6Make the enclosing method "static" or remove this set.(„·ä·8ıî¢˜ì.
-X	java:S125)"<This block of commented-out lines of code should be removed.(È¢¥Á8ıî¢˜ì.
-X	java:S125,"<This block of commented-out lines of code should be removed.(Œé»û8ıî¢˜ì.
-c
-java:S1126L"AReplace this if-then-else statement by a single return statement.(â ÿøúÿÿÿÿ8ıî¢˜ì.
-X
-java:S2696["6Make the enclosing method "static" or remove this set.(ÕÜ–ıÿÿÿÿ8ıî¢˜ì.
 W
 java:S2209["5Change this instance-reference to a static reference.(ÕÜ–ıÿÿÿÿ8ıî¢˜ì.
+c
+java:S1126L"AReplace this if-then-else statement by a single return statement.(â ÿøúÿÿÿÿ8ıî¢˜ì.
 M
 java:S1068"+Remove this unused "context" private field.(ÄÖ¤–ıÿÿÿÿ8ıî¢˜ì.
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
+S
+java:S2696&"6Make the enclosing method "static" or remove this set.(„·ä·8ıî¢˜ì.
+X
+java:S2696["6Make the enclosing method "static" or remove this set.(ÕÜ–ıÿÿÿÿ8ıî¢˜ì.

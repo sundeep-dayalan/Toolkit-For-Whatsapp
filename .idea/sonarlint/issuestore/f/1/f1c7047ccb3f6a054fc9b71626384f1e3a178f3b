@@ -1,0 +1,56 @@
+
+f
+java:S2095Å"OUse try-with-resources or close this "DefaultHttpClient" in a "finally" clause.(è—ÄŒ
+e
+java:S2095Ô"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(¦ıùñ
+Z
+java:S1155·">Use isEmpty() to check whether the collection is empty or not.(—ìÚÜøÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(øÌÌå
+@
+java:S5411}"*Use the primitive boolean expression here.(¹‹­¸
+?
+java:S1604´"(Make this anonymous inner class a lambda(°¯èù
+?
+java:S1604­"(Make this anonymous inner class a lambda(É”Ìç
+N
+java:S1128""3Remove this unused import 'org.json.JSONException'.(¹Ó·úÿÿÿÿ
+Q
+java:S1128,";Remove this unused import 'java.net.MalformedURLException'.(ªËŞˆ
+L
+java:S1128*"6Remove this unused import 'java.io.InputStreamReader'.(ãˆÎÉ
+I
+java:S1128%"3Remove this unused import 'java.io.BufferedReader'.(€é²Å
+F
+java:S1128)"0Remove this unused import 'java.io.InputStream'.(¹»º
+n
+java:S1450A"XRemove the "openInsta" field and declare it as a local variable in the relevant methods.(ôÁê­
+r
+java:S1450C"WRemove the "userText" field and declare it as a local variable in the relevant methods.(’—¶¤ûÿÿÿÿ
+z
+java:S1450B"dRemove the "user_profile_picImage" field and declare it as a local variable in the relevant methods.(ÎËÌ
+I
+java:S1659B"3Declare "user_profile_picImage" on a separate line.(ÎËÌ
+E
+java:S1659K"*Declare "customFont_R" on a separate line.(ŠŸÈŸûÿÿÿÿ
+>
+java:S1659N")Declare "biographyTV" on a separate line.(ú†Ùw
+u	java:S116B"`Rename this field "user_profile_picImage" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÎËÌ
+q	java:S116K"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŠŸÈŸûÿÿÿÿ
+q	java:S116K"WRename this field "customFont_R" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŠŸÈŸûÿÿÿÿ
+P
+java:S1874Å"9Remove this use of "DefaultHttpClient"; it is deprecated.(è—ÄŒ
+T	java:S106Æ"9Replace this use of System.out or System.err by a logger.(³×³Æüÿÿÿÿ
+i
+java:S3776×"RRefactor this method to reduce its Cognitive Complexity from 16 to the 15 allowed.(­å¿
+b
+java:S1858İ"K"response" is already a string, there's no need to call "toString()" on it.(…ÄÁı
+R	java:S125Ş"<This block of commented-out lines of code should be removed.(””÷
+T	java:S106è"9Replace this use of System.out or System.err by a logger.(‰ÿ‡Ñùÿÿÿÿ
+O	java:S106ì"9Replace this use of System.out or System.err by a logger.(Ÿ‚ ™
+O	java:S106ï"9Replace this use of System.out or System.err by a logger.(›£ÄÙ
+C
+java:S1068D"(Remove this unused "link" private field.(÷«†üÿÿÿÿ
+@
+java:S1068H"*Remove this unused "isFave" private field.(ì¯ğÒ
+E
+java:S1068I"*Remove this unused "object" private field.(İ‚¶ıÿÿÿÿ

@@ -1,0 +1,28 @@
+
+W	java:S110"=This class has 10 parents which is greater than 5 authorized.(º²ªàúÿÿÿÿ
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(îÍ’şÿÿÿÿ
+E
+java:S5411?"*Use the primitive boolean expression here.( ÔúÌøÿÿÿÿ
+@
+java:S5411@"*Use the primitive boolean expression here.(„ôÌû
+@
+java:S5411m"*Use the primitive boolean expression here.(·Ê¬×
+t
+java:S1450"YRemove the "totalPages" field and declare it as a local variable in the relevant methods.(õéÎ¿ùÿÿÿÿ
+œ
+java:S1186T"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ø´´øÿÿÿÿ
+œ
+java:S1186`"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(™Î«şÿÿÿÿ
+C
+java:S1659"(Declare "totalPages" on a separate line.(õéÎ¿ùÿÿÿÿ
+G
+java:S1659"1Declare "isAlreadyDownloaded" on a separate line.(²‘¨±
+H
+java:S1659"2Declare "isFromDownloadScreen" on a separate line.(²‘¨±
+c	java:S116"NRename this field "TAG" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(àÛÚ°
+C
+java:S1185f"(Remove this method to simply inherit it.(œƒƒ©ùÿÿÿÿ
+=
+java:S1068"'Remove this unused "TAG" private field.(àÛÚ°
+I
+java:S1068".Remove this unused "totalPages" private field.(õéÎ¿ùÿÿÿÿ

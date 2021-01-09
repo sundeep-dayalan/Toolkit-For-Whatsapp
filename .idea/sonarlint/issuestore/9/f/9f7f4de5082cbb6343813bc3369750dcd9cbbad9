@@ -1,0 +1,527 @@
+
+Y	java:S125ç"<This block of commented-out lines of code should be removed.(Æò€É8Ûºììì.
+^	java:S125Š"<This block of commented-out lines of code should be removed.(ù°ßÇÿÿÿÿÿ8Âÿğíì.
+I
+java:S1172ß"+Remove this unused method parameter "view".(©Ò“¶8Ûºììì.
+T
+java:S2696Œ"6Make the enclosing method "static" or remove this set.(¾ƒÑÜ8«‹–’î.
+A
+java:S1068¥"*Remove this unused "mEmail" private field.(¨“öÍ
+m
+java:S2095Ò"OUse try-with-resources or close this "DefaultHttpClient" in a "finally" clause.(è—ÄŒ8Âÿğíì.
+^	java:S125¿"<This block of commented-out lines of code should be removed.(ÀÎù‹üÿÿÿÿ8Âÿğíì.
+F
+java:S1185ú"(Remove this method to simply inherit it.(ËĞƒ8Âÿğíì.
+U
+java:S3398ˆ"2Move this method into "ValidateAndStartBgProcess".(åòõ¸üÿÿÿÿ8Ûºììì.
+I
+java:S1172‚"+Remove this unused method parameter "view".(ìÍë¤8Âÿğíì.
+^	java:S125Å"<This block of commented-out lines of code should be removed.(˜Û¬Öşÿÿÿÿ8Âÿğíì.
+q	java:S116 "VRename this field "database_id" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŸĞ‡Æøÿÿÿÿ
+r	java:S116}"]Rename this field "custom_progress_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô­…à
+F
+java:S1659‚"/Declare "downloaded_desc_2" on a separate line.(¶Ö§
+V	java:S106Ó"9Replace this use of System.out or System.err by a logger.(›ğñÃ8Âÿğíì.
+^	java:S125é"<This block of commented-out lines of code should be removed.(ÌÓ«Ûşÿÿÿÿ8Âÿğíì.
+o	java:S101±"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ßö‘‰ùÿÿÿÿ8Âÿğíì.
+l
+java:S1192Ğ"NDefine a constant instead of duplicating this literal "translationY" 12 times.(§şâå8Âÿğíì.
+Q
+java:S1874«"3Remove this use of "isConnected"; it is deprecated.(§§³ı8Âÿğíì.
+Y	java:S125Ë"<This block of commented-out lines of code should be removed.(ìØƒ‰8Âÿğíì.
+H
+java:S1068¦"1Remove this unused "mProfileImage" private field.(ò«›‡
+M
+java:S5411â"*Use the primitive boolean expression here.(õ©Ú™ÿÿÿÿÿ8Úºììì.
+m	java:S116 "RRename this field "user_id" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŸĞ‡Æøÿÿÿÿ
+X	java:S125‡"<This block of commented-out lines of code should be removed.(ô¼ñ8Âÿğíì.
+F
+java:S1604è"(Make this anonymous inner class a lambda(Î¬¯”8Úºììì.
+F
+java:S1604Î"(Make this anonymous inner class a lambda(âıùç8Âÿğíì.
+[	java:S106‡"9Replace this use of System.out or System.err by a logger.(ï‚ˆŸùÿÿÿÿ8Ûºììì.
+s
+java:S1104"WMake description a static final constant or non-public and provide accessors if needed.(î¦¯îıÿÿÿÿ
+b
+java:S1874´"?Remove this use of "isConnectedOrConnecting"; it is deprecated.(ª•ş›şÿÿÿÿ8Ûºììì.
+p	java:S116‹"URename this field "paste_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õêÉÚÿÿÿÿÿ
+u	java:S116°"ZRename this field "compress_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨ìÛèıÿÿÿÿ
+^	java:S125¢"<This block of commented-out lines of code should be removed.(ºèãùÿÿÿÿ8Âÿğíì.
+Y	java:S125ì
+"<This block of commented-out lines of code should be removed.(ßàœÙ8Âÿğíì.
+W
+java:S1874Ò"9Remove this use of "DefaultHttpClient"; it is deprecated.(è—ÄŒ8Âÿğíì.
+‰
+java:S1104½"mMake isSearchDataPopulatedInDataHelper a static final constant or non-public and provide accessors if needed.(ñ¯ï½øÿÿÿÿ
+r	java:S116‚"\Rename this field "downloaded_desc_2" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶Ö§
+F
+java:S1185œ"(Remove this method to simply inherit it.(åš«8Âÿğíì.
+;
+java:S1659¥"$Declare "mEmail" on a separate line.(¨“öÍ
+T	java:S106‡"9Replace this use of System.out or System.err by a logger.(ª±èúÿÿÿÿ
+^	java:S125Ø"<This block of commented-out lines of code should be removed.(¿§âÿÿÿÿÿÿ8Úºììì.
+^	java:S125¶"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ8Âÿğíì.
+p
+java:S1104"TMake username a static final constant or non-public and provide accessors if needed.(î¦¯îıÿÿÿÿ
+h
+java:S1192¤"JDefine a constant instead of duplicating this literal "DOWNLOADS" 4 times.(“Û¢8Úºììì.
+n	java:S117ç"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¬8Âÿğíì.
+W
+java:S1854ª"9Remove this useless assignment to local variable "speed".(¬Ó¬8Ûºììì.
+l	java:S116Œ"VRename this field "username_tv" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô»×
+Z
+java:S1854Ã"=Remove this useless assignment to local variable "downSpeed".(îÿØ-8Ûºììì.
+Y	java:S125”"<This block of commented-out lines of code should be removed.(—”8Âÿğíì.
+i
+java:S3776Á"RRefactor this method to reduce its Cognitive Complexity from 16 to the 15 allowed.(åš«
+I
+java:S1172Ô"+Remove this unused method parameter "path".(Ò˜êÇ8Úºììì.
+b	java:S101{"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ÉŒÌá
+V	java:S106"9Replace this use of System.out or System.err by a logger.(×…ûµ8Âÿğíì.
+^	java:S125İ"<This block of commented-out lines of code should be removed.(ª¿ó…üÿÿÿÿ8Âÿğíì.
+K
+java:S1874™"/Remove this use of "getText"; it is deprecated.(«Ï¾€ûÿÿÿÿ
+[	java:S106À"9Replace this use of System.out or System.err by a logger.(µ¼±ñıÿÿÿÿ8Âÿğíì.
+@
+java:S1659~"*Declare "customFont_M" on a separate line.(Ø¤ô¦
+X
+java:S1481¡"5Remove this unused "finalProfile_pic" local variable.(ƒëâúÿÿÿÿ8Ğ›Äíì.
+K
+java:S1481Ã".Remove this unused "downSpeed" local variable.(îÿØ-8Ûºììì.
+[	java:S106Í"9Replace this use of System.out or System.err by a logger.(”¨õ…ûÿÿÿÿ8Âÿğíì.
+K
+java:S1604ú"(Make this anonymous inner class a lambda(™Öªèúÿÿÿÿ8Úºììì.
+^	java:S125–
+"<This block of commented-out lines of code should be removed.(¬×¡éıÿÿÿÿ8Âÿğíì.
+F
+java:S1604ş"(Make this anonymous inner class a lambda(Î¬¯”8Úºììì.
+u
+java:S3776õ"RRefactor this method to reduce its Cognitive Complexity from 16 to the 15 allowed.(¬€£‰ûÿÿÿÿ8Úºììì.
+^	java:S125½"<This block of commented-out lines of code should be removed.(¸îûÿÿÿÿ8Ûºììì.
+^	java:S125"<This block of commented-out lines of code should be removed.(©œøƒúÿÿÿÿ8Úºììì.
+V	java:S106«"9Replace this use of System.out or System.err by a logger.(ãøö¤8Âÿğíì.
+n	java:S116©"YRename this field "stories_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(€ÊÒA
+o
+java:S3252ó"LUse static access with "android.content.Context" for "INPUT_METHOD_SERVICE".(“Ò±™ÿÿÿÿÿ8Úºììì.
+[	java:S106Ç"9Replace this use of System.out or System.err by a logger.(ØÀÀøÿÿÿÿ8Í²êìì.
+X	java:S125Ó"<This block of commented-out lines of code should be removed.(Í£Ã!8Âÿğíì.
+t	java:S116¨"^Rename this field "recent_stories_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ş´Èê
+X	java:S125½
+"<This block of commented-out lines of code should be removed.(“×©j8Âÿğíì.
+I
+java:S1481Ğ	"+Remove this unused "UserID" local variable.(…ú˜ë8Ûºììì.
+X
+java:S1141©
+"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Âÿğíì.
+V
+java:S1874°"3Remove this use of "TYPE_MOBILE"; it is deprecated.(À¯¬ÿøÿÿÿÿ8Ûºììì.
+O	java:S106–"9Replace this use of System.out or System.err by a logger.(ëã ·
+j	java:S101À"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Ì¾„ô8Âÿğíì.
+k	java:S116„"URename this field "error_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÎØûÕ
+X	java:S125"<This block of commented-out lines of code should be removed.(ìĞ¨r8Âÿğíì.
+V	java:S106Ş"9Replace this use of System.out or System.err by a logger.(¦Ö8Úºììì.
+X
+java:S1141Á
+"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Âÿğíì.
+s	java:S117¢"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ıè€ÿÿÿÿÿ8Âÿğíì.
+l	java:S116~"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø¤ô¦
+]	java:S899¡";Do something with the "boolean" value returned by "delete".(²Œ­ûÿÿÿÿ8Âÿğíì.
+n	java:S117ç"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¬8Âÿğíì.
+j	java:S116}"URename this field "open_insta" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ô­…à
+]
+java:S1161Ò":Add the "@Override" annotation above this method signature(éè‹¿úÿÿÿÿ8Âÿğíì.
+P
+java:S3985ø"2Remove this unused private "addUserDetails" class.(ÿ¯øµ8Âÿğíì.
+k	java:S116„"URename this field "error_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÎØûÕ
+R
+java:S1874Û"/Remove this use of "getText"; it is deprecated.(«Ï¾€ûÿÿÿÿ8Úºììì.
+K
+java:S1604â
+"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8Âÿğíì.
+_
+java:S1117Œ"<Rename "details" which hides the field declared at line 148.(Ÿß©ùÿÿÿÿ8Úºììì.
+u	java:S116"`Rename this field "user_profile_picImage" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨Å‘2
+^	java:S125È"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ8Âÿğíì.
+B
+java:S1659‹"&Declare "Opentext" on a separate line.(õêÉÚÿÿÿÿÿ
+H
+java:S1172µ"+Remove this unused method parameter "view".(¥ç¬8Âÿğíì.
+K
+java:S1604Í
+"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8Âÿğíì.
+U	java:S106³"9Replace this use of System.out or System.err by a logger.(»Æ¢z8Úºììì.
+Q
+java:S1141ƒ"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+X
+java:S1141İ
+"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Âÿğíì.
+v
+java:S1104†"ZMake link_edit_text a static final constant or non-public and provide accessors if needed.(ÆÑˆÒüÿÿÿÿ
+K
+java:S1874Û"/Remove this use of "getText"; it is deprecated.(«Ï¾€ûÿÿÿÿ
+K
+java:S1604×"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8Âÿğíì.
+d
+java:S1192¤"FDefine a constant instead of duplicating this literal "title" 4 times.(“Û¢8Úºììì.
+m	java:S116•"WRename this field "user_details" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÕÔÂı
+Y	java:S125½	"<This block of commented-out lines of code should be removed.(ŒÎÿï8Ûºììì.
+9
+java:S1659„""Declare "desc" on a separate line.(ÎØûÕ
+^	java:S125—"<This block of commented-out lines of code should be removed.(É¡Ìàÿÿÿÿÿ8Âÿğíì.
+m
+java:S2259è"JA "NullPointerException" could be thrown; "user_details" is nullable here.(Ş¾ü®øÿÿÿÿ8Âÿğíì.
+s	java:S117¡"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ƒëâúÿÿÿÿ8Ğ›Äíì.
+w	java:S116ƒ"\Rename this field "downloaded_card_2" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(šı®æøÿÿÿÿ
+^	java:S125è	"<This block of commented-out lines of code should be removed.(Íéıÿÿÿÿ8ì¬Óíì.
+^	java:S125‘"<This block of commented-out lines of code should be removed.(×’îéüÿÿÿÿ8Âÿğíì.
+T	java:S106»"9Replace this use of System.out or System.err by a logger.(½“ ÷úÿÿÿÿ
+M
+java:S1874œ"/Remove this use of "getText"; it is deprecated.(úôçÚ8Ûºììì.
+Q	java:S110{"<This class has 9 parents which is greater than 5 authorized.(ÉŒÌá
+n	java:S116‹"SRename this field "Opentext" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õêÉÚÿÿÿÿÿ
+X
+java:S1141˜"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Âÿğíì.
+X
+java:S1141É"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Âÿğíì.
+M
+java:S1874Ü"/Remove this use of "getText"; it is deprecated.(ïÓ°ó8Úºììì.
+V	java:S106À
+"9Replace this use of System.out or System.err by a logger.(°í²Û8Âÿğíì.
+F
+java:S1604†"(Make this anonymous inner class a lambda(”îı8«‹–’î.
+~
+java:S1128Q"hRemove this unused import 'com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.BroadcasterSettings'.(÷õïœ
+Y	java:S125·"<This block of commented-out lines of code should be removed.(½ğúù8Âÿğíì.
+R
+java:S1066Û"/Merge this if statement with the enclosing one.(«Ï¾€ûÿÿÿÿ8Úºììì.
+Y	java:S125ş	"<This block of commented-out lines of code should be removed.(°¼ Á8Âÿğíì.
+V	java:S106€"9Replace this use of System.out or System.err by a logger.(õ‹‚Ø8Âÿğíì.
+m	java:S116˜"WRename this field "download_avi" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»‘²‹
+[	java:S106÷	"9Replace this use of System.out or System.err by a logger.(¥óêµúÿÿÿÿ8Ğ›Äíì.
+V	java:S106Ä
+"9Replace this use of System.out or System.err by a logger.(Ë™¯å8Âÿğíì.
+[	java:S106¼"9Replace this use of System.out or System.err by a logger.(°¤½ûıÿÿÿÿ8Úºììì.
+Z
+java:S1854¸"=Remove this useless assignment to local variable "downSpeed".(îÿØ-8Ûºììì.
+u
+java:S2293›"YReplace the type specification in this constructor call with the diamond operator ("<>").(ï·áÎÿÿÿÿÿ
+K
+java:S1604¦	"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ8Úºììì.
+i	java:S116–"SRename this field "FilePath" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(œ±‚ó
+|
+java:S1192Û"YDefine a constant instead of duplicating this literal "https://i.instagram.com/" 3 times.(«Ï¾€ûÿÿÿÿ8Úºììì.
+V	java:S106é"9Replace this use of System.out or System.err by a logger.(¥¿—Ü8Úºììì.
+n	java:S116¿"XRename this field "search_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿ì¿á
+y	java:S116¬"^Rename this field "stories_mainContent" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÚŒ‰ƒşÿÿÿÿ
+o	java:S101½"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(¨ı¦–ıÿÿÿÿ8Âÿğíì.
+@
+java:S1659~"*Declare "customFont_L" on a separate line.(Ø¤ô¦
+I
+java:S1172õ	"+Remove this unused method parameter "view".(à®¡Ã8Âÿğíì.
+Z
+java:S1117˜"=Rename "fileName" which hides the field declared at line 146.(ĞÔ&8Âÿğíì.
+^	java:S125·"<This block of commented-out lines of code should be removed.(éôğ²úÿÿÿÿ8Úºììì.
+~
+java:S1192Û"[Define a constant instead of duplicating this literal "https://www.instagram.com/" 4 times.(«Ï¾€ûÿÿÿÿ8Úºììì.
+^	java:S125Í"<This block of commented-out lines of code should be removed.(ÿÎáøÿÿÿÿ8Âÿğíì.
+?
+java:S1659ç"!Declare "bio" on a separate line.(‹¬8Âÿğíì.
+D
+java:S1068¥"-Remove this unused "mUsername" private field.(¨“öÍ
+[	java:S106ø"9Replace this use of System.out or System.err by a logger.(Ìõşıÿÿÿÿ8²Øøìì.
+Y	java:S125â"<This block of commented-out lines of code should be removed.(Îàİº8Âÿğíì.
+B
+java:S1172ß"+Remove this unused method parameter "view".(ò§æ–
+G
+java:S1659"+Declare "profilePicUrl" on a separate line.(î¦¯îıÿÿÿÿ
+^	java:S125¼"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ8Âÿğíì.
+V	java:S125X"<This block of commented-out lines of code should be removed.(ÃİßÏüÿÿÿÿ
+F
+java:S1185é"(Remove this method to simply inherit it.(åš«8Âÿğíì.
+q
+java:S4042¡"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(²Œ­ûÿÿÿÿ8Âÿğíì.
+F
+java:S1185š"(Remove this method to simply inherit it.(åš«8Âÿğíì.
+V
+java:S1481¢"3Remove this unused "final_username" local variable.(ıè€ÿÿÿÿÿ8Âÿğíì.
+^	java:S125´"<This block of commented-out lines of code should be removed.(ÄÇ•üÿÿÿÿ8Âÿğíì.
+T
+java:S2696‰	"6Make the enclosing method "static" or remove this set.(¾ƒÑÜ8«‹–’î.
+^	java:S125‹"<This block of commented-out lines of code should be removed.(üöƒüÿÿÿÿ8Úºììì.
+[
+java:S1117‚"=Rename "username" which hides the field declared at line 144.(ø™ÏÍ8Âÿğíì.
+l
+java:S1192ó
+"NDefine a constant instead of duplicating this literal "profilepicurl" 4 times.(·ĞÃé8Âÿğíì.
+X
+java:S1141½"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Âÿğíì.
+F
+java:S1659}"0Declare "custom_progress_TV" on a separate line.(ô­…à
+V	java:S106ù"9Replace this use of System.out or System.err by a logger.(Î¢Ìß8Ûºììì.
+q	java:S116É"TRename this field "final_url" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(éŒ£¥8Âÿğíì.
+n	java:S117Ğ	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(…ú˜ë8Úºììì.
+y
+java:S3923¶"[Remove this conditional structure or edit its code blocks so that they're not all the same.(€ğÈ¾8Ûºììì.
+^	java:S125Ô"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ8Âÿğíì.
+C
+java:S3398Ó"%Move this method into "downloadFIle".(Ôƒ Ô8Âÿğíì.
+v	java:S116"[Rename this field "paste_url_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÛóÎ™ûÿÿÿÿ
+|	java:S116š"fRename this field "validLink_runtimeValidation" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(âŒÛ’
+[	java:S106¢
+"9Replace this use of System.out or System.err by a logger.(àÔà³ùÿÿÿÿ8Âÿğíì.
+a
+java:S1155Ø">Use isEmpty() to check whether the collection is empty or not.(ÍáŸ°ıÿÿÿÿ8Âÿğíì.
+^	java:S125‹"<This block of commented-out lines of code should be removed.(Í›ñùÿÿÿÿ8Âÿğíì.
+E
+java:S1659")Declare "description" on a separate line.(î¦¯îıÿÿÿÿ
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(·•çúÿÿÿÿ
+I
+java:S1172Ö"+Remove this unused method parameter "view".(½‹“¥8Ûºììì.
+Y	java:S125Ñ"<This block of commented-out lines of code should be removed.(÷°ş±8Âÿğíì.
+N
+java:S1481³"+Remove this unused "isWifi" local variable.(“ô×¦øÿÿÿÿ8Ûºììì.
+^	java:S125°"<This block of commented-out lines of code should be removed.(ÖŒô—ıÿÿÿÿ8Úºììì.
+A
+java:S1659ç"#Declare "media" on a separate line.(‹¬8Âÿğíì.
+K
+java:S1481¸".Remove this unused "downSpeed" local variable.(îÿØ-8Ûºììì.
+H
+java:S5411ˆ"*Use the primitive boolean expression here.(„¾±Ï8«‹–’î.
+C
+java:S1659ç"%Declare "follows" on a separate line.(‹¬8Âÿğíì.
+>
+java:S1068‘"(Remove this unused "type" private field.(Ûåf
+[	java:S106ø	"9Replace this use of System.out or System.err by a logger.(ı¤ã‘úÿÿÿÿ8Âÿğíì.
+t	java:S116†"YRename this field "link_edit_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆÑˆÒüÿÿÿÿ
+F
+java:S1185ó"(Remove this method to simply inherit it.(ËĞƒ8Âÿğíì.
+R
+java:S1481"5Remove this unused "simpleDateFormat" local variable.(ûïû18Âÿğíì.
+F
+java:S1185‚"(Remove this method to simply inherit it.(ËĞƒ8Âÿğíì.
+K
+java:S1481¼
+"(Remove this unused "url" local variable.(Ëµ™éÿÿÿÿÿ8Âÿğíì.
+D
+java:S1659‹"(Declare "paste_text" on a separate line.(õêÉÚÿÿÿÿÿ
+r	java:S116—"\Rename this field "image_thumbnail_2" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ã‚ì¶
+^	java:S125Ü"<This block of commented-out lines of code should be removed.(¾æìÕûÿÿÿÿ8Âÿğíì.
+X
+java:S1161„
+":Add the "@Override" annotation above this method signature(ËĞƒ8Âÿğíì.
+F
+java:S1604Ü"(Make this anonymous inner class a lambda(âıùç8Âÿğíì.
+^	java:S125¨"<This block of commented-out lines of code should be removed.(‡Ş‡œúÿÿÿÿ8Âÿğíì.
+Y	java:S125ç"<This block of commented-out lines of code should be removed.(î½Ÿ•8Úºììì.
+[	java:S106ø
+"9Replace this use of System.out or System.err by a logger.(Ê¶üÿÿÿÿÿ8Âÿğíì.
+u
+java:S2293œ"YReplace the type specification in this constructor call with the diamond operator ("<>").(²çÄ¶øÿÿÿÿ
+z	java:S127É
+"XRefactor the code in order to not assign to this loop counter from within the loop body.(´ÅÃ›úÿÿÿÿ8Âÿğíì.
+^	java:S125Õ	"<This block of commented-out lines of code should be removed.(û­éìûÿÿÿÿ8Ûºììì.
+o	java:S116È"RRename this field "end_url" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(óá€8Ğ›Äíì.
+Z
+java:S1874¨"<Remove this use of "getActiveNetworkInfo"; it is deprecated.(éûÖÔ8Âÿğíì.
+K
+java:S1604ü
+"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8Âÿğíì.
+^	java:S125Ò	"<This block of commented-out lines of code should be removed.(û­éìûÿÿÿÿ8Ûºììì.
+V	java:S106â	"9Replace this use of System.out or System.err by a logger.(¦Ö8Ûºììì.
+^	java:S125ƒ"<This block of commented-out lines of code should be removed.(”ÁÒæÿÿÿÿÿ8Úºììì.
+[	java:S106Ú"9Replace this use of System.out or System.err by a logger.(œ“ûÿÿÿÿ8Úºììì.
+u
+java:S1104"YMake profilePicUrl a static final constant or non-public and provide accessors if needed.(î¦¯îıÿÿÿÿ
+A
+java:S1659Ÿ"*Declare "profileImage" on a separate line.(Ü»›
+o	java:S116€"YRename this field "progres_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(é°Û™
+^	java:S125Ÿ"<This block of commented-out lines of code should be removed.(»üîªúÿÿÿÿ8Âÿğíì.
+Q
+java:S1874¨"3Remove this use of "NetworkInfo"; it is deprecated.(éûÖÔ8Âÿğíì.
+Y	java:S125î"<This block of commented-out lines of code should be removed.(ÖüÑè8Âÿğíì.
+V	java:S106®
+"9Replace this use of System.out or System.err by a logger.(Ÿá±¨8Âÿğíì.
+V	java:S106È"9Replace this use of System.out or System.err by a logger.(ñØ×Ø8Âÿğíì.
+N
+java:S1172µ"+Remove this unused method parameter "view".(Ô±ı™ÿÿÿÿÿ8Úºììì.
+[	java:S106¿"9Replace this use of System.out or System.err by a logger.(©²ˆÿÿÿÿÿ8Úºììì.
+i	java:S101ñ"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ßúœO8Âÿğíì.
+X
+java:S1141Æ"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Úºììì.
+T
+java:S2696ê"6Make the enclosing method "static" or remove this set.(¾ƒÑÜ8«‹–’î.
+R
+java:S1874°"6Remove this use of "getNetworkInfo"; it is deprecated.(À¯¬ÿøÿÿÿÿ
+E
+java:S1659 ")Declare "database_id" on a separate line.(ŸĞ‡Æøÿÿÿÿ
+p	java:S100õ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬€£‰ûÿÿÿÿ8Úºììì.
+W	java:S125¡"<This block of commented-out lines of code should be removed.(Õğ¹Šûÿÿÿÿ
+{	java:S116¹"eRename this field "floating_story_search_view" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(§©Ç
+p
+java:S3776‰
+"RRefactor this method to reduce its Cognitive Complexity from 23 to the 15 allowed.(¯à°¯8Âÿğíì.
+G
+java:S1659ç")Declare "profile_pic" on a separate line.(‹¬8Âÿğíì.
+V	java:S106¢"9Replace this use of System.out or System.err by a logger.(è‘¦8Úºììì.
+T	java:S106’"9Replace this use of System.out or System.err by a logger.(ÓØÄÈøÿÿÿÿ
+V	java:S106¤"9Replace this use of System.out or System.err by a logger.(¡Ã¢½8Âÿğíì.
+T
+java:S1874³"1Remove this use of "TYPE_WIFI"; it is deprecated.(“ô×¦øÿÿÿÿ8Ûºììì.
+E
+java:S1659ç"'Declare "full_name" on a separate line.(‹¬8Âÿğíì.
+G
+java:S1172ê"+Remove this unused method parameter "view".(Ã¬‰™ıÿÿÿÿ
+[	java:S106œ"9Replace this use of System.out or System.err by a logger.(¨¬İıÿÿÿÿ8Úºììì.
+Y	java:S125¹"<This block of commented-out lines of code should be removed.(‰¾Èœ8Âÿğíì.
+Y	java:S125©"<This block of commented-out lines of code should be removed.(°¢ê¶8Úºììì.
+^	java:S125Ú"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ8Âÿğíì.
+W	java:S125ô"<This block of commented-out lines of code should be removed.(É³«Õıÿÿÿÿ
+X
+java:S1141Œ"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Âÿğíì.
+^	java:S125•"<This block of commented-out lines of code should be removed.(ÄÇ•üÿÿÿÿ8Âÿğíì.
+^	java:S125 "<This block of commented-out lines of code should be removed.(•„áÈıÿÿÿÿ8Âÿğíì.
+K
+java:S1604£"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8Âÿğíì.
+w
+java:S1104·"[Make downloadMessage a static final constant or non-public and provide accessors if needed.(˜×¸øÿÿÿÿ
+s
+java:S1104›"WMake outPutFiles a static final constant or non-public and provide accessors if needed.(ï·áÎÿÿÿÿÿ
+^	java:S125ç"<This block of commented-out lines of code should be removed.(‘‰²ôÿÿÿÿÿ8Úºììì.
+Y	java:S125¥	"<This block of commented-out lines of code should be removed.(ƒÍşŒ8Ûºììì.
+[	java:S106‹"9Replace this use of System.out or System.err by a logger.(”¨õ…ûÿÿÿÿ8Âÿğíì.
+^	java:S125Î"<This block of commented-out lines of code should be removed.(¨¹¥ëüÿÿÿÿ8Ûºììì.
+n
+java:S2095Œ"QUse try-with-resources or close this "BufferedInputStream" in a "finally" clause.(¢ƒ78Âÿğíì.
+F
+java:S1185"(Remove this method to simply inherit it.(åš«8Âÿğíì.
+e
+java:S1854¢"BRemove this useless assignment to local variable "final_username".(ıè€ÿÿÿÿÿ8Âÿğíì.
+R
+java:S1874³"6Remove this use of "getNetworkInfo"; it is deprecated.(“ô×¦øÿÿÿÿ
+Y	java:S125“"<This block of commented-out lines of code should be removed.(¸Øîş8Âÿğíì.
+V	java:S106é"9Replace this use of System.out or System.err by a logger.(÷ê·õ8Âÿğíì.
+X
+java:S1854Ğ	":Remove this useless assignment to local variable "UserID".(…ú˜ë8Ûºììì.
+e
+java:S1192õ"GDefine a constant instead of duplicating this literal "userid" 9 times.(‹Ğ€Õ8Úºììì.
+_
+java:S1117Ê"<Rename "details" which hides the field declared at line 148.(Ÿß©ùÿÿÿÿ8Âÿğíì.
+Y	java:S125–"<This block of commented-out lines of code should be removed.(Èâ¶¿8Úºììì.
+m	java:S116‡"WRename this field "error_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ô¼Â
+l	java:S116~"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø¤ô¦
+M
+java:S1481‹
+"*Remove this unused "count" local variable.(Å˜Ó¢ıÿÿÿÿ8Âÿğíì.
+Y	java:S125œ"<This block of commented-out lines of code should be removed.(¥Ã¥´8Âÿğíì.
+l
+java:S1104§"UMake preloader a static final constant or non-public and provide accessors if needed.(³ØŒˆ
+o	java:S101ü	"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(›Øí€øÿÿÿÿ8Âÿğíì.
+r	java:S116‚"\Rename this field "downloaded_head_2" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶Ö§
+p	java:S116‹"URename this field "clear_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õêÉÚÿÿÿÿÿ
+p
+java:S3776à"RRefactor this method to reduce its Cognitive Complexity from 41 to the 15 allowed.(­å¿8Âÿğíì.
+^	java:S125Ë"<This block of commented-out lines of code should be removed.(ÀÎù‹üÿÿÿÿ8Âÿğíì.
+^	java:S125Î"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ8Âÿğíì.
+s	java:S117¡	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÄÃ­ğıÿÿÿÿ8Úºììì.
+^	java:S125ö"<This block of commented-out lines of code should be removed.(É³«Õıÿÿÿÿ8Âÿğíì.
+[	java:S106‘"9Replace this use of System.out or System.err by a logger.(‚¬ŸÀüÿÿÿÿ8Úºììì.
+V	java:S106×"9Replace this use of System.out or System.err by a logger.(ğ­ÀŠ8•ëìì.
+^	java:S125Ì"<This block of commented-out lines of code should be removed.(ù°ßÇÿÿÿÿÿ8Âÿğíì.
+T	java:S106‹"9Replace this use of System.out or System.err by a logger.(æØ„Øøÿÿÿÿ
+^	java:S125Ë"<This block of commented-out lines of code should be removed.(ï·½³øÿÿÿÿ8Ûºììì.
+F
+java:S1185³"(Remove this method to simply inherit it.(ËĞƒ8Âÿğíì.
+¤
+java:S1186×"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(Å‡¬ßúÿÿÿÿ8Úºììì.
+X	java:S125¯"<This block of commented-out lines of code should be removed.(˜ªøF8Âÿğíì.
+Y	java:S125"<This block of commented-out lines of code should be removed.(éÑÒê8Âÿğíì.
+^	java:S125à"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ8Âÿğíì.
+Y	java:S125ó"<This block of commented-out lines of code should be removed.(¢üì’8Âÿğíì.
+l
+java:S1192©"IDefine a constant instead of duplicating this literal "fullname" 3 times.(ª¸ÏÔüÿÿÿÿ8Âÿğíì.
+K
+java:S1604å"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8Âÿğíì.
+Y	java:S125‡"<This block of commented-out lines of code should be removed.(óÈ€Ñ8Âÿğíì.
+^	java:S125ê"<This block of commented-out lines of code should be removed.(İÖ€ßÿÿÿÿÿ8Ûºììì.
+[	java:S106Ï"9Replace this use of System.out or System.err by a logger.(£‘šÍùÿÿÿÿ8Âÿğíì.
+>
+java:S1659}"(Declare "open_insta" on a separate line.(ô­…à
+]
+java:S1854³":Remove this useless assignment to local variable "isWifi".(“ô×¦øÿÿÿÿ8Ûºììì.
+g
+java:S1854¡"DRemove this useless assignment to local variable "finalProfile_pic".(ƒëâúÿÿÿÿ8Ğ›Äíì.
+^	java:S125×"<This block of commented-out lines of code should be removed.(ùÙ¾şÿÿÿÿ8Âÿğíì.
+j	java:S101ø"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ÿ¯øµ8Âÿğíì.
+l
+java:S1192Á"IDefine a constant instead of duplicating this literal "username" 9 times.(™Åó‡üÿÿÿÿ8Úºììì.
+u	java:S116™"ZRename this field "download_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÙÔ«ºûÿÿÿÿ
+[	java:S106×"9Replace this use of System.out or System.err by a logger.(™ İ¥ÿÿÿÿÿ8Âÿğíì.
+Y	java:S125ƒ"<This block of commented-out lines of code should be removed.(Åë­ê8Âÿğíì.
+’
+java:S1319›"vThe type of the "outPutFiles" object should be an interface such as "List" rather than the implementation "ArrayList".(ï·áÎÿÿÿÿÿ
+v
+java:S1104¨"_Make recent_stories_head a static final constant or non-public and provide accessors if needed.(ş´Èê
+k
+java:S1104–"TMake FilePath a static final constant or non-public and provide accessors if needed.(œ±‚ó
+?
+java:S1659„"(Declare "error_desc" on a separate line.(ÎØûÕ
+n	java:S116Ÿ"XRename this field "Storyusername" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ü»›
+N	java:S106‘"9Replace this use of System.out or System.err by a logger.(ø®Ä
+^	java:S125Š"<This block of commented-out lines of code should be removed.(‰û˜ïüÿÿÿÿ8Âÿğíì.
+[	java:S106"9Replace this use of System.out or System.err by a logger.(™ İ¥ÿÿÿÿÿ8Âÿğíì.
+n	java:S117ç"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¬8Âÿğíì.
+[	java:S106ÿ"9Replace this use of System.out or System.err by a logger.(¡Ûşµùÿÿÿÿ8Ûºììì.
+K
+java:S1604²
+"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8Âÿğíì.
+M
+java:S1874š"/Remove this use of "getText"; it is deprecated.(ïÓ°ó8Ûºììì.
+Y	java:S125‘"<This block of commented-out lines of code should be removed.(Ø’®—8Âÿğíì.
+G
+java:S1659ç")Declare "followed_by" on a separate line.(‹¬8Âÿğíì.
+X
+java:S1141À"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Âÿğíì.
+R
+java:S1481
+"/Remove this unused "strCaption" local variable.(øĞÏ¹ÿÿÿÿÿ8Âÿğíì.
+n	java:S117ç"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¬8Âÿğíì.
+K
+java:S1604Œ"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8Âÿğíì.
+s	java:S116"]Rename this field "no_internet_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Œÿ½
+[	java:S106‹"9Replace this use of System.out or System.err by a logger.(ûÏşÏıÿÿÿÿ8Úºììì.
+?
+java:S1185ñ"(Remove this method to simply inherit it.(ËĞƒ
+l	java:S116~"WRename this field "customFont_L" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ø¤ô¦
+[	java:S106ş"9Replace this use of System.out or System.err by a logger.(Ìõşıÿÿÿÿ8Æ’úìì.
+a
+java:S1854"DRemove this useless assignment to local variable "simpleDateFormat".(ûïû18Âÿğíì.
+^	java:S125Ù"<This block of commented-out lines of code should be removed.(×’îéüÿÿÿÿ8Âÿğíì.
+b
+java:S1874±"?Remove this use of "isConnectedOrConnecting"; it is deprecated.(ª•ş›şÿÿÿÿ8Ûºììì.
+o	java:S101€"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(³Ş úÿÿÿÿ8Âÿğíì.
+F
+java:S1185Â"(Remove this method to simply inherit it.(ËĞƒ8Âÿğíì.
+V	java:S106ê"9Replace this use of System.out or System.err by a logger.(ö†Áï8‡‹îìì.
+X
+java:S1141‡"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8Âÿğíì.
+F
+java:S1874Ú"/Remove this use of "getText"; it is deprecated.(¶˜¤í
+l
+java:S2095¨"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(î¹Õ½8Âÿğíì.
+^	java:S125İ	"<This block of commented-out lines of code should be removed.(·‚“úÿÿÿÿ8Ûºììì.
+[	java:S106Æ
+"9Replace this use of System.out or System.err by a logger.(¯õœûÿÿÿÿ8Âÿğíì.
+q	java:S116Š"[Rename this field "no_internet_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¹³ò¡
+F
+java:S1185¿"(Remove this method to simply inherit it.(ËĞƒ8Âÿğíì.
+^	java:S125³"<This block of commented-out lines of code should be removed.(†úÒ±øÿÿÿÿ8Âÿğíì.
+¤
+java:S1186ß"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(£Ì¬Ñüÿÿÿÿ8Úºììì.
+F
+java:S1604•"(Make this anonymous inner class a lambda(’§©„8Úºììì.
+U	java:S106Î	"9Replace this use of System.out or System.err by a logger.(ÊÂ­68Ûºììì.
+D
+java:S1604¬"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+R
+java:S1874™"/Remove this use of "getText"; it is deprecated.(«Ï¾€ûÿÿÿÿ8Ûºììì.
+X	java:S125¤"<This block of commented-out lines of code should be removed.(ÙÊ£:8Âÿğíì.
