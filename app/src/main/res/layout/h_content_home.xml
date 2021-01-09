@@ -201,35 +201,55 @@
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp">
 
-                <include
-                    layout="@layout/home_activity_wa_essentials"
+                <GridView
+                    android:id="@+id/wa_essestials_gridview"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="25dp" />
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="50dp"
+                    android:gravity="center"
+                    android:horizontalSpacing="0dp"
+                    android:layout_marginTop="50dp"
+                    android:numColumns="2"
+                    android:visibility="gone"
+                    android:verticalSpacing="0dp" />
 
-                <include
-                    layout="@layout/home_activity_wa_tools"
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvNumbers"
+                    android:layout_marginTop="50dp"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="25dp" />
+                    android:layout_height="wrap_content"/>
 
-                <include
-                    layout="@layout/home_activity_wa_addons"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="25dp" />
+<!--                <include-->
+<!--                    layout="@layout/home_activity_wa_essentials"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginTop="25dp" />-->
 
-                <include
-                    layout="@layout/home_activity_wa_memorymanager"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="25dp" />
+<!--                <include-->
+<!--                    layout="@layout/home_activity_wa_tools"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginTop="25dp" />-->
 
-                <include
-                    layout="@layout/home_activity_wa_files"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="25dp" />
+<!--                <include-->
+<!--                    layout="@layout/home_activity_wa_addons"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginTop="25dp" />-->
+
+<!--                <include-->
+<!--                    layout="@layout/home_activity_wa_memorymanager"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginTop="25dp" />-->
+
+<!--                <include-->
+<!--                    layout="@layout/home_activity_wa_files"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginTop="25dp" />-->
 
                 <com.google.android.gms.ads.AdView
                     xmlns:ads="http://schemas.android.com/apk/res-auto"

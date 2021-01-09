@@ -28,10 +28,13 @@ import androidx.core.content.ContextCompat;
 
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
+import android.util.Log;
 import android.view.View;
 
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.Menu;
 import android.view.MenuItem;
@@ -58,6 +61,7 @@ import com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseAnalyticsHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.InAppReviewManager;
 import com.cradoapps.toolkit_for_whatsapp.Utils.QuickAccess;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
+import com.cradoapps.toolkit_for_whatsapp.Utils.WaEssentialsGridAdapter;
 import com.cradoapps.toolkit_for_whatsapp.data.FilesData;
 import com.cradoapps.toolkit_for_whatsapp.adapters.QuickAccessGridAdapter;
 import com.cradoapps.whatsapp_toolkit.BuildConfig;
@@ -97,7 +101,7 @@ import pl.pawelkleczkowski.customgauge.CustomGauge;
 
 
 public class HomeActivity extends AppCompatActivity
-        implements NavigationView.OnNavigationItemSelectedListener {
+        implements NavigationView.OnNavigationItemSelectedListener , WaEssentialsGridAdapter.ItemClickListener {
 
 
     private int pressedButtonId = 0;
@@ -114,7 +118,7 @@ public class HomeActivity extends AppCompatActivity
     // public static String ROOT_FOLDER = "Testcopy";
     public static String ROOT_FOLDER = "WhatsApp";
 
-    GridView recentActivitiesGridView;
+    GridView recentActivitiesGridView,wa_essestials_gridview;
 
     TextView expandOrCollapseQuickAccess;
 
@@ -147,6 +151,8 @@ public class HomeActivity extends AppCompatActivity
     static Class classToBeCalledAfterAdClose;
 
     private static InterstitialAd mInterstitialAd;
+
+    WaEssentialsGridAdapter adapter;
 
     @Override
     protected void onResume() {
@@ -191,6 +197,19 @@ public class HomeActivity extends AppCompatActivity
                 Constants.HOME_ACTIVITY_LABEL);
 
         try {
+
+            String[] data = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48"};
+
+            // set up the RecyclerView
+
+            RecyclerView recyclerView = findViewById(R.id.rvNumbers);
+            int numberOfColumns = 6;
+            recyclerView.setLayoutManager(new GridLayoutManager(HomeActivity.this, numberOfColumns));
+            adapter = new WaEssentialsGridAdapter(HomeActivity.this, data);
+            adapter.setClickListener(HomeActivity.this);
+            recyclerView.setAdapter(adapter);
+
+            
             updateLayoutReferences();
 
             checkWhatsAppFilesAvailablility();
@@ -225,6 +244,11 @@ public class HomeActivity extends AppCompatActivity
         }
 
 
+    }
+
+    @Override
+    public void onItemClick(View view, int position) {
+        Log.i("TAG", "You clicked number " + adapter.getItem(position) + ", which is at cell position " + position);
     }
 
     private class StartHomeActivitiy extends AsyncTask<String, String, Long> {
@@ -272,6 +296,24 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected Long doInBackground(String... paths) {
 
+            //dummy code
+            // data to populate the RecyclerView with
+//            String[] data = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48"};
+//
+//            // set up the RecyclerView
+//
+//            RecyclerView recyclerView = findViewById(R.id.rvNumbers);
+//            int numberOfColumns = 6;
+//            recyclerView.setLayoutManager(new GridLayoutManager(HomeActivity.this, numberOfColumns));
+//            adapter = new WaEssentialsGridAdapter(HomeActivity.this, data);
+//            adapter.setClickListener(HomeActivity.this);
+//            recyclerView.setAdapter(adapter);
+
+//            String[] recentActivitiesArray = QuickAccess.calculateRecentsActivity();
+//            System.out.println("recentActivitiesArray: DUMMY "+recentActivitiesArray);
+//            QuickAccessGridAdapter recentActivitiesAdapter = new QuickAccessGridAdapter(HomeActivity.this, recentActivitiesArray);
+//            wa_essestials_gridview.setAdapter(recentActivitiesAdapter);
+            //dummy code
             try {
                 if (!AppSettingsDatabase.getJsonFile_Availability()) {
                     AppSettingsDatabase.createJsonFile();
@@ -437,6 +479,7 @@ public class HomeActivity extends AppCompatActivity
         animateCards();
 
         recentActivitiesGridView = findViewById(R.id.recents_gridview);
+        wa_essestials_gridview=findViewById(R.id.wa_essestials_gridview);
 
         expandOrCollapseQuickAccess = findViewById(R.id.expandOrCollapseQuickAccess);
         quickAccessLayout = findViewById(R.id.quickAccessLayout);
