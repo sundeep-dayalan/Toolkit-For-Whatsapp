@@ -260,6 +260,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
             });
 //            filesList.clear();
         } else {
+
             Async_deleteGlideCache asyncTask = new Async_deleteGlideCache();
             asyncTask.execute();
 
@@ -271,6 +272,7 @@ public class ViewFiles_GridView extends AppCompatActivity {
                     Glide.get(ViewFiles_GridView.this).clearMemory();
                 }
             });
+
 
 //            filesList.clear();
         }

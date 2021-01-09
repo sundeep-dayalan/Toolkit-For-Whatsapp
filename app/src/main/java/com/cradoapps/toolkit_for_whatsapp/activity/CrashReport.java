@@ -14,6 +14,7 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
+import com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseAnalyticsHelper;
 import com.cradoapps.whatsapp_toolkit.R;
 
 import java.io.File;
@@ -44,6 +45,11 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
         head_image = findViewById(R.id.head_image);
 
         System.out.println("Crash report activity started "+this);
+
+        new FirebaseAnalyticsHelper(CrashReport.this).logEvent(
+                113,
+                Constants.CRASH_REPORT_ACTIVITY_LABEL,
+                Constants.CRASH_REPORT_ACTIVITY_LABEL);
 
 
         Glide.with(this)

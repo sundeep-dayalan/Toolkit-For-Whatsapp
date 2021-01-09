@@ -1,4 +1,5 @@
 apply plugin: 'com.android.application'
+apply plugin: 'com.google.gms.google-services'
 
 android {
     aaptOptions {
@@ -270,5 +271,8 @@ dependencies {
     implementation 'com.github.Jay-Goo:RangeSeekBar:2.0.4'
 
     implementation 'com.google.android.play:core:1.8.0'
+
+    implementation platform('com.google.firebase:firebase-bom:26.2.0')
+    implementation 'com.google.firebase:firebase-analytics' // for firebase analytics
 
 }

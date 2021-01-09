@@ -54,6 +54,7 @@ import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClipboardMonitorService;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.FileUtils;
+import com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseAnalyticsHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.InAppReviewManager;
 import com.cradoapps.toolkit_for_whatsapp.Utils.QuickAccess;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
@@ -183,6 +184,11 @@ public class HomeActivity extends AppCompatActivity
         customFont_B = Typeface.createFromAsset(getAssets(), "fonts/googlesans_bold.ttf");
         customFont_L = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
         customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_regular.ttf");
+
+        new FirebaseAnalyticsHelper(HomeActivity.this).logEvent(
+                114,
+                Constants.HOME_ACTIVITY_LABEL,
+                Constants.HOME_ACTIVITY_LABEL);
 
         try {
             updateLayoutReferences();
@@ -719,6 +725,12 @@ public class HomeActivity extends AppCompatActivity
 //        intent.setDataAndType(uri,"*/*");
 //        startActivity(Intent.createChooser(intent, "Open Whatsapp Photos"));
 
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.MY_FILES_PHOTOS_ACTIVITY_LABEL,
+                Constants.MY_FILES_PHOTOS_ACTIVITY_LABEL);
+
+
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_MEDIA_PHOTOS).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
@@ -732,6 +744,11 @@ public class HomeActivity extends AppCompatActivity
     }
 
     public void open_Videos(View view) {
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.MY_FILES_VIDEOS_ACTIVITY_LABEL,
+                Constants.MY_FILES_VIDEOS_ACTIVITY_LABEL);
 
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_MEDIA_VIDEOS).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
@@ -748,6 +765,11 @@ public class HomeActivity extends AppCompatActivity
 
     public void open_Stickers(View view) {
 
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.MY_FILES_STICKERS_ACTIVITY_LABEL,
+                Constants.MY_FILES_STICKERS_ACTIVITY_LABEL);
+
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_MEDIA_STICKERS).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
@@ -763,6 +785,11 @@ public class HomeActivity extends AppCompatActivity
 
     public void open_VoiceNotes(View view) {
 //
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.MY_FILES_VOICENOTES_ACTIVITY_LABEL,
+                Constants.MY_FILES_VOICENOTES_ACTIVITY_LABEL);
 
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_MEDIA_VOICE_NOTES).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
@@ -783,6 +810,11 @@ public class HomeActivity extends AppCompatActivity
 
     public void open_GIF(View view) {
 
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.MY_FILES_GIF_ACTIVITY_LABEL,
+                Constants.MY_FILES_GIF_ACTIVITY_LABEL);
+
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_MEDIA_GIF).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
@@ -797,6 +829,11 @@ public class HomeActivity extends AppCompatActivity
     }
 
     public void open_Audio(View view) {
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.MY_FILES_AUDIO_ACTIVITY_LABEL,
+                Constants.MY_FILES_AUDIO_ACTIVITY_LABEL);
 
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_MEDIA_AUDIO).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
@@ -813,6 +850,10 @@ public class HomeActivity extends AppCompatActivity
 
     public void open_Documents(View view) {
 
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.MY_FILES_DOCUMENTS_ACTIVITY_LABEL,
+                Constants.MY_FILES_DOCUMENTS_ACTIVITY_LABEL);
 
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_MEDIA_DOCUMENTS).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
@@ -829,6 +870,11 @@ public class HomeActivity extends AppCompatActivity
     }
 
     public void goToMemoryManager(View view) {
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.MEMORY_MANAGER_ACTIVITY_LABEL,
+                Constants.MEMORY_MANAGER_ACTIVITY_LABEL);
 
         if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_MEDIA).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
@@ -849,6 +895,12 @@ public class HomeActivity extends AppCompatActivity
     }
 
     public void openPhotoEditor(View view) {
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.PHOTO_EDITOR_ACTIVITY_LABEL,
+                Constants.PHOTO_EDITOR_ACTIVITY_LABEL);
+
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_PHOTO_EDITOR_Activity);
 
@@ -861,6 +913,12 @@ public class HomeActivity extends AppCompatActivity
     }
 
     public void openStickerMaker(View view) {
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.STICKER_MAKER_ACTIVITY_LABEL,
+                Constants.STICKER_MAKER_ACTIVITY_LABEL);
+
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_STICKER_MAKER_Activity);
 
@@ -873,6 +931,12 @@ public class HomeActivity extends AppCompatActivity
     }
 
     public void openDP_Editor(View view) {
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.DP_EDITOR_ACTIVITY_LABEL,
+                Constants.DP_EDITOR_ACTIVITY_LABEL);
+
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_DP_EDITOR_Activity);
 
@@ -887,6 +951,12 @@ public class HomeActivity extends AppCompatActivity
     public void goToInstaDownloader(View view) {
 //        Intent intent = new Intent(HomeActivity.this, Insta_Downloader.class);
 //        startActivity(intent);
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.INSTA_DOWNLOADER_ACTIVITY_LABEL,
+                Constants.INSTA_DOWNLOADER_ACTIVITY_LABEL);
+
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_INSTA_DOWNLOADER_Activity);
 
@@ -909,6 +979,10 @@ public class HomeActivity extends AppCompatActivity
 
     public void openBroadcaster(View view) {
 
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.BROADCASTER_ACTIVITY_LABEL,
+                Constants.BROADCASTER_ACTIVITY_LABEL);
 
         ClickEffectBouncer.animate(getApplicationContext(), view);
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_BROADCASTER_Activity);
@@ -1713,6 +1787,11 @@ public class HomeActivity extends AppCompatActivity
 
     public void onRecentStories(View v) {
 
+        new FirebaseAnalyticsHelper(this).logEvent(
+                v.getId(),
+                Constants.WHATSAPP_STATUS_ACTIVITY_LABEL,
+                Constants.WHATSAPP_STATUS_ACTIVITY_LABEL);
+
         ClickEffectBouncer.animate(getApplicationContext(), v);
 
 
@@ -1834,6 +1913,11 @@ public class HomeActivity extends AppCompatActivity
 
     public void openVideoTrimmer(View view) {
 
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.VIDEO_TRIMMER_ACTIVITY_LABEL,
+                Constants.VIDEO_TRIMMER_ACTIVITY_LABEL);
+
         ClickEffectBouncer.animate(getApplicationContext(), view);
 
         QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_VIDEO_TRIMMER_Activity);
@@ -1847,6 +1931,11 @@ public class HomeActivity extends AppCompatActivity
     }
 
     public void openMyFiles(View view) {
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                view.getId(),
+                Constants.MY_FILES_ACTIVITY_LABEL,
+                Constants.MY_FILES_ACTIVITY_LABEL);
 
         ClickEffectBouncer.animate(getApplicationContext(), view);
 
@@ -1903,6 +1992,12 @@ public class HomeActivity extends AppCompatActivity
     //admob logics
 
     public void loadAndInitializeInterstitialAds(Context context) {
+
+        new FirebaseAnalyticsHelper(context).logEvent(
+                111,
+                Constants.INTERSITIAL_AD_LOAD,
+                Constants.INTERSITIAL_AD_LOAD);
+
         mInterstitialAd = new InterstitialAd(context);
         mInterstitialAd.setAdUnitId(context.getString(R.string.interstitialAdsAppId));
         mInterstitialAd.loadAd(new AdRequest.Builder().build());
@@ -1945,11 +2040,22 @@ public class HomeActivity extends AppCompatActivity
 
             if (mInterstitialAd.isLoaded()) {
 
+                new FirebaseAnalyticsHelper(HomeActivity.this).logEvent(
+                        111,
+                        Constants.INTERSITIAL_AD_SHOW,
+                        Constants.INTERSITIAL_AD_SHOW);
+
                 mInterstitialAd.show();
                 //new AdmobHelper().displayInterstitialAd(HomeActivity.this);
                 //new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
                 return true;
             } else {
+
+                new FirebaseAnalyticsHelper(HomeActivity.this).logEvent(
+                        112,
+                        Constants.INTERSITIAL_AD_MISSED,
+                        Constants.INTERSITIAL_AD_MISSED);
+
                 loadAndInitializeInterstitialAds(HomeActivity.this);
                 return false;
             }

@@ -35,6 +35,7 @@ import com.cradoapps.toolkit_for_whatsapp.Utils.AppSettingsDatabase;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.FileUtils;
+import com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseAnalyticsHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.toolkit_for_whatsapp.Widgets.Instructor_Floating_Service;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
@@ -79,6 +80,11 @@ public class Settings extends AppCompatActivity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         initViews();
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                123,
+                Constants.SETTINGS_ACTIVITY_LABEL,
+                Constants.SETTINGS_ACTIVITY_LABEL);
 
         //animate();
 

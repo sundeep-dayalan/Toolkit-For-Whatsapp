@@ -33,9 +33,11 @@ import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
+import com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Insta_Downloader;
 import com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.models.StoryModel;
 import com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.utils.InstaUtils;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
+import com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseAnalyticsHelper;
 import com.jsibbold.zoomage.ZoomageView;
 import com.cradoapps.toolkit_for_whatsapp.Utils.App;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
@@ -211,6 +213,11 @@ public class StoryFragment extends Fragment {
         save.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
+                new FirebaseAnalyticsHelper(context).logEvent(
+                        101,
+                        Constants.INSTA_DOWNLOADER_STORY_DOWNLOAD_BUTTON,
+                        Constants.INSTA_DOWNLOADER_STORY_DOWNLOAD_BUTTON);
 
                 ClickEffectBouncer.animate(getContext(), view);
 

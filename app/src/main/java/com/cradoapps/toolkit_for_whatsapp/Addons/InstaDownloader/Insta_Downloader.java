@@ -74,6 +74,7 @@ import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
 import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
+import com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseAnalyticsHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.RecentGalleryRefresher;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.toolkit_for_whatsapp.Widgets.Instructor_Floating_Service;
@@ -752,6 +753,12 @@ public class Insta_Downloader extends AppCompatActivity implements InternetConne
 
 
     public void download() throws JSONException, IOException {
+
+        new FirebaseAnalyticsHelper(Insta_Downloader.this).logEvent(
+                789,
+                Constants.INSTA_DOWNLOADER_POST_DOWNLOAD_BUTTON,
+                Constants.INSTA_DOWNLOADER_POST_DOWNLOAD_BUTTON);
+
 
         if (link_edit_text.getText().toString().trim().equals("")) {
             Toast.makeText(getApplicationContext(), "Please provide URL", Toast.LENGTH_LONG).show();

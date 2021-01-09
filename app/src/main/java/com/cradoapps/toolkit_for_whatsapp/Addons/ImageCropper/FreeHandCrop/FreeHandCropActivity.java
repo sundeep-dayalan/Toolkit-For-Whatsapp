@@ -45,7 +45,7 @@ public class FreeHandCropActivity extends AppCompatActivity {
     private SomeView mSomeView;
     private Uri imageUri;
     public static Bitmap publicBitmap, fullBitmap;
-    double POINTS_DISTANCE = 3;
+    double POINTS_DISTANCE = 5;
     TextView headerText;
     Typeface customFont, sans;
     int VIEW_WIDTH, VIEW_HEIGHT;

@@ -123,6 +123,13 @@ public class Constants {
     // ACTIVITY LABELS
     public static String STICKER_MAKER_ACTIVITY_LABEL = "Sticker Maker";
     public static String MY_FILES_ACTIVITY_LABEL = "My Files";
+    public static String MY_FILES_PHOTOS_ACTIVITY_LABEL = "My Files - Photos";
+    public static String MY_FILES_VIDEOS_ACTIVITY_LABEL = "My Files - Videos";
+    public static String MY_FILES_GIF_ACTIVITY_LABEL = "My Files - Gif";
+    public static String MY_FILES_AUDIO_ACTIVITY_LABEL = "My Files - Audio";
+    public static String MY_FILES_STICKERS_ACTIVITY_LABEL = "My Files - Stickers";
+    public static String MY_FILES_VOICENOTES_ACTIVITY_LABEL = "My Files - Voicenotes";
+    public static String MY_FILES_DOCUMENTS_ACTIVITY_LABEL = "My Files - Documents";
     public static String INSTA_DOWNLOADER_ACTIVITY_LABEL = "Insta Downloader";
     public static String VIDEO_TRIMMER_ACTIVITY_LABEL = "Video Trimmer";
     public static String PHOTO_EDITOR_ACTIVITY_LABEL = "Photo Editor";
@@ -130,6 +137,19 @@ public class Constants {
     public static String WHATSAPP_STATUS_ACTIVITY_LABEL = "Status Downloader";
     public static String BROADCASTER_ACTIVITY_LABEL = "Broadcaster";
     public static String MEMORY_MANAGER_ACTIVITY_LABEL = "Memory Manager";
+    public static String SETTINGS_ACTIVITY_LABEL = "Settings";
+    public static String BROADCASTER_SETTINGS_ACTIVITY_LABEL = "Broadcaster Settings";
+    public static String CRASH_REPORT_ACTIVITY_LABEL = "CrashReport";
+    public static String HOME_ACTIVITY_LABEL = "HomeActivity";
+
+    //for firebase analytics
+    public static String INSTA_DOWNLOADER_POST_DOWNLOAD_BUTTON = "Post Download Btn - Insta Downloader";
+    public static String INSTA_DOWNLOADER_STORY_DOWNLOAD_BUTTON = "Story Download Btn - Insta Downloader";
+    public static String INTERSITIAL_AD_LOAD = "Interstitial ad - Load";
+    public static String INTERSITIAL_AD_SHOW = "Interstitial ad - Show";
+    public static String INTERSITIAL_AD_MISSED = "Interstitial ad - Missed";
+
+
 
 
     //website links

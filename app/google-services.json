@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "478139989507",
+    "project_id": "toolkit-for-whatsapp---live",
+    "storage_bucket": "toolkit-for-whatsapp---live.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:478139989507:android:2b26f0b01dad2ccb00d836",
+        "android_client_info": {
+          "package_name": "com.cradoapps.toolkit_for_whatsapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "478139989507-arhcsfqp7rt6n1mr6p6osjp74q4c1acc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBES39H_qRvE2pjxgEKmGG5rAJ_ekpApi8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "478139989507-arhcsfqp7rt6n1mr6p6osjp74q4c1acc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

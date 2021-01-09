@@ -36,6 +36,8 @@ import com.balysv.materialripple.MaterialRippleLayout;
 import com.chivorn.smartmaterialspinner.SmartMaterialSpinner;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
+import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
+import com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseAnalyticsHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.toolkit_for_whatsapp.Widgets.Instructor_Floating_Service;
 import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
@@ -139,6 +141,11 @@ public class BroadcasterSettings extends AppCompatActivity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         Thread.setDefaultUncaughtExceptionHandler(new CrashReportListener(this));
+
+        new FirebaseAnalyticsHelper(this).logEvent(
+                456,
+                Constants.BROADCASTER_SETTINGS_ACTIVITY_LABEL,
+                Constants.BROADCASTER_SETTINGS_ACTIVITY_LABEL);
 
         gothic_B = Typeface.createFromAsset(getAssets(), "fonts/GOTHICB.TTF");
         customFont_M = Typeface.createFromAsset(getAssets(), "fonts/googlesans_medium.ttf");
