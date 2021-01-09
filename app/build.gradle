@@ -10,8 +10,8 @@ android {
         applicationId "com.cradoapps.toolkit_for_whatsapp"
         minSdkVersion 23
         targetSdkVersion 29
-        versionCode 13
-        versionName "2.8.4"
+        versionCode 14
+        versionName "2.8.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         def contentProviderAuthority = applicationId + ".stickercontentprovider"
         // Creates a placeholder property to use in the manifest.

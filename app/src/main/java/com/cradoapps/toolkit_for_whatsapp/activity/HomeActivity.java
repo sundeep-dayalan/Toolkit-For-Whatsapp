@@ -996,6 +996,8 @@ public class HomeActivity extends AppCompatActivity
 
     }
 
+    
+
     public void dummy(View view) {
 
         //animateCards();
