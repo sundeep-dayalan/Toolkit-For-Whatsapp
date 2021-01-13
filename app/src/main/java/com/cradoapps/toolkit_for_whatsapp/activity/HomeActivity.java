@@ -91,6 +91,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 
 import kotlin.random.Random;
 import pl.pawelkleczkowski.customgauge.CustomGauge;
@@ -726,7 +727,7 @@ public class HomeActivity extends AppCompatActivity
 //        startActivity(Intent.createChooser(intent, "Open Whatsapp Photos"));
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                964,
                 Constants.MY_FILES_PHOTOS_ACTIVITY_LABEL,
                 Constants.MY_FILES_PHOTOS_ACTIVITY_LABEL);
 
@@ -746,7 +747,7 @@ public class HomeActivity extends AppCompatActivity
     public void open_Videos(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                784,
                 Constants.MY_FILES_VIDEOS_ACTIVITY_LABEL,
                 Constants.MY_FILES_VIDEOS_ACTIVITY_LABEL);
 
@@ -766,7 +767,7 @@ public class HomeActivity extends AppCompatActivity
     public void open_Stickers(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                941,
                 Constants.MY_FILES_STICKERS_ACTIVITY_LABEL,
                 Constants.MY_FILES_STICKERS_ACTIVITY_LABEL);
 
@@ -787,7 +788,7 @@ public class HomeActivity extends AppCompatActivity
 //
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                937,
                 Constants.MY_FILES_VOICENOTES_ACTIVITY_LABEL,
                 Constants.MY_FILES_VOICENOTES_ACTIVITY_LABEL);
 
@@ -811,7 +812,7 @@ public class HomeActivity extends AppCompatActivity
     public void open_GIF(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                967,
                 Constants.MY_FILES_GIF_ACTIVITY_LABEL,
                 Constants.MY_FILES_GIF_ACTIVITY_LABEL);
 
@@ -831,7 +832,7 @@ public class HomeActivity extends AppCompatActivity
     public void open_Audio(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                183,
                 Constants.MY_FILES_AUDIO_ACTIVITY_LABEL,
                 Constants.MY_FILES_AUDIO_ACTIVITY_LABEL);
 
@@ -851,7 +852,7 @@ public class HomeActivity extends AppCompatActivity
     public void open_Documents(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                459,
                 Constants.MY_FILES_DOCUMENTS_ACTIVITY_LABEL,
                 Constants.MY_FILES_DOCUMENTS_ACTIVITY_LABEL);
 
@@ -872,7 +873,7 @@ public class HomeActivity extends AppCompatActivity
     public void goToMemoryManager(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                951,
                 Constants.MEMORY_MANAGER_ACTIVITY_LABEL,
                 Constants.MEMORY_MANAGER_ACTIVITY_LABEL);
 
@@ -897,7 +898,7 @@ public class HomeActivity extends AppCompatActivity
     public void openPhotoEditor(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                987,
                 Constants.PHOTO_EDITOR_ACTIVITY_LABEL,
                 Constants.PHOTO_EDITOR_ACTIVITY_LABEL);
 
@@ -915,7 +916,7 @@ public class HomeActivity extends AppCompatActivity
     public void openStickerMaker(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                963,
                 Constants.STICKER_MAKER_ACTIVITY_LABEL,
                 Constants.STICKER_MAKER_ACTIVITY_LABEL);
 
@@ -933,7 +934,7 @@ public class HomeActivity extends AppCompatActivity
     public void openDP_Editor(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                141,
                 Constants.DP_EDITOR_ACTIVITY_LABEL,
                 Constants.DP_EDITOR_ACTIVITY_LABEL);
 
@@ -953,7 +954,7 @@ public class HomeActivity extends AppCompatActivity
 //        startActivity(intent);
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                980,
                 Constants.INSTA_DOWNLOADER_ACTIVITY_LABEL,
                 Constants.INSTA_DOWNLOADER_ACTIVITY_LABEL);
 
@@ -980,7 +981,7 @@ public class HomeActivity extends AppCompatActivity
     public void openBroadcaster(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                954,
                 Constants.BROADCASTER_ACTIVITY_LABEL,
                 Constants.BROADCASTER_ACTIVITY_LABEL);
 
@@ -996,7 +997,7 @@ public class HomeActivity extends AppCompatActivity
 
     }
 
-    
+
 
     public void dummy(View view) {
 
@@ -1019,6 +1020,8 @@ public class HomeActivity extends AppCompatActivity
 //            }
         //  }
 
+//        ArrayList<String> str=null;
+//        System.out.println(str.size());
 
         //SharedPrefs.getAllSharePreferences(this);
     }
@@ -1916,7 +1919,7 @@ public class HomeActivity extends AppCompatActivity
     public void openVideoTrimmer(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                187,
                 Constants.VIDEO_TRIMMER_ACTIVITY_LABEL,
                 Constants.VIDEO_TRIMMER_ACTIVITY_LABEL);
 
@@ -1935,7 +1938,7 @@ public class HomeActivity extends AppCompatActivity
     public void openMyFiles(View view) {
 
         new FirebaseAnalyticsHelper(this).logEvent(
-                view.getId(),
+                852,
                 Constants.MY_FILES_ACTIVITY_LABEL,
                 Constants.MY_FILES_ACTIVITY_LABEL);
 

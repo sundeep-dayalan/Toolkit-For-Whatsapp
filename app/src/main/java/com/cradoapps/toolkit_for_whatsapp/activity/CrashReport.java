@@ -15,14 +15,19 @@ import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseAnalyticsHelper;
+import com.cradoapps.whatsapp_toolkit.BuildConfig;
 import com.cradoapps.whatsapp_toolkit.R;
 
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.io.RandomAccessFile;
 import java.io.StringWriter;
+import java.text.DecimalFormat;
 import java.util.Date;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class CrashReport extends AppCompatActivity implements Thread.UncaughtExceptionHandler {
 
@@ -105,9 +110,10 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
             }
             FileWriter myWriter = new FileWriter(Constants.ERRORLOGS_FILE_PATH, true);
             myWriter.write("-----------------------------------------------\n");
-            myWriter.write("HD: " + "CRADO-TOOLKIT FOR WHATSAPP-CRASH REPORT" + "\n");  //do not alter this header
+            myWriter.write("HD: " + "CRADO-TOOLKIT FOR WHATSAPP-CRASH REPORT " + BuildConfig.VERSION_NAME + "\n");  //do not alter this header
             myWriter.write("TS: " + currentDateTimeString + "\n");
             myWriter.write("CN: " + Filename + "\n");
+            //myWriter.write("OS: " + getOsDetails() + "\n");
             myWriter.write("-----------------------------------------------\n");
             myWriter.write(sStackTrace + "\n\n\n\n");
 
@@ -169,9 +175,10 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
             }
             FileWriter myWriter = new FileWriter(Constants.ERRORLOGS_FILE_PATH, true);
             myWriter.write("-----------------------------------------------\n");
-            myWriter.write("HD: " + "CRADO-TOOLKIT FOR WHATSAPP-CRASH REPORT" + "\n");  //do not alter this header
+            myWriter.write("HD: " + "CRADO-TOOLKIT FOR WHATSAPP-CRASH REPORT " + BuildConfig.VERSION_NAME + "\n");  //do not alter this header
             myWriter.write("TS: " + currentDateTimeString + "\n");
             myWriter.write("CN: " + Filename + "\n");
+            //myWriter.write("OS: " + getOsDetails() + "\n");
             myWriter.write("-----------------------------------------------\n");
             myWriter.write(sStackTrace + "\n\n\n\n");
 
@@ -211,6 +218,8 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
         }
 
     }
+
+
 
     public void goBack(View view) {
 
