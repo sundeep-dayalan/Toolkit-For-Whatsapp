@@ -176,6 +176,7 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
                             try {
                                 //Toast.makeText(mContext,mDataset.get(ourPosition).toString(), Toast.LENGTH_SHORT).show();
 
+                                System.out.println("Saving");
                                 FileOperations.saveAndRefreshFiles(mDataset.get(ourPosition));
                                 String msg = "Saved to - " + Constants.MY_FILES_ACTIVITY_LABEL + "/" + Constants.WHATSAPP_STATUS_ACTIVITY_LABEL;
                                 Toast.makeText(mContext, msg, Toast.LENGTH_SHORT).show();

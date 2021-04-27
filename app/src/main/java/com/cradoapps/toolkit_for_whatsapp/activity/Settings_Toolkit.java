@@ -29,7 +29,6 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.cradoapps.toolkit_for_whatsapp.Addons.PhotoEditor.CustomEffect;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
 import com.cradoapps.toolkit_for_whatsapp.Utils.AppSettingsDatabase;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
@@ -54,7 +53,7 @@ import java.text.DecimalFormat;
 
 import me.grantland.widget.AutofitTextView;
 
-public class Settings extends AppCompatActivity {
+public class Settings_Toolkit extends AppCompatActivity {
 
     private static final int SYSTEM_ALERT_WINDOW_PERMISSION = 2084;
     private static final int CONFIRM_TO_DELETE = 1;
@@ -180,7 +179,7 @@ public class Settings extends AppCompatActivity {
     public void restoreStickerGeneratorFunctionality(View view) {
         ClickEffectBouncer.animate(getApplicationContext(), view);
 
-        AlertDialog.Builder builder1 = new AlertDialog.Builder(Settings.this);
+        AlertDialog.Builder builder1 = new AlertDialog.Builder(Settings_Toolkit.this);
         builder1.setMessage("By restoring previous data, some of your recently created sticker packs or " +
                 "added stickers can be loosed. Agree and continue?");
         builder1.setCancelable(true);
@@ -203,7 +202,7 @@ public class Settings extends AppCompatActivity {
                                 try {
                                     copyFile(backupFile, new File(restoreDestination, Constants.STICKERS_DATABASE_JSON_FILE_NAME));
                                 } catch (IOException e) {
-                                    CrashReport.convertAndWriteExceptionToCrashReport(e,Settings.this);
+                                    CrashReport.convertAndWriteExceptionToCrashReport(e, Settings_Toolkit.this);
                                     e.printStackTrace();
                                 }
                             }
@@ -234,7 +233,7 @@ public class Settings extends AppCompatActivity {
 
         ClickEffectBouncer.animate(getApplicationContext(), view);
 
-        AlertDialog.Builder builder1 = new AlertDialog.Builder(Settings.this);
+        AlertDialog.Builder builder1 = new AlertDialog.Builder(Settings_Toolkit.this);
         builder1.setMessage("By restoring previous data, some of your recently created broadcasts or " +
                 "added media files can be loosed. Agree and continue?");
         builder1.setCancelable(true);
@@ -257,7 +256,7 @@ public class Settings extends AppCompatActivity {
                                 try {
                                     copyFile(backupFile, new File(restoreDestination, Constants.BROADCASTER_DATABASE_JSON_FILE_NAME));
                                 } catch (IOException e) {
-                                    CrashReport.convertAndWriteExceptionToCrashReport(e,Settings.this);
+                                    CrashReport.convertAndWriteExceptionToCrashReport(e, Settings_Toolkit.this);
                                     e.printStackTrace();
                                 }
                             }
@@ -291,7 +290,7 @@ public class Settings extends AppCompatActivity {
 
         ClickEffectBouncer.animate(getApplicationContext(), view);
 
-        AlertDialog.Builder builder1 = new AlertDialog.Builder(Settings.this);
+        AlertDialog.Builder builder1 = new AlertDialog.Builder(Settings_Toolkit.this);
         builder1.setMessage("By restoring previous data, some of your recently downloaded posts " +
                 " will be downloaded again. Agree and continue?");
         builder1.setCancelable(true);
@@ -315,7 +314,7 @@ public class Settings extends AppCompatActivity {
                                 try {
                                     copyFile(backupFile, new File(restoreDestination, Constants.INSTADOWNLOADER_DATABASE_JSON_FILE_NAME));
                                 } catch (IOException e) {
-                                    CrashReport.convertAndWriteExceptionToCrashReport(e,Settings.this);
+                                    CrashReport.convertAndWriteExceptionToCrashReport(e, Settings_Toolkit.this);
                                     e.printStackTrace();
                                 }
                             }
@@ -447,7 +446,7 @@ public class Settings extends AppCompatActivity {
         protected Long doInBackground(String... paths) {
 
 
-            if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(Settings.this)))) {
+            if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(Settings_Toolkit.this)))) {
 
                 runOnUiThread(() -> {
                     allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
@@ -466,7 +465,7 @@ public class Settings extends AppCompatActivity {
             if (Build.VERSION.SDK_INT >= 23) {
                 final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
-                if (ContextCompat.checkSelfPermission(Settings.this,
+                if (ContextCompat.checkSelfPermission(Settings_Toolkit.this,
                         Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
 
                     runOnUiThread(() -> {
@@ -733,7 +732,7 @@ public class Settings extends AppCompatActivity {
 
         getAutostartPermission();
 
-        Intent serviceIntent = new Intent(Settings.this, Instructor_Floating_Service.class);
+        Intent serviceIntent = new Intent(Settings_Toolkit.this, Instructor_Floating_Service.class);
         serviceIntent.putExtra(Instructor_Floating_Service.TYPE_INTENT_KEY, Instructor_Floating_Service.TYPE_AUTOSTART);
         startService(serviceIntent);
     }
@@ -748,7 +747,7 @@ public class Settings extends AppCompatActivity {
 
             case SYSTEM_ALERT_WINDOW_PERMISSION: {
 
-                if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(Settings.this)))) {
+                if (!((Build.VERSION.SDK_INT < Build.VERSION_CODES.M) || (android.provider.Settings.canDrawOverlays(Settings_Toolkit.this)))) {
 
                     allowfloatingWindow_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
                 } else {
@@ -762,7 +761,7 @@ public class Settings extends AppCompatActivity {
                 if (Build.VERSION.SDK_INT >= 23) {
                     final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
-                    if (ContextCompat.checkSelfPermission(Settings.this,
+                    if (ContextCompat.checkSelfPermission(Settings_Toolkit.this,
                             Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
 
                         storage_Btn_TV.setText(getApplicationContext().getString(R.string.allow_str));
@@ -1096,7 +1095,7 @@ public class Settings extends AppCompatActivity {
     }
 
     private void askForConfirmationToDelete(String key) {
-        AppNotice notice = new AppNotice(Settings.this);
+        AppNotice notice = new AppNotice(Settings_Toolkit.this);
         notice.setCancelable(true);
         notice.setGravityCenter();
         notice.askForConfirmationToChangeSettings(this, key);

@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.Settings">
+    tools:context="com.cradoapps.toolkit_for_whatsapp.activity.Settings_Toolkit">
 
     <RelativeLayout
         android:id="@+id/header"

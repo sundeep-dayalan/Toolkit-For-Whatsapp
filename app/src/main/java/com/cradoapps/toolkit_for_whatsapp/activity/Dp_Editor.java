@@ -356,31 +356,7 @@ public class Dp_Editor extends AppCompatActivity  implements   CropIwaResultRece
 
     }
 
-    private Uri getTempUri() {
-        return Uri.fromFile(getTempFile());
-    }
 
-    private File getTempFile() {
-        if (isSDCARDMounted()) {
-
-            File f = new File(Environment.getExternalStorageDirectory(), TEMP_PHOTO_FILE);
-            try {
-                f.createNewFile();
-            } catch (IOException e) {
-
-            }
-            return f;
-        } else {
-            return null;
-        }
-    }
-
-    private boolean isSDCARDMounted() {
-        String status = Environment.getExternalStorageState();
-        if (status.equals(Environment.MEDIA_MOUNTED))
-            return true;
-        return false;
-    }
 
 
     protected void onActivityResult(int requestCode, int resultCode,
@@ -449,7 +425,7 @@ public class Dp_Editor extends AppCompatActivity  implements   CropIwaResultRece
             if (isExternalStorageDocument(uri)) {
                 final String docId = DocumentsContract.getDocumentId(uri);
                 final String[] split = docId.split(":");
-                return Environment.getExternalStorageDirectory() + "/" + split[1];
+                return Constants.get_STORAGE_DIRECTORY() + "/" + split[1];
             } else if (isDownloadsDocument(uri)) {
                 final String id = DocumentsContract.getDocumentId(uri);
                 uri = ContentUris.withAppendedId(
@@ -582,7 +558,7 @@ public class Dp_Editor extends AppCompatActivity  implements   CropIwaResultRece
 //        Canvas canvas = new Canvas(bitmap);
 //        root_layout.draw(canvas);
 
-            File tempDir = Environment.getExternalStorageDirectory();
+            File tempDir = new File(Constants.get_STORAGE_DIRECTORY());
             tempDir = new File(Constants.DP_EDITOR_FILES_PATH);
             if (tempDir.exists()) {
 

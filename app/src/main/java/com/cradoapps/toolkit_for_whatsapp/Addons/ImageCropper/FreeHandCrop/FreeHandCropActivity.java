@@ -435,38 +435,6 @@ public class FreeHandCropActivity extends AppCompatActivity {
     }
 
 
-    public Uri getImageUri(Context inContext, Bitmap inImage) {
-//        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-
-//        String root = Environment.getExternalStorageDirectory().getPath();
-        try {
-            File file = File.createTempFile("cutout_tmp", "png", Environment.getExternalStorageDirectory());
-            FileOutputStream out = new FileOutputStream(file);
-            inImage.compress(Bitmap.CompressFormat.PNG, 95, out);
-
-        } catch (IOException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-            e.printStackTrace();
-        }
-        String path = MediaStore.Images.Media.insertImage(inContext.getContentResolver(), inImage, "Title", null);
-        return Uri.parse(path);
-//
-//        String root = Environment.getExternalStorageDirectory().getPath();
-//        String fname = "Image4.png";
-//        File file = new File (root, fname);
-//        FileOutputStream out=null;
-//        try {
-//            out = new FileOutputStream(file);
-//        } catch (FileNotFoundException e) {
-//            e.printStackTrace();
-//        }
-//        mBitmap.setHasAlpha(true);
-//
-//        inImage.compress(Bitmap.CompressFormat.PNG, 100, out);
-//        String path = MediaStore.Images.Media.insertImage(inContext.getContentResolver(), inImage, "Title", null);
-//        return Uri.parse(path);
-
-    }
 
 
     public double getDistanceBetweenPoints(Point point1, Point point2) {

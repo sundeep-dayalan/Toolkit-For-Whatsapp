@@ -1,0 +1,67 @@
+
+W	java:S125ï"<This block of commented-out lines of code should be removed.(ŒøŞØúÿÿÿÿ
+t	java:S1163"ZRename this field "identifier_data" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Å€¯ûÿÿÿÿ
+P	java:S125["<This block of commented-out lines of code should be removed.(Ú·êf
+W	java:S125†"<This block of commented-out lines of code should be removed.(íƒ²ÿÿÿÿÿ
+R	java:S125Œ"<This block of commented-out lines of code should be removed.(®Úò
+W	java:S125ô"<This block of commented-out lines of code should be removed.(ŒøŞØúÿÿÿÿ
+V	java:S110)"<This class has 9 parents which is greater than 5 authorized.(¿—¿òşÿÿÿÿ
+R	java:S125„"<This block of commented-out lines of code should be removed.(‚ºû¬
+j	java:S1164"URename this field "brush_size" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(º¢
+m
+java:S11041"RMake isZoom a static final constant or non-public and provide accessors if needed.(÷ÁÇœüÿÿÿÿ
+k	java:S1165"VRename this field "sans_medium" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÙÊ³›
+W	java:S125¶"<This block of commented-out lines of code should be removed.(º¯™ïüÿÿÿÿ
+?
+java:S16595")Declare "sans_medium" on a separate line.(ÙÊ³›
+p	java:S1168"[Rename this field "continue_section" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(´­Õ
+v
+java:S11043"[Make identifier_data a static final constant or non-public and provide accessors if needed.(Å€¯ûÿÿÿÿ
+H
+java:S1068+"-Remove this unused "mSomeView" private field.(â¿™ğÿÿÿÿÿ
+G
+java:S1068,",Remove this unused "imageUri" private field.(Ø°´şÿÿÿÿ
+W	java:S125ë"<This block of commented-out lines of code should be removed.(õË¼¼úÿÿÿÿ
+F
+java:S1144¡"/Remove this unused private "setMargins" method.(ñ¶õï
+A
+java:S1068*"+Remove this unused "mBitmap" private field.(ÌÍ“­
+>
+java:S16594"(Declare "Brush_info" on a separate line.(º¢
+˜
+java:S1186˜"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(‰ÁÕ–
+R	java:S125í"<This block of commented-out lines of code should be removed.(âóó˜
+Q
+java:S1128"4Remove this unused import 'android.content.Context'.(©Ê‰è8™ï¼/
+U
+java:S1128"3Remove this unused import 'android.os.Environment'.(É¿‹Ãûÿÿÿÿ8™ï¼/
+\
+java:S1128#":Remove this unused import 'java.io.FileNotFoundException'.(·î™ùÿÿÿÿ8™ï¼/
+:
+java:S16594"$Declare "remove" on a separate line.(º¢
+
+java:S1186“"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ®çâùÿÿÿÿ
+j	java:S1164"URename this field "Brush_info" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(º¢
+l	java:S1169"WRename this field "btn_continue" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¾ë
+l
+java:S1104/"QMake isAdd a static final constant or non-public and provide accessors if needed.(ÿÙ™†ûÿÿÿÿ
+n	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(­ÇÍ/
+j	java:S1162"URename this field "IDENTIFIER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëÛÀ‡
+U
+java:S1128"8Remove this unused import 'android.provider.MediaStore'.(ãçšş8™ï¼/
+>
+java:S16594"(Declare "brush_size" on a separate line.(º¢
+>
+java:S1604r"(Make this anonymous inner class a lambda(Ê‚Á’
+B
+java:S1172’"+Remove this unused method parameter "view".(©Ò“¶
+R	java:S125Æ"<This block of commented-out lines of code should be removed.( ò’Ù
+V	java:S125]"<This block of commented-out lines of code should be removed.(–ñÌÿÿÿÿÿ
+V	java:S125b"<This block of commented-out lines of code should be removed.(˜İşÿÿÿÿ
+Q	java:S125j"<This block of commented-out lines of code should be removed.(¤äÃ£
+8
+java:S16595""Declare "sans" on a separate line.(ÙÊ³›
+>
+java:S1604W"(Make this anonymous inner class a lambda(§¨í÷
+7
+java:S16594"!Declare "add" on a separate line.(º¢

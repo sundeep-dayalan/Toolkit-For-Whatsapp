@@ -1,25 +1,28 @@
 
-J
-java:S1066b"/Merge this if statement with the enclosing one.(¾°ôªøÿÿÿÿ
 †
-java:S1319o"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(æ´Õ
-^
-java:S1874"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(æ›Æüÿÿÿÿ
+java:S1319x"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(æ´Õ
 m
-java:S3776K"RRefactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.(ö“’İÿÿÿÿÿ
+java:S3776P"RRefactor this method to reduce its Cognitive Complexity from 22 to the 15 allowed.(ö“’İÿÿÿÿÿ
+J
+java:S1066h"/Merge this if statement with the enclosing one.(¾°ôªøÿÿÿÿ
+J
+java:S1066?"/Merge this if statement with the enclosing one.(ñÙÓîúÿÿÿÿ
 O
 java:S1118":Add a private constructor to hide the implicit public one.(ÎÓƒd
+
+java:S1319†"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ş€øÆ8¾ˆ–¼/
+X	java:S125 "<This block of commented-out lines of code should be removed.(ê’¡ä8¾ˆ–¼/
+X	java:S125Y"<This block of commented-out lines of code should be removed.(ê’¡ä8¾ˆ–¼/
 †
-java:S1319}"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ş€øÆ
-E
-java:S3740'"/Provide the parametrized type for this generic.(ñ¦—†
-J
-java:S1066>"/Merge this if statement with the enclosing one.(ñÙÓîúÿÿÿÿ
+java:S1319}"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ËÆÕ
+‡
+java:S1319‚"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Äİ­ƒ
 >
-java:S1604'"(Make this anonymous inner class a lambda(ñ¦—†
-†
-java:S1319t"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ËÆÕ
-†
-java:S1319y"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(Äİ­ƒ
+java:S1604("(Make this anonymous inner class a lambda(ñ¦—†
 m
-java:S3776"RRefactor this method to reduce its Cognitive Complexity from 21 to the 15 allowed.(ŠŞÏ’úÿÿÿÿ
+java:S3776"RRefactor this method to reduce its Cognitive Complexity from 27 to the 15 allowed.(ŠŞÏ’úÿÿÿÿ
+V	java:S106–"9Replace this use of System.out or System.err by a logger.(¶ÂÀ¶8‹šˆß/
+U
+java:S1128"3Remove this unused import 'android.os.Environment'.(É¿‹Ãûÿÿÿÿ8ãì—¼/
+E
+java:S3740("/Provide the parametrized type for this generic.(ñ¦—†

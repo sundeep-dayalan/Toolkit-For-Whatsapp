@@ -7,15 +7,24 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
+import com.cradoapps.toolkit_for_whatsapp.Utils.App;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
 import com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseAnalyticsHelper;
+import com.cradoapps.toolkit_for_whatsapp.Utils.HttpEngine;
+import com.cradoapps.toolkit_for_whatsapp.Utils.InternetConnectivityHelper;
+import com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs;
 import com.cradoapps.whatsapp_toolkit.R;
+import com.google.gson.Gson;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -23,6 +32,10 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+
+import okhttp3.Response;
 
 public class CrashReport extends AppCompatActivity implements Thread.UncaughtExceptionHandler {
 
@@ -64,6 +77,8 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
             System.out.println("Error received in Error Handler: \n" + stackTrace);
 
             if (stackTrace != null && className_erroroccured != null && !stackTrace.isEmpty() && !className_erroroccured.isEmpty()) {
+
+
                 writeExceptionToCrashReport(stackTrace, className_erroroccured);
             }
 
@@ -226,11 +241,12 @@ public class CrashReport extends AppCompatActivity implements Thread.UncaughtExc
     }
 
     public void goToSettings(View view) {
-        Intent in = new Intent(CrashReport.this, Settings.class);
+        Intent in = new Intent(CrashReport.this, Settings_Toolkit.class);
         startActivity(in);
     }
 
     public void sendCrashReport(View view) {
         mailExceptionFile();
     }
+
 }

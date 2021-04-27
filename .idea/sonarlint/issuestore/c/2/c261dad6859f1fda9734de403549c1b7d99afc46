@@ -1,0 +1,23 @@
+
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(‚û€
+K
+java:S1481P"0Remove this unused "contentFile" local variable.(ÈôÊÍúÿÿÿÿ
+w
+java:S1104"aMake stickerPacksContainer a static final constant or non-public and provide accessors if needed.(¿ÿé
+b
+java:S2095q"LUse try-with-resources or close this "BufferedWriter" in a "finally" clause.(Æª¢—
+Z
+java:S1854P"?Remove this useless assignment to local variable "contentFile".(ÈôÊÍúÿÿÿÿ
+V	java:S1258"<This block of commented-out lines of code should be removed.(øÉ›øÿÿÿÿ
+V	java:S125;"<This block of commented-out lines of code should be removed.(´×ïÿÿÿÿÿ
+V	java:S125Z"<This block of commented-out lines of code should be removed.(î´ş»ûÿÿÿÿ
+e
+java:S2095†"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(ŠÀø¯
+Q	java:S125`"<This block of commented-out lines of code should be removed.(¾“¹Ú
+Q
+java:S1444";Make this "public static stickerPacksContainer" field final(¿ÿé
+V	java:S125K"<This block of commented-out lines of code should be removed.(–Äïôüÿÿÿÿ
+O
+java:S1118":Add a private constructor to hide the implicit public one.(¶€…V
+e
+java:S2095•"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(ŠÀø¯

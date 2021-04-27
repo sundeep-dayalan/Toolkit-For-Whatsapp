@@ -285,45 +285,6 @@ public class ExampleDataProvider extends AbstractDataProvider {
         }
     }
 
-    void initJsonArray() {
-        JSONArray array = new JSONArray();
-        File sdCard = Environment.getExternalStorageDirectory();
-        String rootFolder = Environment.getExternalStorageDirectory().getAbsolutePath() + "/Pictures";
-//        File sdCard = new File(rootFolder);
-        File parDir = new File(sdCard, "Pictures");
-//        File dir=new File(parDir,"Screenshots");
-        int i = 0;
-        for (File f : parDir.listFiles()) {
-            if (f.isFile()) {
-//                Uri uri;
-                String caption = "Index" + i;
-                String name = f.getName();
-                String filePath = rootFolder + "/" + name;
-//                System.out.println("Corrupt:"+filePath);
-//                uri=Uri.fromFile(new File(filePath));
-//                mData.add(new ConcreteData(uri,caption,i));
-                JSONObject object = new JSONObject();
-                try {
-                    object.put("path", filePath);
-                    object.put("caption", caption);
-                    array.put(object);
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-                i++;
-            }
-            // do whatever you want with filename
-        }
-//        sourceJsonArray=array;
-    }
-
-    public Uri getImageUri(Bitmap src, Bitmap.CompressFormat format, int quality) {
-        ByteArrayOutputStream os = new ByteArrayOutputStream();
-        src.compress(format, quality, os);
-
-        String path = MediaStore.Images.Media.insertImage(App.getAppContext().getContentResolver(), src, "title", null);
-        return Uri.parse(path);
-    }
 
     void setSourceJsonArrayToList() {
 

@@ -1,0 +1,429 @@
+
+T	java:S106É"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+l	java:S117™"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+g	java:S117è"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÙÒÖ±
+T	java:S106¤"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+l	java:S117²"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+g
+java:S1192Z"LDefine a constant instead of duplicating this literal "categories" 13 times.(ƒ›Ô÷ıÿÿÿÿ
+g	java:S117ó"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+Q	java:S125ú"<This block of commented-out lines of code should be removed.(…‡`
+W	java:S125Â"<This block of commented-out lines of code should be removed.(‰Û˜‚ÿÿÿÿÿ
+g	java:S117§"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(øĞÒÁ
+k
+java:S1192ã"TDefine a constant instead of duplicating this literal "isStatusBroadcaster" 3 times.(Éº½Ä
+l	java:S117Ì"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+l	java:S117Ÿ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+i
+java:S1854ñ"MRemove this useless assignment to local variable "broadcastObject_arr_drive".(ªµ±ıúÿÿÿÿ
+ƒ
+java:S1130è"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ù˜Ş—
+ˆ
+java:S1130Ú"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(Òâ úÿÿÿÿ
+ˆ
+java:S1130Ñ"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(  ê´øÿÿÿÿ
+T	java:S106¤"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+l	java:S117à"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÃèĞšûÿÿÿÿ
+l	java:S117›"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Äãåôüÿÿÿÿ
+s
+java:S3008"XRename this field "FILE_LOCATION" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ñ•£şÿÿÿÿ
+‚
+java:S1130‹"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ß°âU
+l	java:S117õ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+O	java:S106Ş"9Replace this use of System.out or System.err by a logger.(ì‡¡«
+g	java:S117Ø"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÙÒÖ±
+i	java:S100¥"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ßÊ¾¡úÿÿÿÿ
+N	java:S106½"9Replace this use of System.out or System.err by a logger.(©›Ô{
+Y
+java:S1854è"BRemove this useless assignment to local variable "categories_arr".(ÙÒÖ±
+l	java:S117‰"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®£Øùûÿÿÿÿ
+l	java:S117€"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+_
+java:S1854ò"CRemove this useless assignment to local variable "broadcasts_size".(·‚Ù‡ıÿÿÿÿ
+g	java:S117¤"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+T	java:S106§"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+O	java:S106ƒ
+"9Replace this use of System.out or System.err by a logger.(ü£ò
+T	java:S106ô"9Replace this use of System.out or System.err by a logger.(Îíî¼ıÿÿÿÿ
+W	java:S125¸"<This block of commented-out lines of code should be removed.(û¢ã°üÿÿÿÿ
+l	java:S117³"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+N	java:S106ı"9Replace this use of System.out or System.err by a logger.(Ò÷
+l	java:S117·"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+F
+java:S1481ç"/Remove this unused "fileObject" local variable.(ÌÉÑ
+W	java:S125ì"<This block of commented-out lines of code should be removed.(ßÓ‚Æøÿÿÿÿ
+T	java:S106Ò"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+g	java:S117ç"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡­ç
+Q
+java:S1141
+"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+g	java:S117ë"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ó»Ç
+W	java:S125‡"<This block of commented-out lines of code should be removed.(‰Û˜‚ÿÿÿÿÿ
+l	java:S117Õ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ıà…àúÿÿÿÿ
+D	java:S108Á")Either remove or fill this block of code.(á™Çµşÿÿÿÿ
+T	java:S106–"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+n
+java:S3776"RRefactor this method to reduce its Cognitive Complexity from 20 to the 15 allowed.(È‡Ğ€ûÿÿÿÿ
+O	java:S106Ã	"9Replace this use of System.out or System.err by a logger.(ü£ò
+Q	java:S125’"<This block of commented-out lines of code should be removed.(…‡`
+ˆ
+java:S1130“"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ÇÍ¡üÿÿÿÿ
+T	java:S106•
+"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+g
+java:S1192_"LDefine a constant instead of duplicating this literal "FolderNames" 9 times.(ªƒ¿Ôúÿÿÿÿ
+Y
+java:S1854£"BRemove this useless assignment to local variable "categories_arr".(ÙÒÖ±
+U
+java:S1854ç">Remove this useless assignment to local variable "fileObject".(ÌÉÑ
+ƒ
+java:S1130 "lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(½¬Ò–
+W	java:S125Ê"<This block of commented-out lines of code should be removed.(‰Û˜‚ÿÿÿÿÿ
+X	java:S107Ë"=Method has 11 parameters, which is greater than 7 authorized.(íã¸ùıÿÿÿÿ
+W	java:S125å"<This block of commented-out lines of code should be removed.(ßº€Òüÿÿÿÿ
+t
+java:S1104"YMake FILE_LOCATION a static final constant or non-public and provide accessors if needed.(ñ•£şÿÿÿÿ
+ˆ
+java:S1130à"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ÃèĞšûÿÿÿÿ
+g	java:S117î"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(˜ÔÆ´
+l	java:S117ì
+"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+g	java:S117ë"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÈÙ—
+d
+java:S1854å"MRemove this useless assignment to local variable "broadcastObject_arr_drive".(ÛÌÙà
+N	java:S106Á"9Replace this use of System.out or System.err by a logger.(¸¡s
+T	java:S106©	"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+O	java:S106½
+"9Replace this use of System.out or System.err by a logger.(ü£ò
+g	java:S117…"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·êí
+ˆ
+java:S1130¹"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ñ„ìøÿÿÿÿ
+g
+java:S1192ş"PDefine a constant instead of duplicating this literal "localFilePaths" 11 times.(¥¯Å×
+J
+java:S1481è"3Remove this unused "categories_arr" local variable.(ÙÒÖ±
+V
+java:S1854ª"?Remove this useless assignment to local variable "driveObject".(±Ä×
+g	java:S117ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+R	java:S125Ş"<This block of commented-out lines of code should be removed.(¸Üè¥
+Y
+java:S1854¥"CRemove this useless assignment to local variable "broadcastObject".(‚Ñ¶`
+l	java:S117Ø"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+O	java:S106˜	"9Replace this use of System.out or System.err by a logger.(ü£ò
+T	java:S106Ü	"9Replace this use of System.out or System.err by a logger.(ü­–âşÿÿÿÿ
+e
+java:S1192ä"NDefine a constant instead of duplicating this literal "workManagerID" 6 times.(·¨Şû
+O	java:S106²"9Replace this use of System.out or System.err by a logger.(Ïî½³
+g	java:S117§"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÛÌÙà
+g	java:S117 "QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+ˆ
+java:S1130Ø"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ãíÕÌûÿÿÿÿ
+N	java:S1069"9Replace this use of System.out or System.err by a logger.( ÀŒ
+l	java:S117ô"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+Q	java:S125†"<This block of commented-out lines of code should be removed.(…‡`
+W	java:S125Ç"<This block of commented-out lines of code should be removed.(ÁÛÔúøÿÿÿÿ
+m
+java:S1192T"RDefine a constant instead of duplicating this literal "RootFolderDriveId" 3 times.(ÉÃ¹´ıÿÿÿÿ
+l	java:S117í"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ıØ°¾øÿÿÿÿ
+P
+java:S1481ò"4Remove this unused "broadcasts_size" local variable.(·‚Ù‡ıÿÿÿÿ
+T	java:S106Å"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+g	java:S117ë
+"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+g	java:S117Ú"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+W	java:S125…"<This block of commented-out lines of code should be removed.(‰Û˜‚ÿÿÿÿÿ
+g	java:S117İ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ¿ö¾
+d
+java:S1854ä"MRemove this useless assignment to local variable "broadcastObject_arr_local".(Ó»Ç
+‚
+java:S1130µ	"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(øÑî
+h
+java:S1192÷"QDefine a constant instead of duplicating this literal "isBackupUpToDate" 3 times.(ÕøëÉ
+g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø’¬ì
+Œ
+java:S1319ù"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(ëËÄŞÿÿÿÿÿ
+l	java:S117³"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+O	java:S106·"9Replace this use of System.out or System.err by a logger.(„ìëŞ
+Q	java:S1253"<This block of commented-out lines of code should be removed.(ŞÔµò
+g	java:S117Ó"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+d
+java:S1192ø"MDefine a constant instead of duplicating this literal "backupStatus" 7 times.(ª”Š
+r
+java:S1192o"WDefine a constant instead of duplicating this literal "Error in encryption 
+" 26 times.(ü§Şáşÿÿÿÿ
+l	java:S117ó"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+R	java:S125÷"<This block of commented-out lines of code should be removed.(¦ù£
+g	java:S117Ö"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+g	java:S117ó"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùĞË†
+l	java:S117¬"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+ƒ
+java:S1130î"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(¡èŸ‡
+T	java:S106ú"9Replace this use of System.out or System.err by a logger.(å›¬”ûÿÿÿÿ
+g	java:S117ñ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+W	java:S125ê"<This block of commented-out lines of code should be removed.(¿•İéşÿÿÿÿ
+l	java:S117ò"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+T	java:S106´"9Replace this use of System.out or System.err by a logger.(å›¬”ûÿÿÿÿ
+`
+java:S1192â"IDefine a constant instead of duplicating this literal "category" 4 times.(§µ¹
+W	java:S125Ê"<This block of commented-out lines of code should be removed.(‰Û˜‚ÿÿÿÿÿ
+ˆ
+java:S1130Î"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ôÆªÖüÿÿÿÿ
+p
+java:S1104"UMake FILE_NAME a static final constant or non-public and provide accessors if needed.(óÌ§üÿÿÿÿ
+Y
+java:S1854ã"CRemove this useless assignment to local variable "broadcastObject".(‚Ñ¶`
+q
+java:S1192`"VDefine a constant instead of duplicating this literal "FolderDetailsHashmap" 15 times.(Á›öÚúÿÿÿÿ
+T	java:S106 "9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+N	java:S1065"9Replace this use of System.out or System.err by a logger.(Àöê¹
+g	java:S117å"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÛÌÙà
+O	java:S106‹"9Replace this use of System.out or System.err by a logger.(ó–èˆ
+g	java:S117µ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø’¬ì
+<
+java:S2129û" Remove this "String" constructor(ğ¹¢¹ıÿÿÿÿ
+G
+java:S1481ğ"+Remove this unused "result" local variable.(É”İüúÿÿÿÿ
+g	java:S117ä"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ó»Ç
+l	java:S117ú"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+U
+java:S1854©">Remove this useless assignment to local variable "fileObject".(ÌÉÑ
+l	java:S117ù"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëËÄŞÿÿÿÿÿ
+ƒ
+java:S1130ñ"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(¦‡Õ
+T	java:S106É"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+l	java:S117ó"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+
+java:S1319ğ"wThe type of the "reminderDays" object should be an interface such as "List" rather than the implementation "ArrayList".(º›ó±
+l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+‡
+java:S4144™"kUpdate this method so that its implementation is not identical to "getLocalFilesDetailsObject" on line 455.(è¦ˆÖûÿÿÿÿ
+O	java:S106Á"9Replace this use of System.out or System.err by a logger.(©ûÑĞ
+J
+java:S1481"3Remove this unused "alreadyPresent" local variable.(œ–îÇ
+g	java:S117£"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡­ç
+T	java:S106Ø"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+T	java:S106"9Replace this use of System.out or System.err by a logger.(™äºñÿÿÿÿÿ
+T	java:S106á"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+T	java:S106„"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+g	java:S117ä"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+d
+java:S1854§"MRemove this useless assignment to local variable "broadcastObject_arr_drive".(ÛÌÙà
+l	java:S117‹"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+T	java:S106ø"9Replace this use of System.out or System.err by a logger.(¥‰Úùÿÿÿÿ
+‡
+java:S1319Ñ"pThe return type of this method should be an interface such as "List" rather than the implementation "ArrayList".(—ÊŠ³
+g	java:S117ı"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+g	java:S117†	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+T	java:S106ö"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+R	java:S125¿"<This block of commented-out lines of code should be removed.(Ú°à¬
+P	java:S125c"<This block of commented-out lines of code should be removed.(†²ü/
+l	java:S117´"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+c	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷ÑÇ
+g	java:S117å"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+a	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(¡ŞŒH
+G
+java:S1481"+Remove this unused "result" local variable.(É”İüúÿÿÿÿ
+T	java:S106É"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+T	java:S106ğ"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+l	java:S117®"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+W	java:S125ô	"<This block of commented-out lines of code should be removed.(İ±­¥şÿÿÿÿ
+d
+java:S1854¦"MRemove this useless assignment to local variable "broadcastObject_arr_local".(Ó»Ç
+g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+g	java:S117á"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡­ç
+g	java:S117‰"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+l	java:S117·
+"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+g	java:S117¶"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÙÒÖ±
+l	java:S117±"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+_
+java:S1192¹"HDefine a constant instead of duplicating this literal "caption" 8 times.(ŞÁŸ§
+l	java:S117í
+"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+g	java:S117˜"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+g	java:S117£"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÙÒÖ±
+T	java:S106Ö
+"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+W	java:S125™"<This block of commented-out lines of code should be removed.(‰Û˜‚ÿÿÿÿÿ
+U
+java:S1854î">Remove this useless assignment to local variable "fileObject".(ÌÉÑ
+l	java:S117Ó"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+N
+java:S1854³"7Remove this useless assignment to local variable "arr".(æê†ï
+
+java:S1488ª
+"eImmediately return this expression instead of assigning it to the temporary variable "broadcastName".(¢øè»ıÿÿÿÿ
+Q
+java:S1141Á"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+Q
+java:S1141Ú"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+g	java:S117Ò"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+J
+java:S1444"/Make this "public static FILE_NAME" field final(óÌ§üÿÿÿÿ
+ˆ
+java:S1130"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(È‡Ğ€ûÿÿÿÿ
+l	java:S117¸"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+g	java:S117â
+"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(šÏ…ë
+Q	java:S125¿"<This block of commented-out lines of code should be removed.(…‡`
+R	java:S125´"<This block of commented-out lines of code should be removed.(¸³õñ
+T	java:S106"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+g	java:S117Ÿ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+d
+java:S1854ë"MRemove this useless assignment to local variable "broadcastObject_arr_local".(Ó»Ç
+l	java:S117Í"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+g	java:S117ñ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+g	java:S117¶	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+
+java:S1319²"tThe type of the "arrayList" object should be an interface such as "List" rather than the implementation "ArrayList".(â¦êêÿÿÿÿÿ
+W	java:S125á"<This block of commented-out lines of code should be removed.(‰Û˜‚ÿÿÿÿÿ
+g	java:S117§"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÛÌÙà
+U
+java:S1481å">Remove this unused "broadcastObject_arr_drive" local variable.(ÛÌÙà
+T	java:S106‰"9Replace this use of System.out or System.err by a logger.(ŠØ­éøÿÿÿÿ
+T	java:S106"9Replace this use of System.out or System.err by a logger.(…’ñ£øÿÿÿÿ
+l	java:S117³"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+g	java:S117¢"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡­ç
+R	java:S125­"<This block of commented-out lines of code should be removed.(ÕÃ‚Š
+g	java:S117º"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+O	java:S106ÿ"9Replace this use of System.out or System.err by a logger.(½¡ù
+T	java:S106ß"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+R	java:S125‰
+"<This block of commented-out lines of code should be removed.(Ò¡Ùú
+O	java:S106¨
+"9Replace this use of System.out or System.err by a logger.(ü£ò
+p
+java:S2293»	"YReplace the type specification in this constructor call with the diamond operator ("<>").(¬¡ƒò
+N
+java:S1444"3Make this "public static FILE_LOCATION" field final(ñ•£şÿÿÿÿ
+{
+java:S1488Ô"dImmediately return this expression instead of assigning it to the temporary variable "rootFolderId".(ğ¢½õ
+Y
+java:S1126•"BReplace this if-then-else statement by a single method invocation.(ı•æü
+Q	java:S125œ"<This block of commented-out lines of code should be removed.(¹‡Ö~
+W	java:S125ä"<This block of commented-out lines of code should be removed.(˜‰æšÿÿÿÿÿ
+T	java:S106¿"9Replace this use of System.out or System.err by a logger.(ŠØ­éøÿÿÿÿ
+l	java:S117ı	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+L
+java:S1481ˆ"0Remove this unused "resultArray" local variable.(½û½¢şÿÿÿÿ
+–
+java:S1319ü	"zThe type of the "removeFilePaths" object should be an interface such as "List" rather than the implementation "ArrayList".(ª²æ®ÿÿÿÿÿ
+R	java:S125ø"<This block of commented-out lines of code should be removed.(­ƒ¤
+Q
+java:S1141¤	"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+g	java:S117Ç"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ƒı…
+R	java:S125™"<This block of commented-out lines of code should be removed.(¦ù£
+h
+java:S3776µ	"RRefactor this method to reduce its Cognitive Complexity from 27 to the 15 allowed.(øÑî
+g	java:S117Ù"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+J
+java:S1481£"3Remove this unused "categories_arr" local variable.(ÙÒÖ±
+‚
+java:S1130ä"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(½Õ‚z
+g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+l	java:S117Š"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+R	java:S125‚"<This block of commented-out lines of code should be removed.(ÿÕ¹è
+l	java:S117×"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+W	java:S125¦"<This block of commented-out lines of code should be removed.(³Ö¨Üıÿÿÿÿ
+g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÙÒÖ±
+f	java:S117ç"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶×æc
+g	java:S117é"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+R	java:S125ô"<This block of commented-out lines of code should be removed.(©«Ö
+T	java:S106Ş"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+g
+java:S1192^"LDefine a constant instead of duplicating this literal "broadcasts" 61 times.(¯ÓÛúÿÿÿÿ
+Q
+java:S1141Ñ
+"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+l	java:S117³"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+ˆ
+java:S1130—"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ÿ³·³üÿÿÿÿ
+T	java:S106ş"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+e
+java:S1192ù"NDefine a constant instead of duplicating this literal "driveFolderID" 4 times.(ËÇÒ
+g	java:S117Ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+l	java:S117¦"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+T	java:S106Î"9Replace this use of System.out or System.err by a logger.(™äºñÿÿÿÿÿ
+p
+java:S2293¼	"YReplace the type specification in this constructor call with the diamond operator ("<>").(òŸ™Î
+g	java:S117¨"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÙÒÖ±
+V
+java:S1854©"?Remove this useless assignment to local variable "localObject".(¡˜øÎ
+O	java:S106Ô	"9Replace this use of System.out or System.err by a logger.(‡ùÇÔ
+O	java:S106ş
+"9Replace this use of System.out or System.err by a logger.(ÿõ´¶
+
+java:S1319Í"wThe type of the "reminderDays" object should be an interface such as "List" rather than the implementation "ArrayList".(º›ó±
+g	java:S117±"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+l	java:S117”"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+W	java:S125‹"<This block of commented-out lines of code should be removed.(ÁÛÔúøÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
+J
+java:S1481Ü"3Remove this unused "alreadyPresent" local variable.(œ–îÇ
+l	java:S117«"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+T	java:S106â	"9Replace this use of System.out or System.err by a logger.(ÍÉŸÿÿÿÿÿ
+ˆ
+java:S1130ı"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(€Ùåºüÿÿÿÿ
+o
+java:S3008"TRename this field "FILE_NAME" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(óÌ§üÿÿÿÿ
+g	java:S117×"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(øĞÒÁ
+g	java:S117°"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+L
+java:S1481ğ"0Remove this unused "resultArray" local variable.(½û½¢şÿÿÿÿ
+m
+java:S1192‚"VDefine a constant instead of duplicating this literal "yetToBackupFilePaths" 12 times.(Ï„“€
+d
+java:S1854§"MRemove this useless assignment to local variable "broadcastObject_arr_drive".(ÛÌÙà
+O	java:S106µ"9Replace this use of System.out or System.err by a logger.(ÇˆÆğ
+T	java:S106“"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+g	java:S117”"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+l	java:S117²"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+W	java:S125¹"<This block of commented-out lines of code should be removed.(‰Û˜‚ÿÿÿÿÿ
+N	java:S106ö"9Replace this use of System.out or System.err by a logger.(àÅ´,
+l	java:S117ÿ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øº›Ëøÿÿÿÿ
+O	java:S106Â"9Replace this use of System.out or System.err by a logger.(ÇˆÆğ
+O	java:S106¿"9Replace this use of System.out or System.err by a logger.(ÔêÄ¡
+l	java:S117ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+l	java:S117¢
+"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+S	java:S106o"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+ƒ
+java:S1130¯"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ºé¤«
+g	java:S117Ë"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+Q	java:S125Ô"<This block of commented-out lines of code should be removed.(…‡`
+V	java:S125z"<This block of commented-out lines of code should be removed.(ôÆªÖüÿÿÿÿ
+W	java:S125à"<This block of commented-out lines of code should be removed.(ü¹úÅÿÿÿÿÿ
+l	java:S117¨"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+l	java:S117®"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù½Ùûşÿÿÿÿ
+O	java:S106­"9Replace this use of System.out or System.err by a logger.(õÖ»Á
+O	java:S106Õ	"9Replace this use of System.out or System.err by a logger.(öó¶Æ
+<
+java:S2129•" Remove this "String" constructor(ğ¹¢¹ıÿÿÿÿ
+l	java:S117ò"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+T	java:S106”"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+S	java:S107î"=Method has 11 parameters, which is greater than 7 authorized.(˜ÔÆ´
+]
+java:S1192¹"FDefine a constant instead of duplicating this literal "false" 3 times.(ŞÁŸ§
+l	java:S117’	"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³ÏÑúÿÿÿÿ
+ˆ
+java:S1130›"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(Äãåôüÿÿÿÿ
+y
+java:S1488ä"bImmediately return this expression instead of assigning it to the temporary variable "detailsObj".(ãıéÏ
+W	java:S125²"<This block of commented-out lines of code should be removed.(ôƒœƒúÿÿÿÿ
+l	java:S117™"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(è¦ˆÖûÿÿÿÿ
+g	java:S117¦"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ó»Ç
+Q	java:S125»"<This block of commented-out lines of code should be removed.(…‡`
+T	java:S106¦"9Replace this use of System.out or System.err by a logger.(ü§Şáşÿÿÿÿ
+T	java:S106²"9Replace this use of System.out or System.err by a logger.(¥‰Úùÿÿÿÿ
+g	java:S117²"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¦ğ¥
+d	java:S100­"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰­Í–
+J
+java:S1481â"3Remove this unused "alreadyPresent" local variable.(œ–îÇ
+l	java:S117²"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+F
+java:S3740Ñ"/Provide the parametrized type for this generic.(—ÊŠ³
+l	java:S117ÿ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·‚Ù‡ıÿÿÿÿ
+O
+java:S1118":Add a private constructor to hide the implicit public one.(¡ŞŒH
+Q	java:S125¦"<This block of commented-out lines of code should be removed.(…‡`
+\	java:S899N"BDo something with the "boolean" value returned by "createNewFile".(Ğ’Íùÿÿÿÿ

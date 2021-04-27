@@ -1,723 +1,1002 @@
 
-H
-java:S1602ü",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-c
-java:S1192“"GDefine a constant instead of duplicating this literal "/Sent" 20 times.(”¤ø§ûÿÿÿÿ
-l	java:S117Ù"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
-O	java:S106ò"9Replace this use of System.out or System.err by a logger.(İÅ•Š
-O	java:S106õ"9Replace this use of System.out or System.err by a logger.(ÿòó
-O	java:S106Ğ"9Replace this use of System.out or System.err by a logger.(—ğòÇ
-O	java:S106Ş"9Replace this use of System.out or System.err by a logger.(÷ßşã
-R	java:S125ñ	"<This block of commented-out lines of code should be removed.(«¡Î®
-N
-java:S1659f"3Declare "Sent_Audio_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
-h	java:S101Û"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(‰åÇÑûÿÿÿÿ
 M
-java:S1659h"2Declare "Documents_Calculated" on a separate line.(¬²”Œüÿÿÿÿ
-˜
-java:S1186‡"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
-A
-java:S5411"*Use the primitive boolean expression here.(¾ˆÎ
-Z
-java:S1874Ö"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(—†ŒÒ
-H
-java:S1659a"2Declare "received_gif_size_TV" on a separate line.(îÍŞ‡
-}	java:S116U"hRename this field "REQUESTED_FILES_TO_BE_DELETED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Šö ı
-F
-java:S1659r"+Declare "progress_text" on a separate line.(«çìáúÿÿÿÿ
-R	java:S125Ö"<This block of commented-out lines of code should be removed.(‹»±ç
-W	java:S125"<This block of commented-out lines of code should be removed.(óÒÆ…ûÿÿÿÿ
-H
-java:S1602›",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-J
-java:S1659h"/Declare "Videos_Calculated" on a separate line.(¬²”Œüÿÿÿÿ
-@
-java:S5411"*Use the primitive boolean expression here.(‘²·4
-u	java:S116?"`Rename this field "WHATSAPP_MEDIA_VIDEOS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù¨ï
-~	java:S116N"iRename this field "DELETE_WHATSAPP_MEDIA_GIF_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ıÔ²
-T
-java:S1659Ù"8Declare "voicenote_sticekrcard_anim" on a separate line.(ºøó´úÿÿÿÿ
-R	java:S125
-"<This block of commented-out lines of code should be removed.(ÜŞÑµ
-Q	java:S125"<This block of commented-out lines of code should be removed.(ˆ¾ô
-v	java:S116k"aRename this field "photos_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
-H
-java:S1659Ù",Declare "audiocard_anim" on a separate line.(ºøó´úÿÿÿÿ
-r	java:S116["^Rename this field "sent_audio_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊÅ–h
-R	java:S125±"<This block of commented-out lines of code should be removed.(Õèİß
-w	java:S116a"bRename this field "received_photos_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
-H
-java:S1602",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-I
-java:S1659`".Declare "sent_gif_size_TV" on a separate line.(¿–åêøÿÿÿÿ
-z
-java:S1104C"dMake WHATSAPP_MEDIA_DOCUMENTS a static final constant or non-public and provide accessors if needed.(§Ã§ø
-i
-java:S3776Ï"RRefactor this method to reduce its Cognitive Complexity from 41 to the 15 allowed.(åš«
-W	java:S125ñ"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-t	java:S116-"ZRename this field "photos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
-A
-java:S5411á"*Use the primitive boolean expression here.(­„™¯
-d	java:S100‰"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(í¼­ê
-s	java:S116="YRename this field "WHATSAPP_MEDIA" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«¤ûûÿÿÿÿ
-R	java:S125ì"<This block of commented-out lines of code should be removed.(ßç¾¼
-A
-java:S5411©"*Use the primitive boolean expression here.(‰ ÷â
-g	java:S117Œ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ ×­
-z	java:S116f"`Rename this field "Sent_Audio_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-P
-java:S1874ƒ"4Remove this use of "getBlockSize"; it is deprecated.(ÄÀÆûÿÿÿÿÿ
-W	java:S125€"<This block of commented-out lines of code should be removed.(º²¬¼şÿÿÿÿ
-i	java:S100£"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ä±³òøÿÿÿÿ
-c	java:S101Ú"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(í¢Ø
-W	java:S125­"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-W	java:S125¸"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-W	java:S125Ü"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-s	java:S116k"^Rename this field "gif_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
-F
-java:S5411†"*Use the primitive boolean expression here.(í¥Îëøÿÿÿÿ
-R
-java:S1659f"7Declare "Sent_Documents_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
-	java:S116J"lRename this field "DELETE_WHATSAPP_MEDIA_VIDEOS_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(’ãÖÂ
-O	java:S106Œ"9Replace this use of System.out or System.err by a logger.(ŸÎŞ
-A
-java:S5411˜"*Use the primitive boolean expression here.(™™ùğ
-W	java:S125ê"<This block of commented-out lines of code should be removed.(ÚÆúÎùÿÿÿÿ
-O	java:S106õ"9Replace this use of System.out or System.err by a logger.(ÖÛ–¢
-s	java:S116j"YRename this field "is_GIF_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
-H
-java:S1659Ù",Declare "videocard_anim" on a separate line.(ºøó´úÿÿÿÿ
-r	java:S116k"]Rename this field "voice_total_memory" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
-W	java:S125 	"<This block of commented-out lines of code should be removed.(˜¦§Øøÿÿÿÿ
-z	java:S116G"`Rename this field "DELETE_WHATSAPP_MEDIA" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–ó‡Çøÿÿÿÿ
-T	java:S106¥"9Replace this use of System.out or System.err by a logger.(Ëİ°Éúÿÿÿÿ
-@
-java:S1659."*Declare "customFont_M" on a separate line.(şÕ³
-W	java:S125·
-"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-R	java:S125¢"<This block of commented-out lines of code should be removed.(Ìà…á
-R	java:S125Å"<This block of commented-out lines of code should be removed.(ÄŒŠã
-R	java:S125Ô"<This block of commented-out lines of code should be removed.(Êã¸Ó
-o	java:S116c"ZRename this field "list_head_audio" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
-J
-java:S1659j"/Declare "is_Videos_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
-J
-java:S1659k"4Declare "videos_total_memory_TV" on a separate line.(„³½
-M
-java:S1659W"8Declare "Total_Swhatsapp_Size_in_MB" on a separate line.(»ˆQ
-
-java:S1104R"lMake DELETE_WHATSAPP_MEDIA_AUDIO_SENT a static final constant or non-public and provide accessors if needed.(­ëœG
-N	java:S106ß"9Replace this use of System.out or System.err by a logger.(Ÿ¯
-J
-java:S1659m"/Declare "temp_total_memory" on a separate line.(Æ¹¹¸üÿÿÿÿ
-F
-java:S5411ñ"*Use the primitive boolean expression here.(Ì…Ï­úÿÿÿÿ
-H
-java:S1659c"2Declare "list_head_voicenotes" on a separate line.(Ûóˆû
-x	java:S116f"^Rename this field "Sent_GIF_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-y
-java:S1488©
-"]Immediately return this expression instead of assigning it to the temporary variable "count".(ÙïÇÂÿÿÿÿÿ
-W	java:S125µ"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-G
-java:S1659h",Declare "GIF_Calculated" on a separate line.(¬²”Œüÿÿÿÿ
-T	java:S106¶"9Replace this use of System.out or System.err by a logger.(×âƒ€üÿÿÿÿ
-W	java:S125¸"<This block of commented-out lines of code should be removed.(¨†°úÿÿÿÿ
-F
-java:S5411ƒ"*Use the primitive boolean expression here.(È€Çñûÿÿÿÿ
-j	java:S116q"VRename this field "root_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºØÆl
-W	java:S125¤"<This block of commented-out lines of code should be removed.(“«Ğôÿÿÿÿÿ
-R	java:S125¥"<This block of commented-out lines of code should be removed.(Õèİß
-R	java:S125“"<This block of commented-out lines of code should be removed.(îÉŠŒ
-s	java:S116h"YRename this field "GIF_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
-A
-java:S5411·"*Use the primitive boolean expression here.(™™ùğ
-G
-java:S1659["2Declare "sent_videos_count_TV" on a separate line.(ÊÅ–h
-v	java:S116h"\Rename this field "Videos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
-
-java:S1186©"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
-]
-java:S1192ì	"FDefine a constant instead of duplicating this literal " Gifs" 6 times.(„ù…ì
-{
-java:S1104D"`Make WHATSAPP_MEDIA_AUDIO a static final constant or non-public and provide accessors if needed.(‰ğ˜Àøÿÿÿÿ
-F
-java:S5411"*Use the primitive boolean expression here.(»Ÿû„ıÿÿÿÿ
-T	java:S106¿"9Replace this use of System.out or System.err by a logger.(…ƒ°Óşÿÿÿÿ
-v	java:S116-"\Rename this field "stickers_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
-Q
-java:S1874„"5Remove this use of "getBlockCount"; it is deprecated.(ê›Ù˜ùÿÿÿÿ
-T	java:S106Í"9Replace this use of System.out or System.err by a logger.(²İÇøÿÿÿÿ
-O	java:S106”"9Replace this use of System.out or System.err by a logger.(‡ø‹‹
-
-java:S1186¾"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
-†	java:S116M"lRename this field "DELETE_WHATSAPP_MEDIA_VOICE_NOTES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿ “ëøÿÿÿÿ
-W
-java:S1659i"<Declare "Videos_Calculated_for_received" on a separate line.(µÀæ£şÿÿÿÿ
-ƒ	java:S116i"iRename this field "Videos_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
-T	java:S106†"9Replace this use of System.out or System.err by a logger.(¼îı«şÿÿÿÿ
-A
-java:S5411Ó"*Use the primitive boolean expression here.(¶®¹”
-u	java:S116j"[Rename this field "is_Voice_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
-O	java:S106 "9Replace this use of System.out or System.err by a logger.(Ï§÷Å
-@
-java:S1659."*Declare "customFont_R" on a separate line.(şÕ³
-˜
-java:S1186ñ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
-I
-java:S1659^"3Declare "gif_received_count_TV" on a separate line.(ß­öŠ
-s	java:S116-"YRename this field "voice_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
-R	java:S125·"<This block of commented-out lines of code should be removed.(÷ÿÜ¤
-R	java:S125…	"<This block of commented-out lines of code should be removed.(ùåè
-O	java:S106¤"9Replace this use of System.out or System.err by a logger.(–øÇ²
-
-java:S1104U"iMake REQUESTED_FILES_TO_BE_DELETED a static final constant or non-public and provide accessors if needed.(Šö ı
-{	java:S116f"aRename this field "Sent_Photos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-T	java:S106†"9Replace this use of System.out or System.err by a logger.(ìÇ·—øÿÿÿÿ
-ˆ
-java:S1104H"mMake DELETE_WHATSAPP_MEDIA_PHOTOS_SENT a static final constant or non-public and provide accessors if needed.(äªïúÿÿÿÿ
-?
-java:S1185‡
-"(Remove this method to simply inherit it.(ËĞƒ
-W	java:S125ı"<This block of commented-out lines of code should be removed.(×¶úåşÿÿÿÿ
-‰	java:S116P"oRename this field "DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(á½ºŒşÿÿÿÿ
-p	java:S116m"VRename this field "temp_memory" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ¹¹¸üÿÿÿÿ
-T	java:S106…"9Replace this use of System.out or System.err by a logger.(­ÛõÔûÿÿÿÿ
+java:S1874é	"/Remove this use of "execute"; it is deprecated.(ÔÍâÆ8ß›ªß/
+q	java:S116<"WRename this field "STORAGE_PATH" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ç“†öşÿÿÿÿ
+v	java:S116l"aRename this field "videos_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
+R	java:S125ª"<This block of commented-out lines of code should be removed.(Õèİß
 ‡
-java:S1104I"qMake DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED a static final constant or non-public and provide accessors if needed.(”åÜÏ
-E
-java:S1659-"*Declare "gif_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
+java:S1104L"qMake DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED a static final constant or non-public and provide accessors if needed.(–‰ï•
+v	java:S116."\Rename this field "stickers_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
+W	java:S125¶"<This block of commented-out lines of code should be removed.(”’ÆŒıÿÿÿÿ
+Q	java:S125Ä"<This block of commented-out lines of code should be removed.(È‚î%
+O	java:S106ˆ"9Replace this use of System.out or System.err by a logger.(²¾Ï€
+A
+java:S5411ì"*Use the primitive boolean expression here.(¾ˆÎ
+F
+java:S1659\"1Declare "sent_audio_count_TV" on a separate line.(ÊÅ–h
+W	java:S125¹"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+l	java:S117Ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
+R
+java:S1874ˆ"/Remove this use of "execute"; it is deprecated.(¬ÄÜìûÿÿÿÿ8ß›ªß/
+h
+java:S1874ğ"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+F
+java:S5411î"*Use the primitive boolean expression here.(È€Çñûÿÿÿÿ
+r	java:S116s"XRename this field "progress_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«çìáúÿÿÿÿ
+T
+java:S1874Î"1Remove this use of "AsyncTask"; it is deprecated.(›Í”Ÿùÿÿÿÿ8ß›ªß/
+z	java:S116b"eRename this field "received_documents_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
 _
-java:S1192“	"HDefine a constant instead of duplicating this literal " videos" 6 times.(ÈéÑş
-G
-java:S1659-",Declare "audio_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
-W	java:S125 
-"<This block of commented-out lines of code should be removed.(ÖÂ½øÿÿÿÿ
-A
-java:S5411²
-"*Use the primitive boolean expression here.(‰ ÷â
-I
-java:S1659j".Declare "is_Voice_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
-H
-java:S1602Ó",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-p	java:S116c"[Rename this field "list_head_videos" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
-J
-java:S1659Ù".Declare "documentcard_aim" on a separate line.(ºøó´úÿÿÿÿ
-R	java:S125Ô"<This block of commented-out lines of code should be removed.(Êã¸Ó
-G
-java:S1659-",Declare "voice_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
-A
-java:S5411½"*Use the primitive boolean expression here.(òæ 
-Q	java:S125‘"<This block of commented-out lines of code should be removed.(¼ïËg
-ƒ	java:S116L"iRename this field "DELETE_WHATSAPP_MEDIA_STICKERS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(“­éêûÿÿÿÿ
-q	java:S116."\Rename this field "customFont_gothic" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(şÕ³
-€
-java:S1104N"jMake DELETE_WHATSAPP_MEDIA_GIF_SENT a static final constant or non-public and provide accessors if needed.(ıÔ²
-W	java:S125Ø"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-R	java:S125š"<This block of commented-out lines of code should be removed.(«¡Î®
-h	java:S101ä"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(üâ™Çüÿÿÿÿ
-ˆ
-java:S1104M"mMake DELETE_WHATSAPP_MEDIA_VOICE_NOTES a static final constant or non-public and provide accessors if needed.(¿ “ëøÿÿÿÿ
-G
-java:S1659j",Declare "is_GIF_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
-O	java:S106Ş"9Replace this use of System.out or System.err by a logger.(„ªª
-Q	java:S125³"<This block of commented-out lines of code should be removed.(–£õ}
+java:S1192˜	"HDefine a constant instead of duplicating this literal " videos" 6 times.(ÈéÑş
+D
+java:S1659d".Declare "list_head_videos" on a separate line.(Ûóˆû
+O	java:S106é"9Replace this use of System.out or System.err by a logger.(ãÕç¶
+h
+java:S1874á	"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+W	java:S125•"<This block of commented-out lines of code should be removed.(óÒÆ…ûÿÿÿÿ
+T	java:S106É"9Replace this use of System.out or System.err by a logger.(ŒûÏŞúÿÿÿÿ
+F
+java:S5411ª"*Use the primitive boolean expression here.(í¥Îëøÿÿÿÿ
 K
-java:S1659a"5Declare "received_videos_size_TV" on a separate line.(îÍŞ‡
+java:S1659b"5Declare "received_videos_size_TV" on a separate line.(îÍŞ‡
+G
+java:S1659d"1Declare "list_head_documents" on a separate line.(Ûóˆû
 F
-java:S1659k"0Declare "voice_total_memory" on a separate line.(„³½
-F
-java:S5411â"*Use the primitive boolean expression here.(»Ÿû„ıÿÿÿÿ
-W	java:S125­"<This block of commented-out lines of code should be removed.(øø„€ÿÿÿÿÿ
-O	java:S106Ù"9Replace this use of System.out or System.err by a logger.(üß„ş
-A
-java:S5411€"*Use the primitive boolean expression here.(­„™¯
-i
-java:S3776ı"RRefactor this method to reduce its Cognitive Complexity from 21 to the 15 allowed.(åš«
-x	java:S116C"cRename this field "WHATSAPP_MEDIA_DOCUMENTS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(§Ã§ø
-W	java:S125£"<This block of commented-out lines of code should be removed.(æÈĞ°ÿÿÿÿÿ
-?
-java:S1185Ã"(Remove this method to simply inherit it.(ËĞƒ
-W	java:S125Ô"<This block of commented-out lines of code should be removed.(…³ºæøÿÿÿÿ
-T	java:S106·"9Replace this use of System.out or System.err by a logger.(´÷îŸùÿÿÿÿ
-A
-java:S5411ç"*Use the primitive boolean expression here.(¾ˆÎ
-Z
-java:S1659i"?Declare "Documents_Calculated_for_received" on a separate line.(µÀæ£şÿÿÿÿ
-R	java:S125å"<This block of commented-out lines of code should be removed.(³‹ıÏ
-t	java:S116a"_Rename this field "received_gif_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
-O	java:S106û"9Replace this use of System.out or System.err by a logger.(Á¼…Ä
-Q	java:S125š"<This block of commented-out lines of code should be removed.(ã¹½2
-s	java:S116["_Rename this field "sent_photos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊÅ–h
-h	java:S101’"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(æÂ‹¾úÿÿÿÿ
-H
-java:S1602¬",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-W	java:S125µ"<This block of commented-out lines of code should be removed.(ê“ˆ™ıÿÿÿÿ
-H
-java:S1602¬",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-N	java:S106€"9Replace this use of System.out or System.err by a logger.(»º0
-y	java:S116h"_Rename this field "Documents_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
-~	java:S116f"dRename this field "Sent_Documents_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-y	java:S116j"_Rename this field "is_Documents_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
-O	java:S106ä"9Replace this use of System.out or System.err by a logger.(ãÕç¶
-W	java:S125ı"<This block of commented-out lines of code should be removed.(¿Œïåıÿÿÿÿ
-r	java:S116c"]Rename this field "list_head_stickers" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
-T	java:S106×"9Replace this use of System.out or System.err by a logger.(ÆÛØĞÿÿÿÿÿ
-l	java:S116l"WRename this field "memory_guage" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ò ø¾
-O	java:S106Í"9Replace this use of System.out or System.err by a logger.(Í–œÌ
-q	java:S116;"WRename this field "STORAGE_PATH" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ç“†öşÿÿÿÿ
-t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(âûøûÿÿÿÿ
-…	java:S116K"pRename this field "DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–‰ï•
-P
-java:S16590"5Declare "whatsapp_memory_head_TV" on a separate line.(À¨¹üÿÿÿÿ
-W	java:S125"<This block of commented-out lines of code should be removed.(øì‹şÿÿÿÿ
-H
-java:S1602Ñ",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-p	java:S116n"[Rename this field "voice_sticker_LL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(å®íË
-T	java:S106ò"9Replace this use of System.out or System.err by a logger.(åÆ‚ÿüÿÿÿÿ
-l	java:S116."WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(şÕ³
-u	java:S116h"[Rename this field "Audio_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
-W	java:S125³"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-y
-java:S1488è
-"]Immediately return this expression instead of assigning it to the temporary variable "count".(ÙïÇÂÿÿÿÿÿ
-^
-java:S1874;"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ç“†öşÿÿÿÿ
-x	java:S116`"^Rename this field "sent_videos_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
-A
-java:S5411ğ"*Use the primitive boolean expression here.(å¤éş
-O	java:S106È"9Replace this use of System.out or System.err by a logger.(û‹Å©
-R	java:S125Ô"<This block of commented-out lines of code should be removed.(Êã¸Ó
-L
-java:S1659`"1Declare "sent_videos_size_TV" on a separate line.(¿–åêøÿÿÿÿ
-T	java:S106ù"9Replace this use of System.out or System.err by a logger.(ÄŞ§…ûÿÿÿÿ
-b
-java:S1192“"FDefine a constant instead of duplicating this literal "title" 7 times.(İâƒèüÿÿÿÿ
-F
-java:S5411ƒ	"*Use the primitive boolean expression here.(Ì…Ï­úÿÿÿÿ
-A
-java:S5411™"*Use the primitive boolean expression here.(Úª¥
-K
-java:S1659-"0Declare "documents_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
-w	java:S116@"bRename this field "WHATSAPP_MEDIA_STICKERS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùûğŒ
-
-java:S1186Ò"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
+java:S1659l"0Declare "voice_total_memory" on a separate line.(„³½
 ˜
-java:S1186±"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
-O	java:S106¦"9Replace this use of System.out or System.err by a logger.(ÁÅÄş
-
-java:S1186ÿ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
-x	java:S116^"cRename this field "videos_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß­öŠ
-m	java:S116Y"XRename this field "video_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
-w	java:S116^"bRename this field "audio_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß­öŠ
+java:S1186ö"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
+h
+java:S1874¾	"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+O	java:S106ú"9Replace this use of System.out or System.err by a logger.(ÙÁ§Ì
+J
+java:S1659l"4Declare "audios_total_memory_TV" on a separate line.(„³½
+A
+java:S5411“"*Use the primitive boolean expression here.(ì™ı
+W	java:S125Ô"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+O
+java:S1659a"4Declare "sent_documents_size_TV" on a separate line.(¿–åêøÿÿÿÿ
+L
+java:S1874º".Remove this use of "cancel"; it is deprecated.(×úÓÓ8ß›ªß/
+G
+java:S1659.",Declare "audio_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
+O	java:S106ß"9Replace this use of System.out or System.err by a logger.(ÖÛ–¢
 R
-java:S1659-"7Declare "total_Media_Size_Range_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
-W	java:S125÷"<This block of commented-out lines of code should be removed.(º²¬¼şÿÿÿÿ
-T	java:S106·"9Replace this use of System.out or System.err by a logger.( Áµ×ùÿÿÿÿ
-l	java:S116."WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(şÕ³
-Q	java:S110*"<This class has 9 parents which is greater than 5 authorized.(¾š‚Ì
-u	java:S116j"[Rename this field "is_Audio_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
-T	java:S106…"9Replace this use of System.out or System.err by a logger.(²÷½Òûÿÿÿÿ
-w	java:S116a"bRename this field "received_videos_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
+java:S1874˜"/Remove this use of "execute"; it is deprecated.(”¤ø§ûÿÿÿÿ8ß›ªß/
+R	java:S125Ù"<This block of commented-out lines of code should be removed.(Êã¸Ó
+W	java:S125æ"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+[	java:S106Î"9Replace this use of System.out or System.err by a logger.(–í¤Úùÿÿÿÿ8¶Ï¼/
+h
+java:S1874â"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+[	java:S106é"9Replace this use of System.out or System.err by a logger.(íÖÛçÿÿÿÿÿ8¶Ï¼/
+W	java:S125ç	"<This block of commented-out lines of code should be removed.(à±­ˆøÿÿÿÿ
+h
+java:S1874³
+"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+A
+java:S5411ª"*Use the primitive boolean expression here.(€‘¨Ä
 R
-java:S1144À";Remove this unused private "animateAndOpenAllCards" method.(÷Û¥á
-p	java:S116c"[Rename this field "list_head_photos" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
-H
-java:S1602õ",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-…	java:S116I"pRename this field "DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”åÜÏ
-	java:S116Q"sRename this field "DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(šÉ´€ùÿÿÿÿ
-N
-java:S1659a"8Declare "received_documents_size_TV" on a separate line.(îÍŞ‡
-W	java:S125Ç"<This block of commented-out lines of code should be removed.(å¸üùÿÿÿÿ
+java:S1874	"/Remove this use of "execute"; it is deprecated.(†û«‚øÿÿÿÿ8ß›ªß/
+R	java:S125Ù"<This block of commented-out lines of code should be removed.(Êã¸Ó
+N	java:S106ä"9Replace this use of System.out or System.err by a logger.(Ÿ¯
+]	java:S1257"<This block of commented-out lines of code should be removed.(ü¿„…üÿÿÿÿ8„×©šá.
+s	java:S116k"YRename this field "is_GIF_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
+R	java:S125¿"<This block of commented-out lines of code should be removed.(í›‰Ã
+W	java:S125ş"<This block of commented-out lines of code should be removed.(×¶úåşÿÿÿÿ
+W	java:S125Ÿ"<This block of commented-out lines of code should be removed.(øì‹şÿÿÿÿ
 T
-java:S1659i"9Declare "GIF_Calculated_for_received" on a separate line.(µÀæ£şÿÿÿÿ
-w	java:S116k"bRename this field "sticker_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
-g	java:S117¨"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ ×­
-O	java:S106ƒ"9Replace this use of System.out or System.err by a logger.(²¾Ï€
-T	java:S106ä"9Replace this use of System.out or System.err by a logger.(íÖÛçÿÿÿÿÿ
-W	java:S125ş"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-T	java:S106º"9Replace this use of System.out or System.err by a logger.(õì¥íûÿÿÿÿ
-O	java:S106š"9Replace this use of System.out or System.err by a logger.(ŠŒÕ‘
-|
-java:S1104G"aMake DELETE_WHATSAPP_MEDIA a static final constant or non-public and provide accessors if needed.(–ó‡Çøÿÿÿÿ
-p	java:S116["\Rename this field "sent_gif_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊÅ–h
-R	java:S125Ô"<This block of commented-out lines of code should be removed.(Êã¸Ó
-y	java:S116W"eRename this field "Total_Swhatsapp_Size_in_MB" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»ˆQ
-p	java:S116r"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«çìáúÿÿÿÿ
-†
-java:S1104S"pMake DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED a static final constant or non-public and provide accessors if needed.(—šÂ»
-A
-java:S1659Y"+Declare "audio_card_RL" on a separate line.(‹¡Ó´
-A
-java:S5411¥"*Use the primitive boolean expression here.(€‘¨Ä
-|	java:S1160"bRename this field "whatsapp_memory_head_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À¨¹üÿÿÿÿ
+java:S1659j"9Declare "GIF_Calculated_for_received" on a separate line.(µÀæ£şÿÿÿÿ
+t	java:S116."ZRename this field "photos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
+R	java:S125ñ"<This block of commented-out lines of code should be removed.(ßç¾¼
+R	java:S125Ù"<This block of commented-out lines of code should be removed.(Êã¸Ó
+O	java:S106÷"9Replace this use of System.out or System.err by a logger.(İÅ•Š
+Q	java:S125†"<This block of commented-out lines of code should be removed.(ˆ¾ô
+d
+java:S1192‚"HDefine a constant instead of duplicating this literal " audios" 6 times.(ˆÛï‡ûÿÿÿÿ
+R	java:S125î"<This block of commented-out lines of code should be removed.(ÇĞ¥
+
+java:S1104V"iMake REQUESTED_FILES_TO_BE_DELETED a static final constant or non-public and provide accessors if needed.(Šö ı
 F
-java:S5411¥"*Use the primitive boolean expression here.(í¥Îëøÿÿÿÿ
-D
-java:S1659q"/Declare "progressBarLayout" on a separate line.(ºØÆl
-D
-java:S1659c".Declare "list_head_videos" on a separate line.(Ûóˆû
-…
-java:S1104L"jMake DELETE_WHATSAPP_MEDIA_STICKERS a static final constant or non-public and provide accessors if needed.(“­éêûÿÿÿÿ
-G
-java:S1659c"1Declare "list_head_documents" on a separate line.(Ûóˆû
-t	java:S116-"ZRename this field "videos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
-{	java:S116_"fRename this field "documents_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ô×
-m	java:S116c"XRename this field "list_head_gif" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
-‚	java:S116i"hRename this field "Audio_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
-v	java:S116k"aRename this field "videos_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
-|	java:S116\"bRename this field "sent_documents_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(’–¿µşÿÿÿÿ
-z	java:S116A"eRename this field "WHATSAPP_MEDIA_VOICE_NOTES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğÙõ
-y	java:S116k"dRename this field "documents_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
-W	java:S125Ì
-"<This block of commented-out lines of code should be removed.(î†ª¨şÿÿÿÿ
-T	java:S106º"9Replace this use of System.out or System.err by a logger.(£Ş¯÷şÿÿÿÿ
-H
-java:S1659-"-Declare "videos_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
-u	java:S116^"`Rename this field "gif_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß­öŠ
-y
-java:S1104B"^Make WHATSAPP_MEDIA_GIF a static final constant or non-public and provide accessors if needed.(Şš×Âûÿÿÿÿ
-A
-java:S5411Ã"*Use the primitive boolean expression here.(¾¶ß 
-F
-java:S1659c"0Declare "list_head_stickers" on a separate line.(Ûóˆû
-A
-java:S1659c"+Declare "list_head_gif" on a separate line.(Ûóˆû
-e
-java:S4042é"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(£ğÛÌ
-s
-java:S1104;"XMake STORAGE_PATH a static final constant or non-public and provide accessors if needed.(ç“†öşÿÿÿÿ
-T	java:S106Ä"9Replace this use of System.out or System.err by a logger.(ŒûÏŞúÿÿÿÿ
-?
-java:S1185İ"(Remove this method to simply inherit it.(ËĞƒ
-?
-java:S1185Ü"(Remove this method to simply inherit it.(ËĞƒ
-W	java:S125ö
+java:S5411Â"*Use the primitive boolean expression here.(¼É»çùÿÿÿÿ
+K
+java:S16591"0Declare "whatsapp_memory_TV" on a separate line.(À¨¹üÿÿÿÿ
+h
+java:S1874³	"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+t	java:S116."ZRename this field "videos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
+p	java:S116s"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«çìáúÿÿÿÿ
+O
+java:S1874Å	"1Remove this use of "AsyncTask"; it is deprecated.(ŒÚ8ß›ªß/
+W	java:S125û
 "<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-@
-java:S1659."*Declare "customFont_B" on a separate line.(şÕ³
-l	java:S116."WRename this field "customFont_R" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(şÕ³
-O	java:S106Ê"9Replace this use of System.out or System.err by a logger.(ÀˆÄî
-‹
-java:S1104P"pMake DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT a static final constant or non-public and provide accessors if needed.(á½ºŒşÿÿÿÿ
-I
-java:S1659h".Declare "Audio_Calculated" on a separate line.(¬²”Œüÿÿÿÿ
-
-java:S1186”"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
-R	java:S125¬"<This block of commented-out lines of code should be removed.(‹³â»
-R	java:S125Ô"<This block of commented-out lines of code should be removed.(Êã¸Ó
-u
-java:S1104="ZMake WHATSAPP_MEDIA a static final constant or non-public and provide accessors if needed.(«¤ûûÿÿÿÿ
-T	java:S106£"9Replace this use of System.out or System.err by a logger.(îÎóâûÿÿÿÿ
-H
-java:S1602‡",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-R	java:S125Ö"<This block of commented-out lines of code should be removed.(³‹ıÏ
-O	java:S106¨"9Replace this use of System.out or System.err by a logger.(Óœô¡
-y	java:S1160"_Rename this field "total_memory_head_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À¨¹üÿÿÿÿ
 K
-java:S1659k"5Declare "sticker_total_memory_TV" on a separate line.(„³½
-W	java:S125Ã"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-H
-java:S1602í",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-Z
-java:S1874Ø"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ĞíŠÚ
-s	java:S116["_Rename this field "sent_videos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊÅ–h
-H
-java:S1602²",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-˜
-java:S1186œ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
-Q
-java:S1874š"5Remove this use of "getBlockCount"; it is deprecated.(ê›Ù˜ùÿÿÿÿ
-O
-java:S1659f"4Declare "Sent_Videos_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
-d
-java:S1192ı
-"HDefine a constant instead of duplicating this literal " audios" 6 times.(ˆÛï‡ûÿÿÿÿ
-p	java:S116o"VRename this field "scroll_view" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß Ÿáüÿÿÿÿ
-l	java:S117ß"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ
-W	java:S125‰"<This block of commented-out lines of code should be removed.(ÔÕ‘²ùÿÿÿÿ
-H
-java:S1602¿",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-„	java:S116S"oRename this field "DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(—šÂ»
-T	java:S106É"9Replace this use of System.out or System.err by a logger.(–í¤Úùÿÿÿÿ
-
-java:S1104Q"tMake DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED a static final constant or non-public and provide accessors if needed.(šÉ´€ùÿÿÿÿ
-O	java:S106³"9Replace this use of System.out or System.err by a logger.(ıÁ¹
-q	java:S116Y"\Rename this field "documents_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
-W	java:S125ş"<This block of commented-out lines of code should be removed.(ÏÍşåøÿÿÿÿ
-V
-java:S1659i";Declare "Audio_Calculated_for_received" on a separate line.(µÀæ£şÿÿÿÿ
-E
-java:S1659Y"/Declare "documents_card_RL" on a separate line.(‹¡Ó´
-m	java:S116Y"XRename this field "photo_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
-x	java:S116`"^Rename this field "sent_photos_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
-Q	java:S899é";Do something with the "boolean" value returned by "delete".(£ğÛÌ
-w	java:S116B"]Rename this field "WHATSAPP_MEDIA_GIF" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Şš×Âûÿÿÿÿ
-p	java:S116s"VRename this field "timer_count" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëÉÎàøÿÿÿÿ
-g	java:S117»"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ·˜Š
-W	java:S125Ô"<This block of commented-out lines of code should be removed.(ÔÕ‘²ùÿÿÿÿ
-H
-java:S1602",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-K
-java:S16590"0Declare "whatsapp_memory_TV" on a separate line.(À¨¹üÿÿÿÿ
-v	java:S116m"\Rename this field "temp_total_memory" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ¹¹¸üÿÿÿÿ
-R	java:S125í"<This block of commented-out lines of code should be removed.(ÇĞ¥
-L
-java:S1659j"1Declare "is_Stickers_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
-W	java:S125"<This block of commented-out lines of code should be removed.(˜¦§Øøÿÿÿÿ
+java:S1659_"5Declare "audio_received_count_TV" on a separate line.(ß­öŠ
+h
+java:S1874—
+"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+ˆ
+java:S1104N"mMake DELETE_WHATSAPP_MEDIA_VOICE_NOTES a static final constant or non-public and provide accessors if needed.(¿ “ëøÿÿÿÿ
+M
+java:S1874î"/Remove this use of "execute"; it is deprecated.(ûÄúç8ß›ªß/
+M
+java:S1874Ë"/Remove this use of "execute"; it is deprecated.(Ã¯–Ô8ß›ªß/
+S
+java:S1874¿	"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+T	java:S106¿"9Replace this use of System.out or System.err by a logger.(£Ş¯÷şÿÿÿÿ
+M
+java:S1874á"/Remove this use of "execute"; it is deprecated.(ÔÍâÆ8ß›ªß/
 F
-java:S1659["1Declare "sent_audio_count_TV" on a separate line.(ÊÅ–h
-O	java:S106½"9Replace this use of System.out or System.err by a logger.(µª¬³
-W	java:S125Ó"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-J
-java:S1659-"/Declare "stickers_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
-A
-java:S5411¼"*Use the primitive boolean expression here.(¹‘·ğ
-t	java:S116c"_Rename this field "list_head_voicenotes" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
-F
-java:S5411Ä"*Use the primitive boolean expression here.(“ ü–ıÿÿÿÿ
-€	java:S116i"fRename this field "GIF_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
-L
-java:S1659^"6Declare "videos_received_count_TV" on a separate line.(ß­öŠ
-T	java:S106Ş"9Replace this use of System.out or System.err by a logger.(ß‘èûÿÿÿÿ
-‡	java:S116O"mRename this field "DELETE_WHATSAPP_MEDIA_GIF_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¥ı‚åøÿÿÿÿ
-u	java:S116`"[Rename this field "sent_gif_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
-W	java:S125´
-"<This block of commented-out lines of code should be removed.(õéÛ‚şÿÿÿÿ
-W	java:S125Â"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-I
-java:S1659j".Declare "is_Audio_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
-{	java:S116f"aRename this field "Sent_Videos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
-l	java:S117Ù"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
-R	java:S125¾"<This block of commented-out lines of code should be removed.(í›‰Ã
-W	java:S125Ü
-"<This block of commented-out lines of code should be removed.(·•º«øÿÿÿÿ
->
-java:S1604ç"(Make this anonymous inner class a lambda(ô§ê
-b
-java:S1192€"FDefine a constant instead of duplicating this literal "PER: " 4 times.(ü¡³ğùÿÿÿÿ
-w	java:S116W"cRename this field "Total_Storage_Size_in_MB" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»ˆQ
-W	java:S125Í"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-t	java:S1160"ZRename this field "total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À¨¹üÿÿÿÿ
-?
-java:S1659Y")Declare "gif_card_RL" on a separate line.(‹¡Ó´
-W	java:S125»"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-W	java:S125¼	"<This block of commented-out lines of code should be removed.( ËœŠùÿÿÿÿ
+java:S5411­"*Use the primitive boolean expression here.(ÿ‡¸¬üÿÿÿÿ
+W	java:S125ò"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+W	java:S125¥
+"<This block of commented-out lines of code should be removed.(ÖÂ½øÿÿÿÿ
+g	java:S117‘"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ ×­
+w	java:S116b"bRename this field "received_photos_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
+h
+java:S1874™"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+W	java:S125ú"<This block of commented-out lines of code should be removed.(ÏÍşåøÿÿÿÿ
 P
-java:S1874™"4Remove this use of "getBlockSize"; it is deprecated.(ÄÀÆûÿÿÿÿÿ
-l	java:S117¼"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¥¼­½ÿÿÿÿÿ
-R	java:S125Ç"<This block of commented-out lines of code should be removed.(ÓÈúë
-k	java:S116Y"VRename this field "gif_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
-w	java:S1160"]Rename this field "whatsapp_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À¨¹üÿÿÿÿ
-F
-java:S5411é"*Use the primitive boolean expression here.(È€Çñûÿÿÿÿ
-C
-java:S1659c"-Declare "list_head_audio" on a separate line.(Ûóˆû
-l	java:S117Ù"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
-d
-java:S4042"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(Œ‹°
-M
-java:S1659j"2Declare "is_Documents_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
-R	java:S125‰"<This block of commented-out lines of code should be removed.(Õèİß
-O	java:S106õ"9Replace this use of System.out or System.err by a logger.(ÙÁ§Ì
-E
-java:S1481")Remove this unused "file" local variable.(àÎÙóÿÿÿÿÿ
-o	java:S116e"[Rename this field "TOTAL_MEDIA_SIZE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.( åù1
-H
-java:S1602Ö",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-w	java:S116`"]Rename this field "sent_audio_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
-F
-java:S5411¨"*Use the primitive boolean expression here.(ÿ‡¸¬üÿÿÿÿ
-F
-java:S5411½"*Use the primitive boolean expression here.(¼É»çùÿÿÿÿ
-W	java:S125‹	"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-D
-java:S1659["/Declare "sent_gif_count_TV" on a separate line.(ÊÅ–h
-P	java:S899";Do something with the "boolean" value returned by "delete".(Œ‹°
-T	java:S106ğ"9Replace this use of System.out or System.err by a logger.(şÿëÌûÿÿÿÿ
+java:S1874"4Remove this use of "getBlockSize"; it is deprecated.(ÄÀÆûÿÿÿÿÿ
 Q
-java:S1141­"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-T	java:S106’"9Replace this use of System.out or System.err by a logger.(ºğ­¥úÿÿÿÿ
-O	java:S106¤"9Replace this use of System.out or System.err by a logger.(åôù
-r	java:S116r"XRename this field "progress_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«çìáúÿÿÿÿ
-?
-java:S1185”"(Remove this method to simply inherit it.(ËĞƒ
-J
-java:S1659k"4Declare "audios_total_memory_TV" on a separate line.(„³½
-w	java:S116-"]Rename this field "documents_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
+java:S1874Ÿ"5Remove this use of "getBlockCount"; it is deprecated.(ê›Ù˜ùÿÿÿÿ
 F
-java:S5411ñ
-"*Use the primitive boolean expression here.(“ ü–ıÿÿÿÿ
-ƒ	java:S116i"iRename this field "Photos_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
-v	java:S116k"aRename this field "audios_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
-A
-java:S1659Y"+Declare "video_card_RL" on a separate line.(‹¡Ó´
-y	java:S116D"_Rename this field "WHATSAPP_MEDIA_AUDIO" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰ğ˜Àøÿÿÿÿ
-O
-java:S1659`"4Declare "sent_documents_size_TV" on a separate line.(¿–åêøÿÿÿÿ
-T	java:S106ï"9Replace this use of System.out or System.err by a logger.(¾µ†úùÿÿÿÿ
-Q	java:S1259"<This block of commented-out lines of code should be removed.(®ªÀ²
-T	java:S106ê"9Replace this use of System.out or System.err by a logger.(­äó›øÿÿÿÿ
+java:S5411†"*Use the primitive boolean expression here.(»Ÿû„ıÿÿÿÿ
+R	java:S125©"<This block of commented-out lines of code should be removed.(¤¦Å
 ?
-java:S1185"(Remove this method to simply inherit it.(ËĞƒ
-W	java:S125µ"<This block of commented-out lines of code should be removed.(øø„€ÿÿÿÿÿ
-A
-java:S5411Û"*Use the primitive boolean expression here.(¹‘·ğ
-R	java:S125á"<This block of commented-out lines of code should be removed.(»ï±Î
-c
-java:S1192ğ"GDefine a constant instead of duplicating this literal "Size: " 6 times.(­ª÷½ùÿÿÿÿ
-Q
-java:S1141‘"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-‰
-java:S1104O"nMake DELETE_WHATSAPP_MEDIA_GIF_RECEIVED a static final constant or non-public and provide accessors if needed.(¥ı‚åøÿÿÿÿ
-O	java:S106Ú"9Replace this use of System.out or System.err by a logger.(ÖÛ–¢
-O	java:S106Ù"9Replace this use of System.out or System.err by a logger.(„¾óã
-^
-java:S1192Ë"HDefine a constant instead of duplicating this literal " photos" 6 times.(çØ‹z
-F
-java:S5411Ô"*Use the primitive boolean expression here.(¼É»çùÿÿÿÿ
-x	java:S116^"cRename this field "photos_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß­öŠ
-W	java:S125˜	"<This block of commented-out lines of code should be removed.(ëŠ¤âûÿÿÿÿ
-W	java:S125¹"<This block of commented-out lines of code should be removed.(î†ª¨şÿÿÿÿ
-H
-java:S16590"-Declare "total_memory_TV" on a separate line.(À¨¹üÿÿÿÿ
-M
-java:S1659k"7Declare "documents_total_memory_TV" on a separate line.(„³½
+java:S1185”"(Remove this method to simply inherit it.(ËĞƒ
+W	java:S125¹
+"<This block of commented-out lines of code should be removed.(õéÛ‚şÿÿÿÿ
+O	java:S106ğ"9Replace this use of System.out or System.err by a logger.(ËıÙ
+i	java:S100¤"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ä±³òøÿÿÿÿ
+
+java:S1186®"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
+T	java:S106Œ	"9Replace this use of System.out or System.err by a logger.(Ó»ú°ùÿÿÿÿ
 K
-java:S1659`"0Declare "sent_audio_size_TV" on a separate line.(¿–åêøÿÿÿÿ
-|
-java:S1104>"aMake WHATSAPP_MEDIA_PHOTOS a static final constant or non-public and provide accessors if needed.(¼°®Åøÿÿÿÿ
-?
-java:S1185®	"(Remove this method to simply inherit it.(ËĞƒ
+java:S1659a"0Declare "sent_audio_size_TV" on a separate line.(¿–åêøÿÿÿÿ
+v	java:S116k"\Rename this field "is_Photos_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
 A
-java:S5411¸"*Use the primitive boolean expression here.(Úª¥
-R	java:S125ù	"<This block of commented-out lines of code should be removed.(Øâ‡Ş
-W	java:S125å"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-F
-java:S1659Ù"*Declare "gifcard_anim" on a separate line.(ºøó´úÿÿÿÿ
-W	java:S125"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-?
-java:S1185ù"(Remove this method to simply inherit it.(ËĞƒ
-?
-java:S1604 "(Make this anonymous inner class a lambda(ºææ
-O	java:S106‰"9Replace this use of System.out or System.err by a logger.(ŠÕàƒ
-A
-java:S5411"*Use the primitive boolean expression here.(ì™ı
+java:S5411Œ"*Use the primitive boolean expression here.(›õí
+	java:S116K"lRename this field "DELETE_WHATSAPP_MEDIA_VIDEOS_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(’ãÖÂ
 |
-java:S1104A"fMake WHATSAPP_MEDIA_VOICE_NOTES a static final constant or non-public and provide accessors if needed.(ğÙõ
-{
-java:S4165ñ"dRemove this useless assignment; "result" already holds the assigned value along all execution paths.(ˆáŒƒ
-O	java:S106Ü"9Replace this use of System.out or System.err by a logger.(™†Î
-G
-java:S1659k"1Declare "gif_total_memory_TV" on a separate line.(„³½
-v	java:S116a"aRename this field "received_audio_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
+java:S1104B"fMake WHATSAPP_MEDIA_VOICE_NOTES a static final constant or non-public and provide accessors if needed.(ğÙõ
+?
+java:S1185Œ
+"(Remove this method to simply inherit it.(ËĞƒ
+o	java:S116d"ZRename this field "list_head_audio" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
+„	java:S116T"oRename this field "DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(—šÂ»
+Q
+java:S1874Ñ"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+R
+java:S1874è"/Remove this use of "execute"; it is deprecated.(òï©Êÿÿÿÿÿ8ß›ªß/
+s	java:S116\"_Rename this field "sent_photos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊÅ–h
+u	java:S116k"[Rename this field "is_Voice_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
+O	java:S106ö"9Replace this use of System.out or System.err by a logger.(ÿòó
+R	java:S125Ì"<This block of commented-out lines of code should be removed.(»ï±Î
+W	java:S125ü"<This block of commented-out lines of code should be removed.(º²¬¼şÿÿÿÿ
+H
+java:S1602ú",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+Q	java:S125Ÿ"<This block of commented-out lines of code should be removed.(ã¹½2
+W	java:S125"<This block of commented-out lines of code should be removed.(ÔÕ‘²ùÿÿÿÿ
+M
+java:S1659l"7Declare "documents_total_memory_TV" on a separate line.(„³½
+h
+java:S1874‚"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+R	java:S125ş"<This block of commented-out lines of code should be removed.(¨¢¢¬
+E
+java:S1659f"0Declare "TOTAL_STORAGE_SIZE" on a separate line.( åù1
+h	java:S101—"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(æÂ‹¾úÿÿÿÿ
+W	java:S125Ò"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+O	java:S106›"9Replace this use of System.out or System.err by a logger.(ŠŒÕ‘
+R
+java:S1874÷"/Remove this use of "execute"; it is deprecated.(¸œ€êıÿÿÿÿ8ß›ªß/
+T	java:S106ã"9Replace this use of System.out or System.err by a logger.(ß‘èûÿÿÿÿ
+Q	java:S125–"<This block of commented-out lines of code should be removed.(¼ïËg
+|	java:S116]"bRename this field "sent_documents_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(’–¿µşÿÿÿÿ
+T	java:S106Š"9Replace this use of System.out or System.err by a logger.(­ÛõÔûÿÿÿÿ
+K
+java:S1659l"5Declare "sticker_total_memory_TV" on a separate line.(„³½
+W	java:S125Ç"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+H
+java:S1602Ö",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+p	java:S116o"[Rename this field "voice_sticker_LL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(å®íË
+M
+java:S1874Ì"/Remove this use of "execute"; it is deprecated.(Ÿµâö8ß›ªß/
+y	java:S116i"_Rename this field "Documents_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
 L
-java:S1659f"1Declare "Sent_GIF_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
-W	java:S125ó
-"<This block of commented-out lines of code should be removed.(ˆñİÈıÿÿÿÿ
-z	java:S116a"eRename this field "received_documents_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
-W	java:S125©"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-R	java:S125ù"<This block of commented-out lines of code should be removed.(¨¢¢¬
-W	java:S125†"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-W	java:S125Ç	"<This block of commented-out lines of code should be removed.(¤Œ¾ùÿÿÿÿ
-l	java:S117Ù"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
-W	java:S125"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-K
-java:S1659^"5Declare "audio_received_count_TV" on a separate line.(ß­öŠ
-W	java:S125Ş
-"<This block of commented-out lines of code should be removed.(¾ìÂúÿÿÿÿ
-Q	java:S125¬"<This block of commented-out lines of code should be removed.(ã¹½2
-y
-java:S1104@"cMake WHATSAPP_MEDIA_STICKERS a static final constant or non-public and provide accessors if needed.(ùûğŒ
-R	java:S125É	"<This block of commented-out lines of code should be removed.(ŠòòÑ
-	java:S116R"kRename this field "DELETE_WHATSAPP_MEDIA_AUDIO_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ëœG
-†	java:S116i"lRename this field "Documents_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
-W	java:S125ı"<This block of commented-out lines of code should be removed.(ëŠ¤âûÿÿÿÿ
-q	java:S116e"]Rename this field "TOTAL_STORAGE_SIZE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.( åù1
-W	java:S125µ"<This block of commented-out lines of code should be removed.(”’ÆŒıÿÿÿÿ
-O	java:S106Í"9Replace this use of System.out or System.err by a logger.(‡ß‚ß
-W	java:S125è"<This block of commented-out lines of code should be removed.(¯ÏÕ±øÿÿÿÿ
-l	java:S117Ù"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
-J
-java:S1659a"4Declare "received_audio_size_TV" on a separate line.(îÍŞ‡
-q	java:S116-"WRename this field "gif_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
-h	java:S101"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(âêÍÏşÿÿÿÿ
-W	java:S125í"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-i
-java:S3776ã"RRefactor this method to reduce its Cognitive Complexity from 21 to the 15 allowed.(åš«
-B
-java:S1172‹"+Remove this unused method parameter "view".(©Ò“¶
-w
-java:S1104?"aMake WHATSAPP_MEDIA_VIDEOS a static final constant or non-public and provide accessors if needed.(ù¨ï
-R	java:S125»"<This block of commented-out lines of code should be removed.(™Ç¸‡
-A
-java:S5411Ü"*Use the primitive boolean expression here.(òæ 
-A
-java:S5411‡"*Use the primitive boolean expression here.(›õí
-s	java:S116-"YRename this field "audio_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
-c	java:S101Á"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(’éÊê
-l	java:S117Ù"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
-O	java:S106«"9Replace this use of System.out or System.err by a logger.(Ë½åŞ
-A
-java:S5411à	"*Use the primitive boolean expression here.(ì™ı
-W	java:S125õ"<This block of commented-out lines of code should be removed.(ÏÍşåøÿÿÿÿ
-h	java:S101÷"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Š†Ìúÿÿÿÿ
-Z
-java:S1874Â"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(è¿´Ÿ
-v	java:S116h"\Rename this field "Photos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
-x	java:S116,"^Rename this field "total_Media_Size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬ûÏıÿÿÿÿ
+java:S1659_"6Declare "videos_received_count_TV" on a separate line.(ß­öŠ
+z	java:S116B"eRename this field "WHATSAPP_MEDIA_VOICE_NOTES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğÙõ
+h
+java:S1874ë"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
 H
-java:S1602º",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-R	java:S125Ô"<This block of commented-out lines of code should be removed.(Êã¸Ó
-z	java:S116>"`Rename this field "WHATSAPP_MEDIA_PHOTOS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼°®Åøÿÿÿÿ
-T	java:S106´"9Replace this use of System.out or System.err by a logger.(ÍÓ”Çúÿÿÿÿ
-W	java:S125å	"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-b	java:S101*"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(¾š‚Ì
-O	java:S106ë"9Replace this use of System.out or System.err by a logger.(ËıÙ
-Q	java:S125Ğ"<This block of commented-out lines of code should be removed.(ˆ¾ô
-d	java:S100»"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ·˜Š
-E
-java:S1659e"0Declare "TOTAL_STORAGE_SIZE" on a separate line.( åù1
-m	java:S116Y"XRename this field "audio_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
-W	java:S125ö"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
-ƒ
-java:S1104J"mMake DELETE_WHATSAPP_MEDIA_VIDEOS_SENT a static final constant or non-public and provide accessors if needed.(’ãÖÂ
-h	java:S101É"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(›Í”Ÿùÿÿÿÿ
-R	java:S125¤"<This block of commented-out lines of code should be removed.(¤¦Å
-A
-java:S5411¦"*Use the primitive boolean expression here.(›õí
-W	java:S125â	"<This block of commented-out lines of code should be removed.(à±­ˆøÿÿÿÿ
-s	java:S116c"^Rename this field "list_head_documents" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
-Q	java:S125¿"<This block of commented-out lines of code should be removed.(È‚î%
-v	java:S116j"\Rename this field "is_Videos_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
-x	java:S116j"^Rename this field "is_Stickers_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
-g
-java:S1192¿
-"KDefine a constant instead of duplicating this literal " documents" 6 times.(ÓÍğ‚ùÿÿÿÿ
-‡
-java:S1104K"qMake DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED a static final constant or non-public and provide accessors if needed.(–‰ï•
-v	java:S116j"\Rename this field "is_Photos_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
-{	java:S116`"aRename this field "sent_documents_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
-W	java:S125É"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-T	java:S106›"9Replace this use of System.out or System.err by a logger.(ƒÃø”øÿÿÿÿ
-˜
-java:S1186é"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(“–ış
-˜
-java:S1186Å"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
-R	java:S125Ç"<This block of commented-out lines of code should be removed.(»ï±Î
-?
-java:S1185æ"(Remove this method to simply inherit it.(ËĞƒ
-O	java:S106¿"9Replace this use of System.out or System.err by a logger.(Ã†Ã»
-T	java:S106‡	"9Replace this use of System.out or System.err by a logger.(Ó»ú°ùÿÿÿÿ
-W	java:S125Ã
-"<This block of commented-out lines of code should be removed.(ê“ˆ™ıÿÿÿÿ
-i
-java:S1192£"MDefine a constant instead of duplicating this literal "Calculating" 10 times.(çÆñ‘üÿÿÿÿ
-R	java:S125"<This block of commented-out lines of code should be removed.(Øâ‡Ş
-~	java:S116-"dRename this field "total_Media_Size_Range_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
-†	java:S116H"lRename this field "DELETE_WHATSAPP_MEDIA_PHOTOS_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(äªïúÿÿÿÿ
-W	java:S125Ë"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+java:S1602’",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+R	java:S125ö	"<This block of commented-out lines of code should be removed.(«¡Î®
+w	java:S116l"bRename this field "sticker_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
+S
+java:S1874˜
+"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
 y
-java:S11045"WMake ROOT_FOLDER a static final constant or non-public and provide accessors if needed.(‰§áûÿÿÿÿ8„×©šá.
-w	java:S1165"VRename this field "ROOT_FOLDER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰§áûÿÿÿÿ8„×©šá.
-]	java:S1256"<This block of commented-out lines of code should be removed.(ü¿„…üÿÿÿÿ8„×©šá.
+java:S1488í
+"]Immediately return this expression instead of assigning it to the temporary variable "count".(ÙïÇÂÿÿÿÿÿ
+?
+java:S1659Z")Declare "gif_card_RL" on a separate line.(‹¡Ó´
+]
+java:S1192ñ	"FDefine a constant instead of duplicating this literal " Gifs" 6 times.(„ù…ì
+G
+java:S1659k",Declare "is_GIF_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
+O	java:S106É"9Replace this use of System.out or System.err by a logger.(û‹Å©
+r	java:S116d"]Rename this field "list_head_stickers" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
+t	java:S116d"_Rename this field "list_head_voicenotes" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
+^
+java:S1874<"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ç“†öşÿÿÿÿ
+O	java:S106Õ"9Replace this use of System.out or System.err by a logger.(—ğòÇ
+H
+java:S1602 ",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+q	java:S116Z"\Rename this field "documents_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
+l	java:S116/"WRename this field "customFont_R" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(şÕ³
+r	java:S116l"]Rename this field "voice_total_memory" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
+R	java:S125Ì"<This block of commented-out lines of code should be removed.(ÓÈúë
+W	java:S125Ì	"<This block of commented-out lines of code should be removed.(¤Œ¾ùÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(»º0
+W	java:S125¼
+"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+†	java:S116N"lRename this field "DELETE_WHATSAPP_MEDIA_VOICE_NOTES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿ “ëøÿÿÿÿ
+h
+java:S1874ø"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+O	java:S106€"9Replace this use of System.out or System.err by a logger.(Á¼…Ä
+T	java:S106ï"9Replace this use of System.out or System.err by a logger.(­äó›øÿÿÿÿ
+x	java:S116_"cRename this field "photos_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß­öŠ
+z	java:S116g"`Rename this field "Sent_Audio_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+J
+java:S1659b"4Declare "received_audio_size_TV" on a separate line.(îÍŞ‡
+T
+java:S1874’"1Remove this use of "AsyncTask"; it is deprecated.(âêÍÏşÿÿÿÿ8ß›ªß/
+Q	java:S125±"<This block of commented-out lines of code should be removed.(ã¹½2
+h	java:S101ü"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Š†Ìúÿÿÿÿ
+V
+java:S1659j";Declare "Audio_Calculated_for_received" on a separate line.(µÀæ£şÿÿÿÿ
+O	java:S106"9Replace this use of System.out or System.err by a logger.(ŠÕàƒ
+w	java:S116a"]Rename this field "sent_audio_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
+o	java:S116f"[Rename this field "TOTAL_MEDIA_SIZE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.( åù1
+y	java:S1161"_Rename this field "total_memory_head_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À¨¹üÿÿÿÿ
+W	java:S125¾"<This block of commented-out lines of code should be removed.(î†ª¨şÿÿÿÿ
+N
+java:S1659g"3Declare "Sent_Audio_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
+L
+java:S1659k"1Declare "is_Stickers_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
+ƒ	java:S116M"iRename this field "DELETE_WHATSAPP_MEDIA_STICKERS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(“­éêûÿÿÿÿ
+p	java:S116d"[Rename this field "list_head_photos" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
+Q	java:S125:"<This block of commented-out lines of code should be removed.(®ªÀ²
+R	java:S125ş	"<This block of commented-out lines of code should be removed.(Øâ‡Ş
+O	java:S106™"9Replace this use of System.out or System.err by a logger.(‡ø‹‹
+D
+java:S1659r"/Declare "progressBarLayout" on a separate line.(ºØÆl
+z
+java:S1104D"dMake WHATSAPP_MEDIA_DOCUMENTS a static final constant or non-public and provide accessors if needed.(§Ã§ø
+M
+java:S1659i"2Declare "Documents_Calculated" on a separate line.(¬²”Œüÿÿÿÿ
+Q
+java:S1874â"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+k	java:S116Z"VRename this field "gif_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
+Q
+java:S1874É	"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+w	java:S116X"cRename this field "Total_Storage_Size_in_MB" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»ˆQ
+@
+java:S1659/"*Declare "customFont_B" on a separate line.(şÕ³
+S
+java:S1874ñ"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+w	java:S1161"]Rename this field "whatsapp_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À¨¹üÿÿÿÿ
+h
+java:S1874¾"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+J
+java:S1659i"/Declare "Videos_Calculated" on a separate line.(¬²”Œüÿÿÿÿ
+p	java:S116d"[Rename this field "list_head_videos" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
+p	java:S116t"VRename this field "timer_count" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëÉÎàøÿÿÿÿ
+T	java:S106Ø"9Replace this use of System.out or System.err by a logger.(ÆÛØĞÿÿÿÿÿ
+‚	java:S116j"hRename this field "Audio_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
+R
+java:S1874·"/Remove this use of "execute"; it is deprecated.(¸œ€êıÿÿÿÿ8ß›ªß/
+i
+java:S3776è"RRefactor this method to reduce its Cognitive Complexity from 21 to the 15 allowed.(åš«
+Q
+java:S1874ê"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+T
+java:S1874—"1Remove this use of "AsyncTask"; it is deprecated.(æÂ‹¾úÿÿÿÿ8ß›ªß/
+O	java:S106­"9Replace this use of System.out or System.err by a logger.(Óœô¡
+A
+java:S5411"*Use the primitive boolean expression here.(™™ùğ
+@
+java:S1659/"*Declare "customFont_M" on a separate line.(şÕ³
+v	java:S116l"aRename this field "photos_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
+O	java:S106Ä"9Replace this use of System.out or System.err by a logger.(Ã†Ã»
+S
+java:S1874â	"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+R
+java:S1874Ç"/Remove this use of "execute"; it is deprecated.(Œ·ë£øÿÿÿÿ8ß›ªß/
+W
+java:S1659j"<Declare "Videos_Calculated_for_received" on a separate line.(µÀæ£şÿÿÿÿ
+F
+java:S5411É"*Use the primitive boolean expression here.(“ ü–ıÿÿÿÿ
+y	java:S116k"_Rename this field "is_Documents_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
+W	java:S125ø
+"<This block of commented-out lines of code should be removed.(ˆñİÈıÿÿÿÿ
+?
+java:S1185á"(Remove this method to simply inherit it.(ËĞƒ
+A
+java:S5411·
+"*Use the primitive boolean expression here.(‰ ÷â
+M
+java:S1874€"/Remove this use of "execute"; it is deprecated.(ÁØî‡8ß›ªß/
+p	java:S116p"VRename this field "scroll_view" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß Ÿáüÿÿÿÿ
+H
+java:S1602±",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+T
+java:S1874¡"1Remove this use of "AsyncTask"; it is deprecated.(‰§Ş÷ûÿÿÿÿ8ß›ªß/
+H
+java:S1602ò",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+R
+java:S1874Â"/Remove this use of "execute"; it is deprecated.(ßÊÈ‰şÿÿÿÿ8ß›ªß/
+M
+java:S1874Ê"/Remove this use of "execute"; it is deprecated.(Ã¯–Ô8ß›ªß/
+l	java:S117Ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
+ƒ	java:S116j"iRename this field "Videos_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
+R	java:S125Æ"<This block of commented-out lines of code should be removed.(ÄŒŠã
+R	java:S125¶"<This block of commented-out lines of code should be removed.(Õèİß
+T
+java:S1874é"1Remove this use of "AsyncTask"; it is deprecated.(üâ™Çüÿÿÿÿ8ß›ªß/
+Q
+java:S1874œ".Remove this use of "cancel"; it is deprecated.(‚¼”·ıÿÿÿÿ8ß›ªß/
+R	java:S125£"<This block of commented-out lines of code should be removed.(Øâ‡Ş
+ƒ
+java:S1104K"mMake DELETE_WHATSAPP_MEDIA_VIDEOS_SENT a static final constant or non-public and provide accessors if needed.(’ãÖÂ
+s	java:S116l"^Rename this field "gif_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
+O
+java:S1874Û
+"1Remove this use of "AsyncTask"; it is deprecated.(”»Ùù8ß›ªß/
+O	java:S106Ş"9Replace this use of System.out or System.err by a logger.(„¾óã
+…	java:S116J"pRename this field "DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”åÜÏ
+M
+java:S1874ã"/Remove this use of "execute"; it is deprecated.(Ë´Áß8ß›ªß/
+T
+java:S1874ü"1Remove this use of "AsyncTask"; it is deprecated.(Š†Ìúÿÿÿÿ8ß›ªß/
+
+java:S1104S"lMake DELETE_WHATSAPP_MEDIA_AUDIO_SENT a static final constant or non-public and provide accessors if needed.(­ëœG
+A
+java:S1659Z"+Declare "video_card_RL" on a separate line.(‹¡Ó´
+q	java:S116f"]Rename this field "TOTAL_STORAGE_SIZE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.( åù1
+W	java:S125Õ"<This block of commented-out lines of code should be removed.(…³ºæøÿÿÿÿ
+˜
+java:S1186î"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(“–ış
+T
+java:S1659Ş"8Declare "voicenote_sticekrcard_anim" on a separate line.(ºøó´úÿÿÿÿ
+
+java:S1186„"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
+T
+java:S1874æ"1Remove this use of "AsyncTask"; it is deprecated.(ÜÊÑ“ÿÿÿÿÿ8ß›ªß/
+R
+java:S1874ø"/Remove this use of "execute"; it is deprecated.(†û«‚øÿÿÿÿ8ß›ªß/
+O	java:S106ã"9Replace this use of System.out or System.err by a logger.(÷ßşã
+T	java:S106ş"9Replace this use of System.out or System.err by a logger.(ÄŞ§…ûÿÿÿÿ
+‰	java:S116Q"oRename this field "DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(á½ºŒşÿÿÿÿ
+M
+java:S1874È"/Remove this use of "execute"; it is deprecated.(°‹ì±8ß›ªß/
+r	java:S116\"^Rename this field "sent_audio_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊÅ–h
+R	java:S125Û"<This block of commented-out lines of code should be removed.(³‹ıÏ
+R
+java:S1659g"7Declare "Sent_Documents_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
+R	java:S125Î	"<This block of commented-out lines of code should be removed.(ŠòòÑ
+F
+java:S5411‹"*Use the primitive boolean expression here.(í¥Îëøÿÿÿÿ
+R
+java:S1874¦"5Remove this use of "onPostExecute"; it is deprecated.(úñ†8ß›ªß/
+R
+java:S1874½"/Remove this use of "execute"; it is deprecated.(†û«‚øÿÿÿÿ8ß›ªß/
+J
+java:S1659Ş".Declare "documentcard_aim" on a separate line.(ºøó´úÿÿÿÿ
+T	java:S106†"9Replace this use of System.out or System.err by a logger.(²÷½Òûÿÿÿÿ
+W	java:S125²"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+s	java:S116."YRename this field "voice_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
+O	java:S106İ"9Replace this use of System.out or System.err by a logger.(™†Î
+z	java:S116?"`Rename this field "WHATSAPP_MEDIA_PHOTOS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼°®Åøÿÿÿÿ
+m	java:S116Z"XRename this field "audio_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
+T	java:S106¹"9Replace this use of System.out or System.err by a logger.(ÍÓ”Çúÿÿÿÿ
+u	java:S116_"`Rename this field "gif_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß­öŠ
+y
+java:S1104A"cMake WHATSAPP_MEDIA_STICKERS a static final constant or non-public and provide accessors if needed.(ùûğŒ
+W	java:S125†"<This block of commented-out lines of code should be removed.(˜¦§Øøÿÿÿÿ
+h
+java:S1874á"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+P	java:S899†";Do something with the "boolean" value returned by "delete".(Œ‹°
+>
+java:S1604ì"(Make this anonymous inner class a lambda(ô§ê
+~	java:S116O"iRename this field "DELETE_WHATSAPP_MEDIA_GIF_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ıÔ²
+W	java:S125Ê"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+F
+java:S5411Ù"*Use the primitive boolean expression here.(¼É»çùÿÿÿÿ
+€	java:S116j"fRename this field "GIF_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
+D
+java:S1659\"/Declare "sent_gif_count_TV" on a separate line.(ÊÅ–h
+†	java:S116j"lRename this field "Documents_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
+x	java:S116k"^Rename this field "is_Stickers_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
+W	java:S125İ"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+W	java:S125¥	"<This block of commented-out lines of code should be removed.(˜¦§Øøÿÿÿÿ
+Q
+java:S1874É"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+I
+java:S1659k".Declare "is_Voice_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
+W	java:S125Ù"<This block of commented-out lines of code should be removed.(ÔÕ‘²ùÿÿÿÿ
+T	java:S106‹"9Replace this use of System.out or System.err by a logger.(ìÇ·—øÿÿÿÿ
+A
+java:S5411Á"*Use the primitive boolean expression here.(¹‘·ğ
+R
+java:S1874»
+"/Remove this use of "execute"; it is deprecated.(§ıÄşÿÿÿÿ8ß›ªß/
+S
+java:S1874ƒ"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+H
+java:S1602¿",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+u
+java:S1104>"ZMake WHATSAPP_MEDIA a static final constant or non-public and provide accessors if needed.(«¤ûûÿÿÿÿ
+h	java:S101’"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(âêÍÏşÿÿÿÿ
+L
+java:S1874¦".Remove this use of "cancel"; it is deprecated.(úÛô¬8ß›ªß/
+O
+java:S1659g"4Declare "Sent_Videos_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
+b
+java:S1192…"FDefine a constant instead of duplicating this literal "PER: " 4 times.(ü¡³ğùÿÿÿÿ
+‡
+java:S1104J"qMake DELETE_WHATSAPP_MEDIA_PHOTOS_RECEIVED a static final constant or non-public and provide accessors if needed.(”åÜÏ
+R
+java:S1874°"/Remove this use of "execute"; it is deprecated.(§ıÄşÿÿÿÿ8ß›ªß/
+˜
+java:S1186Œ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
+Q
+java:S1874•"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+M
+java:S1874·"/Remove this use of "execute"; it is deprecated.(Ã¯–Ô8ß›ªß/
+d
+java:S4042†"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(Œ‹°
+K
+java:S1874¡".Remove this use of "cancel"; it is deprecated.(ÔÑ¶U8ß›ªß/
+V	java:S106ã"9Replace this use of System.out or System.err by a logger.(„ªª8¶Ï¼/
+T	java:S106¸"9Replace this use of System.out or System.err by a logger.(´÷îŸùÿÿÿÿ
+R	java:S125Ù"<This block of commented-out lines of code should be removed.(Êã¸Ó
+M
+java:S1874€"/Remove this use of "execute"; it is deprecated.(ÔÍâÆ8ß›ªß/
+l	java:S116/"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(şÕ³
+{
+java:S4165ö"dRemove this useless assignment; "result" already holds the assigned value along all execution paths.(ˆáŒƒ
+E
+java:S1481“")Remove this unused "file" local variable.(àÎÙóÿÿÿÿÿ
+L
+java:S1874—".Remove this use of "cancel"; it is deprecated.(ëÃ‘Ÿ8ß›ªß/
+G
+java:S1659\"2Declare "sent_videos_count_TV" on a separate line.(ÊÅ–h
+Q
+java:S1874ÿ"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+F
+java:S1659d"0Declare "list_head_stickers" on a separate line.(Ûóˆû
+S
+java:S1874ù"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+W	java:S125¹"<This block of commented-out lines of code should be removed.(¨†°úÿÿÿÿ
+W	java:S125‚"<This block of commented-out lines of code should be removed.(¿Œïåıÿÿÿÿ
+}	java:S116V"hRename this field "REQUESTED_FILES_TO_BE_DELETED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Šö ı
+S
+java:S1874¦"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+P
+java:S1874ˆ"4Remove this use of "getBlockSize"; it is deprecated.(ÄÀÆûÿÿÿÿÿ
+A
+java:S5411"*Use the primitive boolean expression here.(Úª¥
+W	java:S125º"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+A
+java:S5411Ø"*Use the primitive boolean expression here.(¶®¹”
+{	java:S116`"fRename this field "documents_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ô×
+A
+java:S5411«"*Use the primitive boolean expression here.(›õí
+W	java:S125ª"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+H
+java:S1659d"2Declare "list_head_voicenotes" on a separate line.(Ûóˆû
+F
+java:S5411ö"*Use the primitive boolean expression here.(Ì…Ï­úÿÿÿÿ
+A
+java:S5411½"*Use the primitive boolean expression here.(Úª¥
+m	java:S116Z"XRename this field "video_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
+y
+java:S1104C"^Make WHATSAPP_MEDIA_GIF a static final constant or non-public and provide accessors if needed.(Şš×Âûÿÿÿÿ
+˜
+java:S1186¶"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
+A
+java:S5411å	"*Use the primitive boolean expression here.(ì™ı
+F
+java:S5411ç"*Use the primitive boolean expression here.(»Ÿû„ıÿÿÿÿ
+z	java:S116H"`Rename this field "DELETE_WHATSAPP_MEDIA" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–ó‡Çøÿÿÿÿ
+R	java:S125§"<This block of commented-out lines of code should be removed.(Ìà…á
+h
+java:S1874È	"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+s	java:S116d"^Rename this field "list_head_documents" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
+Q
+java:S1874ì"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+h	java:S101à"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(‰åÇÑûÿÿÿÿ
+A
+java:S1659Z"+Declare "audio_card_RL" on a separate line.(‹¡Ó´
+A
+java:S1659d"+Declare "list_head_gif" on a separate line.(Ûóˆû
+Q
+java:S1874
+"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+T	java:S106Ä"9Replace this use of System.out or System.err by a logger.(…ƒ°Óşÿÿÿÿ
+H
+java:S1602£",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+R
+java:S1874…"/Remove this use of "execute"; it is deprecated.(€¥çûÿÿÿÿ8ß›ªß/
+?
+java:S1185³	"(Remove this method to simply inherit it.(ËĞƒ
+W	java:S125†"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+s
+java:S1104<"XMake STORAGE_PATH a static final constant or non-public and provide accessors if needed.(ç“†öşÿÿÿÿ
+x	java:S116D"cRename this field "WHATSAPP_MEDIA_DOCUMENTS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(§Ã§ø
+W	java:S125î"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+W	java:S125÷"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+M
+java:S1874•"/Remove this use of "execute"; it is deprecated.(ÔÍâÆ8ß›ªß/
+R
+java:S1144Å";Remove this unused private "animateAndOpenAllCards" method.(÷Û¥á
+‹
+java:S1104Q"pMake DELETE_WHATSAPP_MEDIA_DOCUMENTS_SENT a static final constant or non-public and provide accessors if needed.(á½ºŒşÿÿÿÿ
+Q
+java:S1874‰"5Remove this use of "getBlockCount"; it is deprecated.(ê›Ù˜ùÿÿÿÿ
+W	java:S125Ì"<This block of commented-out lines of code should be removed.(å¸üùÿÿÿÿ
+Q	java:S125Õ"<This block of commented-out lines of code should be removed.(ˆ¾ô
+h
+java:S1874Ô"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+S
+java:S1874"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+p	java:S116n"VRename this field "temp_memory" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ¹¹¸üÿÿÿÿ
+˜
+java:S1186Ê"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
+A
+java:S5411æ"*Use the primitive boolean expression here.(­„™¯
+R	java:S125¼"<This block of commented-out lines of code should be removed.(™Ç¸‡
+j	java:S116r"VRename this field "root_layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºØÆl
+T	java:S106‹"9Replace this use of System.out or System.err by a logger.(¼îı«şÿÿÿÿ
+Q
+java:S1874°".Remove this use of "cancel"; it is deprecated.(»Ï”§ùÿÿÿÿ8ß›ªß/
+M
+java:S1874Ò"/Remove this use of "execute"; it is deprecated.(°‹ì±8ß›ªß/
+A
+java:S5411È"*Use the primitive boolean expression here.(¾¶ß 
+l	java:S117Ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
+d
+java:S1874~"GRemove this use of "SYSTEM_UI_FLAG_LIGHT_STATUS_BAR"; it is deprecated.(›¹Áğ8ß›ªß/
+T	java:S106»"9Replace this use of System.out or System.err by a logger.(×âƒ€üÿÿÿÿ
+O	java:S106‘"9Replace this use of System.out or System.err by a logger.(ŸÎŞ
+s	java:S116>"YRename this field "WHATSAPP_MEDIA" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«¤ûûÿÿÿÿ
+h
+java:S1874è"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+
+java:S1104R"tMake DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED a static final constant or non-public and provide accessors if needed.(šÉ´€ùÿÿÿÿ
+h
+java:S1874ò
+"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+C
+java:S1659d"-Declare "list_head_audio" on a separate line.(Ûóˆû
+…	java:S116L"pRename this field "DELETE_WHATSAPP_MEDIA_VIDEOS_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–‰ï•
+W	java:S125ƒ"<This block of commented-out lines of code should be removed.(ÏÍşåøÿÿÿÿ
+W	java:S125ÿ"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+G
+java:S1659l"1Declare "gif_total_memory_TV" on a separate line.(„³½
+M
+java:S1874ñ"/Remove this use of "execute"; it is deprecated.(°‹ì±8ß›ªß/
+R
+java:S1874ğ"/Remove this use of "execute"; it is deprecated.(¬ÄÜìûÿÿÿÿ8ß›ªß/
+O
+java:S1874Æ"1Remove this use of "AsyncTask"; it is deprecated.(’éÊê8ß›ªß/
+T	java:S106Î"9Replace this use of System.out or System.err by a logger.(²İÇøÿÿÿÿ
+H
+java:S1602",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+b
+java:S1192”"FDefine a constant instead of duplicating this literal "title" 7 times.(İâƒèüÿÿÿÿ
+	java:S116S"kRename this field "DELETE_WHATSAPP_MEDIA_AUDIO_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ëœG
+b	java:S101+"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(¾š‚Ì
+Q
+java:S1874ã"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+?
+java:S1185ş"(Remove this method to simply inherit it.(ËĞƒ
+h
+java:S1874£"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+
+java:S1186™"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
+{	java:S116a"aRename this field "sent_documents_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
+W	java:S125ï"<This block of commented-out lines of code should be removed.(ÚÆúÎùÿÿÿÿ
+H
+java:S1659Ş",Declare "audiocard_anim" on a separate line.(ºøó´úÿÿÿÿ
+h
+java:S1874”"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+W	java:S125‚"<This block of commented-out lines of code should be removed.(ëŠ¤âûÿÿÿÿ
+F
+java:S5411ˆ"*Use the primitive boolean expression here.(È€Çñûÿÿÿÿ
+u	java:S116a"[Rename this field "sent_gif_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
+^
+java:S1192Ğ"HDefine a constant instead of duplicating this literal " photos" 6 times.(çØ‹z
+T	java:S106¨"9Replace this use of System.out or System.err by a logger.(îÎóâûÿÿÿÿ
+R
+java:S1874Æ"/Remove this use of "execute"; it is deprecated.(¸œ€êıÿÿÿÿ8ß›ªß/
+u	java:S116i"[Rename this field "Audio_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
+W	java:S125	"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+M
+java:S1874İ"/Remove this use of "execute"; it is deprecated.(³ˆûº8ß›ªß/
+O
+java:S1874ß"1Remove this use of "AsyncTask"; it is deprecated.(í¢Ø8ß›ªß/
+N
+java:S1659b"8Declare "received_documents_size_TV" on a separate line.(îÍŞ‡
+W	java:S125©"<This block of commented-out lines of code should be removed.(“«Ğôÿÿÿÿÿ
+W	java:S125Ì"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+Y	java:S125"<This block of commented-out lines of code should be removed.(Õèİß8¶Ï¼/
+m	java:S116d"XRename this field "list_head_gif" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûóˆû
+H
+java:S1659."-Declare "videos_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
+W	java:S125®"<This block of commented-out lines of code should be removed.(øø„€ÿÿÿÿÿ
+E
+java:S1659."*Declare "gif_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
+W	java:S125‡"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+h
+java:S1874İ
+"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+q	java:S116/"\Rename this field "customFont_gothic" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(şÕ³
+R	java:S125ê"<This block of commented-out lines of code should be removed.(³‹ıÏ
+O	java:S106ú"9Replace this use of System.out or System.err by a logger.(ÖÛ–¢
+M
+java:S1874ú
+"/Remove this use of "execute"; it is deprecated.(Ã¯–Ô8ß›ªß/
+w	java:S116."]Rename this field "documents_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
+O	java:S106¾"9Replace this use of System.out or System.err by a logger.(µª¬³
+W	java:S125Á	"<This block of commented-out lines of code should be removed.( ËœŠùÿÿÿÿ
+?
+java:S1185È"(Remove this method to simply inherit it.(ËĞƒ
+?
+java:S1185™"(Remove this method to simply inherit it.(ËĞƒ
+H
+java:S1659b"2Declare "received_gif_size_TV" on a separate line.(îÍŞ‡
+A
+java:S5411õ"*Use the primitive boolean expression here.(å¤éş
+y	java:S116E"_Rename this field "WHATSAPP_MEDIA_AUDIO" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰ğ˜Àøÿÿÿÿ
+S
+java:S1874Õ"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+F
+java:S5411ö
+"*Use the primitive boolean expression here.(“ ü–ıÿÿÿÿ
+…
+java:S1104M"jMake DELETE_WHATSAPP_MEDIA_STICKERS a static final constant or non-public and provide accessors if needed.(“­éêûÿÿÿÿ
+O	java:S106Ò"9Replace this use of System.out or System.err by a logger.(‡ß‚ß
+Q
+java:S1874Ş
+"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+G
+java:S1659i",Declare "GIF_Calculated" on a separate line.(¬²”Œüÿÿÿÿ
+v	java:S116n"\Rename this field "temp_total_memory" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ¹¹¸üÿÿÿÿ
+s	java:S116i"YRename this field "GIF_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
+t	java:S116b"_Rename this field "received_gif_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
+K
+java:S1659."0Declare "documents_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
+@
+java:S1659/"*Declare "customFont_R" on a separate line.(şÕ³
+x	java:S116a"^Rename this field "sent_photos_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
+†	java:S116I"lRename this field "DELETE_WHATSAPP_MEDIA_PHOTOS_SENT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(äªïúÿÿÿÿ
+|
+java:S1104H"aMake DELETE_WHATSAPP_MEDIA a static final constant or non-public and provide accessors if needed.(–ó‡Çøÿÿÿÿ
+w	java:S116C"]Rename this field "WHATSAPP_MEDIA_GIF" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Şš×Âûÿÿÿÿ
+O	java:S106Ò"9Replace this use of System.out or System.err by a logger.(Í–œÌ
+F
+java:S5411ˆ	"*Use the primitive boolean expression here.(Ì…Ï­úÿÿÿÿ
+O	java:S106©"9Replace this use of System.out or System.err by a logger.(–øÇ²
+T	java:S106ô"9Replace this use of System.out or System.err by a logger.(¾µ†úùÿÿÿÿ
+g	java:S117À"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ·˜Š
+A
+java:S5411á"*Use the primitive boolean expression here.(òæ 
+u	java:S116k"[Rename this field "is_Audio_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
+g	java:S117­"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ ×­
+W	java:S125¨"<This block of commented-out lines of code should be removed.(æÈĞ°ÿÿÿÿÿ
+R
+java:S1874ò"/Remove this use of "execute"; it is deprecated.(¬ÄÜìûÿÿÿÿ8ß›ªß/
+l	java:S117Ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
+W	java:S125´"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+I
+java:S1659i".Declare "Audio_Calculated" on a separate line.(¬²”Œüÿÿÿÿ
+W	java:S125¶"<This block of commented-out lines of code should be removed.(øø„€ÿÿÿÿÿ
+c
+java:S1192˜"GDefine a constant instead of duplicating this literal "/Sent" 20 times.(”¤ø§ûÿÿÿÿ
+J
+java:S1659."/Declare "stickers_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
+†
+java:S1104T"pMake DELETE_WHATSAPP_MEDIA_AUDIO_RECEIVED a static final constant or non-public and provide accessors if needed.(—šÂ»
+I
+java:S1659a".Declare "sent_gif_size_TV" on a separate line.(¿–åêøÿÿÿÿ
+s	java:S116\"_Rename this field "sent_videos_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊÅ–h
+ƒ	java:S116j"iRename this field "Photos_Calculated_for_received" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÀæ£şÿÿÿÿ
+T
+java:S1874°	"1Remove this use of "AsyncTask"; it is deprecated.(µ·©øÿÿÿÿ8ß›ªß/
+h	java:S101Î"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(›Í”Ÿùÿÿÿÿ
+M
+java:S1874½"/Remove this use of "execute"; it is deprecated.(ÁØî‡8ß›ªß/
+y	java:S116X"eRename this field "Total_Swhatsapp_Size_in_MB" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»ˆQ
+h
+java:S1874Ÿ
+"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+R
+java:S1874Û"/Remove this use of "execute"; it is deprecated.(”¤ø§ûÿÿÿÿ8ß›ªß/
+O	java:S106Ï"9Replace this use of System.out or System.err by a logger.(ÀˆÄî
+O	java:S106«"9Replace this use of System.out or System.err by a logger.(ÁÅÄş
+x	java:S116g"^Rename this field "Sent_GIF_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+Q	java:S125´"<This block of commented-out lines of code should be removed.(–£õ}
+Q
+java:S1874 
+"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+A
+java:S5411†"*Use the primitive boolean expression here.(¾ˆÎ
+~	java:S116."dRename this field "total_Media_Size_Range_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
+Q
+java:S1874´	"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(âûøûÿÿÿÿ
+i
+java:S3776‚"RRefactor this method to reduce its Cognitive Complexity from 21 to the 15 allowed.(åš«
+i
+java:S1192¨"MDefine a constant instead of duplicating this literal "Calculating" 10 times.(çÆñ‘üÿÿÿÿ
+{
+java:S1104E"`Make WHATSAPP_MEDIA_AUDIO a static final constant or non-public and provide accessors if needed.(‰ğ˜Àøÿÿÿÿ
+O	java:S106©"9Replace this use of System.out or System.err by a logger.(åôù
+R
+java:S1874–"/Remove this use of "execute"; it is deprecated.(¸œ€êıÿÿÿÿ8ß›ªß/
+R
+java:S1874×"/Remove this use of "execute"; it is deprecated.(³É¹Œıÿÿÿÿ8ß›ªß/
+O	java:S106°"9Replace this use of System.out or System.err by a logger.(Ë½åŞ
+H
+java:S1602·",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+l	java:S117Á"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¥¼­½ÿÿÿÿÿ
+R
+java:S1874Æ"/Remove this use of "execute"; it is deprecated.(”¤ø§ûÿÿÿÿ8ß›ªß/
+W	java:S125á
+"<This block of commented-out lines of code should be removed.(·•º«øÿÿÿÿ
+H
+java:S1602Ä",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+T	java:S106“"9Replace this use of System.out or System.err by a logger.(ºğ­¥úÿÿÿÿ
+x	java:S116-"^Rename this field "total_Media_Size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬ûÏıÿÿÿÿ
+R	java:S125£
+"<This block of commented-out lines of code should be removed.(ÜŞÑµ
+m	java:S116Z"XRename this field "photo_card_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¡Ó´
+R
+java:S1874Ü"/Remove this use of "execute"; it is deprecated.(†û«‚øÿÿÿÿ8ß›ªß/
+K
+java:S1874’".Remove this use of "cancel"; it is deprecated.(úƒæu8ß›ªß/
+{	java:S116g"aRename this field "Sent_Photos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+F
+java:S1659s"+Declare "progress_text" on a separate line.(«çìáúÿÿÿÿ
+L
+java:S1874¿".Remove this use of "cancel"; it is deprecated.(¾¶É¹8ß›ªß/
+d	java:S100À"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Æ·˜Š
+S
+java:S1874´
+"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+Q
+java:S1874µ".Remove this use of "cancel"; it is deprecated.(‘”Õæşÿÿÿÿ8ß›ªß/
+H
+java:S1602±",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+W	java:S125‚"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+M
+java:S1874’"/Remove this use of "execute"; it is deprecated.(ÁØî‡8ß›ªß/
+w	java:S116b"bRename this field "received_videos_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
+G
+java:S1659.",Declare "voice_count_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
+A
+java:S5411¼"*Use the primitive boolean expression here.(™™ùğ
+h
+java:S1874Œ
+"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+h
+java:S1874¥"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+|
+java:S1104?"aMake WHATSAPP_MEDIA_PHOTOS a static final constant or non-public and provide accessors if needed.(¼°®Åøÿÿÿÿ
+B
+java:S1172Œ"+Remove this unused method parameter "view".(©Ò“¶
+E
+java:S1659Z"/Declare "documents_card_RL" on a separate line.(‹¡Ó´
+R
+java:S1874¦"/Remove this use of "execute"; it is deprecated.(§ıÄşÿÿÿÿ8ß›ªß/
+I
+java:S1659_"3Declare "gif_received_count_TV" on a separate line.(ß­öŠ
+T	java:S106 "9Replace this use of System.out or System.err by a logger.(ƒÃø”øÿÿÿÿ
+R
+java:S1874®"/Remove this use of "execute"; it is deprecated.(³É¹Œıÿÿÿÿ8ß›ªß/
+R	java:S125Ù"<This block of commented-out lines of code should be removed.(Êã¸Ó
+g
+java:S1192Ä
+"KDefine a constant instead of duplicating this literal " documents" 6 times.(ÓÍğ‚ùÿÿÿÿ
+R
+java:S1874Í"/Remove this use of "execute"; it is deprecated.(³É¹Œıÿÿÿÿ8ß›ªß/
+H
+java:S1602Œ",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+v	java:S116i"\Rename this field "Videos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
+J
+java:S1659l"4Declare "videos_total_memory_TV" on a separate line.(„³½
+
+java:S1186Ã"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
+l	java:S117ä"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÎ™«úÿÿÿÿ
+S
+java:S1874…	"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+R	java:S125±"<This block of commented-out lines of code should be removed.(‹³â»
+T	java:S106ª"9Replace this use of System.out or System.err by a logger.(Ëİ°Éúÿÿÿÿ
+Z
+java:S1659j"?Declare "Documents_Calculated_for_received" on a separate line.(µÀæ£şÿÿÿÿ
+l	java:S117Ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
+R	java:S125˜"<This block of commented-out lines of code should be removed.(îÉŠŒ
+€
+java:S1104O"jMake DELETE_WHATSAPP_MEDIA_GIF_SENT a static final constant or non-public and provide accessors if needed.(ıÔ²
+y	java:S116l"dRename this field "documents_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
+v	java:S116i"\Rename this field "Photos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬²”Œüÿÿÿÿ
+l	java:S116m"WRename this field "memory_guage" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ò ø¾
+W	java:S125¼"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+O	java:S106¥"9Replace this use of System.out or System.err by a logger.(Ï§÷Å
+
+java:S1186×"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(úƒÚÓûÿÿÿÿ
+Q
+java:S1874¤"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+W	java:S125Ñ
+"<This block of commented-out lines of code should be removed.(î†ª¨şÿÿÿÿ
+R	java:S125Ÿ"<This block of commented-out lines of code should be removed.(«¡Î®
+R
+java:S1874·"/Remove this use of "execute"; it is deprecated.(”¤ø§ûÿÿÿÿ8ß›ªß/
+O	java:S106Ş"9Replace this use of System.out or System.err by a logger.(üß„ş
+J
+java:S1659n"/Declare "temp_total_memory" on a separate line.(Æ¹¹¸üÿÿÿÿ
+h
+java:S1874é"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+@
+java:S5411’"*Use the primitive boolean expression here.(‘²·4
+c	java:S101Æ"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(’éÊê
+x	java:S116a"^Rename this field "sent_videos_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿–åêøÿÿÿÿ
+˜
+java:S1186¡"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ğ«Ôƒ
+R	java:S125Š	"<This block of commented-out lines of code should be removed.(ùåè
+J
+java:S1659k"/Declare "is_Videos_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
+W	java:S125ê	"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+R	java:S125¼"<This block of commented-out lines of code should be removed.(÷ÿÜ¤
+W	java:S125º"<This block of commented-out lines of code should be removed.(ê“ˆ™ıÿÿÿÿ
+R
+java:S1874§"/Remove this use of "execute"; it is deprecated.(¬ÄÜìûÿÿÿÿ8ß›ªß/
+M
+java:S1659k"2Declare "is_Documents_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
+A
+java:S5411®"*Use the primitive boolean expression here.(‰ ÷â
+	java:S116R"sRename this field "DELETE_WHATSAPP_MEDIA_DOCUMENTS_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(šÉ´€ùÿÿÿÿ
+H
+java:S1602Û",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+w	java:S1166"VRename this field "ROOT_FOLDER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰§áûÿÿÿÿ8„×©šá.
+P
+java:S16591"5Declare "whatsapp_memory_head_TV" on a separate line.(À¨¹üÿÿÿÿ
+W	java:S125…"<This block of commented-out lines of code should be removed.(º²¬¼şÿÿÿÿ
+h
+java:S1874"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+v	java:S116l"aRename this field "audios_total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„³½
+h
+java:S1874È"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+d	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(í¼­ê
+A
+java:S5411Â"*Use the primitive boolean expression here.(òæ 
+{	java:S116g"aRename this field "Sent_Videos_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+R
+java:S1874‡"/Remove this use of "execute"; it is deprecated.(§ıÄşÿÿÿÿ8ß›ªß/
+w	java:S116A"bRename this field "WHATSAPP_MEDIA_STICKERS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùûğŒ
+i
+java:S3776Ô"RRefactor this method to reduce its Cognitive Complexity from 41 to the 15 allowed.(åš«
+q	java:S116."WRename this field "gif_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
+H
+java:S16591"-Declare "total_memory_TV" on a separate line.(À¨¹üÿÿÿÿ
+x	java:S116_"cRename this field "videos_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß­öŠ
+W	java:S125Ù"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+T	java:S106÷"9Replace this use of System.out or System.err by a logger.(åÆ‚ÿüÿÿÿÿ
+S
+java:S1874¿"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+c
+java:S1192õ"GDefine a constant instead of duplicating this literal "Size: " 6 times.(­ª÷½ùÿÿÿÿ
+s	java:S116."YRename this field "audio_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷™÷‚ÿÿÿÿÿ
+p	java:S116\"\Rename this field "sent_gif_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊÅ–h
+W	java:S125ã
+"<This block of commented-out lines of code should be removed.(¾ìÂúÿÿÿÿ
+M
+java:S1659X"8Declare "Total_Swhatsapp_Size_in_MB" on a separate line.(»ˆQ
+A
+java:S5411à"*Use the primitive boolean expression here.(¹‘·ğ
+R	java:S125Ù"<This block of commented-out lines of code should be removed.(Êã¸Ó
+W	java:S125	"<This block of commented-out lines of code should be removed.(ëŠ¤âûÿÿÿÿ
+e
+java:S4042î"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(£ğÛÌ
+?
+java:S1185ë"(Remove this method to simply inherit it.(ËĞƒ
+v	java:S116k"\Rename this field "is_Videos_Counted" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú÷Êºüÿÿÿÿ
+v	java:S116b"aRename this field "received_audio_size_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÍŞ‡
+H
+java:S1659Ş",Declare "videocard_anim" on a separate line.(ºøó´úÿÿÿÿ
+Q
+java:S1141–"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+W	java:S125Ä"<This block of commented-out lines of code should be removed.(Ì¤šùÿÿÿÿ
+H
+java:S1602Ø",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+R
+java:S1874"/Remove this use of "execute"; it is deprecated.(³É¹Œıÿÿÿÿ8ß›ªß/
+I
+java:S1172É"+Remove this unused method parameter "view".(™Ğ¨Õ8¶Ï¼/
+Q	java:S899î";Do something with the "boolean" value returned by "delete".(£ğÛÌ
+T	java:S106¼"9Replace this use of System.out or System.err by a logger.( Áµ×ùÿÿÿÿ
+T
+java:S1874à"1Remove this use of "AsyncTask"; it is deprecated.(‰åÇÑûÿÿÿÿ8ß›ªß/
+Q
+java:S1874š"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ß›ªß/
+L
+java:S1659g"1Declare "Sent_GIF_Calculated" on a separate line.(š×ºˆûÿÿÿÿ
+|	java:S1161"bRename this field "whatsapp_memory_head_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À¨¹üÿÿÿÿ
+O
+java:S1874‰
+"1Remove this use of "AsyncTask"; it is deprecated.(Ş‰ò¢8ß›ªß/
+w
+java:S1104@"aMake WHATSAPP_MEDIA_VIDEOS a static final constant or non-public and provide accessors if needed.(ù¨ï
+A
+java:S5411…"*Use the primitive boolean expression here.(­„™¯
+‰
+java:S1104P"nMake DELETE_WHATSAPP_MEDIA_GIF_RECEIVED a static final constant or non-public and provide accessors if needed.(¥ı‚åøÿÿÿÿ
+l	java:S116/"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(şÕ³
+I
+java:S1659k".Declare "is_Audio_Counted" on a separate line.(Ú÷Êºüÿÿÿÿ
+w	java:S116_"bRename this field "audio_received_count_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß­öŠ
+W	java:S125È
+"<This block of commented-out lines of code should be removed.(ê“ˆ™ıÿÿÿÿ
+m
+java:S1874¥"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(üòàóøÿÿÿÿ8ß›ªß/
+Y	java:S125æ"<This block of commented-out lines of code should be removed.(»ï±Î8¶Ï¼/
+T	java:S106ñ"9Replace this use of System.out or System.err by a logger.(şÿëÌûÿÿÿÿ
+T	java:S106¿"9Replace this use of System.out or System.err by a logger.(õì¥íûÿÿÿÿ
+O	java:S106¸"9Replace this use of System.out or System.err by a logger.(ıÁ¹
+L
+java:S1874«".Remove this use of "cancel"; it is deprecated.(¢á°8ß›ªß/
+y
+java:S11046"WMake ROOT_FOLDER a static final constant or non-public and provide accessors if needed.(‰§áûÿÿÿÿ8„×©šá.
+ˆ
+java:S1104I"mMake DELETE_WHATSAPP_MEDIA_PHOTOS_SENT a static final constant or non-public and provide accessors if needed.(äªïúÿÿÿÿ
+W	java:S125í"<This block of commented-out lines of code should be removed.(¯ÏÕ±øÿÿÿÿ
+h	java:S101é"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(üâ™Çüÿÿÿÿ
+h
+java:S1874Ğ"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+u	java:S116@"`Rename this field "WHATSAPP_MEDIA_VIDEOS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù¨ï
+h
+java:S1874„	"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8ß›ªß/
+~	java:S116g"dRename this field "Sent_Documents_Calculated" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š×ºˆûÿÿÿÿ
+F
+java:S1659Ş"*Declare "gifcard_anim" on a separate line.(ºøó´úÿÿÿÿ
+N
+java:S1874
+"1Remove this use of "AsyncTask"; it is deprecated.(ı‘ê8ß›ªß/
+l	java:S117Ş"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºøó´úÿÿÿÿ
+R
+java:S1659."7Declare "total_Media_Size_Range_TV" on a separate line.(÷™÷‚ÿÿÿÿÿ
+L
+java:S1659a"1Declare "sent_videos_size_TV" on a separate line.(¿–åêøÿÿÿÿ
+M
+java:S1874«"/Remove this use of "execute"; it is deprecated.(°‹ì±8ß›ªß/
+?
+java:S1185â"(Remove this method to simply inherit it.(ËĞƒ
+y
+java:S1488®
+"]Immediately return this expression instead of assigning it to the temporary variable "count".(ÙïÇÂÿÿÿÿÿ
+S
+java:S1874ó
+"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+R	java:S125Û"<This block of commented-out lines of code should be removed.(‹»±ç
+Q
+java:S1141²"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+t	java:S1161"ZRename this field "total_memory_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À¨¹üÿÿÿÿ
+‡	java:S116P"mRename this field "DELETE_WHATSAPP_MEDIA_GIF_RECEIVED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¥ı‚åøÿÿÿÿ
+c	java:S101ß"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(í¢Ø
+S
+java:S1874é"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8ß›ªß/
+h
+java:S1874ş"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ß›ªß/
+[
+java:S1854½"=Remove this useless assignment to local variable "!unknown!".(ÃÃÿ8¥ÆÂõ/
+[
+java:S1854¡"=Remove this useless assignment to local variable "!unknown!".(ÃÃÿ8¥ÆÂõ/

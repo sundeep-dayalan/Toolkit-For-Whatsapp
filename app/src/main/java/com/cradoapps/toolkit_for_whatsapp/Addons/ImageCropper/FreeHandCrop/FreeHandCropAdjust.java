@@ -252,26 +252,6 @@ public class FreeHandCropAdjust extends AppCompatActivity {
     }
 
 
-    public Uri getImageUri(Context inContext, Bitmap inImage) {
-//        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-
-        String root = Environment.getExternalStorageDirectory().getPath();
-        String fname = "Image4.png";
-        File file = new File(root, fname);
-        FileOutputStream out = null;
-        try {
-            out = new FileOutputStream(file);
-        } catch (FileNotFoundException e) {
-            CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());
-            e.printStackTrace();
-        }
-//        mBitmap.setHasAlpha(true);
-
-        inImage.compress(Bitmap.CompressFormat.PNG, 100, out);
-        String path = MediaStore.Images.Media.insertImage(inContext.getContentResolver(), inImage, "Title", null);
-        return Uri.parse(path);
-    }
-
     private void activateGestureView() {
         gestureView.getController().getSettings()
                 .setMaxZoom(MAX_ZOOM)

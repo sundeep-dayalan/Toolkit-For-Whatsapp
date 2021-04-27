@@ -69,7 +69,7 @@ public class QuickAccessGridAdapter extends BaseAdapter {
             grid_item_RL.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    ((HomeActivity)grid.getContext()).openActivityFromRecents(ActivitiesList[position],null);
+                    ((HomeActivity)grid.getContext()).openActivityFromRecents(ActivitiesList[position],v);
                 }
             });
 

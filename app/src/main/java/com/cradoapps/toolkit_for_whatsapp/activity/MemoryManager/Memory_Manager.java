@@ -1476,7 +1476,7 @@ public class Memory_Manager extends AppCompatActivity {
                     System.out.println("Started to update deleted directory count");
 
                     AsyncTask_Update_InternalStorage asyncTask3 = new AsyncTask_Update_InternalStorage();
-                    asyncTask3.execute(Environment.getExternalStorageDirectory().toString());
+                    asyncTask3.execute(Constants.get_EXTERNAL_STORAGE_DIRECTORY());
 
                     System.out.println("Started to update internal storage");
 
@@ -2008,9 +2008,9 @@ public class Memory_Manager extends AppCompatActivity {
     private void getTotalPhoneMemory() {
         try {
 
-            if (new File(Environment.getExternalStorageDirectory().toString()).exists()) {
+            if (new File(Constants.get_EXTERNAL_STORAGE_DIRECTORY()).exists()) {
                 AsyncTask_InternalStorage asyncTask = new AsyncTask_InternalStorage();
-                asyncTask.execute(Environment.getExternalStorageDirectory().toString());
+                asyncTask.execute(Constants.get_EXTERNAL_STORAGE_DIRECTORY());
                 System.out.println("Started to fetch internal storage size");
             }
 

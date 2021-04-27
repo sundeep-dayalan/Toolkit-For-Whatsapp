@@ -526,15 +526,25 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 
     private void animateAndOpenAddStickerPackLayout() {
 
-        addStickerPack_Layout.setVisibility(View.VISIBLE);
+        runOnUiThread(new Runnable() {
 
-        TranslateAnimation add_broadcaster_thumb_anim = new TranslateAnimation(0, 0, 100, 0);
-        add_broadcaster_thumb_anim.setDuration(300);
-        add_sicker_thumb.setAnimation(add_broadcaster_thumb_anim);
+            @Override
+            public void run() {
 
-        TranslateAnimation add_broadcaster_head_anim = new TranslateAnimation(0, 0, 150, 0);
-        add_broadcaster_head_anim.setDuration(300);
-        add_sticker_head.setAnimation(add_broadcaster_head_anim);
+                addStickerPack_Layout.setVisibility(View.VISIBLE);
+
+                TranslateAnimation add_broadcaster_thumb_anim = new TranslateAnimation(0, 0, 100, 0);
+                add_broadcaster_thumb_anim.setDuration(300);
+                add_sicker_thumb.setAnimation(add_broadcaster_thumb_anim);
+
+                TranslateAnimation add_broadcaster_head_anim = new TranslateAnimation(0, 0, 150, 0);
+                add_broadcaster_head_anim.setDuration(300);
+                add_sticker_head.setAnimation(add_broadcaster_head_anim);
+
+            }
+        });
+
+
     }
 
     private void showStickerPackList(List<StickerPack> stickerPackList) {

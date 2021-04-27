@@ -1,0 +1,17 @@
+
+U
+java:S1118
+":Add a private constructor to hide the implicit public one.(Ÿş¢öÿÿÿÿÿ
+e
+java:S3008"ORename this field "SALT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷æ™Û
+M	java:S106'"9Replace this use of System.out or System.err by a logger.(“îÎ,
+M	java:S106C"9Replace this use of System.out or System.err by a logger.(«‡­,
+p
+java:S3008"URename this field "SECRET_KEY" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(òÖäùÿÿÿÿ
+M	java:S106D"9Replace this use of System.out or System.err by a logger.(“îÎ,
+i
+java:S3008"NRename this field "IVX" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(àñ¸ùÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(Ê¹ö
+M	java:S106&"9Replace this use of System.out or System.err by a logger.(«‡­,
+N	java:S106("9Replace this use of System.out or System.err by a logger.(“éÃ°
+S	java:S106F"9Replace this use of System.out or System.err by a logger.(™Áü¥ûÿÿÿÿ

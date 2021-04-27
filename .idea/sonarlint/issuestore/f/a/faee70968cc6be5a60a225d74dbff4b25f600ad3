@@ -1,0 +1,39 @@
+
+_
+java:S2095‘"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(Œ˜¨
+l
+java:S1192§"PDefine a constant instead of duplicating this literal "notification_id" 3 times.(ÖşØŠùÿÿÿÿ
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
+o	java:S1164"ZRename this field "NOTIFICATION_ID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶«ç¶
+v	java:S1165"\Rename this field "NOTIFICATION_WORK" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼ÒïŒıÿÿÿÿ
+v	java:S1166"\Rename this field "NOTIFICATION_NAME" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨‘âúşÿÿÿÿ
+t	java:S1167"_Rename this field "NOTIFICATION_CHANNEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºÿ¡Ä
+^
+java:S18748"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(ø»š„ùÿÿÿÿ
+Q
+java:S1854H"6Remove this useless assignment to local variable "id".(°úæÃüÿÿÿÿ
+N	java:S106K"9Replace this use of System.out or System.err by a logger.(é¶ÇÑ
+H
+java:S1874Y"2Remove this use of "isScreenOn"; it is deprecated.(èÎƒı
+M	java:S106`"9Replace this use of System.out or System.err by a logger.(ßœ¹f
+Q	java:S125g"<This block of commented-out lines of code should be removed.(½‘Ñ³
+R	java:S125„"<This block of commented-out lines of code should be removed.(á¬ëú
+X	java:S899"BDo something with the "boolean" value returned by "createNewFile".(ÎÕş
+O	java:S106–"9Replace this use of System.out or System.err by a logger.(’ôÆà
+O	java:S106™"9Replace this use of System.out or System.err by a logger.(Àûå 
+R	java:S125 "<This block of commented-out lines of code should be removed.(ß†Œ¥
+:
+java:S2119¡"Save and re-use this "Random".(šŸ«íøÿÿÿÿ
+Q	java:S125¥"<This block of commented-out lines of code should be removed.(­Î¦
+R	java:S125¨"<This block of commented-out lines of code should be removed.(„Ï¤Í
+W	java:S125­"<This block of commented-out lines of code should be removed.(Æ¯ó”ÿÿÿÿÿ
+R	java:S125²"<This block of commented-out lines of code should be removed.(ŸÆ¯´
+Q	java:S125µ"<This block of commented-out lines of code should be removed.(„ş›(
+Q	java:S125¹"<This block of commented-out lines of code should be removed.(„ş›(
+Q	java:S125Â"<This block of commented-out lines of code should be removed.(øíˆ_
+W	java:S125ä"<This block of commented-out lines of code should be removed.(×áİûÿÿÿÿ
+<
+java:S2129ï" Remove this "String" constructor(îÁô™ùÿÿÿÿ
+=	java:S131ğ""Add a default case to this switch.(ì»¾úÿÿÿÿ
+B
+java:S1481H"'Remove this unused "id" local variable.(°úæÃüÿÿÿÿ

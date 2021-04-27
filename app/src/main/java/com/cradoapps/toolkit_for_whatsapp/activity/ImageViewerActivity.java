@@ -193,6 +193,7 @@ public class ImageViewerActivity extends AppCompatActivity {
             saveLayout.setVisibility(View.GONE);
             File file = new File(path);
             FileOperations.saveAndRefreshFiles(file);
+            System.out.println("storySaved");
             Toast.makeText(getApplicationContext(), "Saved to "+ Constants.MY_FILES_ACTIVITY_LABEL+"/"+Constants.WHATSAPP_STATUS_ACTIVITY_LABEL, Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             CrashReport.convertAndWriteExceptionToCrashReport(e, getApplicationContext());

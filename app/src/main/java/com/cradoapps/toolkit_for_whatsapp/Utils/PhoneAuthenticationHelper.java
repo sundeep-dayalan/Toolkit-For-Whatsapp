@@ -14,7 +14,7 @@ import androidx.fragment.app.FragmentActivity;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
 import com.cradoapps.toolkit_for_whatsapp.activity.MemoryManager.Memory_Manager;
-import com.cradoapps.toolkit_for_whatsapp.activity.Settings;
+import com.cradoapps.toolkit_for_whatsapp.activity.Settings_Toolkit;
 import com.cradoapps.toolkit_for_whatsapp.activity.ViewFiles_GridView;
 import com.cradoapps.toolkit_for_whatsapp.adapters.GridView_Adapter_for_View_files;
 
@@ -75,14 +75,14 @@ public class PhoneAuthenticationHelper {
 
                 } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)) {
                     try {
-                        ((Settings) activity).updateMyFilesAuthSettings();
+                        ((Settings_Toolkit) activity).updateMyFilesAuthSettings();
                     } catch (IOException | JSONException e) {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
                         e.printStackTrace();
                     }
                 } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)) {
                     try {
-                        ((Settings) activity).updateMemoryManagerAuthSettings();
+                        ((Settings_Toolkit) activity).updateMemoryManagerAuthSettings();
                     } catch (IOException | JSONException e) {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
                         e.printStackTrace();
@@ -147,14 +147,14 @@ public class PhoneAuthenticationHelper {
                 ((Memory_Manager) activity).deleteRequestedFiles();
             } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity)) {
                 try {
-                    ((Settings) activity).updateMyFilesAuthSettings();
+                    ((Settings_Toolkit) activity).updateMyFilesAuthSettings();
                 } catch (IOException | JSONException e) {
                     CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
                     e.printStackTrace();
                 }
             } else if (approachingClass.equalsIgnoreCase(Constants.approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity)) {
                 try {
-                    ((Settings) activity).updateMemoryManagerAuthSettings();
+                    ((Settings_Toolkit) activity).updateMemoryManagerAuthSettings();
                 } catch (IOException | JSONException e) {
                     CrashReport.convertAndWriteExceptionToCrashReport(e, activity);
                     e.printStackTrace();

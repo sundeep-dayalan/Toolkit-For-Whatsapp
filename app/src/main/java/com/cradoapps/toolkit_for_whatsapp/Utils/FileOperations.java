@@ -51,7 +51,7 @@ public class FileOperations {
             destination = new FileOutputStream(destFile).getChannel();
             destination.transferFrom(source, 0, source.size());
         } catch (Exception e) {
-
+            System.out.println("Error in refresh: \n" + e.toString());
             e.printStackTrace();
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
         } finally {
@@ -67,6 +67,7 @@ public class FileOperations {
         try {
             new RecentGalleryRefresher().addToRecents(App.getAppContext(), destFile);
         } catch (Exception e) {
+            System.out.println("Error in refresh: \n" + e.toString());
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }

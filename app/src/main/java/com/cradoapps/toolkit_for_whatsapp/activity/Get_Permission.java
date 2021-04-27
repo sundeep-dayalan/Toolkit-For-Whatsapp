@@ -13,12 +13,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.Settings;
 import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 
@@ -54,13 +55,35 @@ public class Get_Permission extends AppCompatActivity {
     }
 
     public void allow(View view) {
-        if (Build.VERSION.SDK_INT >= 23) {
+        if (Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT!=30) {
 
 
             final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
 
             ActivityCompat.requestPermissions(this, permissions, 123);
+
+
+        }else if(Build.VERSION.SDK_INT==30   ){
+
+
+            if(!Environment.isExternalStorageManager()){
+                try {
+                    Intent intent = new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+                    intent.addCategory("android.intent.category.DEFAULT");
+                    intent.setData(Uri.parse(String.format("package:%s",getApplicationContext().getPackageName())));
+                    startActivityForResult(intent, 123);
+                } catch (Exception e) {
+                    Intent intent = new Intent();
+                    intent.setAction(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+                    startActivityForResult(intent, 123);
+                }
+
+                next.setVisibility(View.VISIBLE);
+                deny.setVisibility(View.GONE);
+                storage_permission.setVisibility(View.GONE);
+
+            }
 
 
         }
@@ -118,19 +141,38 @@ public class Get_Permission extends AppCompatActivity {
     }
     public void next(View view) {
 
-        //ClickEffectBouncer.animate(getApplicationContext(),view);
-        next.setText("Thanks for unboxing the Toolkit!");
-        view.setClickable(false);
-        view.setEnabled(false);
-        //view.setVisibility(View.GONE);
-        Intent intent = new Intent(Get_Permission.this, HomeActivity.class);
-//                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-//                    ActivityOptionsCompat options = ActivityOptionsCompat.
-//                            makeSceneTransitionAnimation(this, logo, "logo");
-//                    startActivity(intent, options.toBundle());
-//                }
-//                else {
-        startActivity(intent);
+
+
+        if(Build.VERSION.SDK_INT==30   ){
+
+
+            if(!Environment.isExternalStorageManager()){
+
+                next.setVisibility(View.GONE);
+                deny.setVisibility(View.VISIBLE);
+                storage_permission.setVisibility(View.VISIBLE);
+
+                Toast.makeText(this, getString(R.string.if_not_permitted), Toast.LENGTH_SHORT).show();
+
+            }
+            else{
+                next.setText("Thanks for unboxing the Toolkit!");
+                view.setClickable(false);
+                view.setEnabled(false);
+                Intent intent = new Intent(Get_Permission.this, HomeActivity.class);
+
+                startActivity(intent);
+            }
+
+
+        }else{
+            next.setText("Thanks for unboxing the Toolkit!");
+            view.setClickable(false);
+            view.setEnabled(false);
+            Intent intent = new Intent(Get_Permission.this, HomeActivity.class);
+
+            startActivity(intent);
+        }
 
     }
 

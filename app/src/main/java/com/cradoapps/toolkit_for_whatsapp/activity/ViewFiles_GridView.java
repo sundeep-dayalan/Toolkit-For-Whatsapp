@@ -67,8 +67,8 @@ public class ViewFiles_GridView extends AppCompatActivity {
 
 //    public static String WHATSAPP_MEDIA="/"+ROOT_FOLDER;
 
-    public String WHATSAPP_MEDIA_PHOTOS = Environment.getExternalStorageDirectory() + "/" + ROOT_FOLDER + "/Media/WhatsApp Images/Sent";
-    public String WHATSAPP_MEDIA_DOCUMENTS = Environment.getExternalStorageDirectory() + "/" + ROOT_FOLDER + "/Media/WhatsApp Documents";
+    public String WHATSAPP_MEDIA_PHOTOS = Constants.get_WHATSAPP_CACHE_DIRECTORY_ROOT() + "/" + ROOT_FOLDER + "/Media/WhatsApp Images/Sent";
+    public String WHATSAPP_MEDIA_DOCUMENTS = Constants.get_WHATSAPP_CACHE_DIRECTORY_ROOT() + "/" + ROOT_FOLDER + "/Media/WhatsApp Documents";
 
     // public static String directoryPath= WHATSAPP_MEDIA_PHOTOS;
     // public static String directoryPath= Environment.getExternalStorageDirectory()+"/"+"Rado"+"/"+"Testfiles";

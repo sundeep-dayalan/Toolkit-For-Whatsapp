@@ -5,6 +5,8 @@ import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
 import com.snatik.storage.EncryptConfiguration;
 import com.snatik.storage.Storage;
 
+import java.io.File;
+
 public class CradoFileEncryption {
 
     //https://github.com/sromku/android-storage#security-configuration   REFER THIS
@@ -54,7 +56,10 @@ public class CradoFileEncryption {
 
             storage = new Storage(App.getAppContext());
             storage.setEncryptConfiguration(configuration);
-            content = storage.readTextFile(filePath);
+
+            if(new File(filePath).exists()) {
+                content = storage.readTextFile(filePath);
+            }
 
         } catch (Exception e) {
 

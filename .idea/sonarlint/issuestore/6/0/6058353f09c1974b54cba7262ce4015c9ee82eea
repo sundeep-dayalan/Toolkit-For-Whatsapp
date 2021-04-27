@@ -1,0 +1,10 @@
+
+—
+java:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ºÿ˜ö
+m	java:S117Q"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò³ÙÛ8ßŸƒÊ/
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
+f	java:S1177"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ôù›­
+]	java:S125V"<This block of commented-out lines of code should be removed.(Ğ‰“Úıÿÿÿÿ8ßŸƒÊ/
+V	java:S125/"<This block of commented-out lines of code should be removed.(ı®‰¿ıÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(ËŠ§¾
+V	java:S125<"<This block of commented-out lines of code should be removed.(Ğ‰“Úıÿÿÿÿ

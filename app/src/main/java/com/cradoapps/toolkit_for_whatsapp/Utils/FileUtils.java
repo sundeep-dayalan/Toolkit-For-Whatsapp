@@ -9,9 +9,9 @@ public class FileUtils {
 
     public void initializeAppFolders() {
 
-        createOrCheck_fileAvailability(Constants.COMPANY_ROOT_DIRECTORY, true);
+        createOrCheck_fileAvailability(Constants.get_COMPANY_ROOT_DIRECTORY(), true);
         createOrCheck_fileAvailability(Constants.ROOT_DIRECTORY, true);
-        createOrCheck_fileAvailability(Constants.COMPANY_TEMP_DIRECTORY, true);
+        createOrCheck_fileAvailability(Constants.get_COMPANY_TEMP_DIRECTORY(), true);
         //createOrCheck_fileAvailability(Constants.ROOT_TEMP_DIRECTORY,true);
         createOrCheck_fileAvailability(Constants.ERRORLOGS_ROOT, true);
         createOrCheck_fileAvailability(Constants.ERRORLOGS_ROOT_DIRECTORY, true);
@@ -52,11 +52,13 @@ public class FileUtils {
                     try {
                         fileOrFolder.mkdir();
                     } catch (Exception e) {
+                        System.out.println("Directory initialization failed");
                         CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
                         e.printStackTrace();
                     }
                 } else {
                     try {
+                        System.out.println("New file initialization failed");
                         fileOrFolder.createNewFile();
                     } catch (Exception e) {
                         CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
@@ -66,6 +68,7 @@ public class FileUtils {
 
             }
         } catch (Exception e) {
+            System.out.println("File/Directory initialization failed");
             CrashReport.convertAndWriteExceptionToCrashReport(e, App.getAppContext());
             e.printStackTrace();
         }

@@ -40,23 +40,6 @@ public class Broadcaster_JSON {
         return result;
     }
 
-//    public static String loadJSONFromAsset() {
-//        String json = null;
-//        File file=new File(FILE_LOCATION+FILE_NAME);
-//        try {
-//            InputStream contentsInputStream = new FileInputStream(file);
-//            InputStream is = contentsInputStream;
-//            int size = is.available();
-//            byte[] buffer = new byte[size];
-//            is.read(buffer);
-//            is.close();
-//            json = new String(buffer, "UTF-8");
-//        } catch (IOException ex) {
-//            ex.printStackTrace();
-//            return null;
-//        }
-//        return json;
-//    }
 
     public static String loadJSONFromAsset() {
 

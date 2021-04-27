@@ -1,0 +1,13 @@
+
+R	java:S125Ú"<This block of commented-out lines of code should be removed.(”àÆ
+Q	java:S125Ğ"<This block of commented-out lines of code should be removed.(ß÷
+K
+java:S1068<"5Remove this unused "CONTENT_FILE_NAME" private field.(©ıØö
+t	java:S120	"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(Ê‚ª üÿÿÿÿ
+h
+java:S3776¥"RRefactor this method to reduce its Cognitive Complexity from 19 to the 15 allowed.(Úá`
+B
+java:S1075Ä"&Remove this hard-coded path-delimiter.(ç’Áùúÿÿÿÿ
+a
+java:S2095™"JUse try-with-resources or close this "MatrixCursor" in a "finally" clause.(¤œÁê
+R	java:S125Æ"<This block of commented-out lines of code should be removed.(Ş–Á
