@@ -145,3 +145,7 @@ Napp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/FileOperations.java
 Vapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/ImageViewerActivity.java,5\a\5af379046dd705c36b33197bbe82f17aeb76c5d0
 ‚
 Rapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/adapters/RecyclerAdapter.java,7\3\7350f614c9a994c87a9dc2dbded2494b38e84629
+Š
+Zapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/Broadcaster/Broadcaster.java,0\0\00119b048d946dff6a39893a673d92ac218974dd
+™
+iapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Addons/StickerGenerator/StickerPackListActivity.java,8\c\8c3f2302f61c68b32e759323f93cbe6872607ff2

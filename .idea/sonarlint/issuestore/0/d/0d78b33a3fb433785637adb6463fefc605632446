@@ -1,73 +1,68 @@
 
-[	java:S106Ì"9Replace this use of System.out or System.err by a logger.(„£‘Úúÿÿÿÿ8êŸš¯î.
-S
-java:S1874¼"5Remove this use of "onPostExecute"; it is deprecated.(¤ëšÒ8õ«¬Ë/
-d
-java:S18745"GRemove this use of "SYSTEM_UI_FLAG_LIGHT_STATUS_BAR"; it is deprecated.(›¹Áğ8²ÙæÉ/
-Y	java:S125”"<This block of commented-out lines of code should be removed.(¬±¯8©Ú¥Ì/
-W
-java:S1141Q"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8÷¬²Ë/
-_	java:S899¿"BDo something with the "boolean" value returned by "createNewFile".(ÎÕş8 Í¦ïá.
-T
-java:S1874„"1Remove this use of "AsyncTask"; it is deprecated.(¦òïòÿÿÿÿÿ8õ«¬Ë/
-^	java:S125"<This block of commented-out lines of code should be removed.(ÃÊùÿÿÿÿ8µ£ëË/
-q
-java:S4042œ"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(æ¤—üÿÿÿÿ8 Í¦ïá.
-V	java:S106¢"9Replace this use of System.out or System.err by a logger.(¬¼‰¨8õ«¬Ë/
-w	java:S116-"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Òœ¶şÿÿÿÿ8 Í¦ïá.
-Y	java:S125 "<This block of commented-out lines of code should be removed.(ƒÜ¡Š8’š›Í/
-U
-java:S1128"3Remove this unused import 'org.json.JSONException'.(¹Ó·úÿÿÿÿ8•ßáÌ/
 U	java:S106M"9Replace this use of System.out or System.err by a logger.(Š½ê8 Í¦ïá.
-X
-java:S1141§"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8õ«¬Ë/
-L
-java:S1874T"/Remove this use of "execute"; it is deprecated.(¶°¤¾8÷¬²Ë/
+N
+java:S1128"1Remove this unused import 'com.google.gson.Gson'.(–§8•¿£ü/
+[	java:S106"9Replace this use of System.out or System.err by a logger.(œà¢¢şÿÿÿÿ8 Í¦ïá.
+q
+java:S4042”"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(æ¤—üÿÿÿÿ8 Í¦ïá.
+^	java:S125ë"<This block of commented-out lines of code should be removed.(´£ç‚øÿÿÿÿ8êŸš¯î.
+_	java:S899·"BDo something with the "boolean" value returned by "createNewFile".(ÎÕş8 Í¦ïá.
+e
+java:S2095y"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ª ¦Ñ8 Í¦ïá.
+U	java:S106<"9Replace this use of System.out or System.err by a logger.(à¬8êŸš¯î.
 R
 java:S1128"0Remove this unused import 'org.json.JSONObject'.(œÖ´üşÿÿÿÿ8•ßáÌ/
-Y	java:S125ğ"<This block of commented-out lines of code should be removed.(Ã²8êŸš¯î.
-[	java:S106–"9Replace this use of System.out or System.err by a logger.(œà¢¢şÿÿÿÿ8 Í¦ïá.
-I
-java:S1172û"+Remove this unused method parameter "view".(Ã“ëœ8 Í¦ïá.
-\
-java:S3516"9Refactor this method to not always return the same value.(øìµ’ıÿÿÿÿ8ôàÌ/
-^	java:S125ó"<This block of commented-out lines of code should be removed.(´£ç‚øÿÿÿÿ8êŸš¯î.
-U	java:S106<"9Replace this use of System.out or System.err by a logger.(à¬8êŸš¯î.
+‚
+java:S1128"`Remove this unused import 'com.cradoapps.toolkit_for_whatsapp.Utils.InternetConnectivityHelper'.(ÖöÎ–şÿÿÿÿ8•¿£ü/
 N
-java:S1172€"+Remove this unused method parameter "view".(¹”ü–ùÿÿÿÿ8 Í¦ïá.
-[	java:S106Œ"9Replace this use of System.out or System.err by a logger.(„£‘Úúÿÿÿÿ8êŸš¯î.
-f
-java:S2095"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ª ¦Ñ8 Í¦ïá.
-Q
-java:S1874‡"4Remove this use of "onPreExecute"; it is deprecated.(”•P8õ«¬Ë/
-[	java:S106­"9Replace this use of System.out or System.err by a logger.(ŸîùÖùÿÿÿÿ8õ«¬Ë/
-F
-java:S1185†"(Remove this method to simply inherit it.(ËĞƒ8õ«¬Ë/
-f
-java:S2095Á"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ª ¦Ñ8 Í¦ïá.
-}	java:S116+"aRename this field "className_erroroccured" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï˜²Œ8 Í¦ïá.
-]	java:S125g"<This block of commented-out lines of code should be removed.(ÖÒŞŠøÿÿÿÿ8 Í¦ïá.
-I
-java:S1172î"+Remove this unused method parameter "view".(©Ò“¶8 Í¦ïá.
-K
-java:S1185»"(Remove this method to simply inherit it.(æ×´·ıÿÿÿÿ8õ«¬Ë/
-V	java:S106Š"9Replace this use of System.out or System.err by a logger.(—´èÚ8 Í¦ïá.
-]	java:S899œ";Do something with the "boolean" value returned by "delete".(æ¤—üÿÿÿÿ8 Í¦ïá.
-[	java:S106£"9Replace this use of System.out or System.err by a logger.(¨´õºÿÿÿÿÿ8 Í¦ïá.
-[	java:S106˜"9Replace this use of System.out or System.err by a logger.(÷İÚûÿÿÿÿ8êŸš¯î.
-n	java:S117¶"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ïª‚8 Í¦ïá.
-Y	java:S125˜"<This block of commented-out lines of code should be removed.(Ìü®ê8ú¡ÉÌ/
-q	java:S116."URename this field "head_image" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÛÕ™…8 Í¦ïá.
-h
-java:S1874†"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8õ«¬Ë/
-V	java:S106Ê"9Replace this use of System.out or System.err by a logger.(—´èÚ8 Í¦ïá.
-[	java:S106é"9Replace this use of System.out or System.err by a logger.(ÄÕø¾úÿÿÿÿ8 Í¦ïá.
-X
-java:S1141š"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8 Í¦ïá.
-[	java:S106"9Replace this use of System.out or System.err by a logger.(¢­”úıÿÿÿÿ8 Í¦ïá.
-m	java:S117p"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«ì‘÷8 Í¦ïá.
-[	java:S106¨"9Replace this use of System.out or System.err by a logger.(‹æõÿûÿÿÿÿ8õ«¬Ë/
-
-java:S1192‚"qDefine a constant instead of duplicating this literal "-----------------------------------------------
+java:S1128
+"1Remove this unused import 'android.os.AsyncTask'.(À»¥—8•¿£ü/
+
+java:S1192z"qDefine a constant instead of duplicating this literal "-----------------------------------------------
 " 4 times.(êªöì8 Í¦ïá.
-^	java:S899"BDo something with the "boolean" value returned by "createNewFile".(ÎÕş8 Í¦ïá.
+w	java:S116-"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Òœ¶şÿÿÿÿ8 Í¦ïá.
+]	java:S899”";Do something with the "boolean" value returned by "delete".(æ¤—üÿÿÿÿ8 Í¦ïá.
+k
+java:S1128"IRemove this unused import 'com.cradoapps.toolkit_for_whatsapp.Utils.App'.(àğÓÁüÿÿÿÿ8•¿£ü/
+[	java:S106á"9Replace this use of System.out or System.err by a logger.(ÄÕø¾úÿÿÿÿ8 Í¦ïá.
+L
+java:S1128$"*Remove this unused import 'java.util.Map'.(¼è½Òşÿÿÿÿ8•¿£ü/
+X	java:S110("<This class has 9 parents which is greater than 5 authorized.(Ù«·8•¿£ü/
+O
+java:S1128&"-Remove this unused import 'okhttp3.Response'.(Ï‚ñ—øÿÿÿÿ8•¿£ü/
+f
+java:S2095¹"HUse try-with-resources or close this "FileWriter" in a "finally" clause.(ª ¦Ñ8 Í¦ïá.
+V	java:S106‚"9Replace this use of System.out or System.err by a logger.(—´èÚ8 Í¦ïá.
+Z
+java:S18745"=Remove this use of "setSystemUiVisibility"; it is deprecated.(›¹Áğ8•¿£ü/
+q	java:S116."URename this field "head_image" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÛÕ™…8 Í¦ïá.
+U
+java:S1128"3Remove this unused import 'org.json.JSONException'.(¹Ó·úÿÿÿÿ8•ßáÌ/
+[	java:S106"9Replace this use of System.out or System.err by a logger.(÷İÚûÿÿÿÿ8êŸš¯î.
+^	java:S899w"BDo something with the "boolean" value returned by "createNewFile".(ÎÕş8 Í¦ïá.
+I
+java:S1172æ"+Remove this unused method parameter "view".(©Ò“¶8 Í¦ïá.
+]	java:S125_"<This block of commented-out lines of code should be removed.(ÖÒŞŠøÿÿÿÿ8 Í¦ïá.
+V	java:S106Â"9Replace this use of System.out or System.err by a logger.(—´èÚ8 Í¦ïá.
+Y	java:S125è"<This block of commented-out lines of code should be removed.(Ã²8êŸš¯î.
+n	java:S117®"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(­ïª‚8 Í¦ïá.
+}	java:S116+"aRename this field "className_erroroccured" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï˜²Œ8 Í¦ïá.
+P
+java:S1128#".Remove this unused import 'java.util.HashMap'.(™˜”€ùÿÿÿÿ8•¿£ü/
+n
+java:S1128"QRemove this unused import 'com.cradoapps.toolkit_for_whatsapp.Utils.SharedPrefs'.(‘¬–8•¿£ü/
+X
+java:S1141’"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8 Í¦ïá.
+I
+java:S1172ó"+Remove this unused method parameter "view".(Ã“ëœ8 Í¦ïá.
+N
+java:S1172ø"+Remove this unused method parameter "view".(¹”ü–ùÿÿÿÿ8 Í¦ïá.
+[	java:S106Ä"9Replace this use of System.out or System.err by a logger.(„£‘Úúÿÿÿÿ8êŸš¯î.
+m
+java:S1128"PRemove this unused import 'com.cradoapps.toolkit_for_whatsapp.Utils.HttpEngine'.(¶ä¬¤8•¿£ü/
+[	java:S106•"9Replace this use of System.out or System.err by a logger.(¢­”úıÿÿÿÿ8 Í¦ïá.
+[	java:S106›"9Replace this use of System.out or System.err by a logger.(¨´õºÿÿÿÿÿ8 Í¦ïá.
+d
+java:S18745"GRemove this use of "SYSTEM_UI_FLAG_LIGHT_STATUS_BAR"; it is deprecated.(›¹Áğ8²ÙæÉ/
+[	java:S106„"9Replace this use of System.out or System.err by a logger.(„£‘Úúÿÿÿÿ8êŸš¯î.
+m	java:S117h"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«ì‘÷8 Í¦ïá.

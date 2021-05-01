@@ -1,22 +1,22 @@
 
-D
-java:S1604™"(Make this anonymous inner class a lambda(ÂşŠíüÿÿÿÿ
 R	java:S125±"<This block of commented-out lines of code should be removed.(µ±¶¶
-I
-java:S1068%"3Remove this unused "mInterstitialAd" private field.(ĞçŞ
-?
-java:S1604…"(Make this anonymous inner class a lambda(ÍÈ´
-J
-java:S1066_"/Merge this if statement with the enclosing one.(ĞêÊşÿÿÿÿ
-R	java:S125¼"<This block of commented-out lines of code should be removed.(í…¢Ÿ
-m
-java:S3776Z"RRefactor this method to reduce its Cognitive Complexity from 26 to the 15 allowed.(¤êï¹ıÿÿÿÿ
-D
-java:S1604ª"(Make this anonymous inner class a lambda( ½Îíùÿÿÿÿ
+V	java:S106³"9Replace this use of System.out or System.err by a logger.(äáÃß8ü·”ß/
 F
 java:S1659ı"*Declare "saveOrDelete" on a separate line.(ëâĞ„ùÿÿÿÿ
+m
+java:S3776Z"RRefactor this method to reduce its Cognitive Complexity from 26 to the 15 allowed.(¤êï¹ıÿÿÿÿ
+I
+java:S1068%"3Remove this unused "mInterstitialAd" private field.(ĞçŞ
 >
 java:S1604l"(Make this anonymous inner class a lambda(ÍÈ´
+D
+java:S1604ª"(Make this anonymous inner class a lambda( ½Îíùÿÿÿÿ
+R	java:S125¼"<This block of commented-out lines of code should be removed.(í…¢Ÿ
+D
+java:S1604™"(Make this anonymous inner class a lambda(ÂşŠíüÿÿÿÿ
+?
+java:S1604…"(Make this anonymous inner class a lambda(ÍÈ´
 Š
 java:S1319("tThe type of the "myDataset" object should be an interface such as "List" rather than the implementation "ArrayList".(¹ÆÜ±
-V	java:S106³"9Replace this use of System.out or System.err by a logger.(äáÃß8ü·”ß/
+J
+java:S1066_"/Merge this if statement with the enclosing one.(ĞêÊşÿÿÿÿ

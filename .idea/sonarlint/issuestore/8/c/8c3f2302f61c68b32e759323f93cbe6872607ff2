@@ -1,134 +1,172 @@
 
-
-java:S1319C"zThe type of the "stickerPackList" object should be an interface such as "List" rather than the implementation "ArrayList".(ä÷ˆë
-b
-java:S1192ç"FDefine a constant instead of duplicating this literal "_tray" 3 times.(Ë²öüÿÿÿÿ
-]
-java:S1192è"FDefine a constant instead of duplicating this literal ".webp" 3 times.(ë‰Ê©
+Q	java:S125İ"<This block of commented-out lines of code should be removed.(ÊíÒ4
+s	java:S116G"^Rename this field "JSON_FILE_AVAILABLE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğà¢ä
+T	java:S106Í"9Replace this use of System.out or System.err by a logger.(·Â¥‰ÿÿÿÿÿ
+R	java:S125¶"<This block of commented-out lines of code should be removed.(¹”³Â
+D
+java:S1659K")Declare "header_text" on a separate line.(”ÏÌ¼úÿÿÿÿ
+W	java:S125ÿ"<This block of commented-out lines of code should be removed.(¯„“»üÿÿÿÿ
 K
-java:S1066ó"/Merge this if statement with the enclosing one.(¨Õ¤³úÿÿÿÿ
-W	java:S110;"=This class has 11 parents which is greater than 5 authorized.(ˆ¹ªæÿÿÿÿÿ
-T
-java:S1155Ñ">Use isEmpty() to check whether the collection is empty or not.(¦ù¦/
-T
-java:S1155ÿ">Use isEmpty() to check whether the collection is empty or not.(¦ù¦/
+java:S1604‘"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ8¢±Şü/
+w
+java:S1104K"\Make add_sticker_head a static final constant or non-public and provide accessors if needed.(”ÏÌ¼úÿÿÿÿ
 Q
-java:S1141ì"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-Q
-java:S1141¥"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-g	java:S117’"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ğœ“ÿ
-g	java:S117–"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÿ’ô¯
-g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŸÂôê
-t	java:S120	"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(Ê‚ª üÿÿÿÿ
+java:S1874œ"4Remove this use of "onPreExecute"; it is deprecated.(”•P8¬Ûü/
+I
+java:S1659K".Declare "add_sicker_thumb" on a separate line.(”ÏÌ¼úÿÿÿÿ
+z	java:S116@"`Rename this field "addStickerPack_Layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Éü±òşÿÿÿÿ
 H
-java:S1612Ò",Replace this lambda with a method reference.(ç‘‹ôüÿÿÿÿ
-q
-java:S1104C"[Make stickerPackList a static final constant or non-public and provide accessors if needed.(ä÷ˆë
-|
-java:S1104D"aMake stickerPackList_Async a static final constant or non-public and provide accessors if needed.(‚Õª‚ùÿÿÿÿ
+java:S1602Ó",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
+O	java:S106Ò"9Replace this use of System.out or System.err by a logger.(ÁÅÄş
+W	java:S125ö"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
+u	java:S116K"[Rename this field "add_sticker_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ÏÌ¼úÿÿÿÿ
+N
+java:S1172ú"+Remove this unused method parameter "view".(¨±ªşÿÿÿÿ8¬Ûü/
+n	java:S117˜"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ğœ“ÿ8¢±Şü/
 t
-java:S1104E"YMake error_message a static final constant or non-public and provide accessors if needed.(çç˜÷øÿÿÿÿ
-u
-java:S1104F"_Make JSON_FILE_AVAILABLE a static final constant or non-public and provide accessors if needed.(ğà¢ä
-j
-java:S1104G"TMake imageUri a static final constant or non-public and provide accessors if needed.(Ñ©»ß
-v
-java:S1104H"[Make contentResolver a static final constant or non-public and provide accessors if needed.(“Ï†’şÿÿÿÿ
-n
-java:S1104I"SMake context a static final constant or non-public and provide accessors if needed.(±¹ï±úÿÿÿÿ
-v
-java:S1104J"[Make create_pack_btn a static final constant or non-public and provide accessors if needed.(”ÏÌ¼úÿÿÿÿ
+java:S1104F"YMake error_message a static final constant or non-public and provide accessors if needed.(çç˜÷øÿÿÿÿ
+B
+java:S1659N"'Declare "sans_bold" on a separate line.(“×‘’ıÿÿÿÿ
+T
+java:S1874™"1Remove this use of "AsyncTask"; it is deprecated.(İ˜ë¡ıÿÿÿÿ8¬Ûü/
+R	java:S125Ú"<This block of commented-out lines of code should be removed.(ï§âÍ
 r
-java:S1104J"WMake header_text a static final constant or non-public and provide accessors if needed.(”ÏÌ¼úÿÿÿÿ
-w
-java:S1104J"\Make add_sicker_thumb a static final constant or non-public and provide accessors if needed.(”ÏÌ¼úÿÿÿÿ
-w
-java:S1104J"\Make add_sticker_head a static final constant or non-public and provide accessors if needed.(”ÏÌ¼úÿÿÿÿ
-D
-java:S1659J")Declare "header_text" on a separate line.(”ÏÌ¼úÿÿÿÿ
-I
-java:S1659J".Declare "add_sicker_thumb" on a separate line.(”ÏÌ¼úÿÿÿÿ
-I
-java:S1659J".Declare "add_sticker_head" on a separate line.(”ÏÌ¼úÿÿÿÿ
-B
-java:S1659M"'Declare "sans_bold" on a separate line.(“×‘’ıÿÿÿÿ
-C
-java:S1659M"(Declare "sans_light" on a separate line.(“×‘’ıÿÿÿÿ
-z	java:S116?"`Rename this field "addStickerPack_Layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Éü±òşÿÿÿÿ
-z	java:S116D"`Rename this field "stickerPackList_Async" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚Õª‚ùÿÿÿÿ
-r	java:S116E"XRename this field "error_message" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(çç˜÷øÿÿÿÿ
-s	java:S116F"^Rename this field "JSON_FILE_AVAILABLE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğà¢ä
-t	java:S116J"ZRename this field "create_pack_btn" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ÏÌ¼úÿÿÿÿ
-p	java:S116J"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ÏÌ¼úÿÿÿÿ
-u	java:S116J"[Rename this field "add_sicker_thumb" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ÏÌ¼úÿÿÿÿ
-u	java:S116J"[Rename this field "add_sticker_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ÏÌ¼úÿÿÿÿ
-n	java:S116M"TRename this field "sans_bold" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(“×‘’ıÿÿÿÿ
-o	java:S116M"URename this field "sans_light" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(“×‘’ıÿÿÿÿ
-V	java:S125{"<This block of commented-out lines of code should be removed.(ÔÒ¶úÿÿÿÿ
-W	java:S125ş"<This block of commented-out lines of code should be removed.(¯„“»üÿÿÿÿ
-?
-java:S1185š"(Remove this method to simply inherit it.(ËĞƒ
-R	java:S125"<This block of commented-out lines of code should be removed.(ÑˆŠÎ
-i
-java:S3776Á"RRefactor this method to reduce its Cognitive Complexity from 30 to the 15 allowed.(åš«
-W	java:S125Å"<This block of commented-out lines of code should be removed.(•¥ğùÿÿÿÿ
-T	java:S106É"9Replace this use of System.out or System.err by a logger.(§Şœ‡ùÿÿÿÿ
-R	java:S125Ğ"<This block of commented-out lines of code should be removed.(°©Îà
-Q	java:S125×"<This block of commented-out lines of code should be removed.(©ºëa
-R	java:S125Ù"<This block of commented-out lines of code should be removed.(ï§âÍ
-W	java:S125Ş"<This block of commented-out lines of code should be removed.(»â‘Áúÿÿÿÿ
-R	java:S125ø"<This block of commented-out lines of code should be removed.(¥…‚Ô
-R	java:S125‡"<This block of commented-out lines of code should be removed.(°©Îà
-Q	java:S125"<This block of commented-out lines of code should be removed.(©ºëa
-T	java:S106’"9Replace this use of System.out or System.err by a logger.(¹Ş±íøÿÿÿÿ
-W	java:S125—"<This block of commented-out lines of code should be removed.(»â‘Áúÿÿÿÿ
-R	java:S125­"<This block of commented-out lines of code should be removed.(¥…‚Ô
-T	java:S106½"9Replace this use of System.out or System.err by a logger.(Šç¾¾øÿÿÿÿ
-O	java:S106Ë"9Replace this use of System.out or System.err by a logger.(€“öì
-T	java:S106Ì"9Replace this use of System.out or System.err by a logger.(·Â¥‰ÿÿÿÿÿ
-O	java:S106Ï"9Replace this use of System.out or System.err by a logger.(ùÑ«Ö
-H
-java:S1602Ò",Remove useless curly braces around statement(ç‘‹ôüÿÿÿÿ
-Q	java:S125Ü"<This block of commented-out lines of code should be removed.(ÊíÒ4
-T	java:S106ü"9Replace this use of System.out or System.err by a logger.(·Â¥‰ÿÿÿÿÿ
-Q	java:S125‡"<This block of commented-out lines of code should be removed.(ÊíÒ4
-W	java:S125¼"<This block of commented-out lines of code should be removed.(áÉ¿ÿÿÿÿÿ
-O	java:S106Ä"9Replace this use of System.out or System.err by a logger.(åôù
-O	java:S106Ç"9Replace this use of System.out or System.err by a logger.(ÁÅÄş
-W	java:S125Ë"<This block of commented-out lines of code should be removed.(Æ—ÈÍşÿÿÿÿ
-B
-java:S1172â"+Remove this unused method parameter "view".(©Ò“¶
-W	java:S125ä"<This block of commented-out lines of code should be removed.(·µäüøÿÿÿÿ
-W	java:S125ë"<This block of commented-out lines of code should be removed.(éØ»Úûÿÿÿÿ
-d	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(å¤ÎÆ
-S
-java:S1854•"7Remove this useless assignment to local variable "dir".(®´Šàüÿÿÿÿ
-R	java:S125˜"<This block of commented-out lines of code should be removed.(ñ™¤‘
-R	java:S125Š"<This block of commented-out lines of code should be removed.(Ú°à¬
-W	java:S125"<This block of commented-out lines of code should be removed.(Ñ”««ÿÿÿÿÿ
-W	java:S125–"<This block of commented-out lines of code should be removed.(ÿ³šäüÿÿÿÿ
-=
-java:S1075˜"&Remove this hard-coded path-delimiter.(×Ëšê
-O	java:S106™"9Replace this use of System.out or System.err by a logger.( £‰
-]	java:S899›"BDo something with the "boolean" value returned by "createNewFile".(Ğ’Íùÿÿÿÿ
-=
-java:S1075"&Remove this hard-coded path-delimiter.(ŸÂôê
-T	java:S106Ÿ"9Replace this use of System.out or System.err by a logger.(ïÅ‡´ÿÿÿÿÿ
-X	java:S899¡"BDo something with the "boolean" value returned by "createNewFile".(ç ²´
-R	java:S125¥"<This block of commented-out lines of code should be removed.(¹”³Â
-W	java:S125Í"<This block of commented-out lines of code should be removed.(¨Ì¢âşÿÿÿÿ
-j
-java:S4042 "NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼ú™ıÿÿÿÿ
-V	java:S899 ";Do something with the "boolean" value returned by "delete".(¼ú™ıÿÿÿÿ
-j
-java:S4042¢"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼ú™ıÿÿÿÿ
-V	java:S899¢";Do something with the "boolean" value returned by "delete".(¼ú™ıÿÿÿÿ
+java:S1104K"WMake header_text a static final constant or non-public and provide accessors if needed.(”ÏÌ¼úÿÿÿÿ
+d
+java:S1874V"GRemove this use of "SYSTEM_UI_FLAG_LIGHT_STATUS_BAR"; it is deprecated.(›¹Áğ8¬Ûü/
+T
+java:S1155Ò">Use isEmpty() to check whether the collection is empty or not.(¦ù¦/
+W	java:S125ß"<This block of commented-out lines of code should be removed.(»â‘Áúÿÿÿÿ
+d	java:S100¡"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(å¤ÎÆ
+V	java:S899³";Do something with the "boolean" value returned by "delete".(¼ú™ıÿÿÿÿ
+O
+java:S1874"1Remove this use of "AsyncTask"; it is deprecated.(‘ª¶¸8¬Ûü/
 e
-java:S4042¦"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(íÔˆ¢
-Q	java:S899¦";Do something with the "boolean" value returned by "delete".(íÔˆ¢
-D
-java:S1481•"(Remove this unused "dir" local variable.(®´Šàüÿÿÿÿ
+java:S4042·"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(íÔˆ¢
+i
+java:S3776Â"RRefactor this method to reduce its Cognitive Complexity from 30 to the 15 allowed.(åš«
+v
+java:S1104K"[Make create_pack_btn a static final constant or non-public and provide accessors if needed.(”ÏÌ¼úÿÿÿÿ
+R	java:S125ˆ"<This block of commented-out lines of code should be removed.(°©Îà
+j
+java:S4042±"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼ú™ıÿÿÿÿ
+z	java:S116E"`Rename this field "stickerPackList_Async" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚Õª‚ùÿÿÿÿ
+W	java:S125Æ"<This block of commented-out lines of code should be removed.(•¥ğùÿÿÿÿ
+T	java:S106¾"9Replace this use of System.out or System.err by a logger.(Šç¾¾øÿÿÿÿ
+=
+java:S1075©"&Remove this hard-coded path-delimiter.(×Ëšê
+t	java:S120	"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(Ê‚ª üÿÿÿÿ
+Q
+java:S1874u"/Remove this use of "execute"; it is deprecated.(–ú€ªÿÿÿÿÿ8¬Ûü/
+R	java:S125›"<This block of commented-out lines of code should be removed.(Ú°à¬
+T	java:S106Ê"9Replace this use of System.out or System.err by a logger.(§Şœ‡ùÿÿÿÿ
+O	java:S106Ï"9Replace this use of System.out or System.err by a logger.(åôù
+K
+java:S1066ô"/Merge this if statement with the enclosing one.(¨Õ¤³úÿÿÿÿ
+H
+java:S1612Ó",Replace this lambda with a method reference.(ç‘‹ôüÿÿÿÿ
+j
+java:S4042³"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(¼ú™ıÿÿÿÿ
+b
+java:S1192è"FDefine a constant instead of duplicating this literal "_tray" 3 times.(Ë²öüÿÿÿÿ
+W	java:S125Ö"<This block of commented-out lines of code should be removed.(Æ—ÈÍşÿÿÿÿ
+J
+java:S1874Ï",Remove this use of "WEBP"; it is deprecated.(¼øßÕ8¬Ûü/
+S
+java:S1874Ã"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø8¬Ûü/
+Q
+java:S1141í"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+g	java:S117¯"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŸÂôê
+q
+java:S1104D"[Make stickerPackList a static final constant or non-public and provide accessors if needed.(ä÷ˆë
+O
+java:S1874µ",Remove this use of "WEBP"; it is deprecated.(ş•™¯ÿÿÿÿÿ8¬Ûü/
+T	java:S106“"9Replace this use of System.out or System.err by a logger.(¹Ş±íøÿÿÿÿ
+O	java:S106Ğ"9Replace this use of System.out or System.err by a logger.(ùÑ«Ö
+T
+java:S1155€">Use isEmpty() to check whether the collection is empty or not.(¦ù¦/
+n	java:S117œ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÿ’ô¯8¢±Şü/
+R	java:S125"<This block of commented-out lines of code should be removed.(ÑˆŠÎ
+O
+java:S1874Ú",Remove this use of "WEBP"; it is deprecated.(‘àÌŠûÿÿÿÿ8¬Ûü/
+W	java:S125Ş"<This block of commented-out lines of code should be removed.(¨Ì¢âşÿÿÿÿ
+W	java:S125ï"<This block of commented-out lines of code should be removed.(·µäüøÿÿÿÿ
+w
+java:S1104K"\Make add_sicker_thumb a static final constant or non-public and provide accessors if needed.(”ÏÌ¼úÿÿÿÿ
+h
+java:S1874›"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8¬Ûü/
+]	java:S899¬"BDo something with the "boolean" value returned by "createNewFile".(Ğ’Íùÿÿÿÿ
+]
+java:S1192é"FDefine a constant instead of duplicating this literal ".webp" 3 times.(ë‰Ê©
+W	java:S125 "<This block of commented-out lines of code should be removed.(Ñ”««ÿÿÿÿÿ
+Q	java:S899·";Do something with the "boolean" value returned by "delete".(íÔˆ¢
+Q
+java:S1141¦"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+T	java:S106°"9Replace this use of System.out or System.err by a logger.(ïÅ‡´ÿÿÿÿÿ
+Q
+java:S1874õ".Remove this use of "cancel"; it is deprecated.(Ÿ„„‡ùÿÿÿÿ8¬Ûü/
+h
+java:S1874Â"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«8¬Ûü/
+C
+java:S1659N"(Declare "sans_light" on a separate line.(“×‘’ıÿÿÿÿ
+R	java:S125©"<This block of commented-out lines of code should be removed.(ñ™¤‘
+Q	java:S125ˆ"<This block of commented-out lines of code should be removed.(ÊíÒ4
+n
+java:S1104J"SMake context a static final constant or non-public and provide accessors if needed.(±¹ï±úÿÿÿÿ
+Z
+java:S1874V"=Remove this use of "setSystemUiVisibility"; it is deprecated.(›¹Áğ8¬Ûü/
+[	java:S106ı"9Replace this use of System.out or System.err by a logger.(·Â¥‰ÿÿÿÿÿ8¬Ûü/
+W	java:S110<"=This class has 11 parents which is greater than 5 authorized.(ˆ¹ªæÿÿÿÿÿ
+W	java:S125˜"<This block of commented-out lines of code should be removed.(»â‘Áúÿÿÿÿ
+R	java:S125®"<This block of commented-out lines of code should be removed.(¥…‚Ô
+V	java:S899±";Do something with the "boolean" value returned by "delete".(¼ú™ıÿÿÿÿ
 E
-java:S1481ò")Remove this unused "file" local variable.(àÎÙóÿÿÿÿÿ
+java:S1481ƒ")Remove this unused "file" local variable.(àÎÙóÿÿÿÿÿ
+r	java:S116F"XRename this field "error_message" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(çç˜÷øÿÿÿÿ
+R	java:S125ù"<This block of commented-out lines of code should be removed.(¥…‚Ô
+S
+java:S1854¦"7Remove this useless assignment to local variable "dir".(®´Šàüÿÿÿÿ
+W	java:S125Ç"<This block of commented-out lines of code should be removed.(áÉ¿ÿÿÿÿÿ
+j
+java:S1104H"TMake imageUri a static final constant or non-public and provide accessors if needed.(Ñ©»ß
+R	java:S125Ñ"<This block of commented-out lines of code should be removed.(°©Îà
+v
+java:S1104I"[Make contentResolver a static final constant or non-public and provide accessors if needed.(“Ï†’şÿÿÿÿ
+u	java:S116K"[Rename this field "add_sicker_thumb" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ÏÌ¼úÿÿÿÿ
+V
+java:S1874ô"3Remove this use of "isCancelled"; it is deprecated.(¨Õ¤³úÿÿÿÿ8¬Ûü/
+|
+java:S1104E"aMake stickerPackList_Async a static final constant or non-public and provide accessors if needed.(‚Õª‚ùÿÿÿÿ
+?
+java:S1185›"(Remove this method to simply inherit it.(ËĞƒ
+u
+java:S1104G"_Make JSON_FILE_AVAILABLE a static final constant or non-public and provide accessors if needed.(ğà¢ä
+I
+java:S1659K".Declare "add_sticker_head" on a separate line.(”ÏÌ¼úÿÿÿÿ
+t	java:S116K"ZRename this field "create_pack_btn" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ÏÌ¼úÿÿÿÿ
+O	java:S106Ì"9Replace this use of System.out or System.err by a logger.(€“öì
+m
+java:S1874•"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(õäÁ¼úÿÿÿÿ8¬Ûü/
+^	java:S125§"<This block of commented-out lines of code should be removed.(ÿ³šäüÿÿÿÿ8¬Ûü/
+X	java:S899²"BDo something with the "boolean" value returned by "createNewFile".(ç ²´
+
+java:S1319D"zThe type of the "stickerPackList" object should be an interface such as "List" rather than the implementation "ArrayList".(ä÷ˆë
+V	java:S125|"<This block of commented-out lines of code should be removed.(ÔÒ¶úÿÿÿÿ
+p	java:S116K"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”ÏÌ¼úÿÿÿÿ
+Q	java:S125Ø"<This block of commented-out lines of code should be removed.(©ºëa
+=
+java:S1075¯"&Remove this hard-coded path-delimiter.(ŸÂôê
+n	java:S116N"TRename this field "sans_bold" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(“×‘’ıÿÿÿÿ
 Y
-java:S3398€"BMove this method into "UpdateLocalStickerFilesAndStartProcessing".(’Ãí¹
+java:S3398‘"BMove this method into "UpdateLocalStickerFilesAndStartProcessing".(’Ãí¹
+Q	java:S125"<This block of commented-out lines of code should be removed.(©ºëa
+B
+java:S1172í"+Remove this unused method parameter "view".(©Ò“¶
+D
+java:S1481¦"(Remove this unused "dir" local variable.(®´Šàüÿÿÿÿ
+o	java:S116N"URename this field "sans_light" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(“×‘’ıÿÿÿÿ
+L
+java:S1874ë"/Remove this use of "execute"; it is deprecated.(ÒÜªy8¬Ûü/
+O	java:S106ª"9Replace this use of System.out or System.err by a logger.( £‰
+Q
+java:S1874È"3Remove this use of "insertImage"; it is deprecated.(´·Äè8¬Ûü/

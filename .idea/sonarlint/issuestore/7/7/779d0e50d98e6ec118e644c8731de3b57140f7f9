@@ -1,540 +1,540 @@
 
-M
-java:S1444g"7Make this "public static isUploadCancelled" field final(øÀì°
-|
-java:S3008…"eRename this field "BROADCASTER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿ş×
-g
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(Úè…Éøÿÿÿÿ8ğÎ±¯î.
-g
-java:S1124P"EReorder the modifiers to comply with the Java Language Specification.(¨æ½çúÿÿÿÿ8ğÎ±¯î.
-c
-java:S1124¿"EReorder the modifiers to comply with the Java Language Specification.(•„Æ8ğÎ±¯î.
-u	java:S115¹"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(ôÕÂÒüÿÿÿÿ
-a
-java:S1124*"EReorder the modifiers to comply with the Java Language Specification.(”èów8ğÎ±¯î.
-g
-java:S1124("EReorder the modifiers to comply with the Java Language Specification.(³òî²ÿÿÿÿÿ8ğÎ±¯î.
-–
-java:S1104œ"sMake CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR a static final constant or non-public and provide accessors if needed.(îÙºĞøÿÿÿÿ8Ê…á.
-X	java:S125"<This block of commented-out lines of code should be removed.(©›Ù’8ı÷˜¼/
 b
-java:S1124%"EReorder the modifiers to comply with the Java Language Specification.(¾¿†8ğÎ±¯î.
-^
-java:S1444¢";Make this "public static PLAYSTORE_LINK_PREFIX" field final(ªù„Ñıÿÿÿÿ8Ø£ç›á.
-a
-java:S1124?"EReorder the modifiers to comply with the Java Language Specification.(‚ŒR8ğÎ±¯î.
-b
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(Ø£İş8ğÎ±¯î.
-
-java:S3008¡"cRename this field "CRADO_PRIVACY_POLICY_URL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğú³Œûÿÿÿÿ
-z
-java:S3008ƒ"cRename this field "DP_EDITOR_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²Š—
-
-java:S1192Û"cDefine a constant instead of duplicating this literal "/storage/emulated/0/Android/Media/" 4 times.(ĞÏ‡¸8¬§ß/
-‹
-java:S1104|"iMake MY_FILES_AUDIO_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(å£²ˆûÿÿÿÿ8¦öŸ©î.
-b
-java:S11245"EReorder the modifiers to comply with the Java Language Specification.(áÆÙñ8ğÎ±¯î.
-g
-java:S11244"EReorder the modifiers to comply with the Java Language Specification.(Àù¿óúÿÿÿÿ8ğÎ±¯î.
-s	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ó–åØşÿÿÿÿ8¬§ß/
-•
-java:S3008œ"rRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÙºĞøÿÿÿÿ8Ê…á.
-
-java:S1104¦"{Make CRADO_WHATSAPPTOOLKIT_YOUTUBE_VIDEO_BROADCASTER a static final constant or non-public and provide accessors if needed.(ğËÀÒÿÿÿÿÿ8œìµìì.
-p	java:S100™"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²ÏÉ¿ıÿÿÿÿ8¬§ß/
-u	java:S115½"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(ì¨«ùÿÿÿÿ
-“
-java:S1104n"}Make approachingClassForConfirmToDelete_MEMORY_MANAGER a static final constant or non-public and provide accessors if needed.(²¨˜Ë
-d
-java:S1444‰"AMake this "public static CRASH_REPORT_ACTIVITY_LABEL" field final(ª³…–şÿÿÿÿ8İ‰Ÿ¯î.
-
-java:S3008¦"zRename this field "CRADO_WHATSAPPTOOLKIT_YOUTUBE_VIDEO_BROADCASTER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğËÀÒÿÿÿÿÿ8œìµìì.
-…
-java:S3008ª"bRename this field "ERROR_LOG_SHARE_SUBJECT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(©µàÑúÿÿÿÿ8œìµìì.
-—
-java:S3008™"tRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ìßªúÿÿÿÿ8ìÿÿœá.
-a
-java:S1874"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(®Û‘°8¬§ß/
-p	java:S115¸"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(üèò
-b
-java:S1124A"EReorder the modifiers to comply with the Java Language Specification.(€ºÚ8ğÎ±¯î.
-­
-java:S1104o"‘Make approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity a static final constant or non-public and provide accessors if needed.(ê®ùÅÿÿÿÿÿ
-h
-java:S1444f"MMake this "public static BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE" field final(ÿÜô´úÿÿÿÿ
-j
-java:S1444~"HMake this "public static MY_FILES_VOICENOTES_ACTIVITY_LABEL" field final(òÁ§¸ıÿÿÿÿ8½¡©î.
-k	java:S100´"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ıÚŸ¬8¦û÷»/
-b
-java:S1124!"EReorder the modifiers to comply with the Java Language Specification.(¸öÏª8ğÎ±¯î.
-
-java:S1104f"sMake BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE a static final constant or non-public and provide accessors if needed.(ÿÜô´úÿÿÿÿ
-€
-java:S1104¡"dMake CRADO_PRIVACY_POLICY_URL a static final constant or non-public and provide accessors if needed.(ğú³Œûÿÿÿÿ
-}
-java:S1104"_Make INTERSITIAL_AD_LOAD a static final constant or non-public and provide accessors if needed.(À³¤¨8ºøò®î.
-€
-java:S1104®"iMake ERROR_LOG_SHARE_EMAIL_ADDRESS a static final constant or non-public and provide accessors if needed.(´ØÊé
-P
-java:S1444e":Make this "public static isCurrentlyUploading" field final(ş§ıå
-
-java:S1104„"jMake WHATSAPP_STATUS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(İÇ·Û
-k	java:S100Ò"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹ÑÆş8ÜÌ¬¼/
-ƒ
-java:S3008{"fRename this field "MY_FILES_GIF_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õüÊ›8¡ÇŸ©î.
-|
-java:S1104"_Make INTERSITIAL_AD_SHOW a static final constant or non-public and provide accessors if needed.(Ï•®r8£ñô®î.
-—
-java:S3008›"tRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”·ûÿÿÿÿ8û…á.
-`
-java:S1444µ"IMake this "public static QUICKACCESS_SHARED_PREF_BOOLEAN_KEY" field final(–«’ƒ
-p	java:S115¼"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(¥è‘
-b
-java:S11242"EReorder the modifiers to comply with the Java Language Specification.(—º¯ƒ8ğÎ±¯î.
-–
-java:S3008š"xRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_INSTADOWNLOADER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(øô¢‰8€í„á.
-„
-java:S1104¢"aMake PLAYSTORE_LINK_PREFIX a static final constant or non-public and provide accessors if needed.(ªù„Ñıÿÿÿÿ8Ø£ç›á.
-b
-java:S11243"EReorder the modifiers to comply with the Java Language Specification.(ÕÅÖ£8ğÎ±¯î.
-a
-java:S1874à"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(°æù8¬§ß/
-Z
-java:S1444®"CMake this "public static ERROR_LOG_SHARE_EMAIL_ADDRESS" field final(´ØÊé
-š
-java:S1104Ÿ"wMake CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER a static final constant or non-public and provide accessors if needed.(Ê…»¢ùÿÿÿÿ8º–‡á.
-†
-java:S1104‡"cMake SETTINGS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ÚÜÏ’şÿÿÿÿ8ãâÃ©î.
-g
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(çë¬İøÿÿÿÿ8ğÎ±¯î.
-Œ
-java:S1104k"qMake isAuthenticationRequiredToDeleteFiles a static final constant or non-public and provide accessors if needed.(‹ËØ‰üÿÿÿÿ
-S
-java:S1444—"7Make this "public static CRADO_WEBSITE_URL" field final(Ó‚§Çûÿÿÿÿ
-g
-java:S1124J"EReorder the modifiers to comply with the Java Language Specification.(ŞÊ‚şÿÿÿÿÿ8ğÎ±¯î.
-f
-java:S1874¿"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(œ‹¼¼úÿÿÿÿ8¦û÷»/
-
-java:S1104"rMake INSTA_DOWNLOADER_STORY_DOWNLOAD_BUTTON a static final constant or non-public and provide accessors if needed.(¹ÔâÜ8ÒÇŠ®î.
-b
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(‚áä•8ğÎ±¯î.
-j
-java:S1444˜"GMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_URL" field final(ù·Õùÿÿÿÿ8øúğœá.
-p	java:S100È"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æ—ó…ıÿÿÿÿ8É‘¼/
-s
-java:S1444"PMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER" field final(åÁÎ®ÿÿÿÿÿ8§·†á.
-n
-java:S1444"KMake this "public static INSTA_DOWNLOADER_POST_DOWNLOAD_BUTTON" field final(õÜëúúÿÿÿÿ8óÇ‰®î.
-|
-java:S3008"^Rename this field "INTERSITIAL_AD_LOAD" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À³¤¨8ºøò®î.
-}
-java:S3008‚"fRename this field "PHOTO_EDITOR_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨œ®Í
-u	java:S115·"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(µâÀùÿÿÿÿ
-f
-java:S1874Ó"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(şñò»şÿÿÿÿ8É‘¼/
-†
-java:S3008y"iRename this field "MY_FILES_PHOTOS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(áÔªª8ŸÂ©î.
-
-java:S3008}"kRename this field "MY_FILES_STICKERS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¹Ò¥Ëüÿÿÿÿ8Ø· ©î.
-h
-java:S1124½"EReorder the modifiers to comply with the Java Language Specification.(ì¨«ùÿÿÿÿ8ğÎ±¯î.
-b
-java:S1124	"EReorder the modifiers to comply with the Java Language Specification.(Õ¶ú§8ğÎ±¯î.
-b
-java:S1124'"EReorder the modifiers to comply with the Java Language Specification.(¬Á„Õ8ğÎ±¯î.
-f
-java:S1444k"KMake this "public static isAuthenticationRequiredToDeleteFiles" field final(‹ËØ‰üÿÿÿÿ
-{
-java:S1104ƒ"dMake DP_EDITOR_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(²Š—
-
-java:S1104}"lMake MY_FILES_STICKERS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¹Ò¥Ëüÿÿÿÿ8Ø· ©î.
-b
-java:S1124)"EReorder the modifiers to comply with the Java Language Specification.(ÿŸˆ8ğÎ±¯î.
-b
-java:S1124,"EReorder the modifiers to comply with the Java Language Specification.(Á¸•¤8ğÎ±¯î.
-…
-java:S3008‡"bRename this field "SETTINGS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÚÜÏ’şÿÿÿÿ8ãâÃ©î.
-i
-java:S1444:"TMake this "public static INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT" field final(È “`
-˜
-java:S3008"uRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(åÁÎ®ÿÿÿÿÿ8§·†á.
-D
-java:S1075¤"&Remove this hard-coded path-delimiter.(°ı¯„8¬§ß/
-™
-java:S3008Ÿ"vRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê…»¢ùÿÿÿÿ8º–‡á.
-V	java:S106å"9Replace this use of System.out or System.err by a logger.(Í×êØ8¬§ß/
-a
-java:S1874©"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(®Û‘°8¬§ß/
-s	java:S117Ì"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊË±ãşÿÿÿÿ8É‘¼/
-‚
-java:S1104€"kMake INSTA_DOWNLOADER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(â¿€¸
-{
-java:S3008"^Rename this field "INTERSITIAL_AD_SHOW" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï•®r8£ñô®î.
-X
-java:S1444w"BMake this "public static STICKER_MAKER_ACTIVITY_LABEL" field final(ùŠÒ
-
-java:S1104"hMake VIDEO_TRIMMER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¡³ø€
-I
-java:S1075‰"&Remove this hard-coded path-delimiter.(´¾üâûÿÿÿÿ8¬§ß/
-k	java:S100ê"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼ÙŠ‡8¬§ß/
-[	java:S106û"9Replace this use of System.out or System.err by a logger.(†œôÁüÿÿÿÿ8¬§ß/
-Œ
-java:S1444p"qMake this "public static approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity" field final(½ŠÚûÿÿÿÿ
-r
-java:S1444›"OMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR" field final(”·ûÿÿÿÿ8û…á.
-t
-java:S1104Æ"VMake apiBaseUrl a static final constant or non-public and provide accessors if needed.(ı’ğá8­œÄÊ/
-
-java:S1104~"nMake MY_FILES_VOICENOTES_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(òÁ§¸ıÿÿÿÿ8½¡©î.
-V
-java:S1444"9Make this "public static INTERSITIAL_AD_SHOW" field final(Ï•®r8£ñô®î.
-b
-java:S1124="EReorder the modifiers to comply with the Java Language Specification.( ıêº8ğÎ±¯î.
-˜
-java:S1104›"uMake CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR a static final constant or non-public and provide accessors if needed.(”·ûÿÿÿÿ8û…á.
-b
-java:S1124T"EReorder the modifiers to comply with the Java Language Specification.(¹ÿŠÚ8ğÎ±¯î.
-Š
-java:S1104‰"gMake CRASH_REPORT_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ª³…–şÿÿÿÿ8İ‰Ÿ¯î.
-³
-java:S1104p"—Make approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity a static final constant or non-public and provide accessors if needed.(½ŠÚûÿÿÿÿ
-s
-java:S1104g"]Make isUploadCancelled a static final constant or non-public and provide accessors if needed.(øÀì°
-g
-java:S1124N"EReorder the modifiers to comply with the Java Language Specification.(¼Ëìûÿÿÿÿ8ğÎ±¯î.
-
-java:S3008"qRename this field "INSTA_DOWNLOADER_STORY_DOWNLOAD_BUTTON" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¹ÔâÜ8ÒÇŠ®î.
-”
-java:S3008"wRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶ÀğQ8Ú†á.
-g
-java:S1124D"EReorder the modifiers to comply with the Java Language Specification.(Ö·±‘ûÿÿÿÿ8ğÎ±¯î.
-t
-java:S1444Ÿ"QMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER" field final(Ê…»¢ùÿÿÿÿ8º–‡á.
-a
-java:S1444y"DMake this "public static MY_FILES_PHOTOS_ACTIVITY_LABEL" field final(áÔªª8ŸÂ©î.
-˜
-java:S1104™"uMake CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER a static final constant or non-public and provide accessors if needed.(ìßªúÿÿÿÿ8ìÿÿœá.
-v
-java:S3008«"_Rename this field "ERROR_LOG_SHARE_BODY" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ìÀœå
-`
-java:S1444ª"=Make this "public static ERROR_LOG_SHARE_SUBJECT" field final(©µàÑúÿÿÿÿ8œìµìì.
-^
-java:S1444‘";Make this "public static INTERSITIAL_AD_MISSED" field final(ÓÙö¬øÿÿÿÿ8Ä°˜¯î.
-b
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(ı×Â´8ğÎ±¯î.
-b
-java:S1124]"EReorder the modifiers to comply with the Java Language Specification.(Ë¨Ã“8ğÎ±¯î.
-™
-java:S1104"vMake CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER a static final constant or non-public and provide accessors if needed.(åÁÎ®ÿÿÿÿÿ8§·†á.
-¢
-java:S1104V"„Make BROADCASTER_ADD_MEDIA_FILES_LIMIT_AT_A_TIME_IN_VIEWFILES a static final constant or non-public and provide accessors if needed.(ÀÀß8–ı£¦à.
-w
-java:S1104«"`Make ERROR_LOG_SHARE_BODY a static final constant or non-public and provide accessors if needed.(ìÀœå
-p	java:S100€"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨á’ªüÿÿÿÿ8¬§ß/
-
-java:S3008®"hRename this field "ERROR_LOG_SHARE_EMAIL_ADDRESS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(´ØÊé
-
-java:S3008€"jRename this field "INSTA_DOWNLOADER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(â¿€¸
-
-java:S3008:"yRename this field "INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(È “`
-x
-java:S1444¦"UMake this "public static CRADO_WHATSAPPTOOLKIT_YOUTUBE_VIDEO_BROADCASTER" field final(ğËÀÒÿÿÿÿÿ8œìµìì.
-Y
-java:S1444"BMake this "public static VIDEO_TRIMMER_ACTIVITY_LABEL" field final(¡³ø€
-q
-java:S1444š"SMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_INSTADOWNLOADER" field final(øô¢‰8€í„á.
-‹
-java:S1104£"oMake CRADO_WHATSAPPTOOLKIT_EMAIL_ADDRESS a static final constant or non-public and provide accessors if needed.(½ùòşÿÿÿÿ
-Š
-java:S3008|"hRename this field "MY_FILES_AUDIO_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(å£²ˆûÿÿÿÿ8¦öŸ©î.
-g
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(´¹ã·øÿÿÿÿ8ğÎ±¯î.
-¡
-java:S3008V"ƒRename this field "BROADCASTER_ADD_MEDIA_FILES_LIMIT_AT_A_TIME_IN_VIEWFILES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÀÀß8–ı£¦à.
-c
-java:S1124º"EReorder the modifiers to comply with the Java Language Specification.(ş±®Ü8ğÎ±¯î.
-
-java:S3008Š"^Rename this field "HOME_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„€‘˜şÿÿÿÿ8ğÎ±¯î.
-x
-java:S3008—"\Rename this field "CRADO_WEBSITE_URL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ó‚§Çûÿÿÿÿ
-d
-java:S1444"GMake this "public static MY_FILES_DOCUMENTS_ACTIVITY_LABEL" field final(¾ÅÁ¯8ÿ°¡©î.
-I
-java:S1075¡"&Remove this hard-coded path-delimiter.(ÌÖÙ–úÿÿÿÿ8¬§ß/
-D
-java:S1075"&Remove this hard-coded path-delimiter.(ûù±æ8¬§ß/
-g
-java:S11247"EReorder the modifiers to comply with the Java Language Specification.(Š÷¦òüÿÿÿÿ8ğÎ±¯î.
-n	java:S117ì"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š£êÜ8¬§ß/
-b
-java:S1124_"EReorder the modifiers to comply with the Java Language Specification.(äë¹ú8ğÎ±¯î.
-s
-java:S1104Â"]Make isInstantDownload a static final constant or non-public and provide accessors if needed.(¾Áª
-p	java:S115¿"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(•„Æ
-‡
-java:S3008d"lRename this field "CURRENTLY_UPLOADING_BROADCASTERID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚›ÙÕøÿÿÿÿ
-Z
-java:S1444¡">Make this "public static CRADO_PRIVACY_POLICY_URL" field final(ğú³Œûÿÿÿÿ
-e
-java:S1444|"CMake this "public static MY_FILES_AUDIO_ACTIVITY_LABEL" field final(å£²ˆûÿÿÿÿ8¦öŸ©î.
-b
-java:S11240"EReorder the modifiers to comply with the Java Language Specification.(‘õ§Ø8ğÎ±¯î.
-[	java:S106È"9Replace this use of System.out or System.err by a logger.(Á×°şûÿÿÿÿ8ÛíúÊ/
-}
-java:S3008x"bRename this field "MY_FILES_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÀÃ¦Ôûÿÿÿÿ
-e
-java:S1444£"IMake this "public static CRADO_WHATSAPPTOOLKIT_EMAIL_ADDRESS" field final(½ùòşÿÿÿÿ
-„
-java:S1104‘"aMake INTERSITIAL_AD_MISSED a static final constant or non-public and provide accessors if needed.(ÓÙö¬øÿÿÿÿ8Ä°˜¯î.
-€
-java:S3008„"iRename this field "WHATSAPP_STATUS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(İÇ·Û
-U
-java:S1444ƒ">Make this "public static DP_EDITOR_ACTIVITY_LABEL" field final(²Š—
-‰
-java:S3008‰"fRename this field "CRASH_REPORT_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³…–şÿÿÿÿ8İ‰Ÿ¯î.
-p	java:S115º"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(ş±®Ü
-a
-java:S1874ø"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¾æ¬Œ8¬§ß/
-b
-java:S1444d"GMake this "public static CURRENTLY_UPLOADING_BROADCASTERID" field final(‚›ÙÕøÿÿÿÿ
-~
-java:S3008"gRename this field "VIDEO_TRIMMER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡³ø€
-Š
-java:S1104"mMake MY_FILES_DOCUMENTS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¾ÅÁ¯8ÿ°¡©î.
-U
-java:S1444±"?Make this "public static ERROR_LOG_SHARE_HTML_BODY" field final(¯ÚĞg
-Q
-java:S1444«":Make this "public static ERROR_LOG_SHARE_BODY" field final(ìÀœå
-
-java:S1104:"zMake INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT a static final constant or non-public and provide accessors if needed.(È “`
-~
-java:S1104‚"gMake PHOTO_EDITOR_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¨œ®Í
-g
-java:S1124$"EReorder the modifiers to comply with the Java Language Specification.(‚±ëÿÿÿÿÿ8ğÎ±¯î.
-†
-java:S1104ª"cMake ERROR_LOG_SHARE_SUBJECT a static final constant or non-public and provide accessors if needed.(©µàÑúÿÿÿÿ8œìµìì.
-[
-java:S1444„"DMake this "public static WHATSAPP_STATUS_ACTIVITY_LABEL" field final(İÇ·Û
-g
-java:S1124Y"EReorder the modifiers to comply with the Java Language Specification.(¡÷Å–ÿÿÿÿÿ8ğÎ±¯î.
-…
-java:S1104†"iMake MEMORY_MANAGER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ëøº•şÿÿÿÿ
+java:S1124M"EReorder the modifiers to comply with the Java Language Specification.(™ğî³8ğÎ±¯î.
 W
-java:S1444"9Make this "public static INTERSITIAL_AD_LOAD" field final(À³¤¨8ºøò®î.
-X	java:S125"<This block of commented-out lines of code should be removed.(‡ºËí8Ëşƒ¥/
-f
-java:S1444 "CMake this "public static CRADO_WHATSAPPTOOLKIT_FAQ_URL" field final(Íàòùÿÿÿÿ8’›òœá.
-n
-java:S1192á"PDefine a constant instead of duplicating this literal "/Android/Media/" 3 times.(’ëŠ×8¬§ß/
-•
-java:S1104"xMake CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER a static final constant or non-public and provide accessors if needed.(¶ÀğQ8Ú†á.
-†
-java:S1104µ"oMake QUICKACCESS_SHARED_PREF_BOOLEAN_KEY a static final constant or non-public and provide accessors if needed.(–«’ƒ
-g
-java:S1124F"EReorder the modifiers to comply with the Java Language Specification.(¦óôˆÿÿÿÿÿ8ğÎ±¯î.
+java:S1444…"@Make this "public static BROADCASTER_ACTIVITY_LABEL" field final(¿ş×
 D
-java:S1075"&Remove this hard-coded path-delimiter.(ûù±æ8¬§ß/
-²
-java:S3008p"–Rename this field "approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(½ŠÚûÿÿÿÿ
-‹
-java:S3008z"iRename this field "MY_FILES_VIDEOS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò¼“áÿÿÿÿÿ8óÚ©î.
-U
-java:S1118":Add a private constructor to hide the implicit public one.(“³±ûÿÿÿÿ
-n	java:S117Ô"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(€ÚÀ8ÜÌ¬¼/
-X
-java:S1444x"=Make this "public static MY_FILES_ACTIVITY_LABEL" field final(ÀÃ¦Ôûÿÿÿÿ
-‡
-java:S1104y"jMake MY_FILES_PHOTOS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(áÔªª8ŸÂ©î.
-{
-java:S1104±"eMake ERROR_LOG_SHARE_HTML_BODY a static final constant or non-public and provide accessors if needed.(¯ÚĞg
-’
-java:S3008n"|Rename this field "approachingClassForConfirmToDelete_MEMORY_MANAGER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²¨˜Ë
-b
-java:S1124>"EReorder the modifiers to comply with the Java Language Specification.(É‰ß8ğÎ±¯î.
-
-java:S1104˜"mMake CRADO_WHATSAPPTOOLKIT_WEBSITE_URL a static final constant or non-public and provide accessors if needed.(ù·Õùÿÿÿÿ8øúğœá.
-b
-java:S1124O"EReorder the modifiers to comply with the Java Language Specification.(‘–ò8ğÎ±¯î.
-{
-java:S1444V"^Make this "public static BROADCASTER_ADD_MEDIA_FILES_LIMIT_AT_A_TIME_IN_VIEWFILES" field final(ÀÀß8–ı£¦à.
-ƒ
-java:S3008‘"`Rename this field "INTERSITIAL_AD_MISSED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÓÙö¬øÿÿÿÿ8Ä°˜¯î.
-b
-java:S1124Q"EReorder the modifiers to comply with the Java Language Specification.(÷Ê±8ğÎ±¯î.
-f
-java:S1444z"DMake this "public static MY_FILES_VIDEOS_ACTIVITY_LABEL" field final(Ò¼“áÿÿÿÿÿ8óÚ©î.
-b
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(å—º¹8ğÎ±¯î.
-‰
-java:S3008"lRename this field "MY_FILES_DOCUMENTS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾ÅÁ¯8ÿ°¡©î.
-f
-java:S1192Û"HDefine a constant instead of duplicating this literal "/files/" 4 times.(ĞÏ‡¸8¬§ß/
-_
-java:S1444†"CMake this "public static MEMORY_MANAGER_ACTIVITY_LABEL" field final(ëøº•şÿÿÿÿ
-Œ
-java:S1104z"jMake MY_FILES_VIDEOS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(Ò¼“áÿÿÿÿÿ8óÚ©î.
-h
-java:S1124»"EReorder the modifiers to comply with the Java Language Specification.(¦‡æİûÿÿÿÿ8ğÎ±¯î.
-b
-java:S11241"EReorder the modifiers to comply with the Java Language Specification.(Éá§§8ğÎ±¯î.
-\
-java:S1444Š"9Make this "public static HOME_ACTIVITY_LABEL" field final(„€‘˜şÿÿÿÿ8ğÎ±¯î.
-s	java:S117¸"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Â—ÜÙÿÿÿÿÿ8¦û÷»/
-~
-java:S1104w"hMake STICKER_MAKER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ùŠÒ
-‘
-java:S3008r"vRename this field "approachingClassForConfirmToDelete_MY_FILES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŞÙÀïøÿÿÿÿ
-
-java:S1104ˆ"oMake BROADCASTER_SETTINGS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(‚÷¡8àßÊ©î.
-‹
-java:S3008 "hRename this field "CRADO_WHATSAPPTOOLKIT_FAQ_URL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Íàòùÿÿÿÿ8’›òœá.
+java:S1075«"&Remove this hard-coded path-delimiter.(Ïñ÷Ê8•äø¤/
+
+java:S3008˜"lRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_URL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù·Õùÿÿÿÿ8øúğœá.
+c
+java:S1124¼"EReorder the modifiers to comply with the Java Language Specification.(¥è‘8ğÎ±¯î.
 —
 java:S1104š"yMake CRADO_WHATSAPPTOOLKIT_WEBSITE_INSTADOWNLOADER a static final constant or non-public and provide accessors if needed.(øô¢‰8€í„á.
-g
-java:S1124+"EReorder the modifiers to comply with the Java Language Specification.(á†¦Íúÿÿÿÿ8ğÎ±¯î.
-X
-java:S1444‚"AMake this "public static PHOTO_EDITOR_ACTIVITY_LABEL" field final(¨œ®Í
-t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
-g
-java:S1124R"EReorder the modifiers to comply with the Java Language Specification.(¯±Ûşøÿÿÿÿ8ğÎ±¯î.
 ¬
 java:S3008o"Rename this field "approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ê®ùÅÿÿÿÿÿ
 Œ
-java:S3008ˆ"nRename this field "BROADCASTER_SETTINGS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚÷¡8àßÊ©î.
-o
-java:S1444"RMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER" field final(¶ÀğQ8Ú†á.
-v
-java:S1104e"`Make isCurrentlyUploading a static final constant or non-public and provide accessors if needed.(ş§ıå
-g
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(¢İ»œúÿÿÿÿ8ğÎ±¯î.
-Œ
-java:S1104 "iMake CRADO_WHATSAPPTOOLKIT_FAQ_URL a static final constant or non-public and provide accessors if needed.(Íàòùÿÿÿÿ8’›òœá.
-u	java:S115»"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(¦‡æİûÿÿÿÿ
-l
-java:S1444r"QMake this "public static approachingClassForConfirmToDelete_MY_FILES" field final(ŞÙÀïøÿÿÿÿ
-^
-java:S1444{"AMake this "public static MY_FILES_GIF_ACTIVITY_LABEL" field final(õüÊ›8¡ÇŸ©î.
-j
-java:S1444"LMake this "public static INSTA_DOWNLOADER_STORY_DOWNLOAD_BUTTON" field final(¹ÔâÜ8ÒÇŠ®î.
-r
-java:S1444™"OMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER" field final(ìßªúÿÿÿÿ8ìÿÿœá.
-„
-java:S3008†"hRename this field "MEMORY_MANAGER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëøº•şÿÿÿÿ
-…
-java:S3008µ"nRename this field "QUICKACCESS_SHARED_PREF_BOOLEAN_KEY" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–«’ƒ
-g
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(ô¿Ñåùÿÿÿÿ8ğÎ±¯î.
-b
-java:S1124X"EReorder the modifiers to comply with the Java Language Specification.(àòİ8ğÎ±¯î.
-’
-java:S1104r"wMake approachingClassForConfirmToDelete_MY_FILES a static final constant or non-public and provide accessors if needed.(ŞÙÀïøÿÿÿÿ
-b
-java:S1124G"EReorder the modifiers to comply with the Java Language Specification.(£ì‘·8ğÎ±¯î.
-c
-java:S1124¸"EReorder the modifiers to comply with the Java Language Specification.(üèò8ğÎ±¯î.
-b
-java:S1124M"EReorder the modifiers to comply with the Java Language Specification.(™ğî³8ğÎ±¯î.
+java:S1104k"qMake isAuthenticationRequiredToDeleteFiles a static final constant or non-public and provide accessors if needed.(‹ËØ‰üÿÿÿÿ
 
 java:S3008~"mRename this field "MY_FILES_VOICENOTES_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(òÁ§¸ıÿÿÿÿ8½¡©î.
-g
-java:S1124Z"EReorder the modifiers to comply with the Java Language Specification.(Ç‰æùÿÿÿÿ8ğÎ±¯î.
-†
-java:S1444o"kMake this "public static approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity" field final(ê®ùÅÿÿÿÿÿ
-g
-java:S1444ˆ"IMake this "public static BROADCASTER_SETTINGS_ACTIVITY_LABEL" field final(‚÷¡8àßÊ©î.
 h
-java:S1444}"FMake this "public static MY_FILES_STICKERS_ACTIVITY_LABEL" field final(¹Ò¥Ëüÿÿÿÿ8Ø· ©î.
+java:S1444f"MMake this "public static BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE" field final(ÿÜô´úÿÿÿÿ
 ƒ
-java:S3008¢"`Rename this field "PLAYSTORE_LINK_PREFIX" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ªù„Ñıÿÿÿÿ8Ø£ç›á.
-c
-java:S1124¼"EReorder the modifiers to comply with the Java Language Specification.(¥è‘8ğÎ±¯î.
+java:S3008‘"`Rename this field "INTERSITIAL_AD_MISSED" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÓÙö¬øÿÿÿÿ8Ä°˜¯î.
+b
+java:S1124'"EReorder the modifiers to comply with the Java Language Specification.(¬Á„Õ8ğÎ±¯î.
+¡
+java:S3008V"ƒRename this field "BROADCASTER_ADD_MEDIA_FILES_LIMIT_AT_A_TIME_IN_VIEWFILES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÀÀß8–ı£¦à.
+
+java:S1192Û"cDefine a constant instead of duplicating this literal "/storage/emulated/0/Android/Media/" 4 times.(ĞÏ‡¸8¬§ß/
+€
+java:S1104®"iMake ERROR_LOG_SHARE_EMAIL_ADDRESS a static final constant or non-public and provide accessors if needed.(´ØÊé
+x
+java:S1444¦"UMake this "public static CRADO_WHATSAPPTOOLKIT_YOUTUBE_VIDEO_BROADCASTER" field final(ğËÀÒÿÿÿÿÿ8œìµìì.
+
+java:S3008:"yRename this field "INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(È “`
 g
-java:S1124-"EReorder the modifiers to comply with the Java Language Specification.(ç½‚›úÿÿÿÿ8ğÎ±¯î.
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(ô¿Ñåùÿÿÿÿ8ğÎ±¯î.
+y
+java:S1104—"]Make CRADO_WEBSITE_URL a static final constant or non-public and provide accessors if needed.(Ó‚§Çûÿÿÿÿ
+„
+java:S1104¢"aMake PLAYSTORE_LINK_PREFIX a static final constant or non-public and provide accessors if needed.(ªù„Ñıÿÿÿÿ8Ø£ç›á.
+g
+java:S1124Y"EReorder the modifiers to comply with the Java Language Specification.(¡÷Å–ÿÿÿÿÿ8ğÎ±¯î.
+˜
+java:S3008"uRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(åÁÎ®ÿÿÿÿÿ8§·†á.
+}
+java:S1104…"fMake BROADCASTER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¿ş×
+u	java:S115½"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(ì¨«ùÿÿÿÿ
+Z
+java:S1444¡">Make this "public static CRADO_PRIVACY_POLICY_URL" field final(ğú³Œûÿÿÿÿ
+c
+java:S1124¿"EReorder the modifiers to comply with the Java Language Specification.(•„Æ8ğÎ±¯î.
+“
+java:S3008"pRename this field "INSTA_DOWNLOADER_POST_DOWNLOAD_BUTTON" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õÜëúúÿÿÿÿ8óÇ‰®î.
+x
+java:S3008—"\Rename this field "CRADO_WEBSITE_URL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ó‚§Çûÿÿÿÿ
+{
+java:S1104±"eMake ERROR_LOG_SHARE_HTML_BODY a static final constant or non-public and provide accessors if needed.(¯ÚĞg
 M
 java:S1444Â"7Make this "public static isInstantDownload" field final(¾Áª
-ˆ
-java:S1104d"mMake CURRENTLY_UPLOADING_BROADCASTERID a static final constant or non-public and provide accessors if needed.(‚›ÙÕøÿÿÿÿ
-\
-java:S1444€"EMake this "public static INSTA_DOWNLOADER_ACTIVITY_LABEL" field final(â¿€¸
-N
-java:S1444Æ"0Make this "public static apiBaseUrl" field final(ı’ğá8­œÄÊ/
+²
+java:S3008p"–Rename this field "approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(½ŠÚûÿÿÿÿ
+|
+java:S1104"_Make INTERSITIAL_AD_SHOW a static final constant or non-public and provide accessors if needed.(Ï•®r8£ñô®î.
+”
+java:S3008"wRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶ÀğQ8Ú†á.
+™
+java:S3008Ÿ"vRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê…»¢ùÿÿÿÿ8º–‡á.
+
+java:S1104:"zMake INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT a static final constant or non-public and provide accessors if needed.(È “`
+f
+java:S1874¿"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(œ‹¼¼úÿÿÿÿ8¦û÷»/
+b
+java:S1124,"EReorder the modifiers to comply with the Java Language Specification.(Á¸•¤8ğÎ±¯î.
+—
+java:S3008™"tRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ìßªúÿÿÿÿ8ìÿÿœá.
+
+java:S3008®"hRename this field "ERROR_LOG_SHARE_EMAIL_ADDRESS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(´ØÊé
 g
-java:S1124<"EReorder the modifiers to comply with the Java Language Specification.(õİÅ‚üÿÿÿÿ8ğÎ±¯î.
-‚
-java:S1104Š"_Make HOME_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(„€‘˜şÿÿÿÿ8ğÎ±¯î.
+java:S1124R"EReorder the modifiers to comply with the Java Language Specification.(¯±Ûşøÿÿÿÿ8ğÎ±¯î.
+u	java:S115·"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(µâÀùÿÿÿÿ
+‰
+java:S3008"lRename this field "MY_FILES_DOCUMENTS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾ÅÁ¯8ÿ°¡©î.
+‹
+java:S3008 "hRename this field "CRADO_WHATSAPPTOOLKIT_FAQ_URL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Íàòùÿÿÿÿ8’›òœá.
+ƒ
+java:S3008¢"`Rename this field "PLAYSTORE_LINK_PREFIX" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ªù„Ñıÿÿÿÿ8Ø£ç›á.
+p	java:S100€"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨á’ªüÿÿÿÿ8¬§ß/
+
+java:S1104}"lMake MY_FILES_STICKERS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¹Ò¥Ëüÿÿÿÿ8Ø· ©î.
+`
+java:S1444‡"=Make this "public static SETTINGS_ACTIVITY_LABEL" field final(ÚÜÏ’şÿÿÿÿ8ãâÃ©î.
+
+java:S1104¦"{Make CRADO_WHATSAPPTOOLKIT_YOUTUBE_VIDEO_BROADCASTER a static final constant or non-public and provide accessors if needed.(ğËÀÒÿÿÿÿÿ8œìµìì.
+b
+java:S1124]"EReorder the modifiers to comply with the Java Language Specification.(Ë¨Ã“8ğÎ±¯î.
+f
+java:S1444z"DMake this "public static MY_FILES_VIDEOS_ACTIVITY_LABEL" field final(Ò¼“áÿÿÿÿÿ8óÚ©î.
+D
+java:S1075"&Remove this hard-coded path-delimiter.(ûù±æ8¬§ß/
+V
+java:S1444"9Make this "public static INTERSITIAL_AD_SHOW" field final(Ï•®r8£ñô®î.
+†
+java:S1444o"kMake this "public static approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity" field final(ê®ùÅÿÿÿÿÿ
+Œ
+java:S1104 "iMake CRADO_WHATSAPPTOOLKIT_FAQ_URL a static final constant or non-public and provide accessors if needed.(Íàòùÿÿÿÿ8’›òœá.
+
+java:S3008€"jRename this field "INSTA_DOWNLOADER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(â¿€¸
+s	java:S117‚"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ó–åØşÿÿÿÿ8¬§ß/
+’
+java:S3008n"|Rename this field "approachingClassForConfirmToDelete_MEMORY_MANAGER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²¨˜Ë
+b
+java:S1444d"GMake this "public static CURRENTLY_UPLOADING_BROADCASTERID" field final(‚›ÙÕøÿÿÿÿ
+n	java:S117Ô"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(€ÚÀ8ÜÌ¬¼/
+h
+java:S1124½"EReorder the modifiers to comply with the Java Language Specification.(ì¨«ùÿÿÿÿ8ğÎ±¯î.
+•
+java:S1104"xMake CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER a static final constant or non-public and provide accessors if needed.(¶ÀğQ8Ú†á.
+Š
+java:S1104"mMake MY_FILES_DOCUMENTS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¾ÅÁ¯8ÿ°¡©î.
+z
+java:S3008ƒ"cRename this field "DP_EDITOR_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²Š—
+[	java:S106“"9Replace this use of System.out or System.err by a logger.(¯”ê¸ùÿÿÿÿ8¬§ß/
+b
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(å—º¹8ğÎ±¯î.
+D
+java:S1075¤"&Remove this hard-coded path-delimiter.(°ı¯„8¬§ß/
+a
+java:S1444y"DMake this "public static MY_FILES_PHOTOS_ACTIVITY_LABEL" field final(áÔªª8ŸÂ©î.
+–
+java:S3008š"xRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_INSTADOWNLOADER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(øô¢‰8€í„á.
+s	java:S117Ì"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÊË±ãşÿÿÿÿ8É‘¼/
+
+java:S1104f"sMake BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE a static final constant or non-public and provide accessors if needed.(ÿÜô´úÿÿÿÿ
+g
+java:S1124J"EReorder the modifiers to comply with the Java Language Specification.(ŞÊ‚şÿÿÿÿÿ8ğÎ±¯î.
+p
+java:S1444œ"MMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR" field final(îÙºĞøÿÿÿÿ8Ê…á.
+Œ
+java:S1444p"qMake this "public static approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity" field final(½ŠÚûÿÿÿÿ
+
+java:S3008}"kRename this field "MY_FILES_STICKERS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¹Ò¥Ëüÿÿÿÿ8Ø· ©î.
+„
+java:S1104‘"aMake INTERSITIAL_AD_MISSED a static final constant or non-public and provide accessors if needed.(ÓÙö¬øÿÿÿÿ8Ä°˜¯î.
+g
+java:S1124F"EReorder the modifiers to comply with the Java Language Specification.(¦óôˆÿÿÿÿÿ8ğÎ±¯î.
+p	java:S100È"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æ—ó…ıÿÿÿÿ8É‘¼/
+[	java:S106û"9Replace this use of System.out or System.err by a logger.(†œôÁüÿÿÿÿ8¬§ß/
+u	java:S115¾"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(İ¤è¹ûÿÿÿÿ
+
+java:S1104˜"mMake CRADO_WHATSAPPTOOLKIT_WEBSITE_URL a static final constant or non-public and provide accessors if needed.(ù·Õùÿÿÿÿ8øúğœá.
+
+java:S3008¦"zRename this field "CRADO_WHATSAPPTOOLKIT_YOUTUBE_VIDEO_BROADCASTER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğËÀÒÿÿÿÿÿ8œìµìì.
+s
+java:S1444"PMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER" field final(åÁÎ®ÿÿÿÿÿ8§·†á.
+o
+java:S1444"RMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER" field final(¶ÀğQ8Ú†á.
+s
+java:S1104g"]Make isUploadCancelled a static final constant or non-public and provide accessors if needed.(øÀì°
+{
+java:S1104ƒ"dMake DP_EDITOR_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(²Š—
+^
+java:S1444‘";Make this "public static INTERSITIAL_AD_MISSED" field final(ÓÙö¬øÿÿÿÿ8Ä°˜¯î.
+g
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(ºæ—Úùÿÿÿÿ8ğÎ±¯î.
+l
+java:S1444r"QMake this "public static approachingClassForConfirmToDelete_MY_FILES" field final(ŞÙÀïøÿÿÿÿ
+a
+java:S1874©"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(®Û‘°8¬§ß/
+€
+java:S1104¡"dMake CRADO_PRIVACY_POLICY_URL a static final constant or non-public and provide accessors if needed.(ğú³Œûÿÿÿÿ
+h
+java:S1124»"EReorder the modifiers to comply with the Java Language Specification.(¦‡æİûÿÿÿÿ8ğÎ±¯î.
+…
+java:S1104†"iMake MEMORY_MANAGER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ëøº•şÿÿÿÿ
+h
+java:S1124¾"EReorder the modifiers to comply with the Java Language Specification.(İ¤è¹ûÿÿÿÿ8ğÎ±¯î.
+w
+java:S1104«"`Make ERROR_LOG_SHARE_BODY a static final constant or non-public and provide accessors if needed.(ìÀœå
+D
+java:S1075"&Remove this hard-coded path-delimiter.(ûù±æ8¬§ß/
+p	java:S100™"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²ÏÉ¿ıÿÿÿÿ8¬§ß/
+’
+java:S1104r"wMake approachingClassForConfirmToDelete_MY_FILES a static final constant or non-public and provide accessors if needed.(ŞÙÀïøÿÿÿÿ
+[	java:S106È"9Replace this use of System.out or System.err by a logger.(Á×°şûÿÿÿÿ8ÛíúÊ/
+k	java:S100Ç"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú»ÀÑ8úèÆÊ/
+—
+java:S3008›"tRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”·ûÿÿÿÿ8û…á.
+b
+java:S1124="EReorder the modifiers to comply with the Java Language Specification.( ıêº8ğÎ±¯î.
+b
+java:S1124!"EReorder the modifiers to comply with the Java Language Specification.(¸öÏª8ğÎ±¯î.
+Š
+java:S3008|"hRename this field "MY_FILES_AUDIO_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(å£²ˆûÿÿÿÿ8¦öŸ©î.
+p	java:S115¼"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(¥è‘
+}
+java:S3008x"bRename this field "MY_FILES_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÀÃ¦Ôûÿÿÿÿ
+‘
+java:S3008r"vRename this field "approachingClassForConfirmToDelete_MY_FILES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŞÙÀïøÿÿÿÿ
+j
+java:S1444"LMake this "public static INSTA_DOWNLOADER_STORY_DOWNLOAD_BUTTON" field final(¹ÔâÜ8ÒÇŠ®î.
+‡
+java:S3008d"lRename this field "CURRENTLY_UPLOADING_BROADCASTERID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚›ÙÕøÿÿÿÿ
+{
+java:S3008"^Rename this field "INTERSITIAL_AD_SHOW" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï•®r8£ñô®î.
+g
+java:S1124("EReorder the modifiers to comply with the Java Language Specification.(³òî²ÿÿÿÿÿ8ğÎ±¯î.
+}
+java:S1104"_Make INTERSITIAL_AD_LOAD a static final constant or non-public and provide accessors if needed.(À³¤¨8ºøò®î.
+e
+java:S1444£"IMake this "public static CRADO_WHATSAPPTOOLKIT_EMAIL_ADDRESS" field final(½ùòşÿÿÿÿ
+b
+java:S1124%"EReorder the modifiers to comply with the Java Language Specification.(¾¿†8ğÎ±¯î.
+…
+java:S3008‡"bRename this field "SETTINGS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÚÜÏ’şÿÿÿÿ8ãâÃ©î.
+‹
+java:S1104|"iMake MY_FILES_AUDIO_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(å£²ˆûÿÿÿÿ8¦öŸ©î.
+g
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(Üø†Öşÿÿÿÿ8ğÎ±¯î.
 g
 java:S11246"EReorder the modifiers to comply with the Java Language Specification.(şÊºıÿÿÿÿ8ğÎ±¯î.
 b
-java:S1124C"EReorder the modifiers to comply with the Java Language Specification.(âüæ‹8ğÎ±¯î.
-u	java:S115¾"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(İ¤è¹ûÿÿÿÿ
-C
-java:S1075†"&Remove this hard-coded path-delimiter.(İÿİ]8¬§ß/
+java:S1124A"EReorder the modifiers to comply with the Java Language Specification.(€ºÚ8ğÎ±¯î.
 g
-java:S1124K"EReorder the modifiers to comply with the Java Language Specification.(¤šÌıÿÿÿÿ8ğÎ±¯î.
+java:S1124D"EReorder the modifiers to comply with the Java Language Specification.(Ö·±‘ûÿÿÿÿ8ğÎ±¯î.
 g
 java:S1124"EReorder the modifiers to comply with the Java Language Specification.(–ÍæŠıÿÿÿÿ8ğÎ±¯î.
-g
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(Üø†Öşÿÿÿÿ8ğÎ±¯î.
-h
-java:S1124¹"EReorder the modifiers to comply with the Java Language Specification.(ôÕÂÒüÿÿÿÿ8ğÎ±¯î.
-}
-java:S3008w"gRename this field "STICKER_MAKER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùŠÒ
-[	java:S106“"9Replace this use of System.out or System.err by a logger.(¯”ê¸ùÿÿÿÿ8¬§ß/
-s	java:S117‚"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ó–åØşÿÿÿÿ8¬§ß/
-~
-java:S1104x"cMake MY_FILES_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ÀÃ¦Ôûÿÿÿÿ
+
+java:S1104ˆ"oMake BROADCASTER_SETTINGS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(‚÷¡8àßÊ©î.
+u	java:S115»"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(¦‡æİûÿÿÿÿ
+…
+java:S3008µ"nRename this field "QUICKACCESS_SHARED_PREF_BOOLEAN_KEY" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–«’ƒ
 b
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(¯¿©8ğÎ±¯î.
+java:S1124	"EReorder the modifiers to comply with the Java Language Specification.(Õ¶ú§8ğÎ±¯î.
+b
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(ı×Â´8ğÎ±¯î.
+b
+java:S1124O"EReorder the modifiers to comply with the Java Language Specification.(‘–ò8ğÎ±¯î.
+C
+java:S1075†"&Remove this hard-coded path-delimiter.(İÿİ]8¬§ß/
+j
+java:S1444~"HMake this "public static MY_FILES_VOICENOTES_ACTIVITY_LABEL" field final(òÁ§¸ıÿÿÿÿ8½¡©î.
+Y
+java:S1444"BMake this "public static VIDEO_TRIMMER_ACTIVITY_LABEL" field final(¡³ø€
+c
+java:S1124º"EReorder the modifiers to comply with the Java Language Specification.(ş±®Ü8ğÎ±¯î.
+I
+java:S1075¡"&Remove this hard-coded path-delimiter.(ÌÖÙ–úÿÿÿÿ8¬§ß/
+
+java:S1104"rMake INSTA_DOWNLOADER_STORY_DOWNLOAD_BUTTON a static final constant or non-public and provide accessors if needed.(¹ÔâÜ8ÒÇŠ®î.
 g
-java:S1124^"EReorder the modifiers to comply with the Java Language Specification.(¹¡Œåıÿÿÿÿ8ğÎ±¯î.
+java:S1124N"EReorder the modifiers to comply with the Java Language Specification.(¼Ëìûÿÿÿÿ8ğÎ±¯î.
+b
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(‹…Ö´8ğÎ±¯î.
+[
+java:S1444„"DMake this "public static WHATSAPP_STATUS_ACTIVITY_LABEL" field final(İÇ·Û
+g
+java:S1124L"EReorder the modifiers to comply with the Java Language Specification.(¢´®‡øÿÿÿÿ8ğÎ±¯î.
+j
+java:S1444˜"GMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_URL" field final(ù·Õùÿÿÿÿ8øúğœá.
+f
+java:S1874Ó"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(şñò»şÿÿÿÿ8É‘¼/
+
+java:S3008f"rRename this field "BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÿÜô´úÿÿÿÿ
+e
+java:S1444|"CMake this "public static MY_FILES_AUDIO_ACTIVITY_LABEL" field final(å£²ˆûÿÿÿÿ8¦öŸ©î.
+¢
+java:S1104V"„Make BROADCASTER_ADD_MEDIA_FILES_LIMIT_AT_A_TIME_IN_VIEWFILES a static final constant or non-public and provide accessors if needed.(ÀÀß8–ı£¦à.
+Œ
+java:S3008ˆ"nRename this field "BROADCASTER_SETTINGS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚÷¡8àßÊ©î.
+•
+java:S3008œ"rRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(îÙºĞøÿÿÿÿ8Ê…á.
+b
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(‚áä•8ğÎ±¯î.
+Z
+java:S1444®"CMake this "public static ERROR_LOG_SHARE_EMAIL_ADDRESS" field final(´ØÊé
+s	java:S117¸"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Â—ÜÙÿÿÿÿÿ8¦û÷»/
+b
+java:S1124G"EReorder the modifiers to comply with the Java Language Specification.(£ì‘·8ğÎ±¯î.
+`
+java:S1444µ"IMake this "public static QUICKACCESS_SHARED_PREF_BOOLEAN_KEY" field final(–«’ƒ
+„
+java:S3008†"hRename this field "MEMORY_MANAGER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëøº•şÿÿÿÿ
+g
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(´¹ã·øÿÿÿÿ8ğÎ±¯î.
+b
+java:S1124C"EReorder the modifiers to comply with the Java Language Specification.(âüæ‹8ğÎ±¯î.
+b
+java:S1124T"EReorder the modifiers to comply with the Java Language Specification.(¹ÿŠÚ8ğÎ±¯î.
 h
 java:S1124·"EReorder the modifiers to comply with the Java Language Specification.(µâÀùÿÿÿÿ8ğÎ±¯î.
-„
-java:S1104{"gMake MY_FILES_GIF_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(õüÊ›8¡ÇŸ©î.
+~
+java:S1104‚"gMake PHOTO_EDITOR_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¨œ®Í
+k	java:S100´"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ıÚŸ¬8¦û÷»/
+b
+java:S1124)"EReorder the modifiers to comply with the Java Language Specification.(ÿŸˆ8ğÎ±¯î.
+^
+java:S1444{"AMake this "public static MY_FILES_GIF_ACTIVITY_LABEL" field final(õüÊ›8¡ÇŸ©î.
+v
+java:S3008«"_Rename this field "ERROR_LOG_SHARE_BODY" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ìÀœå
 b
 java:S1124"EReorder the modifiers to comply with the Java Language Specification.(„¦íá8ğÎ±¯î.
+†
+java:S1104‡"cMake SETTINGS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ÚÜÏ’şÿÿÿÿ8ãâÃ©î.
 h
-java:S1124¾"EReorder the modifiers to comply with the Java Language Specification.(İ¤è¹ûÿÿÿÿ8ğÎ±¯î.
-`
-java:S1444‡"=Make this "public static SETTINGS_ACTIVITY_LABEL" field final(ÚÜÏ’şÿÿÿÿ8ãâÃ©î.
+java:S1444}"FMake this "public static MY_FILES_STICKERS_ACTIVITY_LABEL" field final(¹Ò¥Ëüÿÿÿÿ8Ø· ©î.
+t
+java:S1444Ÿ"QMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER" field final(Ê…»¢ùÿÿÿÿ8º–‡á.
+\
+java:S1444Š"9Make this "public static HOME_ACTIVITY_LABEL" field final(„€‘˜şÿÿÿÿ8ğÎ±¯î.
+n
+java:S1192á"PDefine a constant instead of duplicating this literal "/Android/Media/" 3 times.(’ëŠ×8¬§ß/
+
+java:S3008¡"cRename this field "CRADO_PRIVACY_POLICY_URL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğú³Œûÿÿÿÿ
+X
+java:S1444x"=Make this "public static MY_FILES_ACTIVITY_LABEL" field final(ÀÃ¦Ôûÿÿÿÿ
 b
-java:S1124B"EReorder the modifiers to comply with the Java Language Specification.(£€Ï8ğÎ±¯î.
-y
-java:S1104—"]Make CRADO_WEBSITE_URL a static final constant or non-public and provide accessors if needed.(Ó‚§Çûÿÿÿÿ
-W
-java:S1444…"@Make this "public static BROADCASTER_ACTIVITY_LABEL" field final(¿ş×
-
-java:S3008˜"lRename this field "CRADO_WHATSAPPTOOLKIT_WEBSITE_URL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù·Õùÿÿÿÿ8øúğœá.
+java:S11242"EReorder the modifiers to comply with the Java Language Specification.(—º¯ƒ8ğÎ±¯î.
+g
+java:S1124K"EReorder the modifiers to comply with the Java Language Specification.(¤šÌıÿÿÿÿ8ğÎ±¯î.
+X
+java:S1444w"BMake this "public static STICKER_MAKER_ACTIVITY_LABEL" field final(ùŠÒ
+U
+java:S1444±"?Make this "public static ERROR_LOG_SHARE_HTML_BODY" field final(¯ÚĞg
+_
+java:S1444†"CMake this "public static MEMORY_MANAGER_ACTIVITY_LABEL" field final(ëøº•şÿÿÿÿ
+‚
+java:S1104€"kMake INSTA_DOWNLOADER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(â¿€¸
+
+java:S3008Š"^Rename this field "HOME_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(„€‘˜şÿÿÿÿ8ğÎ±¯î.
+”
+java:S1104"qMake INSTA_DOWNLOADER_POST_DOWNLOAD_BUTTON a static final constant or non-public and provide accessors if needed.(õÜëúúÿÿÿÿ8óÇ‰®î.
 “
-java:S3008"pRename this field "INSTA_DOWNLOADER_POST_DOWNLOAD_BUTTON" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õÜëúúÿÿÿÿ8óÇ‰®î.
+java:S1104n"}Make approachingClassForConfirmToDelete_MEMORY_MANAGER a static final constant or non-public and provide accessors if needed.(²¨˜Ë
+˜
+java:S1104›"uMake CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR a static final constant or non-public and provide accessors if needed.(”·ûÿÿÿÿ8û…á.
+g
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(çë¬İøÿÿÿÿ8ğÎ±¯î.
+
+java:S1104"hMake VIDEO_TRIMMER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¡³ø€
+s
+java:S1104Â"]Make isInstantDownload a static final constant or non-public and provide accessors if needed.(¾Áª
+b
+java:S1124X"EReorder the modifiers to comply with the Java Language Specification.(àòİ8ğÎ±¯î.
+`
+java:S1444ª"=Make this "public static ERROR_LOG_SHARE_SUBJECT" field final(©µàÑúÿÿÿÿ8œìµìì.
+Q
+java:S1444«":Make this "public static ERROR_LOG_SHARE_BODY" field final(ìÀœå
 Š
 java:S3008£"nRename this field "CRADO_WHATSAPPTOOLKIT_EMAIL_ADDRESS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(½ùòşÿÿÿÿ
 g
-java:S1124`"EReorder the modifiers to comply with the Java Language Specification.(‚Şêòûÿÿÿÿ8ğÎ±¯î.
-}
-java:S1104…"fMake BROADCASTER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(¿ş×
-k	java:S100Ç"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ú»ÀÑ8úèÆÊ/
-g
-java:S1124L"EReorder the modifiers to comply with the Java Language Specification.(¢´®‡øÿÿÿÿ8ğÎ±¯î.
-g
-java:S1124S"EReorder the modifiers to comply with the Java Language Specification.( ó˜Œÿÿÿÿÿ8ğÎ±¯î.
-z
-java:S3008±"dRename this field "ERROR_LOG_SHARE_HTML_BODY" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ÚĞg
-”
-java:S1104"qMake INSTA_DOWNLOADER_POST_DOWNLOAD_BUTTON a static final constant or non-public and provide accessors if needed.(õÜëúúÿÿÿÿ8óÇ‰®î.
-D
-java:S1075«"&Remove this hard-coded path-delimiter.(Ïñ÷Ê8•äø¤/
-b
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(‹…Ö´8ğÎ±¯î.
-g
-java:S1124"EReorder the modifiers to comply with the Java Language Specification.(ºæ—Úùÿÿÿÿ8ğÎ±¯î.
-p
-java:S1444œ"MMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR" field final(îÙºĞøÿÿÿÿ8Ê…á.
-
-java:S3008f"rRename this field "BROADCASTER_BACKUP_ROOT_FOLDER_IN_DRIVE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÿÜô´úÿÿÿÿ
-m
-java:S1444n"WMake this "public static approachingClassForConfirmToDelete_MEMORY_MANAGER" field final(²¨˜Ë
+java:S1124-"EReorder the modifiers to comply with the Java Language Specification.(ç½‚›úÿÿÿÿ8ğÎ±¯î.
 a
 java:S11248"EReorder the modifiers to comply with the Java Language Specification.(£¯Ü8ğÎ±¯î.
+‰
+java:S3008‰"fRename this field "CRASH_REPORT_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª³…–şÿÿÿÿ8İ‰Ÿ¯î.
+f
+java:S1444k"KMake this "public static isAuthenticationRequiredToDeleteFiles" field final(‹ËØ‰üÿÿÿÿ
+}
+java:S3008w"gRename this field "STICKER_MAKER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùŠÒ
+b
+java:S11243"EReorder the modifiers to comply with the Java Language Specification.(ÕÅÖ£8ğÎ±¯î.
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
+„
+java:S1104{"gMake MY_FILES_GIF_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(õüÊ›8¡ÇŸ©î.
+a
+java:S1874"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(®Û‘°8¬§ß/
+S
+java:S1444—"7Make this "public static CRADO_WEBSITE_URL" field final(Ó‚§Çûÿÿÿÿ
+u	java:S115¹"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(ôÕÂÒüÿÿÿÿ
+k	java:S100ê"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼ÙŠ‡8¬§ß/
+ˆ
+java:S1104d"mMake CURRENTLY_UPLOADING_BROADCASTERID a static final constant or non-public and provide accessors if needed.(‚›ÙÕøÿÿÿÿ
+b
+java:S11241"EReorder the modifiers to comply with the Java Language Specification.(Éá§§8ğÎ±¯î.
+
+java:S1104„"jMake WHATSAPP_STATUS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(İÇ·Û
+I
+java:S1075‰"&Remove this hard-coded path-delimiter.(´¾üâûÿÿÿÿ8¬§ß/
+r
+java:S1444›"OMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR" field final(”·ûÿÿÿÿ8û…á.
+g
+java:S1124+"EReorder the modifiers to comply with the Java Language Specification.(á†¦Íúÿÿÿÿ8ğÎ±¯î.
+†
+java:S1104µ"oMake QUICKACCESS_SHARED_PREF_BOOLEAN_KEY a static final constant or non-public and provide accessors if needed.(–«’ƒ
+f
+java:S1192Û"HDefine a constant instead of duplicating this literal "/files/" 4 times.(ĞÏ‡¸8¬§ß/
+~
+java:S3008"gRename this field "VIDEO_TRIMMER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡³ø€
+
+java:S3008"qRename this field "INSTA_DOWNLOADER_STORY_DOWNLOAD_BUTTON" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¹ÔâÜ8ÒÇŠ®î.
+d
+java:S1444"GMake this "public static MY_FILES_DOCUMENTS_ACTIVITY_LABEL" field final(¾ÅÁ¯8ÿ°¡©î.
+š
+java:S1104Ÿ"wMake CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER a static final constant or non-public and provide accessors if needed.(Ê…»¢ùÿÿÿÿ8º–‡á.
+d
+java:S1444‰"AMake this "public static CRASH_REPORT_ACTIVITY_LABEL" field final(ª³…–şÿÿÿÿ8İ‰Ÿ¯î.
+|
+java:S3008…"eRename this field "BROADCASTER_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿ş×
+g
+java:S1124<"EReorder the modifiers to comply with the Java Language Specification.(õİÅ‚üÿÿÿÿ8ğÎ±¯î.
+‡
+java:S1104y"jMake MY_FILES_PHOTOS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(áÔªª8ŸÂ©î.
+™
+java:S1104"vMake CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER a static final constant or non-public and provide accessors if needed.(åÁÎ®ÿÿÿÿÿ8§·†á.
+t
+java:S1104Æ"VMake apiBaseUrl a static final constant or non-public and provide accessors if needed.(ı’ğá8­œÄÊ/
+b
+java:S1124B"EReorder the modifiers to comply with the Java Language Specification.(£€Ï8ğÎ±¯î.
+s	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ó–åØşÿÿÿÿ8¬§ß/
+g
+java:S1124S"EReorder the modifiers to comply with the Java Language Specification.( ó˜Œÿÿÿÿÿ8ğÎ±¯î.
+^
+java:S1444¢";Make this "public static PLAYSTORE_LINK_PREFIX" field final(ªù„Ñıÿÿÿÿ8Ø£ç›á.
+–
+java:S1104œ"sMake CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR a static final constant or non-public and provide accessors if needed.(îÙºĞøÿÿÿÿ8Ê…á.
+~
+java:S1104x"cMake MY_FILES_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ÀÃ¦Ôûÿÿÿÿ
+X	java:S125"<This block of commented-out lines of code should be removed.(©›Ù’8ı÷˜¼/
+a
+java:S1874ø"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(¾æ¬Œ8¬§ß/
+g
+java:S11247"EReorder the modifiers to comply with the Java Language Specification.(Š÷¦òüÿÿÿÿ8ğÎ±¯î.
+U
+java:S1444ƒ">Make this "public static DP_EDITOR_ACTIVITY_LABEL" field final(²Š—
+N
+java:S1444Æ"0Make this "public static apiBaseUrl" field final(ı’ğá8­œÄÊ/
+z
+java:S3008±"dRename this field "ERROR_LOG_SHARE_HTML_BODY" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯ÚĞg
+­
+java:S1104o"‘Make approachingClassForConfirmTo_AuthSettingsForMyFilesInSettingsActivity a static final constant or non-public and provide accessors if needed.(ê®ùÅÿÿÿÿÿ
+P
+java:S1444e":Make this "public static isCurrentlyUploading" field final(ş§ıå
+~
+java:S1104w"hMake STICKER_MAKER_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ùŠÒ
+b
+java:S11240"EReorder the modifiers to comply with the Java Language Specification.(‘õ§Ø8ğÎ±¯î.
+{
+java:S1444V"^Make this "public static BROADCASTER_ADD_MEDIA_FILES_LIMIT_AT_A_TIME_IN_VIEWFILES" field final(ÀÀß8–ı£¦à.
+n
+java:S1444"KMake this "public static INSTA_DOWNLOADER_POST_DOWNLOAD_BUTTON" field final(õÜëúúÿÿÿÿ8óÇ‰®î.
+g
+java:S1124`"EReorder the modifiers to comply with the Java Language Specification.(‚Şêòûÿÿÿÿ8ğÎ±¯î.
+p	java:S115¸"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(üèò
+a
+java:S1124?"EReorder the modifiers to comply with the Java Language Specification.(‚ŒR8ğÎ±¯î.
+‚
+java:S1104Š"_Make HOME_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(„€‘˜şÿÿÿÿ8ğÎ±¯î.
+g
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(¢İ»œúÿÿÿÿ8ğÎ±¯î.
+b
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(¯¿©8ğÎ±¯î.
+g
+java:S11244"EReorder the modifiers to comply with the Java Language Specification.(Àù¿óúÿÿÿÿ8ğÎ±¯î.
+
+java:S1104~"nMake MY_FILES_VOICENOTES_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(òÁ§¸ıÿÿÿÿ8½¡©î.
+‹
+java:S1104£"oMake CRADO_WHATSAPPTOOLKIT_EMAIL_ADDRESS a static final constant or non-public and provide accessors if needed.(½ùòşÿÿÿÿ
+b
+java:S1124>"EReorder the modifiers to comply with the Java Language Specification.(É‰ß8ğÎ±¯î.
+M
+java:S1444g"7Make this "public static isUploadCancelled" field final(øÀì°
+g
+java:S1444ˆ"IMake this "public static BROADCASTER_SETTINGS_ACTIVITY_LABEL" field final(‚÷¡8àßÊ©î.
+X
+java:S1444‚"AMake this "public static PHOTO_EDITOR_ACTIVITY_LABEL" field final(¨œ®Í
+q
+java:S1444š"SMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_INSTADOWNLOADER" field final(øô¢‰8€í„á.
+|
+java:S3008"^Rename this field "INTERSITIAL_AD_LOAD" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(À³¤¨8ºøò®î.
+f
+java:S1444 "CMake this "public static CRADO_WHATSAPPTOOLKIT_FAQ_URL" field final(Íàòùÿÿÿÿ8’›òœá.
+n	java:S117ì"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(š£êÜ8¬§ß/
+Š
+java:S1104‰"gMake CRASH_REPORT_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(ª³…–şÿÿÿÿ8İ‰Ÿ¯î.
+U
+java:S1118":Add a private constructor to hide the implicit public one.(“³±ûÿÿÿÿ
+}
+java:S3008‚"fRename this field "PHOTO_EDITOR_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¨œ®Í
+…
+java:S3008ª"bRename this field "ERROR_LOG_SHARE_SUBJECT" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(©µàÑúÿÿÿÿ8œìµìì.
+a
+java:S1124*"EReorder the modifiers to comply with the Java Language Specification.(”èów8ğÎ±¯î.
+h
+java:S1124¹"EReorder the modifiers to comply with the Java Language Specification.(ôÕÂÒüÿÿÿÿ8ğÎ±¯î.
+k	java:S100Ò"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹ÑÆş8ÜÌ¬¼/
+b
+java:S1124_"EReorder the modifiers to comply with the Java Language Specification.(äë¹ú8ğÎ±¯î.
+g
+java:S1124P"EReorder the modifiers to comply with the Java Language Specification.(¨æ½çúÿÿÿÿ8ğÎ±¯î.
+p	java:S115º"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(ş±®Ü
+g
+java:S1124$"EReorder the modifiers to comply with the Java Language Specification.(‚±ëÿÿÿÿÿ8ğÎ±¯î.
+\
+java:S1444€"EMake this "public static INSTA_DOWNLOADER_ACTIVITY_LABEL" field final(â¿€¸
+†
+java:S1104ª"cMake ERROR_LOG_SHARE_SUBJECT a static final constant or non-public and provide accessors if needed.(©µàÑúÿÿÿÿ8œìµìì.
+†
+java:S3008y"iRename this field "MY_FILES_PHOTOS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(áÔªª8ŸÂ©î.
+r
+java:S1444™"OMake this "public static CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER" field final(ìßªúÿÿÿÿ8ìÿÿœá.
+b
+java:S11245"EReorder the modifiers to comply with the Java Language Specification.(áÆÙñ8ğÎ±¯î.
+W
+java:S1444"9Make this "public static INTERSITIAL_AD_LOAD" field final(À³¤¨8ºøò®î.
+g
+java:S1124Z"EReorder the modifiers to comply with the Java Language Specification.(Ç‰æùÿÿÿÿ8ğÎ±¯î.
+v
+java:S1104e"`Make isCurrentlyUploading a static final constant or non-public and provide accessors if needed.(ş§ıå
+˜
+java:S1104™"uMake CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER a static final constant or non-public and provide accessors if needed.(ìßªúÿÿÿÿ8ìÿÿœá.
+³
+java:S1104p"—Make approachingClassForConfirmTo_AuthSettingsForMemoryManagerInSettingsActivity a static final constant or non-public and provide accessors if needed.(½ŠÚûÿÿÿÿ
+€
+java:S3008„"iRename this field "WHATSAPP_STATUS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(İÇ·Û
+ƒ
+java:S3008{"fRename this field "MY_FILES_GIF_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(õüÊ›8¡ÇŸ©î.
+g
+java:S1124^"EReorder the modifiers to comply with the Java Language Specification.(¹¡Œåıÿÿÿÿ8ğÎ±¯î.
+‹
+java:S3008z"iRename this field "MY_FILES_VIDEOS_ACTIVITY_LABEL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò¼“áÿÿÿÿÿ8óÚ©î.
+X	java:S125"<This block of commented-out lines of code should be removed.(‡ºËí8Ëşƒ¥/
+m
+java:S1444n"WMake this "public static approachingClassForConfirmToDelete_MEMORY_MANAGER" field final(²¨˜Ë
+b
+java:S1124Q"EReorder the modifiers to comply with the Java Language Specification.(÷Ê±8ğÎ±¯î.
+b
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(Ø£İş8ğÎ±¯î.
+Œ
+java:S1104z"jMake MY_FILES_VIDEOS_ACTIVITY_LABEL a static final constant or non-public and provide accessors if needed.(Ò¼“áÿÿÿÿÿ8óÚ©î.
+V	java:S106å"9Replace this use of System.out or System.err by a logger.(Í×êØ8¬§ß/
+i
+java:S1444:"TMake this "public static INSTADOWNLOADER_SIGNIN_AUTO_SIGNOUT_DAYS_LIMIT" field final(È “`
+g
+java:S1124"EReorder the modifiers to comply with the Java Language Specification.(Úè…Éøÿÿÿÿ8ğÎ±¯î.
+c
+java:S1124¸"EReorder the modifiers to comply with the Java Language Specification.(üèò8ğÎ±¯î.
+p	java:S115¿"ZRename this constant name to match the regular expression '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.(•„Æ
+a
+java:S1874à"CRemove this use of "getExternalStorageDirectory"; it is deprecated.(°æù8¬§ß/
