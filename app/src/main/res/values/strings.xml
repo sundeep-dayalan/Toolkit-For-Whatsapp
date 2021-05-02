@@ -809,7 +809,6 @@
     <string name="noWhatsAppFiles">
         The WhatsApp generated folder "%1$s" is not found. Try installing WhatsApp or update the latest version
     </string>
-    <string name="title_activity_website__loader">FullscreenActivity</string>
     <string name="suggestYourFriendsText"> Download your app for free\n
         %1$s \n\n
         For more info, visit\n

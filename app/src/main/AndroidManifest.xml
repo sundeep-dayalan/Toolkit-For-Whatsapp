@@ -208,7 +208,14 @@
         <service
             android:name="com.cradoapps.toolkit_for_whatsapp.Utils.FloatingServiceInstaDownloaderButton"
             android:enabled="true"
-            android:exported="false" /> <!-- //services -->
+            android:exported="false" />
+
+        <service android:name="com.cradoapps.toolkit_for_whatsapp.Utils.FirebaseMessageReceiver">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <!-- //services -->
         <provider
             android:name="com.cradoapps.toolkit_for_whatsapp.Addons.StickerGenerator.StickerContentProvider"
             android:authorities="${contentProviderAuthority}"

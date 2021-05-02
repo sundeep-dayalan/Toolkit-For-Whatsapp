@@ -56,7 +56,6 @@
             android:textStyle="bold" />
 
         <com.balysv.materialripple.MaterialRippleLayout
-            android:id="@+id/infoRipple"
             app:mrl_rippleOverlay="@bool/rippleOverlay"
             app:mrl_rippleColor="@color/rippleColorForLightSurface"
             app:mrl_rippleHover="@bool/rippleHover"

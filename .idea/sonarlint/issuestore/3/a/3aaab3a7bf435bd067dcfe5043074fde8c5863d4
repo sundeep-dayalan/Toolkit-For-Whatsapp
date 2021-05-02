@@ -1,0 +1,148 @@
+
+•
+java:S13195"The type of the "textMessagePositions" object should be an interface such as "List" rather than the implementation "ArrayList".(ÓÔ€­
+S
+java:S1444D"8Make this "public static MODE_INTENT_PICKER" field final(Õ¬íùÿÿÿÿ
+Q
+java:S1444F";Make this "public static MODE_BROADCAST_VIEWER" field final(ß–Ğ³
+Q
+java:S1444H";Make this "public static MODE_ADD_TEXT_MESSAGE" field final(”¹˜¨
+@
+java:S1444J"*Make this "public static MODE" field final(‹œ›
+o
+java:S1192Ğ"XDefine a constant instead of duplicating this literal "Unsupported File Format" 5 times.(ß²€¤
+V	java:S110/"<This class has 9 parents which is greater than 5 authorized.(Öª”Ïıÿÿÿÿ
+g	java:S101/"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(Öª”Ïıÿÿÿÿ
+h	java:S101°"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(¨¿—şÿÿÿÿ
+g	java:S117è"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ö²
+l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¸ø–ßûÿÿÿÿ
+g	java:S117Ò"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(´éÄ©
+g	java:S117û"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê¥ê
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(øŠ¾
+F
+java:S5411Ø"*Use the primitive boolean expression here.(İİ§øûÿÿÿÿ
+F
+java:S5411å"*Use the primitive boolean expression here.(İİ§øûÿÿÿÿ
+D
+java:S1604²"(Make this anonymous inner class a lambda(òóœ²úÿÿÿÿ
+m
+java:S11042"WMake currentPage a static final constant or non-public and provide accessors if needed.(ãğ¡ï
+v
+java:S11045"`Make textMessagePositions a static final constant or non-public and provide accessors if needed.(ÓÔ€­
+t
+java:S11046"YMake broadcasterID a static final constant or non-public and provide accessors if needed.(Ûš³²ûÿÿÿÿ
+u
+java:S11047"_Make temp_localFilePaths a static final constant or non-public and provide accessors if needed.(ùä¥
+r
+java:S1104?"WMake add_caption a static final constant or non-public and provide accessors if needed.(ö£é¿ûÿÿÿÿ
+y
+java:S1104D"^Make MODE_INTENT_PICKER a static final constant or non-public and provide accessors if needed.(Õ¬íùÿÿÿÿ
+w
+java:S1104F"aMake MODE_BROADCAST_VIEWER a static final constant or non-public and provide accessors if needed.(ß–Ğ³
+w
+java:S1104H"aMake MODE_ADD_TEXT_MESSAGE a static final constant or non-public and provide accessors if needed.(”¹˜¨
+f
+java:S1104J"PMake MODE a static final constant or non-public and provide accessors if needed.(‹œ›
+o
+java:S1104L"ZMake BROADCASTER_ID a static final constant or non-public and provide accessors if needed.(ÚêÆ5
+x
+java:S3008D"]Rename this field "MODE_INTENT_PICKER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Õ¬íùÿÿÿÿ
+v
+java:S3008F"`Rename this field "MODE_BROADCAST_VIEWER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß–Ğ³
+v
+java:S3008H"`Rename this field "MODE_ADD_TEXT_MESSAGE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”¹˜¨
+e
+java:S3008J"ORename this field "MODE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹œ›
+@
+java:S1659<"*Declare "customFont_M" on a separate line.(³ØÉ
+@
+java:S1659<"*Declare "customFont_L" on a separate line.(³ØÉ
+B
+java:S1659<",Declare "customFont_EXO" on a separate line.(³ØÉ
+:
+java:S1659<"$Declare "gothic" on a separate line.(³ØÉ
+I
+java:S1659=".Declare "view_pager_count" on a separate line.(öêìúÿÿÿÿ
+<
+java:S1659N"!Declare "dir" on a separate line.(ş‡’´úÿÿÿÿ
+<
+java:S1659a"&Declare "isGoBack" on a separate line.(üœ½Ğ
+:
+java:S1659e"$Declare "footer" on a separate line.(ì°èÀ
+i	java:S1163"TRename this field "NUM_PAGES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(á÷şİ
+j	java:S1164"PRename this field "FILES" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÎöüüÿÿÿÿ
+s	java:S1167"^Rename this field "temp_localFilePaths" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùä¥
+k	java:S116:"VRename this field "whatsApp_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÍÒĞÍ
+l	java:S116<"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
+l	java:S116<"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
+l	java:S116<"WRename this field "customFont_L" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
+n	java:S116<"YRename this field "customFont_EXO" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(³ØÉ
+s	java:S116="YRename this field "add_shareFiles" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öêìúÿÿÿÿ
+u	java:S116="[Rename this field "view_pager_count" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öêìúÿÿÿÿ
+p	java:S116?"VRename this field "add_caption" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ö£é¿ûÿÿÿÿ
+v	java:S116B"bRename this field "bottom_fragment_caption" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ç¹ğ
+m	java:S116L"YRename this field "BROADCASTER_ID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÚêÆ5
+r	java:S116P"XRename this field "progress_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ï¡İ—ùÿÿÿÿ
+i	java:S116_"TRename this field "files_arr" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¢Åâˆ
+7
+java:S11168"Remove this empty statement.(Åñ­õşÿÿÿÿ
+V	java:S125>"<This block of commented-out lines of code should be removed.(ıüÀìøÿÿÿÿ
+Q	java:S125Y"<This block of commented-out lines of code should be removed.(­Õ›”
+V	java:S125["<This block of commented-out lines of code should be removed.(ŠÀèóúÿÿÿÿ
+V	java:S125]"<This block of commented-out lines of code should be removed.(‰äÙæúÿÿÿÿ
+V	java:S125m"<This block of commented-out lines of code should be removed.(Ïğóºÿÿÿÿÿ
+Q	java:S125p"<This block of commented-out lines of code should be removed.(¡Œÿ
+S
+java:S1874v"=Remove this use of "setSystemUiVisibility"; it is deprecated.(›¹Áğ
+]
+java:S1874v"GRemove this use of "SYSTEM_UI_FLAG_LIGHT_STATUS_BAR"; it is deprecated.(›¹Áğ
+V	java:S125|"<This block of commented-out lines of code should be removed.(‰½Íõûÿÿÿÿ
+W	java:S125„"<This block of commented-out lines of code should be removed.(µ¾´ßøÿÿÿÿ
+K
+java:S1874ˆ"/Remove this use of "execute"; it is deprecated.(§âş¯ûÿÿÿÿ
+Q	java:S125¡"<This block of commented-out lines of code should be removed.(©¿¿]
+L
+java:S1874¶"0Remove this use of "fromHtml"; it is deprecated.(¶ú›¬ÿÿÿÿÿ
+T	java:S106Ì"9Replace this use of System.out or System.err by a logger.(Ÿ–¦ùÿÿÿÿ
+B
+java:S1172Ö"+Remove this unused method parameter "view".(©Ò“¶
+B
+java:S1172î"+Remove this unused method parameter "view".(ˆç”š
+P
+java:S1117ˆ":Rename "intent" which hides the field declared at line 84.(¥·ˆW
+T	java:S106"9Replace this use of System.out or System.err by a logger.(ŒË¶ùùÿÿÿÿ
+T	java:S106Ÿ"9Replace this use of System.out or System.err by a logger.(Ô¯§øÿÿÿÿ
+W	java:S125£"<This block of commented-out lines of code should be removed.(¹±¢ÿÿÿÿÿ
+L
+java:S1874¨"0Remove this use of "fromHtml"; it is deprecated.(–’•üÿÿÿÿ
+R	java:S125©"<This block of commented-out lines of code should be removed.(¡Õ±š
+M
+java:S1874°"1Remove this use of "AsyncTask"; it is deprecated.(¨¿—şÿÿÿÿ
+a
+java:S1874²"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ
+J
+java:S1874³"4Remove this use of "onPreExecute"; it is deprecated.(”•P
+R	java:S125µ"<This block of commented-out lines of code should be removed.(®úŸ
+R	java:S125¾"<This block of commented-out lines of code should be removed.(…§à
+a
+java:S1874Ú"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«
+L
+java:S1874Û"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø
+i
+java:S3776è"RRefactor this method to reduce its Cognitive Complexity from 20 to the 15 allowed.(Ö²
+
+java:S1186«"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(î¬ïùÿÿÿÿ
+
+java:S1186°"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ç–Ÿ´ÿÿÿÿÿ
+T	java:S106Š"9Replace this use of System.out or System.err by a logger.(ÔÚâ¸ıÿÿÿÿ
+T
+java:S1197Ó"8Move the array designator from the variable to the type.(ãã‚Áûÿÿÿÿ
+P
+java:S1854ç":Remove this useless assignment to local variable "intent".(åÓ³
+Q	java:S125Ü"<This block of commented-out lines of code should be removed.(í¿ú|
+P
+java:S1117ç":Rename "intent" which hides the field declared at line 84.(åÓ³
+]
+java:S3398è"FMove this method into "InitalizeAndPopulateViewPager_FILEVIEWER_MODE".(Ö²
+b
+java:S3398½"FMove this method into "InitalizeAndPopulateViewPager_FILEVIEWER_MODE".(òÊûôøÿÿÿÿ
