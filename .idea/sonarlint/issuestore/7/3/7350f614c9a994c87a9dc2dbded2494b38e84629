@@ -1,22 +1,23 @@
 
 m
-java:S3776Z"RRefactor this method to reduce its Cognitive Complexity from 26 to the 15 allowed.(¤êï¹ıÿÿÿÿ
-?
-java:S1604…"(Make this anonymous inner class a lambda(ÍÈ´
+java:S3776\"RRefactor this method to reduce its Cognitive Complexity from 26 to the 15 allowed.(¤êï¹ıÿÿÿÿ
 F
-java:S1659ı"*Declare "saveOrDelete" on a separate line.(ëâĞ„ùÿÿÿÿ
->
-java:S1604l"(Make this anonymous inner class a lambda(ÍÈ´
-J
-java:S1066_"/Merge this if statement with the enclosing one.(ĞêÊşÿÿÿÿ
-D
-java:S1604ª"(Make this anonymous inner class a lambda( ½Îíùÿÿÿÿ
-R	java:S125±"<This block of commented-out lines of code should be removed.(µ±¶¶
-I
-java:S1068%"3Remove this unused "mInterstitialAd" private field.(ĞçŞ
-R	java:S125¼"<This block of commented-out lines of code should be removed.(í…¢Ÿ
-V	java:S106³"9Replace this use of System.out or System.err by a logger.(äáÃß8ü·”ß/
+java:S1659"*Declare "saveOrDelete" on a separate line.(ëâĞ„ùÿÿÿÿ
 Š
-java:S1319("tThe type of the "myDataset" object should be an interface such as "List" rather than the implementation "ArrayList".(¹ÆÜ±
+java:S1319*"tThe type of the "myDataset" object should be an interface such as "List" rather than the implementation "ArrayList".(¹ÆÜ±
 D
-java:S1604™"(Make this anonymous inner class a lambda(ÂşŠíüÿÿÿÿ
+java:S1604¬"(Make this anonymous inner class a lambda( ½Îíùÿÿÿÿ
+D
+java:S1604›"(Make this anonymous inner class a lambda(ÂşŠíüÿÿÿÿ
+R	java:S125¾"<This block of commented-out lines of code should be removed.(í…¢Ÿ
+>
+java:S1604n"(Make this anonymous inner class a lambda(ÍÈ´
+I
+java:S1068'"3Remove this unused "mInterstitialAd" private field.(ĞçŞ
+^	java:S125Ÿ"<This block of commented-out lines of code should be removed.(Å‚£ïùÿÿÿÿ8½„ßê’/
+V	java:S106µ"9Replace this use of System.out or System.err by a logger.(äáÃß8ü·”ß/
+?
+java:S1604‡"(Make this anonymous inner class a lambda(ÍÈ´
+R	java:S125³"<This block of commented-out lines of code should be removed.(µ±¶¶
+J
+java:S1066a"/Merge this if statement with the enclosing one.(ĞêÊşÿÿÿÿ

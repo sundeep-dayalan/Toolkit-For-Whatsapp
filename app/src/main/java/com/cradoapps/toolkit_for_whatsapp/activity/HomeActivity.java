@@ -79,6 +79,7 @@ import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
 import com.cradoapps.whatsapp_toolkit.R;
 import com.cradoapps.toolkit_for_whatsapp.activity.Broadcaster.Broadcaster;
 import com.cradoapps.toolkit_for_whatsapp.activity.MemoryManager.Memory_Manager;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 import org.json.JSONException;
 
@@ -99,10 +100,6 @@ public class HomeActivity extends AppCompatActivity
 
     private int pressedButtonId = 0;
     private static final String WHATSAPP_STATUSES_LOCATION = Constants.get_WHATSAPP_STATUS_DIRECTORY();
-
-    //pressedButtonId = 1 for recent stories
-    //pressedButtonId = 2 for saved stories
-
     DrawerLayout drawer;
     TextView recentStoriesCount, total_Media_Size_TV;
     TextView photos_count_TV, videos_count_TV, stickers_count_TV, voice_count_TV, gif_count_TV, documents_count_TV,
@@ -110,9 +107,7 @@ public class HomeActivity extends AppCompatActivity
     TextView total_Media_Size_Range_TV;
     // public static String ROOT_FOLDER = "Testcopy";
     public static String ROOT_FOLDER = "WhatsApp";
-
     GridView recentActivitiesGridView;
-
     TextView expandOrCollapseQuickAccess;
 
 
@@ -188,16 +183,15 @@ public class HomeActivity extends AppCompatActivity
                 Constants.HOME_ACTIVITY_LABEL);
 
         try {
-
-
-
-
-
             updateLayoutReferences();
 
             checkWhatsAppFilesAvailablility();
 
-            System.out.println(SharedPrefs.getAllSharePreferences(getApplicationContext()));
+            if(new InternetConnectivityHelper(HomeActivity.this).isOnline()){
+                new UpdateFCM().execute();
+            }
+
+            System.out.println("SHARED PREFS: "+SharedPrefs.getAllSharePreferences(getApplicationContext()));
 
             StartHomeActivitiy startHomeActivitiy = new StartHomeActivitiy();
             startHomeActivitiy.execute();
@@ -206,7 +200,6 @@ public class HomeActivity extends AppCompatActivity
             CrashReport.convertAndWriteExceptionToCrashReport(exception, this);
         }
 
-//        new AdmobHelper().loadAndInitializeInterstitialAds(HomeActivity.this);
         loadAndInitializeInterstitialAds(HomeActivity.this);
 
     }//ON CREATE
@@ -287,7 +280,7 @@ public class HomeActivity extends AppCompatActivity
 
 
             try {
-                System.out.println("SHARED PREFS: "+SharedPrefs.getAllSharePreferences(HomeActivity.this));
+                System.out.println("SHARED PREFS: " + SharedPrefs.getAllSharePreferences(HomeActivity.this));
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -456,7 +449,7 @@ public class HomeActivity extends AppCompatActivity
         contentLayout.setAnimation(anim1);
 
 
-        //animateCards();
+        animateCards();
 
         recentActivitiesGridView = findViewById(R.id.recents_gridview);
 
@@ -680,7 +673,7 @@ public class HomeActivity extends AppCompatActivity
 
     private void getWhatsappMediaMemory() {
         AsyncTask_WhatsappMediaStorage asyncTask = new AsyncTask_WhatsappMediaStorage();
-        asyncTask.execute( WHATSAPP_MEDIA);
+        asyncTask.execute(WHATSAPP_MEDIA);
     }
 
     private void getTotalPhoneMemory() {
@@ -706,38 +699,38 @@ public class HomeActivity extends AppCompatActivity
 
     private void getAudioCount() {
         AsyncTaskAudio asyncTask = new AsyncTaskAudio();
-        asyncTask.execute( WHATSAPP_MEDIA_AUDIO);
+        asyncTask.execute(WHATSAPP_MEDIA_AUDIO);
     }
 
     private void getDocumentsCount() {
         AsyncTaskDocuments asyncTask = new AsyncTaskDocuments();
-        asyncTask.execute( WHATSAPP_MEDIA_DOCUMENTS);
+        asyncTask.execute(WHATSAPP_MEDIA_DOCUMENTS);
     }
 
     private void getGIFCount() {
         AsyncTaskGIF asyncTask = new AsyncTaskGIF();
-        asyncTask.execute( WHATSAPP_MEDIA_GIF);
+        asyncTask.execute(WHATSAPP_MEDIA_GIF);
     }
 
     private void getVoiceCount() {
         AsyncTaskVoice asyncTask = new AsyncTaskVoice();
-        asyncTask.execute( WHATSAPP_MEDIA_VOICE_NOTES);
+        asyncTask.execute(WHATSAPP_MEDIA_VOICE_NOTES);
     }
 
     private void getStickersCount() {
         AsyncTaskStickers asyncTask = new AsyncTaskStickers();
-        asyncTask.execute( WHATSAPP_MEDIA_STICKERS);
+        asyncTask.execute(WHATSAPP_MEDIA_STICKERS);
     }
 
     private void getVideosCount() {
         AsyncTaskVideos asyncTask = new AsyncTaskVideos();
-        asyncTask.execute( WHATSAPP_MEDIA_VIDEOS);
+        asyncTask.execute(WHATSAPP_MEDIA_VIDEOS);
     }
 
     private void getPhotosCount() {
 
         AsyncTaskPhotos asyncTask = new AsyncTaskPhotos();
-        asyncTask.execute( WHATSAPP_MEDIA_PHOTOS);
+        asyncTask.execute(WHATSAPP_MEDIA_PHOTOS);
     }
 
     public void open_Photos(View view) {
@@ -756,7 +749,7 @@ public class HomeActivity extends AppCompatActivity
             ClickEffectBouncer.animate(getApplicationContext(), view);
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
             in.putExtra("title", "PHOTOS");
-            in.putExtra("path",  WHATSAPP_MEDIA_PHOTOS);
+            in.putExtra("path", WHATSAPP_MEDIA_PHOTOS);
             startActivity(in);
         } else {
             new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp Photos not found", "Photos");
@@ -771,7 +764,7 @@ public class HomeActivity extends AppCompatActivity
                 Constants.MY_FILES_VIDEOS_ACTIVITY_LABEL,
                 Constants.MY_FILES_VIDEOS_ACTIVITY_LABEL);
 
-        if (new File( WHATSAPP_MEDIA_VIDEOS).exists()) {
+        if (new File(WHATSAPP_MEDIA_VIDEOS).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
             in.putExtra("title", "VIDEOS");
@@ -791,11 +784,11 @@ public class HomeActivity extends AppCompatActivity
                 Constants.MY_FILES_STICKERS_ACTIVITY_LABEL,
                 Constants.MY_FILES_STICKERS_ACTIVITY_LABEL);
 
-        if (new File( WHATSAPP_MEDIA_STICKERS).exists()) {
+        if (new File(WHATSAPP_MEDIA_STICKERS).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
             in.putExtra("title", "STICKERS");
-            in.putExtra("path",  WHATSAPP_MEDIA_STICKERS);
+            in.putExtra("path", WHATSAPP_MEDIA_STICKERS);
             startActivity(in);
         } else {
             new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp Stickers not found", "Stickers");
@@ -812,11 +805,11 @@ public class HomeActivity extends AppCompatActivity
                 Constants.MY_FILES_VOICENOTES_ACTIVITY_LABEL,
                 Constants.MY_FILES_VOICENOTES_ACTIVITY_LABEL);
 
-        if (new File( WHATSAPP_MEDIA_VOICE_NOTES).exists()) {
+        if (new File(WHATSAPP_MEDIA_VOICE_NOTES).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
             in.putExtra("title", "VOICE NOTES");
-            in.putExtra("path",  WHATSAPP_MEDIA_VOICE_NOTES);
+            in.putExtra("path", WHATSAPP_MEDIA_VOICE_NOTES);
             startActivity(in);
         } else {
             new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp VoiceNotes not found", "Voice Notes");
@@ -836,7 +829,7 @@ public class HomeActivity extends AppCompatActivity
             ClickEffectBouncer.animate(getApplicationContext(), view);
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
             in.putExtra("title", "GIF");
-            in.putExtra("path",  WHATSAPP_MEDIA_GIF);
+            in.putExtra("path", WHATSAPP_MEDIA_GIF);
             startActivity(in);
         } else {
             new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp GIF not found", "GIF");
@@ -852,11 +845,11 @@ public class HomeActivity extends AppCompatActivity
                 Constants.MY_FILES_AUDIO_ACTIVITY_LABEL,
                 Constants.MY_FILES_AUDIO_ACTIVITY_LABEL);
 
-        if (new File( WHATSAPP_MEDIA_AUDIO).exists()) {
+        if (new File(WHATSAPP_MEDIA_AUDIO).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
             in.putExtra("title", "AUDIO");
-            in.putExtra("path",  WHATSAPP_MEDIA_AUDIO);
+            in.putExtra("path", WHATSAPP_MEDIA_AUDIO);
             startActivity(in);
         } else {
             new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp Audio not found", "Audio");
@@ -872,12 +865,12 @@ public class HomeActivity extends AppCompatActivity
                 Constants.MY_FILES_DOCUMENTS_ACTIVITY_LABEL,
                 Constants.MY_FILES_DOCUMENTS_ACTIVITY_LABEL);
 
-        if (new File( WHATSAPP_MEDIA_DOCUMENTS).exists()) {
+        if (new File(WHATSAPP_MEDIA_DOCUMENTS).exists()) {
             ClickEffectBouncer.animate(getApplicationContext(), view);
 
             Intent in = new Intent(HomeActivity.this, ViewFiles_GridView.class);
             in.putExtra("title", "DOCUMENTS");
-            in.putExtra("path",  WHATSAPP_MEDIA_DOCUMENTS);
+            in.putExtra("path", WHATSAPP_MEDIA_DOCUMENTS);
             startActivity(in);
         } else {
             new AppNotice(this).noWhatsAppRelatedFiles("WhatsApp Documents not found", "Documents");
@@ -1013,7 +1006,6 @@ public class HomeActivity extends AppCompatActivity
 
     }
 
-    
 
     public void dummy(View view) {
 
@@ -1086,7 +1078,7 @@ public class HomeActivity extends AppCompatActivity
             if (!Sent_Photos_Calculated) {
                 System.out.println("Whatsapp Received Photos count: " + aLong);
                 AsyncTaskPhotos asyncTask = new AsyncTaskPhotos();
-                asyncTask.execute( WHATSAPP_MEDIA_PHOTOS + "/Sent");
+                asyncTask.execute(WHATSAPP_MEDIA_PHOTOS + "/Sent");
                 Sent_Photos_Calculated = true;
 
                 photos_count_TV.setVisibility(View.VISIBLE);
@@ -1095,7 +1087,7 @@ public class HomeActivity extends AppCompatActivity
                 try {
                     System.out.println("Whatsapp sent Photos count: " + aLong);
                     Long total = Long.valueOf(photos_count_TV.getText().toString()) + aLong;
-                    SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_photos_count");
+                    SharedPrefs.setLongPreference(HomeActivity.this, total, "wa_photos_count");
                     photos_count_TV.setText(String.valueOf(total));
                     Sent_Photos_Calculated = false;
                 } catch (NumberFormatException e) {
@@ -1126,14 +1118,14 @@ public class HomeActivity extends AppCompatActivity
             try {
                 if (!Sent_Videos_Calculated) {
                     AsyncTaskVideos asyncTask = new AsyncTaskVideos();
-                    asyncTask.execute( WHATSAPP_MEDIA_VIDEOS + "/Sent");
+                    asyncTask.execute(WHATSAPP_MEDIA_VIDEOS + "/Sent");
                     Sent_Videos_Calculated = true;
 
                     videos_count_TV.setVisibility(View.VISIBLE);
                     videos_count_TV.setText(String.valueOf(aLong));
                 } else {
                     Long total = Long.valueOf(videos_count_TV.getText().toString()) + aLong;
-                    SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_videos_count");
+                    SharedPrefs.setLongPreference(HomeActivity.this, total, "wa_videos_count");
                     videos_count_TV.setText(String.valueOf(total));
                     Sent_Videos_Calculated = false;
                 }
@@ -1161,7 +1153,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
-            SharedPrefs.setLongPreference(HomeActivity.this,aLong,"wa_stickers_count");
+            SharedPrefs.setLongPreference(HomeActivity.this, aLong, "wa_stickers_count");
             stickers_count_TV.setVisibility(View.VISIBLE);
             stickers_count_TV.setText(String.valueOf(aLong));
         }
@@ -1187,14 +1179,14 @@ public class HomeActivity extends AppCompatActivity
             try {
                 if (!Sent_GIF_Calculated) {
                     AsyncTaskGIF asyncTask = new AsyncTaskGIF();
-                    asyncTask.execute( WHATSAPP_MEDIA_GIF + "/Sent");
+                    asyncTask.execute(WHATSAPP_MEDIA_GIF + "/Sent");
                     Sent_GIF_Calculated = true;
 
                     gif_count_TV.setVisibility(View.VISIBLE);
                     gif_count_TV.setText(String.valueOf(aLong));
                 } else {
                     Long total = Long.valueOf(gif_count_TV.getText().toString()) + aLong;
-                    SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_gif_count");
+                    SharedPrefs.setLongPreference(HomeActivity.this, total, "wa_gif_count");
                     gif_count_TV.setText(String.valueOf(total));
                     Sent_GIF_Calculated = false;
                 }
@@ -1222,7 +1214,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
-            SharedPrefs.setLongPreference(HomeActivity.this,aLong,"wa_voice_count");
+            SharedPrefs.setLongPreference(HomeActivity.this, aLong, "wa_voice_count");
             voice_count_TV.setVisibility(View.VISIBLE);
             voice_count_TV.setText(String.valueOf(aLong));
         }
@@ -1247,14 +1239,14 @@ public class HomeActivity extends AppCompatActivity
             try {
                 if (!Sent_Documents_Calculated) {
                     AsyncTaskDocuments asyncTask = new AsyncTaskDocuments();
-                    asyncTask.execute( WHATSAPP_MEDIA_DOCUMENTS + "/Sent");
+                    asyncTask.execute(WHATSAPP_MEDIA_DOCUMENTS + "/Sent");
                     Sent_Documents_Calculated = true;
 
                     documents_count_TV.setVisibility(View.VISIBLE);
                     documents_count_TV.setText(String.valueOf(aLong));
                 } else {
                     Long total = Long.valueOf(documents_count_TV.getText().toString()) + aLong;
-                    SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_documents_count");
+                    SharedPrefs.setLongPreference(HomeActivity.this, total, "wa_documents_count");
                     documents_count_TV.setText(String.valueOf(total));
                     Sent_Documents_Calculated = false;
                 }
@@ -1283,14 +1275,14 @@ public class HomeActivity extends AppCompatActivity
             super.onPostExecute(aLong);
             if (!Sent_Audio_Calculated) {
                 AsyncTaskAudio asyncTask = new AsyncTaskAudio();
-                asyncTask.execute( WHATSAPP_MEDIA_AUDIO + "/Sent");
+                asyncTask.execute(WHATSAPP_MEDIA_AUDIO + "/Sent");
                 Sent_Audio_Calculated = true;
 
                 audio_count_TV.setVisibility(View.VISIBLE);
                 audio_count_TV.setText(String.valueOf(aLong));
             } else {
                 Long total = Long.valueOf(audio_count_TV.getText().toString()) + aLong;
-                SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_audio_count");
+                SharedPrefs.setLongPreference(HomeActivity.this, total, "wa_audio_count");
                 audio_count_TV.setText(String.valueOf(total));
                 Sent_Audio_Calculated = false;
             }
@@ -1331,69 +1323,69 @@ public class HomeActivity extends AppCompatActivity
             TOTAL_MEDIA_SIZE = convertToStringRepresentation(aLong);
             total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
             //Log.d("TOTAL_MEDIA_SIZE", "Size: " + size);
-            SharedPrefs.setLongPreference(HomeActivity.this,aLong,"total_media_size");
+            SharedPrefs.setLongPreference(HomeActivity.this, aLong, "total_media_size");
         }
     }
 
-    public void fetchAndSetMemoryManagerValuesFromCache(){
+    public void fetchAndSetMemoryManagerValuesFromCache() {
 
         new Handler(Looper.getMainLooper()).post(new Runnable() {
             @Override
             public void run() {
                 System.out.println("fetchAndSetMemoryManagerValuesFromCache:");
-                Long whatsappMediaSize=SharedPrefs.getLongPreference(HomeActivity.this,"total_media_size");
-                Long totalStorageSize=SharedPrefs.getLongPreference(HomeActivity.this,"total_storage_size");
-                System.out.println("whatsappMediaSize: "+whatsappMediaSize);
-                System.out.println("totalStorageSize: "+totalStorageSize);
-                if(whatsappMediaSize!=0 && totalStorageSize!=0){
+                Long whatsappMediaSize = SharedPrefs.getLongPreference(HomeActivity.this, "total_media_size");
+                Long totalStorageSize = SharedPrefs.getLongPreference(HomeActivity.this, "total_storage_size");
+                System.out.println("whatsappMediaSize: " + whatsappMediaSize);
+                System.out.println("totalStorageSize: " + totalStorageSize);
+                if (whatsappMediaSize != 0 && totalStorageSize != 0) {
                     int whatsappMediaSizeInt = (int) KBToMB(whatsappMediaSize);
-                    System.out.println("whatsappMediaSizeInt: "+whatsappMediaSizeInt);
+                    System.out.println("whatsappMediaSizeInt: " + whatsappMediaSizeInt);
                     memory_guage.setValue(whatsappMediaSizeInt);
                     total_Media_Size_TV.setText(convertToStringRepresentation(whatsappMediaSize));
                     TOTAL_MEDIA_SIZE = convertToStringRepresentation(whatsappMediaSize);
-                    System.out.println("TOTAL_MEDIA_SIZE: "+TOTAL_MEDIA_SIZE);
+                    System.out.println("TOTAL_MEDIA_SIZE: " + TOTAL_MEDIA_SIZE);
                     total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
 
                     memory_guage.setStartValue(0);
                     int totalStorageSizeInt = (int) KBToMB(totalStorageSize);
-                    System.out.println("totalStorageSizeInt: "+totalStorageSizeInt);
+                    System.out.println("totalStorageSizeInt: " + totalStorageSizeInt);
                     memory_guage.setEndValue(totalStorageSizeInt);
                     TOTAL_STORAGE_SIZE = convertToStringRepresentation(totalStorageSize);
-                    System.out.println("TOTAL_STORAGE_SIZE: "+TOTAL_STORAGE_SIZE);
+                    System.out.println("TOTAL_STORAGE_SIZE: " + TOTAL_STORAGE_SIZE);
                     total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
                 }
             }
         });
     }
 
-    public void fetchAndSetWhatsAppFilesCountFromCache(){
+    public void fetchAndSetWhatsAppFilesCountFromCache() {
 
         new Handler(Looper.getMainLooper()).post(new Runnable() {
             @Override
             public void run() {
                 System.out.println("fetchAndSetWhatsAppFilesCountFromCache: ");
-                Long wa_photos_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_photos_count");
-                Long wa_videos_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_videos_count");
-                Long wa_stickers_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_stickers_count");
-                Long wa_voice_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_voice_count");
-                Long wa_gif_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_gif_count");
-                Long wa_audio_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_audio_count");
-                Long wa_documents_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_documents_count");
-                System.out.println("wa_photos_count: "+wa_photos_count);
-                System.out.println("wa_videos_count: "+wa_videos_count);
-                System.out.println("wa_stickers_count: "+wa_stickers_count);
-                System.out.println("wa_voice_count: "+wa_voice_count);
-                System.out.println("wa_gif_count: "+wa_gif_count);
-                System.out.println("wa_audio_count: "+wa_audio_count);
-                System.out.println("wa_documents_count: "+wa_documents_count);
+                Long wa_photos_count = SharedPrefs.getLongPreference(HomeActivity.this, "wa_photos_count");
+                Long wa_videos_count = SharedPrefs.getLongPreference(HomeActivity.this, "wa_videos_count");
+                Long wa_stickers_count = SharedPrefs.getLongPreference(HomeActivity.this, "wa_stickers_count");
+                Long wa_voice_count = SharedPrefs.getLongPreference(HomeActivity.this, "wa_voice_count");
+                Long wa_gif_count = SharedPrefs.getLongPreference(HomeActivity.this, "wa_gif_count");
+                Long wa_audio_count = SharedPrefs.getLongPreference(HomeActivity.this, "wa_audio_count");
+                Long wa_documents_count = SharedPrefs.getLongPreference(HomeActivity.this, "wa_documents_count");
+                System.out.println("wa_photos_count: " + wa_photos_count);
+                System.out.println("wa_videos_count: " + wa_videos_count);
+                System.out.println("wa_stickers_count: " + wa_stickers_count);
+                System.out.println("wa_voice_count: " + wa_voice_count);
+                System.out.println("wa_gif_count: " + wa_gif_count);
+                System.out.println("wa_audio_count: " + wa_audio_count);
+                System.out.println("wa_documents_count: " + wa_documents_count);
 
-                photos_count_TV.setText(""+wa_photos_count);
-                videos_count_TV.setText(""+wa_videos_count);
-                stickers_count_TV.setText(""+wa_stickers_count);
-                voice_count_TV.setText(""+wa_voice_count);
-                gif_count_TV.setText(""+wa_gif_count);
-                documents_count_TV.setText(""+wa_documents_count);
-                audio_count_TV.setText(""+wa_audio_count);
+                photos_count_TV.setText("" + wa_photos_count);
+                videos_count_TV.setText("" + wa_videos_count);
+                stickers_count_TV.setText("" + wa_stickers_count);
+                voice_count_TV.setText("" + wa_voice_count);
+                gif_count_TV.setText("" + wa_gif_count);
+                documents_count_TV.setText("" + wa_documents_count);
+                audio_count_TV.setText("" + wa_audio_count);
 
             }
         });
@@ -1428,7 +1420,7 @@ public class HomeActivity extends AppCompatActivity
 
             TOTAL_STORAGE_SIZE = convertToStringRepresentation(aLong);
             total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
-            SharedPrefs.setLongPreference(HomeActivity.this,aLong,"total_storage_size");
+            SharedPrefs.setLongPreference(HomeActivity.this, aLong, "total_storage_size");
 
             // Log.d("TOTAL_STORAGE_SIZE", "Size: " + size);
         }
@@ -1614,12 +1606,12 @@ public class HomeActivity extends AppCompatActivity
     public static long getFolderSize(File dir) {
         long size = 0;
 
-        File[] directoryFiles=dir.listFiles();
-        if (directoryFiles!=null && dir.exists()) {
+        File[] directoryFiles = dir.listFiles();
+        if (directoryFiles != null && dir.exists()) {
 //            System.out.println("Dir Check :"+dir.getAbsolutePath());
 //            System.out.println("Dir Check files :"+dir.listFiles());
             for (File file : directoryFiles) {
-               // System.out.println("File List :"+file.length());
+                // System.out.println("File List :"+file.length());
                 if (file.isFile()) {
                     // System.out.println(file.getName() + " " + file.length());
                     size += file.length();
@@ -1681,7 +1673,7 @@ public class HomeActivity extends AppCompatActivity
     private void getRecentStoriesCount() {
 
         File[] files = null;
-        File parentDir = new File( WHATSAPP_STATUSES_LOCATION);
+        File parentDir = new File(WHATSAPP_STATUSES_LOCATION);
 
 //        if (!parentDir.exists())
 //            parentDir.mkdirs();
@@ -1871,8 +1863,7 @@ public class HomeActivity extends AppCompatActivity
         ClickEffectBouncer.animate(getApplicationContext(), v);
 
 
-
-        if (new File( WHATSAPP_STATUSES_LOCATION).exists()) {
+        if (new File(WHATSAPP_STATUSES_LOCATION).exists()) {
             QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_WHATSAPP_STATUS_Activity);
             pressedButtonId = 1;
             if (showIntertitialAd()) {
@@ -1931,7 +1922,7 @@ public class HomeActivity extends AppCompatActivity
             final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
             if (!FileUtils.isExternalStoragePermissionGiven()) {
-                Intent intent =new Intent(HomeActivity.this,Get_Permission.class);
+                Intent intent = new Intent(HomeActivity.this, Get_Permission.class);
                 startActivity(intent);
 
             } else {
@@ -2142,12 +2133,10 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-
     private class RecordCrashReportInServer extends AsyncTask<String, String, Response> {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-
 
 
         }
@@ -2156,24 +2145,24 @@ public class HomeActivity extends AppCompatActivity
         protected Response doInBackground(String... paths) {
 
 
-            if(new InternetConnectivityHelper(App.getAppContext()).isOnline()){
+            if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
 
-                String usageData=SharedPrefs.getAllSharePreferences(App.getAppContext()).toString();
-                String crashData=paths[0];
-                String body=usageData+"\\n"+crashData;
-                String requestPayload="{\"body\":\""+body+"\"}";
+                String usageData = SharedPrefs.getAllSharePreferences(App.getAppContext()).toString();
+                String crashData = paths[0];
+                String body = usageData + "\\n" + crashData;
+                String requestPayload = "{\"body\":\"" + body + "\"}";
 
-                System.out.println("PUT REQUEST: "+requestPayload);
+                System.out.println("PUT REQUEST: " + requestPayload);
                 try {
-                  Response response= new HttpEngine().executePutRequest(Constants.get_CrashReportRecord_Url_API_PUT(), requestPayload);
+                    Response response = new HttpEngine().executePutRequest(Constants.get_CrashReportRecord_Url_API_PUT(), requestPayload);
 
-                    if(response.isSuccessful()) {
+                    if (response.isSuccessful()) {
                         try {
                             System.out.println("API RECORD RESPONSE: " + response.body().string());
                         } catch (IOException e) {
                             e.printStackTrace();
                         }
-                    }else{
+                    } else {
                         System.out.println("API RECORD FAILED: " + response.body().string());
                     }
                 } catch (IOException e) {
@@ -2194,5 +2183,72 @@ public class HomeActivity extends AppCompatActivity
 
         }
     }
+
+    private class UpdateFCM extends AsyncTask<String, String, Response> {
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+        }
+
+        @Override
+        protected Response doInBackground(String... paths) {
+
+
+            FirebaseMessaging.getInstance().getToken()
+                    .addOnCompleteListener(new OnCompleteListener<String>() {
+                        @Override
+                        public void onComplete(@NonNull Task<String> task) {
+                            if (!task.isSuccessful()) {
+                                Log.w("FAIL", "Fetching FCM registration token failed", task.getException());
+
+                            }
+                            else{
+
+
+                                String fcmToken  = task.getResult();
+
+                                System.out.println("fcmToken: "+ fcmToken);
+
+                            }
+
+                        }
+                    });
+
+
+
+//            String requestPayload="{\n" +
+//                    "  \"pushNotificationId\": \""+ SharedPrefs.getStringPreference(MySubscribedStickerPacks.this,"fcm_token")  +"\" ,\n" +
+//                    "  \"email\": \""+email+"\"\n" +
+//                    "}";
+//
+//            System.out.println("PUT REQUEST: "+requestPayload);
+//            Response response=null;
+//            try {
+//                response=new HttpEngine().executePutRequest(RoutePath.getApiPathForUpdatingFcmToken_PUT() , requestPayload);
+//            } catch (IOException e) {
+//                e.printStackTrace();
+//                return null;
+//            }
+            return null;
+
+
+        }
+
+        @Override
+        protected void onPostExecute(Response response) {
+            super.onPostExecute(response);
+
+//            if(response!=null && response.isSuccessful()) {
+//                try {
+//                    System.out.println("FCM PUT RESPONSE: " + response.body().string());
+//                } catch (IOException e) {
+//                    e.printStackTrace();
+//                }
+//            }
+
+        }
+    }
+
 
 }

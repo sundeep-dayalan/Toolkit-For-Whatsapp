@@ -233,7 +233,6 @@
             android:textColor="#000"/>
 
         <RelativeLayout
-            android:id="@+id/buttonLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
@@ -298,7 +297,6 @@
         </RelativeLayout>
 
         <RelativeLayout
-            android:id="@+id/status_layout"
             android:visibility="visible"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

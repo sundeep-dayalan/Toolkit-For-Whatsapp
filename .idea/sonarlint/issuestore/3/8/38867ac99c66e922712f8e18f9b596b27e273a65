@@ -1,103 +1,129 @@
 
-W	java:S125À"<This block of commented-out lines of code should be removed.(ÃßıÜÿÿÿÿÿ
-Q
-java:S1161ä":Add the "@Override" annotation above this method signature(¾ÒÜ”
-?
-java:S1604ù"(Make this anonymous inner class a lambda(¥£êì
-t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¬Ã¨ğúÿÿÿÿ
 J
-java:S1874ˆ"3Remove this use of "insertImage"; it is deprecated.(à‰ÅÓ
+java:S1874•"3Remove this use of "insertImage"; it is deprecated.(à‰ÅÓ
+?
+java:S1604”"(Make this anonymous inner class a lambda(û¶Ë›
+j
+java:S1450B"TRemove the "share" field and declare it as a local variable in the relevant methods.(ºƒ¨
 F
 java:S5411ÿ"*Use the primitive boolean expression here.( ÔúÌøÿÿÿÿ
-D
-java:S1604¦"(Make this anonymous inner class a lambda(Ä½·ñıÿÿÿÿ
-=
-java:S1075±"&Remove this hard-coded path-delimiter.(§ À
-e
-java:S4042û"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(‡÷À
-P
-java:S1874Õ"4Remove this use of "SimpleTarget"; it is deprecated.(ƒòªæüÿÿÿÿ
 B
 java:S1168„"+Return an empty collection instead of null.(¥¹ï
-V	java:S899´";Do something with the "boolean" value returned by "delete".(²Œ­ûÿÿÿÿ
-m	java:S116C"XRename this field "progress_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ã±†Ÿ
-F
-java:S5411¹"*Use the primitive boolean expression here.( ÔúÌøÿÿÿÿ
-h	java:S101Ë"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ğéª¤ûÿÿÿÿ
-i
-java:S3776·"RRefactor this method to reduce its Cognitive Complexity from 18 to the 15 allowed.(¤‡í¢
-?	java:S108Ş")Either remove or fill this block of code.(å˜’Š
-7
-java:S3878ë"Remove this array creation.(–­úùÿÿÿÿ
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(¬Ã¨ğúÿÿÿÿ
 ?	java:S108")Either remove or fill this block of code.(Æ·Ëô
-R	java:S125å"<This block of commented-out lines of code should be removed.(’µèã
-H
-java:S1153±"1Directly append the argument of String.valueOf().(§ À
-
-java:S1186•"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ô¸™ûÿÿÿÿ
-2
-java:S3878 "Remove this array creation.(õ¡ã×
-_
-java:S2259ç"I"NullPointerException" will be thrown when invoking method "saveImage()".(’î²>
-i
-java:S1450U"SRemove the "view" field and declare it as a local variable in the relevant methods.(ØÊ»¶
-P
-java:S1161i":Add the "@Override" annotation above this method signature(Ê™ÒŒ
-e
-java:S2095ò"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(•¿–
-d
-java:S1192"MDefine a constant instead of duplicating this literal "Share via..." 4 times.(‡ÙÉü
 =
 java:S1659C"'Declare "downloads" on a separate line.(Ã±†Ÿ
+F
+java:S5411¹"*Use the primitive boolean expression here.( ÔúÌøÿÿÿÿ
+Q
+java:S1161ä":Add the "@Override" annotation above this method signature(¾ÒÜ”
+9
+java:S1659B"#Declare "share" on a separate line.(ºƒ¨
+‰
+java:S1128$"gRemove this unused import 'com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Insta_Downloader'.(à ˜·şÿÿÿÿ8Ÿ£•®î.
+]
+java:S1192Î"FDefine a constant instead of duplicating this literal "title" 3 times.(ËÉŞÕ
+Q	java:S899û";Do something with the "boolean" value returned by "delete".(‡÷À
+R	java:S125Î"<This block of commented-out lines of code should be removed.(êÂÛ½
+H
+java:S1153±"1Directly append the argument of String.valueOf().(§ À
+i
+java:S3776·"RRefactor this method to reduce its Cognitive Complexity from 18 to the 15 allowed.(¤‡í¢
+B
+java:S1168á"+Return an empty collection instead of null.(¥¹ï
+e
+java:S4042û"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(‡÷À
+m	java:S116C"XRename this field "progress_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ã±†Ÿ
+Q
+java:S1161Ó":Add the "@Override" annotation above this method signature(ËĞƒ
+D
+java:S1604¦"(Make this anonymous inner class a lambda(Ä½·ñıÿÿÿÿ
+i
+java:S1450U"SRemove the "view" field and declare it as a local variable in the relevant methods.(ØÊ»¶
+2
+java:S3878 "Remove this array creation.(õ¡ã×
+R	java:S125å"<This block of commented-out lines of code should be removed.(’µèã
+?	java:S108Ş")Either remove or fill this block of code.(å˜’Š
+A
+java:S1659C"+Declare "progress_text" on a separate line.(Ã±†Ÿ
+P
+java:S1161i":Add the "@Override" annotation above this method signature(Ê™ÒŒ
+j
+java:S2095·"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(îÂÆÓÿÿÿÿÿ
+?
+java:S1604ù"(Make this anonymous inner class a lambda(¥£êì
+W	java:S125À"<This block of commented-out lines of code should be removed.(ÃßıÜÿÿÿÿÿ
+j
+java:S4042´"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(²Œ­ûÿÿÿÿ
+
+java:S1186•"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ô¸™ûÿÿÿÿ
+t
+java:S1450Q"YRemove the "cachedFile" field and declare it as a local variable in the relevant methods.(–ãˆÑúÿÿÿÿ
 `
 java:S1874i"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(Ê™ÒŒ
 D
 java:S1604Õ"(Make this anonymous inner class a lambda(èë¦Œşÿÿÿÿ
-j
-java:S4042´"NUse "java.nio.file.Files#delete" here for better messages on error conditions.(²Œ­ûÿÿÿÿ
-Q
-java:S1161Ñ":Add the "@Override" annotation above this method signature(ËĞƒ
-P
-java:S1874j":Remove this use of "setUserVisibleHint"; it is deprecated.(Ö‚Û
-]
-java:S1192Î"FDefine a constant instead of duplicating this literal "title" 3 times.(ËÉŞÕ
-a
-java:S1192Œ"JDefine a constant instead of duplicating this literal "image/png" 3 times.(ƒµÙì
-B
-java:S1168á"+Return an empty collection instead of null.(¥¹ï
-A
-java:S1659C"+Declare "progress_text" on a separate line.(Ã±†Ÿ
-Q	java:S899û";Do something with the "boolean" value returned by "delete".(‡÷À
-Q
-java:S1161Ó":Add the "@Override" annotation above this method signature(ËĞƒ
-‰
-java:S1128$"gRemove this unused import 'com.cradoapps.toolkit_for_whatsapp.Addons.InstaDownloader.Insta_Downloader'.(à ˜·şÿÿÿÿ8Ÿ£•®î.
-T
-java:S3878ù"8Remove this array creation and simply pass the elements.(…ˆó¤øÿÿÿÿ
-J
-java:S1874•"3Remove this use of "insertImage"; it is deprecated.(à‰ÅÓ
-W	java:S899é"BDo something with the "boolean" value returned by "createNewFile".(´Î×e
-Q	java:S125v"<This block of commented-out lines of code should be removed.(÷¡Şó
-?
-java:S1604”"(Make this anonymous inner class a lambda(û¶Ë›
-Q
-java:S1161":Add the "@Override" annotation above this method signature(¾ÒÜ”
-9
-java:S1659B"#Declare "share" on a separate line.(ºƒ¨
-t
-java:S1450Q"YRemove the "cachedFile" field and declare it as a local variable in the relevant methods.(–ãˆÑúÿÿÿÿ
 F
 java:S5411º"*Use the primitive boolean expression here.(™”şÿÿÿÿ
-i
-java:S3776"RRefactor this method to reduce its Cognitive Complexity from 55 to the 15 allowed.(«ÃÀ÷
-j
-java:S2095·"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(îÂÆÓÿÿÿÿÿ
+e
+java:S2095ò"NUse try-with-resources or close this "FileOutputStream" in a "finally" clause.(•¿–
 
 java:S1186†"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ô¸™ûÿÿÿÿ
+R	java:S125¯"<This block of commented-out lines of code should be removed.(¤ĞÏä
 ?	java:S108ß")Either remove or fill this block of code.(”ı¾
+P
+java:S1874Õ"4Remove this use of "SimpleTarget"; it is deprecated.(ƒòªæüÿÿÿÿ
+W	java:S899é"BDo something with the "boolean" value returned by "createNewFile".(´Î×e
+T
+java:S3878ù"8Remove this array creation and simply pass the elements.(…ˆó¤øÿÿÿÿ
+Q
+java:S1161":Add the "@Override" annotation above this method signature(¾ÒÜ”
+Q
+java:S1161Ñ":Add the "@Override" annotation above this method signature(ËĞƒ
+d
+java:S1192"MDefine a constant instead of duplicating this literal "Share via..." 4 times.(‡ÙÉü
+_
+java:S2259ç"I"NullPointerException" will be thrown when invoking method "saveImage()".(’î²>
+i
+java:S3776"RRefactor this method to reduce its Cognitive Complexity from 55 to the 15 allowed.(«ÃÀ÷
+=
+java:S1075±"&Remove this hard-coded path-delimiter.(§ À
+Q	java:S125v"<This block of commented-out lines of code should be removed.(÷¡Şó
+a
+java:S1192Œ"JDefine a constant instead of duplicating this literal "image/png" 3 times.(ƒµÙì
 D
 java:S1604…"(Make this anonymous inner class a lambda(ò¿èìÿÿÿÿÿ
-R	java:S125Î"<This block of commented-out lines of code should be removed.(êÂÛ½
-j
-java:S1450B"TRemove the "share" field and declare it as a local variable in the relevant methods.(ºƒ¨
-R	java:S125¯"<This block of commented-out lines of code should be removed.(¤ĞÏä
+h	java:S101Ë"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(ğéª¤ûÿÿÿÿ
+P
+java:S1874j":Remove this use of "setUserVisibleHint"; it is deprecated.(Ö‚Û
+J
+java:S1874ˆ"3Remove this use of "insertImage"; it is deprecated.(à‰ÅÓ
+7
+java:S3878ë"Remove this array creation.(–­úùÿÿÿÿ
+V	java:S899´";Do something with the "boolean" value returned by "delete".(²Œ­ûÿÿÿÿ
+R
+java:S1874ë"/Remove this use of "execute"; it is deprecated.(–­úùÿÿÿÿ8ÃÆ–ì’/
+M
+java:S1874 "/Remove this use of "execute"; it is deprecated.(õ¡ã×8ÃÆ–ì’/
+T
+java:S1874Ë"1Remove this use of "AsyncTask"; it is deprecated.(ğéª¤ûÿÿÿÿ8ÃÆ–ì’/
+h
+java:S1874Ó"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ÃÆ–ì’/
+Q
+java:S1874Ô"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ÃÆ–ì’/
+Z
+java:S1874ù"7Remove this use of "publishProgress"; it is deprecated.(…ˆó¤øÿÿÿÿ8ÃÆ–ì’/
+m
+java:S1874ˆ"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(şîºíúÿÿÿÿ8ÃÆ–ì’/
+V
+java:S1874‰"8Remove this use of "onProgressUpdate"; it is deprecated.(ü…×ò8ÃÆ–ì’/
+h
+java:S1874"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(¾ÒÜ”8ÃÆ–ì’/
+T
+java:S1874Ê"1Remove this use of "AsyncTask"; it is deprecated.(¾¢Óÿÿÿÿÿ8ÃÆ–ì’/
+h
+java:S1874Ñ"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ8ÃÆ–ì’/
+Q
+java:S1874Ô"4Remove this use of "onPreExecute"; it is deprecated.(”•P8ÃÆ–ì’/
+h
+java:S1874ä"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(¾ÒÜ”8ÃÆ–ì’/
