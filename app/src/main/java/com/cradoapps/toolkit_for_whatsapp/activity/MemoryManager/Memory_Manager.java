@@ -24,6 +24,7 @@ import com.cradoapps.toolkit_for_whatsapp.Utils.AppNotice;
 import com.cradoapps.toolkit_for_whatsapp.Utils.BrowserHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.ClickEffectBouncer;
 import com.cradoapps.toolkit_for_whatsapp.Utils.Constants;
+import com.cradoapps.toolkit_for_whatsapp.Utils.FileUtils;
 import com.cradoapps.toolkit_for_whatsapp.Utils.PermissionHelper;
 import com.cradoapps.toolkit_for_whatsapp.Utils.SnackBar_Shower;
 import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
@@ -57,7 +58,7 @@ public class Memory_Manager extends AppCompatActivity {
 
 //    public static String WHATSAPP_MEDIA="/"+ROOT_FOLDER;
 
-    public String STORAGE_PATH = Environment.getExternalStorageDirectory().toString();
+    public String STORAGE_PATH = Constants.get_WHATSAPP_CACHE_DIRECTORY_ROOT();
 
     public String WHATSAPP_MEDIA = STORAGE_PATH + "/" + ROOT_FOLDER + "/Media";
     public String WHATSAPP_MEDIA_PHOTOS = STORAGE_PATH + "/" + ROOT_FOLDER + "/Media/WhatsApp Images";
@@ -130,7 +131,7 @@ public class Memory_Manager extends AppCompatActivity {
         layout_Initialization();  //create references and initializes all layout variables
 
 
-        if (new PermissionHelper(Memory_Manager.this).hasStorageReadWritePermission()) {
+        if (FileUtils.isExternalStoragePermissionGiven()) {
 
             try {
                 getTotalPhoneMemory();  //Async Method

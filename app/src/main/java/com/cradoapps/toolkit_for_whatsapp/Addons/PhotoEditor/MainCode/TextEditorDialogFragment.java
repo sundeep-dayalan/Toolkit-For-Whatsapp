@@ -112,6 +112,8 @@ public class TextEditorDialogFragment extends DialogFragment {
         exo = view.findViewById(R.id.exo);
         euphoria = view.findViewById(R.id.euphoria);
 
+        mAddTextEditText.requestFocus();
+
 
         //Setup the color picker for text color
         RecyclerView addTextColorPickerRecyclerView = view.findViewById(R.id.add_text_color_picker_recycler_view);

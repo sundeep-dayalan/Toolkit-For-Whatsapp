@@ -43,6 +43,16 @@ public class Crop_Adjust_BOTTOM_FRAGMENT extends BottomSheetDialogFragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        System.out.println("On resume called123");
+        adjust.setClickable(true);
+        adjust.setEnabled(true);
+        redo.setClickable(true);
+        btn_continue.setClickable(true);
+    }
+
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 

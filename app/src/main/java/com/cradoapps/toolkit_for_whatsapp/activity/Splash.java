@@ -91,8 +91,7 @@ public class Splash extends AppCompatActivity {
                     if (Build.VERSION.SDK_INT >= 23) {
                         final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
-                        if (ContextCompat.checkSelfPermission(Splash.this,
-                                Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                        if (!FileUtils.isExternalStoragePermissionGiven()) {
 
                             Boolean isAppIntroductionDisplayed= SharedPrefs.
                                     getBooleanPreference(getApplicationContext(),"isAppIntroductionDisplayed");

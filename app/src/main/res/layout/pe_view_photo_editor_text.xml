@@ -31,7 +31,7 @@
             android:text="Crado"
             android:textColor="#FF000000"
             tools:textColor="@android:color/black"
-            android:textSize="25sp"
+            android:textSize="55sp"
             app:outlineWidth="0"
 
 
@@ -43,8 +43,8 @@
         android:id="@+id/imgPhotoEditorClose"
         android:layout_marginEnd="4dp"
         android:layout_marginTop="4dp"
-        android:layout_width="10dp"
-        android:layout_height="10dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
         android:layout_gravity="top|end"
         android:elevation="1dp"
         android:src="@drawable/ic_remove" />

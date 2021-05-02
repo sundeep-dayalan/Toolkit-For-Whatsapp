@@ -1,8 +1,20 @@
 package com.cradoapps.toolkit_for_whatsapp.Utils;
 
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.Settings;
+import android.view.View;
+
 import com.cradoapps.toolkit_for_whatsapp.activity.CrashReport;
 
 import java.io.File;
+
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 public class FileUtils {
 
@@ -38,6 +50,29 @@ public class FileUtils {
         createOrCheck_fileAvailability(Constants.VIDEOTRIMMER_TEMP_FILES_DIRECTORY_PATH, true);
 
 
+    }
+
+    public static boolean isExternalStoragePermissionGiven(){
+        boolean permissionGranted=false;
+        if (Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT!=30) {
+            if (ContextCompat.checkSelfPermission(App.getAppContext(),
+                    Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                permissionGranted = false;
+
+            }else{
+                permissionGranted=true;
+            }
+
+        }else if(Build.VERSION.SDK_INT==30   ){
+            if(!Environment.isExternalStorageManager()){
+                permissionGranted=false;
+            }else{
+                permissionGranted=true;
+            }
+        }
+
+        return permissionGranted;
     }
 
     public void createOrCheck_fileAvailability(String path, Boolean isDirectory) {

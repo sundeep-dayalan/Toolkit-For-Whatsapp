@@ -57,6 +57,12 @@ public class FreeHandCropAdjust extends AppCompatActivity {
     TextView btn_continue;
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        continue_section.setClickable(true);
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.crp_activity_free_hand_crop_adjust);

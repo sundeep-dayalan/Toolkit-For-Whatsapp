@@ -1028,7 +1028,7 @@ public class Broadcast_Viewer extends AppCompatActivity {
             try {
                 JSONArray shareArray_JsonArr = new JSONArray();
                 shareArray_JsonArr.put(temp_localFilePaths.get(currentPage));
-
+                System.out.println("File PATH BUG:"+temp_localFilePaths);
                 Intent settingsIntent = new Intent(getApplicationContext(), BroadcasterSettings.class);
                 Bundle args = new Bundle();
                 args.putSerializable("UrlArray", shareArray_JsonArr.toString());

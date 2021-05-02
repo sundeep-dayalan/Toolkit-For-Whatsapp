@@ -85,6 +85,7 @@ import java.io.File;
 import java.io.FilenameFilter;
 import java.io.IOException;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 
 import okhttp3.Response;
 import pl.pawelkleczkowski.customgauge.CustomGauge;
@@ -1528,9 +1529,12 @@ public class HomeActivity extends AppCompatActivity
     public static long getFolderSize(File dir) {
         long size = 0;
 
-
-        if (dir.exists()) {
-            for (File file : dir.listFiles()) {
+        File[] directoryFiles=dir.listFiles();
+        if (directoryFiles!=null && dir.exists()) {
+//            System.out.println("Dir Check :"+dir.getAbsolutePath());
+//            System.out.println("Dir Check files :"+dir.listFiles());
+            for (File file : directoryFiles) {
+                System.out.println("File List :"+file.length());
                 if (file.isFile()) {
                     // System.out.println(file.getName() + " " + file.length());
                     size += file.length();
@@ -1841,9 +1845,10 @@ public class HomeActivity extends AppCompatActivity
         if (Build.VERSION.SDK_INT >= 23) {
             final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
 
-            if (ContextCompat.checkSelfPermission(this,
-                    Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this, permissions, 123);
+            if (!FileUtils.isExternalStoragePermissionGiven()) {
+                Intent intent =new Intent(HomeActivity.this,Get_Permission.class);
+                startActivity(intent);
+
             } else {
 
                 if (pressedButtonId == 1) {

@@ -21,6 +21,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.cradoapps.toolkit_for_whatsapp.Listeners.CrashReportListener;
+import com.cradoapps.toolkit_for_whatsapp.Utils.FileUtils;
 import com.cradoapps.whatsapp_toolkit.R;
 
 public class Get_Permission extends AppCompatActivity {
@@ -52,6 +53,12 @@ public class Get_Permission extends AppCompatActivity {
 
         autoStart_desc=findViewById(R.id.autoStart_desc);
         floating_desc=findViewById(R.id.floating_desc);
+
+        if(FileUtils.isExternalStoragePermissionGiven()){
+            next.setVisibility(View.VISIBLE);
+            deny.setVisibility(View.GONE);
+            storage_permission.setVisibility(View.GONE);
+        }
     }
 
     public void allow(View view) {

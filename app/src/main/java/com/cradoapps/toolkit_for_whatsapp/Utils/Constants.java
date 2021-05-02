@@ -4,6 +4,8 @@ import android.os.Environment;
 
 import com.cradoapps.whatsapp_toolkit.BuildConfig;
 
+import java.io.File;
+
 public class Constants {
 
     public final static String SHARED_PREF_NAME = "crado";
@@ -12,7 +14,7 @@ public class Constants {
     public final static String COMPANY_INSTAGRAM_USERNAME = "cradoapps";
     public final static String COMPANY_TWITTER_USERNAME = "Cradoapps";
     //public static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
-   // public final static String COMPANY_ROOT_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/";
+    // public final static String COMPANY_ROOT_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/";
     public final static String COMPANY_TEMP_DIRECTORY_FOLDER_NAME = ".temp/";
     //public final static String COMPANY_TEMP_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
     public final static String ROOT_DIRECTORY_NAME = "Toolkit for Whatsapp/";
@@ -145,21 +147,19 @@ public class Constants {
     public static String INTERSITIAL_AD_MISSED = "Interstitial ad - Missed";
 
 
-
-
     //website links
     public static String CRADO_WEBSITE_URL = "https://www.cradoapps.com";
     public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_URL = "https://www.cradoapps.com/toolkit-for-whatsapp";
-    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=broadcaster";
-    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_INSTADOWNLOADER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=insta_downloader";
-    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=photo_editor";
-    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=dp_editor";
-    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=memory_manager";
-    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=video_trimmer";
-    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL+"?tool=sticker_maker";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_BROADCASTER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL + "?tool=broadcaster";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_INSTADOWNLOADER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL + "?tool=insta_downloader";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_PHOTOEDITOR = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL + "?tool=photo_editor";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_DP_EDITOR = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL + "?tool=dp_editor";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_MEMORY_MANAGER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL + "?tool=memory_manager";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_VIDEOTRIMMER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL + "?tool=video_trimmer";
+    public static String CRADO_WHATSAPPTOOLKIT_WEBSITE_STICKER_MAKER = CRADO_WHATSAPPTOOLKIT_WEBSITE_URL + "?tool=sticker_maker";
     public static String CRADO_WHATSAPPTOOLKIT_FAQ_URL = "https://www.cradoapps.com/toolkit-for-whatsapp-faq";
     public static String CRADO_PRIVACY_POLICY_URL = "https://www.cradoapps.com/privacy-policy";
-    public static String PLAYSTORE_LINK_PREFIX ="https://play.google.com/store/apps/details?id=";
+    public static String PLAYSTORE_LINK_PREFIX = "https://play.google.com/store/apps/details?id=";
     public static String CRADO_WHATSAPPTOOLKIT_EMAIL_ADDRESS = "noreply.cradoapps@gmail.com";
 
     //video links
@@ -178,170 +178,165 @@ public class Constants {
             "<p style=\"font-size:2px\">This is a paragraph.</p>";
 
     //Quick access
-    public static String QUICKACCESS_SHARED_PREF_BOOLEAN_KEY="isQuickAccessSectionCollapsed";
+    public static String QUICKACCESS_SHARED_PREF_BOOLEAN_KEY = "isQuickAccessSectionCollapsed";
 
-    public  final static String QUICKACCESS_WHATSAPP_STATUS_Activity = WHATSAPP_STATUS_ACTIVITY_LABEL;
-    public final static String QUICKACCESS_MY_FILES_Activity =MY_FILES_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_WHATSAPP_STATUS_Activity = WHATSAPP_STATUS_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_MY_FILES_Activity = MY_FILES_ACTIVITY_LABEL;
     public final static String QUICKACCESS_BROADCASTER_Activity = BROADCASTER_ACTIVITY_LABEL;
-    public final static String QUICKACCESS_INSTA_DOWNLOADER_Activity =INSTA_DOWNLOADER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_INSTA_DOWNLOADER_Activity = INSTA_DOWNLOADER_ACTIVITY_LABEL;
     public final static String QUICKACCESS_DP_EDITOR_Activity = DP_EDITOR_ACTIVITY_LABEL;
-    public final static String QUICKACCESS_VIDEO_TRIMMER_Activity =VIDEO_TRIMMER_ACTIVITY_LABEL;
-    public final static String QUICKACCESS_PHOTO_EDITOR_Activity =PHOTO_EDITOR_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_VIDEO_TRIMMER_Activity = VIDEO_TRIMMER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_PHOTO_EDITOR_Activity = PHOTO_EDITOR_ACTIVITY_LABEL;
     public final static String QUICKACCESS_STICKER_MAKER_Activity = STICKER_MAKER_ACTIVITY_LABEL;
-    public final static String QUICKACCESS_MEMORY_MANAGER_Activity =MEMORY_MANAGER_ACTIVITY_LABEL;
+    public final static String QUICKACCESS_MEMORY_MANAGER_Activity = MEMORY_MANAGER_ACTIVITY_LABEL;
 
 
-    public static boolean isInstantDownload=false;
+    public static boolean isInstantDownload = false;
 
 
     //new API for crash report
-    public static String apiBaseUrl="https://toolkit-for-whatsapp-crash-rec.herokuapp.com/";
-    public static String get_CrashReportRecord_Url_API_PUT(){
-        System.out.println("CrashReportRecord_Url_API_PUT: "+apiBaseUrl+"api/crashreport/record");
-        return apiBaseUrl+"api/crashreport/record";
+    public static String apiBaseUrl = "https://toolkit-for-whatsapp-crash-rec.herokuapp.com/";
+
+    public static String get_CrashReportRecord_Url_API_PUT() {
+        System.out.println("CrashReportRecord_Url_API_PUT: " + apiBaseUrl + "api/crashreport/record");
+        return apiBaseUrl + "api/crashreport/record";
     }
     //new Support for Android 11 24-04-2021
 
 
-    public static int getSdkVersion(){
+    public static int getSdkVersion() {
         return android.os.Build.VERSION.SDK_INT;
     }
 
-    public static String get_STORAGE_DIRECTORY(){
+    public static String get_STORAGE_DIRECTORY() {
 
-        String STORAGE_DIRECTORY="";
-        if(getSdkVersion()==30){
+        String STORAGE_DIRECTORY = "";
+        if (getSdkVersion() == 30) {
 
-            if (App.getAppContext()!=null) {
-                STORAGE_DIRECTORY=App.getAppContext().getExternalFilesDir(COMPANY_NAME).getAbsolutePath()+"/";
+            if (App.getAppContext() != null) {
+                STORAGE_DIRECTORY = App.getAppContext().getExternalFilesDir(COMPANY_NAME).getAbsolutePath() + "/";
+            } else {
+                STORAGE_DIRECTORY = "/storage/emulated/0/Android/Media/" + BuildConfig.APPLICATION_ID + "/files/";
+
             }
-            else{
-                STORAGE_DIRECTORY="/storage/emulated/0/Android/Media/"+ BuildConfig.APPLICATION_ID+"/files/";
-
-            }
-        }
-        else{
+        } else {
             STORAGE_DIRECTORY = Environment.getExternalStorageDirectory().toString()
                     + "/Android/Media/" +
-                    BuildConfig.APPLICATION_ID+"/";
+                    BuildConfig.APPLICATION_ID + "/";
         }
 
-        System.out.println("STORAGE_DIRECTORY: "+STORAGE_DIRECTORY);
+        System.out.println("STORAGE_DIRECTORY: " + STORAGE_DIRECTORY);
 
         return STORAGE_DIRECTORY;
     }
 
-    public static String get_EXTERNAL_STORAGE_DIRECTORY(){
+    public static String get_EXTERNAL_STORAGE_DIRECTORY() {
 
-        String EXTERNAL_STORAGE_DIRECTORY="";
-        if(getSdkVersion()==30){
+        String EXTERNAL_STORAGE_DIRECTORY = "";
+        if (getSdkVersion() == 30) {
 
-            if (App.getAppContext()!=null) {
-                EXTERNAL_STORAGE_DIRECTORY=App.getAppContext().getExternalFilesDir(COMPANY_NAME).getAbsolutePath()+"/";
+            if (App.getAppContext() != null) {
+                EXTERNAL_STORAGE_DIRECTORY = App.getAppContext().getExternalFilesDir(COMPANY_NAME).getAbsolutePath() + "/";
+            } else {
+                EXTERNAL_STORAGE_DIRECTORY = "/storage/emulated/0/Android/Media/" + BuildConfig.APPLICATION_ID + "/files/";
+
             }
-            else{
-                EXTERNAL_STORAGE_DIRECTORY="/storage/emulated/0/Android/Media/"+ BuildConfig.APPLICATION_ID+"/files/";
-
-            }
-        }
-        else{
+        } else {
             EXTERNAL_STORAGE_DIRECTORY = Environment.getExternalStorageDirectory().toString();
         }
 
-        System.out.println("EXTERNAL_STORAGE_DIRECTORY: "+EXTERNAL_STORAGE_DIRECTORY);
+        System.out.println("EXTERNAL_STORAGE_DIRECTORY: " + EXTERNAL_STORAGE_DIRECTORY);
 
         return EXTERNAL_STORAGE_DIRECTORY;
     }
 
-    public static String get_COMPANY_ROOT_DIRECTORY(){
+    public static String get_COMPANY_ROOT_DIRECTORY() {
 
-        String APP_BASE_STORAGE_PATH="";
-        if(getSdkVersion()==30){
+        String APP_BASE_STORAGE_PATH = "";
+        if (getSdkVersion() == 30) {
+            APP_BASE_STORAGE_PATH = getDefaultStoragePathForAndroid11() + "/" + COMPANY_NAME + "/";
 
-            if (App.getAppContext()!=null) {
-                APP_BASE_STORAGE_PATH=App.getAppContext().getExternalFilesDir(COMPANY_NAME).getAbsolutePath()+"/";
-            }
-            else{
-                APP_BASE_STORAGE_PATH="/storage/emulated/0/Android/Media/"+ BuildConfig.APPLICATION_ID+"/files/"+COMPANY_NAME+"/";
-
-            }
-   }
-        else{
+        } else {
             APP_BASE_STORAGE_PATH = Environment.getExternalStorageDirectory().toString()
                     + "/Android/Media/" +
-                    BuildConfig.APPLICATION_ID+"/"+COMPANY_NAME+"/";
+                    BuildConfig.APPLICATION_ID + "/" + COMPANY_NAME + "/";
         }
-
-        System.out.println("APP_BASE_STORAGE_PATH: "+APP_BASE_STORAGE_PATH);
+        checkAndCreateDirectory(APP_BASE_STORAGE_PATH);
+        System.out.println("APP_BASE_STORAGE_PATH: " + APP_BASE_STORAGE_PATH);
 
         return APP_BASE_STORAGE_PATH;
     }
 
 
-    public static String get_COMPANY_TEMP_DIRECTORY(){
+    public static String get_COMPANY_TEMP_DIRECTORY() {
 
 
+        String APP_BASE_STORAGE_PATH = "";
+        if (getSdkVersion() == 30) {
 
-        String APP_BASE_STORAGE_PATH="";
-        if(getSdkVersion()==30){
+            APP_BASE_STORAGE_PATH = getDefaultStoragePathForAndroid11() + "/" + COMPANY_NAME + "/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
+//                System.out.println(("App Base Storage:")+APP_BASE_STORAGE_PATH);
+//                System.out.println("App base storage exists"+new File(APP_BASE_STORAGE_PATH).exists());
 
-            if (App.getAppContext()!=null) {
-                APP_BASE_STORAGE_PATH=App.getAppContext().getExternalFilesDir(COMPANY_NAME).getAbsolutePath()+"/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
-            }
-            else{
-                APP_BASE_STORAGE_PATH="/storage/emulated/0/Android/Media/"+ BuildConfig.APPLICATION_ID+"/files/"+COMPANY_NAME+"/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
-
-            }
-        }
-        else{
+        } else {
             APP_BASE_STORAGE_PATH = Environment.getExternalStorageDirectory().toString()
                     + "/Android/Media/" +
-                    BuildConfig.APPLICATION_ID+"/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
+                    BuildConfig.APPLICATION_ID + "/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
         }
 
-
-
+        checkAndCreateDirectory(APP_BASE_STORAGE_PATH);
         return APP_BASE_STORAGE_PATH;
     }
 
+    //returns the path of the toolkit files directory inside of media folder
+    public static String getDefaultStoragePathForAndroid11() {
+        String mediaStorageFilePath = "/storage/emulated/0/Android/media/";
+        File dir = new File(mediaStorageFilePath + BuildConfig.APPLICATION_ID);
+        if (!dir.exists()) {
+            dir.mkdir();
+        }
+        return dir.getAbsolutePath();
+    }
 
- public static String get_WHATSAPP_CACHE_DIRECTORY_ROOT(){
-
-
-
-  String WHATSAPP_CACHE_DIRECTORY_ROOT="";
-  if(getSdkVersion()==30){
-
-   WHATSAPP_CACHE_DIRECTORY_ROOT="/storage/emulated/0/Android/media/com.whatsapp";
-
-  }
-  else{
-   WHATSAPP_CACHE_DIRECTORY_ROOT = Environment.getExternalStorageDirectory().toString();
-  }
-
-
-
-  return WHATSAPP_CACHE_DIRECTORY_ROOT;
- }
+    public static void checkAndCreateDirectory(String filePath) {
+        File file = new File(filePath);
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+    }
 
 
- public static String get_WHATSAPP_STATUS_DIRECTORY(){
+    public static String get_WHATSAPP_CACHE_DIRECTORY_ROOT() {
 
 
+        String WHATSAPP_CACHE_DIRECTORY_ROOT = "";
+        if (getSdkVersion() == 30) {
 
-  String WHATSAPP_STATUS_DIRECTORY="";
-  if(getSdkVersion()==30){
+            WHATSAPP_CACHE_DIRECTORY_ROOT = "/storage/emulated/0/Android/media/com.whatsapp";
 
-   WHATSAPP_STATUS_DIRECTORY="/storage/emulated/0/Android/media/com.whatsapp/WhatsApp/Media/.Statuses";
-
-  }
-  else{
-   WHATSAPP_STATUS_DIRECTORY = Environment.getExternalStorageDirectory().toString()+"/WhatsApp/Media/.Statuses";
-  }
+        } else {
+            WHATSAPP_CACHE_DIRECTORY_ROOT = Environment.getExternalStorageDirectory().toString();
+        }
 
 
+        return WHATSAPP_CACHE_DIRECTORY_ROOT;
+    }
 
-  return WHATSAPP_STATUS_DIRECTORY;
- }
+
+    public static String get_WHATSAPP_STATUS_DIRECTORY() {
+
+
+        String WHATSAPP_STATUS_DIRECTORY = "";
+        if (getSdkVersion() == 30) {
+
+            WHATSAPP_STATUS_DIRECTORY = "/storage/emulated/0/Android/media/com.whatsapp/WhatsApp/Media/.Statuses";
+
+        } else {
+            WHATSAPP_STATUS_DIRECTORY = Environment.getExternalStorageDirectory().toString() + "/WhatsApp/Media/.Statuses";
+        }
+
+
+        return WHATSAPP_STATUS_DIRECTORY;
+    }
 
 }
