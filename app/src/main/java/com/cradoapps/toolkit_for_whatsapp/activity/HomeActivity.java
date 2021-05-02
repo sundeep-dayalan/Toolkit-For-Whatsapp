@@ -13,6 +13,8 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.StatFs;
 
 import androidx.annotation.NonNull;
@@ -260,6 +262,17 @@ public class HomeActivity extends AppCompatActivity
 //
 //                ContextCompat.startForegroundService(getApplicationContext(), intent);
 
+
+            } catch (Exception exception) {
+                exception.printStackTrace();
+                CrashReport.convertAndWriteExceptionToCrashReport(exception, getApplicationContext());
+            }
+
+
+            try {
+
+                fetchAndSetMemoryManagerValuesFromCache();
+                fetchAndSetWhatsAppFilesCountFromCache();
 
             } catch (Exception exception) {
                 exception.printStackTrace();
@@ -662,7 +675,6 @@ public class HomeActivity extends AppCompatActivity
 
     public void updateMemoryManager() {
         getTotalPhoneMemory();
-
         getWhatsappMediaMemory();
     }
 
@@ -1083,6 +1095,7 @@ public class HomeActivity extends AppCompatActivity
                 try {
                     System.out.println("Whatsapp sent Photos count: " + aLong);
                     Long total = Long.valueOf(photos_count_TV.getText().toString()) + aLong;
+                    SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_photos_count");
                     photos_count_TV.setText(String.valueOf(total));
                     Sent_Photos_Calculated = false;
                 } catch (NumberFormatException e) {
@@ -1120,6 +1133,7 @@ public class HomeActivity extends AppCompatActivity
                     videos_count_TV.setText(String.valueOf(aLong));
                 } else {
                     Long total = Long.valueOf(videos_count_TV.getText().toString()) + aLong;
+                    SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_videos_count");
                     videos_count_TV.setText(String.valueOf(total));
                     Sent_Videos_Calculated = false;
                 }
@@ -1147,6 +1161,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
+            SharedPrefs.setLongPreference(HomeActivity.this,aLong,"wa_stickers_count");
             stickers_count_TV.setVisibility(View.VISIBLE);
             stickers_count_TV.setText(String.valueOf(aLong));
         }
@@ -1179,6 +1194,7 @@ public class HomeActivity extends AppCompatActivity
                     gif_count_TV.setText(String.valueOf(aLong));
                 } else {
                     Long total = Long.valueOf(gif_count_TV.getText().toString()) + aLong;
+                    SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_gif_count");
                     gif_count_TV.setText(String.valueOf(total));
                     Sent_GIF_Calculated = false;
                 }
@@ -1206,6 +1222,7 @@ public class HomeActivity extends AppCompatActivity
         @Override
         protected void onPostExecute(Long aLong) {
             super.onPostExecute(aLong);
+            SharedPrefs.setLongPreference(HomeActivity.this,aLong,"wa_voice_count");
             voice_count_TV.setVisibility(View.VISIBLE);
             voice_count_TV.setText(String.valueOf(aLong));
         }
@@ -1237,6 +1254,7 @@ public class HomeActivity extends AppCompatActivity
                     documents_count_TV.setText(String.valueOf(aLong));
                 } else {
                     Long total = Long.valueOf(documents_count_TV.getText().toString()) + aLong;
+                    SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_documents_count");
                     documents_count_TV.setText(String.valueOf(total));
                     Sent_Documents_Calculated = false;
                 }
@@ -1272,6 +1290,7 @@ public class HomeActivity extends AppCompatActivity
                 audio_count_TV.setText(String.valueOf(aLong));
             } else {
                 Long total = Long.valueOf(audio_count_TV.getText().toString()) + aLong;
+                SharedPrefs.setLongPreference(HomeActivity.this,total,"wa_audio_count");
                 audio_count_TV.setText(String.valueOf(total));
                 Sent_Audio_Calculated = false;
             }
@@ -1312,7 +1331,72 @@ public class HomeActivity extends AppCompatActivity
             TOTAL_MEDIA_SIZE = convertToStringRepresentation(aLong);
             total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
             //Log.d("TOTAL_MEDIA_SIZE", "Size: " + size);
+            SharedPrefs.setLongPreference(HomeActivity.this,aLong,"total_media_size");
         }
+    }
+
+    public void fetchAndSetMemoryManagerValuesFromCache(){
+
+        new Handler(Looper.getMainLooper()).post(new Runnable() {
+            @Override
+            public void run() {
+                System.out.println("fetchAndSetMemoryManagerValuesFromCache:");
+                Long whatsappMediaSize=SharedPrefs.getLongPreference(HomeActivity.this,"total_media_size");
+                Long totalStorageSize=SharedPrefs.getLongPreference(HomeActivity.this,"total_storage_size");
+                System.out.println("whatsappMediaSize: "+whatsappMediaSize);
+                System.out.println("totalStorageSize: "+totalStorageSize);
+                if(whatsappMediaSize!=0 && totalStorageSize!=0){
+                    int whatsappMediaSizeInt = (int) KBToMB(whatsappMediaSize);
+                    System.out.println("whatsappMediaSizeInt: "+whatsappMediaSizeInt);
+                    memory_guage.setValue(whatsappMediaSizeInt);
+                    total_Media_Size_TV.setText(convertToStringRepresentation(whatsappMediaSize));
+                    TOTAL_MEDIA_SIZE = convertToStringRepresentation(whatsappMediaSize);
+                    System.out.println("TOTAL_MEDIA_SIZE: "+TOTAL_MEDIA_SIZE);
+                    total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
+
+                    memory_guage.setStartValue(0);
+                    int totalStorageSizeInt = (int) KBToMB(totalStorageSize);
+                    System.out.println("totalStorageSizeInt: "+totalStorageSizeInt);
+                    memory_guage.setEndValue(totalStorageSizeInt);
+                    TOTAL_STORAGE_SIZE = convertToStringRepresentation(totalStorageSize);
+                    System.out.println("TOTAL_STORAGE_SIZE: "+TOTAL_STORAGE_SIZE);
+                    total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
+                }
+            }
+        });
+    }
+
+    public void fetchAndSetWhatsAppFilesCountFromCache(){
+
+        new Handler(Looper.getMainLooper()).post(new Runnable() {
+            @Override
+            public void run() {
+                System.out.println("fetchAndSetWhatsAppFilesCountFromCache: ");
+                Long wa_photos_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_photos_count");
+                Long wa_videos_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_videos_count");
+                Long wa_stickers_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_stickers_count");
+                Long wa_voice_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_voice_count");
+                Long wa_gif_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_gif_count");
+                Long wa_audio_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_audio_count");
+                Long wa_documents_count=SharedPrefs.getLongPreference(HomeActivity.this,"wa_documents_count");
+                System.out.println("wa_photos_count: "+wa_photos_count);
+                System.out.println("wa_videos_count: "+wa_videos_count);
+                System.out.println("wa_stickers_count: "+wa_stickers_count);
+                System.out.println("wa_voice_count: "+wa_voice_count);
+                System.out.println("wa_gif_count: "+wa_gif_count);
+                System.out.println("wa_audio_count: "+wa_audio_count);
+                System.out.println("wa_documents_count: "+wa_documents_count);
+
+                photos_count_TV.setText(""+wa_photos_count);
+                videos_count_TV.setText(""+wa_videos_count);
+                stickers_count_TV.setText(""+wa_stickers_count);
+                voice_count_TV.setText(""+wa_voice_count);
+                gif_count_TV.setText(""+wa_gif_count);
+                documents_count_TV.setText(""+wa_documents_count);
+                audio_count_TV.setText(""+wa_audio_count);
+
+            }
+        });
     }
 
     private class AsyncTask_InternalStorage extends AsyncTask<String, String, Long> {
@@ -1344,6 +1428,7 @@ public class HomeActivity extends AppCompatActivity
 
             TOTAL_STORAGE_SIZE = convertToStringRepresentation(aLong);
             total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
+            SharedPrefs.setLongPreference(HomeActivity.this,aLong,"total_storage_size");
 
             // Log.d("TOTAL_STORAGE_SIZE", "Size: " + size);
         }
@@ -1534,7 +1619,7 @@ public class HomeActivity extends AppCompatActivity
 //            System.out.println("Dir Check :"+dir.getAbsolutePath());
 //            System.out.println("Dir Check files :"+dir.listFiles());
             for (File file : directoryFiles) {
-                System.out.println("File List :"+file.length());
+               // System.out.println("File List :"+file.length());
                 if (file.isFile()) {
                     // System.out.println(file.getName() + " " + file.length());
                     size += file.length();

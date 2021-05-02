@@ -1,40 +1,41 @@
 
-P
-java:S1444+"5Make this "public static INTENT_KEY_SAVE" field final(é±Ûæúÿÿÿÿ
-[	java:S106Ä"9Replace this use of System.out or System.err by a logger.(çıÒıÿÿÿÿÿ8‰Ğß/
-v
-java:S3008,"[Rename this field "INTENT_KEY_SHARE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùµ£áûÿÿÿÿ
-N	java:S106b"9Replace this use of System.out or System.err by a logger.(á¢¹ç
-B
-java:S1172Í"+Remove this unused method parameter "view".(âß­Ô
-C
-java:S1659("(Declare "saveLayout" on a separate line.(„óÎûÿÿÿÿ
-R	java:S125’"<This block of commented-out lines of code should be removed.(î³é€
-A
-java:S5411†"*Use the primitive boolean expression here.(Ì†ù
-w
-java:S1104,"\Make INTENT_KEY_SHARE a static final constant or non-public and provide accessors if needed.(ùµ£áûÿÿÿÿ
-Q
-java:S1444,"6Make this "public static INTENT_KEY_SHARE" field final(ùµ£áûÿÿÿÿ
-u
-java:S3008+"ZRename this field "INTENT_KEY_SAVE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(é±Ûæúÿÿÿÿ
 I
 java:S1659$".Declare "show_save_button" on a separate line.(Ğ Ë£úÿÿÿÿ
-@
-java:S5411o"*Use the primitive boolean expression here.(Ì†ù
 E
 java:S5411k"*Use the primitive boolean expression here.(‹‰Øèüÿÿÿÿ
-F
-java:S5411‚"*Use the primitive boolean expression here.(‹‰Øèüÿÿÿÿ
 @
 java:S16590"%Declare "saveBtn" on a separate line.(ˆ¹Š»ÿÿÿÿÿ
+F
+java:S5411‚"*Use the primitive boolean expression here.(‹‰Øèüÿÿÿÿ
+Q	java:S125|"<This block of commented-out lines of code should be removed.(Ã‹õ™
+W	java:S125Ï"<This block of commented-out lines of code should be removed.(éôğ²úÿÿÿÿ
+A
+java:S5411†"*Use the primitive boolean expression here.(Ì†ù
 P
 java:S1128"5Remove this unused import 'android.view.MotionEvent'.(˜šËŞúÿÿÿÿ
-u	java:S116$"[Rename this field "show_save_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ğ Ë£úÿÿÿÿ
-W	java:S125Ï"<This block of commented-out lines of code should be removed.(éôğ²úÿÿÿÿ
 v
 java:S1104+"[Make INTENT_KEY_SAVE a static final constant or non-public and provide accessors if needed.(é±Ûæúÿÿÿÿ
-M	java:S106v"9Replace this use of System.out or System.err by a logger.(¬…µ
-Q	java:S125|"<This block of commented-out lines of code should be removed.(Ã‹õ™
+v
+java:S3008,"[Rename this field "INTENT_KEY_SHARE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùµ£áûÿÿÿÿ
+u	java:S116$"[Rename this field "show_save_button" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ğ Ë£úÿÿÿÿ
+B
+java:S1172Í"+Remove this unused method parameter "view".(âß­Ô
+N	java:S106b"9Replace this use of System.out or System.err by a logger.(á¢¹ç
+Q
+java:S1444,"6Make this "public static INTENT_KEY_SHARE" field final(ùµ£áûÿÿÿÿ
+R	java:S125’"<This block of commented-out lines of code should be removed.(î³é€
+[	java:S106Ä"9Replace this use of System.out or System.err by a logger.(çıÒıÿÿÿÿÿ8‰Ğß/
+@
+java:S5411o"*Use the primitive boolean expression here.(Ì†ù
 D
 java:S1185³"(Remove this method to simply inherit it.(œƒƒ©ùÿÿÿÿ
+C
+java:S1659("(Declare "saveLayout" on a separate line.(„óÎûÿÿÿÿ
+P
+java:S1444+"5Make this "public static INTENT_KEY_SAVE" field final(é±Ûæúÿÿÿÿ
+u
+java:S3008+"ZRename this field "INTENT_KEY_SAVE" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(é±Ûæúÿÿÿÿ
+M	java:S106v"9Replace this use of System.out or System.err by a logger.(¬…µ
+w
+java:S1104,"\Make INTENT_KEY_SHARE a static final constant or non-public and provide accessors if needed.(ùµ£áûÿÿÿÿ
+]	java:S110""<This class has 9 parents which is greater than 5 authorized.(±ıæ‹ıÿÿÿÿ8ùÑ¿·’/

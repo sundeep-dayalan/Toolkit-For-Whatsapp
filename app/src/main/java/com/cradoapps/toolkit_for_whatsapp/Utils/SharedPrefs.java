@@ -78,6 +78,12 @@ public class SharedPrefs {
         return editor.commit();
     }
 
+    public static boolean setLongPreference(Context c, long value, String key) {
+        android.content.SharedPreferences.Editor editor = c.getSharedPreferences(PREFS_NAME, 0).edit();
+        editor.putLong(key, value);
+        return editor.commit();
+    }
+
     public static Integer getIntegerPreference(Context c, String key) {
         return c.getSharedPreferences(PREFS_NAME, 0).getInt(key, 0);
     }
@@ -90,6 +96,10 @@ public class SharedPrefs {
 
     public static Boolean getBooleanPreference(Context context, String key) {
         return context.getSharedPreferences(PREFS_NAME, 0).getBoolean(key, false);
+    }
+
+    public static Long getLongPreference(Context context, String key) {
+        return context.getSharedPreferences(PREFS_NAME, 0).getLong(key,0);
     }
 
 

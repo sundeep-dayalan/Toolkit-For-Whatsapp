@@ -149,3 +149,5 @@ Rapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/adapters/RecyclerAdapter.j
 Zapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/Broadcaster/Broadcaster.java,0\0\00119b048d946dff6a39893a673d92ac218974dd
 ™
 iapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Addons/StickerGenerator/StickerPackListActivity.java,8\c\8c3f2302f61c68b32e759323f93cbe6872607ff2
+€
+Papp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/PermissionHelper.java,0\0\00a24e04c2c221b310a1ab527f4707b34e300f41

@@ -1,575 +1,575 @@
 
-P
-java:S1444h":Make this "public static broadcaster_Listview" field final(ˆò½ª
-i
-java:S1444z"NMake this "public static copyof_wholeBroadcasterDetailsJsonObject" field final(¾ºïúÿÿÿÿ
-U
-java:S1444}":Make this "public static add_broadcaster_head" field final(ºÂô¹úÿÿÿÿ
-]
-java:S1444}"BMake this "public static noteForAddBroadcaster_STATUS" field final(ºÂô¹úÿÿÿÿ
+W	java:S125ë"<This block of commented-out lines of code should be removed.(ë‘ÿ¤şÿÿÿÿ
+‚	java:S116`"hRename this field "note_for_notification_service" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
+n
+java:S3776å"RRefactor this method to reduce its Cognitive Complexity from 29 to the 15 allowed.(‡‚‹¦øÿÿÿÿ
+l	java:S116`"RRename this field "year_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
+B
+java:S1172ş"+Remove this unused method parameter "view".(ê±¤ø
+W	java:S125Ø"<This block of commented-out lines of code should be removed.(½°ô øÿÿÿÿ
 M
-java:S1444}"2Make this "public static status_thumb" field final(ºÂô¹úÿÿÿÿ
-V
-java:S1444}";Make this "public static add_broadcaster_thumb" field final(ºÂô¹úÿÿÿÿ
-Q
-java:S1444~";Make this "public static addBroadcaster_Layout" field final(ÆÎ¼ù
-H
-java:S1444‡"1Make this "public static isSearching" field final(»ˆ´¿
-T
-java:S1444Š"=Make this "public static no_broadcast_found_info" field final(©éáÌ
-K
-java:S3740€"/Provide the parametrized type for this generic.(ÆÀİÿÿÿÿÿ
-F
-java:S3740‰"/Provide the parametrized type for this generic.(ğ™üˆ
+java:S1874±"1Remove this use of "AsyncTask"; it is deprecated.(´Á¥¿üÿÿÿÿ
 ^
-java:S1192â
-"GDefine a constant instead of duplicating this literal "Repeat" 7 times.(”·€Š
-d
-java:S1192†"MDefine a constant instead of duplicating this literal "reminderMode" 5 times.(Ğ¢ ¬
-a
-java:S1192È"KDefine a constant instead of duplicating this literal "dd-MM-yyyy" 4 times.(¡„Â<
-c
-java:S1192¤"LDefine a constant instead of duplicating this literal "broadcasts" 10 times.(´•ê¬
-m
-java:S1192Ø"VDefine a constant instead of duplicating this literal "Something went wrong!" 3 times.(»º«£
-a
-java:S1192"JDefine a constant instead of duplicating this literal "Remind if" 3 times.(¤Õ¤ª
-o
-java:S1192‡"XDefine a constant instead of duplicating this literal "Error geting Categories" 4 times.(¢ÓÓ›
-`
-java:S1192ü"IDefine a constant instead of duplicating this literal "category" 4 times.(®öÌ±
-F
-java:S1066"/Merge this if statement with the enclosing one.(‡„İ›
-F
-java:S1066¬"/Merge this if statement with the enclosing one.(É´¿…
+java:S1874¢"GRemove this use of "SYSTEM_UI_FLAG_LIGHT_STATUS_BAR"; it is deprecated.(›¹Áğ
+W	java:S125‰
+"<This block of commented-out lines of code should be removed.(¹¼è©şÿÿÿÿ
 E
-java:S1066·"/Merge this if statement with the enclosing one.(˜‹ú 
-K
-java:S1066¥"/Merge this if statement with the enclosing one.(ª¨ş×ûÿÿÿÿ
-V	java:S110Q"<This class has 9 parents which is greater than 5 authorized.(Ó·äÖıÿÿÿÿ
-h	java:S101£"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(¯Ø´ıÿÿÿÿ
-T
-java:S1155·">Use isEmpty() to check whether the collection is empty or not.(˜‹ú 
-z
-java:S1157º"cReplace these toUpperCase()/toLowerCase() and equals() calls with a single equalsIgnoreCase() call.(šôŞò
-Q
-java:S1141Ÿ"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-Q
-java:S1141Æ"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-Q
-java:S1141î"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+java:S1659`"*Declare "details_head" on a separate line.(Ûò®õúÿÿÿÿ
+R	java:S125Ç"<This block of commented-out lines of code should be removed.(üŒæÄ
+O	java:S106»"9Replace this use of System.out or System.err by a logger.(±šŸì
+g	java:S117ğ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ğœ“ÿ
+L
+java:S1874²"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø
+l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùÊ«’úÿÿÿÿ
+F
+java:S1874’"/Remove this use of "execute"; it is deprecated.(ĞçêŞ
+O	java:S106ë"9Replace this use of System.out or System.err by a logger.(©úÒ
+T	java:S106İ"9Replace this use of System.out or System.err by a logger.(ÈºàÀÿÿÿÿÿ
+N
+java:S1197Ë"8Move the array designator from the variable to the type.(Åáû3
+i	java:S100Ö"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(›²÷Éûÿÿÿÿ
+j
+java:S1871Ó"NThis branch's code block is the same as the block for the branch on line 2375.(Ş¼æŒşÿÿÿÿ
 Q
 java:S1141–"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-Q
-java:S1141ê"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-Q
-java:S1141î"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-Q
-java:S1141ò"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-l	java:S117™"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(üÔŒÂùÿÿÿÿ
-g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÀØ”
-l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùÊ«’úÿÿÿÿ
-g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ìĞïö
-g	java:S117‘"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ä›óØ
-l	java:S117’"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÁĞèüÿÿÿÿ
-g	java:S117“"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Âá«
-l	java:S117™"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®ø™¸ùÿÿÿÿ
-l	java:S117š"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğ¢øÿÿÿÿ
-g	java:S117Æ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ğäç×
-f	java:S117Ë"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Åáû3
-g	java:S117â"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«Òœ¿
-l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(üÔŒÂùÿÿÿÿ
-g	java:S117â
-"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”·€Š
-l	java:S117õ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æŒèŒüÿÿÿÿ
-l	java:S117­"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æŒèŒüÿÿÿÿ
-l	java:S117Ï"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æŒèŒüÿÿÿÿ
-f	java:S117¡"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öš‹l
-g	java:S117ğ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ğœ“ÿ
-g	java:S117ô"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÿ’ô¯
-l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†×ğÁúÿÿÿÿ
-g	java:S117Â"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(òÉ™‡
-l	java:S117š"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ìï“½üÿÿÿÿ
-g	java:S117£"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Óö³µ
-l	java:S117¹"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®ò§Üÿÿÿÿÿ
-l	java:S117õ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÆ¢úÿÿÿÿ
-g	java:S117ö"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»™‘ú
-l	java:S117‘"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùí™“üÿÿÿÿ
-g	java:S117­"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÍÛÿ…
-g	java:S117®"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù§“
+q	java:S116X"WRename this field "customFont_L" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(É–Ç¼øÿÿÿÿ
+]
+java:S1444}"BMake this "public static noteForAddBroadcaster_STATUS" field final(ºÂô¹úÿÿÿÿ
 l	java:S117É"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùí™“üÿÿÿÿ
-f	java:S117ã"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öš‹l
-o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
-D
-java:S1604ş"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-D
-java:S1604×"(Make this anonymous inner class a lambda(Çßƒ­ùÿÿÿÿ
-D
-java:S1604õ"(Make this anonymous inner class a lambda(Àæ…Öúÿÿÿÿ
-D
-java:S1604"(Make this anonymous inner class a lambda(Æ§ì‰üÿÿÿÿ
-?
-java:S1604›"(Make this anonymous inner class a lambda(â¾‰¤
-D
-java:S1604‡"(Make this anonymous inner class a lambda(Ë¬úµûÿÿÿÿ
-?
-java:S1604ƒ	"(Make this anonymous inner class a lambda(…Ùâ
-D
-java:S1604³	"(Make this anonymous inner class a lambda(çÄİöøÿÿÿÿ
-?
-java:S1604ë	"(Make this anonymous inner class a lambda(ÌÜİ‚
-D
-java:S1604æ
-"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ
-D
-java:S1604¨"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-D
-java:S1604Ä"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+T	java:S106¹"9Replace this use of System.out or System.err by a logger.(ú˜¡Ğúÿÿÿÿ
 D
 java:S1604Ö"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-D
-java:S1604é"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
-v
-java:S1104h"`Make broadcaster_Listview a static final constant or non-public and provide accessors if needed.(ˆò½ª
-
-java:S1104z"tMake copyof_wholeBroadcasterDetailsJsonObject a static final constant or non-public and provide accessors if needed.(¾ºïúÿÿÿÿ
-{
-java:S1104}"`Make add_broadcaster_head a static final constant or non-public and provide accessors if needed.(ºÂô¹úÿÿÿÿ
-ƒ
-java:S1104}"hMake noteForAddBroadcaster_STATUS a static final constant or non-public and provide accessors if needed.(ºÂô¹úÿÿÿÿ
-s
-java:S1104}"XMake status_thumb a static final constant or non-public and provide accessors if needed.(ºÂô¹úÿÿÿÿ
-|
-java:S1104}"aMake add_broadcaster_thumb a static final constant or non-public and provide accessors if needed.(ºÂô¹úÿÿÿÿ
-w
-java:S1104~"aMake addBroadcaster_Layout a static final constant or non-public and provide accessors if needed.(ÆÎ¼ù
-n
-java:S1104‡"WMake isSearching a static final constant or non-public and provide accessors if needed.(»ˆ´¿
-r
-java:S1104ˆ"VMake searchText a static final constant or non-public and provide accessors if needed.(ßßüçıÿÿÿÿ
-z
-java:S1104Š"cMake no_broadcast_found_info a static final constant or non-public and provide accessors if needed.(©éáÌ
-N
-java:S2589ß"7Remove this expression which always evaluates to "true"(“¡ú¾
-u
-java:S3008h"_Rename this field "broadcaster_Listview" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ˆò½ª
-
-java:S3008z"sRename this field "copyof_wholeBroadcasterDetailsJsonObject" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾ºïúÿÿÿÿ
-z
-java:S3008}"_Rename this field "add_broadcaster_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºÂô¹úÿÿÿÿ
-‚
-java:S3008}"gRename this field "noteForAddBroadcaster_STATUS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºÂô¹úÿÿÿÿ
-r
-java:S3008}"WRename this field "status_thumb" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºÂô¹úÿÿÿÿ
-{
-java:S3008}"`Rename this field "add_broadcaster_thumb" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºÂô¹úÿÿÿÿ
-v
-java:S3008~"`Rename this field "addBroadcaster_Layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆÎ¼ù
-y
-java:S3008Š"bRename this field "no_broadcast_found_info" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(©éáÌ
-E
-java:S1659X"*Declare "customFont_L" on a separate line.(É–Ç¼øÿÿÿÿ
-E
-java:S1659X"*Declare "customFont_M" on a separate line.(É–Ç¼øÿÿÿÿ
+O	java:S106	"9Replace this use of System.out or System.err by a logger.(‚»ö»
+V
+java:S1444}";Make this "public static add_broadcaster_thumb" field final(ºÂô¹úÿÿÿÿ
+M
+java:S2696«"6Make the enclosing method "static" or remove this set.(ÃÉÄ
+Q	java:S125˜"<This block of commented-out lines of code should be removed.(›Ë•
+M
+java:S1874–"1Remove this use of "AsyncTask"; it is deprecated.(¶€×Íúÿÿÿÿ
+h
+java:S3252Õ"LUse static access with "android.content.Context" for "INPUT_METHOD_SERVICE".(‚Â¥ûÿÿÿÿ
+q	java:S116c"WRename this field "autostart_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¨Åôùÿÿÿÿ
+W	java:S125Í"<This block of commented-out lines of code should be removed.(¼­ÌÉüÿÿÿÿ
+T
+java:S1444Š"=Make this "public static no_broadcast_found_info" field final(©éáÌ
+T	java:S106“"9Replace this use of System.out or System.err by a logger.(È™‡»øÿÿÿÿ
+u	java:S116"ZRename this field "categories_list" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ıà…àúÿÿÿÿ
+W	java:S125Ü	"<This block of commented-out lines of code should be removed.(–“Åıÿÿÿÿ
+d	java:S100ô"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(›üê—
 ?
 java:S1659X"$Declare "gothic" on a separate line.(É–Ç¼øÿÿÿÿ
+?
+java:S1604ë	"(Make this anonymous inner class a lambda(ÌÜİ‚
+W	java:S125ˆ"<This block of commented-out lines of code should be removed.(Ê¬…»üÿÿÿÿ
+s	java:S116X"YRename this field "customFont_EXO" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(É–Ç¼øÿÿÿÿ
+R	java:S125£"<This block of commented-out lines of code should be removed.(ôè±â
+R	java:S125ú"<This block of commented-out lines of code should be removed.(Èó–“
+Q
+java:S1161â":Add the "@Override" annotation above this method signature(ÓŠÓõ
+E
+java:S1125Ä")Remove the literal "false" boolean value.(ªâø²ùÿÿÿÿ
+D
+java:S1604¨"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+\
+java:S1858Å"@"format" returns a string, there's no need to call "toString()".(Ş£ÀÊÿÿÿÿÿ
+q	java:S116`"WRename this field "details_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
+O	java:S106ë"9Replace this use of System.out or System.err by a logger.(ÉÄşÉ
+Q
+java:S1141Æ"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+g	java:S117ô"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÿ’ô¯
 G
-java:S1659X",Declare "customFont_EXO" on a separate line.(É–Ç¼øÿÿÿÿ
+java:S1874Ï"1Remove this use of "AsyncTask"; it is deprecated.(°ı‡
+G
+java:S1172à
+"+Remove this unused method parameter "view".(×Ê÷·øÿÿÿÿ
+T	java:S106Ú"9Replace this use of System.out or System.err by a logger.(èà´—ùÿÿÿÿ
+R	java:S125"<This block of commented-out lines of code should be removed.(üŒæÄ
+F
+java:S1659a"1Declare "broadcaster_name_ET" on a separate line.(ïú—l
+n	java:S116Z"TRename this field "fabs_menu" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÉË¤±üÿÿÿÿ
+O	java:S106"9Replace this use of System.out or System.err by a logger.(¤Õ¤ª
+g	java:S117ö"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»™‘ú
+R	java:S125†"<This block of commented-out lines of code should be removed.(Ú‚¨¥
 B
-java:S1659Y",Declare "once_repeat_TV" on a separate line.(Ò²¬˜
-=
-java:S1659_"'Declare "time_card" on a separate line.(÷ïÑ
->
-java:S1659`"#Declare "month" on a separate line.(Ûò®õúÿÿÿÿ
+java:S1481ê"+Remove this unused "minute" local variable.(¤Àığ
+L
+java:S2696¦"6Make the enclosing method "static" or remove this set.(æÀÊ#
+U
+java:S1444}":Make this "public static add_broadcaster_head" field final(ºÂô¹úÿÿÿÿ
+M
+java:S2696½"6Make the enclosing method "static" or remove this set.(¹û¿
+N
+java:S1659}"3Declare "add_broadcaster_thumb" on a separate line.(ºÂô¹úÿÿÿÿ
 @
 java:S1659`"%Declare "year_TV" on a separate line.(Ûò®õúÿÿÿÿ
-=
-java:S1659`""Declare "time" on a separate line.(Ûò®õúÿÿÿÿ
 B
 java:S1659`"'Declare "time_desc" on a separate line.(Ûò®õúÿÿÿÿ
 E
-java:S1659`"*Declare "details_head" on a separate line.(Ûò®õúÿÿÿÿ
+java:S1659}"*Declare "status_thumb" on a separate line.(ºÂô¹úÿÿÿÿ
+f	java:S117ã"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öš‹l
 J
 java:S1659`"/Declare "notification_head" on a separate line.(Ûò®õúÿÿÿÿ
-V
-java:S1659`";Declare "note_for_notification_service" on a separate line.(Ûò®õúÿÿÿÿ
-D
-java:S1659`")Declare "Backup_head" on a separate line.(Ûò®õúÿÿÿÿ
-F
-java:S1659a"1Declare "broadcaster_name_ET" on a separate line.(ïú—l
-F
-java:S1659b"0Declare "autoBackupCheckBox" on a separate line.(äñàö
-E
-java:S1659c"*Declare "autostart_RL" on a separate line.(‹¨Åôùÿÿÿÿ
-F
-java:S1659e"0Declare "cancel_broadcaster" on a separate line.(–‚¿
-U
-java:S1659}":Declare "noteForAddBroadcaster_STATUS" on a separate line.(ºÂô¹úÿÿÿÿ
-E
-java:S1659}"*Declare "status_thumb" on a separate line.(ºÂô¹úÿÿÿÿ
-N
-java:S1659}"3Declare "add_broadcaster_thumb" on a separate line.(ºÂô¹úÿÿÿÿ
-A
-java:S1659"*Declare "searchLayout" on a separate line.(—‘¼ı
-C
-java:S1659‘",Declare "autoStart_desc" on a separate line.(†šşû
-J
-java:S1659‘"3Declare "allowAutostart_Btn_TV" on a separate line.(†šşû
-Z
-java:S1659‘"CDeclare "general_note_for_notification_service" on a separate line.(†šşû
-H
-java:S1659—"1Declare "currentMinutes_Time" on a separate line.(¯Şëª
 L
 java:S1659—"5Declare "currentHours_Time_24hrs" on a separate line.(¯Şëª
 @
 java:S1659˜")Declare "currentDate" on a separate line.(–¸Òö
-q	java:S116X"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(É–Ç¼øÿÿÿÿ
-q	java:S116X"WRename this field "customFont_L" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(É–Ç¼øÿÿÿÿ
-q	java:S116X"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(É–Ç¼øÿÿÿÿ
-s	java:S116X"YRename this field "customFont_EXO" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(É–Ç¼øÿÿÿÿ
-k	java:S116Y"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò²¬˜
-n	java:S116Y"YRename this field "once_repeat_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò²¬˜
-n	java:S116Z"TRename this field "fabs_menu" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÉË¤±üÿÿÿÿ
-i	java:S116_"TRename this field "date_card" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷ïÑ
-i	java:S116_"TRename this field "time_card" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷ïÑ
-l	java:S116`"RRename this field "year_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
-n	java:S116`"TRename this field "time_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
-q	java:S116`"WRename this field "details_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
-v	java:S116`"\Rename this field "notification_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
-‚	java:S116`"hRename this field "note_for_notification_service" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
-p	java:S116`"VRename this field "Backup_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
-r	java:S116a"^Rename this field "broadcaster_desc_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ïú—l
-r	java:S116a"^Rename this field "broadcaster_name_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ïú—l
-v	java:S116b"aRename this field "show_reminder_checkBox" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(äñàö
-s	java:S116c"YRename this field "once_repeat_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¨Åôùÿÿÿÿ
-q	java:S116c"WRename this field "autostart_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¨Åôùÿÿÿÿ
-q	java:S116d"WRename this field "time_date_LL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(êÑ“Ìşÿÿÿÿ
-p	java:S116e"[Rename this field "save_broadcaster" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–‚¿
-r	java:S116e"]Rename this field "cancel_broadcaster" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–‚¿
-}	java:S116f"cRename this field "createNew_Broadcaster_SV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ö©€ şÿÿÿÿ
-n	java:S116j"TRename this field "DATA_Name" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»±æ°ÿÿÿÿÿ
-q	java:S116k"\Rename this field "DATA_New_Category" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·ß¤ä
-m	java:S116l"XRename this field "DATA_Category" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Â˜‰
-v	java:S116m"\Rename this field "DATA_reminderMode" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(˜äœüÿÿÿÿ
-r	java:S116n"XRename this field "DATA_remindMe" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(øíŒÂûÿÿÿÿ
-i	java:S116o"TRename this field "DATA_Time" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰¦”Ã
-i	java:S116p"TRename this field "DATA_Date" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ù”Ô‚
-i	java:S116q"TRename this field "DATA_Days" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª§İ‘
-y	java:S116r"dRename this field "DATA_isAutoBackupRequired" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ªÓ Š
-}	java:S116s"cRename this field "DATA_isStatusBroadcaster" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(í¼§üÿÿÿÿ
-r	java:S116t"]Rename this field "DATA_WorkManagerID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ùİß€
-w	java:S116€"\Rename this field "category_Dropdown" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆÀİÿÿÿÿÿ
-u	java:S116"ZRename this field "categories_list" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ıà…àúÿÿÿÿ
-x	java:S116„"]Rename this field "search_category_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¢Ÿë±ùÿÿÿÿ
-z	java:S116…"_Rename this field "category_icon_search" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®å°úÿÿÿÿ
-x	java:S116‰"bRename this field "searchCategory_Dropdown" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğ™üˆ
-q	java:S116Œ"\Rename this field "All_category_list" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²Şì
-
-t	java:S116"^Rename this field "categorySearch_Info" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(—‘¼ı
-w	java:S116"aRename this field "categorySearch_Info_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶‰¦
-o	java:S116‘"YRename this field "autoStart_Head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†šşû
+Q
+java:S1141î"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+O	java:S106´"9Replace this use of System.out or System.err by a logger.(ï£„›
 o	java:S116‘"YRename this field "autoStart_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†šşû
-v	java:S116‘"`Rename this field "allowAutostart_Btn_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†šşû
-†	java:S116‘"pRename this field "general_note_for_notification_service" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†šşû
-x	java:S116—"bRename this field "currentHours_Time_12hrs" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯Şëª
-t	java:S116—"^Rename this field "currentMinutes_Time" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯Şëª
-x	java:S116—"bRename this field "currentHours_Time_24hrs" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯Şëª
-r	java:S116˜"\Rename this field "currentPM_AM_Time" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–¸Òö
-}	java:S116›"bRename this field "SelectedTime_TimePicker" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(âéüÿÿÿÿ
-V	java:S125["<This block of commented-out lines of code should be removed.(ì„Ğñúÿÿÿÿ
-P	java:S125g"<This block of commented-out lines of code should be removed.(Ù›Š8
-T
-java:S1874¢"=Remove this use of "setSystemUiVisibility"; it is deprecated.(›¹Áğ
-^
-java:S1874¢"GRemove this use of "SYSTEM_UI_FLAG_LIGHT_STATUS_BAR"; it is deprecated.(›¹Áğ
-K
-java:S1874ª"/Remove this use of "execute"; it is deprecated.(æ”üíÿÿÿÿÿ
-K
-java:S1874´"/Remove this use of "execute"; it is deprecated.(ßµú™şÿÿÿÿ
-W	java:S125Í"<This block of commented-out lines of code should be removed.(¼­ÌÉüÿÿÿÿ
-R	java:S125Û"<This block of commented-out lines of code should be removed.(úâì°
-R
-java:S2696Š"6Make the enclosing method "static" or remove this set.(°Í£Úøÿÿÿÿ
-R	java:S125‰"<This block of commented-out lines of code should be removed.(Ó¢Ÿ¦
-W	java:S125“"<This block of commented-out lines of code should be removed.(áÅÙñûÿÿÿÿ
-R	java:S125–"<This block of commented-out lines of code should be removed.(õîûº
-L
-java:S2696¦"6Make the enclosing method "static" or remove this set.(æÀÊ#
-M
-java:S2696¨"6Make the enclosing method "static" or remove this set.(®ÊÚ¹
-M
-java:S2696ª"6Make the enclosing method "static" or remove this set.(±Âñ—
-M
-java:S2696«"6Make the enclosing method "static" or remove this set.(ÃÉÄ
-R
-java:S2696­"6Make the enclosing method "static" or remove this set.(¢óÕÿÿÿÿÿ
-M
-java:S2696½"6Make the enclosing method "static" or remove this set.(¹û¿
-W	java:S125Ø"<This block of commented-out lines of code should be removed.(½°ô øÿÿÿÿ
+u
+java:S3008h"_Rename this field "broadcaster_Listview" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ˆò½ª
 G
-java:S1172å"+Remove this unused method parameter "view".(Èış¸ıÿÿÿÿ
-Q
-java:S1854ê":Remove this useless assignment to local variable "minute".(¤Àığ
-T	java:S106ô"9Replace this use of System.out or System.err by a logger.(€êäşÿÿÿÿ
-W	java:S125ì"<This block of commented-out lines of code should be removed.(İô÷Ñûÿÿÿÿ
-O	java:S106õ"9Replace this use of System.out or System.err by a logger.(úüàÁ
-R	java:S125Œ"<This block of commented-out lines of code should be removed.(÷Ä•İ
-\
-java:S1858Ÿ"@"format" returns a string, there's no need to call "toString()".(ôö€şÿÿÿÿ
-B
-java:S1172§"+Remove this unused method parameter "view".(†±¯¦
-M
-java:S1874±"1Remove this use of "AsyncTask"; it is deprecated.(´Á¥¿üÿÿÿÿ
-T	java:S106¾"9Replace this use of System.out or System.err by a logger.(ÿäÚÿÿÿÿÿÿ
-a
-java:S1874Å"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«
-L
-java:S1874Æ"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø
-K
-java:S1874É"/Remove this use of "execute"; it is deprecated.(ŸËØÊÿÿÿÿÿ
-G
-java:S1874Ï"1Remove this use of "AsyncTask"; it is deprecated.(°ı‡
-T	java:S106İ"9Replace this use of System.out or System.err by a logger.(ºßÈäøÿÿÿÿ
-a
-java:S1874æ"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«
-L
-java:S1874ç"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø
-K
-java:S1874ê"/Remove this use of "execute"; it is deprecated.(¾ö…€şÿÿÿÿ
-F
-java:S1874í"/Remove this use of "execute"; it is deprecated.(›Ğ¾
-M
-java:S1874ó"1Remove this use of "AsyncTask"; it is deprecated.(ÄÇ¢çùÿÿÿÿ
-O	java:S106‡"9Replace this use of System.out or System.err by a logger.(¢ÓÓ›
-a
-java:S1874"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«
-?
-java:S1185"(Remove this method to simply inherit it.(åš«
-L
-java:S1874"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø
-M
-java:S1874–"1Remove this use of "AsyncTask"; it is deprecated.(¶€×Íúÿÿÿÿ
-O	java:S106©"9Replace this use of System.out or System.err by a logger.(°¦Ñ
-a
-java:S1874±"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«
-L
-java:S1874²"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø
-T	java:S106¹"9Replace this use of System.out or System.err by a logger.(ú˜¡Ğúÿÿÿÿ
-H
-java:S1874À"1Remove this use of "AsyncTask"; it is deprecated.(ËÍï­
-i	java:S100Ö"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(›²÷Éûÿÿÿÿ
-Q
-java:S2209Ü"5Change this instance-reference to a static reference.(œ‘·óÿÿÿÿÿ
-d	java:S100ô"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(›üê—
-R	java:S125ú"<This block of commented-out lines of code should be removed.(Èó–“
-M
-java:S2696ı"6Make the enclosing method "static" or remove this set.(Ğé•ã
-R	java:S125€"<This block of commented-out lines of code should be removed.(´Ëİ‚
-M
-java:S2696ƒ"6Make the enclosing method "static" or remove this set.(î¤ëº
-˜
-java:S1186‹"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(±¾ê
-
-java:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ŸÓ¨¹üÿÿÿÿ
-T	java:S106”"9Replace this use of System.out or System.err by a logger.(Î‘éğıÿÿÿÿ
-d	java:S100§"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ã‰•½
-
-java:S1186Æ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ¢®Êøÿÿÿÿ
-T	java:S106²"9Replace this use of System.out or System.err by a logger.(ò’ïãıÿÿÿÿ
-R	java:S125°"<This block of commented-out lines of code should be removed.(ú¤
-W	java:S125À"<This block of commented-out lines of code should be removed.(«Õ§Àûÿÿÿÿ
-d	java:S100Ì"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûàùª
-R	java:S125Î"<This block of commented-out lines of code should be removed.(­ø¬³
-W	java:S125ß"<This block of commented-out lines of code should be removed.(¹Ãİäùÿÿÿÿ
-N	java:S106å"9Replace this use of System.out or System.err by a logger.(ê™Û9
-B
-java:S1172ş"+Remove this unused method parameter "view".(ê±¤ø
-i	java:S100Œ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷½Ñûÿÿÿÿ
-i	java:S100š"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×ŒÁ–şÿÿÿÿ
-R	java:S125£"<This block of commented-out lines of code should be removed.(ôè±â
-T	java:S106Ã"9Replace this use of System.out or System.err by a logger.(……›ˆüÿÿÿÿ
-T
-java:S1197Å"8Move the array designator from the variable to the type.(Ş£ÀÊÿÿÿÿÿ
-\
-java:S1858Å"@"format" returns a string, there's no need to call "toString()".(Ş£ÀÊÿÿÿÿÿ
-O
-java:S1197Æ"8Move the array designator from the variable to the type.(Ğäç×
-N
-java:S1197Ë"8Move the array designator from the variable to the type.(Åáû3
-O	java:S106Ô"9Replace this use of System.out or System.err by a logger.(™ÃšÂ
-T	java:S106Õ"9Replace this use of System.out or System.err by a logger.(—ïÎâúÿÿÿÿ
-O	java:S106Ö"9Replace this use of System.out or System.err by a logger.(¢½˜Œ
-T	java:S106×"9Replace this use of System.out or System.err by a logger.(—ĞáÅûÿÿÿÿ
-O	java:S106Ø"9Replace this use of System.out or System.err by a logger.(´Şšß
-T	java:S106æ"9Replace this use of System.out or System.err by a logger.(˜Å¡Õüÿÿÿÿ
+java:S1172„"+Remove this unused method parameter "view".(ÆÈ×ûüÿÿÿÿ
+E
+java:S1659X"*Declare "customFont_M" on a separate line.(É–Ç¼øÿÿÿÿ
+y	java:S116r"dRename this field "DATA_isAutoBackupRequired" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ªÓ Š
+i	java:S116p"TRename this field "DATA_Date" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ù”Ô‚
+O	java:S106Ş"9Replace this use of System.out or System.err by a logger.(ÃîÌ³
+w	java:S116€"\Rename this field "category_Dropdown" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆÀİÿÿÿÿÿ
 R
 java:S1858ı";There's no need to call "toString()" on an array of String.(Â·øÒ
-R	java:S125„"<This block of commented-out lines of code should be removed.(ñú™ 
-O	java:S106¢"9Replace this use of System.out or System.err by a logger.(ğÍ÷æ
-O	java:S106£"9Replace this use of System.out or System.err by a logger.(İÕµ˜
-B
-java:S1172Û"+Remove this unused method parameter "view".(óàş
-R	java:S125©"<This block of commented-out lines of code should be removed.(ğÍ²
-W	java:S125İ"<This block of commented-out lines of code should be removed.(–ì»‘úÿÿÿÿ
-R	java:S125á"<This block of commented-out lines of code should be removed.(›°ÖÚ
-W	java:S125ë"<This block of commented-out lines of code should be removed.(ë‘ÿ¤şÿÿÿÿ
-i	java:S100ÿ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŸÏ¸ûÿÿÿÿ
-Q	java:S125˜"<This block of commented-out lines of code should be removed.(›Ë•
-O	java:S106°"9Replace this use of System.out or System.err by a logger.(¢ÓÓ›
-R	java:S125³"<This block of commented-out lines of code should be removed.(ÊäÕ®
-R	java:S125¸"<This block of commented-out lines of code should be removed.(ºÊê
-E
-java:S1125Ä")Remove the literal "false" boolean value.(ªâø²ùÿÿÿÿ
-E
-java:S1125Ä")Remove the literal "false" boolean value.(ªâø²ùÿÿÿÿ
-T	java:S106Ç"9Replace this use of System.out or System.err by a logger.(ƒ¼Ïàşÿÿÿÿ
-T	java:S106Ò"9Replace this use of System.out or System.err by a logger.(Ê¾Ú´ùÿÿÿÿ
-O	java:S106à"9Replace this use of System.out or System.err by a logger.(½‹³
-n
-java:S3776ğ"RRefactor this method to reduce its Cognitive Complexity from 22 to the 15 allowed.(¼ªÃşÿÿÿÿ
-T	java:S106ú"9Replace this use of System.out or System.err by a logger.(¯öĞ™şÿÿÿÿ
-W	java:S125Š	"<This block of commented-out lines of code should be removed.(ÒĞóÛüÿÿÿÿ
-O	java:S106	"9Replace this use of System.out or System.err by a logger.(‚»ö»
-O	java:S106­	"9Replace this use of System.out or System.err by a logger.(¢ÓÓ›
-Q	java:S125Ç	"<This block of commented-out lines of code should be removed.(ËÙ
-B
-java:S1172Û	"+Remove this unused method parameter "view".(©Ò“¶
-W	java:S125Ü	"<This block of commented-out lines of code should be removed.(–“Åıÿÿÿÿ
-B
-java:S1172ç	"+Remove this unused method parameter "view".(şÏÏë
-O
-java:S1197ô	"8Move the array designator from the variable to the type.(ûŠ¸
-R	java:S125ƒ
-"<This block of commented-out lines of code should be removed.(Š•ÌÈ
 i	java:S100à
 "NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×Ê÷·øÿÿÿÿ
-G
-java:S1172à
-"+Remove this unused method parameter "view".(×Ê÷·øÿÿÿÿ
-W	java:S125‰
-"<This block of commented-out lines of code should be removed.(¹¼è©şÿÿÿÿ
+v	java:S116‘"`Rename this field "allowAutostart_Btn_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†šşû
+T
+java:S1155·">Use isEmpty() to check whether the collection is empty or not.(˜‹ú 
+Q
+java:S2479°":Remove the non-escaped \u200C character from this literal.(Ÿä“¯
+v	java:S116m"\Rename this field "DATA_reminderMode" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(˜äœüÿÿÿÿ
+N	java:S106å"9Replace this use of System.out or System.err by a logger.(ê™Û9
+=
+java:S1659`""Declare "time" on a separate line.(Ûò®õúÿÿÿÿ
 W	java:S125
 "<This block of commented-out lines of code should be removed.(Èış¸ıÿÿÿÿ
+`
+java:S1192ü"IDefine a constant instead of duplicating this literal "category" 4 times.(®öÌ±
+G
+java:S1172š"+Remove this unused method parameter "view".(˜‚Íçıÿÿÿÿ
+l	java:S117’"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(èÁĞèüÿÿÿÿ
+D
+java:S1604ş"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+d
+java:S1871Ï"NThis branch's code block is the same as the block for the branch on line 2375.(”²ãb
+q	java:S116k"\Rename this field "DATA_New_Category" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·ß¤ä
+O	java:S106Ø"9Replace this use of System.out or System.err by a logger.(´Şšß
+=
+java:S1659_"'Declare "time_card" on a separate line.(÷ïÑ
+O	java:S106ù"9Replace this use of System.out or System.err by a logger.(¢ÓÓ›
+T	java:S106ú"9Replace this use of System.out or System.err by a logger.(¯öĞ™şÿÿÿÿ
+P
+java:S1444h":Make this "public static broadcaster_Listview" field final(ˆò½ª
+g	java:S117Â"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(òÉ™‡
+R	java:S125Ï"<This block of commented-out lines of code should be removed.(¬£‚†
+V
+java:S1659`";Declare "note_for_notification_service" on a separate line.(Ûò®õúÿÿÿÿ
+G
+java:S1659X",Declare "customFont_EXO" on a separate line.(É–Ç¼øÿÿÿÿ
+T	java:S106”"9Replace this use of System.out or System.err by a logger.(Î‘éğıÿÿÿÿ
+d
+java:S1871É"NThis branch's code block is the same as the block for the branch on line 2375.(òò¸'
+B
+java:S1659Y",Declare "once_repeat_TV" on a separate line.(Ò²¬˜
+E
+java:S1659c"*Declare "autostart_RL" on a separate line.(‹¨Åôùÿÿÿÿ
+Q
+java:S1161Ö":Add the "@Override" annotation above this method signature(Ãñ˜¹
+‚
+java:S3008}"gRename this field "noteForAddBroadcaster_STATUS" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºÂô¹úÿÿÿÿ
+}	java:S116s"cRename this field "DATA_isStatusBroadcaster" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(í¼§üÿÿÿÿ
+{
+java:S1104}"`Make add_broadcaster_head a static final constant or non-public and provide accessors if needed.(ºÂô¹úÿÿÿÿ
+L
+java:S1874Æ"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø
+d	java:S100Ì"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûàùª
+Q	java:S125Ç	"<This block of commented-out lines of code should be removed.(ËÙ
+O	java:S106ş"9Replace this use of System.out or System.err by a logger.(‚»ö»
+K
+java:S1874´"/Remove this use of "execute"; it is deprecated.(ßµú™şÿÿÿÿ
+T	java:S106ò"9Replace this use of System.out or System.err by a logger.(Â˜äûıÿÿÿÿ
+a
+java:S1874¥"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ
+t	java:S116—"^Rename this field "currentMinutes_Time" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯Şëª
+O	java:S106×"9Replace this use of System.out or System.err by a logger.(Ø¤ÂË
+m	java:S116l"XRename this field "DATA_Category" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Â˜‰
+T	java:S106Ü"9Replace this use of System.out or System.err by a logger.(µ¢—üÿÿÿÿ
+R	java:S125É"<This block of commented-out lines of code should be removed.(Äóø 
+R	java:S125á"<This block of commented-out lines of code should be removed.(›°ÖÚ
+N	java:S106·"9Replace this use of System.out or System.err by a logger.(è¸‹
+f	java:S117¡"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(öš‹l
+Q
+java:S1141î"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+i	java:S116o"TRename this field "DATA_Time" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰¦”Ã
+R	java:S125³"<This block of commented-out lines of code should be removed.(Ú‚¨¥
+D
+java:S1604é"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+o
+java:S3776„"SRefactor this method to reduce its Cognitive Complexity from 123 to the 15 allowed.(ÆÈ×ûüÿÿÿÿ
+D
+java:S1604³	"(Make this anonymous inner class a lambda(çÄİöøÿÿÿÿ
+v	java:S116b"aRename this field "show_reminder_checkBox" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(äñàö
+s
+java:S1104}"XMake status_thumb a static final constant or non-public and provide accessors if needed.(ºÂô¹úÿÿÿÿ
+g	java:S117‘"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ä›óØ
+H
+java:S1874À"1Remove this use of "AsyncTask"; it is deprecated.(ËÍï­
+g	java:S117“"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Âá«
+K
+java:S3740€"/Provide the parametrized type for this generic.(ÆÀİÿÿÿÿÿ
+?
+java:S1604ƒ	"(Make this anonymous inner class a lambda(…Ùâ
+
+java:S3008z"sRename this field "copyof_wholeBroadcasterDetailsJsonObject" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¾ºïúÿÿÿÿ
+R	java:S125å"<This block of commented-out lines of code should be removed.(Ú‚¨¥
+N	java:S106Ò"9Replace this use of System.out or System.err by a logger.(¨Æ«
+W	java:S125“"<This block of commented-out lines of code should be removed.(áÅÙñûÿÿÿÿ
+R
+java:S2696­"6Make the enclosing method "static" or remove this set.(¢óÕÿÿÿÿÿ
+T	java:S106Ò"9Replace this use of System.out or System.err by a logger.(Ê¾Ú´ùÿÿÿÿ
+E
+java:S1659X"*Declare "customFont_L" on a separate line.(É–Ç¼øÿÿÿÿ
+T	java:S106İ"9Replace this use of System.out or System.err by a logger.(ºßÈäøÿÿÿÿ
+˜
+java:S1186‹"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(±¾ê
+T	java:S106Õ"9Replace this use of System.out or System.err by a logger.(—ïÎâúÿÿÿÿ
+D
+java:S1604Ä"(Make this anonymous inner class a lambda(˜ã¯şÿÿÿÿ
+s	java:S116c"YRename this field "once_repeat_RL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¨Åôùÿÿÿÿ
+v	java:S116`"\Rename this field "notification_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
+T	java:S106Ç"9Replace this use of System.out or System.err by a logger.(ƒ¼Ïàşÿÿÿÿ
+N
+java:S2589ß"7Remove this expression which always evaluates to "true"(“¡ú¾
+f	java:S117Ë"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Åáû3
+q	java:S116X"WRename this field "customFont_B" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(É–Ç¼øÿÿÿÿ
+f
+java:S1874å"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(‡‚‹¦øÿÿÿÿ
+R	java:S125ª"<This block of commented-out lines of code should be removed.(÷ôÙ’
+z
+java:S3008}"_Rename this field "add_broadcaster_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºÂô¹úÿÿÿÿ
+R	java:S125ƒ
+"<This block of commented-out lines of code should be removed.(Š•ÌÈ
+R	java:S125°"<This block of commented-out lines of code should be removed.(ú¤
+O	java:S106Ã"9Replace this use of System.out or System.err by a logger.(¤Õ¤ª
+l	java:S117š"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğ¢øÿÿÿÿ
+h	java:S101£"MRename this class name to match the regular expression '^[A-Z][a-zA-Z0-9]*$'.(¯Ø´ıÿÿÿÿ
+O
+java:S1197ô	"8Move the array designator from the variable to the type.(ûŠ¸
+F
+java:S1874í"/Remove this use of "execute"; it is deprecated.(›Ğ¾
+K
+java:S1874ª"/Remove this use of "execute"; it is deprecated.(æ”üíÿÿÿÿÿ
+i	java:S100š"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(×ŒÁ–şÿÿÿÿ
+w	java:S116"aRename this field "categorySearch_Info_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶‰¦
+z	java:S116…"_Rename this field "category_icon_search" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®å°úÿÿÿÿ
+R	java:S125ß"<This block of commented-out lines of code should be removed.(™­óË
+n
+java:S1104‡"WMake isSearching a static final constant or non-public and provide accessors if needed.(»ˆ´¿
+J
+java:S1659‘"3Declare "allowAutostart_Btn_TV" on a separate line.(†šşû
+W	java:S125³"<This block of commented-out lines of code should be removed.(ë‘ÿ¤şÿÿÿÿ
+R	java:S125„"<This block of commented-out lines of code should be removed.(ÔÕÜ
+r
+java:S1104ˆ"VMake searchText a static final constant or non-public and provide accessors if needed.(ßßüçıÿÿÿÿ
+O	java:S106‡"9Replace this use of System.out or System.err by a logger.(¢ÓÓ›
+O	java:S106ì"9Replace this use of System.out or System.err by a logger.(Ëûëà
+W	java:S125"<This block of commented-out lines of code should be removed.(ğ¾Ñ“ûÿÿÿÿ
+D
+java:S1604"(Make this anonymous inner class a lambda(Æ§ì‰üÿÿÿÿ
+r
+java:S3008}"WRename this field "status_thumb" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºÂô¹úÿÿÿÿ
+a
+java:S1874±"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«
+W	java:S125ª"<This block of commented-out lines of code should be removed.(–ì»‘úÿÿÿÿ
+T	java:S106Ø"9Replace this use of System.out or System.err by a logger.(û¡Ÿãûÿÿÿÿ
+i	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†×ğÁúÿÿÿÿ
+L
+java:S1874"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø
+W	java:S125À"<This block of commented-out lines of code should be removed.(«Õ§Àûÿÿÿÿ
+x	java:S116‰"bRename this field "searchCategory_Dropdown" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğ™üˆ
+}	java:S116f"cRename this field "createNew_Broadcaster_SV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ö©€ şÿÿÿÿ
+z
+java:S1104Š"cMake no_broadcast_found_info a static final constant or non-public and provide accessors if needed.(©éáÌ
+^
+java:S1192â
+"GDefine a constant instead of duplicating this literal "Repeat" 7 times.(”·€Š
+D
+java:S1604×"(Make this anonymous inner class a lambda(Çßƒ­ùÿÿÿÿ
 H
 java:S1172ş
 ",Remove this unused method parameter "view1".(ó®ú–ıÿÿÿÿ
-G
-java:S1172„"+Remove this unused method parameter "view".(ÆÈ×ûüÿÿÿÿ
-o
-java:S3776„"SRefactor this method to reduce its Cognitive Complexity from 123 to the 15 allowed.(ÆÈ×ûüÿÿÿÿ
-W	java:S125ˆ"<This block of commented-out lines of code should be removed.(Ê¬…»üÿÿÿÿ
-R	java:S125‹"<This block of commented-out lines of code should be removed.(öîÆÖ
-T	java:S106"9Replace this use of System.out or System.err by a logger.(î«ùäøÿÿÿÿ
 N	java:S106¥"9Replace this use of System.out or System.err by a logger.(¡Úês
-O	java:S106ª"9Replace this use of System.out or System.err by a logger.(°›Ò“
-O	java:S106´"9Replace this use of System.out or System.err by a logger.(ï£„›
-N	java:S106Ã"9Replace this use of System.out or System.err by a logger.(âŞŸv
-T	java:S106Ü"9Replace this use of System.out or System.err by a logger.(å×ùÙüÿÿÿÿ
-R	java:S125Ï"<This block of commented-out lines of code should be removed.(¬£‚†
-W	java:S125ß"<This block of commented-out lines of code should be removed.(ÚæÅîıÿÿÿÿ
-O	java:S106ë"9Replace this use of System.out or System.err by a logger.(©úÒ
-O	java:S106ì"9Replace this use of System.out or System.err by a logger.(Ëûëà
-T	java:S106ò"9Replace this use of System.out or System.err by a logger.(Â˜äûıÿÿÿÿ
-T	java:S106õ"9Replace this use of System.out or System.err by a logger.(×Ûüÿÿÿÿ
-T	java:S106û"9Replace this use of System.out or System.err by a logger.(™îÆ·üÿÿÿÿ
-T	java:S106“"9Replace this use of System.out or System.err by a logger.(È™‡»øÿÿÿÿ
-T	java:S106Ÿ"9Replace this use of System.out or System.err by a logger.(‡ªšøÿÿÿÿ
-W	java:S125²"<This block of commented-out lines of code should be removed.(ùìÈıÿÿÿÿ
-O	java:S106Ö"9Replace this use of System.out or System.err by a logger.(Ê¡ÑÁ
-O	java:S106×"9Replace this use of System.out or System.err by a logger.(Ø¤ÂË
-T	java:S106Ø"9Replace this use of System.out or System.err by a logger.(û¡Ÿãûÿÿÿÿ
-O	java:S106Ù"9Replace this use of System.out or System.err by a logger.(®âŠş
-T	java:S106Ú"9Replace this use of System.out or System.err by a logger.(ƒìÖöùÿÿÿÿ
-T	java:S106Û"9Replace this use of System.out or System.err by a logger.( ¥òìøÿÿÿÿ
-T	java:S106Ü"9Replace this use of System.out or System.err by a logger.(µ¢—üÿÿÿÿ
-T	java:S106İ"9Replace this use of System.out or System.err by a logger.(ÈºàÀÿÿÿÿÿ
-O	java:S106Ş"9Replace this use of System.out or System.err by a logger.(ÃîÌ³
-O	java:S106ß"9Replace this use of System.out or System.err by a logger.(ªî‡¿
-O	java:S106â"9Replace this use of System.out or System.err by a logger.(º…Òú
-O	java:S106ş"9Replace this use of System.out or System.err by a logger.(‚»ö»
-O	java:S106"9Replace this use of System.out or System.err by a logger.(¤Õ¤ª
-O	java:S106Ã"9Replace this use of System.out or System.err by a logger.(¤Õ¤ª
-R	java:S125É"<This block of commented-out lines of code should be removed.(Äóø 
-O	java:S106ä"9Replace this use of System.out or System.err by a logger.(¤Õ¤ª
-R	java:S125ê"<This block of commented-out lines of code should be removed.(Äóø 
-O	java:S106ù"9Replace this use of System.out or System.err by a logger.(¢ÓÓ›
-R	java:S125†"<This block of commented-out lines of code should be removed.(Ú‚¨¥
-R	java:S125³"<This block of commented-out lines of code should be removed.(Ú‚¨¥
-R	java:S125Â"<This block of commented-out lines of code should be removed.(Ú‚¨¥
-h
-java:S3252Õ"LUse static access with "android.content.Context" for "INPUT_METHOD_SERVICE".(‚Â¥ûÿÿÿÿ
-R	java:S125Ö"<This block of commented-out lines of code should be removed.(ÏÉƒ¤
-R	java:S125İ"<This block of commented-out lines of code should be removed.(†€éˆ
-O	java:S106ë"9Replace this use of System.out or System.err by a logger.(ÉÄşÉ
-W	java:S125ş"<This block of commented-out lines of code should be removed.(·ˆ¥Æÿÿÿÿÿ
-i	java:S100"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†×ğÁúÿÿÿÿ
-R	java:S125"<This block of commented-out lines of code should be removed.(ğêª†
-F
-java:S1874’"/Remove this use of "execute"; it is deprecated.(ĞçêŞ
-G
-java:S1172š"+Remove this unused method parameter "view".(˜‚Íçıÿÿÿÿ
-M
-java:S1874£"1Remove this use of "AsyncTask"; it is deprecated.(¯Ø´ıÿÿÿÿ
-a
-java:S1874¥"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(ËĞƒ
-J
-java:S1874¦"4Remove this use of "onPreExecute"; it is deprecated.(”•P
-W	java:S125ª"<This block of commented-out lines of code should be removed.(–ì»‘úÿÿÿÿ
-W	java:S125³"<This block of commented-out lines of code should be removed.(ë‘ÿ¤şÿÿÿÿ
-T	java:S106Ú"9Replace this use of System.out or System.err by a logger.(èà´—ùÿÿÿÿ
-f
-java:S1874å"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(‡‚‹¦øÿÿÿÿ
-n
-java:S3776å"RRefactor this method to reduce its Cognitive Complexity from 29 to the 15 allowed.(‡‚‹¦øÿÿÿÿ
-Q
-java:S1874æ"5Remove this use of "onPostExecute"; it is deprecated.(²ŒäÇûÿÿÿÿ
-T	java:S106í"9Replace this use of System.out or System.err by a logger.(•æÆãüÿÿÿÿ
-W	java:S125ö"<This block of commented-out lines of code should be removed.(˜Éº¤ûÿÿÿÿ
-T
-java:S1197š"8Move the array designator from the variable to the type.(ìï“½üÿÿÿÿ
-N	java:S106Ò"9Replace this use of System.out or System.err by a logger.(¨Æ«
-R	java:S125å"<This block of commented-out lines of code should be removed.(Ú‚¨¥
-R	java:S125ò"<This block of commented-out lines of code should be removed.(÷ôÙ’
-N	java:S106ÿ"9Replace this use of System.out or System.err by a logger.(è¸‹
-O	java:S106ƒ"9Replace this use of System.out or System.err by a logger.(•ê°¹
-R	java:S125„"<This block of commented-out lines of code should be removed.(ÔÕÜ
-R	java:S125"<This block of commented-out lines of code should be removed.(üŒæÄ
-T	java:S106“"9Replace this use of System.out or System.err by a logger.(Ïá’…øÿÿÿÿ
-R	java:S125œ"<This block of commented-out lines of code should be removed.(÷ôÙ’
-W	java:S125"<This block of commented-out lines of code should be removed.(ğ¾Ñ“ûÿÿÿÿ
-R	java:S125ª"<This block of commented-out lines of code should be removed.(÷ôÙ’
-N	java:S106·"9Replace this use of System.out or System.err by a logger.(è¸‹
-O	java:S106»"9Replace this use of System.out or System.err by a logger.(±šŸì
-R	java:S125¼"<This block of commented-out lines of code should be removed.(ÔÕÜ
-R	java:S125Ç"<This block of commented-out lines of code should be removed.(üŒæÄ
-Q
-java:S1161Ö":Add the "@Override" annotation above this method signature(Ãñ˜¹
-Q	java:S125×"<This block of commented-out lines of code should be removed.(×¼à
-Q
-java:S1161Ú":Add the "@Override" annotation above this method signature(ßĞõ
-R	java:S125Û"<This block of commented-out lines of code should be removed.(Šƒòƒ
-Q
-java:S1161Ş":Add the "@Override" annotation above this method signature(—Í¼—
-R	java:S125ß"<This block of commented-out lines of code should be removed.(™­óË
-Q
-java:S1161â":Add the "@Override" annotation above this method signature(ÓŠÓõ
-R	java:S125ô"<This block of commented-out lines of code should be removed.(Ú‚¨¥
-R	java:S125ƒ"<This block of commented-out lines of code should be removed.(Ú‚¨¥
+i	java:S116_"TRename this field "time_card" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷ïÑ
 G
 java:S1172•"+Remove this unused method parameter "view".(Õ–ÀÛşÿÿÿÿ
+i
+java:S1444z"NMake this "public static copyof_wholeBroadcasterDetailsJsonObject" field final(¾ºïúÿÿÿÿ
+?
+java:S1604›"(Make this anonymous inner class a lambda(â¾‰¤
+a
+java:S1874Å"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«
+R	java:S125ò"<This block of commented-out lines of code should be removed.(÷ôÙ’
+l	java:S117õ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÈÆ¢úÿÿÿÿ
+D
+java:S1604‡"(Make this anonymous inner class a lambda(Ë¬úµûÿÿÿÿ
+l	java:S117Ï"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æŒèŒüÿÿÿÿ
+F
+java:S1066"/Merge this if statement with the enclosing one.(‡„İ›
+x	java:S116—"bRename this field "currentHours_Time_12hrs" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯Şëª
+T	java:S106"9Replace this use of System.out or System.err by a logger.(î«ùäøÿÿÿÿ
+l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(üÔŒÂùÿÿÿÿ
+l	java:S117š"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ìï“½üÿÿÿÿ
+k	java:S116Y"VRename this field "header_text" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò²¬˜
+R	java:S125¸"<This block of commented-out lines of code should be removed.(ºÊê
+Q	java:S125×"<This block of commented-out lines of code should be removed.(×¼à
+m
+java:S1192Ø"VDefine a constant instead of duplicating this literal "Something went wrong!" 3 times.(»º«£
+R	java:S125ê"<This block of commented-out lines of code should be removed.(Äóø 
+t	java:S116"^Rename this field "categorySearch_Info" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(—‘¼ı
+d	java:S100§"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ã‰•½
+x	java:S116—"bRename this field "currentHours_Time_24hrs" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¯Şëª
+a
+java:S1192È"KDefine a constant instead of duplicating this literal "dd-MM-yyyy" 4 times.(¡„Â<
+o
+java:S1192‡"XDefine a constant instead of duplicating this literal "Error geting Categories" 4 times.(¢ÓÓ›
+B
+java:S1172Û	"+Remove this unused method parameter "view".(©Ò“¶
+U
+java:S1659}":Declare "noteForAddBroadcaster_STATUS" on a separate line.(ºÂô¹úÿÿÿÿ
+l	java:S117™"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®ø™¸ùÿÿÿÿ
+R	java:S125–"<This block of commented-out lines of code should be removed.(õîûº
+T
+java:S1874¢"=Remove this use of "setSystemUiVisibility"; it is deprecated.(›¹Áğ
+n	java:S116Y"YRename this field "once_repeat_TV" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ò²¬˜
+?
+java:S1185"(Remove this method to simply inherit it.(åš«
+T	java:S106ô"9Replace this use of System.out or System.err by a logger.(€êäşÿÿÿÿ
+d
+java:S1192†"MDefine a constant instead of duplicating this literal "reminderMode" 5 times.(Ğ¢ ¬
+†	java:S116‘"pRename this field "general_note_for_notification_service" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†šşû
+W	java:S125ß"<This block of commented-out lines of code should be removed.(ÚæÅîıÿÿÿÿ
+r	java:S116a"^Rename this field "broadcaster_desc_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ïú—l
+R	java:S125Â"<This block of commented-out lines of code should be removed.(Ú‚¨¥
+R	java:S125Û"<This block of commented-out lines of code should be removed.(Šƒòƒ
+M
+java:S2696¨"6Make the enclosing method "static" or remove this set.(®ÊÚ¹
+q	java:S116d"WRename this field "time_date_LL" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(êÑ“Ìşÿÿÿÿ
+O	java:S106¢"9Replace this use of System.out or System.err by a logger.(ğÍ÷æ
+M
+java:S2696ª"6Make the enclosing method "static" or remove this set.(±Âñ—
+T
+java:S1197Å"8Move the array designator from the variable to the type.(Ş£ÀÊÿÿÿÿÿ
+r	java:S116t"]Rename this field "DATA_WorkManagerID" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ùİß€
+K
+java:S1874ê"/Remove this use of "execute"; it is deprecated.(¾ö…€şÿÿÿÿ
+O	java:S106£"9Replace this use of System.out or System.err by a logger.(İÕµ˜
+o	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ÇÜ†
+a
+java:S1874æ"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«
 Q
-java:S2479°":Remove the non-escaped \u200C character from this literal.(Ÿä“¯
+java:S1141ò"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+R	java:S125Œ"<This block of commented-out lines of code should be removed.(÷Ä•İ
+n	java:S116`"TRename this field "time_desc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
+O	java:S106©"9Replace this use of System.out or System.err by a logger.(°¦Ñ
+W	java:S125ì"<This block of commented-out lines of code should be removed.(İô÷Ñûÿÿÿÿ
+a
+java:S1874"JDon't override a deprecated method or explicitly mark it as "@Deprecated".(åš«
+O	java:S106°"9Replace this use of System.out or System.err by a logger.(¢ÓÓ›
+O	java:S106ä"9Replace this use of System.out or System.err by a logger.(¤Õ¤ª
 j
 java:S1871Ë"NThis branch's code block is the same as the block for the branch on line 2375.(æò£€üÿÿÿÿ
-d
-java:S1871É"NThis branch's code block is the same as the block for the branch on line 2375.(òò¸'
-e
-java:S1871Ñ"NThis branch's code block is the same as the block for the branch on line 2375.(Šãƒà
 j
 java:S1871Í"NThis branch's code block is the same as the block for the branch on line 2375.(´æÅéÿÿÿÿÿ
-j
-java:S1871Ó"NThis branch's code block is the same as the block for the branch on line 2375.(Ş¼æŒşÿÿÿÿ
-d
-java:S1871Ï"NThis branch's code block is the same as the block for the branch on line 2375.(”²ãb
+R	java:S125©"<This block of commented-out lines of code should be removed.(ğÍ²
+R	java:S125³"<This block of commented-out lines of code should be removed.(ÊäÕ®
+{
+java:S3008}"`Rename this field "add_broadcaster_thumb" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ºÂô¹úÿÿÿÿ
+O	java:S106ß"9Replace this use of System.out or System.err by a logger.(ªî‡¿
+W	java:S125ö"<This block of commented-out lines of code should be removed.(˜Éº¤ûÿÿÿÿ
+R	java:S125œ"<This block of commented-out lines of code should be removed.(÷ôÙ’
+T	java:S106“"9Replace this use of System.out or System.err by a logger.(Ïá’…øÿÿÿÿ
 B
-java:S1481ê"+Remove this unused "minute" local variable.(¤Àığ
+java:S1172ç	"+Remove this unused method parameter "view".(şÏÏë
+
+java:S1104z"tMake copyof_wholeBroadcasterDetailsJsonObject a static final constant or non-public and provide accessors if needed.(¾ºïúÿÿÿÿ
+O
+java:S1197Æ"8Move the array designator from the variable to the type.(Ğäç×
+i	java:S116_"TRename this field "date_card" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷ïÑ
+W	java:S125ş"<This block of commented-out lines of code should be removed.(·ˆ¥Æÿÿÿÿÿ
+T	java:S106Ü"9Replace this use of System.out or System.err by a logger.(å×ùÙüÿÿÿÿ
+g	java:S117®"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ù§“
+c
+java:S1192¤"LDefine a constant instead of duplicating this literal "broadcasts" 10 times.(´•ê¬
+g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÀØ”
+H
+java:S1659—"1Declare "currentMinutes_Time" on a separate line.(¯Şëª
+Q
+java:S1141Ÿ"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+l	java:S117­"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æŒèŒüÿÿÿÿ
+Z
+java:S1659‘"CDeclare "general_note_for_notification_service" on a separate line.(†šşû
+i	java:S100ÿ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŸÏ¸ûÿÿÿÿ
+O	java:S106â"9Replace this use of System.out or System.err by a logger.(º…Òú
+A
+java:S1659"*Declare "searchLayout" on a separate line.(—‘¼ı
+R	java:S125İ"<This block of commented-out lines of code should be removed.(†€éˆ
+W	java:S125İ"<This block of commented-out lines of code should be removed.(–ì»‘úÿÿÿÿ
+T	java:S106Ÿ"9Replace this use of System.out or System.err by a logger.(‡ªšøÿÿÿÿ
+M
+java:S1874£"1Remove this use of "AsyncTask"; it is deprecated.(¯Ø´ıÿÿÿÿ
+r	java:S116n"XRename this field "DATA_remindMe" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(øíŒÂûÿÿÿÿ
+ƒ
+java:S1104}"hMake noteForAddBroadcaster_STATUS a static final constant or non-public and provide accessors if needed.(ºÂô¹úÿÿÿÿ
+Q
+java:S1141ê"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+Q
+java:S1161Ú":Add the "@Override" annotation above this method signature(ßĞõ
+n	java:S116j"TRename this field "DATA_Name" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(»±æ°ÿÿÿÿÿ
+g	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ìĞïö
+R	java:S125Û"<This block of commented-out lines of code should be removed.(úâì°
+O	java:S106à"9Replace this use of System.out or System.err by a logger.(½‹³
+y
+java:S3008Š"bRename this field "no_broadcast_found_info" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(©éáÌ
+Q
+java:S1874æ"5Remove this use of "onPostExecute"; it is deprecated.(²ŒäÇûÿÿÿÿ
+N	java:S106ÿ"9Replace this use of System.out or System.err by a logger.(è¸‹
+R	java:S125ƒ"<This block of commented-out lines of code should be removed.(Ú‚¨¥
+D
+java:S1604õ"(Make this anonymous inner class a lambda(Àæ…Öúÿÿÿÿ
+K
+java:S1066¥"/Merge this if statement with the enclosing one.(ª¨ş×ûÿÿÿÿ
+g	java:S117£"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Óö³µ
+O	java:S106Ù"9Replace this use of System.out or System.err by a logger.(®âŠş
+r	java:S116e"]Rename this field "cancel_broadcaster" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–‚¿
+D
+java:S1604æ
+"(Make this anonymous inner class a lambda(±“´ğûÿÿÿÿ
+T	java:S106õ"9Replace this use of System.out or System.err by a logger.(×Ûüÿÿÿÿ
+V	java:S125["<This block of commented-out lines of code should be removed.(ì„Ğñúÿÿÿÿ
+E
+java:S1066·"/Merge this if statement with the enclosing one.(˜‹ú 
+N	java:S106Ã"9Replace this use of System.out or System.err by a logger.(âŞŸv
+W	java:S125²"<This block of commented-out lines of code should be removed.(ùìÈıÿÿÿÿ
+e
+java:S1871Ñ"NThis branch's code block is the same as the block for the branch on line 2375.(Šãƒà
+T	java:S106û"9Replace this use of System.out or System.err by a logger.(™îÆ·üÿÿÿÿ
+P	java:S125g"<This block of commented-out lines of code should be removed.(Ù›Š8
+R	java:S125‹"<This block of commented-out lines of code should be removed.(öîÆÖ
+w
+java:S1104~"aMake addBroadcaster_Layout a static final constant or non-public and provide accessors if needed.(ÆÎ¼ù
+V	java:S110Q"<This class has 9 parents which is greater than 5 authorized.(Ó·äÖıÿÿÿÿ
+v
+java:S3008~"`Rename this field "addBroadcaster_Layout" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÆÎ¼ù
+T	java:S106Ú"9Replace this use of System.out or System.err by a logger.(ƒìÖöùÿÿÿÿ
+O	java:S106õ"9Replace this use of System.out or System.err by a logger.(úüàÁ
+R	java:S125Ö"<This block of commented-out lines of code should be removed.(ÏÉƒ¤
+O	java:S106Ô"9Replace this use of System.out or System.err by a logger.(™ÃšÂ
+T	java:S106æ"9Replace this use of System.out or System.err by a logger.(˜Å¡Õüÿÿÿÿ
+O	java:S106Ö"9Replace this use of System.out or System.err by a logger.(Ê¡ÑÁ
+O	java:S106­	"9Replace this use of System.out or System.err by a logger.(¢ÓÓ›
+l	java:S117‘"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùí™“üÿÿÿÿ
+v
+java:S1104h"`Make broadcaster_Listview a static final constant or non-public and provide accessors if needed.(ˆò½ª
+n
+java:S3776ğ"RRefactor this method to reduce its Cognitive Complexity from 22 to the 15 allowed.(¼ªÃşÿÿÿÿ
+x	java:S116„"]Rename this field "search_category_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¢Ÿë±ùÿÿÿÿ
+O	java:S106Ö"9Replace this use of System.out or System.err by a logger.(¢½˜Œ
+T	java:S106í"9Replace this use of System.out or System.err by a logger.(•æÆãüÿÿÿÿ
+R	java:S125ô"<This block of commented-out lines of code should be removed.(Ú‚¨¥
+R
+java:S2696Š"6Make the enclosing method "static" or remove this set.(°Í£Úøÿÿÿÿ
+G
+java:S1172å"+Remove this unused method parameter "view".(Èış¸ıÿÿÿÿ
+M
+java:S2696ı"6Make the enclosing method "static" or remove this set.(Ğé•ã
+K
+java:S1874É"/Remove this use of "execute"; it is deprecated.(ŸËØÊÿÿÿÿÿ
+R	java:S125€"<This block of commented-out lines of code should be removed.(´Ëİ‚
+\
+java:S1858Ÿ"@"format" returns a string, there's no need to call "toString()".(ôö€şÿÿÿÿ
+T	java:S106Û"9Replace this use of System.out or System.err by a logger.( ¥òìøÿÿÿÿ
+r	java:S116a"^Rename this field "broadcaster_name_ET" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ïú—l
+M
+java:S1444}"2Make this "public static status_thumb" field final(ºÂô¹úÿÿÿÿ
+q	java:S116Œ"\Rename this field "All_category_list" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(²Şì
+
+W	java:S125ß"<This block of commented-out lines of code should be removed.(¹Ãİäùÿÿÿÿ
+R	java:S125„"<This block of commented-out lines of code should be removed.(ñú™ 
+i	java:S116q"TRename this field "DATA_Days" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ª§İ‘
+q	java:S116X"WRename this field "customFont_M" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(É–Ç¼øÿÿÿÿ
+M
+java:S1874ó"1Remove this use of "AsyncTask"; it is deprecated.(ÄÇ¢çùÿÿÿÿ
+B
+java:S1172Û"+Remove this unused method parameter "view".(óàş
+H
+java:S1444‡"1Make this "public static isSearching" field final(»ˆ´¿
+T	java:S106Ã"9Replace this use of System.out or System.err by a logger.(……›ˆüÿÿÿÿ
+|
+java:S1104}"aMake add_broadcaster_thumb a static final constant or non-public and provide accessors if needed.(ºÂô¹úÿÿÿÿ
+F
+java:S3740‰"/Provide the parametrized type for this generic.(ğ™üˆ
+F
+java:S1659b"0Declare "autoBackupCheckBox" on a separate line.(äñàö
+z
+java:S1157º"cReplace these toUpperCase()/toLowerCase() and equals() calls with a single equalsIgnoreCase() call.(šôŞò
+p	java:S116e"[Rename this field "save_broadcaster" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–‚¿
+Q
+java:S2209Ü"5Change this instance-reference to a static reference.(œ‘·óÿÿÿÿÿ
+R	java:S125Î"<This block of commented-out lines of code should be removed.(­ø¬³
+l	java:S117"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†×ğÁúÿÿÿÿ
+M
+java:S2696ƒ"6Make the enclosing method "static" or remove this set.(î¤ëº
+Q
+java:S1854ê":Remove this useless assignment to local variable "minute".(¤Àığ
+r	java:S116˜"\Rename this field "currentPM_AM_Time" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–¸Òö
+O	java:S106ƒ"9Replace this use of System.out or System.err by a logger.(•ê°¹
+i	java:S100Œ"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷½Ñûÿÿÿÿ
+C
+java:S1659‘",Declare "autoStart_desc" on a separate line.(†šşû
+W	java:S125Š	"<This block of commented-out lines of code should be removed.(ÒĞóÛüÿÿÿÿ
+g	java:S117Æ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ğäç×
+}	java:S116›"bRename this field "SelectedTime_TimePicker" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(âéüÿÿÿÿ
+
+java:S1186Æ"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ñ¢®Êøÿÿÿÿ
+J
+java:S1874¦"4Remove this use of "onPreExecute"; it is deprecated.(”•P
+R	java:S125"<This block of commented-out lines of code should be removed.(ğêª†
+l	java:S117™"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(üÔŒÂùÿÿÿÿ
+D
+java:S1659`")Declare "Backup_head" on a separate line.(Ûò®õúÿÿÿÿ
+T	java:S106¾"9Replace this use of System.out or System.err by a logger.(ÿäÚÿÿÿÿÿÿ
+F
+java:S1659e"0Declare "cancel_broadcaster" on a separate line.(–‚¿
+l	java:S117õ"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æŒèŒüÿÿÿÿ
+l	java:S117¹"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(®ò§Üÿÿÿÿÿ
+R	java:S125‰"<This block of commented-out lines of code should be removed.(Ó¢Ÿ¦
+g	java:S117â
+"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”·€Š
+a
+java:S1192"JDefine a constant instead of duplicating this literal "Remind if" 3 times.(¤Õ¤ª
+B
+java:S1172§"+Remove this unused method parameter "view".(†±¯¦
+>
+java:S1659`"#Declare "month" on a separate line.(Ûò®õúÿÿÿÿ
+
+java:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ŸÓ¨¹üÿÿÿÿ
+T	java:S106²"9Replace this use of System.out or System.err by a logger.(ò’ïãıÿÿÿÿ
+p	java:S116`"VRename this field "Backup_head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûò®õúÿÿÿÿ
+O	java:S106ª"9Replace this use of System.out or System.err by a logger.(°›Ò“
+R	java:S125¼"<This block of commented-out lines of code should be removed.(ÔÕÜ
+F
+java:S1066¬"/Merge this if statement with the enclosing one.(É´¿…
+g	java:S117­"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÍÛÿ…
+Q
+java:S1161Ş":Add the "@Override" annotation above this method signature(—Í¼—
+L
+java:S1874ç"5Remove this use of "onPostExecute"; it is deprecated.(£Äÿø
+o	java:S116‘"YRename this field "autoStart_Head" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(†šşû
+E
+java:S1125Ä")Remove the literal "false" boolean value.(ªâø²ùÿÿÿÿ
+Q
+java:S1444~";Make this "public static addBroadcaster_Layout" field final(ÆÎ¼ù
+T
+java:S1197š"8Move the array designator from the variable to the type.(ìï“½üÿÿÿÿ
+g	java:S117â"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(«Òœ¿
+T	java:S106×"9Replace this use of System.out or System.err by a logger.(—ĞáÅûÿÿÿÿ

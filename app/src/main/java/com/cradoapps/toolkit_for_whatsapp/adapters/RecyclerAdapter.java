@@ -2,6 +2,7 @@ package com.cradoapps.toolkit_for_whatsapp.adapters;
 
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.cardview.widget.CardView;
+import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -154,8 +156,8 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
                     @Override
                     public void onClick(View v) {
 
-
-                        FileOperations.shareFile(mDataset.get(ourPosition), mContext, contentType);
+                        //FileOperations.shareFile(mDataset.get(ourPosition), mContext, contentType);
+                        shareFile(mDataset.get(ourPosition));
 
 
                     }
@@ -225,6 +227,36 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
 
             }
         }
+    }
+
+    public void shareFile(File file) {
+        try {
+            ArrayList<Uri> uris = new ArrayList<>();
+
+
+            Uri fileURI = FileProvider.getUriForFile(
+                    mContext,
+                    mContext
+                            .getPackageName() + ".provider", file);
+            uris.add(fileURI);
+
+
+            Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
+
+            String[] mimeTypes = {"image/*", "video/*"};
+            intent.setType("*/*");
+            //intent.setPackage("com.whatsapp");   // restrict to whatsapp
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            //intent.putExtra(Intent.EXTRA_TEXT, "I'm the body.");    //new
+            intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+            mContext.startActivity(Intent.createChooser(intent, "Sharing " + uris.size() + " files.."));
+        } catch (Exception e) {
+            CrashReport.convertAndWriteExceptionToCrashReport(e, mContext);
+            e.printStackTrace();
+        }
+
+
     }
 
 
