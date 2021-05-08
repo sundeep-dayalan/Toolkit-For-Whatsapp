@@ -151,3 +151,9 @@ Zapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/Broadcaster/Broad
 iapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Addons/StickerGenerator/StickerPackListActivity.java,8\c\8c3f2302f61c68b32e759323f93cbe6872607ff2
 €
 Papp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/PermissionHelper.java,0\0\00a24e04c2c221b310a1ab527f4707b34e300f41
+‚
+Rapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/WhatsappStories.java,8\7\8789d923e868fe0031a01da054ab711511d87da8
+”
+dapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/activity/FileViewer/All_Format_File_Viewer.java,3\a\3aaab3a7bf435bd067dcfe5043074fde8c5863d4
+‡
+Wapp/src/main/java/com/cradoapps/toolkit_for_whatsapp/Utils/FirebaseMessageReceiver.java,1\c\1ccf93de1106c7a6cc6abdd3f6c3ed07fc8f2ef4

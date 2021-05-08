@@ -54,7 +54,6 @@
             />
 
         <LinearLayout
-            android:id="@+id/undoRedoLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
@@ -669,7 +668,6 @@
 
 
             <com.balysv.materialripple.MaterialRippleLayout
-                android:id="@+id/infoRipple"
                 app:mrl_rippleOverlay="@bool/rippleOverlay"
                 app:mrl_rippleColor="@color/rippleColorForLightSurface"
                 app:mrl_rippleHover="@bool/rippleHover"

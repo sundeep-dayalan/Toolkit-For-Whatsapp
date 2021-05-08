@@ -1,0 +1,5 @@
+
+V	java:S125#"<This block of commented-out lines of code should be removed.(Üâ÷‚şÿÿÿÿ
+f	java:S117J"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ûûî…
+]	java:S110"<This class has 6 parents which is greater than 5 authorized.(Üø§ïøÿÿÿÿ8Œ–İì’/
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
