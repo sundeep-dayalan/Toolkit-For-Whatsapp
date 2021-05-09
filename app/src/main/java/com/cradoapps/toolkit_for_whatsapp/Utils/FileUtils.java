@@ -54,7 +54,7 @@ public class FileUtils {
 
     public static boolean isExternalStoragePermissionGiven(){
         boolean permissionGranted=false;
-        if (Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT!=30) {
+       /* if (Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT!=30) {
             if (ContextCompat.checkSelfPermission(App.getAppContext(),
                     Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
 
@@ -70,10 +70,25 @@ public class FileUtils {
             }else{
                 permissionGranted=true;
             }
+        }*/
+
+        if (Build.VERSION.SDK_INT >= 23 ) {
+            if (ContextCompat.checkSelfPermission(App.getAppContext(),
+                    Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+
+                permissionGranted = false;
+
+            }else{
+                permissionGranted=true;
+            }
+
         }
+
 
         return permissionGranted;
     }
+
+
 
     public void createOrCheck_fileAvailability(String path, Boolean isDirectory) {
 

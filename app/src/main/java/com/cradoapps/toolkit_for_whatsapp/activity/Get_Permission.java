@@ -62,7 +62,8 @@ public class Get_Permission extends AppCompatActivity {
     }
 
     public void allow(View view) {
-        if (Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT!=30) {
+
+     /*   if (Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT!=30) {
 
 
             final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
@@ -93,7 +94,19 @@ public class Get_Permission extends AppCompatActivity {
             }
 
 
+        }*/
+
+        if (Build.VERSION.SDK_INT >= 23) {
+
+
+            final String[] permissions = new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+
+
+            ActivityCompat.requestPermissions(this, permissions, 123);
+
+
         }
+
     }
 
     public void deny(View view) {
@@ -148,9 +161,21 @@ public class Get_Permission extends AppCompatActivity {
     }
     public void next(View view) {
 
+        if(FileUtils.isExternalStoragePermissionGiven()){
+            next.setText("Thanks for unboxing the Toolkit!");
+            view.setClickable(false);
+            view.setEnabled(false);
+            Intent intent = new Intent(Get_Permission.this, HomeActivity.class);
+
+            startActivity(intent);
+        }
+        else{
+            Toast.makeText(this, getString(R.string.if_not_permitted), Toast.LENGTH_SHORT).show();
+        }
 
 
-        if(Build.VERSION.SDK_INT==30   ){
+
+   /*     if(Build.VERSION.SDK_INT==30   ){
 
 
             if(!Environment.isExternalStorageManager()){
@@ -179,7 +204,7 @@ public class Get_Permission extends AppCompatActivity {
             Intent intent = new Intent(Get_Permission.this, HomeActivity.class);
 
             startActivity(intent);
-        }
+        }*/
 
     }
 

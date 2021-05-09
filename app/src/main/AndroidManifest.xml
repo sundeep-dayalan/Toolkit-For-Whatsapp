@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.ACCESS_ALL_DOWNLO ADS" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+<!--    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />-->
 
     <queries>
         <package android:name="com.whatsapp" />
@@ -27,6 +27,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:largeHeap="true"
+        android:requestLegacyExternalStorage="true"
         >
         <activity
             android:name="com.cradoapps.toolkit_for_whatsapp.activity.AppIntroduction"
