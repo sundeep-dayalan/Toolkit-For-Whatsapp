@@ -335,7 +335,9 @@ public class Constants {
             WHATSAPP_STATUS_DIRECTORY = Environment.getExternalStorageDirectory().toString() + "/WhatsApp/Media/.Statuses";
         }
 
+        System.out.println("WHATSAPP_STATUS_DIRECTORY: "+WHATSAPP_STATUS_DIRECTORY);
 
+        //checkAndCreateDirectory(WHATSAPP_STATUS_DIRECTORY);
         return WHATSAPP_STATUS_DIRECTORY;
     }
 

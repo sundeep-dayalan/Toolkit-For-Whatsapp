@@ -187,9 +187,9 @@ public class HomeActivity extends AppCompatActivity
 
             checkWhatsAppFilesAvailablility();
 
-            if(new InternetConnectivityHelper(HomeActivity.this).isOnline()){
-                new UpdateFCM().execute();
-            }
+//            if(new InternetConnectivityHelper(HomeActivity.this).isOnline()){
+//                new UpdateFCM().execute();
+//            }
 
             System.out.println("SHARED PREFS: "+SharedPrefs.getAllSharePreferences(getApplicationContext()));
 
@@ -1338,6 +1338,18 @@ public class HomeActivity extends AppCompatActivity
                 System.out.println("whatsappMediaSize: " + whatsappMediaSize);
                 System.out.println("totalStorageSize: " + totalStorageSize);
                 if (whatsappMediaSize != 0 && totalStorageSize != 0) {
+
+                    memory_guage.setStartValue(0);
+
+
+                    int totalStorageSizeInt = (int) KBToMB(totalStorageSize);
+                    System.out.println("totalStorageSizeInt: " + totalStorageSizeInt);
+                    memory_guage.setEndValue(totalStorageSizeInt);
+                    TOTAL_STORAGE_SIZE = convertToStringRepresentation(totalStorageSize);
+                    System.out.println("TOTAL_STORAGE_SIZE: " + TOTAL_STORAGE_SIZE);
+                    total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
+
+
                     int whatsappMediaSizeInt = (int) KBToMB(whatsappMediaSize);
                     System.out.println("whatsappMediaSizeInt: " + whatsappMediaSizeInt);
                     memory_guage.setValue(whatsappMediaSizeInt);
@@ -1346,13 +1358,7 @@ public class HomeActivity extends AppCompatActivity
                     System.out.println("TOTAL_MEDIA_SIZE: " + TOTAL_MEDIA_SIZE);
                     total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
 
-                    memory_guage.setStartValue(0);
-                    int totalStorageSizeInt = (int) KBToMB(totalStorageSize);
-                    System.out.println("totalStorageSizeInt: " + totalStorageSizeInt);
-                    memory_guage.setEndValue(totalStorageSizeInt);
-                    TOTAL_STORAGE_SIZE = convertToStringRepresentation(totalStorageSize);
-                    System.out.println("TOTAL_STORAGE_SIZE: " + TOTAL_STORAGE_SIZE);
-                    total_Media_Size_Range_TV.setText(TOTAL_MEDIA_SIZE + " / " + TOTAL_STORAGE_SIZE);
+
                 }
             }
         });
@@ -2133,122 +2139,122 @@ public class HomeActivity extends AppCompatActivity
     }
 
 
-    private class RecordCrashReportInServer extends AsyncTask<String, String, Response> {
-        @Override
-        protected void onPreExecute() {
-            super.onPreExecute();
-
-
-        }
-
-        @Override
-        protected Response doInBackground(String... paths) {
-
-
-            if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
-
-                String usageData = SharedPrefs.getAllSharePreferences(App.getAppContext()).toString();
-                String crashData = paths[0];
-                String body = usageData + "\\n" + crashData;
-                String requestPayload = "{\"body\":\"" + body + "\"}";
-
-                System.out.println("PUT REQUEST: " + requestPayload);
-                try {
-                    Response response = new HttpEngine().executePutRequest(Constants.get_CrashReportRecord_Url_API_PUT(), requestPayload);
-
-                    if (response.isSuccessful()) {
-                        try {
-                            System.out.println("API RECORD RESPONSE: " + response.body().string());
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                    } else {
-                        System.out.println("API RECORD FAILED: " + response.body().string());
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    return null;
-                }
-            }
-
-            return null;
-
-
-        }
-
-        @Override
-        protected void onPostExecute(Response response) {
-            super.onPostExecute(response);
-
-
-        }
-    }
-
-    private class UpdateFCM extends AsyncTask<String, String, Response> {
-        @Override
-        protected void onPreExecute() {
-            super.onPreExecute();
-
-        }
-
-        @Override
-        protected Response doInBackground(String... paths) {
-
-
-            FirebaseMessaging.getInstance().getToken()
-                    .addOnCompleteListener(new OnCompleteListener<String>() {
-                        @Override
-                        public void onComplete(@NonNull Task<String> task) {
-                            if (!task.isSuccessful()) {
-                                Log.w("FAIL", "Fetching FCM registration token failed", task.getException());
-
-                            }
-                            else{
-
-
-                                String fcmToken  = task.getResult();
-
-                                System.out.println("fcmToken: "+ fcmToken);
-
-                            }
-
-                        }
-                    });
-
-
-
-//            String requestPayload="{\n" +
-//                    "  \"pushNotificationId\": \""+ SharedPrefs.getStringPreference(MySubscribedStickerPacks.this,"fcm_token")  +"\" ,\n" +
-//                    "  \"email\": \""+email+"\"\n" +
-//                    "}";
+//    private class RecordCrashReportInServer extends AsyncTask<String, String, Response> {
+//        @Override
+//        protected void onPreExecute() {
+//            super.onPreExecute();
 //
-//            System.out.println("PUT REQUEST: "+requestPayload);
-//            Response response=null;
-//            try {
-//                response=new HttpEngine().executePutRequest(RoutePath.getApiPathForUpdatingFcmToken_PUT() , requestPayload);
-//            } catch (IOException e) {
-//                e.printStackTrace();
-//                return null;
-//            }
-            return null;
-
-
-        }
-
-        @Override
-        protected void onPostExecute(Response response) {
-            super.onPostExecute(response);
-
-//            if(response!=null && response.isSuccessful()) {
+//
+//        }
+//
+//        @Override
+//        protected Response doInBackground(String... paths) {
+//
+//
+//            if (new InternetConnectivityHelper(App.getAppContext()).isOnline()) {
+//
+//                String usageData = SharedPrefs.getAllSharePreferences(App.getAppContext()).toString();
+//                String crashData = paths[0];
+//                String body = usageData + "\\n" + crashData;
+//                String requestPayload = "{\"body\":\"" + body + "\"}";
+//
+//                System.out.println("PUT REQUEST: " + requestPayload);
 //                try {
-//                    System.out.println("FCM PUT RESPONSE: " + response.body().string());
+//                    Response response = new HttpEngine().executePutRequest(Constants.get_CrashReportRecord_Url_API_PUT(), requestPayload);
+//
+//                    if (response.isSuccessful()) {
+//                        try {
+//                            System.out.println("API RECORD RESPONSE: " + response.body().string());
+//                        } catch (IOException e) {
+//                            e.printStackTrace();
+//                        }
+//                    } else {
+//                        System.out.println("API RECORD FAILED: " + response.body().string());
+//                    }
 //                } catch (IOException e) {
 //                    e.printStackTrace();
+//                    return null;
 //                }
 //            }
+//
+//            return null;
+//
+//
+//        }
+//
+//        @Override
+//        protected void onPostExecute(Response response) {
+//            super.onPostExecute(response);
+//
+//
+//        }
+//    }
 
-        }
-    }
+//    private class UpdateFCM extends AsyncTask<String, String, Response> {
+//        @Override
+//        protected void onPreExecute() {
+//            super.onPreExecute();
+//
+//        }
+//
+//        @Override
+//        protected Response doInBackground(String... paths) {
+//
+//
+//            FirebaseMessaging.getInstance().getToken()
+//                    .addOnCompleteListener(new OnCompleteListener<String>() {
+//                        @Override
+//                        public void onComplete(@NonNull Task<String> task) {
+//                            if (!task.isSuccessful()) {
+//                                Log.w("FAIL", "Fetching FCM registration token failed", task.getException());
+//
+//                            }
+//                            else{
+//
+//
+//                                String fcmToken  = task.getResult();
+//
+//                                System.out.println("fcmToken: "+ fcmToken);
+//
+//                            }
+//
+//                        }
+//                    });
+//
+//
+//
+////            String requestPayload="{\n" +
+////                    "  \"pushNotificationId\": \""+ SharedPrefs.getStringPreference(MySubscribedStickerPacks.this,"fcm_token")  +"\" ,\n" +
+////                    "  \"email\": \""+email+"\"\n" +
+////                    "}";
+////
+////            System.out.println("PUT REQUEST: "+requestPayload);
+////            Response response=null;
+////            try {
+////                response=new HttpEngine().executePutRequest(RoutePath.getApiPathForUpdatingFcmToken_PUT() , requestPayload);
+////            } catch (IOException e) {
+////                e.printStackTrace();
+////                return null;
+////            }
+//            return null;
+//
+//
+//        }
+//
+//        @Override
+//        protected void onPostExecute(Response response) {
+//            super.onPostExecute(response);
+//
+////            if(response!=null && response.isSuccessful()) {
+////                try {
+////                    System.out.println("FCM PUT RESPONSE: " + response.body().string());
+////                } catch (IOException e) {
+////                    e.printStackTrace();
+////                }
+////            }
+//
+//        }
+//    }
 
 
 }
