@@ -12,7 +12,7 @@ import java.util.Comparator;
 public class FilesData {
 
 
-    private static final String WHATSAPP_STATUSES_LOCATION = Constants.WHATSAPP_STATUSES_LOCATION;
+    private static final String WHATSAPP_STATUSES_LOCATION = Constants.get_WHATSAPP_STATUS_DIRECTORY();
     private static final String SAVED_FILES_LOCATION = Constants.WHATSAPPSTATUS_DIRECTORY_PATH;
     private static ArrayList<File> whatsAppFilesImages = new ArrayList<>();
     private static ArrayList<File> whatsAppFilesVideos = new ArrayList<>();
@@ -27,7 +27,7 @@ public class FilesData {
         whatsAppFilesVideos.clear();
 
         File[] files;
-        File parentDir = new File(Environment.getExternalStorageDirectory().toString() + WHATSAPP_STATUSES_LOCATION);
+        File parentDir = new File( WHATSAPP_STATUSES_LOCATION);
 
 //        if (!parentDir.exists())
 //            parentDir.mkdirs();

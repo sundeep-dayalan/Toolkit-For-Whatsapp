@@ -101,7 +101,7 @@ public class HomeActivity extends AppCompatActivity
 
 
     private int pressedButtonId = 0;
-    private static final String WHATSAPP_STATUSES_LOCATION = Constants.WHATSAPP_STATUSES_LOCATION;
+    private static final String WHATSAPP_STATUSES_LOCATION = Constants.get_WHATSAPP_STATUS_DIRECTORY();
 
     //pressedButtonId = 1 for recent stories
     //pressedButtonId = 2 for saved stories
@@ -1607,7 +1607,7 @@ public class HomeActivity extends AppCompatActivity
     private void getRecentStoriesCount() {
 
         File[] files = null;
-        File parentDir = new File(Environment.getExternalStorageDirectory().toString() + WHATSAPP_STATUSES_LOCATION);
+        File parentDir = new File(WHATSAPP_STATUSES_LOCATION);
 
 //        if (!parentDir.exists())
 //            parentDir.mkdirs();
@@ -1798,7 +1798,7 @@ public class HomeActivity extends AppCompatActivity
 
 
 
-        if (new File(Environment.getExternalStorageDirectory() + WHATSAPP_STATUSES_LOCATION).exists()) {
+        if (new File(WHATSAPP_STATUSES_LOCATION).exists()) {
             QuickAccess.incrementRecentDataForActivity(Constants.QUICKACCESS_WHATSAPP_STATUS_Activity);
             pressedButtonId = 1;
             if (showIntertitialAd()) {

@@ -2,6 +2,10 @@ package com.cradoapps.toolkit_for_whatsapp.Utils;
 
 import android.os.Environment;
 
+import com.cradoapps.whatsapp_toolkit.BuildConfig;
+
+import java.io.File;
+
 public class Constants {
 
     public final static String SHARED_PREF_NAME = "crado";
@@ -10,24 +14,27 @@ public class Constants {
     public final static String COMPANY_INSTAGRAM_USERNAME = "cradoapps";
     public final static String COMPANY_TWITTER_USERNAME = "Cradoapps";
 
-    public static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
+//    public static final String WHATSAPP_STATUSES_LOCATION = "/WhatsApp/Media/.Statuses";
     //public static final String WHATSAPP_STATUSES_LOCATION = "/Testcopy/Media/.Statuses";
 
-    public final static String COMPANY_ROOT_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/";
+//    public final static String COMPANY_ROOT_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/";
     public final static String COMPANY_TEMP_DIRECTORY_FOLDER_NAME = ".temp/";
 
 
-    public final static String COMPANY_TEMP_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
+//    public final static String COMPANY_TEMP_DIRECTORY = Environment.getExternalStorageDirectory() + "/" + COMPANY_NAME + "/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
 
 
     public final static String ROOT_DIRECTORY_NAME = "Toolkit for Whatsapp/";
-    public final static String ROOT_DIRECTORY = COMPANY_ROOT_DIRECTORY + ROOT_DIRECTORY_NAME;
+//    public final static String ROOT_DIRECTORY = COMPANY_ROOT_DIRECTORY + ROOT_DIRECTORY_NAME;
+    public final static String ROOT_DIRECTORY = get_COMPANY_ROOT_DIRECTORY() + ROOT_DIRECTORY_NAME;
 
     public final static String ROOT_TEMP_DIRECTORY_NAME = "Toolkit for Whatsapp/";
-    public final static String ROOT_TEMP_DIRECTORY = COMPANY_TEMP_DIRECTORY + ROOT_TEMP_DIRECTORY_NAME;
+//    public final static String ROOT_TEMP_DIRECTORY = COMPANY_TEMP_DIRECTORY + ROOT_TEMP_DIRECTORY_NAME;
+    public final static String ROOT_TEMP_DIRECTORY = get_COMPANY_TEMP_DIRECTORY() + ROOT_TEMP_DIRECTORY_NAME;
 
     public final static String ERRORLOGS_FOLDERNAME = "Logs/";
-    public final static String ERRORLOGS_ROOT = COMPANY_TEMP_DIRECTORY + ERRORLOGS_FOLDERNAME;
+//    public final static String ERRORLOGS_ROOT = COMPANY_TEMP_DIRECTORY + ERRORLOGS_FOLDERNAME;
+    public final static String ERRORLOGS_ROOT = get_COMPANY_TEMP_DIRECTORY() + ERRORLOGS_FOLDERNAME;
     public final static String ERRORLOGS_ROOT_DIRECTORY = ERRORLOGS_ROOT + ROOT_TEMP_DIRECTORY_NAME;
     public final static String ERRORLOGS_FILENAME = "Crash-Report.txt";
     public final static String ERRORLOGS_FILE_PATH = ERRORLOGS_ROOT_DIRECTORY + ERRORLOGS_FILENAME;
@@ -197,5 +204,101 @@ public class Constants {
 
 
     public static boolean isInstantDownload=false;
+
+
+    //New storage changes
+
+    public static int getSdkVersion() {
+        return android.os.Build.VERSION.SDK_INT;
+    }
+
+    public static String get_COMPANY_ROOT_DIRECTORY() {
+
+        String APP_BASE_STORAGE_PATH = "";
+        if (getSdkVersion() == 30) {
+            APP_BASE_STORAGE_PATH = getDefaultStoragePathForAndroid11() + "/" + COMPANY_NAME + "/";
+
+        } else {
+            APP_BASE_STORAGE_PATH = Environment.getExternalStorageDirectory().toString()
+                    + "/Android/Media/" +
+                    BuildConfig.APPLICATION_ID + "/" + COMPANY_NAME + "/";
+        }
+        checkAndCreateDirectory(APP_BASE_STORAGE_PATH);
+        System.out.println("APP_BASE_STORAGE_PATH: " + APP_BASE_STORAGE_PATH);
+
+        return APP_BASE_STORAGE_PATH;
+    }
+
+
+    public static String get_COMPANY_TEMP_DIRECTORY() {
+
+
+        String APP_BASE_STORAGE_PATH = "";
+        if (getSdkVersion() == 30) {
+
+            APP_BASE_STORAGE_PATH = getDefaultStoragePathForAndroid11() + "/" + COMPANY_NAME + "/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
+
+//                System.out.println("App base storage exists"+new File(APP_BASE_STORAGE_PATH).exists());
+
+        } else {
+            APP_BASE_STORAGE_PATH = Environment.getExternalStorageDirectory().toString()
+                    + "/Android/Media/" +
+                    BuildConfig.APPLICATION_ID + "/" + COMPANY_TEMP_DIRECTORY_FOLDER_NAME;
+        }
+        System.out.println("App Base Storage: TEMP:  "+APP_BASE_STORAGE_PATH);
+        checkAndCreateDirectory(APP_BASE_STORAGE_PATH);
+        return APP_BASE_STORAGE_PATH;
+    }
+
+    public static String getDefaultStoragePathForAndroid11() {
+        String mediaStorageFilePath = "/storage/emulated/0/Android/media/";
+        File dir = new File(mediaStorageFilePath + BuildConfig.APPLICATION_ID);
+        if (!dir.exists()) {
+            dir.mkdir();
+        }
+        return dir.getAbsolutePath();
+    }
+
+    public static void checkAndCreateDirectory(String filePath) {
+        File file = new File(filePath);
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+    }
+
+    public static String get_WHATSAPP_CACHE_DIRECTORY_ROOT() {
+
+
+        String WHATSAPP_CACHE_DIRECTORY_ROOT = "";
+        if (getSdkVersion() == 30) {
+
+            WHATSAPP_CACHE_DIRECTORY_ROOT = "/storage/emulated/0/Android/media/com.whatsapp";
+
+        } else {
+            WHATSAPP_CACHE_DIRECTORY_ROOT = Environment.getExternalStorageDirectory().toString();
+        }
+
+
+        return WHATSAPP_CACHE_DIRECTORY_ROOT;
+    }
+
+
+    public static String get_WHATSAPP_STATUS_DIRECTORY() {
+
+
+        String WHATSAPP_STATUS_DIRECTORY = "";
+        if (getSdkVersion() == 30) {
+
+            WHATSAPP_STATUS_DIRECTORY = "/storage/emulated/0/Android/media/com.whatsapp/WhatsApp/Media/.Statuses";
+
+        } else {
+            WHATSAPP_STATUS_DIRECTORY = Environment.getExternalStorageDirectory().toString() + "/WhatsApp/Media/.Statuses";
+        }
+
+        System.out.println("WHATSAPP_STATUS_DIRECTORY: "+WHATSAPP_STATUS_DIRECTORY);
+
+        //checkAndCreateDirectory(WHATSAPP_STATUS_DIRECTORY);
+        return WHATSAPP_STATUS_DIRECTORY;
+    }
 
 }

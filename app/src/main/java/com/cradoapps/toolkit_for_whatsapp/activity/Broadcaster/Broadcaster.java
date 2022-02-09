@@ -332,6 +332,7 @@ public class Broadcaster extends AppCompatActivity implements TimePickerDialog.O
 
             general_note_for_notification_service = findViewById(R.id.general_note_for_notification_service);
         } catch (Exception e) {
+            System.out.println("Initializing_views_failed");
             CrashReport.convertAndWriteExceptionToCrashReport(e, this);
             e.printStackTrace();
         }

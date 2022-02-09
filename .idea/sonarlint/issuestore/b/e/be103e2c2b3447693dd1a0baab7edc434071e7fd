@@ -1,14 +1,29 @@
 
+V	java:S125""<This block of commented-out lines of code should be removed.(Œõ¼Äıÿÿÿÿ
+b	java:S100]"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Â“ßV
+Z	java:S106y"9Replace this use of System.out or System.err by a logger.(êíÕÒûÿÿÿÿ8»ôöÇ/
+S
+java:S1128	"6Remove this unused import 'android.provider.Settings'.(Š¯„8ÈÄ ú”/
 P
-java:S11414"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
-P
-java:S1141;"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+java:S1141n"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
+Z	java:S106o"9Replace this use of System.out or System.err by a logger.(˜é„ãşÿÿÿÿ8¤ˆöÇ/
 t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ıóÓùÿÿÿÿ
+N
+java:S1128",Remove this unused import 'android.net.Uri'.(òêû‘ıÿÿÿÿ8ÈÄ ú”/
+]	java:S1259"<This block of commented-out lines of code should be removed.(öĞ¢ ıÿÿÿÿ8çÆú”/
+P
+java:S1141f"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ
 @
-java:S54112"*Use the primitive boolean expression here.(¸ï¿è
-V	java:S125"<This block of commented-out lines of code should be removed.(ûé°™şÿÿÿÿ
-V	java:S125"<This block of commented-out lines of code should be removed.(Œõ¼Äıÿÿÿÿ
-Q	java:S125"<This block of commented-out lines of code should be removed.(›Ùˆ·
-V	java:S125#"<This block of commented-out lines of code should be removed.(§Ù–åıÿÿÿÿ
-b	java:S100+"NRename this method name to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Â“ßV
-\	java:S899<"BDo something with the "boolean" value returned by "createNewFile".(è£†ğşÿÿÿÿ
+java:S5411d"*Use the primitive boolean expression here.(¸ï¿è
+\	java:S899p"BDo something with the "boolean" value returned by "createNewFile".(è£†ğşÿÿÿÿ
+V	java:S125"<This block of commented-out lines of code should be removed.(ûé°™şÿÿÿÿ
+O
+java:S1128"3Remove this unused import 'android.content.Intent'.(³ğ‹G8ÈÄ ú”/
+Z	java:S106i"9Replace this use of System.out or System.err by a logger.(õĞ³éşÿÿÿÿ8øéõÇ/
+Z
+java:S1128"=Remove this unused import 'androidx.core.app.ActivityCompat'.(ş¤—²8ÈÄ ú”/
+V	java:S125/"<This block of commented-out lines of code should be removed.(§Ù–åıÿÿÿÿ
+Q	java:S125$"<This block of commented-out lines of code should be removed.(›Ùˆ·
+P
+java:S1128
+".Remove this unused import 'android.view.View'.(Ø½­äşÿÿÿÿ8ÈÄ ú”/

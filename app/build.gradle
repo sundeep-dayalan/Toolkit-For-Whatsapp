@@ -5,13 +5,13 @@ android {
     aaptOptions {
         noCompress "webp"
     }
-    compileSdkVersion 29
+    compileSdkVersion 30
     defaultConfig {
         applicationId "com.cradoapps.toolkit_for_whatsapp"
         minSdkVersion 23
-        targetSdkVersion 29
-        versionCode 14
-        versionName "2.8.5"
+        targetSdkVersion 30
+        versionCode 18
+        versionName "2.8.7"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         def contentProviderAuthority = applicationId + ".stickercontentprovider"
         // Creates a placeholder property to use in the manifest.

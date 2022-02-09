@@ -10,8 +10,8 @@
     {
       "type": "SINGLE",
       "filters": [],
-      "versionCode": 13,
-      "versionName": "2.8.4",
+      "versionCode": 18,
+      "versionName": "2.8.7",
       "outputFile": "app-release.apk"
     }
   ]
